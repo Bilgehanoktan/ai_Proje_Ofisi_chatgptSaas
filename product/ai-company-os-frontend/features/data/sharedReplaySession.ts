@@ -19,19 +19,27 @@ export function createSharedReplaySession(options:SharedSessionOptions){
  function invalidate(){cancel();publish({phase:'hold',data:null});}
  async function read(){
   cancel();if(isHidden()){invalidate();return;}
-  const id=generation,controller=new AbortController();active=controller;
+  const id=generation,controller=new AbortController(),deadline=performance.now()+SHARED_READ_TIMEOUT_MS;active=controller;
+  const expired=()=>performance.now()>=deadline;
   publish({phase:'loading',data:null});
   if(id!==generation)return;
+  if(expired()){invalidate();return;}
   readTimer=schedule(()=>{if(id===generation)invalidate();},SHARED_READ_TIMEOUT_MS);
   try{
    const response=await beforeDeadline(request(controller.signal),controller.signal,cancelResponse);
    if(id!==generation||controller.signal.aborted){cancelResponse(response);return;}
-   const data=await beforeDeadline(parseSharedReplay(await readSharedText(response,controller.signal)),controller.signal);
+   if(expired()){cancelResponse(response);invalidate();return;}
+   const text=await readSharedText(response,controller.signal);
    if(id!==generation||controller.signal.aborted)return;
-   if(isHidden()){invalidate();return;}
+   if(expired()){invalidate();return;}
+   const data=freeze(await beforeDeadline(parseSharedReplay(text),controller.signal));
+   if(id!==generation||controller.signal.aborted)return;
+   if(isHidden()||expired()){invalidate();return;}
    readTimer?.();readTimer=null;active=null;
    expiry=schedule(()=>{if(id===generation)invalidate();},SHARED_DISPLAY_TTL_MS);
-   publish({phase:'historical',data:freeze(data)});
+   if(id!==generation)return;
+   if(expired()){invalidate();return;}
+   publish({phase:'historical',data});
   }catch{if(id===generation)invalidate();}
  }
  return Object.freeze({snapshot,read,reset,invalidate,cancel});

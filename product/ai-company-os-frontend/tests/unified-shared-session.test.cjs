@@ -24,3 +24,37 @@ test('hidden start denies request, hidden completion invalidates',async()=>{let 
 test('explicit invalidation clears display and cancel prevents unmounted publication',async()=>{const a=fixture();await a.s.read();a.s.invalidate();assert.equal(a.s.snapshot().data,null);let release;const b=fixture(()=>new Promise(r=>release=r));const p=b.s.read();b.s.cancel();const n=b.changes.length;release(response(wire[4]));await p;assert.equal(b.changes.length,n);});
 test('validated shared state is deeply frozen; no view can mutate history',async()=>{const {s}=fixture();await s.read();const x=s.snapshot();assert.ok(Object.isFrozen(x)&&Object.isFrozen(x.data)&&Object.isFrozen(x.data.prefix.timeline)&&Object.isFrozen(x.data.prefix.timeline[0]));assert.throws(()=>{x.data.prefix.timeline[0].state='FAILED';},TypeError);assert.equal((await parseSharedReplay(wire[4])).digest,x.data.digest);s.reset();});
 test('even exact historical plan identity cannot establish current placement',async()=>{const {s}=fixture();await s.read();const p=s.snapshot().data.prefix,matching={scope:{tenant_id:p.tenant,environment_id:p.environment,company_id:p.company},revision:p.plan_revision,tasks:[{id:p.task_id,run_id:p.run_id}]};const v=reviewStudioEvidence(matching,{kind:'task',id:p.task_id},s.snapshot().data);assert.equal(v.reason,'HISTORICAL_ONLY');assert.equal(v.placementAllowed,false);assert.equal(v.dispatchAllowed,false);assert.equal(v.assignment,null);s.reset();});
+
+// The synthetic clock advances without firing the injected timer callback.
+test('elapsed shared deadline denies late headers before parsing',async t=>{
+ let now=0; t.mock.method(performance,'now',()=>now);
+ const {s,changes}=fixture(async()=>{now=SHARED_READ_TIMEOUT_MS;return response(wire[4]);});
+ await s.read();assert.deepEqual(changes.map(x=>x.phase),['loading','hold']);assert.equal(s.snapshot().data,null);
+});
+test('elapsed shared deadline denies late verified digest before publication',async t=>{
+ let now=0; t.mock.method(performance,'now',()=>now);
+ const digest=crypto.subtle.digest.bind(crypto.subtle);
+ t.mock.method(crypto.subtle,'digest',async(...args)=>{const result=await digest(...args);now=SHARED_READ_TIMEOUT_MS;return result;});
+ const {s,changes}=fixture();await s.read();assert.deepEqual(changes.map(x=>x.phase),['loading','hold']);assert.equal(s.snapshot().data,null);
+});
+test('shared proxy refuses digest completed after elapsed deadline',async t=>{
+ let now=0;t.mock.method(performance,'now',()=>now);t.mock.method(global,'fetch',async()=>response(wire[4]));
+ const digest=crypto.subtle.digest.bind(crypto.subtle);
+ t.mock.method(crypto.subtle,'digest',async(...args)=>{const result=await digest(...args);now=2500;return result;});
+ const r=await proxy();assert.equal(r.status,503);assert.equal(r.headers.get('cache-control'),'no-store');
+});
+for(const [name,fixtureBody] of [['lifecycle',()=>require(path.join(root,'features/mvp/lifecycleProjection.js')).expectedLifecycle],['lifecycle-prefix',async()=> (await parseSharedReplay(wire[4])).prefix]]){
+ const {GET:read}=require(path.join(root,'app/api/demo',name,'route.js'));
+ test(name+' uses existing bounded proxy and retains exact historical payload',async t=>{
+  const body=await fixtureBody();t.mock.method(global,'fetch',async(url,opts)=>{assert.equal(opts.redirect,'error');assert.equal(opts.cache,'no-store');return Response.json(body);});
+  const r=await read();assert.equal(r.status,200);assert.deepEqual(await r.json(),body);
+ });
+ test(name+' rejects late valid response without timer callback',async t=>{
+  const body=await fixtureBody();let now=0;t.mock.method(performance,'now',()=>now);t.mock.method(global,'fetch',async()=>{now=2500;return Response.json(body);});
+  assert.equal((await read()).status,503);
+ });
+ test(name+' rejects malformed JSON media without parsing',async t=>{
+  const body=await fixtureBody();t.mock.method(global,'fetch',async()=>new Response(JSON.stringify(body),{headers:{'content-type':'application/json-evil'}}));
+  assert.equal((await read()).status,503);
+ });
+}

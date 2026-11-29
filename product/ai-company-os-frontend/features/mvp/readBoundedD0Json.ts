@@ -31,11 +31,13 @@ export async function readBoundedD0Json(
   parse: (body: unknown) => unknown,
   maxBytes: number,
 ): Promise<unknown> {
+  const deadline = performance.now() + 2500;
   const signal = AbortSignal.timeout(2500);
+  const expired = () => signal.aborted || performance.now() >= deadline;
   const response = await beforeDeadline(fetch(endpoint, {
     method:'GET',cache:'no-store',redirect:'error',signal,headers:{Accept:'application/json'},
   }), signal, cancelResponse);
-  if (signal.aborted) {cancelResponse(response); throw Error('deadline');}
+  if (expired()) {cancelResponse(response); throw Error('deadline');}
   if (!response.ok || response.redirected || !isD0JsonMediaType(response.headers.get('content-type')) || !response.body) {
     cancelResponse(response);
     throw Error('response');
@@ -46,6 +48,7 @@ export async function readBoundedD0Json(
   try {
     for (;;) {
       const {done, value} = await beforeDeadline(reader.read(), signal);
+      if (expired()) throw Error('deadline');
       if (done) break;
       size += value.byteLength;
       if (size > maxBytes) throw Error('size');
@@ -57,7 +60,8 @@ export async function readBoundedD0Json(
     void reader.cancel().catch(() => {});
     reader.releaseLock();
   }
+  if (expired()) throw Error('deadline');
   const body: unknown = JSON.parse(text);
-  if (!parse(body) || signal.aborted) throw Error('contract_or_deadline');
+  if (expired() || !parse(body) || expired()) throw Error('contract_or_deadline');
   return body;
 }
