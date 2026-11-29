@@ -18017,10 +18017,10 @@
     "checklist_revision": 2,
     "checklist_status": "PROVISIONAL_REPORTING_METRIC",
     "checklist_rule": "Numeric completed/total plan milestone percentages; distinct from official weighted development and acceptance; no rollup averaging.",
-    "latest_table_revision": 23,
-    "latest_candidate": "0e0c9b089555faf3e519bb2ffdfeca8417e1519c",
+    "latest_table_revision": 25,
+    "latest_candidate": "662bbab6903205abc61efa33593202c00b18969a",
     "latest_delta_pp": 0,
-    "latest_delivery": "D0 paired-read kesin integer marker kontrolü; 1 uygulama ve 2 test dosyası mevcut PR56 adayına aktarıldı. İlk 22/25 (3 ERROR), düzeltme sonrası 26/26 PASS; yeni negatif test eski kaynakta FAIL. Tam aday 593/593 ham hash PASS, GitHub 8/8 geri okuma. Kaynak farkı 31→33 (19 değişik +14 aday-only), kanonik aktarım ve kabul/plan delta 0.",
+    "latest_delivery": "PR57 ve PR58 MERGED; sırasıyla 5 ve 6 kaynak dosyası kanonik ürüne aktarıldı. Rev25 RESEARCH 10/10, projection/proxy 76/76 ve strict hedefli TS PASS (yerel, unpinned); 581/581 yerel payload doğrulandı. 593 aday kaynağından 571 eş, 10 farklı, 12 yalnız adayda; fark 28→22, Rev23'e göre 33→22. Kanonik kabul ve plan kriter delta 0.",
     "architecture_read_required": "H01 2026-11-28: every development/table update reads actual full Design Master relevant sections and applicable current addenda, exact source hash/lines, not index only; missing scope HOLD.",
     "active_subtask_progress": {
       "scope": "Existing three-file quarantine patch and four original suites only; no plan milestone closure or weighted development. Additional required PR46 signed flow separate.",
@@ -18263,8 +18263,8 @@
         },
         "full_build": "NOT_RUN",
         "browser": "NOT_RUN",
-        "canonical_transfer": "HOLD",
-        "evidence_ref": "projection_mime_integration_20261129"
+        "canonical_transfer": "PASS_PR58",
+        "evidence_ref": "rev25_historical_projection_canonical_transfer_20261129"
       },
       "current_payload_integrity": {
         "current": 593,
@@ -18272,6 +18272,16 @@
         "full_raw_verified": 593,
         "new_full_archive": "PASS",
         "evidence_ref": "paired_read_guard_repair_20261129"
+      },
+      "current_readback": {
+        "canonical": "50c1efdaf9536ef5a107da2bd21e29996ef5d4f9",
+        "candidate": "662bbab6903205abc61efa33593202c00b18969a",
+        "canonical_entries": 581,
+        "candidate_entries": 593,
+        "exact_same": 571,
+        "missing": 12,
+        "changed": 10,
+        "evidence_ref": "rev25_historical_projection_canonical_transfer_20261129"
       },
       "workitem_content_readback": {
         "source_transfer": {
@@ -18301,17 +18311,17 @@
         "evidence_ref": "workitem_content_readback_integration_20261129"
       },
       "canonical_ancestry": {
-        "previous_behind": 1,
+        "previous_behind": 0,
         "current_behind": 0,
-        "previous_ahead": 27,
-        "current_ahead": 28,
+        "previous_ahead": 30,
+        "current_ahead": 31,
         "divergent_paths_reviewed": 4,
         "divergent_paths_total": 4,
-        "source_differences_before": 31,
-        "source_differences_after": 31,
+        "source_differences_before": 28,
+        "source_differences_after": 22,
         "source_groups": 9,
-        "canonical_transfer": "HOLD",
-        "evidence_ref": "canonical_ancestry_reconciliation_20261129"
+        "canonical_transfer": "PARTIAL_PR57_PR58_MERGED",
+        "evidence_ref": "rev25_historical_projection_canonical_transfer_20261129"
       },
       "projection_proxy_affected_validation": {
         "previous_fresh_archive_affected_tests": "NOT_RUN",
@@ -18323,16 +18333,6 @@
         "canonical_transfer": "HOLD",
         "evidence_ref": "exact_archive_offline_projection_closure_20261129"
       },
-      "current_readback": {
-        "canonical": "f206374dd2cf463a4cea87aea9158f1647362a31",
-        "candidate": "0e0c9b089555faf3e519bb2ffdfeca8417e1519c",
-        "canonical_entries": 579,
-        "candidate_entries": 593,
-        "exact_same": 560,
-        "missing": 14,
-        "changed": 19,
-        "evidence_ref": "paired_read_guard_repair_20261129"
-      },
       "paired_read_guard": {
         "before": "22/25",
         "after": "26/26",
@@ -18341,22 +18341,39 @@
         "implementation_files": 1,
         "test_files": 2,
         "candidate_transfer": "PASS",
-        "canonical_transfer": "HOLD",
-        "evidence_ref": "paired_read_guard_repair_20261129"
+        "canonical_transfer": "PASS_PR57",
+        "evidence_ref": "rev24_paired_read_canonical_transfer_20261129"
+      },
+      "rev25_transfer": {
+        "source_files": 6,
+        "research": "10/10",
+        "node": "76/76",
+        "typescript": "PASS_SCOPED",
+        "canonical": "MERGED",
+        "readback": {
+          "canonical": "50c1efdaf9536ef5a107da2bd21e29996ef5d4f9",
+          "candidate": "662bbab6903205abc61efa33593202c00b18969a",
+          "canonical_entries": 581,
+          "candidate_entries": 593,
+          "exact_same": 571,
+          "missing": 12,
+          "changed": 10,
+          "evidence_ref": "rev25_historical_projection_canonical_transfer_20261129"
+        }
       }
     },
     "latest_dependency_evidence_ref": "r9_api20_static_import_review_20261128",
-    "latest_source_integrity_evidence_ref": "exact_archive_offline_projection_closure_20261129",
+    "latest_source_integrity_evidence_ref": "rev25_historical_projection_canonical_transfer_20261129",
     "latest_finance_evidence_ref": "finance_positive_d0_and_candidate_transfer_20261128",
     "current_readback": {
-      "canonical": "f206374dd2cf463a4cea87aea9158f1647362a31",
-      "candidate": "db46bd4858b255bcf7e7e17aef4fae337bd91758",
-      "canonical_entries": 579,
+      "canonical": "50c1efdaf9536ef5a107da2bd21e29996ef5d4f9",
+      "candidate": "662bbab6903205abc61efa33593202c00b18969a",
+      "canonical_entries": 581,
       "candidate_entries": 593,
-      "exact_same": 562,
-      "missing": 14,
-      "changed": 17,
-      "evidence_ref": "canonical_ancestry_reconciliation_20261129"
+      "exact_same": 571,
+      "missing": 12,
+      "changed": 10,
+      "evidence_ref": "rev25_historical_projection_canonical_transfer_20261129"
     }
   }
 }
