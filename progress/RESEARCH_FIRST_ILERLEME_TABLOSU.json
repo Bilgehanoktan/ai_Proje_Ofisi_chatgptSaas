@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 34,
+  "revision": 35,
   "updated": "2026-11-29",
   "purpose": "Existing plan progress presentation; no new normative architecture, acceptance, criteria, authority or task IDs.",
   "source_format": "H01 uploaded sample: Alan / Tahmini gelişim / Durum / Hazır olan / Eksik olan / Sıradaki iş. Format only; no other project evidence or estimated percentages imported.",
@@ -10,17 +10,17 @@
     "blob": "2fc0596270b585feaf91cc731102ae84d43c6d89"
   },
   "observed": {
-    "governance": "6a13b2d1a584a4f24be3a2a794fd90b700a9d72e",
-    "product_dev": "8d773ec7fc9eceb19cc9bde6f99e2149a7b4b7cc",
+    "governance": "0697af3024b19c8f2e897816cfca19d10dfe2ee1",
+    "product_dev": "0f131276e28de4a3651b13d2881ceb40483a5b15",
     "candidate_branch": "integration/h01-r6-research-unified-20261127",
     "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
     "product_tree": "1f22ba08223f0e2080ea9bff8e1dd5c0969b91d7",
     "manifest": "1d95c51e75404e16a04ca0b0a611ff074ab95c81",
     "product_files": 594,
     "manifest_entries": 593,
-    "canonical_product_tree": "83c9e0a06d256241eb4e7724f6573d99ffba00a6",
-    "canonical_manifest": "3989390c0520b776bec9dc1fe8dcfa950deb1c77",
-    "canonical_manifest_entries": 582
+    "canonical_product_tree": "6bb5323918727a1258ed5d1f3e15625eea2fe571",
+    "canonical_manifest": "3dcd8d9187e3e21872b995fe2a195ff4ee431e53",
+    "canonical_manifest_entries": 583
   },
   "measurement": {
     "development_percent": null,
@@ -2848,6 +2848,96 @@
       },
       "closed_criteria": [],
       "acceptance_delta_pp": 0
+    },
+    "rev35_runtime_recovered_memory_source_transfer_20261129": {
+      "classification": "D0_DIAGNOSTIC_SOURCE_TRANSFER_NOT_SIGNED_RUNTIME_OR_ACCEPTANCE",
+      "canonical": "0f131276e28de4a3651b13d2881ceb40483a5b15",
+      "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+      "catalog": "catalog/revisions/H01_REV35_RUNTIME_RECOVERED_MEMORY_SOURCE_TRANSFER_20261129.json",
+      "catalog_blob": "9f7c38b56e2555e11f15f053d5dd642bdf5f0f62",
+      "source": [
+        {
+          "path": "product/ai-company-os-backend/app/engines/model_gateway/runtime_model_review.py",
+          "preimage": "6e25b4d3429f821bb1b55e0bc2bdcf7dc98a5bf1",
+          "postimage": "bd8df4e1ed65f83ca2b34ea01fca825cc14932af",
+          "bytes": 3836,
+          "sha256": "510aed92aefd9807e2d26581ca73feb45e543e6d5efe7b992e35748146ca897a"
+        },
+        {
+          "path": "product/ai-company-os-backend/tests/test_runtime_recovered_memory_link.py",
+          "preimage": null,
+          "postimage": "449fc4eb642016162a8fc0fcdcc414b3cc1d8661",
+          "bytes": 5444,
+          "sha256": "90aacef08befa13b6203e08cd769d2238b628547c42e31661501ed5a2ed7b04b"
+        }
+      ],
+      "architecture": {
+        "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+        "master_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+        "read_ranges": [
+          "105040-105076",
+          "106397-106422",
+          "112900-112928",
+          "119607-119626"
+        ],
+        "addenda": [
+          "docs/0207/ARCHITECTURE_AND_CATALOG.md@4d9bb9f435f1e2904beb568d2e6cd2c37e43a08d",
+          "docs/implementation_plan/INTEGRATION_SEQUENCE_0218_0225.md@1dc69f572cac48a0a9ae0da2a1a5cf95eb1141da"
+        ],
+        "decision": "CEO-0179=B / working standard 0.5 and 0.8; no normative change"
+      },
+      "technical_review": {
+        "scope": "Existing ordinary inspect_runtime_model source is an exact byte prefix; additive diagnostic entry only, lazy signed import. No new dependency, provider, persistence, wire, schema, grant, dispatch, retry or spend. Prior Rev27 blanket group HOLD narrowed only for isolated mock-verified source seam; actual MEM-05E signed review and sample adapter/consumer remain HOLD. No active canonical sample consumer, no new production call site. Missing dependency raises, no fallback.",
+        "existing_memory_gateway_blob": "9674f346ae0a009afa86d2bf884762806c2d89f1",
+        "existing_memory_recovery_blob": "2ab7b9a18a15e5115f63ff6f659d605d3d1d897d",
+        "sample_adapter_held": "86ddb2771c881dd3da6bc2b5845bf98f3577c713",
+        "pr56": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+        "pr55": "65ddae6a33d94593ed686b53698a6d8ad48919b4",
+        "pr53": "00dc79796748a6aa84c0c787092fcb087b44e7c8",
+        "pr54": "41dc540b43546854b9e0b6e2d855bffe5fdd965a",
+        "open_prs": 45,
+        "ownership": "H01 central source writer; no branch merges; no assertion about other uncommitted work"
+      },
+      "tests": {
+        "python": "3.13.5 -I -S -B",
+        "methods": 7,
+        "pass": 7,
+        "fail": 0,
+        "new_methods": 0,
+        "classification": "existing isolated mock seam, exact current closure 28/28 (26 shared imports, 2 transferred sources); Rev27 prior 7/7 not double counted; no cryptography loaded (guard active), no signed witness, real recovery/provider/persistence",
+        "log": "tests/evidence/H01_REV35_RUNTIME_RECOVERED_MEMORY_SEAM_20261129.log",
+        "sha256": "76571715fab049178b78d1e24f368c8813f8217b181bfdea6708c46a33133190",
+        "signed_sample_consumer": "NOT_RUN_HOLD",
+        "scheduler_sql": "NOT_RUN_HOLD",
+        "full_build": "NOT_RUN",
+        "browser": "NOT_RUN",
+        "independent": "HOLD"
+      },
+      "manifest": {
+        "before": 582,
+        "after": 583,
+        "unchanged": 581,
+        "candidate": 593,
+        "exact_same_before": 576,
+        "exact_same_after": 578,
+        "differences_before": 17,
+        "differences_after": 15,
+        "remaining_iam_org_t1": 12,
+        "remaining_runtime_model_memory": 2,
+        "remaining_frontend_lock": 1
+      },
+      "readback": {
+        "canonical": "0f131276e28de4a3651b13d2881ceb40483a5b15",
+        "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+        "canonical_entries": 583,
+        "candidate_entries": 593,
+        "exact_same": 578,
+        "missing": 10,
+        "changed": 5,
+        "evidence_ref": "rev35_runtime_recovered_memory_source_transfer_20261129"
+      },
+      "closed_criteria": [],
+      "acceptance_delta_pp": 0
     }
   },
   "detail_rows": [
@@ -2857,9 +2947,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Rev34: 5 mevcut ürün modülü + 2 özgün test kaynağı kanonik ve tek adayda aynı postimage ile birleştirildi. Lifecycle ve prefix mevcut bounded JSON helper'a bağlandı: 6/8→8/8 (%75→%100, +25 yp; yalnız bu 8 endpoint kaynak bağlantısı). Geç JSON/SSE/shared replay yayını HOLD. Strict TS5.8.3 PASS, 34 exact frontend kaynak/test girdisi; 114 PASS, 1 SKIP, 0 FAIL, 11 yeni yöntem. Gerçek backend/DB, tam build/Chromium/IV kabulü değil. 576/593 eş, 17 eski fark açık; plan/kabul delta 0.",
+      "ready": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0.",
       "missing": "Tam master/ek uzlaştırması ve imzalı bağımlılık onayı açık.",
-      "next": "MI01/10: signed/native dependency kapılarını çöz; MI03/07/08/09 bağımsız aktarılabilir kaynakları incele. MI05/06 yetkili read model bağlantısı.",
+      "next": "MI01/10: exact signed/native bağımlılık; MI03/04/07/08: kalan 15 kaynağı gerçek bağımlılık bazında çöz.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -2881,10 +2971,11 @@
         "rev26_ceo_finance_workitem_canonical_transfer_20261129",
         "rev32_projection_elapsed_deadline_candidate_20261129",
         "rev33_projection_deadline_canonical_transfer_20261129",
-        "rev34_read_transport_integration_20261129"
+        "rev34_read_transport_integration_20261129",
+        "rev35_runtime_recovered_memory_source_transfer_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "Rev34: 5 mevcut ürün modülü + 2 özgün test kaynağı kanonik ve tek adayda aynı postimage ile birleştirildi. Lifecycle ve prefix mevcut bounded JSON helper'a bağlandı: 6/8→8/8 (%75→%100, +25 yp; yalnız bu 8 endpoint kaynak bağlantısı). Geç JSON/SSE/shared replay yayını HOLD. Strict TS5.8.3 PASS, 34 exact frontend kaynak/test girdisi; 114 PASS, 1 SKIP, 0 FAIL, 11 yeni yöntem. Gerçek backend/DB, tam build/Chromium/IV kabulü değil. 576/593 eş, 17 eski fark açık; plan/kabul delta 0.",
+      "delta": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0.",
       "plan_checklist": {
         "done": 3,
         "total": 4,
@@ -2985,9 +3076,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "DEVAM",
-      "ready": "Rev34: 5 mevcut ürün modülü + 2 özgün test kaynağı kanonik ve tek adayda aynı postimage ile birleştirildi. Lifecycle ve prefix mevcut bounded JSON helper'a bağlandı: 6/8→8/8 (%75→%100, +25 yp; yalnız bu 8 endpoint kaynak bağlantısı). Geç JSON/SSE/shared replay yayını HOLD. Strict TS5.8.3 PASS, 34 exact frontend kaynak/test girdisi; 114 PASS, 1 SKIP, 0 FAIL, 11 yeni yöntem. Gerçek backend/DB, tam build/Chromium/IV kabulü değil. 576/593 eş, 17 eski fark açık; plan/kabul delta 0.",
-      "missing": "17 kaynak farkı: 12 IAM/ORG/T1, 4 Runtime/Model/Memory, 1 frontend lock. Signed/tedarikçi kapıları açık.",
-      "next": "MI03/07/08/09: 4 Runtime/Model/Memory ve 12 IAM/ORG/T1 farkını exact bağımlılık bazında ayır; MI01/10 lock/signed gates. Ortak D0 read transport tamamlandı.",
+      "ready": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0.",
+      "missing": "15 kaynak farkı: 12 IAM/ORG/T1, 2 imzalı Runtime/Model/Memory tüketici, 1 frontend lock. Approved C50/R9 ve signed test, native SCA/lisans açık.",
+      "next": "MI03/04: 12 IAM/ORG/T1; MI07/08: signed sample adapter ve özgün tüketici testi; MI01/10: frontend lock. Exact gate kapanışı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
@@ -3016,10 +3107,11 @@
         "rev29_pinned_upstream_dependency_acquisition_20261129",
         "rev32_projection_elapsed_deadline_candidate_20261129",
         "rev33_projection_deadline_canonical_transfer_20261129",
-        "rev34_read_transport_integration_20261129"
+        "rev34_read_transport_integration_20261129",
+        "rev35_runtime_recovered_memory_source_transfer_20261129"
       ],
       "previous_status": "DEVAM",
-      "delta": "Rev34: 5 mevcut ürün modülü + 2 özgün test kaynağı kanonik ve tek adayda aynı postimage ile birleştirildi. Lifecycle ve prefix mevcut bounded JSON helper'a bağlandı: 6/8→8/8 (%75→%100, +25 yp; yalnız bu 8 endpoint kaynak bağlantısı). Geç JSON/SSE/shared replay yayını HOLD. Strict TS5.8.3 PASS, 34 exact frontend kaynak/test girdisi; 114 PASS, 1 SKIP, 0 FAIL, 11 yeni yöntem. Gerçek backend/DB, tam build/Chromium/IV kabulü değil. 576/593 eş, 17 eski fark açık; plan/kabul delta 0.",
+      "delta": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0.",
       "plan_checklist": {
         "done": 4,
         "total": 6,
@@ -3871,17 +3963,18 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "HOLD",
-      "ready": "Runtime/MEM05E giriş köprüsünün 7/7 crypto-import-blocked D0/mock testi; eski clock/fallback ve drift korunuyor.",
+      "ready": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0.",
       "missing": "Gerçek grant/lease, signed recovered-memory ve RunAdmission/T1; aday kanonik değil.",
-      "next": "MI07/08 signed fullchain ve kaynak aktarımı.",
+      "next": "MI03/04/07: gerçek AGENT admission, lease/fence/T1 ve onaylı signed chain; aktarılan diagnostic seam gerçek yürütme değildir.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
         "plan",
-        "rev27_dependency_and_core_runtime_boundary_20261129"
+        "rev27_dependency_and_core_runtime_boundary_20261129",
+        "rev35_runtime_recovered_memory_source_transfer_20261129"
       ],
       "previous_status": "HOLD",
-      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
+      "delta": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0.",
       "plan_checklist": {
         "done": 1,
         "total": 4,
@@ -3933,17 +4026,18 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "DEVAM",
-      "ready": "PR53 router ve mevcut recovered-memory sample adapter adayda; Runtime mock 7/7.",
-      "missing": "Gerçek signed recovery tüketicisi, approved C50, yetkili provider ve bütçe; 4 path HOLD.",
-      "next": "Exact signed recovery ve model/skill/owner recheck; provider kapalı.",
+      "ready": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0.",
+      "missing": "Gerçek signed recovery sample consumer 2 path, approved C50, yetkili provider ve bütçe.",
+      "next": "MI07/08: kalan sample_adapter.py ve test_recovered_sample_consumer.py için approved C50 ve exact signed regression; gerçek provider ayrı izin.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
         "plan",
-        "rev27_dependency_and_core_runtime_boundary_20261129"
+        "rev27_dependency_and_core_runtime_boundary_20261129",
+        "rev35_runtime_recovered_memory_source_transfer_20261129"
       ],
       "previous_status": "DEVAM",
-      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
+      "delta": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0.",
       "plan_checklist": {
         "done": 2,
         "total": 4,
@@ -4053,17 +4147,18 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "DEVAM",
-      "ready": "MEM05E gözlem bağlantısı 7/7 mock PASS; gerçek Ed25519/recovery çalıştırılmadı.",
+      "ready": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0.",
       "missing": "Signed Memory ve retrieval/kalıcı sonuç/authority.",
-      "next": "Approved C50 sonrası özgün recovery/consumer fullchain; no fallback.",
+      "next": "MI08: MEM05E signed witness/recovery ve sample consumer; yetkili retrieval ve kalıcı sonuç ayrı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
         "plan",
-        "rev27_dependency_and_core_runtime_boundary_20261129"
+        "rev27_dependency_and_core_runtime_boundary_20261129",
+        "rev35_runtime_recovered_memory_source_transfer_20261129"
       ],
       "previous_status": "DEVAM",
-      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
+      "delta": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0.",
       "plan_checklist": {
         "done": 2,
         "total": 4,
@@ -4601,9 +4696,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Rev34: 5 mevcut ürün modülü + 2 özgün test kaynağı kanonik ve tek adayda aynı postimage ile birleştirildi. Lifecycle ve prefix mevcut bounded JSON helper'a bağlandı: 6/8→8/8 (%75→%100, +25 yp; yalnız bu 8 endpoint kaynak bağlantısı). Geç JSON/SSE/shared replay yayını HOLD. Strict TS5.8.3 PASS, 34 exact frontend kaynak/test girdisi; 114 PASS, 1 SKIP, 0 FAIL, 11 yeni yöntem. Gerçek backend/DB, tam build/Chromium/IV kabulü değil. 576/593 eş, 17 eski fark açık; plan/kabul delta 0.",
+      "ready": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0.",
       "missing": "G6A 2, PR46 12, Scheduler SQL 6, R9 9 ve gerçek signed Memory/G7; C50/R9, W8/Chromium/IV HOLD.",
-      "next": "MI01/10: imzalı akış ve native SCA/lisans/approved C50; MI05/06: tam build/Chromium; bağımsız kabul.",
+      "next": "MI01/10: C50/R9 ve signed PR46/G6A/G7/Scheduler SQL6, native SCA/lisans; tam build/Chromium/IV ayrı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4634,10 +4729,11 @@
         "rev31_raw_inventory_reconciliation_native_risk_20261129",
         "rev32_projection_elapsed_deadline_candidate_20261129",
         "rev33_projection_deadline_canonical_transfer_20261129",
-        "rev34_read_transport_integration_20261129"
+        "rev34_read_transport_integration_20261129",
+        "rev35_runtime_recovered_memory_source_transfer_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "Rev34: 5 mevcut ürün modülü + 2 özgün test kaynağı kanonik ve tek adayda aynı postimage ile birleştirildi. Lifecycle ve prefix mevcut bounded JSON helper'a bağlandı: 6/8→8/8 (%75→%100, +25 yp; yalnız bu 8 endpoint kaynak bağlantısı). Geç JSON/SSE/shared replay yayını HOLD. Strict TS5.8.3 PASS, 34 exact frontend kaynak/test girdisi; 114 PASS, 1 SKIP, 0 FAIL, 11 yeni yöntem. Gerçek backend/DB, tam build/Chromium/IV kabulü değil. 576/593 eş, 17 eski fark açık; plan/kabul delta 0.",
+      "delta": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0.",
       "plan_checklist": {
         "done": 3,
         "total": 4,
@@ -5480,9 +5576,9 @@
       ],
       "development_percent": null,
       "status": "DEVAM",
-      "ready": "Rev34: 5 mevcut ürün modülü + 2 özgün test kaynağı kanonik ve tek adayda aynı postimage ile birleştirildi. Lifecycle ve prefix mevcut bounded JSON helper'a bağlandı: 6/8→8/8 (%75→%100, +25 yp; yalnız bu 8 endpoint kaynak bağlantısı). Geç JSON/SSE/shared replay yayını HOLD. Strict TS5.8.3 PASS, 34 exact frontend kaynak/test girdisi; 114 PASS, 1 SKIP, 0 FAIL, 11 yeni yöntem. Gerçek backend/DB, tam build/Chromium/IV kabulü değil. 576/593 eş, 17 eski fark açık; plan/kabul delta 0.",
-      "missing": "17 kaynak farkı: 12 IAM/ORG/T1, 4 Runtime/Model/Memory, 1 frontend lock. Signed/tedarikçi kapıları açık.",
-      "next": "MI03/07/08/09: 4 Runtime/Model/Memory ve 12 IAM/ORG/T1 farkını exact bağımlılık bazında ayır; MI01/10 lock/signed gates. Ortak D0 read transport tamamlandı.",
+      "ready": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0.",
+      "missing": "15 kaynak farkı: 12 IAM/ORG/T1, 2 imzalı Runtime/Model/Memory tüketici, 1 frontend lock. Approved C50/R9 ve signed test, native SCA/lisans açık.",
+      "next": "MI03/04: 12 IAM/ORG/T1; MI07/08: signed sample adapter ve özgün tüketici testi; MI01/10: frontend lock. Exact gate kapanışı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -5511,7 +5607,8 @@
         "rev29_pinned_upstream_dependency_acquisition_20261129",
         "rev32_projection_elapsed_deadline_candidate_20261129",
         "rev33_projection_deadline_canonical_transfer_20261129",
-        "rev34_read_transport_integration_20261129"
+        "rev34_read_transport_integration_20261129",
+        "rev35_runtime_recovered_memory_source_transfer_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -5534,7 +5631,7 @@
         "percent": 66.7
       },
       "delta_pp": 0,
-      "delta": "Rev34: 5 mevcut ürün modülü + 2 özgün test kaynağı kanonik ve tek adayda aynı postimage ile birleştirildi. Lifecycle ve prefix mevcut bounded JSON helper'a bağlandı: 6/8→8/8 (%75→%100, +25 yp; yalnız bu 8 endpoint kaynak bağlantısı). Geç JSON/SSE/shared replay yayını HOLD. Strict TS5.8.3 PASS, 34 exact frontend kaynak/test girdisi; 114 PASS, 1 SKIP, 0 FAIL, 11 yeni yöntem. Gerçek backend/DB, tam build/Chromium/IV kabulü değil. 576/593 eş, 17 eski fark açık; plan/kabul delta 0."
+      "delta": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0."
     },
     {
       "operational_number": 2,
@@ -5968,9 +6065,9 @@
       ],
       "development_percent": null,
       "status": "DEVAM",
-      "ready": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
-      "missing": "Approved C50 ve signed recovered-memory tüketici; gerçek model/memory/bütçe/yürütme.",
-      "next": "MI01/MI10: doğrulanmış düzeltilmiş OpenSSL kaynak/patch ve PyCA sdist provenance, pinli Rust/C/MSVC build ortamı, offline wheel ve native/RECORD/SCA/lisans; owner+bağımsız disposition sonrası exact signed PR46/G6A/G7/Memory/Scheduler. Frontend lock tedarikçi incelemesi ayrı.",
+      "ready": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0.",
+      "missing": "Kalan 2 imzalı sample tüketici kaynağı, approved C50; gerçek model/memory/bütçe/yürütme.",
+      "next": "MI07/08: kalan sample_adapter.py ve test_recovered_sample_consumer.py için approved C50 ve exact signed regression; gerçek provider ayrı izin.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -5980,7 +6077,8 @@
         "rev25_historical_projection_canonical_transfer_20261129",
         "rev26_ceo_finance_workitem_canonical_transfer_20261129",
         "rev27_dependency_and_core_runtime_boundary_20261129",
-        "rev28_crypto_source_build_feasibility_20261129"
+        "rev28_crypto_source_build_feasibility_20261129",
+        "rev35_runtime_recovered_memory_source_transfer_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -6016,7 +6114,7 @@
         "percent": 36.8
       },
       "delta_pp": 0,
-      "delta": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok."
+      "delta": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0."
     },
     {
       "operational_number": 11,
@@ -6102,9 +6200,9 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "Rev34: 5 mevcut ürün modülü + 2 özgün test kaynağı kanonik ve tek adayda aynı postimage ile birleştirildi. Lifecycle ve prefix mevcut bounded JSON helper'a bağlandı: 6/8→8/8 (%75→%100, +25 yp; yalnız bu 8 endpoint kaynak bağlantısı). Geç JSON/SSE/shared replay yayını HOLD. Strict TS5.8.3 PASS, 34 exact frontend kaynak/test girdisi; 114 PASS, 1 SKIP, 0 FAIL, 11 yeni yöntem. Gerçek backend/DB, tam build/Chromium/IV kabulü değil. 576/593 eş, 17 eski fark açık; plan/kabul delta 0.",
+      "ready": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0.",
       "missing": "G6A 2, PR46 12, Scheduler SQL 6, R9 9 ve gerçek signed Memory/G7; C50/R9, W8/Chromium/IV HOLD.",
-      "next": "MI01/10: imzalı akış ve native SCA/lisans/approved C50; MI05/06: tam build/Chromium; bağımsız kabul.",
+      "next": "MI01/10: C50/R9 ve signed PR46/G6A/G7/Scheduler SQL6, native SCA/lisans; tam build/Chromium/IV ayrı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -6140,7 +6238,8 @@
         "rev31_raw_inventory_reconciliation_native_risk_20261129",
         "rev32_projection_elapsed_deadline_candidate_20261129",
         "rev33_projection_deadline_canonical_transfer_20261129",
-        "rev34_read_transport_integration_20261129"
+        "rev34_read_transport_integration_20261129",
+        "rev35_runtime_recovered_memory_source_transfer_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -6200,7 +6299,7 @@
         "percent": 20.9
       },
       "delta_pp": 0,
-      "delta": "Rev34: 5 mevcut ürün modülü + 2 özgün test kaynağı kanonik ve tek adayda aynı postimage ile birleştirildi. Lifecycle ve prefix mevcut bounded JSON helper'a bağlandı: 6/8→8/8 (%75→%100, +25 yp; yalnız bu 8 endpoint kaynak bağlantısı). Geç JSON/SSE/shared replay yayını HOLD. Strict TS5.8.3 PASS, 34 exact frontend kaynak/test girdisi; 114 PASS, 1 SKIP, 0 FAIL, 11 yeni yöntem. Gerçek backend/DB, tam build/Chromium/IV kabulü değil. 576/593 eş, 17 eski fark açık; plan/kabul delta 0."
+      "delta": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0."
     }
   ],
   "maintenance": {
@@ -6915,6 +7014,29 @@
       "evidence_ref": "rev34_read_transport_integration_20261129",
       "closed_criteria": [],
       "acceptance_delta_pp": 0
+    },
+    {
+      "revision": 35,
+      "date": "2026-11-29",
+      "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+      "canonical": "0f131276e28de4a3651b13d2881ceb40483a5b15",
+      "changed_sections": [
+        1,
+        3,
+        16,
+        17,
+        19,
+        28
+      ],
+      "changed_operational": [
+        1,
+        10,
+        12
+      ],
+      "reason": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0.",
+      "evidence_ref": "rev35_runtime_recovered_memory_source_transfer_20261129",
+      "closed_criteria": [],
+      "acceptance_delta_pp": 0
     }
   ],
   "active_subtask_progress": {
@@ -7168,14 +7290,14 @@
       "evidence_ref": "rev34_read_transport_integration_20261129"
     },
     "current_readback": {
-      "canonical": "8d773ec7fc9eceb19cc9bde6f99e2149a7b4b7cc",
+      "canonical": "0f131276e28de4a3651b13d2881ceb40483a5b15",
       "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
-      "canonical_entries": 582,
+      "canonical_entries": 583,
       "candidate_entries": 593,
-      "exact_same": 576,
-      "missing": 11,
-      "changed": 6,
-      "evidence_ref": "rev34_read_transport_integration_20261129"
+      "exact_same": 578,
+      "missing": 10,
+      "changed": 5,
+      "evidence_ref": "rev35_runtime_recovered_memory_source_transfer_20261129"
     },
     "workitem_content_readback": {
       "source_transfer": {
@@ -7444,6 +7566,51 @@
         "missing": 11,
         "changed": 6,
         "evidence_ref": "rev34_read_transport_integration_20261129"
+      }
+    },
+    "rev35_runtime_recovered_memory_transfer": {
+      "evidence_ref": "rev35_runtime_recovered_memory_source_transfer_20261129",
+      "source": {
+        "previous": 0,
+        "current": 2,
+        "total": 4,
+        "previous_percent": 0,
+        "current_percent": 50,
+        "scope": "4 original Runtime/Model/Memory differences at Rev34, not functional or accepted system percentage",
+        "status": "PARTIAL_CANONICAL_SOURCE_TRANSFER"
+      },
+      "alignment": {
+        "previous": 576,
+        "current": 578,
+        "total": 593,
+        "previous_percent": 97.13,
+        "current_percent": 97.47,
+        "delta_pp": 0.34
+      },
+      "remaining": {
+        "iam_org_t1": 12,
+        "runtime_model_memory": 2,
+        "frontend_lock": 1
+      },
+      "validation": {
+        "exact_inputs": 28,
+        "original_methods": 7,
+        "pass": 7,
+        "crypto": "NOT_LOADED_IMPORT_DENIED",
+        "signed": "HOLD",
+        "full_build": "NOT_RUN",
+        "browser": "NOT_RUN",
+        "independent": "HOLD"
+      },
+      "readback": {
+        "canonical": "0f131276e28de4a3651b13d2881ceb40483a5b15",
+        "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+        "canonical_entries": 583,
+        "candidate_entries": 593,
+        "exact_same": 578,
+        "missing": 10,
+        "changed": 5,
+        "evidence_ref": "rev35_runtime_recovered_memory_source_transfer_20261129"
       }
     }
   }
