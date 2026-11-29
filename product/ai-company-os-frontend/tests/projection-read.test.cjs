@@ -10,3 +10,27 @@ test('success then failure clears old data',async()=>{const states=[];let n=0;co
 test('superseded response cannot replace newer data',async()=>{const states=[];let resolve;let n=0;const r=createProjectionReader('mvp',parse,s=>states.push(s),async()=>n++?good():new Promise(res=>resolve=res));const first=r.read();await r.read();resolve(Response.json({mode:'D0',allowed:false,old:true}));await first;assert.equal(states.at(-1).phase,'historical');assert.equal(states.at(-1).data.old,undefined)});
 test('cancel suppresses post-unmount response',async()=>{const states=[];let resolve;const r=createProjectionReader('mvp',parse,s=>states.push(s),async()=>new Promise(res=>resolve=res));const pending=r.read();r.cancel();resolve(good());await pending;assert.equal(states.length,1)});
 test('deadline clears data even if transport ignores abort',async()=>{const states=[];let resolve;let held;const hold=new Promise(res=>held=res);const r=createProjectionReader('mvp',parse,s=>{states.push(s);if(s.phase==='hold')held()},async()=>new Promise(res=>resolve=res),10);const pending=r.read();await hold;assert.deepEqual(states.at(-1),{phase:'hold',data:null,reason:'TIMEOUT'});resolve(good());await pending;assert.equal(states.length,2);assert.match(readStatus(states.at(-1),{idle:'',loading:'',historical:'',hold:''}),/HOLD/)});
+// The browser and the existing local-only proxy must use the same UTF-8 JSON boundary.
+const {readBoundedD0Json}=require(require('node:path').resolve(require('node:path').dirname(process.argv[2]),'../mvp/readBoundedD0Json.js'));
+const mimeResponse=mime=>new Response(JSON.stringify({mode:'D0',allowed:false}),{headers:{'content-type':mime}});
+test('browser and proxy accept the same explicit JSON media types',async()=>{
+ const originalFetch=global.fetch;
+ try{for(const mime of ['application/json','Application/JSON; Charset=UTF-8','application/json; charset="utf-8"']){
+  global.fetch=async()=>mimeResponse(mime);
+  assert.equal((await readProjection('plan',parse,signal(),global.fetch)).allowed,false);
+  assert.equal((await readBoundedD0Json('http://127.0.0.1:8000/demo/v1/plan',parse,4096)).allowed,false);
+ }}finally{global.fetch=originalFetch;}
+});
+test('browser and proxy reject malformed or unsupported JSON parameters before parsing',async()=>{
+ const originalFetch=global.fetch;
+ try{for(const mime of ['application/json; charset=iso-8859-1','application/json; charset=utf-8; charset=utf-8','application/json; profile=x','application/json;','application/json, application/json']){
+  global.fetch=async()=>mimeResponse(mime);
+  const never=()=>assert.fail('invalid media type reached parser: '+mime);
+  await assert.rejects(readBoundedD0Json('http://127.0.0.1:8000/demo/v1/plan',never,4096),/response/);
+  await assert.rejects(readProjection('plan',never,signal(),global.fetch),/D0_READBACK_HOLD/);
+ }}finally{global.fetch=originalFetch;}
+});
+test('invalid media on refresh clears previous historical projection',async()=>{
+ let n=0;const states=[],r=createProjectionReader('plan',parse,s=>states.push(s),async()=>n++?mimeResponse('application/json; charset=latin1'):good());
+ try{await r.read();assert.equal(states.at(-1).phase,'historical');await r.read();assert.deepEqual(states.at(-1),{phase:'hold',data:null,reason:'READBACK_HOLD'});}finally{r.cancel();}
+});
