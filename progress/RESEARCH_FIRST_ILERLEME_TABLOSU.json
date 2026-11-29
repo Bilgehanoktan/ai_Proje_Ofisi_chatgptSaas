@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 25,
+  "revision": 26,
   "updated": "2026-11-29",
   "purpose": "Existing plan progress presentation; no new normative architecture, acceptance, criteria, authority or task IDs.",
   "source_format": "H01 uploaded sample: Alan / Tahmini gelişim / Durum / Hazır olan / Eksik olan / Sıradaki iş. Format only; no other project evidence or estimated percentages imported.",
@@ -10,17 +10,17 @@
     "blob": "2fc0596270b585feaf91cc731102ae84d43c6d89"
   },
   "observed": {
-    "governance": "2f785fccfaccadd977ce85d3512c57eed082c013",
-    "product_dev": "50c1efdaf9536ef5a107da2bd21e29996ef5d4f9",
+    "governance": "999b637751b9ecc309c658c3de4845a23632c5bb",
+    "product_dev": "9dafc274633a611f931660ef25fd0692f5f9aac4",
     "candidate_branch": "integration/h01-r6-research-unified-20261127",
-    "candidate": "662bbab6903205abc61efa33593202c00b18969a",
-    "product_tree": "bffc15d14e5c2fff15f60036b5177bbbb5eddedf",
-    "manifest": "aafd5739e70ad9c4b0a77e6b492ef3c87cad723d",
+    "candidate": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c",
+    "product_tree": "f03af3d10caecbc60f015008b2ac09b7a7c2887a",
+    "manifest": "716ebce9d920ef60cb96b480ac5a070378d67f77",
     "product_files": 594,
     "manifest_entries": 593,
-    "canonical_product_tree": "82cdc71f949dc7ac160ca31a10a91401ed4c6601",
-    "canonical_manifest": "8dc76f87ffe469d0d1797b61dd6b7099785e1f7f",
-    "canonical_manifest_entries": 581
+    "canonical_product_tree": "bfa6e1163e8e9c2190670b35345afa438dfde9e5",
+    "canonical_manifest": "5c0e0d5a9d075dad3c5f4d8af31f0fdd40ac402c",
+    "canonical_manifest_entries": 582
   },
   "measurement": {
     "development_percent": null,
@@ -1961,6 +1961,32 @@
         "evidence_ref": "rev25_historical_projection_canonical_transfer_20261129"
       },
       "remaining": 22
+    },
+    "rev26_ceo_finance_workitem_canonical_transfer_20261129": {
+      "pr": 59,
+      "canonical": "9dafc274633a611f931660ef25fd0692f5f9aac4",
+      "candidate": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c",
+      "catalog": "catalog/revisions/H01_RESEARCH_FIRST_REV26_CEO_FINANCE_WORKITEM_TRANSFER_20261129.json",
+      "catalog_blob": "fea4f8019832c61a5f59240e7e391926bbfadd45",
+      "source_transfer": 5,
+      "local_manifest_payloads": "582/582",
+      "tests": {
+        "workitem": "15/15",
+        "ui": "6/6 TSX/mock"
+      },
+      "raw_evidence": "conversation ZIP SHA256 05f2497695b5598f3d01982437afc4209ec7a5de490d89b24e9fb7f9012a1c9e; raw logs not separately uploaded",
+      "classification": "source transfer and scoped D0 validation, no live or independent acceptance",
+      "readback": {
+        "canonical": "9dafc274633a611f931660ef25fd0692f5f9aac4",
+        "candidate": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c",
+        "canonical_entries": 582,
+        "candidate_entries": 593,
+        "exact_same": 576,
+        "missing": 11,
+        "changed": 6,
+        "evidence_ref": "rev26_ceo_finance_workitem_canonical_transfer_20261129"
+      },
+      "remaining": 17
     }
   },
   "detail_rows": [
@@ -1970,9 +1996,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "PR57 ve PR58 MERGED; sırasıyla 5 ve 6 kaynak dosyası kanonik ürüne aktarıldı. Rev25 RESEARCH 10/10, projection/proxy 76/76 ve strict hedefli TS PASS (yerel, unpinned); 581/581 yerel payload doğrulandı. 593 aday kaynağından 571 eş, 10 farklı, 12 yalnız adayda; fark 28→22, Rev23'e göre 33→22. Kanonik kabul ve plan kriter delta 0.",
-      "missing": "Tam mimari ek uzlaştırması ve imzalı bağımlılık onayı açık.",
-      "next": "Tam mimari uzlaştırma; bağımsız UI tüketici aktarımını incele.",
+      "ready": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0.",
+      "missing": "Tam master/ek uzlaştırması ve imzalı bağımlılık onayı açık.",
+      "next": "Kalan IAM/T1 ve Runtime kaynaklarının exact bağımlılık incelemesi; W8 ayrı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -1990,10 +2016,11 @@
         "exact_archive_offline_projection_closure_20261129",
         "paired_read_guard_repair_20261129",
         "rev24_paired_read_canonical_transfer_20261129",
-        "rev25_historical_projection_canonical_transfer_20261129"
+        "rev25_historical_projection_canonical_transfer_20261129",
+        "rev26_ceo_finance_workitem_canonical_transfer_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "PR57 ve PR58 MERGED; sırasıyla 5 ve 6 kaynak dosyası kanonik ürüne aktarıldı. Rev25 RESEARCH 10/10, projection/proxy 76/76 ve strict hedefli TS PASS (yerel, unpinned); 581/581 yerel payload doğrulandı. 593 aday kaynağından 571 eş, 10 farklı, 12 yalnız adayda; fark 28→22, Rev23'e göre 33→22. Kanonik kabul ve plan kriter delta 0.",
+      "delta": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0.",
       "plan_checklist": {
         "done": 3,
         "total": 4,
@@ -2094,9 +2121,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "DEVAM",
-      "ready": "PR57 ve PR58 MERGED; sırasıyla 5 ve 6 kaynak dosyası kanonik ürüne aktarıldı. Rev25 RESEARCH 10/10, projection/proxy 76/76 ve strict hedefli TS PASS (yerel, unpinned); 581/581 yerel payload doğrulandı. 593 aday kaynağından 571 eş, 10 farklı, 12 yalnız adayda; fark 28→22, Rev23'e göre 33→22. Kanonik kabul ve plan kriter delta 0.",
-      "missing": "22 kaynak farkı; PR56 taslak, IAM/T1 ve imzalı testler açık.",
-      "next": "CEO ResearchRequestPanel, Finance tüketicisi ve kalan bağımsız runtime kaynaklarını incele.",
+      "ready": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0.",
+      "missing": "17 kaynak farkı: IAM/ORG/Authority/T1 12, Runtime/Model/Memory 4, frontend lock 1; PR56 taslak.",
+      "next": "Signed dependency ve özgün PR46/G6A/Scheduler koşullarını çöz; uygun bağımsız kaynakları aktar.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
@@ -2118,10 +2145,11 @@
         "exact_archive_offline_projection_closure_20261129",
         "paired_read_guard_repair_20261129",
         "rev24_paired_read_canonical_transfer_20261129",
-        "rev25_historical_projection_canonical_transfer_20261129"
+        "rev25_historical_projection_canonical_transfer_20261129",
+        "rev26_ceo_finance_workitem_canonical_transfer_20261129"
       ],
       "previous_status": "DEVAM",
-      "delta": "PR57 ve PR58 MERGED; sırasıyla 5 ve 6 kaynak dosyası kanonik ürüne aktarıldı. Rev25 RESEARCH 10/10, projection/proxy 76/76 ve strict hedefli TS PASS (yerel, unpinned); 581/581 yerel payload doğrulandı. 593 aday kaynağından 571 eş, 10 farklı, 12 yalnız adayda; fark 28→22, Rev23'e göre 33→22. Kanonik kabul ve plan kriter delta 0.",
+      "delta": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0.",
       "plan_checklist": {
         "done": 4,
         "total": 6,
@@ -2195,16 +2223,17 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "KISMEN HAZIR",
-      "ready": "ResearchRequestPanel, gözleme bağlı sabit plan seçimi ve dört alanlı D0 komut sözleşmesi.",
-      "missing": "Yetkili proje, POST ve gerçek kayıt; gönderim devre dışı.",
-      "next": "Yetkili komut sözleşmesine bağla; kapılar açıkken etkinleştirme.",
-      "as_of": "2026-11-28",
+      "ready": "ResearchRequestPanel ve Dashboard PR59 ile kanonik; gözleme bağlı sabit plan seçimi ve 6/6 hedefli UI kontrolü.",
+      "missing": "Yetkili Project, gerçek POST ve request ID; tam UI build/browser.",
+      "next": "Mevcut paneli yetkili server-owned komut akışına bağla, HOLD kapısını koru.",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
-        "plan"
+        "plan",
+        "rev26_ceo_finance_workitem_canonical_transfer_20261129"
       ],
-      "previous_status": null,
-      "delta": "İlk tablo kaydı; ürün kabul değişikliği yok.",
+      "previous_status": "KISMEN HAZIR",
+      "delta": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0.",
       "plan_checklist": {
         "done": 2,
         "total": 5,
@@ -2252,7 +2281,13 @@
             "scope": "plan milestone only; not independent acceptance"
           }
         ]
-      }
+      },
+      "previous_plan_checklist": {
+        "done": 2,
+        "total": 5,
+        "percent": 40
+      },
+      "delta_pp": 0
     },
     {
       "plan_section": 5,
@@ -2668,19 +2703,20 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "HOLD",
-      "ready": "Önceki D0 WorkItem publication digest/readback aktarımı korunuyor; yeni adayda temel readback yanlış content digest'i reddediyor (15/15 yerel PASS). Gerçek yetkili POST/GET yok.",
-      "missing": "Yetkili HUMAN POST/GET, protected COMMIT ve fresh same-ID readback yok.",
-      "next": "Onaylı Project/WorkType/HUMAN otoritesiyle mevcut API ve T1 bağlantısı.",
+      "ready": "WorkItem yayın içerik digest'i kanonik readback guard'da zorunlu; 15/15 D0 özgün yöntem PASS. Mevcut demo API korunuyor.",
+      "missing": "Gerçek yetkili POST/GET, typed COMMIT ve request ID.",
+      "next": "A1 mapping ve IAM/T1 kapıları; onaysız POST/COMMIT yok.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
         "plan",
         "architecture_closure_review_20261128",
         "pr56_current_raw_and_workitem_carryforward_20261129",
-        "workitem_content_readback_integration_20261129"
+        "workitem_content_readback_integration_20261129",
+        "rev26_ceo_finance_workitem_canonical_transfer_20261129"
       ],
       "previous_status": "HOLD",
-      "delta": "D0 WorkItem yayın content digest ortak readback doğrulaması: 1 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 14/15 → 15/15 seçili yerel PASS; yeni hedefli 1/2 → 2/2. Tam plan/kabul kriteri kapanışı yok.",
+      "delta": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0.",
       "plan_checklist": {
         "done": 1,
         "total": 4,
@@ -2732,16 +2768,17 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "HOLD",
-      "ready": "ResearchRequestPanel geri okuma alanı ve plan seçimi mevcut; submit/read disabled.",
-      "missing": "Gerçek request ID ve reload/restart sonrası yetkili okuma.",
-      "next": "Protected COMMIT sonrası gerçek API geri okumasını bağla.",
-      "as_of": "2026-11-28",
+      "ready": "CEO plan seçimi ve kalıcı kayıt readback placeholder PR59 ile kanonik; gerçek gönderim ve kayıt okuma disabled.",
+      "missing": "Gerçek request ID, reload/restart, yetkili GET ve revoke kanıtı.",
+      "next": "Protected COMMIT sonrası gerçek readback bağlantısı.",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
-        "plan"
+        "plan",
+        "rev26_ceo_finance_workitem_canonical_transfer_20261129"
       ],
-      "previous_status": null,
-      "delta": "İlk tablo kaydı; ürün kabul değişikliği yok.",
+      "previous_status": "HOLD",
+      "delta": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0.",
       "plan_checklist": {
         "done": 1,
         "total": 4,
@@ -2779,7 +2816,13 @@
             "scope": "plan milestone only; not independent acceptance"
           }
         ]
-      }
+      },
+      "previous_plan_checklist": {
+        "done": 1,
+        "total": 4,
+        "percent": 25
+      },
+      "delta_pp": 0
     },
     {
       "plan_section": 13,
@@ -3171,9 +3214,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "KISMEN HAZIR",
-      "ready": "PR57 ile paired task-budget korumaları ve test kaynakları kanonik; FinanceStudio montajı adayda.",
-      "missing": "Finance UI kaynak aktarımı, gerçek bütçe/settlement ve bağımsız kabul açık.",
-      "next": "Mevcut FinanceStudio montajı ve exact tüketici doğrulaması; signed Authority/Scheduler ayrı.",
+      "ready": "PR57 paired task-budget guard ve PR59 FinanceStudio montajı kanonik; tarihsel örnek, gerçek maliyet değil.",
+      "missing": "Gerçek admission rezervasyonu/settlement, full browser ve bağımsız kabul.",
+      "next": "Signed Authority/Scheduler ile gerçek bütçe zinciri; W8 doğrulaması ayrı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
@@ -3183,10 +3226,11 @@
         "finance_positive_d0_and_candidate_transfer_20261128",
         "paired_read_guard_repair_20261129",
         "rev24_paired_read_canonical_transfer_20261129",
-        "rev25_historical_projection_canonical_transfer_20261129"
+        "rev25_historical_projection_canonical_transfer_20261129",
+        "rev26_ceo_finance_workitem_canonical_transfer_20261129"
       ],
       "previous_status": "KISMEN HAZIR",
-      "delta": "PR57 ve PR58 MERGED; sırasıyla 5 ve 6 kaynak dosyası kanonik ürüne aktarıldı. Rev25 RESEARCH 10/10, projection/proxy 76/76 ve strict hedefli TS PASS (yerel, unpinned); 581/581 yerel payload doğrulandı. 593 aday kaynağından 571 eş, 10 farklı, 12 yalnız adayda; fark 28→22, Rev23'e göre 33→22. Kanonik kabul ve plan kriter delta 0.",
+      "delta": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0.",
       "plan_checklist": {
         "done": 1,
         "total": 3,
@@ -3404,18 +3448,19 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "KISMEN HAZIR",
-      "ready": "Dashboard, mevcut source summary ve RESEARCH paneli; plan/ORG shared read. Ortak exact UTF-8 JSON MIME koruması readProjection ile bağlandı; seçili 15/15 PASS. Rev22 ortak proxy tüketici ve MIME/timer 52/52 yerel PASS.",
-      "missing": "Gerçek görev, sonuç, maliyet, QA/IV ve yetkili durum.",
-      "next": "Gerçek yetkili projection ayrı; kalan UI tüketici ve build incelemesi.",
+      "ready": "Dashboard RESEARCH paneli ve mevcut plan/ORG read kaynakları kanonik; 6/6 TSX/mock doğrulaması.",
+      "missing": "Gerçek görev/agent/QA/IV/maliyet ve tam build/browser.",
+      "next": "Yetkili backend zinciri ve gerçek projection.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
         "plan",
         "projection_mime_integration_20261129",
-        "exact_archive_offline_projection_closure_20261129"
+        "exact_archive_offline_projection_closure_20261129",
+        "rev26_ceo_finance_workitem_canonical_transfer_20261129"
       ],
       "previous_status": "KISMEN HAZIR",
-      "delta": "Exact iki ZIP ve bütün ham manifest SHA-256 PASS (579/579, 593/593); özgün offline preflight çalıştırıldı, önceki 4 çakışma teyit edildi. Projection mevcut testleri 52/52 yerel PASS; ürün kaynak farkı 31→31, yeni kod/kanonik aktarım/plan-kabul delta 0.",
+      "delta": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0.",
       "plan_checklist": {
         "done": 1,
         "total": 3,
@@ -3638,9 +3683,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "PR57 ve PR58 MERGED; sırasıyla 5 ve 6 kaynak dosyası kanonik ürüne aktarıldı. Rev25 RESEARCH 10/10, projection/proxy 76/76 ve strict hedefli TS PASS (yerel, unpinned); 581/581 yerel payload doğrulandı. 593 aday kaynağından 571 eş, 10 farklı, 12 yalnız adayda; fark 28→22, Rev23'e göre 33→22. Kanonik kabul ve plan kriter delta 0.",
-      "missing": "G6A 2, PR46 12, Scheduler SQL 6, R9 9; C50/R9, tam W8/Chromium/IV HOLD.",
-      "next": "Onaylı imzalı ortam ve kalan zorunlu etkilenen akışlar.",
+      "ready": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0.",
+      "missing": "G6A 2, PR46 12, Scheduler SQL 6, R9 9; C50/R9, W8/Chromium/IV HOLD.",
+      "next": "Onaylı signed ortam ve kalan özgün etkilenen akışlar.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -3662,10 +3707,11 @@
         "exact_archive_offline_projection_closure_20261129",
         "paired_read_guard_repair_20261129",
         "rev24_paired_read_canonical_transfer_20261129",
-        "rev25_historical_projection_canonical_transfer_20261129"
+        "rev25_historical_projection_canonical_transfer_20261129",
+        "rev26_ceo_finance_workitem_canonical_transfer_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "PR57 ve PR58 MERGED; sırasıyla 5 ve 6 kaynak dosyası kanonik ürüne aktarıldı. Rev25 RESEARCH 10/10, projection/proxy 76/76 ve strict hedefli TS PASS (yerel, unpinned); 581/581 yerel payload doğrulandı. 593 aday kaynağından 571 eş, 10 farklı, 12 yalnız adayda; fark 28→22, Rev23'e göre 33→22. Kanonik kabul ve plan kriter delta 0.",
+      "delta": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0.",
       "plan_checklist": {
         "done": 3,
         "total": 4,
@@ -4349,9 +4395,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "PR57 ve PR58 MERGED; sırasıyla 5 ve 6 kaynak dosyası kanonik ürüne aktarıldı. Rev25 RESEARCH 10/10, projection/proxy 76/76 ve strict hedefli TS PASS (yerel, unpinned); 581/581 yerel payload doğrulandı. 593 aday kaynağından 571 eş, 10 farklı, 12 yalnız adayda; fark 28→22, Rev23'e göre 33→22. Kanonik kabul ve plan kriter delta 0.",
+      "ready": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0.",
       "missing": "C50 pin 0/2, kurulum 0/1; G6A 2, PR46 12, Scheduler SQL 6; PR56 taslak.",
-      "next": "CEO/Finance UI tüketicileri ve bağımsız runtime; signed zincir ayrı.",
+      "next": "IAM/ORG/T1 ve Runtime/Memory signed review; frontend lock dependency/license review ayrı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4376,10 +4422,11 @@
         "exact_archive_offline_projection_closure_20261129",
         "paired_read_guard_repair_20261129",
         "rev24_paired_read_canonical_transfer_20261129",
-        "rev25_historical_projection_canonical_transfer_20261129"
+        "rev25_historical_projection_canonical_transfer_20261129",
+        "rev26_ceo_finance_workitem_canonical_transfer_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "PR57 ve PR58 MERGED; sırasıyla 5 ve 6 kaynak dosyası kanonik ürüne aktarıldı. Rev25 RESEARCH 10/10, projection/proxy 76/76 ve strict hedefli TS PASS (yerel, unpinned); 581/581 yerel payload doğrulandı. 593 aday kaynağından 571 eş, 10 farklı, 12 yalnız adayda; fark 28→22, Rev23'e göre 33→22. Kanonik kabul ve plan kriter delta 0.",
+      "delta": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0.",
       "plan_checklist": {
         "done": 2,
         "total": 3,
@@ -4485,9 +4532,9 @@
       ],
       "development_percent": null,
       "status": "DEVAM",
-      "ready": "PR57 ve PR58 MERGED; sırasıyla 5 ve 6 kaynak dosyası kanonik ürüne aktarıldı. Rev25 RESEARCH 10/10, projection/proxy 76/76 ve strict hedefli TS PASS (yerel, unpinned); 581/581 yerel payload doğrulandı. 593 aday kaynağından 571 eş, 10 farklı, 12 yalnız adayda; fark 28→22, Rev23'e göre 33→22. Kanonik kabul ve plan kriter delta 0.",
-      "missing": "22 kaynak farkı; PR56 taslak, IAM/T1 ve imzalı testler açık.",
-      "next": "CEO ResearchRequestPanel, Finance tüketicisi ve kalan bağımsız runtime kaynaklarını incele.",
+      "ready": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0.",
+      "missing": "17 kaynak farkı: IAM/ORG/Authority/T1 12, Runtime/Model/Memory 4, frontend lock 1; PR56 taslak.",
+      "next": "Signed dependency ve özgün PR46/G6A/Scheduler koşullarını çöz; uygun bağımsız kaynakları aktar.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4509,7 +4556,8 @@
         "exact_archive_offline_projection_closure_20261129",
         "paired_read_guard_repair_20261129",
         "rev24_paired_read_canonical_transfer_20261129",
-        "rev25_historical_projection_canonical_transfer_20261129"
+        "rev25_historical_projection_canonical_transfer_20261129",
+        "rev26_ceo_finance_workitem_canonical_transfer_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -4532,7 +4580,7 @@
         "percent": 66.7
       },
       "delta_pp": 0,
-      "delta": "PR57 ve PR58 MERGED; sırasıyla 5 ve 6 kaynak dosyası kanonik ürüne aktarıldı. Rev25 RESEARCH 10/10, projection/proxy 76/76 ve strict hedefli TS PASS (yerel, unpinned); 581/581 yerel payload doğrulandı. 593 aday kaynağından 571 eş, 10 farklı, 12 yalnız adayda; fark 28→22, Rev23'e göre 33→22. Kanonik kabul ve plan kriter delta 0."
+      "delta": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0."
     },
     {
       "operational_number": 2,
@@ -4783,9 +4831,9 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "D0 readback content guard birleşik adayda 15/15 PASS; gerçek PG çalıştırılmadı; önceki A1 provenance kontrolü korunuyor.",
-      "missing": "Tenant-wide dedup, gerçek protected COMMIT, same-ID readback/RLS yok.",
-      "next": "A1 fiziksel sözleşme; bağımsız otorite ve son Authority bağlantısı.",
+      "ready": "WorkItem yayın içerik digest'i kanonik readback guard'da zorunlu; 15/15 D0 özgün yöntem PASS. Mevcut demo API korunuyor.",
+      "missing": "Gerçek yetkili POST/GET, typed COMMIT ve request ID.",
+      "next": "A1 mapping ve IAM/T1 kapıları; onaysız POST/COMMIT yok.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4795,7 +4843,8 @@
         "r6_strict_route_transfer_20261128",
         "r8_org_transfer_20261128",
         "pr56_current_raw_and_workitem_carryforward_20261129",
-        "workitem_content_readback_integration_20261129"
+        "workitem_content_readback_integration_20261129",
+        "rev26_ceo_finance_workitem_canonical_transfer_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -4830,7 +4879,7 @@
         "percent": 27.8
       },
       "delta_pp": 0,
-      "delta": "D0 WorkItem yayın content digest ortak readback doğrulaması: 1 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 14/15 → 15/15 seçili yerel PASS; yeni hedefli 1/2 → 2/2. Tam plan/kabul kriteri kapanışı yok."
+      "delta": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0."
     },
     {
       "operational_number": 8,
@@ -4844,9 +4893,9 @@
       ],
       "development_percent": null,
       "status": "KISMEN HAZIR",
-      "ready": "PR58 ortak D0 projection transport kanonik; RESEARCH historical read 10/10 ve proxy/reader 76/76 PASS. ResearchRequestPanel ve FinanceStudio montajı adayda.",
-      "missing": "Gerçek CEO komutu, UI tüketici aktarımı, full build/browser ve bağımsız kabul açık.",
-      "next": "ResearchRequestPanel ve FinanceStudio kontrollü aktarım incelemesi.",
+      "ready": "CEO RESEARCH paneli ve FinanceStudio montajı PR59 ile kanonik; WorkItem 15/15 ve UI 6/6 D0 kontrolleri.",
+      "missing": "Gerçek CEO komutu/Project/request ID, imzalı T1 ve full build/browser.",
+      "next": "Mevcut panel ile server-owned yetkili komut zincirini bağla; gerçek COMMIT kapısı açık.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4858,7 +4907,8 @@
         "workitem_content_readback_integration_20261129",
         "exact_archive_offline_projection_closure_20261129",
         "rev24_paired_read_canonical_transfer_20261129",
-        "rev25_historical_projection_canonical_transfer_20261129"
+        "rev25_historical_projection_canonical_transfer_20261129",
+        "rev26_ceo_finance_workitem_canonical_transfer_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -4891,7 +4941,7 @@
         "percent": 31.3
       },
       "delta_pp": 0,
-      "delta": "PR57 ve PR58 MERGED; sırasıyla 5 ve 6 kaynak dosyası kanonik ürüne aktarıldı. Rev25 RESEARCH 10/10, projection/proxy 76/76 ve strict hedefli TS PASS (yerel, unpinned); 581/581 yerel payload doğrulandı. 593 aday kaynağından 571 eş, 10 farklı, 12 yalnız adayda; fark 28→22, Rev23'e göre 33→22. Kanonik kabul ve plan kriter delta 0."
+      "delta": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0."
     },
     {
       "operational_number": 9,
@@ -4953,16 +5003,17 @@
       ],
       "development_percent": null,
       "status": "DEVAM",
-      "ready": "PR57 ile paired task-budget guard kanonik; runtime/model/memory kalan aday kaynakları korunuyor.",
-      "missing": "Signed runtime/IAM/T1, bağımlılık ve gerçek yürütme açık.",
-      "next": "Kalan bağımsız runtime/model/memory kaynaklarını incele.",
+      "ready": "PR57 paired guard ve PR59 FinanceStudio kanonik; kalan 4 Runtime/Model/Memory kaynak adayı korunuyor.",
+      "missing": "Signed recovered-memory, gerçek bütçe/settlement, dependency ve yürütme.",
+      "next": "MI07/08 exact bağımlılık ve signed recovery incelemesi; C50/R9 ayrı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
         "review",
         "paired_read_guard_repair_20261129",
         "rev24_paired_read_canonical_transfer_20261129",
-        "rev25_historical_projection_canonical_transfer_20261129"
+        "rev25_historical_projection_canonical_transfer_20261129",
+        "rev26_ceo_finance_workitem_canonical_transfer_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -4998,7 +5049,7 @@
         "percent": 36.8
       },
       "delta_pp": 0,
-      "delta": "PR57 ve PR58 MERGED; sırasıyla 5 ve 6 kaynak dosyası kanonik ürüne aktarıldı. Rev25 RESEARCH 10/10, projection/proxy 76/76 ve strict hedefli TS PASS (yerel, unpinned); 581/581 yerel payload doğrulandı. 593 aday kaynağından 571 eş, 10 farklı, 12 yalnız adayda; fark 28→22, Rev23'e göre 33→22. Kanonik kabul ve plan kriter delta 0."
+      "delta": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0."
     },
     {
       "operational_number": 11,
@@ -5014,9 +5065,9 @@
       ],
       "development_percent": null,
       "status": "KISMEN HAZIR",
-      "ready": "PR58 ile tarihsel RESEARCH result read ve ortak D0 projection taşıması kanonik; 10/10 ve 76/76 yerel PASS.",
-      "missing": "Gerçek WorkItem olayları, QA/IV, gerçek Office projection ve full browser açık.",
-      "next": "Yetkili sonuç zinciri ve kalan UI tüketici aktarımı.",
+      "ready": "PR58 historical result/projection ve PR59 CEO/Finance kaynakları kanonik; WorkItem 15/15 D0 PASS.",
+      "missing": "Gerçek WorkItem olayları, QA/IV, gerçek Office projection ve full browser.",
+      "next": "Yetkili sonuç zinciri ve gerçek projection bağlantısı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -5024,7 +5075,8 @@
         "projection_mime_integration_20261129",
         "exact_archive_offline_projection_closure_20261129",
         "rev24_paired_read_canonical_transfer_20261129",
-        "rev25_historical_projection_canonical_transfer_20261129"
+        "rev25_historical_projection_canonical_transfer_20261129",
+        "rev26_ceo_finance_workitem_canonical_transfer_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -5063,7 +5115,7 @@
         "percent": 31.8
       },
       "delta_pp": 0,
-      "delta": "PR57 ve PR58 MERGED; sırasıyla 5 ve 6 kaynak dosyası kanonik ürüne aktarıldı. Rev25 RESEARCH 10/10, projection/proxy 76/76 ve strict hedefli TS PASS (yerel, unpinned); 581/581 yerel payload doğrulandı. 593 aday kaynağından 571 eş, 10 farklı, 12 yalnız adayda; fark 28→22, Rev23'e göre 33→22. Kanonik kabul ve plan kriter delta 0."
+      "delta": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0."
     },
     {
       "operational_number": 12,
@@ -5080,9 +5132,9 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "PR57 ve PR58 MERGED; sırasıyla 5 ve 6 kaynak dosyası kanonik ürüne aktarıldı. Rev25 RESEARCH 10/10, projection/proxy 76/76 ve strict hedefli TS PASS (yerel, unpinned); 581/581 yerel payload doğrulandı. 593 aday kaynağından 571 eş, 10 farklı, 12 yalnız adayda; fark 28→22, Rev23'e göre 33→22. Kanonik kabul ve plan kriter delta 0.",
-      "missing": "G6A 2, PR46 12, Scheduler SQL 6, R9 9; C50/R9, tam W8/Chromium/IV HOLD.",
-      "next": "Onaylı imzalı ortam ve kalan zorunlu etkilenen akışlar.",
+      "ready": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0.",
+      "missing": "G6A 2, PR46 12, Scheduler SQL 6, R9 9; C50/R9, W8/Chromium/IV HOLD.",
+      "next": "Onaylı signed ortam ve kalan özgün etkilenen akışlar.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -5109,7 +5161,8 @@
         "exact_archive_offline_projection_closure_20261129",
         "paired_read_guard_repair_20261129",
         "rev24_paired_read_canonical_transfer_20261129",
-        "rev25_historical_projection_canonical_transfer_20261129"
+        "rev25_historical_projection_canonical_transfer_20261129",
+        "rev26_ceo_finance_workitem_canonical_transfer_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -5169,7 +5222,7 @@
         "percent": 20.9
       },
       "delta_pp": 0,
-      "delta": "PR57 ve PR58 MERGED; sırasıyla 5 ve 6 kaynak dosyası kanonik ürüne aktarıldı. Rev25 RESEARCH 10/10, projection/proxy 76/76 ve strict hedefli TS PASS (yerel, unpinned); 581/581 yerel payload doğrulandı. 593 aday kaynağından 571 eş, 10 farklı, 12 yalnız adayda; fark 28→22, Rev23'e göre 33→22. Kanonik kabul ve plan kriter delta 0."
+      "delta": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0."
     }
   ],
   "maintenance": {
@@ -5663,6 +5716,34 @@
       "evidence_ref": "rev25_historical_projection_canonical_transfer_20261129",
       "closed_criteria": [],
       "acceptance_delta_pp": 0
+    },
+    {
+      "revision": 26,
+      "date": "2026-11-29",
+      "candidate": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c",
+      "changed_sections": [
+        1,
+        3,
+        4,
+        11,
+        12,
+        20,
+        24,
+        28,
+        39
+      ],
+      "changed_operational": [
+        1,
+        7,
+        8,
+        10,
+        11,
+        12
+      ],
+      "reason": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0.",
+      "evidence_ref": "rev26_ceo_finance_workitem_canonical_transfer_20261129",
+      "closed_criteria": [],
+      "acceptance_delta_pp": 0
     }
   ],
   "active_subtask_progress": {
@@ -5845,12 +5926,12 @@
         "status": "PASS_REPORTED_COMMENT_VERIFIED",
         "evidence_ref": "finance_positive_d0_and_candidate_transfer_20261128"
       },
-      "latest_evidence_ref": "finance_positive_d0_and_candidate_transfer_20261128",
+      "latest_evidence_ref": "rev26_ceo_finance_workitem_canonical_transfer_20261129",
       "canonical_transfer": {
         "previous": 0,
-        "current": 0,
+        "current": 1,
         "total": 1,
-        "status": "HOLD_PR56"
+        "status": "PASS_PR59_SOURCE_ONLY"
       }
     },
     "memory_checkpoint": {
@@ -5917,14 +5998,14 @@
       "evidence_ref": "paired_read_guard_repair_20261129"
     },
     "current_readback": {
-      "canonical": "50c1efdaf9536ef5a107da2bd21e29996ef5d4f9",
-      "candidate": "662bbab6903205abc61efa33593202c00b18969a",
-      "canonical_entries": 581,
+      "canonical": "9dafc274633a611f931660ef25fd0692f5f9aac4",
+      "candidate": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c",
+      "canonical_entries": 582,
       "candidate_entries": 593,
-      "exact_same": 571,
-      "missing": 12,
-      "changed": 10,
-      "evidence_ref": "rev25_historical_projection_canonical_transfer_20261129"
+      "exact_same": 576,
+      "missing": 11,
+      "changed": 6,
+      "evidence_ref": "rev26_ceo_finance_workitem_canonical_transfer_20261129"
     },
     "workitem_content_readback": {
       "source_transfer": {
@@ -5950,21 +6031,21 @@
         "verified": 20,
         "total": 20
       },
-      "canonical_transfer": "HOLD",
-      "evidence_ref": "workitem_content_readback_integration_20261129"
+      "canonical_transfer": "PASS_PR59",
+      "evidence_ref": "rev26_ceo_finance_workitem_canonical_transfer_20261129"
     },
     "canonical_ancestry": {
       "previous_behind": 0,
       "current_behind": 0,
-      "previous_ahead": 30,
-      "current_ahead": 31,
+      "previous_ahead": 31,
+      "current_ahead": 32,
       "divergent_paths_reviewed": 4,
       "divergent_paths_total": 4,
-      "source_differences_before": 28,
-      "source_differences_after": 22,
+      "source_differences_before": 22,
+      "source_differences_after": 17,
       "source_groups": 9,
-      "canonical_transfer": "PARTIAL_PR57_PR58_MERGED",
-      "evidence_ref": "rev25_historical_projection_canonical_transfer_20261129"
+      "canonical_transfer": "PARTIAL_PR57_PR58_PR59_MERGED",
+      "evidence_ref": "rev26_ceo_finance_workitem_canonical_transfer_20261129"
     },
     "projection_proxy_affected_validation": {
       "previous_fresh_archive_affected_tests": "NOT_RUN",
@@ -6002,6 +6083,22 @@
         "missing": 12,
         "changed": 10,
         "evidence_ref": "rev25_historical_projection_canonical_transfer_20261129"
+      }
+    },
+    "rev26_transfer": {
+      "source_files": 5,
+      "workitem": "15/15",
+      "ui": "6/6 TSX/mock",
+      "canonical": "MERGED",
+      "readback": {
+        "canonical": "9dafc274633a611f931660ef25fd0692f5f9aac4",
+        "candidate": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c",
+        "canonical_entries": 582,
+        "candidate_entries": 593,
+        "exact_same": 576,
+        "missing": 11,
+        "changed": 6,
+        "evidence_ref": "rev26_ceo_finance_workitem_canonical_transfer_20261129"
       }
     }
   }
