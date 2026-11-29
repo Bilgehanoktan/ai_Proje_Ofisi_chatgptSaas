@@ -1613,5 +1613,119 @@
     "acceptance_delta_pp": 0,
     "plan_criterion_delta": 0,
     "rollback": "Normal revert of this commit; restore prior manifest and source; preserve original quarantine patch/evidence."
+  },
+  "research_first_projection_mime_20261129": {
+    "status": "ISOLATED_D0_SOURCE_INTEGRATION_SCOPED_15_PASS",
+    "parent": "42f16c0c8797772d38117c114de30e0f87cd4358",
+    "canonical": "f206374dd2cf463a4cea87aea9158f1647362a31",
+    "governance": "eed301220028880f01ec0dc4f26f0abe9e057cd6",
+    "previous_manifest": "c4e5ebc44a97b746d9ab92e6c13a02ffa51ca2c0",
+    "owner": "H01 delegated central writer / MI05-06, existing MI01/QA transport",
+    "scope": "Share existing exact MIME predicate between local-only proxy and browser D0 readProjection; no authority or new API. No semantic change to proxy predicate; browser rejects malformed/unsupported parameters before parsing, clears stale display.",
+    "changes": [
+      {
+        "path": "ai-company-os-frontend/features/mvp/readBoundedD0Json.ts",
+        "previous_blob": "4b740d7a012d6daa17a8e1b2fc168ab0c26ce54c",
+        "blob": "31610d326ea0b9c9c02308a7250cc443ebb668da",
+        "bytes": 2581,
+        "sha256": "33cfad2eb22f465a998a72bf4686ca5b20071dc39d8353ba4fbc82b629484029"
+      },
+      {
+        "path": "ai-company-os-frontend/features/data/projectionRead.ts",
+        "previous_blob": "58e1085b1804c8b83f17f0e8c836feee84706164",
+        "blob": "27630c21d6d5985663f9eca935639b02d6d4dbe2",
+        "bytes": 4224,
+        "sha256": "032559533022203b43fbd7c511f8bfea63571b4eb0c4c5411ab743aab820fb5e"
+      },
+      {
+        "path": "ai-company-os-frontend/tests/projection-read.test.cjs",
+        "previous_blob": "226e0e9721677235184547b8d79e91b2e6c541fb",
+        "blob": "70e8858965467a26d809430e2f0be1d178a8c6cd",
+        "bytes": 4998,
+        "sha256": "c380175b9b4e253dd169d5d92a7b2f2816617e227129cfce43a8901624a4dcc3"
+      }
+    ],
+    "architecture": {
+      "master": "v11.6.135-rc1",
+      "sha256": "01e2258cb71a97f60a7a48aaef8a3282c905c32443cf3bd5d61a78ee5b93d0f9",
+      "bytes": 12011382,
+      "lines": 119818,
+      "read_ranges": [
+        "58434-58438",
+        "105060-105085",
+        "116785-116800"
+      ],
+      "current_addendum": "f910a6b08cda7f403235e714b19bdcc4198b48f7",
+      "normative_change": false
+    },
+    "ownership": {
+      "open_pr_count": 45,
+      "checked_relevant_prs": [
+        22,
+        23,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        39,
+        40,
+        42,
+        43,
+        45,
+        47,
+        48,
+        49,
+        50,
+        51,
+        53,
+        54,
+        55,
+        56
+      ],
+      "historical_overlap": [
+        26,
+        29,
+        31,
+        48,
+        49,
+        51
+      ],
+      "disposition": "Retain current candidate preimages, use additive exact current proxy predicate; no old branch overwrite; uncommitted work invisible; full all-PR scan exceeded tool budget."
+    },
+    "tests": {
+      "environment": "Linux Node 22.16.0 / existing global TypeScript 5.8.3; no installs, no actual network; not locked W8 toolchain",
+      "preimages_verified": 4,
+      "org_projection_blob": "cb824d03aa76b45aae3f7f11237f4f6fa82fd96f",
+      "compile": "tsc --target es2022 --module commonjs --strict --outDir compiled features/data/projectionRead.ts features/mvp/readBoundedD0Json.ts features/organization/organizationProjection.ts; PASS",
+      "before": {
+        "targeted": 3,
+        "pass": 1,
+        "fail": 2,
+        "exit": 1,
+        "local_log_sha256": "4d5f22506afc8c631671359362d88037b81ba458cda97ef2992fa8c4d27e9225",
+        "classification": "local log hash; raw baseline not committed"
+      },
+      "after": {
+        "original": 12,
+        "new": 3,
+        "pass": 15,
+        "fail": 0,
+        "exit": 0,
+        "command": "node --test-force-exit tests/projection-read.test.cjs /tmp/aios-r19/compiled/data/projectionRead.js",
+        "log": "tests/evidence/H01_RESEARCH_FIRST_PROJECTION_MIME_20261129.log",
+        "log_blob": "dd59b2b6555d6ad412138922195f2b53901e71ca",
+        "log_sha256": "c0bfd3e646ef1e530c2bf7bab6b6ea0b712aff725796d4088b8698f586bbbfb6"
+      },
+      "limitations": "No full build, browser, full proxy suite or React mock harness; existing R3 presentation test has static missing mock of already-imported helper, not executed."
+    },
+    "api_changes": [],
+    "db_changes": [],
+    "event_changes": [],
+    "dependency_changes": [],
+    "acceptance_delta_pp": 0,
+    "rollback": "Normal revert of isolated source+manifest+record commit; previous source and evidence retained.",
+    "next": "Existing C50/R9 signed closure, G6A 2/PR46 12/Scheduler SQL 6 remain HOLD; full UI build and Chromium separate."
   }
 }
