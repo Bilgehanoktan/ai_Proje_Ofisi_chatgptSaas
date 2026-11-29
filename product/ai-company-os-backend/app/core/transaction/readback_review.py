@@ -186,6 +186,11 @@ def inspect_workitem_readback(draft: WorkItemRequestDraft,
         return ReadbackReview('WORKITEM_READBACK_REFERENCE_HOLD')
     if expected.draft != draft or observed != expected:
         return ReadbackReview('WORKITEM_READBACK_PIN_MISMATCH_HOLD')
+    # A publication-bound draft must carry the same content pin through every
+    # readback entry point, even when all six caller observations agree.
+    if (draft.worktype_content_digest is not None
+            and expected.worktype_digest != draft.worktype_content_digest):
+        return ReadbackReview('WORKITEM_PUBLICATION_DIGEST_MISMATCH_HOLD')
     if type(rows) is not tuple or len(rows) > len(BASE_ROLES):
         return ReadbackReview('WORKITEM_ROLE_SET_HOLD')
     seen, record_ids, event_refs = set(), set(), {}
