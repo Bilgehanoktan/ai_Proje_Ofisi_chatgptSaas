@@ -18017,10 +18017,10 @@
     "checklist_revision": 2,
     "checklist_status": "PROVISIONAL_REPORTING_METRIC",
     "checklist_rule": "Numeric completed/total plan milestone percentages; distinct from official weighted development and acceptance; no rollup averaging.",
-    "latest_table_revision": 17,
+    "latest_table_revision": 18,
     "latest_candidate": "42f16c0c8797772d38117c114de30e0f87cd4358",
     "latest_delta_pp": 0,
-    "latest_delivery": "Güncel iki ağaç ve manifest doğrulandı; önceki Codex WorkItem aktarımı kaynak düzeyinde doğrulandı. 4 eski pin güncel baytla yenilendi, 6 yeni ayrı ham SHA-256 PASS; 42/593 → 48/593. Yeni ürün kodu/test/kabul yok.",
+    "latest_delivery": "İki tam ZIP CRC, kök/product Git tree ve tüm manifest ham SHA-256 PASS; aday 48/593 → 593/593, ortak 579/579. P01.04, P03.06, P28.03 kapandı; ürün kabulü ve kaynak aktarımı değişmedi.",
     "architecture_read_required": "H01 2026-11-28: every development/table update reads actual full Design Master relevant sections and applicable current addenda, exact source hash/lines, not index only; missing scope HOLD.",
     "active_subtask_progress": {
       "scope": "Existing three-file quarantine patch and four original suites only; no plan milestone closure or weighted development. Additional required PR46 signed flow separate.",
@@ -18059,7 +18059,7 @@
         "code_modified": 1,
         "original_test_added": 0,
         "manifest_entries": 593,
-        "full_raw": "PARTIAL_48_OF_593_MIXED_REPORTED_AND_ACTUAL; FULL_ARCHIVE_NOT_VERIFIED",
+        "full_raw": "PASS_593_OF_593_DIRECT_FULL_ARCHIVE_AND_GIT_TREE",
         "changed_raw_sha256": {
           "previous": 31,
           "current": 32,
@@ -18147,23 +18147,17 @@
         "evidence_ref": "r9_api20_static_import_review_20261128"
       },
       "full_source_raw_coverage": {
-        "previous": 42,
-        "current": 48,
+        "previous": 48,
+        "current": 593,
         "total": 593,
-        "previous_percent": 7.1,
-        "current_percent": 8.1,
-        "delta_pp": 1,
-        "remaining": 545,
-        "previous_reported_changed": 27,
-        "new_actual_unchanged": 16,
-        "unchanged_total": 561,
-        "unchanged_remaining": 545,
-        "new_actual_changed": 5,
-        "refreshed_reported_paths": 4,
-        "direct_total": 21,
-        "reported_total": 27,
-        "classification": "27 unchanged prior reported payloads + 10 prior directly verified unchanged + 1 Finance direct + 4 refreshed WorkItem direct (replace stale reported pins) + 6 newly verified unchanged = 48 distinct current payloads. No full archive or new acceptance.",
-        "evidence_ref": "pr56_current_raw_and_workitem_carryforward_20261129"
+        "previous_percent": 8.1,
+        "current_percent": 100,
+        "delta_pp": 91.9,
+        "remaining": 0,
+        "direct_total": 593,
+        "reported_total": 0,
+        "classification": "All candidate payloads directly verified; 545 newly covered, 48 prior covered reverified within full archive; no double count.",
+        "evidence_ref": "full_exact_archive_integrity_20261129"
       },
       "finance_task_budget_mount": {
         "source_patch": {
@@ -18231,10 +18225,16 @@
         "refreshed_raw": "4/4 both",
         "source_transfer_this_round": 0,
         "classification": "PRIOR_CODEX_TRANSFER_VERIFIED_NOT_NEW"
+      },
+      "full_archive_verification": {
+        "status": "PASS",
+        "candidate": "42f16c0c8797772d38117c114de30e0f87cd4358",
+        "canonical": "f206374dd2cf463a4cea87aea9158f1647362a31",
+        "reference": "full_exact_archive_integrity_20261129"
       }
     },
     "latest_dependency_evidence_ref": "r9_api20_static_import_review_20261128",
-    "latest_source_integrity_evidence_ref": "pr56_current_raw_and_workitem_carryforward_20261129",
+    "latest_source_integrity_evidence_ref": "full_exact_archive_integrity_20261129",
     "latest_finance_evidence_ref": "finance_positive_d0_and_candidate_transfer_20261128",
     "current_readback": {
       "canonical": "f206374dd2cf463a4cea87aea9158f1647362a31",
