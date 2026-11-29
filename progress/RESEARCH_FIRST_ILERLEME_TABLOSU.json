@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 30,
+  "revision": 31,
   "updated": "2026-11-29",
   "purpose": "Existing plan progress presentation; no new normative architecture, acceptance, criteria, authority or task IDs.",
   "source_format": "H01 uploaded sample: Alan / Tahmini gelişim / Durum / Hazır olan / Eksik olan / Sıradaki iş. Format only; no other project evidence or estimated percentages imported.",
@@ -10,7 +10,7 @@
     "blob": "2fc0596270b585feaf91cc731102ae84d43c6d89"
   },
   "observed": {
-    "governance": "a88994b39037706e710e1d40393cec1880555cd4",
+    "governance": "d03c616509e60a07b3bd9c0b1dfd81c38c82debf",
     "product_dev": "9dafc274633a611f931660ef25fd0692f5f9aac4",
     "candidate_branch": "integration/h01-r6-research-unified-20261127",
     "candidate": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c",
@@ -2377,6 +2377,126 @@
       "acceptance_delta_pp": 0,
       "product_source_changes": 0,
       "rollback": "ordinary revert governance-only commit"
+    },
+    "rev31_raw_inventory_reconciliation_native_risk_20261129": {
+      "date": "2026-11-29",
+      "classification": "RAW_H01_REPORT_CROSS_RECONCILIATION_AND_TARGETED_NATIVE_ADVISORY_REVIEW_NOT_INDEPENDENT_ACCEPTANCE",
+      "canonical": "9dafc274633a611f931660ef25fd0692f5f9aac4",
+      "candidate": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c",
+      "raw_reports": [
+        {
+          "file": "REV30_SUPPLIER_AUDIT.json",
+          "sha256": "5f121f35879c9ea1afe4322f013f21a999c6e6683879ddad7df7fbd8dd1c202b",
+          "bytes": 623692
+        },
+        {
+          "file": "REV30B_SUPPLIER_AUDIT.json",
+          "sha256": "0e9694f0685283c7fc19148a1ab626bad7e8ed4a81254807c6004a6938564327",
+          "bytes": 630709
+        }
+      ],
+      "raw_storage": "Original user conversation uploads retained; only verified digests and derived facts recorded here, raw originals not copied into GitHub.",
+      "acquisition": {
+        "sha256": "8324c451f4a148c74a62376a66ba06073cd084341a1fcdff6f30ddcc74191f3b",
+        "reconstructed_encoding": "UTF-8 JSON indent=2 CRLF final newline",
+        "matching_embedded_reports": true,
+        "source_ids_match": 2,
+        "npm_total_bytes": 525695240
+      },
+      "lock": {
+        "sha256": "036fd649daf67874646018c12de91b6e27bb38acc3a0aef2989f7b67aad06c88",
+        "git_blob": "4cd33f437df85d7e74c7946a0999f76adf2e31fe",
+        "git_blob_readback": "PASS",
+        "record_matches": 61,
+        "record_total": 61,
+        "prior_rows_equal": 58,
+        "targeted_rows": 3,
+        "package_tarball_bytes_reopened_in_chat": false
+      },
+      "inventory": {
+        "native_files": 41,
+        "native_packages": 33,
+        "native_extensions": {
+          "node": 21,
+          "so": 8,
+          "dll": 6,
+          "wasm": 4,
+          "dylib": 2
+        },
+        "notice_records": 157,
+        "notice_text_sha256_matches": 157,
+        "unique_notice_hashes": 99,
+        "version_manifests": 14,
+        "unique_component_version_pairs": 30,
+        "packages_without_separate_notice": 20,
+        "license_metadata_mismatch": 0,
+        "license_histogram": {
+          "MIT": 26,
+          "Apache-2.0": 16,
+          "LGPL-3.0-or-later": 10,
+          "Apache-2.0 AND LGPL-3.0-or-later": 3,
+          "ISC": 2,
+          "Apache-2.0 AND LGPL-3.0-or-later AND MIT": 1,
+          "CC-BY-4.0": 1,
+          "BSD-3-Clause": 1,
+          "0BSD": 1
+        },
+        "limit": "Notice metadata and embedded texts; no binary linking analysis, no full legal disposition."
+      },
+      "toolchain": {
+        "python": "3.14.3",
+        "git": true,
+        "node": true,
+        "npm": true,
+        "rustc": false,
+        "cargo": false,
+        "cl": false,
+        "nmake": false,
+        "perl": false,
+        "openssl": false,
+        "meaning": "PATH availability only, not definitive installation status"
+      },
+      "native_risk": {
+        "current": {
+          "sharp": "0.35.5",
+          "sharp_libvips": "1.3.4",
+          "vips": "8.18.7",
+          "expat": "2.8.5",
+          "archive": "3.8.9"
+        },
+        "candidate": {
+          "sharp": "0.35.6",
+          "sharp_libvips": "1.3.5",
+          "vips": "8.18.8",
+          "expat": "2.11.0",
+          "archive": "3.8.11"
+        },
+        "supplier_release": "https://github.com/lovell/sharp-libvips/releases/tag/v1.3.5",
+        "sharp_release": "https://github.com/lovell/sharp/releases/tag/v0.35.6",
+        "expat_release": "https://github.com/libexpat/libexpat/releases/tag/R_2_11_0",
+        "archive_release": "https://github.com/libarchive/libarchive/releases/tag/v3.8.11",
+        "advisories": [
+          {
+            "id": "CVE-2026-137992",
+            "source": "https://security-tracker.debian.org/tracker/CVE-2026-137992",
+            "range": "through 2.11.0",
+            "disposition": "HOLD version match; binary reachability unverified"
+          },
+          {
+            "id": "CVE-2026-137951",
+            "source": "https://security-tracker.debian.org/tracker/CVE-2026-137951",
+            "range": "2.6.0 through 2.11.0 with XML_GE=0 and XML_UNICODE",
+            "disposition": "HOLD conditional build config not proven"
+          }
+        ],
+        "posix_build_blob": "8813e68addb33de039bec06047e89edd9ee489b9",
+        "windows_build_blob": "b38d2e08925093b7107608286587a68b77306429",
+        "status": "REVIEW_ONLY; no blanket safety claim for candidate"
+      },
+      "product_source_changes": 0,
+      "new_product_tests": 0,
+      "acceptance_delta_pp": 0,
+      "rollback": "ordinary revert governance-only commit"
     }
   },
   "detail_rows": [
@@ -4041,9 +4161,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "HOLD",
-      "ready": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0.",
+      "ready": "Rev31: iki H01 ham JSON alındı ve SHA256 sabitlendi. Rev30B prior SHA exact, embedded acquisition CRLF SHA exact, 61/61 acquisition/inventory/özgün lock version+SRI+license eşleşti; 58/58 satır aynı, 3/3 hedefli düzeltme, 157/157 notice text SHA256 exact (99 benzersiz). 33 pakette 41 native, 14 versions.json, 20 pakette ayrı notice kaydı yok (lisans ihlali hükmü değil). Windows Python 3.14.3; Rust/Cargo/cl/nmake/Perl/OpenSSL PATH üzerinde bulunmadı. Native Expat 2.8.5, libarchive 3.8.9 ve libvips 8.18.7; Sharp 0.35.6/libvips 1.3.5 aday Expat 2.11.0, ancak CVE-2026-137992 ve 137951 bu sürümü de kapsıyor (ikincisi derleme koşullu). Native build/erişilebilirlik, SCA, lisans kapsamı ve bağımsız disposition HOLD. Ürün kaynakları, lock, plan ve kabul delta 0.",
       "missing": "Patch veya reviewed replacement/native provenance, bağımsız security/license, direct pins 0/2 ve install 0/1.",
-      "next": "MI01/MI10: H01 REV30_SUPPLIER_AUDIT.json ve REV30B_SUPPLIER_AUDIT.json ham devirlerini al, exact lock/edinim hash bağını ve 58+3 satırı doğrula; native 41, notice 157, versions.json, toolchain bilgilerini incele. SCA/license/owner kararı ve onaylı ortam sonrası özgün testler. PR52 DO NOT INSTALL. Edinim tekrar edilmez.",
+      "next": "MI01/05/10: npm SCA ve native 30 component-version kaydı için tam advisory kapsamı, Sharp/Expat patch veya exact build flags/VEX ve lisans/notice mapping; MI01/Codex: kurulu toolchain keşfi, onaylı sürüm/derleme pinleri, resmî OpenSSL düzeltmesi ve PyCA wheel native/RECORD/SCA kontrolü. PR52 DO NOT INSTALL; C07/C08/C05 ve signed akışlar kapalı. Edinim/envanter tekrar edilmez.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
@@ -4055,10 +4175,11 @@
         "rev27_dependency_and_core_runtime_boundary_20261129",
         "rev28_crypto_source_build_feasibility_20261129",
         "rev29_pinned_upstream_dependency_acquisition_20261129",
-        "rev30_windows_supplier_inventory_reported_20261129"
+        "rev30_windows_supplier_inventory_reported_20261129",
+        "rev31_raw_inventory_reconciliation_native_risk_20261129"
       ],
       "previous_status": "HOLD",
-      "delta": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0.",
+      "delta": "Rev31: iki H01 ham JSON alındı ve SHA256 sabitlendi. Rev30B prior SHA exact, embedded acquisition CRLF SHA exact, 61/61 acquisition/inventory/özgün lock version+SRI+license eşleşti; 58/58 satır aynı, 3/3 hedefli düzeltme, 157/157 notice text SHA256 exact (99 benzersiz). 33 pakette 41 native, 14 versions.json, 20 pakette ayrı notice kaydı yok (lisans ihlali hükmü değil). Windows Python 3.14.3; Rust/Cargo/cl/nmake/Perl/OpenSSL PATH üzerinde bulunmadı. Native Expat 2.8.5, libarchive 3.8.9 ve libvips 8.18.7; Sharp 0.35.6/libvips 1.3.5 aday Expat 2.11.0, ancak CVE-2026-137992 ve 137951 bu sürümü de kapsıyor (ikincisi derleme koşullu). Native build/erişilebilirlik, SCA, lisans kapsamı ve bağımsız disposition HOLD. Ürün kaynakları, lock, plan ve kabul delta 0.",
       "plan_checklist": {
         "done": 1,
         "total": 4,
@@ -4110,9 +4231,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0.",
+      "ready": "Rev31: iki H01 ham JSON alındı ve SHA256 sabitlendi. Rev30B prior SHA exact, embedded acquisition CRLF SHA exact, 61/61 acquisition/inventory/özgün lock version+SRI+license eşleşti; 58/58 satır aynı, 3/3 hedefli düzeltme, 157/157 notice text SHA256 exact (99 benzersiz). 33 pakette 41 native, 14 versions.json, 20 pakette ayrı notice kaydı yok (lisans ihlali hükmü değil). Windows Python 3.14.3; Rust/Cargo/cl/nmake/Perl/OpenSSL PATH üzerinde bulunmadı. Native Expat 2.8.5, libarchive 3.8.9 ve libvips 8.18.7; Sharp 0.35.6/libvips 1.3.5 aday Expat 2.11.0, ancak CVE-2026-137992 ve 137951 bu sürümü de kapsıyor (ikincisi derleme koşullu). Native build/erişilebilirlik, SCA, lisans kapsamı ve bağımsız disposition HOLD. Ürün kaynakları, lock, plan ve kabul delta 0.",
       "missing": "G6A 2, PR46 12, Scheduler SQL 6, R9 9 ve gerçek signed Memory/G7; C50/R9, W8/Chromium/IV HOLD.",
-      "next": "MI01/MI10: H01 REV30_SUPPLIER_AUDIT.json ve REV30B_SUPPLIER_AUDIT.json ham devirlerini al, exact lock/edinim hash bağını ve 58+3 satırı doğrula; native 41, notice 157, versions.json, toolchain bilgilerini incele. SCA/license/owner kararı ve onaylı ortam sonrası özgün testler. PR52 DO NOT INSTALL. Edinim tekrar edilmez.",
+      "next": "MI01/05/10: npm SCA ve native 30 component-version kaydı için tam advisory kapsamı, Sharp/Expat patch veya exact build flags/VEX ve lisans/notice mapping; MI01/Codex: kurulu toolchain keşfi, onaylı sürüm/derleme pinleri, resmî OpenSSL düzeltmesi ve PyCA wheel native/RECORD/SCA kontrolü. PR52 DO NOT INSTALL; C07/C08/C05 ve signed akışlar kapalı. Edinim/envanter tekrar edilmez.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4139,10 +4260,11 @@
         "rev27_dependency_and_core_runtime_boundary_20261129",
         "rev28_crypto_source_build_feasibility_20261129",
         "rev29_pinned_upstream_dependency_acquisition_20261129",
-        "rev30_windows_supplier_inventory_reported_20261129"
+        "rev30_windows_supplier_inventory_reported_20261129",
+        "rev31_raw_inventory_reconciliation_native_risk_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0.",
+      "delta": "Rev31: iki H01 ham JSON alındı ve SHA256 sabitlendi. Rev30B prior SHA exact, embedded acquisition CRLF SHA exact, 61/61 acquisition/inventory/özgün lock version+SRI+license eşleşti; 58/58 satır aynı, 3/3 hedefli düzeltme, 157/157 notice text SHA256 exact (99 benzersiz). 33 pakette 41 native, 14 versions.json, 20 pakette ayrı notice kaydı yok (lisans ihlali hükmü değil). Windows Python 3.14.3; Rust/Cargo/cl/nmake/Perl/OpenSSL PATH üzerinde bulunmadı. Native Expat 2.8.5, libarchive 3.8.9 ve libvips 8.18.7; Sharp 0.35.6/libvips 1.3.5 aday Expat 2.11.0, ancak CVE-2026-137992 ve 137951 bu sürümü de kapsıyor (ikincisi derleme koşullu). Native build/erişilebilirlik, SCA, lisans kapsamı ve bağımsız disposition HOLD. Ürün kaynakları, lock, plan ve kabul delta 0.",
       "plan_checklist": {
         "done": 3,
         "total": 4,
@@ -4290,19 +4412,20 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "HOLD",
-      "ready": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0.",
+      "ready": "Rev31: iki H01 ham JSON alındı ve SHA256 sabitlendi. Rev30B prior SHA exact, embedded acquisition CRLF SHA exact, 61/61 acquisition/inventory/özgün lock version+SRI+license eşleşti; 58/58 satır aynı, 3/3 hedefli düzeltme, 157/157 notice text SHA256 exact (99 benzersiz). 33 pakette 41 native, 14 versions.json, 20 pakette ayrı notice kaydı yok (lisans ihlali hükmü değil). Windows Python 3.14.3; Rust/Cargo/cl/nmake/Perl/OpenSSL PATH üzerinde bulunmadı. Native Expat 2.8.5, libarchive 3.8.9 ve libvips 8.18.7; Sharp 0.35.6/libvips 1.3.5 aday Expat 2.11.0, ancak CVE-2026-137992 ve 137951 bu sürümü de kapsıyor (ikincisi derleme koşullu). Native build/erişilebilirlik, SCA, lisans kapsamı ve bağımsız disposition HOLD. Ürün kaynakları, lock, plan ve kabul delta 0.",
       "missing": "Binary/third-party notice/SBOM/security/license, approved npm ci, C07→C08→C05.",
-      "next": "MI01/MI10: H01 REV30_SUPPLIER_AUDIT.json ve REV30B_SUPPLIER_AUDIT.json ham devirlerini al, exact lock/edinim hash bağını ve 58+3 satırı doğrula; native 41, notice 157, versions.json, toolchain bilgilerini incele. SCA/license/owner kararı ve onaylı ortam sonrası özgün testler. PR52 DO NOT INSTALL. Edinim tekrar edilmez.",
+      "next": "MI01/05/10: npm SCA ve native 30 component-version kaydı için tam advisory kapsamı, Sharp/Expat patch veya exact build flags/VEX ve lisans/notice mapping; MI01/Codex: kurulu toolchain keşfi, onaylı sürüm/derleme pinleri, resmî OpenSSL düzeltmesi ve PyCA wheel native/RECORD/SCA kontrolü. PR52 DO NOT INSTALL; C07/C08/C05 ve signed akışlar kapalı. Edinim/envanter tekrar edilmez.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
         "rev27_dependency_and_core_runtime_boundary_20261129",
         "rev28_crypto_source_build_feasibility_20261129",
         "rev29_pinned_upstream_dependency_acquisition_20261129",
-        "rev30_windows_supplier_inventory_reported_20261129"
+        "rev30_windows_supplier_inventory_reported_20261129",
+        "rev31_raw_inventory_reconciliation_native_risk_20261129"
       ],
       "previous_status": "HOLD",
-      "delta": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0.",
+      "delta": "Rev31: iki H01 ham JSON alındı ve SHA256 sabitlendi. Rev30B prior SHA exact, embedded acquisition CRLF SHA exact, 61/61 acquisition/inventory/özgün lock version+SRI+license eşleşti; 58/58 satır aynı, 3/3 hedefli düzeltme, 157/157 notice text SHA256 exact (99 benzersiz). 33 pakette 41 native, 14 versions.json, 20 pakette ayrı notice kaydı yok (lisans ihlali hükmü değil). Windows Python 3.14.3; Rust/Cargo/cl/nmake/Perl/OpenSSL PATH üzerinde bulunmadı. Native Expat 2.8.5, libarchive 3.8.9 ve libvips 8.18.7; Sharp 0.35.6/libvips 1.3.5 aday Expat 2.11.0, ancak CVE-2026-137992 ve 137951 bu sürümü de kapsıyor (ikincisi derleme koşullu). Native build/erişilebilirlik, SCA, lisans kapsamı ve bağımsız disposition HOLD. Ürün kaynakları, lock, plan ve kabul delta 0.",
       "plan_checklist": {
         "done": 3,
         "total": 8,
@@ -4483,9 +4606,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "KISMEN HAZIR",
-      "ready": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0.",
+      "ready": "Rev31: iki H01 ham JSON alındı ve SHA256 sabitlendi. Rev30B prior SHA exact, embedded acquisition CRLF SHA exact, 61/61 acquisition/inventory/özgün lock version+SRI+license eşleşti; 58/58 satır aynı, 3/3 hedefli düzeltme, 157/157 notice text SHA256 exact (99 benzersiz). 33 pakette 41 native, 14 versions.json, 20 pakette ayrı notice kaydı yok (lisans ihlali hükmü değil). Windows Python 3.14.3; Rust/Cargo/cl/nmake/Perl/OpenSSL PATH üzerinde bulunmadı. Native Expat 2.8.5, libarchive 3.8.9 ve libvips 8.18.7; Sharp 0.35.6/libvips 1.3.5 aday Expat 2.11.0, ancak CVE-2026-137992 ve 137951 bu sürümü de kapsıyor (ikincisi derleme koşullu). Native build/erişilebilirlik, SCA, lisans kapsamı ve bağımsız disposition HOLD. Ürün kaynakları, lock, plan ve kabul delta 0.",
       "missing": "Exact approved runtime/checkout and wheel/third-party closure; original tests NOT_RUN.",
-      "next": "MI01/MI10: H01 REV30_SUPPLIER_AUDIT.json ve REV30B_SUPPLIER_AUDIT.json ham devirlerini al, exact lock/edinim hash bağını ve 58+3 satırı doğrula; native 41, notice 157, versions.json, toolchain bilgilerini incele. SCA/license/owner kararı ve onaylı ortam sonrası özgün testler. PR52 DO NOT INSTALL. Edinim tekrar edilmez.",
+      "next": "MI01/05/10: npm SCA ve native 30 component-version kaydı için tam advisory kapsamı, Sharp/Expat patch veya exact build flags/VEX ve lisans/notice mapping; MI01/Codex: kurulu toolchain keşfi, onaylı sürüm/derleme pinleri, resmî OpenSSL düzeltmesi ve PyCA wheel native/RECORD/SCA kontrolü. PR52 DO NOT INSTALL; C07/C08/C05 ve signed akışlar kapalı. Edinim/envanter tekrar edilmez.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4493,10 +4616,11 @@
         "c50_r9_publisher_provenance_requalification_20261128",
         "r9_api20_static_import_review_20261128",
         "rev29_pinned_upstream_dependency_acquisition_20261129",
-        "rev30_windows_supplier_inventory_reported_20261129"
+        "rev30_windows_supplier_inventory_reported_20261129",
+        "rev31_raw_inventory_reconciliation_native_risk_20261129"
       ],
       "previous_status": "KISMEN HAZIR",
-      "delta": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0.",
+      "delta": "Rev31: iki H01 ham JSON alındı ve SHA256 sabitlendi. Rev30B prior SHA exact, embedded acquisition CRLF SHA exact, 61/61 acquisition/inventory/özgün lock version+SRI+license eşleşti; 58/58 satır aynı, 3/3 hedefli düzeltme, 157/157 notice text SHA256 exact (99 benzersiz). 33 pakette 41 native, 14 versions.json, 20 pakette ayrı notice kaydı yok (lisans ihlali hükmü değil). Windows Python 3.14.3; Rust/Cargo/cl/nmake/Perl/OpenSSL PATH üzerinde bulunmadı. Native Expat 2.8.5, libarchive 3.8.9 ve libvips 8.18.7; Sharp 0.35.6/libvips 1.3.5 aday Expat 2.11.0, ancak CVE-2026-137992 ve 137951 bu sürümü de kapsıyor (ikincisi derleme koşullu). Native build/erişilebilirlik, SCA, lisans kapsamı ve bağımsız disposition HOLD. Ürün kaynakları, lock, plan ve kabul delta 0.",
       "plan_checklist": {
         "done": 1,
         "total": 3,
@@ -4838,9 +4962,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0.",
+      "ready": "Rev31: iki H01 ham JSON alındı ve SHA256 sabitlendi. Rev30B prior SHA exact, embedded acquisition CRLF SHA exact, 61/61 acquisition/inventory/özgün lock version+SRI+license eşleşti; 58/58 satır aynı, 3/3 hedefli düzeltme, 157/157 notice text SHA256 exact (99 benzersiz). 33 pakette 41 native, 14 versions.json, 20 pakette ayrı notice kaydı yok (lisans ihlali hükmü değil). Windows Python 3.14.3; Rust/Cargo/cl/nmake/Perl/OpenSSL PATH üzerinde bulunmadı. Native Expat 2.8.5, libarchive 3.8.9 ve libvips 8.18.7; Sharp 0.35.6/libvips 1.3.5 aday Expat 2.11.0, ancak CVE-2026-137992 ve 137951 bu sürümü de kapsıyor (ikincisi derleme koşullu). Native build/erişilebilirlik, SCA, lisans kapsamı ve bağımsız disposition HOLD. Ürün kaynakları, lock, plan ve kabul delta 0.",
       "missing": "C50 pin 0/2, install 0/1; PR46/G6A/Scheduler/G7/Memory signed; frontend license/security; PR56 taslak.",
-      "next": "MI01/MI10: H01 REV30_SUPPLIER_AUDIT.json ve REV30B_SUPPLIER_AUDIT.json ham devirlerini al, exact lock/edinim hash bağını ve 58+3 satırı doğrula; native 41, notice 157, versions.json, toolchain bilgilerini incele. SCA/license/owner kararı ve onaylı ortam sonrası özgün testler. PR52 DO NOT INSTALL. Edinim tekrar edilmez.",
+      "next": "MI01/05/10: npm SCA ve native 30 component-version kaydı için tam advisory kapsamı, Sharp/Expat patch veya exact build flags/VEX ve lisans/notice mapping; MI01/Codex: kurulu toolchain keşfi, onaylı sürüm/derleme pinleri, resmî OpenSSL düzeltmesi ve PyCA wheel native/RECORD/SCA kontrolü. PR52 DO NOT INSTALL; C07/C08/C05 ve signed akışlar kapalı. Edinim/envanter tekrar edilmez.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4870,10 +4994,11 @@
         "rev27_dependency_and_core_runtime_boundary_20261129",
         "rev28_crypto_source_build_feasibility_20261129",
         "rev29_pinned_upstream_dependency_acquisition_20261129",
-        "rev30_windows_supplier_inventory_reported_20261129"
+        "rev30_windows_supplier_inventory_reported_20261129",
+        "rev31_raw_inventory_reconciliation_native_risk_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0.",
+      "delta": "Rev31: iki H01 ham JSON alındı ve SHA256 sabitlendi. Rev30B prior SHA exact, embedded acquisition CRLF SHA exact, 61/61 acquisition/inventory/özgün lock version+SRI+license eşleşti; 58/58 satır aynı, 3/3 hedefli düzeltme, 157/157 notice text SHA256 exact (99 benzersiz). 33 pakette 41 native, 14 versions.json, 20 pakette ayrı notice kaydı yok (lisans ihlali hükmü değil). Windows Python 3.14.3; Rust/Cargo/cl/nmake/Perl/OpenSSL PATH üzerinde bulunmadı. Native Expat 2.8.5, libarchive 3.8.9 ve libvips 8.18.7; Sharp 0.35.6/libvips 1.3.5 aday Expat 2.11.0, ancak CVE-2026-137992 ve 137951 bu sürümü de kapsıyor (ikincisi derleme koşullu). Native build/erişilebilirlik, SCA, lisans kapsamı ve bağımsız disposition HOLD. Ürün kaynakları, lock, plan ve kabul delta 0.",
       "plan_checklist": {
         "done": 2,
         "total": 3,
@@ -5043,9 +5168,9 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0.",
+      "ready": "Rev31: iki H01 ham JSON alındı ve SHA256 sabitlendi. Rev30B prior SHA exact, embedded acquisition CRLF SHA exact, 61/61 acquisition/inventory/özgün lock version+SRI+license eşleşti; 58/58 satır aynı, 3/3 hedefli düzeltme, 157/157 notice text SHA256 exact (99 benzersiz). 33 pakette 41 native, 14 versions.json, 20 pakette ayrı notice kaydı yok (lisans ihlali hükmü değil). Windows Python 3.14.3; Rust/Cargo/cl/nmake/Perl/OpenSSL PATH üzerinde bulunmadı. Native Expat 2.8.5, libarchive 3.8.9 ve libvips 8.18.7; Sharp 0.35.6/libvips 1.3.5 aday Expat 2.11.0, ancak CVE-2026-137992 ve 137951 bu sürümü de kapsıyor (ikincisi derleme koşullu). Native build/erişilebilirlik, SCA, lisans kapsamı ve bağımsız disposition HOLD. Ürün kaynakları, lock, plan ve kabul delta 0.",
       "missing": "Gerçek approved C50/R9 wheel ve native/security/license; PR10 independent karar.",
-      "next": "MI01/MI10: H01 REV30_SUPPLIER_AUDIT.json ve REV30B_SUPPLIER_AUDIT.json ham devirlerini al, exact lock/edinim hash bağını ve 58+3 satırı doğrula; native 41, notice 157, versions.json, toolchain bilgilerini incele. SCA/license/owner kararı ve onaylı ortam sonrası özgün testler. PR52 DO NOT INSTALL. Edinim tekrar edilmez.",
+      "next": "MI01/05/10: npm SCA ve native 30 component-version kaydı için tam advisory kapsamı, Sharp/Expat patch veya exact build flags/VEX ve lisans/notice mapping; MI01/Codex: kurulu toolchain keşfi, onaylı sürüm/derleme pinleri, resmî OpenSSL düzeltmesi ve PyCA wheel native/RECORD/SCA kontrolü. PR52 DO NOT INSTALL; C07/C08/C05 ve signed akışlar kapalı. Edinim/envanter tekrar edilmez.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -5056,7 +5181,8 @@
         "rev27_dependency_and_core_runtime_boundary_20261129",
         "rev28_crypto_source_build_feasibility_20261129",
         "rev29_pinned_upstream_dependency_acquisition_20261129",
-        "rev30_windows_supplier_inventory_reported_20261129"
+        "rev30_windows_supplier_inventory_reported_20261129",
+        "rev31_raw_inventory_reconciliation_native_risk_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -5087,7 +5213,7 @@
         "percent": 21.4
       },
       "delta_pp": 0,
-      "delta": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0."
+      "delta": "Rev31: iki H01 ham JSON alındı ve SHA256 sabitlendi. Rev30B prior SHA exact, embedded acquisition CRLF SHA exact, 61/61 acquisition/inventory/özgün lock version+SRI+license eşleşti; 58/58 satır aynı, 3/3 hedefli düzeltme, 157/157 notice text SHA256 exact (99 benzersiz). 33 pakette 41 native, 14 versions.json, 20 pakette ayrı notice kaydı yok (lisans ihlali hükmü değil). Windows Python 3.14.3; Rust/Cargo/cl/nmake/Perl/OpenSSL PATH üzerinde bulunmadı. Native Expat 2.8.5, libarchive 3.8.9 ve libvips 8.18.7; Sharp 0.35.6/libvips 1.3.5 aday Expat 2.11.0, ancak CVE-2026-137992 ve 137951 bu sürümü de kapsıyor (ikincisi derleme koşullu). Native build/erişilebilirlik, SCA, lisans kapsamı ve bağımsız disposition HOLD. Ürün kaynakları, lock, plan ve kabul delta 0."
     },
     {
       "operational_number": 3,
@@ -5591,9 +5717,9 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0.",
+      "ready": "Rev31: iki H01 ham JSON alındı ve SHA256 sabitlendi. Rev30B prior SHA exact, embedded acquisition CRLF SHA exact, 61/61 acquisition/inventory/özgün lock version+SRI+license eşleşti; 58/58 satır aynı, 3/3 hedefli düzeltme, 157/157 notice text SHA256 exact (99 benzersiz). 33 pakette 41 native, 14 versions.json, 20 pakette ayrı notice kaydı yok (lisans ihlali hükmü değil). Windows Python 3.14.3; Rust/Cargo/cl/nmake/Perl/OpenSSL PATH üzerinde bulunmadı. Native Expat 2.8.5, libarchive 3.8.9 ve libvips 8.18.7; Sharp 0.35.6/libvips 1.3.5 aday Expat 2.11.0, ancak CVE-2026-137992 ve 137951 bu sürümü de kapsıyor (ikincisi derleme koşullu). Native build/erişilebilirlik, SCA, lisans kapsamı ve bağımsız disposition HOLD. Ürün kaynakları, lock, plan ve kabul delta 0.",
       "missing": "G6A 2, PR46 12, Scheduler SQL 6, R9 9 ve gerçek signed Memory/G7; C50/R9, W8/Chromium/IV HOLD.",
-      "next": "MI01/MI10: H01 REV30_SUPPLIER_AUDIT.json ve REV30B_SUPPLIER_AUDIT.json ham devirlerini al, exact lock/edinim hash bağını ve 58+3 satırı doğrula; native 41, notice 157, versions.json, toolchain bilgilerini incele. SCA/license/owner kararı ve onaylı ortam sonrası özgün testler. PR52 DO NOT INSTALL. Edinim tekrar edilmez.",
+      "next": "MI01/05/10: npm SCA ve native 30 component-version kaydı için tam advisory kapsamı, Sharp/Expat patch veya exact build flags/VEX ve lisans/notice mapping; MI01/Codex: kurulu toolchain keşfi, onaylı sürüm/derleme pinleri, resmî OpenSSL düzeltmesi ve PyCA wheel native/RECORD/SCA kontrolü. PR52 DO NOT INSTALL; C07/C08/C05 ve signed akışlar kapalı. Edinim/envanter tekrar edilmez.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -5625,7 +5751,8 @@
         "rev27_dependency_and_core_runtime_boundary_20261129",
         "rev28_crypto_source_build_feasibility_20261129",
         "rev29_pinned_upstream_dependency_acquisition_20261129",
-        "rev30_windows_supplier_inventory_reported_20261129"
+        "rev30_windows_supplier_inventory_reported_20261129",
+        "rev31_raw_inventory_reconciliation_native_risk_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -5685,7 +5812,7 @@
         "percent": 20.9
       },
       "delta_pp": 0,
-      "delta": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0."
+      "delta": "Rev31: iki H01 ham JSON alındı ve SHA256 sabitlendi. Rev30B prior SHA exact, embedded acquisition CRLF SHA exact, 61/61 acquisition/inventory/özgün lock version+SRI+license eşleşti; 58/58 satır aynı, 3/3 hedefli düzeltme, 157/157 notice text SHA256 exact (99 benzersiz). 33 pakette 41 native, 14 versions.json, 20 pakette ayrı notice kaydı yok (lisans ihlali hükmü değil). Windows Python 3.14.3; Rust/Cargo/cl/nmake/Perl/OpenSSL PATH üzerinde bulunmadı. Native Expat 2.8.5, libarchive 3.8.9 ve libvips 8.18.7; Sharp 0.35.6/libvips 1.3.5 aday Expat 2.11.0, ancak CVE-2026-137992 ve 137951 bu sürümü de kapsıyor (ikincisi derleme koşullu). Native build/erişilebilirlik, SCA, lisans kapsamı ve bağımsız disposition HOLD. Ürün kaynakları, lock, plan ve kabul delta 0."
     }
   ],
   "maintenance": {
@@ -6302,6 +6429,26 @@
       "evidence_ref": "rev30_windows_supplier_inventory_reported_20261129",
       "closed_criteria": [],
       "acceptance_delta_pp": 0
+    },
+    {
+      "revision": 31,
+      "date": "2026-11-29",
+      "candidate": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c",
+      "changed_sections": [
+        27,
+        28,
+        30,
+        33,
+        39
+      ],
+      "changed_operational": [
+        2,
+        12
+      ],
+      "reason": "Rev31: iki H01 ham JSON alındı ve SHA256 sabitlendi. Rev30B prior SHA exact, embedded acquisition CRLF SHA exact, 61/61 acquisition/inventory/özgün lock version+SRI+license eşleşti; 58/58 satır aynı, 3/3 hedefli düzeltme, 157/157 notice text SHA256 exact (99 benzersiz). 33 pakette 41 native, 14 versions.json, 20 pakette ayrı notice kaydı yok (lisans ihlali hükmü değil). Windows Python 3.14.3; Rust/Cargo/cl/nmake/Perl/OpenSSL PATH üzerinde bulunmadı. Native Expat 2.8.5, libarchive 3.8.9 ve libvips 8.18.7; Sharp 0.35.6/libvips 1.3.5 aday Expat 2.11.0, ancak CVE-2026-137992 ve 137951 bu sürümü de kapsıyor (ikincisi derleme koşullu). Native build/erişilebilirlik, SCA, lisans kapsamı ve bağımsız disposition HOLD. Ürün kaynakları, lock, plan ve kabul delta 0.",
+      "evidence_ref": "rev31_raw_inventory_reconciliation_native_risk_20261129",
+      "closed_criteria": [],
+      "acceptance_delta_pp": 0
     }
   ],
   "active_subtask_progress": {
@@ -6709,6 +6856,24 @@
       "notice_files": 157,
       "license_metadata_mismatch": 0,
       "raw_reports": "NOT_RECEIVED",
+      "approved_wheel": "0/1 HOLD",
+      "canonical_transfer": 0,
+      "product_tests": "NOT_RUN"
+    },
+    "rev31_raw_inventory_review": {
+      "evidence_ref": "rev31_raw_inventory_reconciliation_native_risk_20261129",
+      "raw_report_reconciliation": "2/2 SHA256 pinned",
+      "acquisition_hash": "PASS_CRLF_RECONSTRUCTION",
+      "lock_record_match": "61/61",
+      "prior_rows": "58/58 exact",
+      "targeted": "3/3",
+      "notice_text_hash": "157/157",
+      "native_files": 41,
+      "unique_native_packages": 33,
+      "version_manifests": 14,
+      "native_component_version_pairs": 30,
+      "notice_missing_packages": 20,
+      "native_sca": "HOLD",
       "approved_wheel": "0/1 HOLD",
       "canonical_transfer": 0,
       "product_tests": "NOT_RUN"
