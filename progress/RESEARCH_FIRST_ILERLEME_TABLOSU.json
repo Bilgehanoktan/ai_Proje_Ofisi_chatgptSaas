@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 21,
+  "revision": 22,
   "updated": "2026-11-29",
   "purpose": "Existing plan progress presentation; no new normative architecture, acceptance, criteria, authority or task IDs.",
   "source_format": "H01 uploaded sample: Alan / Tahmini gelişim / Durum / Hazır olan / Eksik olan / Sıradaki iş. Format only; no other project evidence or estimated percentages imported.",
@@ -10,7 +10,7 @@
     "blob": "2fc0596270b585feaf91cc731102ae84d43c6d89"
   },
   "observed": {
-    "governance": "d9deb09fda6b71b9094c7e58f8b329109cf9f854",
+    "governance": "eb924e940a441619a4f2ea9dc2c0756fe33b7f2c",
     "product_dev": "f206374dd2cf463a4cea87aea9158f1647362a31",
     "candidate_branch": "integration/h01-r6-research-unified-20261127",
     "candidate": "db46bd4858b255bcf7e7e17aef4fae337bd91758",
@@ -1774,6 +1774,124 @@
       },
       "limitations": "No source promotion to product-dev; 0.6 prohibits direct write. Full new ZIP and original local preflight script NOT_RUN; same candidate root tree and earlier pins retained. PR56 still draft; signed dependencies, independent gates and full architecture reconciliation open.",
       "rollback": "Ancestry merge has identical first-parent tree; no product payload to revert. Retain prior SHA and history, no reset/force. Any later source promotion uses normal revert."
+    },
+    "exact_archive_offline_projection_closure_20261129": {
+      "date": "2026-11-29",
+      "classification": "EXACT_ARCHIVE_LOCAL_VERIFICATION_AND_AFFECTED_D0_PROXY_TESTS",
+      "governance_parent": "eb924e940a441619a4f2ea9dc2c0756fe33b7f2c",
+      "candidate": "db46bd4858b255bcf7e7e17aef4fae337bd91758",
+      "canonical": "f206374dd2cf463a4cea87aea9158f1647362a31",
+      "archives": {
+        "canonical": {
+          "commit": "f206374dd2cf463a4cea87aea9158f1647362a31",
+          "sha256": "3203e4155973e01282b47253245c1431864ba69511618a964f76ffe4477b6620",
+          "root_tree": "93dc9a7b4774a616c6e97cfcd7b46dd4e72e7955",
+          "product_tree": "33ce1df9498c754ccf2dfdeb7ca15b5b99c491db",
+          "git_files": 1899,
+          "manifest_blob": "b67bd7513c848b3342f7e3d5c8a7bbea2a625569",
+          "payloads": 579,
+          "verified": 579,
+          "crc": "PASS"
+        },
+        "candidate": {
+          "commit": "db46bd4858b255bcf7e7e17aef4fae337bd91758",
+          "sha256": "1a616fbfbd17e959d78bc620950ff12c6b7e14752af633f6aae74cb58b97c76d",
+          "root_tree": "64f34eebf8eb14ad373f19639997abf1d2956213",
+          "product_tree": "048053b4da1a834c41cce88e993b9c3da6875c0d",
+          "git_files": 1953,
+          "manifest_blob": "7ac201a10351c991a9de1c2d3bbeff797d833005",
+          "payloads": 593,
+          "verified": 593,
+          "crc": "PASS"
+        }
+      },
+      "archive_method": "CRC, safe paths, raw Git blob and tree reconstruction; archive mode metadata absent on entries, assumed 100644 and exact root tree confirms; all manifest path/byte/SHA256 verified. No DNS fix; exact ZIP access bypasses source retrieval blocker.",
+      "preflight": {
+        "status": "PASS_EXECUTED_OFFLINE_CLASSIFIER_REVIEW_REQUIRED",
+        "script_blob": "e8f492a2a6fe27a1b971c0900d4e21bd4c9b8760",
+        "original_common_ancestor": "9acf778bc71568cdb20ea4298ce86ac539afe07d",
+        "base_tree": "a19faaa2e7e865c456fc646f767ecfd6d815a66b",
+        "base_files": 1895,
+        "method": "Reverse eight known canonical delta paths on complete canonical inventory, independently recalculate old exact root tree, run original python -I -S -B scripts/parallel_preflight.py with three inventory JSONs.",
+        "local_only": 70,
+        "diverged": 4,
+        "same_change": 4,
+        "incoming_only": 0,
+        "manual": 23,
+        "case_collisions": 0,
+        "merge_authorized": false,
+        "sha256": "906e58fa01c843814865040d7ff2b17a2fd260c0697a61ee0a29d517ba861657"
+      },
+      "tests": {
+        "environment": "Node22.16.0, global TypeScript5.8.3 and existing global Node types, strict scoped compile exit0; no install, network or real provider; mocked fetch and real timers, no browser or full W8.",
+        "suites": [
+          {
+            "name": "d0-proxy-deadline.test.cjs",
+            "blob": "528027639931c74b27b4d7f12813a57894cc529f",
+            "pass": 27,
+            "total": 27,
+            "sha256": "116a6468a8d2679251abdda5b5e2bafbf5e5fc5024dea92a7c0a9bced6123cf3"
+          },
+          {
+            "name": "four-proxy-mime-integration.cjs",
+            "blob": "ca2de86ac69da40c188ca8a3e1504a3749860762",
+            "pass": 20,
+            "total": 20,
+            "sha256": "401eb2505dfb20b14e116cb83c5e2aece89d3d0a8509fb12549f41c081a40073"
+          },
+          {
+            "name": "d0-proxy-wallclock.test.cjs",
+            "blob": "bc714ec16a144cba403c214bd1497525e5114821",
+            "pass": 5,
+            "total": 5,
+            "sha256": "98bb862d485789214d9c93c5827539feee7b88ad99455275284d8a04ea80bff0"
+          }
+        ],
+        "wallclock_ms": [
+          2543,
+          2508,
+          2502,
+          2508,
+          1
+        ],
+        "pass": 52,
+        "total": 52,
+        "classification": "Fresh affected existing test execution, not 52 new tests or full acceptance; prior Rev19 15/15 separate."
+      },
+      "local_evidence_zip": {
+        "name": "AI_Company_OS_Rev22_Kaynak_Dogrulama_Kanitlari.zip",
+        "bytes": 9337,
+        "sha256": "835ac45fedebcff7619da205b832f30a67ce1d143e1826c0e34258287c0e3e89",
+        "location": "User-downloadable conversation attachment; raw ZIP not committed to GitHub."
+      },
+      "architecture": {
+        "master": "v11.6.135-rc1",
+        "sha256": "01e2258cb71a97f60a7a48aaef8a3282c905c32443cf3bd5d61a78ee5b93d0f9",
+        "read_lines": [
+          "58434-58438",
+          "105060-105085",
+          "106330-106343",
+          "106397-106422",
+          "116785-116800"
+        ],
+        "addendum_blob": "59fcaeea32aa96f9b0978457e606debdc6fcbeab",
+        "normative_change": false
+      },
+      "source_counts": {
+        "canonical": 579,
+        "candidate": 593,
+        "same": 562,
+        "candidate_only": 14,
+        "modified": 17,
+        "total_differences": 31,
+        "delta": 0
+      },
+      "new_product_code": 0,
+      "new_product_test_sources": 0,
+      "canonical_transfer": 0,
+      "acceptance_delta_pp": 0,
+      "limitations": "No full W8, Chromium, React consumer harness, C50/R9 signed environment, actual IAM/T1/PG/IV, direct canonical write; PR56 remains HOLD. Exact archives resolve retrieval, not DNS or dependency risk. No new source difference.",
+      "next": "Use verified archive for remaining independent package reviews and approved signed dependency closure; projection remaining consumer review before scoped PR promotion."
     }
   },
   "detail_rows": [
@@ -1783,8 +1901,8 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Rev21 adayında ortak geçmiş birleştirildi: f206374d artık merge-base, behind 0; kök tree ve 593 payload Rev20 ile birebir. 562 aynı blob, 14 yalnız adayda, 17 farklı; 31 fark dokuz aktarım grubuna eşlendi. Rev18 tam ZIP ve sonraki exact pin kanıtları korunuyor; yeni ZIP NOT_RUN.",
-      "missing": "Tam sonraki master ekleri ve yeni tam ZIP; yerel özgün preflight script NOT_RUN (DNS).",
+      "ready": "Rev22 exact güncel iki ZIP CRC, tüm Git blob/kök/product tree ve ham manifest SHA-256 PASS: ortak 579/579, aday 593/593. Özgün offline preflight çalıştırıldı. DNS altyapısı değişmedi; kaynak arşiv erişim engeli kalktı. 31 fark (17 değişik, 14 aday-only) korunuyor.",
+      "missing": "Tam sonraki master ekleri uzlaştırması; DNS ağ ve dependency onayı açık.",
       "next": "Tam mimari ek uzlaştırması; onaylı imzalı ortam.",
       "as_of": "2026-11-29",
       "evidence_refs": [
@@ -1799,10 +1917,11 @@
         "full_exact_archive_integrity_20261129",
         "projection_mime_integration_20261129",
         "workitem_content_readback_integration_20261129",
-        "canonical_ancestry_reconciliation_20261129"
+        "canonical_ancestry_reconciliation_20261129",
+        "exact_archive_offline_projection_closure_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "Ortak ürün geçmişi gerçek iki ebeveynli non-force merge ile adayda birleştirildi: behind 1 → 0, dört Git içerik çakışması manuel uzlaştırıldı, 593/593 ürün payload ve 1953/1953 aday dosyası aynen korundu. 31 ürün farkı değişmedi; yeni ürün kodu/test/kanonik aktarım/kabul yok.",
+      "delta": "Exact iki ZIP ve bütün ham manifest SHA-256 PASS (579/579, 593/593); özgün offline preflight çalıştırıldı, önceki 4 çakışma teyit edildi. Projection mevcut testleri 52/52 yerel PASS; ürün kaynak farkı 31→31, yeni kod/kanonik aktarım/plan-kabul delta 0.",
       "plan_checklist": {
         "done": 3,
         "total": 4,
@@ -1903,9 +2022,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "DEVAM",
-      "ready": "Rev21 adayında ortak geçmiş birleştirildi: f206374d artık merge-base, behind 0; kök tree ve 593 payload Rev20 ile birebir. 562 aynı blob, 14 yalnız adayda, 17 farklı; 31 fark dokuz aktarım grubuna eşlendi. Rev18 tam ZIP ve sonraki exact pin kanıtları korunuyor; yeni ZIP NOT_RUN.",
-      "missing": "31 içerik farkı; PR56 taslak, mergeability UNKNOWN; Authority son hunk ve signed testler.",
-      "next": "Mevcut PR56 için dokuz kaynak grubunun exact aktarım kapılarını kapat; C50/R9, signed Authority/Scheduler; yeni aday farkı üretme. Doğrudan product-dev yazma yok.",
+      "ready": "Rev22 exact güncel iki ZIP CRC, tüm Git blob/kök/product tree ve ham manifest SHA-256 PASS: ortak 579/579, aday 593/593. Özgün offline preflight çalıştırıldı. DNS altyapısı değişmedi; kaynak arşiv erişim engeli kalktı. 31 fark (17 değişik, 14 aday-only) korunuyor.",
+      "missing": "31 içerik farkı; PR56 taslak, Authority ve signed testler.",
+      "next": "Dokuz aktarım grubunun exact kapılarını kapat; yeni fark üretme.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
@@ -1923,10 +2042,11 @@
         "full_exact_archive_integrity_20261129",
         "projection_mime_integration_20261129",
         "workitem_content_readback_integration_20261129",
-        "canonical_ancestry_reconciliation_20261129"
+        "canonical_ancestry_reconciliation_20261129",
+        "exact_archive_offline_projection_closure_20261129"
       ],
       "previous_status": "DEVAM",
-      "delta": "Ortak ürün geçmişi gerçek iki ebeveynli non-force merge ile adayda birleştirildi: behind 1 → 0, dört Git içerik çakışması manuel uzlaştırıldı, 593/593 ürün payload ve 1953/1953 aday dosyası aynen korundu. 31 ürün farkı değişmedi; yeni ürün kodu/test/kanonik aktarım/kabul yok.",
+      "delta": "Exact iki ZIP ve bütün ham manifest SHA-256 PASS (579/579, 593/593); özgün offline preflight çalıştırıldı, önceki 4 çakışma teyit edildi. Projection mevcut testleri 52/52 yerel PASS; ürün kaynak farkı 31→31, yeni kod/kanonik aktarım/plan-kabul delta 0.",
       "plan_checklist": {
         "done": 4,
         "total": 6,
@@ -3198,17 +3318,18 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "KISMEN HAZIR",
-      "ready": "Dashboard, mevcut source summary ve RESEARCH paneli; plan/ORG shared read. Ortak exact UTF-8 JSON MIME koruması readProjection ile bağlandı; seçili 15/15 PASS.",
+      "ready": "Dashboard, mevcut source summary ve RESEARCH paneli; plan/ORG shared read. Ortak exact UTF-8 JSON MIME koruması readProjection ile bağlandı; seçili 15/15 PASS. Rev22 ortak proxy tüketici ve MIME/timer 52/52 yerel PASS.",
       "missing": "Gerçek görev, sonuç, maliyet, QA/IV ve yetkili durum.",
-      "next": "İlk aynı-ID readback ve gerçek projection.",
+      "next": "Gerçek yetkili projection ayrı; kalan UI tüketici ve build incelemesi.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
         "plan",
-        "projection_mime_integration_20261129"
+        "projection_mime_integration_20261129",
+        "exact_archive_offline_projection_closure_20261129"
       ],
       "previous_status": "KISMEN HAZIR",
-      "delta": "D0 tarayıcı/proxy MIME ortaklaştırması 2 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 15/15 yerel seçili PASS; tam plan/kabul kriteri kapanışı yok.",
+      "delta": "Exact iki ZIP ve bütün ham manifest SHA-256 PASS (579/579, 593/593); özgün offline preflight çalıştırıldı, önceki 4 çakışma teyit edildi. Projection mevcut testleri 52/52 yerel PASS; ürün kaynak farkı 31→31, yeni kod/kanonik aktarım/plan-kabul delta 0.",
       "plan_checklist": {
         "done": 1,
         "total": 3,
@@ -3253,17 +3374,18 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "KISMEN HAZIR",
-      "ready": "Mevcut Office kaynakları ve ortak ORG/plan okuma kontrolleri; JOIN_HOLD. Ortak D0 projection transport MIME doğrulaması bağlandı; gerçek event/geometry ayrı HOLD.",
+      "ready": "Mevcut Office kaynakları ve ortak ORG/plan okuma kontrolleri; JOIN_HOLD. Ortak D0 projection transport MIME doğrulaması bağlandı; gerçek event/geometry ayrı HOLD. Rev22 Office dahil dört proxy MIME/timeout kontrolleri yerel PASS.",
       "missing": "Gerçek AgentInstance–workstation ve event projection.",
-      "next": "Yetkili gerçek olaylarla ofis görünümünü bağla.",
+      "next": "Gerçek olay ve geometry yetkisi ayrı; kalan UI tüketici/build incelemesi.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
         "plan",
-        "projection_mime_integration_20261129"
+        "projection_mime_integration_20261129",
+        "exact_archive_offline_projection_closure_20261129"
       ],
       "previous_status": "KISMEN HAZIR",
-      "delta": "D0 tarayıcı/proxy MIME ortaklaştırması 2 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 15/15 yerel seçili PASS; tam plan/kabul kriteri kapanışı yok.",
+      "delta": "Exact iki ZIP ve bütün ham manifest SHA-256 PASS (579/579, 593/593); özgün offline preflight çalıştırıldı, önceki 4 çakışma teyit edildi. Projection mevcut testleri 52/52 yerel PASS; ürün kaynak farkı 31→31, yeni kod/kanonik aktarım/plan-kabul delta 0.",
       "plan_checklist": {
         "done": 1,
         "total": 3,
@@ -3430,9 +3552,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Rev18 tam ZIP kanıtı önceki SHA için; Rev20 adayında 591 aynı blob/mode/manifest pini + 2 yeniden ham SHA-256; 593/593 manifest yol/boyut; yeni tam ZIP NOT_RUN. Yeni WorkItem 15/15 yerel PASS (13 özgün + 2 hedefli), 20/20 exact bağımlı kaynak; önceki projection 15/15, Authority 28/30, Scheduler 19/19 ayrı kanıtlar. Rev21 kök/product tree ve manifest Rev20 ile aynıdır; yeni koşum yok.",
-      "missing": "G6A 2, PR46 12, Scheduler SQL 6 NOT_RUN; C50/R9 ve IV HOLD. Tam W8/Chromium NOT_RUN. Yerel özgün preflight ve yeni tam ZIP NOT_RUN.",
-      "next": "Onaylı exact signed ortam ve etkilenen özgün testler.",
+      "ready": "Rev22 exact güncel iki ZIP CRC, tüm Git blob/kök/product tree ve ham manifest SHA-256 PASS: ortak 579/579, aday 593/593. Özgün offline preflight çalıştırıldı. DNS altyapısı değişmedi; kaynak arşiv erişim engeli kalktı. 31 fark (17 değişik, 14 aday-only) korunuyor. Projection 27+20+5=52/52 yerel PASS; strict scoped compile PASS.",
+      "missing": "G6A 2, PR46 12, Scheduler SQL 6, R9 9; C50/R9, W8/Chromium/IV HOLD.",
+      "next": "Onaylı imzalı ortam ve kalan zorunlu etkilenen akışlar.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -3450,10 +3572,11 @@
         "full_exact_archive_integrity_20261129",
         "projection_mime_integration_20261129",
         "workitem_content_readback_integration_20261129",
-        "canonical_ancestry_reconciliation_20261129"
+        "canonical_ancestry_reconciliation_20261129",
+        "exact_archive_offline_projection_closure_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "Ortak ürün geçmişi gerçek iki ebeveynli non-force merge ile adayda birleştirildi: behind 1 → 0, dört Git içerik çakışması manuel uzlaştırıldı, 593/593 ürün payload ve 1953/1953 aday dosyası aynen korundu. 31 ürün farkı değişmedi; yeni ürün kodu/test/kanonik aktarım/kabul yok.",
+      "delta": "Exact iki ZIP ve bütün ham manifest SHA-256 PASS (579/579, 593/593); özgün offline preflight çalıştırıldı, önceki 4 çakışma teyit edildi. Projection mevcut testleri 52/52 yerel PASS; ürün kaynak farkı 31→31, yeni kod/kanonik aktarım/plan-kabul delta 0.",
       "plan_checklist": {
         "done": 3,
         "total": 4,
@@ -3725,19 +3848,20 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Merkezi teknik yazıcı, mevcut aday ve ortak ürünün commit geçmişini kayıpsız birleştirdi; tüm önceki ürün kazanımları aynı tree ile korundu.",
+      "ready": "Tam exact ZIP ve preflight erişimi sağlandı; mevcut projection paketi 52/52 yerel doğrulandı; ürün tree değişmedi.",
       "missing": "Kalan kritik Authority/Scheduler yamaları ve gerçek ürün bağlantıları HOLD.",
-      "next": "Mevcut PR56 için dokuz kaynak grubunun exact aktarım kapılarını kapat; C50/R9, signed Authority/Scheduler; yeni aday farkı üretme. Doğrudan product-dev yazma yok.",
+      "next": "Mevcut 31 farkın kalan teknik aktarım koşullarını kapat.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
         "protected_preclaim_patch",
         "projection_mime_integration_20261129",
         "workitem_content_readback_integration_20261129",
-        "canonical_ancestry_reconciliation_20261129"
+        "canonical_ancestry_reconciliation_20261129",
+        "exact_archive_offline_projection_closure_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "Ortak ürün geçmişi gerçek iki ebeveynli non-force merge ile adayda birleştirildi: behind 1 → 0, dört Git içerik çakışması manuel uzlaştırıldı, 593/593 ürün payload ve 1953/1953 aday dosyası aynen korundu. 31 ürün farkı değişmedi; yeni ürün kodu/test/kanonik aktarım/kabul yok.",
+      "delta": "Exact iki ZIP ve bütün ham manifest SHA-256 PASS (579/579, 593/593); özgün offline preflight çalıştırıldı, önceki 4 çakışma teyit edildi. Projection mevcut testleri 52/52 yerel PASS; ürün kaynak farkı 31→31, yeni kod/kanonik aktarım/plan-kabul delta 0.",
       "plan_checklist": {
         "done": 2,
         "total": 3,
@@ -4136,9 +4260,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Rev21 adayında ortak geçmiş birleştirildi: f206374d artık merge-base, behind 0; kök tree ve 593 payload Rev20 ile birebir. 562 aynı blob, 14 yalnız adayda, 17 farklı; 31 fark dokuz aktarım grubuna eşlendi. Rev18 tam ZIP ve sonraki exact pin kanıtları korunuyor; yeni ZIP NOT_RUN.",
+      "ready": "Rev22 exact güncel iki ZIP CRC, tüm Git blob/kök/product tree ve ham manifest SHA-256 PASS: ortak 579/579, aday 593/593. Özgün offline preflight çalıştırıldı. DNS altyapısı değişmedi; kaynak arşiv erişim engeli kalktı. 31 fark (17 değişik, 14 aday-only) korunuyor. Projection paketi 52/52 scoped PASS.",
       "missing": "C50 pin 0/2 and install 0/1; runtime/licence/independent disposition; G6A 2, PR46 12, Scheduler SQL 6; PR56 draft. Finance kanonik transfer ayrı HOLD.",
-      "next": "Mevcut PR56 için dokuz kaynak grubunun exact aktarım kapılarını kapat; C50/R9, signed Authority/Scheduler; yeni aday farkı üretme. Doğrudan product-dev yazma yok.",
+      "next": "Yeni fark oluşturmadan bağımsız aktarım gruplarını incele; C50/R9 ve signed zincir ayrı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4159,10 +4283,11 @@
         "pr56_current_raw_and_workitem_carryforward_20261129",
         "projection_mime_integration_20261129",
         "workitem_content_readback_integration_20261129",
-        "canonical_ancestry_reconciliation_20261129"
+        "canonical_ancestry_reconciliation_20261129",
+        "exact_archive_offline_projection_closure_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "Ortak ürün geçmişi gerçek iki ebeveynli non-force merge ile adayda birleştirildi: behind 1 → 0, dört Git içerik çakışması manuel uzlaştırıldı, 593/593 ürün payload ve 1953/1953 aday dosyası aynen korundu. 31 ürün farkı değişmedi; yeni ürün kodu/test/kanonik aktarım/kabul yok.",
+      "delta": "Exact iki ZIP ve bütün ham manifest SHA-256 PASS (579/579, 593/593); özgün offline preflight çalıştırıldı, önceki 4 çakışma teyit edildi. Projection mevcut testleri 52/52 yerel PASS; ürün kaynak farkı 31→31, yeni kod/kanonik aktarım/plan-kabul delta 0.",
       "plan_checklist": {
         "done": 2,
         "total": 3,
@@ -4268,9 +4393,9 @@
       ],
       "development_percent": null,
       "status": "DEVAM",
-      "ready": "Rev21 adayında ortak geçmiş birleştirildi: f206374d artık merge-base, behind 0; kök tree ve 593 payload Rev20 ile birebir. 562 aynı blob, 14 yalnız adayda, 17 farklı; 31 fark dokuz aktarım grubuna eşlendi. Rev18 tam ZIP ve sonraki exact pin kanıtları korunuyor; yeni ZIP NOT_RUN.",
+      "ready": "Rev22 exact güncel iki ZIP CRC, tüm Git blob/kök/product tree ve ham manifest SHA-256 PASS: ortak 579/579, aday 593/593. Özgün offline preflight çalıştırıldı. DNS altyapısı değişmedi; kaynak arşiv erişim engeli kalktı. 31 fark (17 değişik, 14 aday-only) korunuyor.",
       "missing": "31 içerik farkı; PR56 taslak ve signed testler.",
-      "next": "Mevcut PR56 için dokuz kaynak grubunun exact aktarım kapılarını kapat; C50/R9, signed Authority/Scheduler; yeni aday farkı üretme. Doğrudan product-dev yazma yok.",
+      "next": "Mevcut kaynak paketlerini kanıtla, kontrollü PR aktarımı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4288,7 +4413,8 @@
         "full_exact_archive_integrity_20261129",
         "projection_mime_integration_20261129",
         "workitem_content_readback_integration_20261129",
-        "canonical_ancestry_reconciliation_20261129"
+        "canonical_ancestry_reconciliation_20261129",
+        "exact_archive_offline_projection_closure_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -4311,7 +4437,7 @@
         "percent": 66.7
       },
       "delta_pp": 0,
-      "delta": "Ortak ürün geçmişi gerçek iki ebeveynli non-force merge ile adayda birleştirildi: behind 1 → 0, dört Git içerik çakışması manuel uzlaştırıldı, 593/593 ürün payload ve 1953/1953 aday dosyası aynen korundu. 31 ürün farkı değişmedi; yeni ürün kodu/test/kanonik aktarım/kabul yok."
+      "delta": "Exact iki ZIP ve bütün ham manifest SHA-256 PASS (579/579, 593/593); özgün offline preflight çalıştırıldı, önceki 4 çakışma teyit edildi. Projection mevcut testleri 52/52 yerel PASS; ürün kaynak farkı 31→31, yeni kod/kanonik aktarım/plan-kabul delta 0."
     },
     {
       "operational_number": 2,
@@ -4623,9 +4749,9 @@
       ],
       "development_percent": null,
       "status": "KISMEN HAZIR",
-      "ready": "Finance overview mevcut TaskBudgetPanel kaynak aktarımı 1/1 izole adayda; yerel build, browser 503 HOLD ve gerçek loopback D0 200 veri akışı PASS_REPORTED (PR56). Exact LF/CRLF postimage doğrulandı. Mevcut CEO yetkili komut akışı ayrı. Browser/proxy MIME koruması ortaklaştırıldı; 15/15 seçili PASS. Önceki D0 WorkItem publication digest/readback aktarımı korunuyor; yeni adayda temel readback yanlış content digest'i reddediyor (15/15 yerel PASS). Gerçek yetkili POST/GET yok.",
+      "ready": "Finance overview mevcut TaskBudgetPanel kaynak aktarımı 1/1 izole adayda; yerel build, browser 503 HOLD ve gerçek loopback D0 200 veri akışı PASS_REPORTED (PR56). Exact LF/CRLF postimage doğrulandı. Mevcut CEO yetkili komut akışı ayrı. Browser/proxy MIME koruması ortaklaştırıldı; 15/15 seçili PASS. Önceki D0 WorkItem publication digest/readback aktarımı korunuyor; yeni adayda temel readback yanlış content digest'i reddediyor (15/15 yerel PASS). Gerçek yetkili POST/GET yok. Rev22 dört proxy MIME/deadline ve real timer 52/52 yerel PASS.",
       "missing": "Kanonik PR56 aktarımı, gerçek yetkili bütçe/settlement ve bağımsız kabul açık. W8 backend lock ham blob ve erişim logu bağımsız okunmadı. Gerçek CEO komutu HOLD.",
-      "next": "Finance kaynak tekrar geliştirme yok; PR56 kontrollü kapıları ve signed Authority/Scheduler bağımlılık zinciri. Gerçek finance ayrı HOLD.",
+      "next": "Kalan UI tüketici/build ve yetkili komut bağlantısı; kaynak tekrar geliştirme yok.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4634,7 +4760,8 @@
         "finance_local_build_browser_precheck_handover_20261128",
         "finance_positive_d0_and_candidate_transfer_20261128",
         "projection_mime_integration_20261129",
-        "workitem_content_readback_integration_20261129"
+        "workitem_content_readback_integration_20261129",
+        "exact_archive_offline_projection_closure_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -4667,7 +4794,7 @@
         "percent": 31.3
       },
       "delta_pp": 0,
-      "delta": "D0 WorkItem yayın content digest ortak readback doğrulaması: 1 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 14/15 → 15/15 seçili yerel PASS; yeni hedefli 1/2 → 2/2. Tam plan/kabul kriteri kapanışı yok."
+      "delta": "Exact iki ZIP ve bütün ham manifest SHA-256 PASS (579/579, 593/593); özgün offline preflight çalıştırıldı, önceki 4 çakışma teyit edildi. Projection mevcut testleri 52/52 yerel PASS; ürün kaynak farkı 31→31, yeni kod/kanonik aktarım/plan-kabul delta 0."
     },
     {
       "operational_number": 9,
@@ -4779,14 +4906,15 @@
       ],
       "development_percent": null,
       "status": "KISMEN HAZIR",
-      "ready": "Mevcut D0 plan ve projection kaynakları. D0 projection okuyucusu ortak exact MIME doğrulamasını kullanıyor; 15/15 seçili PASS.",
+      "ready": "Mevcut D0 plan ve projection kaynakları. D0 projection okuyucusu ortak exact MIME doğrulamasını kullanıyor; 15/15 seçili PASS. Rev22 Office dahil mevcut proxy doğrulaması PASS.",
       "missing": "Gerçek sonuç, bağımsız denetim ve ofis durumu.",
-      "next": "Kalıcı sonuç ve gerçek event projection.",
+      "next": "Gerçek event/sonuç ve bağımsız kabul; UI tüketici incelemesi.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
         "review",
-        "projection_mime_integration_20261129"
+        "projection_mime_integration_20261129",
+        "exact_archive_offline_projection_closure_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -4825,7 +4953,7 @@
         "percent": 31.8
       },
       "delta_pp": 0,
-      "delta": "D0 tarayıcı/proxy MIME ortaklaştırması 2 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 15/15 yerel seçili PASS; tam plan/kabul kriteri kapanışı yok."
+      "delta": "Exact iki ZIP ve bütün ham manifest SHA-256 PASS (579/579, 593/593); özgün offline preflight çalıştırıldı, önceki 4 çakışma teyit edildi. Projection mevcut testleri 52/52 yerel PASS; ürün kaynak farkı 31→31, yeni kod/kanonik aktarım/plan-kabul delta 0."
     },
     {
       "operational_number": 12,
@@ -4842,8 +4970,8 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "Rev18 tam ZIP kanıtı önceki SHA için; Rev20 adayında 591 aynı blob/mode/manifest pini + 2 yeniden ham SHA-256; 593/593 manifest yol/boyut; yeni tam ZIP NOT_RUN. Yeni WorkItem 15/15 yerel PASS (13 özgün + 2 hedefli), 20/20 exact bağımlı kaynak; önceki projection 15/15, Authority 28/30, Scheduler 19/19 ayrı kanıtlar. Rev21 kök/product tree ve manifest Rev20 ile aynıdır, 593/593 yol/boyut; new test NOT_RUN.",
-      "missing": "C50 0/2 pin ve 0/1 kurulum; G6A 0/2, PR46 0/12, Scheduler SQL 0/6, R9 0/9; W8/IV ve PR56 HOLD. Tam W8/Chromium NOT_RUN. Yerel özgün preflight ve yeni tam ZIP NOT_RUN.",
+      "ready": "Rev22 exact güncel iki ZIP CRC, tüm Git blob/kök/product tree ve ham manifest SHA-256 PASS: ortak 579/579, aday 593/593. Özgün offline preflight çalıştırıldı. DNS altyapısı değişmedi; kaynak arşiv erişim engeli kalktı. 31 fark (17 değişik, 14 aday-only) korunuyor. Projection 52/52 yerel PASS; önceki ayrı WorkItem/Authority/Scheduler kanıtları korunuyor.",
+      "missing": "C50 0/2 pin ve 0/1 kurulum; G6A 0/2, PR46 0/12, Scheduler SQL 0/6, R9 0/9; W8/IV ve PR56 HOLD.",
       "next": "Onaylı imzalı ortam ve zorunlu özgün etkilenen testler.",
       "as_of": "2026-11-29",
       "evidence_refs": [
@@ -4867,7 +4995,8 @@
         "full_exact_archive_integrity_20261129",
         "projection_mime_integration_20261129",
         "workitem_content_readback_integration_20261129",
-        "canonical_ancestry_reconciliation_20261129"
+        "canonical_ancestry_reconciliation_20261129",
+        "exact_archive_offline_projection_closure_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -4927,7 +5056,7 @@
         "percent": 20.9
       },
       "delta_pp": 0,
-      "delta": "Ortak ürün geçmişi gerçek iki ebeveynli non-force merge ile adayda birleştirildi: behind 1 → 0, dört Git içerik çakışması manuel uzlaştırıldı, 593/593 ürün payload ve 1953/1953 aday dosyası aynen korundu. 31 ürün farkı değişmedi; yeni ürün kodu/test/kanonik aktarım/kabul yok."
+      "delta": "Exact iki ZIP ve bütün ham manifest SHA-256 PASS (579/579, 593/593); özgün offline preflight çalıştırıldı, önceki 4 çakışma teyit edildi. Projection mevcut testleri 52/52 yerel PASS; ürün kaynak farkı 31→31, yeni kod/kanonik aktarım/plan-kabul delta 0."
     }
   ],
   "maintenance": {
@@ -5343,6 +5472,30 @@
       "evidence_ref": "canonical_ancestry_reconciliation_20261129",
       "closed_criteria": [],
       "acceptance_delta_pp": 0
+    },
+    {
+      "revision": 22,
+      "date": "2026-11-29",
+      "candidate": "db46bd4858b255bcf7e7e17aef4fae337bd91758",
+      "changed_sections": [
+        1,
+        3,
+        24,
+        25,
+        28,
+        32,
+        39
+      ],
+      "changed_operational": [
+        1,
+        8,
+        11,
+        12
+      ],
+      "reason": "Exact iki ZIP ve bütün ham manifest SHA-256 PASS (579/579, 593/593); özgün offline preflight çalıştırıldı, önceki 4 çakışma teyit edildi. Projection mevcut testleri 52/52 yerel PASS; ürün kaynak farkı 31→31, yeni kod/kanonik aktarım/plan-kabul delta 0.",
+      "evidence_ref": "exact_archive_offline_projection_closure_20261129",
+      "closed_criteria": [],
+      "acceptance_delta_pp": 0
     }
   ],
   "active_subtask_progress": {
@@ -5551,9 +5704,19 @@
     },
     "full_archive_verification": {
       "status": "PASS",
-      "candidate": "42f16c0c8797772d38117c114de30e0f87cd4358",
+      "candidate": "db46bd4858b255bcf7e7e17aef4fae337bd91758",
       "canonical": "f206374dd2cf463a4cea87aea9158f1647362a31",
-      "reference": "full_exact_archive_integrity_20261129"
+      "candidate_payloads": {
+        "verified": 593,
+        "total": 593
+      },
+      "canonical_payloads": {
+        "verified": 579,
+        "total": 579
+      },
+      "original_preflight": "PASS_REVIEW_REQUIRED",
+      "dns": "UNRESOLVED_ARCHIVE_WORKAROUND",
+      "reference": "exact_archive_offline_projection_closure_20261129"
     },
     "projection_mime": {
       "source_transfer": {
@@ -5582,11 +5745,9 @@
     "current_payload_integrity": {
       "current": 593,
       "total": 593,
-      "reused_exact_blob_manifest_pins": 591,
-      "new_raw_sha256": 0,
-      "new_full_archive": "NOT_RUN",
-      "evidence_ref": "canonical_ancestry_reconciliation_20261129",
-      "unchanged_from_rev20": 593
+      "full_raw_verified": 593,
+      "new_full_archive": "PASS",
+      "evidence_ref": "exact_archive_offline_projection_closure_20261129"
     },
     "current_readback": {
       "canonical": "f206374dd2cf463a4cea87aea9158f1647362a31",
@@ -5637,6 +5798,16 @@
       "source_groups": 9,
       "canonical_transfer": "HOLD",
       "evidence_ref": "canonical_ancestry_reconciliation_20261129"
+    },
+    "projection_proxy_affected_validation": {
+      "previous_fresh_archive_affected_tests": "NOT_RUN",
+      "current": 52,
+      "total": 52,
+      "classification": "SCOPED_EXISTING_TESTS_PASS",
+      "full_build": "NOT_RUN",
+      "browser": "NOT_RUN",
+      "canonical_transfer": "HOLD",
+      "evidence_ref": "exact_archive_offline_projection_closure_20261129"
     }
   }
 }
