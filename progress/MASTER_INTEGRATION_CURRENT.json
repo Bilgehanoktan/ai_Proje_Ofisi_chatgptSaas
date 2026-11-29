@@ -18017,10 +18017,10 @@
     "checklist_revision": 2,
     "checklist_status": "PROVISIONAL_REPORTING_METRIC",
     "checklist_rule": "Numeric completed/total plan milestone percentages; distinct from official weighted development and acceptance; no rollup averaging.",
-    "latest_table_revision": 33,
-    "latest_candidate": "cb05f22d696ce82fdd4b5560c9df29f311a212a3",
+    "latest_table_revision": 34,
+    "latest_candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
     "latest_delta_pp": 0,
-    "latest_delivery": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0.",
+    "latest_delivery": "Rev34: 5 mevcut ürün modülü + 2 özgün test kaynağı kanonik ve tek adayda aynı postimage ile birleştirildi. Lifecycle ve prefix mevcut bounded JSON helper'a bağlandı: 6/8→8/8 (%75→%100, +25 yp; yalnız bu 8 endpoint kaynak bağlantısı). Geç JSON/SSE/shared replay yayını HOLD. Strict TS5.8.3 PASS, 34 exact frontend kaynak/test girdisi; 114 PASS, 1 SKIP, 0 FAIL, 11 yeni yöntem. Gerçek backend/DB, tam build/Chromium/IV kabulü değil. 576/593 eş, 17 eski fark açık; plan/kabul delta 0.",
     "architecture_read_required": "H01 2026-11-28: every development/table update reads actual full Design Master relevant sections and applicable current addenda, exact source hash/lines, not index only; missing scope HOLD.",
     "active_subtask_progress": {
       "scope": "Existing three-file quarantine patch and four original suites only; no plan milestone closure or weighted development. Additional required PR46 signed flow separate.",
@@ -18269,18 +18269,18 @@
       "current_payload_integrity": {
         "current": 593,
         "total": 593,
-        "classification": "591 unchanged Git blob IDs + 2 exact locally tested postimages; full new archive NOT_RUN",
-        "evidence_ref": "rev32_projection_elapsed_deadline_candidate_20261129"
+        "classification": "586 unchanged candidate blobs plus 7 exact postimages; no new full archive",
+        "evidence_ref": "rev34_read_transport_integration_20261129"
       },
       "current_readback": {
-        "canonical": "538cce2676dc774e8fd344fd07afe79256dc9ae3",
-        "candidate": "cb05f22d696ce82fdd4b5560c9df29f311a212a3",
+        "canonical": "8d773ec7fc9eceb19cc9bde6f99e2149a7b4b7cc",
+        "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
         "canonical_entries": 582,
         "candidate_entries": 593,
         "exact_same": 576,
         "missing": 11,
         "changed": 6,
-        "evidence_ref": "rev33_projection_deadline_canonical_transfer_20261129"
+        "evidence_ref": "rev34_read_transport_integration_20261129"
       },
       "workitem_content_readback": {
         "source_transfer": {
@@ -18512,20 +18512,58 @@
           "changed": 6,
           "evidence_ref": "rev33_projection_deadline_canonical_transfer_20261129"
         }
+      },
+      "rev34_read_transport_integration": {
+        "evidence_ref": "rev34_read_transport_integration_20261129",
+        "source": {
+          "implementation_files": 5,
+          "existing_test_files": 2,
+          "canonical_transfer": "PASS",
+          "candidate_parity": "PASS"
+        },
+        "json_proxy_connections": {
+          "previous": 6,
+          "current": 8,
+          "total": 8,
+          "previous_percent": 75,
+          "current_percent": 100,
+          "delta_pp": 25,
+          "scope": "MVP, admission, outbox, task-budget, plan, office-workbench, lifecycle, lifecycle-prefix only"
+        },
+        "validation": {
+          "passed": 114,
+          "skipped": 1,
+          "failed": 0,
+          "new_methods": 11,
+          "exact_inputs": 34,
+          "full_build": "NOT_RUN",
+          "browser": "NOT_RUN",
+          "independent": "HOLD"
+        },
+        "readback": {
+          "canonical": "8d773ec7fc9eceb19cc9bde6f99e2149a7b4b7cc",
+          "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+          "canonical_entries": 582,
+          "candidate_entries": 593,
+          "exact_same": 576,
+          "missing": 11,
+          "changed": 6,
+          "evidence_ref": "rev34_read_transport_integration_20261129"
+        }
       }
     },
     "latest_dependency_evidence_ref": "rev31_raw_inventory_reconciliation_native_risk_20261129",
-    "latest_source_integrity_evidence_ref": "rev33_projection_deadline_canonical_transfer_20261129",
+    "latest_source_integrity_evidence_ref": "rev34_read_transport_integration_20261129",
     "latest_finance_evidence_ref": "rev26_ceo_finance_workitem_canonical_transfer_20261129",
     "current_readback": {
-      "canonical": "538cce2676dc774e8fd344fd07afe79256dc9ae3",
-      "candidate": "cb05f22d696ce82fdd4b5560c9df29f311a212a3",
+      "canonical": "8d773ec7fc9eceb19cc9bde6f99e2149a7b4b7cc",
+      "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
       "canonical_entries": 582,
       "candidate_entries": 593,
       "exact_same": 576,
       "missing": 11,
       "changed": 6,
-      "evidence_ref": "rev33_projection_deadline_canonical_transfer_20261129"
+      "evidence_ref": "rev34_read_transport_integration_20261129"
     }
   },
   "h01_maximum_controlled_integration_20261129": {
