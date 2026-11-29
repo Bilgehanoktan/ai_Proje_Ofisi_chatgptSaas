@@ -36,7 +36,7 @@ def read_pair_marker(path, *, admission):
         raise ValueError('D0_PAIR_PATH_HOLD')
     with guarded_read(p,suffix,PAIR_TABLES) as db:
         rows = db.execute('SELECT id,pair_id,tenant,company,environment,plan_digest,task_id,run_id,agent_id,principal FROM sample_pair LIMIT 2').fetchall()
-    if len(rows) != 1 or rows[0][0] != 1 or not _valid_pair(rows[0][1]) or rows[0][2:] != SCOPE:
+    if len(rows) != 1 or type(rows[0][0]) is not int or rows[0][0] != 1 or not _valid_pair(rows[0][1]) or rows[0][2:] != SCOPE:
         raise ValueError('D0_PAIR_SCOPE_HOLD')
     return rows[0][1]
 

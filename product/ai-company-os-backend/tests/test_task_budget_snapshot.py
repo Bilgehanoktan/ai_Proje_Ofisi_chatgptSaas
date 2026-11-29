@@ -51,7 +51,13 @@ class PairTests(TestCase):
 
     def test_legacy(self):
         self.change(self.a,'DROP TABLE sample_pair')
-        with self.assertRaises(sqlite3.Error): self.read()
+        with self.assertRaisesRegex(ValueError,'D0_PAIRED_READ_SCHEMA_HOLD'): self.read()
+
+    def test_noninteger_pair_marker_id(self):
+        self.change(self.a,'ALTER TABLE sample_pair RENAME TO original_pair')
+        self.change(self.a,'CREATE TABLE sample_pair AS SELECT CAST(id AS REAL) AS id,pair_id,tenant,company,environment,plan_digest,task_id,run_id,agent_id,principal FROM original_pair')
+        self.change(self.a,'DROP TABLE original_pair')
+        with self.assertRaisesRegex(ValueError,'D0_PAIR_SCOPE_HOLD'): self.read()
 
     def test_change_between_collects(self):
         values = iter([self.office,{**self.office,'sample_event_count':4}])

@@ -1,0 +1,112 @@
+{
+  "task": "H01-RESEARCH-FIRST-PAIRED-READ-REV23-20261129",
+  "classification": "ISOLATED_D0_SOURCE_REPAIR_NOT_CANONICAL_ACCEPTANCE",
+  "parent": "db46bd4858b255bcf7e7e17aef4fae337bd91758",
+  "canonical": "f206374dd2cf463a4cea87aea9158f1647362a31",
+  "governance": "6074db570e8867942e9d3ff65dcda580e1a19401",
+  "owner": "MI02/04 central integration; PR56 draft",
+  "files": [
+    {
+      "path": "product/ai-company-os-backend/app/core/development_review/task_budget_snapshot.py",
+      "blob": "ff2a78617ca7afae0d569dc4346f2947510bff58",
+      "sha256": "c5bbccb4f7103a36edda8fe6c4fd13694f5fbd9011e093dc8c79f0bc564b274b",
+      "bytes": 4546,
+      "previous_blob": "086584de235756f24aebea16657fa51793fc06e2"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_admission_sample.py",
+      "blob": "0fd65ce314175ddc270b9711692560a47ec8d75f",
+      "sha256": "6a9ae055a420b7123fdbf0c6a7aced5701531c004f19fa7fb847b83338d785f9",
+      "bytes": 6539,
+      "previous_blob": "11f31bf090bd8f08826cb7fd3227a9a082bd53b8"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_task_budget_snapshot.py",
+      "blob": "eaaf65905b0822bc07f3205ff435dd944d9cba20",
+      "sha256": "ce901f93f2c7d7e154ba7e2c442f1d91b89be2aec0047feb12b43c7d40f436d0",
+      "bytes": 4965,
+      "previous_blob": "94172c3b46e3858dd952162addcc83192783d31b"
+    },
+    {
+      "path": "product/SOURCE_MANIFEST.json",
+      "blob": "caec15b4ec31cd09b1fd1ddd98fc7003dc0e9030",
+      "sha256": "311b408c3d732bf38a44fa0d791e606d9af2245d3569e6e189c8314bdc0600f2",
+      "bytes": 130698,
+      "previous_blob": "7ac201a10351c991a9de1c2d3bbeff797d833005"
+    },
+    {
+      "path": "tests/evidence/H01_RESEARCH_FIRST_PAIRED_READ_REV23_20261129/admission_after.log",
+      "blob": "77f3f0f136ed180ae856e4d0fbb63d1af99034b3",
+      "sha256": "4a15f7d03c7bd8e47cf78ef60c955a801387d2bbda5513052b15895904436f58",
+      "bytes": 1449,
+      "previous_blob": null
+    },
+    {
+      "path": "tests/evidence/H01_RESEARCH_FIRST_PAIRED_READ_REV23_20261129/pair_after.log",
+      "blob": "e4bef064ce9176916f17d104992a03b6e8fcebca",
+      "sha256": "c13cf4e45ab9c25c6e3fd5218a673201ba24d47688eb1a92246a2fbf00ac81a7",
+      "bytes": 1170,
+      "previous_blob": null
+    },
+    {
+      "path": "tests/evidence/H01_RESEARCH_FIRST_PAIRED_READ_REV23_20261129/id_before.log",
+      "blob": "0a0b60d2c6cce7336bb88b463c3e5576f1315a6c",
+      "sha256": "8af83fb151aac3c29e42957d25525e80f8955289cd1b40b564430a4615c7c1fd",
+      "bytes": 823,
+      "previous_blob": null
+    }
+  ],
+  "manifest_entries": 593,
+  "source_differences": {
+    "before": 31,
+    "after": 33,
+    "modified": 19,
+    "candidate_only": 14,
+    "canonical_transfer": 0
+  },
+  "repair": "read_pair_marker requires exact int ID. Preserve rollback tests, add explicit schema HOLD with fixture trigger present, remove fixture trigger and verify rollback. Legacy test asserts explicit schema HOLD. New REAL marker negative test reproduces failure before fix and passes after.",
+  "architecture": {
+    "master": "DOC-REV-0158 full source",
+    "sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+    "lines": [
+      "112900-112928",
+      "119607-119626"
+    ],
+    "addenda": [
+      "docs/0186/ARCHITECTURE_AND_CATALOG.md",
+      "docs/0188/ARCHITECTURE_AND_CATALOG.md"
+    ],
+    "normative_change": false
+  },
+  "tests": {
+    "environment": "Python 3.13.5; SQLite 3.46.1; preinstalled unpinned dependencies; synthetic SQLite and TestClient",
+    "initial": {
+      "pass": 22,
+      "total": 25,
+      "error": 3
+    },
+    "new_negative_before": "FAIL",
+    "after": {
+      "pass": 26,
+      "total": 26,
+      "new_methods": 1
+    },
+    "raw_initial_local": [
+      {
+        "name": "admission.log",
+        "sha256": "d638150416cd4ef5b463e9c4ec8c747593a5b74b3daeaec2276f1bfd48a6cb01"
+      },
+      {
+        "name": "pair.log",
+        "sha256": "bd6efc51cbbea5f845720c4c313ab667f69db121ff52a08d49811109d80d30d7"
+      }
+    ],
+    "commands": [
+      "python -m unittest discover -s tests -p 'test_task_budget*.py' -v",
+      "python -m unittest discover -s tests -p 'test_admission_sample.py' -v"
+    ]
+  },
+  "impact": "No API, DB schema/migration, event, provider, grant, CI, PROD, spend or independent acceptance. D0 double-read is not atomic or authoritative. C50/R9, IAM/T1/PG and IV HOLD. No canonical transfer.",
+  "rollback": "Normal revert of isolated source commit; retain evidence and original archives.",
+  "next": "Review existing historical RESEARCH result and consumers, then separate scoped promotion through existing review procedure."
+}
