@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 29,
+  "revision": 30,
   "updated": "2026-11-29",
   "purpose": "Existing plan progress presentation; no new normative architecture, acceptance, criteria, authority or task IDs.",
   "source_format": "H01 uploaded sample: Alan / Tahmini gelişim / Durum / Hazır olan / Eksik olan / Sıradaki iş. Format only; no other project evidence or estimated percentages imported.",
@@ -10,7 +10,7 @@
     "blob": "2fc0596270b585feaf91cc731102ae84d43c6d89"
   },
   "observed": {
-    "governance": "d02079266bfd186cd760afc084555647b8daf7bc",
+    "governance": "a88994b39037706e710e1d40393cec1880555cd4",
     "product_dev": "9dafc274633a611f931660ef25fd0692f5f9aac4",
     "candidate_branch": "integration/h01-r6-research-unified-20261127",
     "candidate": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c",
@@ -2312,6 +2312,71 @@
       "new_product_tests": 0,
       "acceptance_delta_pp": 0,
       "rollback": "ordinary revert governance commit only; preserve local raw logs and old sources; no product or lock change."
+    },
+    "rev30_windows_supplier_inventory_reported_20261129": {
+      "date": "2026-11-29",
+      "classification": "H01_PASTED_WINDOWS_CONSOLE_REPORTED_EVIDENCE_RAW_JSON_PENDING_NO_PRODUCT_ACCEPTANCE",
+      "canonical": "9dafc274633a611f931660ef25fd0692f5f9aac4",
+      "candidate": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c",
+      "lock_sha256": "036fd649daf67874646018c12de91b6e27bb38acc3a0aef2989f7b67aad06c88",
+      "acquisition": {
+        "zip_sha256_reported": "PASS",
+        "source_pass": 2,
+        "npm_pass": 61,
+        "exit": 0,
+        "console": "ACQUISITION_PASS_REVIEW_REQUIRED"
+      },
+      "initial_inventory": {
+        "script_sha256": "ad22a8b36be16773e54e185b8fe85c4f58b6c232711821f2f031483be3db172b",
+        "script_local_hash_verified": true,
+        "source_pass": 2,
+        "npm_pass": 58,
+        "native_files": 41,
+        "notice_files": 154,
+        "license_metadata_mismatch": [],
+        "exit": 2,
+        "console": "INVENTORY_HOLD"
+      },
+      "targeted_inventory": {
+        "script_sha256": "dcb8c417da8a58884ecb5f2df7f310f2916d3bf4c1b94dafbdfed5c1e4328dd8",
+        "script_local_hash_verified": true,
+        "source_pass": 2,
+        "npm_pass": 61,
+        "native_files": 41,
+        "notice_files": 157,
+        "license_metadata_mismatch": [],
+        "exit": 0,
+        "console": "INVENTORY_PASS_REVIEW_REQUIRED",
+        "targeted_pass": [
+          [
+            "node_modules/@types/node",
+            "node/package.json"
+          ],
+          [
+            "node_modules/@types/react",
+            "react/package.json"
+          ],
+          [
+            "node_modules/@types/react-dom",
+            "react-dom/package.json"
+          ]
+        ],
+        "prior_reused": 58,
+        "limit": "Script cross-checks previous report and acquisition metadata; 58 tarballs not reread during targeted followup."
+      },
+      "pending_raw": [
+        "REV30_SUPPLIER_AUDIT.json",
+        "REV30B_SUPPLIER_AUDIT.json"
+      ],
+      "raw_hashes": "NOT_RECEIVED",
+      "native_sca": "HOLD",
+      "license_disposition": "HOLD",
+      "install": "NOT_RUN",
+      "build": "NOT_RUN",
+      "product_tests": "NOT_RUN",
+      "acceptance_delta_pp": 0,
+      "product_source_changes": 0,
+      "rollback": "ordinary revert governance-only commit"
     }
   },
   "detail_rows": [
@@ -3976,9 +4041,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "HOLD",
-      "ready": "Rev29: resmi 10.11.2026 OpenSSL duyurusu düzeltilmiş sürümleri 01.12.2026 için planlıyor; 4.0.4-dev exact upstream commit/tree sabitlendi ve duyurudaki beş 4.0 branch fix ata 5/5 doğrulandı (NEWS 12 CVE listeliyor; tüm 12 patch kanıtı değil). PyCA 50.0.2 signed commit/tree, özgün Cargo.lock ve build lock pinleri belirlendi. Frontend 14/14 LGPL paket adı/sürüm/lisans upstream metadata eşleşti; notice/LICENSE kaynak blobları sabit. Sharp 0.35.6/libvips 1.3.5 yeni aday, lock değişmedi. Edinim yardımcı aracı çalıştırıldı: 61/61 exact lock SHA512 pin metadata PASS; source 0/2 DNS BLOCKED, npm 0/61 (1 BLOCKED, 60 NOT_RUN), exit 2. Native binary, build, signed test ve bağımsız karar HOLD. Ürün kaynağı/plan/kabul delta 0.",
+      "ready": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0.",
       "missing": "Patch veya reviewed replacement/native provenance, bağımsız security/license, direct pins 0/2 ve install 0/1.",
-      "next": "MI01/MI10 + Codex: mevcut exact lock ile Rev29 acquire.py ağ erişimli izole ortamda çalıştır; Git object 2/2 ve npm byte 61/61 acquisition-only kanıt. OpenSSL stable release plan 01.12; dev kaynak derlemesi ancak review sonrası, pinli toolchain, native/RECORD/SCA/license ve bağımsız disposition. PR52 DO NOT INSTALL; gerçek signed akış kapıları ayrı.",
+      "next": "MI01/MI10: H01 REV30_SUPPLIER_AUDIT.json ve REV30B_SUPPLIER_AUDIT.json ham devirlerini al, exact lock/edinim hash bağını ve 58+3 satırı doğrula; native 41, notice 157, versions.json, toolchain bilgilerini incele. SCA/license/owner kararı ve onaylı ortam sonrası özgün testler. PR52 DO NOT INSTALL. Edinim tekrar edilmez.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
@@ -3989,10 +4054,11 @@
         "r9_api20_static_import_review_20261128",
         "rev27_dependency_and_core_runtime_boundary_20261129",
         "rev28_crypto_source_build_feasibility_20261129",
-        "rev29_pinned_upstream_dependency_acquisition_20261129"
+        "rev29_pinned_upstream_dependency_acquisition_20261129",
+        "rev30_windows_supplier_inventory_reported_20261129"
       ],
       "previous_status": "HOLD",
-      "delta": "Rev29: resmi 10.11.2026 OpenSSL duyurusu düzeltilmiş sürümleri 01.12.2026 için planlıyor; 4.0.4-dev exact upstream commit/tree sabitlendi ve duyurudaki beş 4.0 branch fix ata 5/5 doğrulandı (NEWS 12 CVE listeliyor; tüm 12 patch kanıtı değil). PyCA 50.0.2 signed commit/tree, özgün Cargo.lock ve build lock pinleri belirlendi. Frontend 14/14 LGPL paket adı/sürüm/lisans upstream metadata eşleşti; notice/LICENSE kaynak blobları sabit. Sharp 0.35.6/libvips 1.3.5 yeni aday, lock değişmedi. Edinim yardımcı aracı çalıştırıldı: 61/61 exact lock SHA512 pin metadata PASS; source 0/2 DNS BLOCKED, npm 0/61 (1 BLOCKED, 60 NOT_RUN), exit 2. Native binary, build, signed test ve bağımsız karar HOLD. Ürün kaynağı/plan/kabul delta 0.",
+      "delta": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0.",
       "plan_checklist": {
         "done": 1,
         "total": 4,
@@ -4044,9 +4110,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Rev29: resmi 10.11.2026 OpenSSL duyurusu düzeltilmiş sürümleri 01.12.2026 için planlıyor; 4.0.4-dev exact upstream commit/tree sabitlendi ve duyurudaki beş 4.0 branch fix ata 5/5 doğrulandı (NEWS 12 CVE listeliyor; tüm 12 patch kanıtı değil). PyCA 50.0.2 signed commit/tree, özgün Cargo.lock ve build lock pinleri belirlendi. Frontend 14/14 LGPL paket adı/sürüm/lisans upstream metadata eşleşti; notice/LICENSE kaynak blobları sabit. Sharp 0.35.6/libvips 1.3.5 yeni aday, lock değişmedi. Edinim yardımcı aracı çalıştırıldı: 61/61 exact lock SHA512 pin metadata PASS; source 0/2 DNS BLOCKED, npm 0/61 (1 BLOCKED, 60 NOT_RUN), exit 2. Native binary, build, signed test ve bağımsız karar HOLD. Ürün kaynağı/plan/kabul delta 0.",
+      "ready": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0.",
       "missing": "G6A 2, PR46 12, Scheduler SQL 6, R9 9 ve gerçek signed Memory/G7; C50/R9, W8/Chromium/IV HOLD.",
-      "next": "MI01/MI10 + Codex: mevcut exact lock ile Rev29 acquire.py ağ erişimli izole ortamda çalıştır; Git object 2/2 ve npm byte 61/61 acquisition-only kanıt. OpenSSL stable release plan 01.12; dev kaynak derlemesi ancak review sonrası, pinli toolchain, native/RECORD/SCA/license ve bağımsız disposition. PR52 DO NOT INSTALL; gerçek signed akış kapıları ayrı.",
+      "next": "MI01/MI10: H01 REV30_SUPPLIER_AUDIT.json ve REV30B_SUPPLIER_AUDIT.json ham devirlerini al, exact lock/edinim hash bağını ve 58+3 satırı doğrula; native 41, notice 157, versions.json, toolchain bilgilerini incele. SCA/license/owner kararı ve onaylı ortam sonrası özgün testler. PR52 DO NOT INSTALL. Edinim tekrar edilmez.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4072,10 +4138,11 @@
         "rev26_ceo_finance_workitem_canonical_transfer_20261129",
         "rev27_dependency_and_core_runtime_boundary_20261129",
         "rev28_crypto_source_build_feasibility_20261129",
-        "rev29_pinned_upstream_dependency_acquisition_20261129"
+        "rev29_pinned_upstream_dependency_acquisition_20261129",
+        "rev30_windows_supplier_inventory_reported_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "Rev29: resmi 10.11.2026 OpenSSL duyurusu düzeltilmiş sürümleri 01.12.2026 için planlıyor; 4.0.4-dev exact upstream commit/tree sabitlendi ve duyurudaki beş 4.0 branch fix ata 5/5 doğrulandı (NEWS 12 CVE listeliyor; tüm 12 patch kanıtı değil). PyCA 50.0.2 signed commit/tree, özgün Cargo.lock ve build lock pinleri belirlendi. Frontend 14/14 LGPL paket adı/sürüm/lisans upstream metadata eşleşti; notice/LICENSE kaynak blobları sabit. Sharp 0.35.6/libvips 1.3.5 yeni aday, lock değişmedi. Edinim yardımcı aracı çalıştırıldı: 61/61 exact lock SHA512 pin metadata PASS; source 0/2 DNS BLOCKED, npm 0/61 (1 BLOCKED, 60 NOT_RUN), exit 2. Native binary, build, signed test ve bağımsız karar HOLD. Ürün kaynağı/plan/kabul delta 0.",
+      "delta": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0.",
       "plan_checklist": {
         "done": 3,
         "total": 4,
@@ -4223,18 +4290,19 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "HOLD",
-      "ready": "Rev29: 14/14 LGPL supplier source package name/version/license matched, vendor notice/LICENSE pins. New Sharp 0.35.6/libvips 1.3.5 identified; existing lock unchanged. 61/61 SRI metadata, 0/61 actual tarballs (DNS). W8 acceptance 3/8 unchanged.",
+      "ready": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0.",
       "missing": "Binary/third-party notice/SBOM/security/license, approved npm ci, C07→C08→C05.",
-      "next": "MI01/05/10: mevcut lock tarball baytlarını SRI ile doğrula; native SBOM, notice, LGPL yükümlülükleri ve dağıtım kapsamı; Sharp 0.35.6/libvips 1.3.5 ayrı reviewed lock adayı (otomatik güncelleme yok). Ardından onaylı ortamda C07→C08→C05.",
+      "next": "MI01/MI10: H01 REV30_SUPPLIER_AUDIT.json ve REV30B_SUPPLIER_AUDIT.json ham devirlerini al, exact lock/edinim hash bağını ve 58+3 satırı doğrula; native 41, notice 157, versions.json, toolchain bilgilerini incele. SCA/license/owner kararı ve onaylı ortam sonrası özgün testler. PR52 DO NOT INSTALL. Edinim tekrar edilmez.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
         "rev27_dependency_and_core_runtime_boundary_20261129",
         "rev28_crypto_source_build_feasibility_20261129",
-        "rev29_pinned_upstream_dependency_acquisition_20261129"
+        "rev29_pinned_upstream_dependency_acquisition_20261129",
+        "rev30_windows_supplier_inventory_reported_20261129"
       ],
       "previous_status": "HOLD",
-      "delta": "Rev29: 14/14 LGPL supplier source package name/version/license matched, vendor notice/LICENSE pins. New Sharp 0.35.6/libvips 1.3.5 identified; existing lock unchanged. 61/61 SRI metadata, 0/61 actual tarballs (DNS). W8 acceptance 3/8 unchanged.",
+      "delta": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0.",
       "plan_checklist": {
         "done": 3,
         "total": 8,
@@ -4415,19 +4483,20 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "KISMEN HAZIR",
-      "ready": "Rev29: exact source and npm download-only helper prepared and check mode run. 2/2 source DNS BLOCKED, 1 npm DNS BLOCKED, 60 NOT_RUN; raw report and helper exact Git blobs. No build/install/test.",
+      "ready": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0.",
       "missing": "Exact approved runtime/checkout and wheel/third-party closure; original tests NOT_RUN.",
-      "next": "MI01/MI10 + Codex: mevcut exact lock ile Rev29 acquire.py ağ erişimli izole ortamda çalıştır; Git object 2/2 ve npm byte 61/61 acquisition-only kanıt. OpenSSL stable release plan 01.12; dev kaynak derlemesi ancak review sonrası, pinli toolchain, native/RECORD/SCA/license ve bağımsız disposition. PR52 DO NOT INSTALL; gerçek signed akış kapıları ayrı.",
+      "next": "MI01/MI10: H01 REV30_SUPPLIER_AUDIT.json ve REV30B_SUPPLIER_AUDIT.json ham devirlerini al, exact lock/edinim hash bağını ve 58+3 satırı doğrula; native 41, notice 157, versions.json, toolchain bilgilerini incele. SCA/license/owner kararı ve onaylı ortam sonrası özgün testler. PR52 DO NOT INSTALL. Edinim tekrar edilmez.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
         "pr56_raw_and_pr52_windows_preflight_handover_20261128",
         "c50_r9_publisher_provenance_requalification_20261128",
         "r9_api20_static_import_review_20261128",
-        "rev29_pinned_upstream_dependency_acquisition_20261129"
+        "rev29_pinned_upstream_dependency_acquisition_20261129",
+        "rev30_windows_supplier_inventory_reported_20261129"
       ],
       "previous_status": "KISMEN HAZIR",
-      "delta": "Rev29: exact source and npm download-only helper prepared and check mode run. 2/2 source DNS BLOCKED, 1 npm DNS BLOCKED, 60 NOT_RUN; raw report and helper exact Git blobs. No build/install/test.",
+      "delta": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0.",
       "plan_checklist": {
         "done": 1,
         "total": 3,
@@ -4769,9 +4838,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Rev29: resmi 10.11.2026 OpenSSL duyurusu düzeltilmiş sürümleri 01.12.2026 için planlıyor; 4.0.4-dev exact upstream commit/tree sabitlendi ve duyurudaki beş 4.0 branch fix ata 5/5 doğrulandı (NEWS 12 CVE listeliyor; tüm 12 patch kanıtı değil). PyCA 50.0.2 signed commit/tree, özgün Cargo.lock ve build lock pinleri belirlendi. Frontend 14/14 LGPL paket adı/sürüm/lisans upstream metadata eşleşti; notice/LICENSE kaynak blobları sabit. Sharp 0.35.6/libvips 1.3.5 yeni aday, lock değişmedi. Edinim yardımcı aracı çalıştırıldı: 61/61 exact lock SHA512 pin metadata PASS; source 0/2 DNS BLOCKED, npm 0/61 (1 BLOCKED, 60 NOT_RUN), exit 2. Native binary, build, signed test ve bağımsız karar HOLD. Ürün kaynağı/plan/kabul delta 0.",
+      "ready": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0.",
       "missing": "C50 pin 0/2, install 0/1; PR46/G6A/Scheduler/G7/Memory signed; frontend license/security; PR56 taslak.",
-      "next": "MI01/MI10 + Codex: mevcut exact lock ile Rev29 acquire.py ağ erişimli izole ortamda çalıştır; Git object 2/2 ve npm byte 61/61 acquisition-only kanıt. OpenSSL stable release plan 01.12; dev kaynak derlemesi ancak review sonrası, pinli toolchain, native/RECORD/SCA/license ve bağımsız disposition. PR52 DO NOT INSTALL; gerçek signed akış kapıları ayrı.",
+      "next": "MI01/MI10: H01 REV30_SUPPLIER_AUDIT.json ve REV30B_SUPPLIER_AUDIT.json ham devirlerini al, exact lock/edinim hash bağını ve 58+3 satırı doğrula; native 41, notice 157, versions.json, toolchain bilgilerini incele. SCA/license/owner kararı ve onaylı ortam sonrası özgün testler. PR52 DO NOT INSTALL. Edinim tekrar edilmez.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4800,10 +4869,11 @@
         "rev26_ceo_finance_workitem_canonical_transfer_20261129",
         "rev27_dependency_and_core_runtime_boundary_20261129",
         "rev28_crypto_source_build_feasibility_20261129",
-        "rev29_pinned_upstream_dependency_acquisition_20261129"
+        "rev29_pinned_upstream_dependency_acquisition_20261129",
+        "rev30_windows_supplier_inventory_reported_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "Rev29: resmi 10.11.2026 OpenSSL duyurusu düzeltilmiş sürümleri 01.12.2026 için planlıyor; 4.0.4-dev exact upstream commit/tree sabitlendi ve duyurudaki beş 4.0 branch fix ata 5/5 doğrulandı (NEWS 12 CVE listeliyor; tüm 12 patch kanıtı değil). PyCA 50.0.2 signed commit/tree, özgün Cargo.lock ve build lock pinleri belirlendi. Frontend 14/14 LGPL paket adı/sürüm/lisans upstream metadata eşleşti; notice/LICENSE kaynak blobları sabit. Sharp 0.35.6/libvips 1.3.5 yeni aday, lock değişmedi. Edinim yardımcı aracı çalıştırıldı: 61/61 exact lock SHA512 pin metadata PASS; source 0/2 DNS BLOCKED, npm 0/61 (1 BLOCKED, 60 NOT_RUN), exit 2. Native binary, build, signed test ve bağımsız karar HOLD. Ürün kaynağı/plan/kabul delta 0.",
+      "delta": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0.",
       "plan_checklist": {
         "done": 2,
         "total": 3,
@@ -4973,9 +5043,9 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "Rev29: resmi 10.11.2026 OpenSSL duyurusu düzeltilmiş sürümleri 01.12.2026 için planlıyor; 4.0.4-dev exact upstream commit/tree sabitlendi ve duyurudaki beş 4.0 branch fix ata 5/5 doğrulandı (NEWS 12 CVE listeliyor; tüm 12 patch kanıtı değil). PyCA 50.0.2 signed commit/tree, özgün Cargo.lock ve build lock pinleri belirlendi. Frontend 14/14 LGPL paket adı/sürüm/lisans upstream metadata eşleşti; notice/LICENSE kaynak blobları sabit. Sharp 0.35.6/libvips 1.3.5 yeni aday, lock değişmedi. Edinim yardımcı aracı çalıştırıldı: 61/61 exact lock SHA512 pin metadata PASS; source 0/2 DNS BLOCKED, npm 0/61 (1 BLOCKED, 60 NOT_RUN), exit 2. Native binary, build, signed test ve bağımsız karar HOLD. Ürün kaynağı/plan/kabul delta 0.",
+      "ready": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0.",
       "missing": "Gerçek approved C50/R9 wheel ve native/security/license; PR10 independent karar.",
-      "next": "MI01/MI10 + Codex: mevcut exact lock ile Rev29 acquire.py ağ erişimli izole ortamda çalıştır; Git object 2/2 ve npm byte 61/61 acquisition-only kanıt. OpenSSL stable release plan 01.12; dev kaynak derlemesi ancak review sonrası, pinli toolchain, native/RECORD/SCA/license ve bağımsız disposition. PR52 DO NOT INSTALL; gerçek signed akış kapıları ayrı. MI01/05/10: mevcut lock tarball baytlarını SRI ile doğrula; native SBOM, notice, LGPL yükümlülükleri ve dağıtım kapsamı; Sharp 0.35.6/libvips 1.3.5 ayrı reviewed lock adayı (otomatik güncelleme yok). Ardından onaylı ortamda C07→C08→C05.",
+      "next": "MI01/MI10: H01 REV30_SUPPLIER_AUDIT.json ve REV30B_SUPPLIER_AUDIT.json ham devirlerini al, exact lock/edinim hash bağını ve 58+3 satırı doğrula; native 41, notice 157, versions.json, toolchain bilgilerini incele. SCA/license/owner kararı ve onaylı ortam sonrası özgün testler. PR52 DO NOT INSTALL. Edinim tekrar edilmez.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4985,7 +5055,8 @@
         "r9_api20_static_import_review_20261128",
         "rev27_dependency_and_core_runtime_boundary_20261129",
         "rev28_crypto_source_build_feasibility_20261129",
-        "rev29_pinned_upstream_dependency_acquisition_20261129"
+        "rev29_pinned_upstream_dependency_acquisition_20261129",
+        "rev30_windows_supplier_inventory_reported_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -5016,7 +5087,7 @@
         "percent": 21.4
       },
       "delta_pp": 0,
-      "delta": "Rev29: resmi 10.11.2026 OpenSSL duyurusu düzeltilmiş sürümleri 01.12.2026 için planlıyor; 4.0.4-dev exact upstream commit/tree sabitlendi ve duyurudaki beş 4.0 branch fix ata 5/5 doğrulandı (NEWS 12 CVE listeliyor; tüm 12 patch kanıtı değil). PyCA 50.0.2 signed commit/tree, özgün Cargo.lock ve build lock pinleri belirlendi. Frontend 14/14 LGPL paket adı/sürüm/lisans upstream metadata eşleşti; notice/LICENSE kaynak blobları sabit. Sharp 0.35.6/libvips 1.3.5 yeni aday, lock değişmedi. Edinim yardımcı aracı çalıştırıldı: 61/61 exact lock SHA512 pin metadata PASS; source 0/2 DNS BLOCKED, npm 0/61 (1 BLOCKED, 60 NOT_RUN), exit 2. Native binary, build, signed test ve bağımsız karar HOLD. Ürün kaynağı/plan/kabul delta 0."
+      "delta": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0."
     },
     {
       "operational_number": 3,
@@ -5520,9 +5591,9 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "Rev29: resmi 10.11.2026 OpenSSL duyurusu düzeltilmiş sürümleri 01.12.2026 için planlıyor; 4.0.4-dev exact upstream commit/tree sabitlendi ve duyurudaki beş 4.0 branch fix ata 5/5 doğrulandı (NEWS 12 CVE listeliyor; tüm 12 patch kanıtı değil). PyCA 50.0.2 signed commit/tree, özgün Cargo.lock ve build lock pinleri belirlendi. Frontend 14/14 LGPL paket adı/sürüm/lisans upstream metadata eşleşti; notice/LICENSE kaynak blobları sabit. Sharp 0.35.6/libvips 1.3.5 yeni aday, lock değişmedi. Edinim yardımcı aracı çalıştırıldı: 61/61 exact lock SHA512 pin metadata PASS; source 0/2 DNS BLOCKED, npm 0/61 (1 BLOCKED, 60 NOT_RUN), exit 2. Native binary, build, signed test ve bağımsız karar HOLD. Ürün kaynağı/plan/kabul delta 0.",
+      "ready": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0.",
       "missing": "G6A 2, PR46 12, Scheduler SQL 6, R9 9 ve gerçek signed Memory/G7; C50/R9, W8/Chromium/IV HOLD.",
-      "next": "MI01/MI10 + Codex: mevcut exact lock ile Rev29 acquire.py ağ erişimli izole ortamda çalıştır; Git object 2/2 ve npm byte 61/61 acquisition-only kanıt. OpenSSL stable release plan 01.12; dev kaynak derlemesi ancak review sonrası, pinli toolchain, native/RECORD/SCA/license ve bağımsız disposition. PR52 DO NOT INSTALL; gerçek signed akış kapıları ayrı. MI01/05/10: mevcut lock tarball baytlarını SRI ile doğrula; native SBOM, notice, LGPL yükümlülükleri ve dağıtım kapsamı; Sharp 0.35.6/libvips 1.3.5 ayrı reviewed lock adayı (otomatik güncelleme yok). Ardından onaylı ortamda C07→C08→C05.",
+      "next": "MI01/MI10: H01 REV30_SUPPLIER_AUDIT.json ve REV30B_SUPPLIER_AUDIT.json ham devirlerini al, exact lock/edinim hash bağını ve 58+3 satırı doğrula; native 41, notice 157, versions.json, toolchain bilgilerini incele. SCA/license/owner kararı ve onaylı ortam sonrası özgün testler. PR52 DO NOT INSTALL. Edinim tekrar edilmez.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -5553,7 +5624,8 @@
         "rev26_ceo_finance_workitem_canonical_transfer_20261129",
         "rev27_dependency_and_core_runtime_boundary_20261129",
         "rev28_crypto_source_build_feasibility_20261129",
-        "rev29_pinned_upstream_dependency_acquisition_20261129"
+        "rev29_pinned_upstream_dependency_acquisition_20261129",
+        "rev30_windows_supplier_inventory_reported_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -5613,7 +5685,7 @@
         "percent": 20.9
       },
       "delta_pp": 0,
-      "delta": "Rev29: resmi 10.11.2026 OpenSSL duyurusu düzeltilmiş sürümleri 01.12.2026 için planlıyor; 4.0.4-dev exact upstream commit/tree sabitlendi ve duyurudaki beş 4.0 branch fix ata 5/5 doğrulandı (NEWS 12 CVE listeliyor; tüm 12 patch kanıtı değil). PyCA 50.0.2 signed commit/tree, özgün Cargo.lock ve build lock pinleri belirlendi. Frontend 14/14 LGPL paket adı/sürüm/lisans upstream metadata eşleşti; notice/LICENSE kaynak blobları sabit. Sharp 0.35.6/libvips 1.3.5 yeni aday, lock değişmedi. Edinim yardımcı aracı çalıştırıldı: 61/61 exact lock SHA512 pin metadata PASS; source 0/2 DNS BLOCKED, npm 0/61 (1 BLOCKED, 60 NOT_RUN), exit 2. Native binary, build, signed test ve bağımsız karar HOLD. Ürün kaynağı/plan/kabul delta 0."
+      "delta": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0."
     }
   ],
   "maintenance": {
@@ -6210,6 +6282,26 @@
       "evidence_ref": "rev29_pinned_upstream_dependency_acquisition_20261129",
       "closed_criteria": [],
       "acceptance_delta_pp": 0
+    },
+    {
+      "revision": 30,
+      "date": "2026-11-29",
+      "candidate": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c",
+      "changed_sections": [
+        27,
+        28,
+        30,
+        33,
+        39
+      ],
+      "changed_operational": [
+        2,
+        12
+      ],
+      "reason": "Rev30/30B: H01 Windows konsol devirleri edinim kaynak 2/2, npm byte 61/61, exit 0; ilk envanter 58/61, 41 native, 154 notice, exit 2; hedefli @types kök düzeltmesi sonrası 61/61, 41 native, 157 notice, 0 license metadata mismatch, exit 0 bildiriyor. 58 önceki satır yeniden kullanıldı, 3 hedef yeniden okundu. Yerel edinim ve envanter alt engelleri H01 konsol kanıtı düzeyinde kapandı; ham JSON dosyaları ve içerik/hash bağımsız doğrulaması henüz yok. Native SCA, lisans disposition, approved runtime, C50 signed, C07/C08/C05 HOLD. Kanonik kaynak ve kabul delta 0.",
+      "evidence_ref": "rev30_windows_supplier_inventory_reported_20261129",
+      "closed_criteria": [],
+      "acceptance_delta_pp": 0
     }
   ],
   "active_subtask_progress": {
@@ -6602,6 +6694,21 @@
       "source_bytes": "0/2 BLOCKED",
       "frontend_supplier_license_metadata": "14/14",
       "npm_bytes": "0/61 BLOCKED",
+      "approved_wheel": "0/1 HOLD",
+      "canonical_transfer": 0,
+      "product_tests": "NOT_RUN"
+    },
+    "rev30_windows_inventory": {
+      "evidence_ref": "rev30_windows_supplier_inventory_reported_20261129",
+      "source_acquisition": "2/2 USER_REPORTED_PASS_GIT_OBJECTS_ONLY",
+      "npm_acquisition": "61/61 USER_REPORTED_PASS_BYTES_ONLY",
+      "inventory": "61/61 USER_REPORTED_PASS_INVENTORY_ONLY",
+      "targeted": "3/3 USER_REPORTED_PASS",
+      "reused_prior": 58,
+      "native_files": 41,
+      "notice_files": 157,
+      "license_metadata_mismatch": 0,
+      "raw_reports": "NOT_RECEIVED",
       "approved_wheel": "0/1 HOLD",
       "canonical_transfer": 0,
       "product_tests": "NOT_RUN"
