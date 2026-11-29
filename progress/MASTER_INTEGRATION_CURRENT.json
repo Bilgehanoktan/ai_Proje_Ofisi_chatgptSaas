@@ -18017,10 +18017,10 @@
     "checklist_revision": 2,
     "checklist_status": "PROVISIONAL_REPORTING_METRIC",
     "checklist_rule": "Numeric completed/total plan milestone percentages; distinct from official weighted development and acceptance; no rollup averaging.",
-    "latest_table_revision": 28,
+    "latest_table_revision": 29,
     "latest_candidate": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c",
     "latest_delta_pp": 0,
-    "latest_delivery": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
+    "latest_delivery": "Rev29: resmi 10.11.2026 OpenSSL duyurusu düzeltilmiş sürümleri 01.12.2026 için planlıyor; 4.0.4-dev exact upstream commit/tree sabitlendi ve duyurudaki beş 4.0 branch fix ata 5/5 doğrulandı (NEWS 12 CVE listeliyor; tüm 12 patch kanıtı değil). PyCA 50.0.2 signed commit/tree, özgün Cargo.lock ve build lock pinleri belirlendi. Frontend 14/14 LGPL paket adı/sürüm/lisans upstream metadata eşleşti; notice/LICENSE kaynak blobları sabit. Sharp 0.35.6/libvips 1.3.5 yeni aday, lock değişmedi. Edinim yardımcı aracı çalıştırıldı: 61/61 exact lock SHA512 pin metadata PASS; source 0/2 DNS BLOCKED, npm 0/61 (1 BLOCKED, 60 NOT_RUN), exit 2. Native binary, build, signed test ve bağımsız karar HOLD. Ürün kaynağı/plan/kabul delta 0.",
     "architecture_read_required": "H01 2026-11-28: every development/table update reads actual full Design Master relevant sections and applicable current addenda, exact source hash/lines, not index only; missing scope HOLD.",
     "active_subtask_progress": {
       "scope": "Existing three-file quarantine patch and four original suites only; no plan milestone closure or weighted development. Additional required PR46 signed flow separate.",
@@ -18404,9 +18404,20 @@
         "approved_wheel": "0/1 HOLD",
         "canonical_transfer": 0,
         "product_tests": "NOT_RUN"
+      },
+      "rev29_dependency_acquisition": {
+        "evidence_ref": "rev29_pinned_upstream_dependency_acquisition_20261129",
+        "openssl_advisory_ancestry": "5/5 REMOTE_METADATA",
+        "upstream_source_pins": "2/2 REMOTE_METADATA",
+        "source_bytes": "0/2 BLOCKED",
+        "frontend_supplier_license_metadata": "14/14",
+        "npm_bytes": "0/61 BLOCKED",
+        "approved_wheel": "0/1 HOLD",
+        "canonical_transfer": 0,
+        "product_tests": "NOT_RUN"
       }
     },
-    "latest_dependency_evidence_ref": "rev28_crypto_source_build_feasibility_20261129",
+    "latest_dependency_evidence_ref": "rev29_pinned_upstream_dependency_acquisition_20261129",
     "latest_source_integrity_evidence_ref": "rev27_dependency_and_core_runtime_boundary_20261129",
     "latest_finance_evidence_ref": "rev26_ceo_finance_workitem_canonical_transfer_20261129",
     "current_readback": {

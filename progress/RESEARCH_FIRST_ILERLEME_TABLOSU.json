@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 28,
+  "revision": 29,
   "updated": "2026-11-29",
   "purpose": "Existing plan progress presentation; no new normative architecture, acceptance, criteria, authority or task IDs.",
   "source_format": "H01 uploaded sample: Alan / Tahmini gelişim / Durum / Hazır olan / Eksik olan / Sıradaki iş. Format only; no other project evidence or estimated percentages imported.",
@@ -10,7 +10,7 @@
     "blob": "2fc0596270b585feaf91cc731102ae84d43c6d89"
   },
   "observed": {
-    "governance": "15f7470cb4501b531e85bc8a8869def3428f059f",
+    "governance": "d02079266bfd186cd760afc084555647b8daf7bc",
     "product_dev": "9dafc274633a611f931660ef25fd0692f5f9aac4",
     "candidate_branch": "integration/h01-r6-research-unified-20261127",
     "candidate": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c",
@@ -2182,6 +2182,136 @@
       "new_product_tests": 0,
       "acceptance_delta_pp": 0,
       "rollback": "Normal revert governance-only commit; no product/lock change."
+    },
+    "rev29_pinned_upstream_dependency_acquisition_20261129": {
+      "date": "2026-11-29",
+      "classification": "UPSTREAM_PIN_AND_SUPPLIER_METADATA_PROOF_ACQUISITION_ATTEMPT_BLOCKED_NO_PRODUCT_TRANSFER",
+      "canonical": "9dafc274633a611f931660ef25fd0692f5f9aac4",
+      "candidate": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c",
+      "architecture": {
+        "rev0158_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+        "rev0158_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+        "read_lines": [
+          "28011-28023",
+          "28079-28094",
+          "112900-112928",
+          "119607-119626"
+        ],
+        "addenda_reused_unchanged": true,
+        "scope": "Ed25519, custody, F0/IV and protected transaction unchanged; no full master reconciliation claim"
+      },
+      "openssl": {
+        "advisory": "https://openssl-library.org/news/secadv/20261110.txt",
+        "scheduled_release": "2026-12-01",
+        "release_4_0_4_tag_lookup": "404",
+        "repo": "openssl/openssl",
+        "ref": "openssl-4.0",
+        "commit": "a2ae3a4af087d911488f0cca19352cab861f1720",
+        "tree": "1438bc023d14b1f4b01756789bfec18de953b3e8",
+        "version": "4.0.4-dev",
+        "version_blob": "f2c5f88140c78cf217049b3ab450ff279fc06594",
+        "news_blob": "0f1f74c992dcea213c64cdefc49d6e3838e86137",
+        "news_cves": 12,
+        "advisory_fix_ancestors": {
+          "CVE-2026-88822": "911eee8eb7550b95a206f1ad8cbdb986098982f3",
+          "CVE-2026-88823": "2f5fc833ff9b5bfe00b32f8b5c74f73c5773c682",
+          "CVE-2026-95691": "ec9d4de9d03989b29db5a3d7efdb4c285deaf386",
+          "CVE-2026-95692": "510872388f5d145cf870868b3d288a23822cb776",
+          "CVE-2026-107496": "a8531368ddb1f86d2a2782a8b693926bb67b59e7"
+        },
+        "verified_ancestor_count": 5,
+        "verified_ancestor_total": 5,
+        "comparison": "ahead, behind=0, merge base each listed exact fix; remote metadata not full raw checkout",
+        "commit_signature": "GitHub API unsigned",
+        "status": "REVIEW_CANDIDATE_NOT_STABLE_NOT_BUILT_NOT_APPROVED"
+      },
+      "pyca": {
+        "release": "50.0.2",
+        "repo": "pyca/cryptography",
+        "tag": "ccdf2da1cce4798ab0ea226693a074eef536c16e",
+        "commit": "4dda5c7fe4ae71b8925f2551910a0ef959df9c7a",
+        "tree": "1e7132e1f5ba3d0c7be7989cd15cf10c7d3a157a",
+        "signature": "GitHub API verified true; independent local trust verification NOT_RUN",
+        "cargo_lock_blob": "c40011072488099d4caf558b3407ada49829d805",
+        "build_requirements_blob": "5d3d08703eadd110dfece070ef03d6fefc414429",
+        "pyproject_blob": "d0187a8a7587ed4ae4d3993fd242bc7a079419a2",
+        "build": "NOT_RUN; no approved wheel"
+      },
+      "frontend": {
+        "lock_blob": "4cd33f437df85d7e74c7946a0999f76adf2e31fe",
+        "lock_sha256": "036fd649daf67874646018c12de91b6e27bb38acc3a0aef2989f7b67aad06c88",
+        "metadata": {
+          "match": 14,
+          "total": 14,
+          "scope": "exact name/version/license supplier package.json; not binary or license disposition",
+          "license_pins": {
+            "libvips-darwin-arm64": "00beee878ccc64995cf26e03177ab9af8f08bd74",
+            "libvips-darwin-x64": "52f614ce07ec17d37744682843c58abc2911fde0",
+            "libvips-linux-arm": "7fb4f7ae404a2267e48325459e472b6ff0b19e27",
+            "libvips-linux-arm64": "5dcfc225c202342662784c87e55017bb8eeee864",
+            "libvips-linux-ppc64": "9fe0a6e566728bf470974afc8cdc1a26c80fda0b",
+            "libvips-linux-riscv64": "76383885d1cd7d24c7e40cef4f0f83d25858c616",
+            "libvips-linux-s390x": "9a516d10672c841d4a5fb8e35d97586896f1ed66",
+            "libvips-linux-x64": "ed7d03cc89377e05e1d804b612dcbc7a1cb05f03",
+            "libvips-linuxmusl-arm64": "079d88acec506896903376f749104aa942ad0184",
+            "libvips-linuxmusl-x64": "fcf59dc0a3fa49763a23a5e8be8a3683ac9f982f",
+            "wasm32": "7771527907aa9d3453b51f2e44944aec473a3a3a",
+            "win32-arm64": "74e8b11e8138f3244ad75dcc7e6a7a7296edeabb",
+            "win32-ia32": "08ee7cc573feebea484bdb91a532854d9b81c921",
+            "win32-x64": "6091df3ad7a9e08162c7c60ca5c36094dc8f9855"
+          },
+          "libvips_repo": "lovell/sharp-libvips",
+          "libvips_tag": "v1.3.4",
+          "sharp_repo": "lovell/sharp",
+          "sharp_tag": "v0.35.5",
+          "notice_blob": "e6e343ff638ba6d444e1b5b2d66098bf0e9df098",
+          "license_blob": "8dada3edaf50dbc082c9a125058f25def75e625a"
+        },
+        "current": "sharp 0.35.5/libvips 1.3.4",
+        "new_candidate": "sharp 0.35.6/libvips 1.3.5",
+        "new_release_date": "2026-11-28",
+        "new_sharp_package_blob": "669b268983bb1f9bc5acce8d16ad2c76a9be1f51",
+        "lock_changed": false,
+        "status": "HOLD native bytes/SCA/license/owner"
+      },
+      "acquisition": {
+        "helper_path": "docs/master-integration/MI01-REV29-DEPENDENCY-ACQUISITION/acquire.py",
+        "helper_blob": "c5e2a326eab9f116997d3e09c430cd7945442cbb",
+        "helper_sha256": "c4394bcd69ae585fdb6a5091a39c3056f58be0aeb8b3efa608f244dfddd3d72f",
+        "raw_report_path": "docs/master-integration/MI01-REV29-DEPENDENCY-ACQUISITION/ACQUISITION_REPORT.json",
+        "raw_report_blob": "0a94e30525089219e35cbd894da1fb06fd0198aa",
+        "raw_report_sha256": "f56b0a19554f2c816f6040d4f09ba535c4fecced3bb8630afabdd680b43fc925",
+        "bundle_sha256": "44aa3f9a4bd318bd878025f0e5dc3beee8b91e57a774e6ccd849d9cfefdd15d9",
+        "local_python": "3.13.5",
+        "lock_metadata": {
+          "pass": 61,
+          "total": 61
+        },
+        "source_download": {
+          "pass": 0,
+          "blocked": 2,
+          "total": 2
+        },
+        "npm_download": {
+          "pass": 0,
+          "blocked": 1,
+          "not_run": 60,
+          "total": 61
+        },
+        "exit": 2,
+        "reason": "DNS resolution unavailable for github.com and registry.npmjs.org; no install, no execution, no build",
+        "classification": "acquisition-only helper, not product engine or product test"
+      },
+      "pr_heads": {
+        "10": "74b00439f2f7ef045e9c7cb5ebec9986e52dbde2",
+        "46": "098486f272047a4fef8ba07b90738f2baeb5351e",
+        "52": "28754b7b1a2c4387c03ef7df8bb6018d67f6dd08",
+        "56": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c"
+      },
+      "product_source_changes": 0,
+      "new_product_tests": 0,
+      "acceptance_delta_pp": 0,
+      "rollback": "ordinary revert governance commit only; preserve local raw logs and old sources; no product or lock change."
     }
   },
   "detail_rows": [
@@ -2316,9 +2446,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "DEVAM",
-      "ready": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
+      "ready": "Rev29: resmi 10.11.2026 OpenSSL duyurusu düzeltilmiş sürümleri 01.12.2026 için planlıyor; 4.0.4-dev exact upstream commit/tree sabitlendi ve duyurudaki beş 4.0 branch fix ata 5/5 doğrulandı (NEWS 12 CVE listeliyor; tüm 12 patch kanıtı değil). PyCA 50.0.2 signed commit/tree, özgün Cargo.lock ve build lock pinleri belirlendi. Frontend 14/14 LGPL paket adı/sürüm/lisans upstream metadata eşleşti; notice/LICENSE kaynak blobları sabit. Sharp 0.35.6/libvips 1.3.5 yeni aday, lock değişmedi. Edinim yardımcı aracı çalıştırıldı: 61/61 exact lock SHA512 pin metadata PASS; source 0/2 DNS BLOCKED, npm 0/61 (1 BLOCKED, 60 NOT_RUN), exit 2. Native binary, build, signed test ve bağımsız karar HOLD. Ürün kaynağı/plan/kabul delta 0.",
       "missing": "17 kaynak farkı; 12 IAM/ORG/T1, 4 Runtime/Model/Memory, 1 lock. Signed/tedarikçi kapıları açık.",
-      "next": "MI01/MI10: doğrulanmış düzeltilmiş OpenSSL kaynak/patch ve PyCA sdist provenance, pinli Rust/C/MSVC build ortamı, offline wheel ve native/RECORD/SCA/lisans; owner+bağımsız disposition sonrası exact signed PR46/G6A/G7/Memory/Scheduler. Frontend lock tedarikçi incelemesi ayrı.",
+      "next": "MI01/MI10 + Codex: mevcut exact lock ile Rev29 acquire.py ağ erişimli izole ortamda çalıştır; Git object 2/2 ve npm byte 61/61 acquisition-only kanıt. OpenSSL stable release plan 01.12; dev kaynak derlemesi ancak review sonrası, pinli toolchain, native/RECORD/SCA/license ve bağımsız disposition. PR52 DO NOT INSTALL; gerçek signed akış kapıları ayrı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
@@ -2343,10 +2473,11 @@
         "rev25_historical_projection_canonical_transfer_20261129",
         "rev26_ceo_finance_workitem_canonical_transfer_20261129",
         "rev27_dependency_and_core_runtime_boundary_20261129",
-        "rev28_crypto_source_build_feasibility_20261129"
+        "rev28_crypto_source_build_feasibility_20261129",
+        "rev29_pinned_upstream_dependency_acquisition_20261129"
       ],
       "previous_status": "DEVAM",
-      "delta": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
+      "delta": "Rev29: resmi 10.11.2026 OpenSSL duyurusu düzeltilmiş sürümleri 01.12.2026 için planlıyor; 4.0.4-dev exact upstream commit/tree sabitlendi ve duyurudaki beş 4.0 branch fix ata 5/5 doğrulandı (NEWS 12 CVE listeliyor; tüm 12 patch kanıtı değil). PyCA 50.0.2 signed commit/tree, özgün Cargo.lock ve build lock pinleri belirlendi. Frontend 14/14 LGPL paket adı/sürüm/lisans upstream metadata eşleşti; notice/LICENSE kaynak blobları sabit. Sharp 0.35.6/libvips 1.3.5 yeni aday, lock değişmedi. Edinim yardımcı aracı çalıştırıldı: 61/61 exact lock SHA512 pin metadata PASS; source 0/2 DNS BLOCKED, npm 0/61 (1 BLOCKED, 60 NOT_RUN), exit 2. Native binary, build, signed test ve bağımsız karar HOLD. Ürün kaynağı/plan/kabul delta 0.",
       "plan_checklist": {
         "done": 4,
         "total": 6,
@@ -3845,9 +3976,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "HOLD",
-      "ready": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
+      "ready": "Rev29: resmi 10.11.2026 OpenSSL duyurusu düzeltilmiş sürümleri 01.12.2026 için planlıyor; 4.0.4-dev exact upstream commit/tree sabitlendi ve duyurudaki beş 4.0 branch fix ata 5/5 doğrulandı (NEWS 12 CVE listeliyor; tüm 12 patch kanıtı değil). PyCA 50.0.2 signed commit/tree, özgün Cargo.lock ve build lock pinleri belirlendi. Frontend 14/14 LGPL paket adı/sürüm/lisans upstream metadata eşleşti; notice/LICENSE kaynak blobları sabit. Sharp 0.35.6/libvips 1.3.5 yeni aday, lock değişmedi. Edinim yardımcı aracı çalıştırıldı: 61/61 exact lock SHA512 pin metadata PASS; source 0/2 DNS BLOCKED, npm 0/61 (1 BLOCKED, 60 NOT_RUN), exit 2. Native binary, build, signed test ve bağımsız karar HOLD. Ürün kaynağı/plan/kabul delta 0.",
       "missing": "Patch veya reviewed replacement/native provenance, bağımsız security/license, direct pins 0/2 ve install 0/1.",
-      "next": "MI01/MI10: doğrulanmış düzeltilmiş OpenSSL kaynak/patch ve PyCA sdist provenance, pinli Rust/C/MSVC build ortamı, offline wheel ve native/RECORD/SCA/lisans; owner+bağımsız disposition sonrası exact signed PR46/G6A/G7/Memory/Scheduler. Frontend lock tedarikçi incelemesi ayrı.",
+      "next": "MI01/MI10 + Codex: mevcut exact lock ile Rev29 acquire.py ağ erişimli izole ortamda çalıştır; Git object 2/2 ve npm byte 61/61 acquisition-only kanıt. OpenSSL stable release plan 01.12; dev kaynak derlemesi ancak review sonrası, pinli toolchain, native/RECORD/SCA/license ve bağımsız disposition. PR52 DO NOT INSTALL; gerçek signed akış kapıları ayrı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
@@ -3857,10 +3988,11 @@
         "c50_r9_publisher_provenance_requalification_20261128",
         "r9_api20_static_import_review_20261128",
         "rev27_dependency_and_core_runtime_boundary_20261129",
-        "rev28_crypto_source_build_feasibility_20261129"
+        "rev28_crypto_source_build_feasibility_20261129",
+        "rev29_pinned_upstream_dependency_acquisition_20261129"
       ],
       "previous_status": "HOLD",
-      "delta": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
+      "delta": "Rev29: resmi 10.11.2026 OpenSSL duyurusu düzeltilmiş sürümleri 01.12.2026 için planlıyor; 4.0.4-dev exact upstream commit/tree sabitlendi ve duyurudaki beş 4.0 branch fix ata 5/5 doğrulandı (NEWS 12 CVE listeliyor; tüm 12 patch kanıtı değil). PyCA 50.0.2 signed commit/tree, özgün Cargo.lock ve build lock pinleri belirlendi. Frontend 14/14 LGPL paket adı/sürüm/lisans upstream metadata eşleşti; notice/LICENSE kaynak blobları sabit. Sharp 0.35.6/libvips 1.3.5 yeni aday, lock değişmedi. Edinim yardımcı aracı çalıştırıldı: 61/61 exact lock SHA512 pin metadata PASS; source 0/2 DNS BLOCKED, npm 0/61 (1 BLOCKED, 60 NOT_RUN), exit 2. Native binary, build, signed test ve bağımsız karar HOLD. Ürün kaynağı/plan/kabul delta 0.",
       "plan_checklist": {
         "done": 1,
         "total": 4,
@@ -3912,9 +4044,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
+      "ready": "Rev29: resmi 10.11.2026 OpenSSL duyurusu düzeltilmiş sürümleri 01.12.2026 için planlıyor; 4.0.4-dev exact upstream commit/tree sabitlendi ve duyurudaki beş 4.0 branch fix ata 5/5 doğrulandı (NEWS 12 CVE listeliyor; tüm 12 patch kanıtı değil). PyCA 50.0.2 signed commit/tree, özgün Cargo.lock ve build lock pinleri belirlendi. Frontend 14/14 LGPL paket adı/sürüm/lisans upstream metadata eşleşti; notice/LICENSE kaynak blobları sabit. Sharp 0.35.6/libvips 1.3.5 yeni aday, lock değişmedi. Edinim yardımcı aracı çalıştırıldı: 61/61 exact lock SHA512 pin metadata PASS; source 0/2 DNS BLOCKED, npm 0/61 (1 BLOCKED, 60 NOT_RUN), exit 2. Native binary, build, signed test ve bağımsız karar HOLD. Ürün kaynağı/plan/kabul delta 0.",
       "missing": "G6A 2, PR46 12, Scheduler SQL 6, R9 9 ve gerçek signed Memory/G7; C50/R9, W8/Chromium/IV HOLD.",
-      "next": "MI01/MI10: doğrulanmış düzeltilmiş OpenSSL kaynak/patch ve PyCA sdist provenance, pinli Rust/C/MSVC build ortamı, offline wheel ve native/RECORD/SCA/lisans; owner+bağımsız disposition sonrası exact signed PR46/G6A/G7/Memory/Scheduler. Frontend lock tedarikçi incelemesi ayrı.",
+      "next": "MI01/MI10 + Codex: mevcut exact lock ile Rev29 acquire.py ağ erişimli izole ortamda çalıştır; Git object 2/2 ve npm byte 61/61 acquisition-only kanıt. OpenSSL stable release plan 01.12; dev kaynak derlemesi ancak review sonrası, pinli toolchain, native/RECORD/SCA/license ve bağımsız disposition. PR52 DO NOT INSTALL; gerçek signed akış kapıları ayrı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -3939,10 +4071,11 @@
         "rev25_historical_projection_canonical_transfer_20261129",
         "rev26_ceo_finance_workitem_canonical_transfer_20261129",
         "rev27_dependency_and_core_runtime_boundary_20261129",
-        "rev28_crypto_source_build_feasibility_20261129"
+        "rev28_crypto_source_build_feasibility_20261129",
+        "rev29_pinned_upstream_dependency_acquisition_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
+      "delta": "Rev29: resmi 10.11.2026 OpenSSL duyurusu düzeltilmiş sürümleri 01.12.2026 için planlıyor; 4.0.4-dev exact upstream commit/tree sabitlendi ve duyurudaki beş 4.0 branch fix ata 5/5 doğrulandı (NEWS 12 CVE listeliyor; tüm 12 patch kanıtı değil). PyCA 50.0.2 signed commit/tree, özgün Cargo.lock ve build lock pinleri belirlendi. Frontend 14/14 LGPL paket adı/sürüm/lisans upstream metadata eşleşti; notice/LICENSE kaynak blobları sabit. Sharp 0.35.6/libvips 1.3.5 yeni aday, lock değişmedi. Edinim yardımcı aracı çalıştırıldı: 61/61 exact lock SHA512 pin metadata PASS; source 0/2 DNS BLOCKED, npm 0/61 (1 BLOCKED, 60 NOT_RUN), exit 2. Native binary, build, signed test ve bağımsız karar HOLD. Ürün kaynağı/plan/kabul delta 0.",
       "plan_checklist": {
         "done": 3,
         "total": 4,
@@ -4090,17 +4223,18 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "HOLD",
-      "ready": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
+      "ready": "Rev29: 14/14 LGPL supplier source package name/version/license matched, vendor notice/LICENSE pins. New Sharp 0.35.6/libvips 1.3.5 identified; existing lock unchanged. 61/61 SRI metadata, 0/61 actual tarballs (DNS). W8 acceptance 3/8 unchanged.",
       "missing": "Binary/third-party notice/SBOM/security/license, approved npm ci, C07→C08→C05.",
-      "next": "MI01/MI10: doğrulanmış düzeltilmiş OpenSSL kaynak/patch ve PyCA sdist provenance, pinli Rust/C/MSVC build ortamı, offline wheel ve native/RECORD/SCA/lisans; owner+bağımsız disposition sonrası exact signed PR46/G6A/G7/Memory/Scheduler. Frontend lock tedarikçi incelemesi ayrı.",
+      "next": "MI01/05/10: mevcut lock tarball baytlarını SRI ile doğrula; native SBOM, notice, LGPL yükümlülükleri ve dağıtım kapsamı; Sharp 0.35.6/libvips 1.3.5 ayrı reviewed lock adayı (otomatik güncelleme yok). Ardından onaylı ortamda C07→C08→C05.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
         "rev27_dependency_and_core_runtime_boundary_20261129",
-        "rev28_crypto_source_build_feasibility_20261129"
+        "rev28_crypto_source_build_feasibility_20261129",
+        "rev29_pinned_upstream_dependency_acquisition_20261129"
       ],
       "previous_status": "HOLD",
-      "delta": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
+      "delta": "Rev29: 14/14 LGPL supplier source package name/version/license matched, vendor notice/LICENSE pins. New Sharp 0.35.6/libvips 1.3.5 identified; existing lock unchanged. 61/61 SRI metadata, 0/61 actual tarballs (DNS). W8 acceptance 3/8 unchanged.",
       "plan_checklist": {
         "done": 3,
         "total": 8,
@@ -4281,18 +4415,19 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "KISMEN HAZIR",
-      "ready": "Previous Windows venv PASS; R9 scoped static import inventory recorded (73 candidate paths).",
+      "ready": "Rev29: exact source and npm download-only helper prepared and check mode run. 2/2 source DNS BLOCKED, 1 npm DNS BLOCKED, 60 NOT_RUN; raw report and helper exact Git blobs. No build/install/test.",
       "missing": "Exact approved runtime/checkout and wheel/third-party closure; original tests NOT_RUN.",
-      "next": "Codex on approved exact R9 scope, then original 9 API tests; signed C50 chain remains separate.",
-      "as_of": "2026-11-28",
+      "next": "MI01/MI10 + Codex: mevcut exact lock ile Rev29 acquire.py ağ erişimli izole ortamda çalıştır; Git object 2/2 ve npm byte 61/61 acquisition-only kanıt. OpenSSL stable release plan 01.12; dev kaynak derlemesi ancak review sonrası, pinli toolchain, native/RECORD/SCA/license ve bağımsız disposition. PR52 DO NOT INSTALL; gerçek signed akış kapıları ayrı.",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
         "pr56_raw_and_pr52_windows_preflight_handover_20261128",
         "c50_r9_publisher_provenance_requalification_20261128",
-        "r9_api20_static_import_review_20261128"
+        "r9_api20_static_import_review_20261128",
+        "rev29_pinned_upstream_dependency_acquisition_20261129"
       ],
       "previous_status": "KISMEN HAZIR",
-      "delta": "R9 API20 static explicit-import inventory: PR47 72 paths, 61 exact + 11 changed candidate blobs + 1 new helper = 73 candidate paths reviewed. No explicit crypto/uvicorn/psycopg import identified in scoped paths; third-party dynamic/runtime closure and security/licence remain HOLD. No new test, install, source transfer or plan milestone.",
+      "delta": "Rev29: exact source and npm download-only helper prepared and check mode run. 2/2 source DNS BLOCKED, 1 npm DNS BLOCKED, 60 NOT_RUN; raw report and helper exact Git blobs. No build/install/test.",
       "plan_checklist": {
         "done": 1,
         "total": 3,
@@ -4634,9 +4769,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
+      "ready": "Rev29: resmi 10.11.2026 OpenSSL duyurusu düzeltilmiş sürümleri 01.12.2026 için planlıyor; 4.0.4-dev exact upstream commit/tree sabitlendi ve duyurudaki beş 4.0 branch fix ata 5/5 doğrulandı (NEWS 12 CVE listeliyor; tüm 12 patch kanıtı değil). PyCA 50.0.2 signed commit/tree, özgün Cargo.lock ve build lock pinleri belirlendi. Frontend 14/14 LGPL paket adı/sürüm/lisans upstream metadata eşleşti; notice/LICENSE kaynak blobları sabit. Sharp 0.35.6/libvips 1.3.5 yeni aday, lock değişmedi. Edinim yardımcı aracı çalıştırıldı: 61/61 exact lock SHA512 pin metadata PASS; source 0/2 DNS BLOCKED, npm 0/61 (1 BLOCKED, 60 NOT_RUN), exit 2. Native binary, build, signed test ve bağımsız karar HOLD. Ürün kaynağı/plan/kabul delta 0.",
       "missing": "C50 pin 0/2, install 0/1; PR46/G6A/Scheduler/G7/Memory signed; frontend license/security; PR56 taslak.",
-      "next": "MI01/MI10: doğrulanmış düzeltilmiş OpenSSL kaynak/patch ve PyCA sdist provenance, pinli Rust/C/MSVC build ortamı, offline wheel ve native/RECORD/SCA/lisans; owner+bağımsız disposition sonrası exact signed PR46/G6A/G7/Memory/Scheduler. Frontend lock tedarikçi incelemesi ayrı.",
+      "next": "MI01/MI10 + Codex: mevcut exact lock ile Rev29 acquire.py ağ erişimli izole ortamda çalıştır; Git object 2/2 ve npm byte 61/61 acquisition-only kanıt. OpenSSL stable release plan 01.12; dev kaynak derlemesi ancak review sonrası, pinli toolchain, native/RECORD/SCA/license ve bağımsız disposition. PR52 DO NOT INSTALL; gerçek signed akış kapıları ayrı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4664,10 +4799,11 @@
         "rev25_historical_projection_canonical_transfer_20261129",
         "rev26_ceo_finance_workitem_canonical_transfer_20261129",
         "rev27_dependency_and_core_runtime_boundary_20261129",
-        "rev28_crypto_source_build_feasibility_20261129"
+        "rev28_crypto_source_build_feasibility_20261129",
+        "rev29_pinned_upstream_dependency_acquisition_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
+      "delta": "Rev29: resmi 10.11.2026 OpenSSL duyurusu düzeltilmiş sürümleri 01.12.2026 için planlıyor; 4.0.4-dev exact upstream commit/tree sabitlendi ve duyurudaki beş 4.0 branch fix ata 5/5 doğrulandı (NEWS 12 CVE listeliyor; tüm 12 patch kanıtı değil). PyCA 50.0.2 signed commit/tree, özgün Cargo.lock ve build lock pinleri belirlendi. Frontend 14/14 LGPL paket adı/sürüm/lisans upstream metadata eşleşti; notice/LICENSE kaynak blobları sabit. Sharp 0.35.6/libvips 1.3.5 yeni aday, lock değişmedi. Edinim yardımcı aracı çalıştırıldı: 61/61 exact lock SHA512 pin metadata PASS; source 0/2 DNS BLOCKED, npm 0/61 (1 BLOCKED, 60 NOT_RUN), exit 2. Native binary, build, signed test ve bağımsız karar HOLD. Ürün kaynağı/plan/kabul delta 0.",
       "plan_checklist": {
         "done": 2,
         "total": 3,
@@ -4773,9 +4909,9 @@
       ],
       "development_percent": null,
       "status": "DEVAM",
-      "ready": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
+      "ready": "Rev29: resmi 10.11.2026 OpenSSL duyurusu düzeltilmiş sürümleri 01.12.2026 için planlıyor; 4.0.4-dev exact upstream commit/tree sabitlendi ve duyurudaki beş 4.0 branch fix ata 5/5 doğrulandı (NEWS 12 CVE listeliyor; tüm 12 patch kanıtı değil). PyCA 50.0.2 signed commit/tree, özgün Cargo.lock ve build lock pinleri belirlendi. Frontend 14/14 LGPL paket adı/sürüm/lisans upstream metadata eşleşti; notice/LICENSE kaynak blobları sabit. Sharp 0.35.6/libvips 1.3.5 yeni aday, lock değişmedi. Edinim yardımcı aracı çalıştırıldı: 61/61 exact lock SHA512 pin metadata PASS; source 0/2 DNS BLOCKED, npm 0/61 (1 BLOCKED, 60 NOT_RUN), exit 2. Native binary, build, signed test ve bağımsız karar HOLD. Ürün kaynağı/plan/kabul delta 0.",
       "missing": "17 kaynak farkı; 12 IAM/ORG/T1, 4 Runtime/Model/Memory, 1 lock. Signed/tedarikçi kapıları açık.",
-      "next": "MI01/MI10: doğrulanmış düzeltilmiş OpenSSL kaynak/patch ve PyCA sdist provenance, pinli Rust/C/MSVC build ortamı, offline wheel ve native/RECORD/SCA/lisans; owner+bağımsız disposition sonrası exact signed PR46/G6A/G7/Memory/Scheduler. Frontend lock tedarikçi incelemesi ayrı.",
+      "next": "MI01/MI10 + Codex: mevcut exact lock ile Rev29 acquire.py ağ erişimli izole ortamda çalıştır; Git object 2/2 ve npm byte 61/61 acquisition-only kanıt. OpenSSL stable release plan 01.12; dev kaynak derlemesi ancak review sonrası, pinli toolchain, native/RECORD/SCA/license ve bağımsız disposition. PR52 DO NOT INSTALL; gerçek signed akış kapıları ayrı. MI01/05/10: mevcut lock tarball baytlarını SRI ile doğrula; native SBOM, notice, LGPL yükümlülükleri ve dağıtım kapsamı; Sharp 0.35.6/libvips 1.3.5 ayrı reviewed lock adayı (otomatik güncelleme yok). Ardından onaylı ortamda C07→C08→C05.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4800,7 +4936,8 @@
         "rev25_historical_projection_canonical_transfer_20261129",
         "rev26_ceo_finance_workitem_canonical_transfer_20261129",
         "rev27_dependency_and_core_runtime_boundary_20261129",
-        "rev28_crypto_source_build_feasibility_20261129"
+        "rev28_crypto_source_build_feasibility_20261129",
+        "rev29_pinned_upstream_dependency_acquisition_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -4823,7 +4960,7 @@
         "percent": 66.7
       },
       "delta_pp": 0,
-      "delta": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok."
+      "delta": "Rev29: resmi 10.11.2026 OpenSSL duyurusu düzeltilmiş sürümleri 01.12.2026 için planlıyor; 4.0.4-dev exact upstream commit/tree sabitlendi ve duyurudaki beş 4.0 branch fix ata 5/5 doğrulandı (NEWS 12 CVE listeliyor; tüm 12 patch kanıtı değil). PyCA 50.0.2 signed commit/tree, özgün Cargo.lock ve build lock pinleri belirlendi. Frontend 14/14 LGPL paket adı/sürüm/lisans upstream metadata eşleşti; notice/LICENSE kaynak blobları sabit. Sharp 0.35.6/libvips 1.3.5 yeni aday, lock değişmedi. Edinim yardımcı aracı çalıştırıldı: 61/61 exact lock SHA512 pin metadata PASS; source 0/2 DNS BLOCKED, npm 0/61 (1 BLOCKED, 60 NOT_RUN), exit 2. Native binary, build, signed test ve bağımsız karar HOLD. Ürün kaynağı/plan/kabul delta 0."
     },
     {
       "operational_number": 2,
@@ -4836,9 +4973,9 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
+      "ready": "Rev29: resmi 10.11.2026 OpenSSL duyurusu düzeltilmiş sürümleri 01.12.2026 için planlıyor; 4.0.4-dev exact upstream commit/tree sabitlendi ve duyurudaki beş 4.0 branch fix ata 5/5 doğrulandı (NEWS 12 CVE listeliyor; tüm 12 patch kanıtı değil). PyCA 50.0.2 signed commit/tree, özgün Cargo.lock ve build lock pinleri belirlendi. Frontend 14/14 LGPL paket adı/sürüm/lisans upstream metadata eşleşti; notice/LICENSE kaynak blobları sabit. Sharp 0.35.6/libvips 1.3.5 yeni aday, lock değişmedi. Edinim yardımcı aracı çalıştırıldı: 61/61 exact lock SHA512 pin metadata PASS; source 0/2 DNS BLOCKED, npm 0/61 (1 BLOCKED, 60 NOT_RUN), exit 2. Native binary, build, signed test ve bağımsız karar HOLD. Ürün kaynağı/plan/kabul delta 0.",
       "missing": "Gerçek approved C50/R9 wheel ve native/security/license; PR10 independent karar.",
-      "next": "MI01/MI10: doğrulanmış düzeltilmiş OpenSSL kaynak/patch ve PyCA sdist provenance, pinli Rust/C/MSVC build ortamı, offline wheel ve native/RECORD/SCA/lisans; owner+bağımsız disposition sonrası exact signed PR46/G6A/G7/Memory/Scheduler. Frontend lock tedarikçi incelemesi ayrı.",
+      "next": "MI01/MI10 + Codex: mevcut exact lock ile Rev29 acquire.py ağ erişimli izole ortamda çalıştır; Git object 2/2 ve npm byte 61/61 acquisition-only kanıt. OpenSSL stable release plan 01.12; dev kaynak derlemesi ancak review sonrası, pinli toolchain, native/RECORD/SCA/license ve bağımsız disposition. PR52 DO NOT INSTALL; gerçek signed akış kapıları ayrı. MI01/05/10: mevcut lock tarball baytlarını SRI ile doğrula; native SBOM, notice, LGPL yükümlülükleri ve dağıtım kapsamı; Sharp 0.35.6/libvips 1.3.5 ayrı reviewed lock adayı (otomatik güncelleme yok). Ardından onaylı ortamda C07→C08→C05.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4847,7 +4984,8 @@
         "c50_r9_publisher_provenance_requalification_20261128",
         "r9_api20_static_import_review_20261128",
         "rev27_dependency_and_core_runtime_boundary_20261129",
-        "rev28_crypto_source_build_feasibility_20261129"
+        "rev28_crypto_source_build_feasibility_20261129",
+        "rev29_pinned_upstream_dependency_acquisition_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -4878,7 +5016,7 @@
         "percent": 21.4
       },
       "delta_pp": 0,
-      "delta": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok."
+      "delta": "Rev29: resmi 10.11.2026 OpenSSL duyurusu düzeltilmiş sürümleri 01.12.2026 için planlıyor; 4.0.4-dev exact upstream commit/tree sabitlendi ve duyurudaki beş 4.0 branch fix ata 5/5 doğrulandı (NEWS 12 CVE listeliyor; tüm 12 patch kanıtı değil). PyCA 50.0.2 signed commit/tree, özgün Cargo.lock ve build lock pinleri belirlendi. Frontend 14/14 LGPL paket adı/sürüm/lisans upstream metadata eşleşti; notice/LICENSE kaynak blobları sabit. Sharp 0.35.6/libvips 1.3.5 yeni aday, lock değişmedi. Edinim yardımcı aracı çalıştırıldı: 61/61 exact lock SHA512 pin metadata PASS; source 0/2 DNS BLOCKED, npm 0/61 (1 BLOCKED, 60 NOT_RUN), exit 2. Native binary, build, signed test ve bağımsız karar HOLD. Ürün kaynağı/plan/kabul delta 0."
     },
     {
       "operational_number": 3,
@@ -5382,9 +5520,9 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
+      "ready": "Rev29: resmi 10.11.2026 OpenSSL duyurusu düzeltilmiş sürümleri 01.12.2026 için planlıyor; 4.0.4-dev exact upstream commit/tree sabitlendi ve duyurudaki beş 4.0 branch fix ata 5/5 doğrulandı (NEWS 12 CVE listeliyor; tüm 12 patch kanıtı değil). PyCA 50.0.2 signed commit/tree, özgün Cargo.lock ve build lock pinleri belirlendi. Frontend 14/14 LGPL paket adı/sürüm/lisans upstream metadata eşleşti; notice/LICENSE kaynak blobları sabit. Sharp 0.35.6/libvips 1.3.5 yeni aday, lock değişmedi. Edinim yardımcı aracı çalıştırıldı: 61/61 exact lock SHA512 pin metadata PASS; source 0/2 DNS BLOCKED, npm 0/61 (1 BLOCKED, 60 NOT_RUN), exit 2. Native binary, build, signed test ve bağımsız karar HOLD. Ürün kaynağı/plan/kabul delta 0.",
       "missing": "G6A 2, PR46 12, Scheduler SQL 6, R9 9 ve gerçek signed Memory/G7; C50/R9, W8/Chromium/IV HOLD.",
-      "next": "MI01/MI10: doğrulanmış düzeltilmiş OpenSSL kaynak/patch ve PyCA sdist provenance, pinli Rust/C/MSVC build ortamı, offline wheel ve native/RECORD/SCA/lisans; owner+bağımsız disposition sonrası exact signed PR46/G6A/G7/Memory/Scheduler. Frontend lock tedarikçi incelemesi ayrı.",
+      "next": "MI01/MI10 + Codex: mevcut exact lock ile Rev29 acquire.py ağ erişimli izole ortamda çalıştır; Git object 2/2 ve npm byte 61/61 acquisition-only kanıt. OpenSSL stable release plan 01.12; dev kaynak derlemesi ancak review sonrası, pinli toolchain, native/RECORD/SCA/license ve bağımsız disposition. PR52 DO NOT INSTALL; gerçek signed akış kapıları ayrı. MI01/05/10: mevcut lock tarball baytlarını SRI ile doğrula; native SBOM, notice, LGPL yükümlülükleri ve dağıtım kapsamı; Sharp 0.35.6/libvips 1.3.5 ayrı reviewed lock adayı (otomatik güncelleme yok). Ardından onaylı ortamda C07→C08→C05.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -5414,7 +5552,8 @@
         "rev25_historical_projection_canonical_transfer_20261129",
         "rev26_ceo_finance_workitem_canonical_transfer_20261129",
         "rev27_dependency_and_core_runtime_boundary_20261129",
-        "rev28_crypto_source_build_feasibility_20261129"
+        "rev28_crypto_source_build_feasibility_20261129",
+        "rev29_pinned_upstream_dependency_acquisition_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -5474,7 +5613,7 @@
         "percent": 20.9
       },
       "delta_pp": 0,
-      "delta": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok."
+      "delta": "Rev29: resmi 10.11.2026 OpenSSL duyurusu düzeltilmiş sürümleri 01.12.2026 için planlıyor; 4.0.4-dev exact upstream commit/tree sabitlendi ve duyurudaki beş 4.0 branch fix ata 5/5 doğrulandı (NEWS 12 CVE listeliyor; tüm 12 patch kanıtı değil). PyCA 50.0.2 signed commit/tree, özgün Cargo.lock ve build lock pinleri belirlendi. Frontend 14/14 LGPL paket adı/sürüm/lisans upstream metadata eşleşti; notice/LICENSE kaynak blobları sabit. Sharp 0.35.6/libvips 1.3.5 yeni aday, lock değişmedi. Edinim yardımcı aracı çalıştırıldı: 61/61 exact lock SHA512 pin metadata PASS; source 0/2 DNS BLOCKED, npm 0/61 (1 BLOCKED, 60 NOT_RUN), exit 2. Native binary, build, signed test ve bağımsız karar HOLD. Ürün kaynağı/plan/kabul delta 0."
     }
   ],
   "maintenance": {
@@ -6049,6 +6188,28 @@
       "evidence_ref": "rev28_crypto_source_build_feasibility_20261129",
       "closed_criteria": [],
       "acceptance_delta_pp": 0
+    },
+    {
+      "revision": 29,
+      "date": "2026-11-29",
+      "candidate": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c",
+      "changed_sections": [
+        3,
+        27,
+        28,
+        30,
+        33,
+        39
+      ],
+      "changed_operational": [
+        1,
+        2,
+        12
+      ],
+      "reason": "Rev29: resmi 10.11.2026 OpenSSL duyurusu düzeltilmiş sürümleri 01.12.2026 için planlıyor; 4.0.4-dev exact upstream commit/tree sabitlendi ve duyurudaki beş 4.0 branch fix ata 5/5 doğrulandı (NEWS 12 CVE listeliyor; tüm 12 patch kanıtı değil). PyCA 50.0.2 signed commit/tree, özgün Cargo.lock ve build lock pinleri belirlendi. Frontend 14/14 LGPL paket adı/sürüm/lisans upstream metadata eşleşti; notice/LICENSE kaynak blobları sabit. Sharp 0.35.6/libvips 1.3.5 yeni aday, lock değişmedi. Edinim yardımcı aracı çalıştırıldı: 61/61 exact lock SHA512 pin metadata PASS; source 0/2 DNS BLOCKED, npm 0/61 (1 BLOCKED, 60 NOT_RUN), exit 2. Native binary, build, signed test ve bağımsız karar HOLD. Ürün kaynağı/plan/kabul delta 0.",
+      "evidence_ref": "rev29_pinned_upstream_dependency_acquisition_20261129",
+      "closed_criteria": [],
+      "acceptance_delta_pp": 0
     }
   ],
   "active_subtask_progress": {
@@ -6430,6 +6591,17 @@
       "evidence_ref": "rev28_crypto_source_build_feasibility_20261129",
       "static_app_scope": "153/153 historical AST + changed current text readback",
       "direct_import_modules": 5,
+      "approved_wheel": "0/1 HOLD",
+      "canonical_transfer": 0,
+      "product_tests": "NOT_RUN"
+    },
+    "rev29_dependency_acquisition": {
+      "evidence_ref": "rev29_pinned_upstream_dependency_acquisition_20261129",
+      "openssl_advisory_ancestry": "5/5 REMOTE_METADATA",
+      "upstream_source_pins": "2/2 REMOTE_METADATA",
+      "source_bytes": "0/2 BLOCKED",
+      "frontend_supplier_license_metadata": "14/14",
+      "npm_bytes": "0/61 BLOCKED",
       "approved_wheel": "0/1 HOLD",
       "canonical_transfer": 0,
       "product_tests": "NOT_RUN"
