@@ -18017,10 +18017,10 @@
     "checklist_revision": 2,
     "checklist_status": "PROVISIONAL_REPORTING_METRIC",
     "checklist_rule": "Numeric completed/total plan milestone percentages; distinct from official weighted development and acceptance; no rollup averaging.",
-    "latest_table_revision": 26,
+    "latest_table_revision": 27,
     "latest_candidate": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c",
     "latest_delta_pp": 0,
-    "latest_delivery": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0.",
+    "latest_delivery": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
     "architecture_read_required": "H01 2026-11-28: every development/table update reads actual full Design Master relevant sections and applicable current addenda, exact source hash/lines, not index only; missing scope HOLD.",
     "active_subtask_progress": {
       "scope": "Existing three-file quarantine patch and four original suites only; no plan milestone closure or weighted development. Additional required PR46 signed flow separate.",
@@ -18281,7 +18281,7 @@
         "exact_same": 576,
         "missing": 11,
         "changed": 6,
-        "evidence_ref": "rev26_ceo_finance_workitem_canonical_transfer_20261129"
+        "evidence_ref": "rev27_dependency_and_core_runtime_boundary_20261129"
       },
       "workitem_content_readback": {
         "source_transfer": {
@@ -18313,15 +18313,15 @@
       "canonical_ancestry": {
         "previous_behind": 0,
         "current_behind": 0,
-        "previous_ahead": 31,
+        "previous_ahead": 32,
         "current_ahead": 32,
         "divergent_paths_reviewed": 4,
         "divergent_paths_total": 4,
-        "source_differences_before": 22,
+        "source_differences_before": 17,
         "source_differences_after": 17,
         "source_groups": 9,
-        "canonical_transfer": "PARTIAL_PR57_PR58_PR59_MERGED",
-        "evidence_ref": "rev26_ceo_finance_workitem_canonical_transfer_20261129"
+        "canonical_transfer": "NO_NEW_TRANSFER_SIGNED_AND_SUPPLIER_GATES_HOLD",
+        "evidence_ref": "rev27_dependency_and_core_runtime_boundary_20261129"
       },
       "projection_proxy_affected_validation": {
         "previous_fresh_archive_affected_tests": "NOT_RUN",
@@ -18376,10 +18376,30 @@
           "changed": 6,
           "evidence_ref": "rev26_ceo_finance_workitem_canonical_transfer_20261129"
         }
+      },
+      "rev27_dependency_diagnostic": {
+        "source_files_transferred": 0,
+        "runtime_mock": "7/7",
+        "core_org_mock": "19/19",
+        "signed_tests": "NOT_RUN",
+        "sql_fixtures": "7/7",
+        "frontend_lock_metadata": "61/61 integrity fields present",
+        "frontend_lock_license": "14 LGPL-containing entries HOLD",
+        "canonical": "UNCHANGED",
+        "readback": {
+          "canonical": "9dafc274633a611f931660ef25fd0692f5f9aac4",
+          "candidate": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c",
+          "canonical_entries": 582,
+          "candidate_entries": 593,
+          "exact_same": 576,
+          "missing": 11,
+          "changed": 6,
+          "evidence_ref": "rev27_dependency_and_core_runtime_boundary_20261129"
+        }
       }
     },
-    "latest_dependency_evidence_ref": "r9_api20_static_import_review_20261128",
-    "latest_source_integrity_evidence_ref": "rev26_ceo_finance_workitem_canonical_transfer_20261129",
+    "latest_dependency_evidence_ref": "rev27_dependency_and_core_runtime_boundary_20261129",
+    "latest_source_integrity_evidence_ref": "rev27_dependency_and_core_runtime_boundary_20261129",
     "latest_finance_evidence_ref": "rev26_ceo_finance_workitem_canonical_transfer_20261129",
     "current_readback": {
       "canonical": "9dafc274633a611f931660ef25fd0692f5f9aac4",
@@ -18389,7 +18409,7 @@
       "exact_same": 576,
       "missing": 11,
       "changed": 6,
-      "evidence_ref": "rev26_ceo_finance_workitem_canonical_transfer_20261129"
+      "evidence_ref": "rev27_dependency_and_core_runtime_boundary_20261129"
     }
   }
 }

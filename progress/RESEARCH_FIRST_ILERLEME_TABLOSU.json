@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 26,
+  "revision": 27,
   "updated": "2026-11-29",
   "purpose": "Existing plan progress presentation; no new normative architecture, acceptance, criteria, authority or task IDs.",
   "source_format": "H01 uploaded sample: Alan / Tahmini gelişim / Durum / Hazır olan / Eksik olan / Sıradaki iş. Format only; no other project evidence or estimated percentages imported.",
@@ -10,7 +10,7 @@
     "blob": "2fc0596270b585feaf91cc731102ae84d43c6d89"
   },
   "observed": {
-    "governance": "999b637751b9ecc309c658c3de4845a23632c5bb",
+    "governance": "797d150f3096b30291e4f7da950a1b831ebfd804",
     "product_dev": "9dafc274633a611f931660ef25fd0692f5f9aac4",
     "candidate_branch": "integration/h01-r6-research-unified-20261127",
     "candidate": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c",
@@ -1987,6 +1987,121 @@
         "evidence_ref": "rev26_ceo_finance_workitem_canonical_transfer_20261129"
       },
       "remaining": 17
+    },
+    "rev27_dependency_and_core_runtime_boundary_20261129": {
+      "date": "2026-11-29",
+      "classification": "EXACT_SOURCE_RECONSTRUCTION_AND_LOCAL_GUARDED_D0_DIAGNOSTIC_NO_SOURCE_TRANSFER_OR_ACCEPTANCE",
+      "canonical": "9dafc274633a611f931660ef25fd0692f5f9aac4",
+      "candidate": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c",
+      "architecture": {
+        "v135_sha256": "01e2258cb71a97f60a7a48aaef8a3282c905c32443cf3bd5d61a78ee5b93d0f9",
+        "v135_lines": [
+          "105040-105076",
+          "106397-106422",
+          "116785-116827"
+        ],
+        "rev0158_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+        "rev0158_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+        "rev0158_lines": [
+          "112900-112928",
+          "119607-119626"
+        ],
+        "finding": "Distinct authorities, review != authorization, exact owner and dependency gates preserved; complete later addenda reconciliation remains open."
+      },
+      "source": {
+        "candidate_payloads": 593,
+        "canonical_payloads": 582,
+        "exact_same": 576,
+        "changed": 6,
+        "only_candidate": 11,
+        "canonical_tree": "bfa6e1163e8e9c2190670b35345afa438dfde9e5",
+        "candidate_tree": "f03af3d10caecbc60f015008b2ac09b7a7c2887a",
+        "method": "Reconstructed payloads from local Rev23 exact archive and original f206 archive; calculated both live product Git tree hashes with current manifest Git blob inserted. Current manifest metadata read remotely; no claim locally downloaded raw current manifest."
+      },
+      "diagnostics": {
+        "python": "3.13.5",
+        "crypto_import": "explicitly denied; no cryptography loaded",
+        "runtime": {
+          "pass": 7,
+          "total": 7,
+          "scope": "MEM05E mock seam"
+        },
+        "core_org": {
+          "pass": 19,
+          "total": 19,
+          "scope": "SQLite historical membership and G5 stand-ins; not real signed G7"
+        },
+        "initial": {
+          "pass": 7,
+          "error": 19,
+          "reason": "local extraction omitted root database fixture directory; fixed by extracting original archive, no source change",
+          "log_sha256": "6c34f2f90cd3914c6a7a9b37f46069aa0f6db925e6a6b86896c900539bcaebf3"
+        },
+        "after": {
+          "pass": 26,
+          "total": 26,
+          "exit": 0,
+          "log_sha256": "50c5e3920525064f1fc8e74da4d8c48a0769091c17d874b047b3d1a8fbb7f52d"
+        },
+        "sql_fixtures": {
+          "verified": 7,
+          "total": 7,
+          "blobs": [
+            "6e4780bf9f267c0926b40d582d5afdbd6faa543c",
+            "180924e97ee1f31fa27332941a41e37fdf73017e",
+            "7b5d374bb7973b283e4fcfa0d796ed6128ef9d27",
+            "d5dc6abc045da14ef42e88b4e85e50e9062a1b27",
+            "e4c9a84ff705c39486579c393b1f3aaef9e34da9",
+            "0b5f9725f4020e4f41ec1a0090efa9cddc8a050f",
+            "edb2ef263204b89f88f172000ecb031428a027e4"
+          ]
+        }
+      },
+      "frontend_lock": {
+        "original_prs": [
+          40,
+          43
+        ],
+        "blob": "4cd33f437df85d7e74c7946a0999f76adf2e31fe",
+        "sha256": "036fd649daf67874646018c12de91b6e27bb38acc3a0aef2989f7b67aad06c88",
+        "package_records": 61,
+        "integrity_fields": "61/61 present; not package binary validation",
+        "root_metadata": "4/4",
+        "override_versions": "2/2",
+        "lgpl_including": 14,
+        "registry_urls": "61/61 npm registry",
+        "status": "HOLD; independent supplier security/license, actual package bytes, npm ci/build/browser outstanding"
+      },
+      "dependency": {
+        "local_installed_cryptography": "46.0.4 (not approved C50 runtime; not used by diagnostic)",
+        "publisher_release": "50.0.2",
+        "native": "OpenSSL 4.0.3",
+        "advisory": "CVE-2026-95692; 4.0.4 fixed version reported; no verified patched publisher wheel located",
+        "sources": [
+          "https://cryptography.io/en/50.0.2/changelog/",
+          "https://pypi.org/project/cryptography/",
+          "https://openssl-library.org/news/vulnerabilities-4.0/",
+          "https://cve.circl.lu/vuln/CVE-2026-95692"
+        ],
+        "install": "NOT_RUN; PR52 expressly NOT APPROVED"
+      },
+      "ownership": {
+        "pr46": "098486f272047a4fef8ba07b90738f2baeb5351e",
+        "pr52": "28754b7b1a2c4387c03ef7df8bb6018d67f6dd08",
+        "pr40": "1a75ea2cd287f8fbeab01f4ce5fd89c4197ba2c9",
+        "pr43": "5b6b5456a7a40e13bddc524f6476ab2d2339977e",
+        "pr56": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c",
+        "disposition": "No source promotion; IAM/G7 and Runtime recovered-memory depend on held signed paths; frontend lock has explicit supplier/security/license gate. Do not infer no overlap from title scan."
+      },
+      "raw_evidence": {
+        "zip": "AI_Company_OS_Rev27_Dogrulama_Kanitlari.zip",
+        "sha256": "6754a8f022310dfa778b580640c11dd5a0997127d0fb66523b1dc420eae856e9",
+        "audit_sha256": "86c81b6eae082749eaa94148b6d6fc38f0c1719c30f731e931c3bbebd32d3ada",
+        "location": "conversation artifact; not raw GitHub blobs"
+      },
+      "source_transfer": 0,
+      "remaining": 17,
+      "acceptance_delta_pp": 0
     }
   },
   "detail_rows": [
@@ -2121,9 +2236,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "DEVAM",
-      "ready": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0.",
-      "missing": "17 kaynak farkı: IAM/ORG/Authority/T1 12, Runtime/Model/Memory 4, frontend lock 1; PR56 taslak.",
-      "next": "Signed dependency ve özgün PR46/G6A/Scheduler koşullarını çöz; uygun bağımsız kaynakları aktar.",
+      "ready": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
+      "missing": "17 kaynak farkı; 12 IAM/ORG/T1, 4 Runtime/Model/Memory, 1 lock. Signed/tedarikçi kapıları açık.",
+      "next": "MI01/MI10 exact patched wheel/native ve lisans disposition; ardından etkilenen gerçek signed akış ve dar transfer.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
@@ -2146,10 +2261,11 @@
         "paired_read_guard_repair_20261129",
         "rev24_paired_read_canonical_transfer_20261129",
         "rev25_historical_projection_canonical_transfer_20261129",
-        "rev26_ceo_finance_workitem_canonical_transfer_20261129"
+        "rev26_ceo_finance_workitem_canonical_transfer_20261129",
+        "rev27_dependency_and_core_runtime_boundary_20261129"
       ],
       "previous_status": "DEVAM",
-      "delta": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0.",
+      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
       "plan_checklist": {
         "done": 4,
         "total": 6,
@@ -2295,16 +2411,17 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "HOLD",
-      "ready": "D5-G1/G2 ve PR46 D0 SessionClaimCheck mevcut.",
-      "missing": "Gerçek issuer/custody, HUMAN create/read izni ve bağımsız inceleme.",
-      "next": "PR46 gerçek IAM otoritesi ve proje iznini kesinleştir.",
-      "as_of": "2026-11-28",
+      "ready": "D5-G1/G2, PR46 SessionClaimCheck ve 19/19 Core/ORG tarihsel G7 mock sonucu; gerçek signed G5/G7 değil.",
+      "missing": "Gerçek issuer/custody, HUMAN create/read ve PR46 signed 12; no grant.",
+      "next": "İmzalı exact ortamı ve gerçek IAM/custody kararını doğrula.",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
-        "plan"
+        "plan",
+        "rev27_dependency_and_core_runtime_boundary_20261129"
       ],
-      "previous_status": null,
-      "delta": "İlk tablo kaydı; ürün kabul değişikliği yok.",
+      "previous_status": "HOLD",
+      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
       "plan_checklist": {
         "done": 1,
         "total": 5,
@@ -2349,7 +2466,13 @@
             "scope": "plan milestone only; not independent acceptance"
           }
         ]
-      }
+      },
+      "previous_plan_checklist": {
+        "done": 1,
+        "total": 5,
+        "percent": 20
+      },
+      "delta_pp": 0
     },
     {
       "plan_section": 6,
@@ -2357,17 +2480,18 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "HOLD",
-      "ready": "ORG D0 schema/operations/durable_ops fiziksel kaynağı eşlendi; proje team/proposal ile gerçek Project ayrıldı.",
-      "missing": "Yetkili Project head/revision, WorkOwner ve gerçek create/read izni kanıtı yok.",
-      "next": "Mevcut otorite hedefi ve sahip onayını belirle; ORG revision'ı Project revision sayma.",
-      "as_of": "2026-11-28",
+      "ready": "Core/ORG tarihsel üyelik/revision kontrolleri 19/19 D0/mock PASS; gerçek SQL fixture 7/7 blob eş.",
+      "missing": "Yetkili Project head, WorkOwner, gerçek create/read ve gerçek G5/G7 bağlamı.",
+      "next": "Mevcut Project mapping ve gerçek scoped IAM/ORG otoritesi; mock sonucu authority sayma.",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
         "plan",
-        "architecture_closure_review_20261128"
+        "architecture_closure_review_20261128",
+        "rev27_dependency_and_core_runtime_boundary_20261129"
       ],
       "previous_status": "HOLD",
-      "delta": "Mimari ve kaynak eşlemesi tamamlanan teknik inceleme; yeni kriter kapanışı yok, product/acceptance delta 0.",
+      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
       "plan_checklist": {
         "done": 1,
         "total": 4,
@@ -2562,9 +2686,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "HOLD",
-      "ready": "Mevcut strict T1 factory ve ORG guard adayda korunuyor; D0 WorkItem readback yanlış yayın content digest'ini HOLD ile reddediyor. 15/15 yerel PASS; gerçek COMMIT yok.",
-      "missing": "Authority bağlantısı, G6A fullchain 2 ve PR46; gerçek HUMAN COMMIT yok.",
-      "next": "İmzalı zorunlu akışı doğrula, son hunkı bağla; fallback yok.",
+      "ready": "D0 WorkItem readback önceki PR59'da kanonik. G7 19/19 tarihsel mock; gerçek protected COMMIT yok.",
+      "missing": "PR46 signed 12, G6A 2, gerçek G7, typed HUMAN COMMIT ve bağımsız custody.",
+      "next": "Onaylı signed ortamda zorunlu gerçek akış; sonra exact dar kaynak transferi.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
@@ -2576,10 +2700,11 @@
         "g6a_preclaim_actual_validation_20261128",
         "r8_org_transfer_20261128",
         "pr56_current_raw_and_workitem_carryforward_20261129",
-        "workitem_content_readback_integration_20261129"
+        "workitem_content_readback_integration_20261129",
+        "rev27_dependency_and_core_runtime_boundary_20261129"
       ],
       "previous_status": "HOLD",
-      "delta": "D0 WorkItem yayın content digest ortak readback doğrulaması: 1 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 14/15 → 15/15 seçili yerel PASS; yeni hedefli 1/2 → 2/2. Tam plan/kabul kriteri kapanışı yok.",
+      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
       "plan_checklist": {
         "done": 2,
         "total": 5,
@@ -2988,16 +3113,17 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "HOLD",
-      "ready": "Runtime, admission ve D0 okuma kaynakları mevcut; paired read guard aktarılmış.",
-      "missing": "Gerçek agent grant/lease, RunAdmission/T1 ve lifecycle.",
-      "next": "Ayrı AGENT admission ve mevcut Runtime sözleşmelerini bağla.",
-      "as_of": "2026-11-28",
+      "ready": "Runtime/MEM05E giriş köprüsünün 7/7 crypto-import-blocked D0/mock testi; eski clock/fallback ve drift korunuyor.",
+      "missing": "Gerçek grant/lease, signed recovered-memory ve RunAdmission/T1; aday kanonik değil.",
+      "next": "MI07/08 signed fullchain ve kaynak aktarımı.",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
-        "plan"
+        "plan",
+        "rev27_dependency_and_core_runtime_boundary_20261129"
       ],
-      "previous_status": null,
-      "delta": "İlk tablo kaydı; ürün kabul değişikliği yok.",
+      "previous_status": "HOLD",
+      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
       "plan_checklist": {
         "done": 1,
         "total": 4,
@@ -3035,7 +3161,13 @@
             "scope": "plan milestone only; not independent acceptance"
           }
         ]
-      }
+      },
+      "previous_plan_checklist": {
+        "done": 1,
+        "total": 4,
+        "percent": 25
+      },
+      "delta_pp": 0
     },
     {
       "plan_section": 17,
@@ -3043,16 +3175,17 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "DEVAM",
-      "ready": "PR53 router, registry ve recovered-memory sample adapter kaynakları korunuyor.",
-      "missing": "Gerçek yetkili sağlayıcı, model/maliyet ve Runtime yürütme.",
-      "next": "Mevcut model bağlantısını WorkItem/AgentRun bağlamında uzlaştır.",
-      "as_of": "2026-11-28",
+      "ready": "PR53 router ve mevcut recovered-memory sample adapter adayda; Runtime mock 7/7.",
+      "missing": "Gerçek signed recovery tüketicisi, approved C50, yetkili provider ve bütçe; 4 path HOLD.",
+      "next": "Exact signed recovery ve model/skill/owner recheck; provider kapalı.",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
-        "plan"
+        "plan",
+        "rev27_dependency_and_core_runtime_boundary_20261129"
       ],
-      "previous_status": null,
-      "delta": "İlk tablo kaydı; ürün kabul değişikliği yok.",
+      "previous_status": "DEVAM",
+      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
       "plan_checklist": {
         "done": 2,
         "total": 4,
@@ -3093,7 +3226,13 @@
             "scope": "plan milestone only; not independent acceptance"
           }
         ]
-      }
+      },
+      "previous_plan_checklist": {
+        "done": 2,
+        "total": 4,
+        "percent": 50
+      },
+      "delta_pp": 0
     },
     {
       "plan_section": 18,
@@ -3156,16 +3295,17 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "DEVAM",
-      "ready": "MEM05E Runtime, signed history, snapshot lineage korumaları mevcut.",
-      "missing": "Yetkili retrieval, T1 kalıcı WorkItem sonucu, gerçek scope.",
-      "next": "Memory/Model ve kalıcı sonuç sözleşmesini aynı görevde birleştir.",
-      "as_of": "2026-11-28",
+      "ready": "MEM05E gözlem bağlantısı 7/7 mock PASS; gerçek Ed25519/recovery çalıştırılmadı.",
+      "missing": "Signed Memory ve retrieval/kalıcı sonuç/authority.",
+      "next": "Approved C50 sonrası özgün recovery/consumer fullchain; no fallback.",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
-        "plan"
+        "plan",
+        "rev27_dependency_and_core_runtime_boundary_20261129"
       ],
-      "previous_status": null,
-      "delta": "İlk tablo kaydı; ürün kabul değişikliği yok.",
+      "previous_status": "DEVAM",
+      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
       "plan_checklist": {
         "done": 2,
         "total": 4,
@@ -3206,7 +3346,13 @@
             "scope": "plan milestone only; not independent acceptance"
           }
         ]
-      }
+      },
+      "previous_plan_checklist": {
+        "done": 2,
+        "total": 4,
+        "percent": 50
+      },
+      "delta_pp": 0
     },
     {
       "plan_section": 20,
@@ -3618,20 +3764,21 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "HOLD",
-      "ready": "R9 API20 static import scope: PR47 72 paths; candidate 73; 61 exact, 11 changed, 1 new; explicit crypto/uvicorn/psycopg import not observed.",
-      "missing": "Exact wheel runtime/native/licence and independent disposition; dynamic/third-party closure; direct pins 0/2; install 0/1.",
-      "next": "R9 exact wheel/runtime review separately; C50 native risk separate; install only in approved scope.",
-      "as_of": "2026-11-28",
+      "ready": "C50 PR52 25/25 wheel hash ve 809/809 RECORD tarihsel; local 46.0.4, approved değil. PyCA 50.0.2/OpenSSL 4.0.3; CVE-2026-95692 için patched wheel doğrulanamadı. Lock metadata 61 kayıt incelendi.",
+      "missing": "Patch veya reviewed replacement/native provenance, bağımsız security/license, direct pins 0/2 ve install 0/1.",
+      "next": "MI01/MI10 exact patched publisher artifact veya ayrı onaylı reproducible native-build seçeneği; PR52 DO NOT INSTALL korunur.",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
         "plan",
         "scheduler_state_distance_20261128",
         "pr56_raw_and_pr52_windows_preflight_handover_20261128",
         "c50_r9_publisher_provenance_requalification_20261128",
-        "r9_api20_static_import_review_20261128"
+        "r9_api20_static_import_review_20261128",
+        "rev27_dependency_and_core_runtime_boundary_20261129"
       ],
       "previous_status": "HOLD",
-      "delta": "R9 API20 static explicit-import inventory: PR47 72 paths, 61 exact + 11 changed candidate blobs + 1 new helper = 73 candidate paths reviewed. No explicit crypto/uvicorn/psycopg import identified in scoped paths; third-party dynamic/runtime closure and security/licence remain HOLD. No new test, install, source transfer or plan milestone.",
+      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
       "plan_checklist": {
         "done": 1,
         "total": 4,
@@ -3683,9 +3830,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0.",
-      "missing": "G6A 2, PR46 12, Scheduler SQL 6, R9 9; C50/R9, W8/Chromium/IV HOLD.",
-      "next": "Onaylı signed ortam ve kalan özgün etkilenen akışlar.",
+      "ready": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
+      "missing": "G6A 2, PR46 12, Scheduler SQL 6, R9 9 ve gerçek signed Memory/G7; C50/R9, W8/Chromium/IV HOLD.",
+      "next": "Önce exact approved dependency; ardından zorunlu etkilenmiş gerçek akışlar, mevcut mock kanıtı tekrar sayma.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -3708,10 +3855,11 @@
         "paired_read_guard_repair_20261129",
         "rev24_paired_read_canonical_transfer_20261129",
         "rev25_historical_projection_canonical_transfer_20261129",
-        "rev26_ceo_finance_workitem_canonical_transfer_20261129"
+        "rev26_ceo_finance_workitem_canonical_transfer_20261129",
+        "rev27_dependency_and_core_runtime_boundary_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0.",
+      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
       "plan_checklist": {
         "done": 3,
         "total": 4,
@@ -3859,15 +4007,16 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "HOLD",
-      "ready": "W8 3/8 kayıtlı; önceki dar kapsamlı kanıtlar korunuyor.",
-      "missing": "Kaynak sahibi/bağımlılık/lisans, resmi C07, gerçek C08, bağımsız C05.",
-      "next": "Mevcut W8 zincirinde sıradaki izinli kapıyı kapat.",
-      "as_of": "2026-11-28",
+      "ready": "Exact original npm lock PR40/43 ile eş; 61/61 integrity alanı, 4/4 root ve 2/2 override; 14 LGPL Sharp/libvips kaydı.",
+      "missing": "Binary/third-party notice/SBOM/security/license, approved npm ci, C07→C08→C05.",
+      "next": "MI01/MI10 supplier/security/license disposition; onaysız npm install veya lock promotion yok.",
+      "as_of": "2026-11-29",
       "evidence_refs": [
-        "plan"
+        "plan",
+        "rev27_dependency_and_core_runtime_boundary_20261129"
       ],
-      "previous_status": null,
-      "delta": "İlk tablo kaydı; ürün kabul değişikliği yok.",
+      "previous_status": "HOLD",
+      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
       "plan_checklist": {
         "done": 3,
         "total": 8,
@@ -3936,7 +4085,13 @@
             "scope": "plan milestone only; not independent acceptance"
           }
         ]
-      }
+      },
+      "previous_plan_checklist": {
+        "done": 3,
+        "total": 8,
+        "percent": 37.5
+      },
+      "delta_pp": 0
     },
     {
       "plan_section": 31,
@@ -4395,9 +4550,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0.",
-      "missing": "C50 pin 0/2, kurulum 0/1; G6A 2, PR46 12, Scheduler SQL 6; PR56 taslak.",
-      "next": "IAM/ORG/T1 ve Runtime/Memory signed review; frontend lock dependency/license review ayrı.",
+      "ready": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
+      "missing": "C50 pin 0/2, install 0/1; PR46/G6A/Scheduler/G7/Memory signed; frontend license/security; PR56 taslak.",
+      "next": "Öncelik bağımlılık kapısı ve exact signed source proof; bağımsız lock incelemesi. Tüm kalan source grupları HOLD.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4423,10 +4578,11 @@
         "paired_read_guard_repair_20261129",
         "rev24_paired_read_canonical_transfer_20261129",
         "rev25_historical_projection_canonical_transfer_20261129",
-        "rev26_ceo_finance_workitem_canonical_transfer_20261129"
+        "rev26_ceo_finance_workitem_canonical_transfer_20261129",
+        "rev27_dependency_and_core_runtime_boundary_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0.",
+      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
       "plan_checklist": {
         "done": 2,
         "total": 3,
@@ -4532,9 +4688,9 @@
       ],
       "development_percent": null,
       "status": "DEVAM",
-      "ready": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0.",
-      "missing": "17 kaynak farkı: IAM/ORG/Authority/T1 12, Runtime/Model/Memory 4, frontend lock 1; PR56 taslak.",
-      "next": "Signed dependency ve özgün PR46/G6A/Scheduler koşullarını çöz; uygun bağımsız kaynakları aktar.",
+      "ready": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
+      "missing": "17 kaynak farkı; 12 IAM/ORG/T1, 4 Runtime/Model/Memory, 1 lock. Signed/tedarikçi kapıları açık.",
+      "next": "MI01/MI10 exact patched wheel/native ve lisans disposition; ardından etkilenen gerçek signed akış ve dar transfer.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4557,7 +4713,8 @@
         "paired_read_guard_repair_20261129",
         "rev24_paired_read_canonical_transfer_20261129",
         "rev25_historical_projection_canonical_transfer_20261129",
-        "rev26_ceo_finance_workitem_canonical_transfer_20261129"
+        "rev26_ceo_finance_workitem_canonical_transfer_20261129",
+        "rev27_dependency_and_core_runtime_boundary_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -4580,7 +4737,7 @@
         "percent": 66.7
       },
       "delta_pp": 0,
-      "delta": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0."
+      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0."
     },
     {
       "operational_number": 2,
@@ -4593,16 +4750,17 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "Dependent technical review advanced: R9 scoped 73-path inventory, no explicit crypto/uvicorn/psycopg import observed.",
-      "missing": "Third-party/runtime closure, exact licence/security and independent disposition; C50 pin 0/2; real IAM HOLD.",
-      "next": "MI01/03API exact R9 wheel and runtime review; MI10 decision separate.",
-      "as_of": "2026-11-28",
+      "ready": "PR46 exact SHA ve PR52 NOT APPROVED readback; C50 native risk devam, patched publisher wheel doğrulanamadı.",
+      "missing": "Gerçek approved C50/R9 wheel ve native/security/license; PR10 independent karar.",
+      "next": "MI01/MI10 dependency owner disposition ve exact verified runtime; bağımsız IV ayrı.",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
         "review",
         "pr56_raw_and_pr52_windows_preflight_handover_20261128",
         "c50_r9_publisher_provenance_requalification_20261128",
-        "r9_api20_static_import_review_20261128"
+        "r9_api20_static_import_review_20261128",
+        "rev27_dependency_and_core_runtime_boundary_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -4633,7 +4791,7 @@
         "percent": 21.4
       },
       "delta_pp": 0,
-      "delta": "R9 API20 static explicit-import inventory: PR47 72 paths, 61 exact + 11 changed candidate blobs + 1 new helper = 73 candidate paths reviewed. No explicit crypto/uvicorn/psycopg import identified in scoped paths; third-party dynamic/runtime closure and security/licence remain HOLD. No new test, install, source transfer or plan milestone."
+      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0."
     },
     {
       "operational_number": 3,
@@ -4732,14 +4890,15 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "D0 IAM/ORG kaynağı ve gerçek Project yetkisi sınırı doğrulandı.",
-      "missing": "Gerçek issuer, Project authority, create/read permission yok.",
-      "next": "Yetkili HUMAN ve Project custody kararları.",
-      "as_of": "2026-11-28",
+      "ready": "D5-G1/G2, PR46 SessionClaimCheck ve 19/19 Core/ORG tarihsel G7 mock sonucu; gerçek signed G5/G7 değil.",
+      "missing": "Gerçek issuer/custody, HUMAN create/read ve PR46 signed 12; no grant.",
+      "next": "İmzalı exact ortamı ve gerçek IAM/custody kararını doğrula.",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
         "review",
-        "architecture_closure_review_20261128"
+        "architecture_closure_review_20261128",
+        "rev27_dependency_and_core_runtime_boundary_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -4765,7 +4924,7 @@
         "percent": 22.2
       },
       "delta_pp": 0,
-      "delta": "Mimari ve kaynak eşlemesi tamamlanan teknik inceleme; yeni kriter kapanışı yok, product/acceptance delta 0."
+      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0."
     },
     {
       "operational_number": 6,
@@ -4777,9 +4936,9 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "Mevcut strict T1 factory ve ORG guard adayda korunuyor; D0 WorkItem readback yanlış yayın content digest'ini HOLD ile reddediyor. 15/15 yerel PASS; gerçek COMMIT yok.",
-      "missing": "Authority wrapper bağlantısı ve 2 fullchain test + PR46; gerçek HUMAN COMMIT HOLD.",
-      "next": "İmzalı bağımlılık onayı ve zorunlu akış, sonra Authority.",
+      "ready": "D0 WorkItem readback önceki PR59'da kanonik. G7 19/19 tarihsel mock; gerçek protected COMMIT yok.",
+      "missing": "PR46 signed 12, G6A 2, gerçek G7, typed HUMAN COMMIT ve bağımsız custody.",
+      "next": "Onaylı signed ortamda zorunlu gerçek akış; sonra exact dar kaynak transferi.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4791,7 +4950,8 @@
         "g6a_preclaim_actual_validation_20261128",
         "r8_org_transfer_20261128",
         "pr56_current_raw_and_workitem_carryforward_20261129",
-        "workitem_content_readback_integration_20261129"
+        "workitem_content_readback_integration_20261129",
+        "rev27_dependency_and_core_runtime_boundary_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -4817,7 +4977,7 @@
         "percent": 33.3
       },
       "delta_pp": 0,
-      "delta": "D0 WorkItem yayın content digest ortak readback doğrulaması: 1 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 14/15 → 15/15 seçili yerel PASS; yeni hedefli 1/2 → 2/2. Tam plan/kabul kriteri kapanışı yok."
+      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0."
     },
     {
       "operational_number": 7,
@@ -4831,9 +4991,9 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "WorkItem yayın içerik digest'i kanonik readback guard'da zorunlu; 15/15 D0 özgün yöntem PASS. Mevcut demo API korunuyor.",
-      "missing": "Gerçek yetkili POST/GET, typed COMMIT ve request ID.",
-      "next": "A1 mapping ve IAM/T1 kapıları; onaysız POST/COMMIT yok.",
+      "ready": "Core/ORG 19/19 SQLite tarihsel mock, 7/7 SQL fixture pin; PR59 D0 readback kanonik.",
+      "missing": "Gerçek PG/RLS/COMMIT ve A1 owner/custody; signed T1 zinciri.",
+      "next": "Gerçek A1 sözleşme ve approved signed ortam; mock kanıtını kabul sayma.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4844,7 +5004,8 @@
         "r8_org_transfer_20261128",
         "pr56_current_raw_and_workitem_carryforward_20261129",
         "workitem_content_readback_integration_20261129",
-        "rev26_ceo_finance_workitem_canonical_transfer_20261129"
+        "rev26_ceo_finance_workitem_canonical_transfer_20261129",
+        "rev27_dependency_and_core_runtime_boundary_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -4879,7 +5040,7 @@
         "percent": 27.8
       },
       "delta_pp": 0,
-      "delta": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0."
+      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0."
     },
     {
       "operational_number": 8,
@@ -5003,9 +5164,9 @@
       ],
       "development_percent": null,
       "status": "DEVAM",
-      "ready": "PR57 paired guard ve PR59 FinanceStudio kanonik; kalan 4 Runtime/Model/Memory kaynak adayı korunuyor.",
-      "missing": "Signed recovered-memory, gerçek bütçe/settlement, dependency ve yürütme.",
-      "next": "MI07/08 exact bağımlılık ve signed recovery incelemesi; C50/R9 ayrı.",
+      "ready": "Runtime/MEM05E 7/7 crypto-import-blocked D0/mock; 4 recovered-memory/model kaynak adayı korunuyor.",
+      "missing": "Approved C50 ve signed recovered-memory tüketici; gerçek model/memory/bütçe/yürütme.",
+      "next": "MI07/08 signed recovery ve exact transfer; MI01/MI10 dependency gate.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -5013,7 +5174,8 @@
         "paired_read_guard_repair_20261129",
         "rev24_paired_read_canonical_transfer_20261129",
         "rev25_historical_projection_canonical_transfer_20261129",
-        "rev26_ceo_finance_workitem_canonical_transfer_20261129"
+        "rev26_ceo_finance_workitem_canonical_transfer_20261129",
+        "rev27_dependency_and_core_runtime_boundary_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -5049,7 +5211,7 @@
         "percent": 36.8
       },
       "delta_pp": 0,
-      "delta": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0."
+      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0."
     },
     {
       "operational_number": 11,
@@ -5132,9 +5294,9 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0.",
-      "missing": "G6A 2, PR46 12, Scheduler SQL 6, R9 9; C50/R9, W8/Chromium/IV HOLD.",
-      "next": "Onaylı signed ortam ve kalan özgün etkilenen akışlar.",
+      "ready": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
+      "missing": "G6A 2, PR46 12, Scheduler SQL 6, R9 9 ve gerçek signed Memory/G7; C50/R9, W8/Chromium/IV HOLD.",
+      "next": "Önce exact approved dependency; ardından zorunlu etkilenmiş gerçek akışlar, mevcut mock kanıtı tekrar sayma.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -5162,7 +5324,8 @@
         "paired_read_guard_repair_20261129",
         "rev24_paired_read_canonical_transfer_20261129",
         "rev25_historical_projection_canonical_transfer_20261129",
-        "rev26_ceo_finance_workitem_canonical_transfer_20261129"
+        "rev26_ceo_finance_workitem_canonical_transfer_20261129",
+        "rev27_dependency_and_core_runtime_boundary_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -5222,7 +5385,7 @@
         "percent": 20.9
       },
       "delta_pp": 0,
-      "delta": "PR59 MERGED: CEO Dashboard/ResearchRequestPanel, FinanceStudio ve WorkItem readback/test toplam 5 exact kaynak aktarıldı. 15/15 özgün WorkItem ve 6/6 TSX/mock yerel kontrol PASS; 582/582 kanonik payload hash/boyut doğrulandı. 593 aday kaynağından 576 eş, 6 farklı, 11 yalnız adayda; fark 22→17. Tam plan kriteri ve bağımsız kabul delta 0."
+      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0."
     }
   ],
   "maintenance": {
@@ -5744,6 +5907,37 @@
       "evidence_ref": "rev26_ceo_finance_workitem_canonical_transfer_20261129",
       "closed_criteria": [],
       "acceptance_delta_pp": 0
+    },
+    {
+      "revision": 27,
+      "date": "2026-11-29",
+      "candidate": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c",
+      "changed_sections": [
+        3,
+        5,
+        6,
+        9,
+        16,
+        17,
+        19,
+        27,
+        28,
+        30,
+        39
+      ],
+      "changed_operational": [
+        1,
+        2,
+        5,
+        6,
+        7,
+        10,
+        12
+      ],
+      "reason": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
+      "evidence_ref": "rev27_dependency_and_core_runtime_boundary_20261129",
+      "closed_criteria": [],
+      "acceptance_delta_pp": 0
     }
   ],
   "active_subtask_progress": {
@@ -6005,7 +6199,7 @@
       "exact_same": 576,
       "missing": 11,
       "changed": 6,
-      "evidence_ref": "rev26_ceo_finance_workitem_canonical_transfer_20261129"
+      "evidence_ref": "rev27_dependency_and_core_runtime_boundary_20261129"
     },
     "workitem_content_readback": {
       "source_transfer": {
@@ -6037,15 +6231,15 @@
     "canonical_ancestry": {
       "previous_behind": 0,
       "current_behind": 0,
-      "previous_ahead": 31,
+      "previous_ahead": 32,
       "current_ahead": 32,
       "divergent_paths_reviewed": 4,
       "divergent_paths_total": 4,
-      "source_differences_before": 22,
+      "source_differences_before": 17,
       "source_differences_after": 17,
       "source_groups": 9,
-      "canonical_transfer": "PARTIAL_PR57_PR58_PR59_MERGED",
-      "evidence_ref": "rev26_ceo_finance_workitem_canonical_transfer_20261129"
+      "canonical_transfer": "NO_NEW_TRANSFER_SIGNED_AND_SUPPLIER_GATES_HOLD",
+      "evidence_ref": "rev27_dependency_and_core_runtime_boundary_20261129"
     },
     "projection_proxy_affected_validation": {
       "previous_fresh_archive_affected_tests": "NOT_RUN",
@@ -6099,6 +6293,26 @@
         "missing": 11,
         "changed": 6,
         "evidence_ref": "rev26_ceo_finance_workitem_canonical_transfer_20261129"
+      }
+    },
+    "rev27_dependency_diagnostic": {
+      "source_files_transferred": 0,
+      "runtime_mock": "7/7",
+      "core_org_mock": "19/19",
+      "signed_tests": "NOT_RUN",
+      "sql_fixtures": "7/7",
+      "frontend_lock_metadata": "61/61 integrity fields present",
+      "frontend_lock_license": "14 LGPL-containing entries HOLD",
+      "canonical": "UNCHANGED",
+      "readback": {
+        "canonical": "9dafc274633a611f931660ef25fd0692f5f9aac4",
+        "candidate": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c",
+        "canonical_entries": 582,
+        "candidate_entries": 593,
+        "exact_same": 576,
+        "missing": 11,
+        "changed": 6,
+        "evidence_ref": "rev27_dependency_and_core_runtime_boundary_20261129"
       }
     }
   }
