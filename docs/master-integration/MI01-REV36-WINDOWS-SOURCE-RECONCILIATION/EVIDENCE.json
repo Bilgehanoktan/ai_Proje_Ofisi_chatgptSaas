@@ -1,0 +1,151 @@
+{
+  "revision": 36,
+  "date": "2026-11-29",
+  "classification": "DIRECT_FULL_REPOSITORY_SOURCE_ARCHIVE_VERIFICATION_AND_H01_REPORTED_WINDOWS_ENVIRONMENT_NOT_PRODUCT_ACCEPTANCE",
+  "governance_parent": "94db35751ed84ab37a1ea23880b4490ed0492db5",
+  "canonical": "0f131276e28de4a3651b13d2881ceb40483a5b15",
+  "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+  "raw_report": {
+    "name": "REV35_WINDOWS_REPORT.json",
+    "bytes": 5053,
+    "sha256": "9a1372251e59e4b5c0a3dd683ccaedd6c517dd782c8c443b3897364601f38127",
+    "console_hash_match": true,
+    "runner_sha256": "1e13e6574f142550432cdbdc28b23b9c07ff53e2027a8eb7f67f243f8ff1089b",
+    "created_utc": "2026-11-29T20:30:52.417007+00:00",
+    "storage": "original conversation upload; machine-local paths and username omitted from GitHub derived evidence"
+  },
+  "archives": [
+    {
+      "role": "canonical",
+      "file": "0f131276e28de4a3651b13d2881ceb40483a5b15.zip",
+      "bytes": 6391466,
+      "sha256": "86510a872b77052de7cbf5196b58818f8d3e504e25c781f8ba4b053414b2c226",
+      "commit": "0f131276e28de4a3651b13d2881ceb40483a5b15",
+      "root_tree": "78988fd895f88c75216a0000d941e3d6cedebcf5",
+      "manifest_blob": "3dcd8d9187e3e21872b995fe2a195ff4ee431e53",
+      "payloads": 583,
+      "repository_blob_paths": 1913,
+      "unique_blobs": 1732
+    },
+    {
+      "role": "candidate",
+      "file": "4aad8af732eed690770beee137f0a8ed28c9fbee.zip",
+      "bytes": 6551191,
+      "sha256": "e007f31231aa727358006adcad747889780e597e1dd1f1ebe4cdb12406ee00ae",
+      "commit": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+      "root_tree": "f9476af366b6fd3216fa7cf599bb154086dd08b5",
+      "manifest_blob": "1d95c51e75404e16a04ca0b0a611ff074ab95c81",
+      "payloads": 593,
+      "repository_blob_paths": 1966,
+      "unique_blobs": 1783
+    }
+  ],
+  "verification": {
+    "raw_files": "3/3 SHA256 match",
+    "zip_crc": "2/2 PASS",
+    "casefold_duplicate_files": 0,
+    "manifest_payloads": "1176/1176 exact bytes and SHA256, overlapping sources not unique product gain",
+    "root_trees": "2/2 reconstructed Git SHA1 tree identities equal live GitHub",
+    "repo_blob_paths": "3879/3879 across two snapshots; not unique files across snapshots",
+    "remote_tree_mode": "100644 for all blob paths; both trees untruncated",
+    "manifest_file_set": "2/2 exact",
+    "archive_storage": "Exact Git commits already hold identical source trees; no duplicate ZIP blobs committed. Original archive bytes retained as conversation uploads and hashes pinned."
+  },
+  "architecture": {
+    "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+    "master_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+    "read_ranges": [
+      "28011-28023",
+      "28079-28094",
+      "112900-112928",
+      "119607-119626"
+    ],
+    "addenda": [
+      "docs/0207/ARCHITECTURE_AND_CATALOG.md@4d9bb9f435f1e2904beb568d2e6cd2c37e43a08d",
+      "docs/implementation_plan/INTEGRATION_SEQUENCE_0218_0225.md@1dc69f572cac48a0a9ae0da2a1a5cf95eb1141da"
+    ],
+    "normative_change": false
+  },
+  "windows_reported": {
+    "python": "3.13.17 AMD64; 3.14 default launcher also present",
+    "git_node_npm": "PATH present",
+    "chrome_edge": "known locations present; no browser run",
+    "visual_studio_buildtools": "18.3.11520.95 detected; vcvars64/cl/nmake/dumpbin not found",
+    "windows_sdk_versions": [],
+    "tools_not_detected": [
+      "rustc",
+      "cargo",
+      "cl",
+      "nmake",
+      "perl",
+      "openssl",
+      "cmake",
+      "ninja",
+      "psql",
+      "pg_ctl",
+      "dumpbin"
+    ],
+    "disk_free_bytes": 9510449152,
+    "limit": "Tool absence from checked paths is not definitive absence from workstation. No local binary execution or dependency approval by ChatGPT."
+  },
+  "supplier_reported": {
+    "openssl": {
+      "commit": "a2ae3a4af087d911488f0cca19352cab861f1720",
+      "tree": "1438bc023d14b1f4b01756789bfec18de953b3e8",
+      "unique_blobs_present": 6049,
+      "critical": {
+        "VERSION.dat": {
+          "git_blob": "f2c5f88140c78cf217049b3ab450ff279fc06594",
+          "sha256": "b69968dd59803e2a54a5a9a7c63d9ebdfc74bbd8070518d4fc6dd52bf476b7f9"
+        },
+        "NEWS.md": {
+          "git_blob": "0f1f74c992dcea213c64cdefc49d6e3838e86137",
+          "sha256": "a060f306b748e8bca7801fd0e0f6ce7c90d61e1c83f134723116f8bdb8a68b7d"
+        }
+      }
+    },
+    "pyca": {
+      "commit": "4dda5c7fe4ae71b8925f2551910a0ef959df9c7a",
+      "tree": "1e7132e1f5ba3d0c7be7989cd15cf10c7d3a157a",
+      "unique_blobs_present": 3021,
+      "critical": {
+        "Cargo.lock": {
+          "git_blob": "c40011072488099d4caf558b3407ada49829d805",
+          "sha256": "98778208027ce05bfff0db88c290f28355eb20e685f0c728775359fb91a1a4c4"
+        },
+        "pyproject.toml": {
+          "git_blob": "d0187a8a7587ed4ae4d3993fd242bc7a079419a2",
+          "sha256": "c2a9d817e811d622f086ef4af0b90168392231f2b972ce5dd8ca4b19e9e11701"
+        }
+      }
+    },
+    "classification": "reported object availability only, upstream source bytes not uploaded in this round",
+    "prior_npm_audit_sha256": "0e9694f0685283c7fc19148a1ab626bad7e8ed4a81254807c6004a6938564327",
+    "prior_npm_audit": "reused, no downloads rerun"
+  },
+  "gates": {
+    "pr52": "28754b7b1a2c4387c03ef7df8bb6018d67f6dd08 NOT APPROVED DO NOT INSTALL",
+    "signed_tests": "HOLD_NOT_RUN",
+    "C07": "HOLD_NOT_RUN",
+    "C08": "HOLD_NOT_RUN",
+    "C05": "INDEPENDENT_HOLD",
+    "build": "NOT_RUN",
+    "install": "NOT_RUN",
+    "real_execution": "NOT_RUN"
+  },
+  "readback": {
+    "canonical": "0f131276e28de4a3651b13d2881ceb40483a5b15",
+    "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+    "canonical_entries": 583,
+    "candidate_entries": 593,
+    "exact_same": 578,
+    "missing": 10,
+    "changed": 5,
+    "evidence_ref": "rev36_windows_exact_archive_reconciliation_20261129"
+  },
+  "product_source_delta": 0,
+  "plan_criterion_delta": 0,
+  "acceptance_delta_pp": 0,
+  "rollback": "ordinary revert governance evidence commit; immutable product snapshots unaffected",
+  "next": "MI01/10 exact patched supplier provenance and build-tool prerequisites; prefer reviewed stable publisher wheel if available; approved dependency closure before signed tests. Independent source work continues."
+}

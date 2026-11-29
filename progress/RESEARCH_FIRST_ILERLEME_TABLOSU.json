@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 35,
+  "revision": 36,
   "updated": "2026-11-29",
   "purpose": "Existing plan progress presentation; no new normative architecture, acceptance, criteria, authority or task IDs.",
   "source_format": "H01 uploaded sample: Alan / Tahmini gelişim / Durum / Hazır olan / Eksik olan / Sıradaki iş. Format only; no other project evidence or estimated percentages imported.",
@@ -10,7 +10,7 @@
     "blob": "2fc0596270b585feaf91cc731102ae84d43c6d89"
   },
   "observed": {
-    "governance": "0697af3024b19c8f2e897816cfca19d10dfe2ee1",
+    "governance": "94db35751ed84ab37a1ea23880b4490ed0492db5",
     "product_dev": "0f131276e28de4a3651b13d2881ceb40483a5b15",
     "candidate_branch": "integration/h01-r6-research-unified-20261127",
     "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
@@ -2938,6 +2938,158 @@
       },
       "closed_criteria": [],
       "acceptance_delta_pp": 0
+    },
+    "rev36_windows_exact_archive_reconciliation_20261129": {
+      "revision": 36,
+      "date": "2026-11-29",
+      "classification": "DIRECT_FULL_REPOSITORY_SOURCE_ARCHIVE_VERIFICATION_AND_H01_REPORTED_WINDOWS_ENVIRONMENT_NOT_PRODUCT_ACCEPTANCE",
+      "governance_parent": "94db35751ed84ab37a1ea23880b4490ed0492db5",
+      "canonical": "0f131276e28de4a3651b13d2881ceb40483a5b15",
+      "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+      "raw_report": {
+        "name": "REV35_WINDOWS_REPORT.json",
+        "bytes": 5053,
+        "sha256": "9a1372251e59e4b5c0a3dd683ccaedd6c517dd782c8c443b3897364601f38127",
+        "console_hash_match": true,
+        "runner_sha256": "1e13e6574f142550432cdbdc28b23b9c07ff53e2027a8eb7f67f243f8ff1089b",
+        "created_utc": "2026-11-29T20:30:52.417007+00:00",
+        "storage": "original conversation upload; machine-local paths and username omitted from GitHub derived evidence"
+      },
+      "archives": [
+        {
+          "role": "canonical",
+          "file": "0f131276e28de4a3651b13d2881ceb40483a5b15.zip",
+          "bytes": 6391466,
+          "sha256": "86510a872b77052de7cbf5196b58818f8d3e504e25c781f8ba4b053414b2c226",
+          "commit": "0f131276e28de4a3651b13d2881ceb40483a5b15",
+          "root_tree": "78988fd895f88c75216a0000d941e3d6cedebcf5",
+          "manifest_blob": "3dcd8d9187e3e21872b995fe2a195ff4ee431e53",
+          "payloads": 583,
+          "repository_blob_paths": 1913,
+          "unique_blobs": 1732
+        },
+        {
+          "role": "candidate",
+          "file": "4aad8af732eed690770beee137f0a8ed28c9fbee.zip",
+          "bytes": 6551191,
+          "sha256": "e007f31231aa727358006adcad747889780e597e1dd1f1ebe4cdb12406ee00ae",
+          "commit": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+          "root_tree": "f9476af366b6fd3216fa7cf599bb154086dd08b5",
+          "manifest_blob": "1d95c51e75404e16a04ca0b0a611ff074ab95c81",
+          "payloads": 593,
+          "repository_blob_paths": 1966,
+          "unique_blobs": 1783
+        }
+      ],
+      "verification": {
+        "raw_files": "3/3 SHA256 match",
+        "zip_crc": "2/2 PASS",
+        "casefold_duplicate_files": 0,
+        "manifest_payloads": "1176/1176 exact bytes and SHA256, overlapping sources not unique product gain",
+        "root_trees": "2/2 reconstructed Git SHA1 tree identities equal live GitHub",
+        "repo_blob_paths": "3879/3879 across two snapshots; not unique files across snapshots",
+        "remote_tree_mode": "100644 for all blob paths; both trees untruncated",
+        "manifest_file_set": "2/2 exact",
+        "archive_storage": "Exact Git commits already hold identical source trees; no duplicate ZIP blobs committed. Original archive bytes retained as conversation uploads and hashes pinned."
+      },
+      "architecture": {
+        "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+        "master_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+        "read_ranges": [
+          "28011-28023",
+          "28079-28094",
+          "112900-112928",
+          "119607-119626"
+        ],
+        "addenda": [
+          "docs/0207/ARCHITECTURE_AND_CATALOG.md@4d9bb9f435f1e2904beb568d2e6cd2c37e43a08d",
+          "docs/implementation_plan/INTEGRATION_SEQUENCE_0218_0225.md@1dc69f572cac48a0a9ae0da2a1a5cf95eb1141da"
+        ],
+        "normative_change": false
+      },
+      "windows_reported": {
+        "python": "3.13.17 AMD64; 3.14 default launcher also present",
+        "git_node_npm": "PATH present",
+        "chrome_edge": "known locations present; no browser run",
+        "visual_studio_buildtools": "18.3.11520.95 detected; vcvars64/cl/nmake/dumpbin not found",
+        "windows_sdk_versions": [],
+        "tools_not_detected": [
+          "rustc",
+          "cargo",
+          "cl",
+          "nmake",
+          "perl",
+          "openssl",
+          "cmake",
+          "ninja",
+          "psql",
+          "pg_ctl",
+          "dumpbin"
+        ],
+        "disk_free_bytes": 9510449152,
+        "limit": "Tool absence from checked paths is not definitive absence from workstation. No local binary execution or dependency approval by ChatGPT."
+      },
+      "supplier_reported": {
+        "openssl": {
+          "commit": "a2ae3a4af087d911488f0cca19352cab861f1720",
+          "tree": "1438bc023d14b1f4b01756789bfec18de953b3e8",
+          "unique_blobs_present": 6049,
+          "critical": {
+            "VERSION.dat": {
+              "git_blob": "f2c5f88140c78cf217049b3ab450ff279fc06594",
+              "sha256": "b69968dd59803e2a54a5a9a7c63d9ebdfc74bbd8070518d4fc6dd52bf476b7f9"
+            },
+            "NEWS.md": {
+              "git_blob": "0f1f74c992dcea213c64cdefc49d6e3838e86137",
+              "sha256": "a060f306b748e8bca7801fd0e0f6ce7c90d61e1c83f134723116f8bdb8a68b7d"
+            }
+          }
+        },
+        "pyca": {
+          "commit": "4dda5c7fe4ae71b8925f2551910a0ef959df9c7a",
+          "tree": "1e7132e1f5ba3d0c7be7989cd15cf10c7d3a157a",
+          "unique_blobs_present": 3021,
+          "critical": {
+            "Cargo.lock": {
+              "git_blob": "c40011072488099d4caf558b3407ada49829d805",
+              "sha256": "98778208027ce05bfff0db88c290f28355eb20e685f0c728775359fb91a1a4c4"
+            },
+            "pyproject.toml": {
+              "git_blob": "d0187a8a7587ed4ae4d3993fd242bc7a079419a2",
+              "sha256": "c2a9d817e811d622f086ef4af0b90168392231f2b972ce5dd8ca4b19e9e11701"
+            }
+          }
+        },
+        "classification": "reported object availability only, upstream source bytes not uploaded in this round",
+        "prior_npm_audit_sha256": "0e9694f0685283c7fc19148a1ab626bad7e8ed4a81254807c6004a6938564327",
+        "prior_npm_audit": "reused, no downloads rerun"
+      },
+      "gates": {
+        "pr52": "28754b7b1a2c4387c03ef7df8bb6018d67f6dd08 NOT APPROVED DO NOT INSTALL",
+        "signed_tests": "HOLD_NOT_RUN",
+        "C07": "HOLD_NOT_RUN",
+        "C08": "HOLD_NOT_RUN",
+        "C05": "INDEPENDENT_HOLD",
+        "build": "NOT_RUN",
+        "install": "NOT_RUN",
+        "real_execution": "NOT_RUN"
+      },
+      "readback": {
+        "canonical": "0f131276e28de4a3651b13d2881ceb40483a5b15",
+        "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+        "canonical_entries": 583,
+        "candidate_entries": 593,
+        "exact_same": 578,
+        "missing": 10,
+        "changed": 5,
+        "evidence_ref": "rev36_windows_exact_archive_reconciliation_20261129"
+      },
+      "product_source_delta": 0,
+      "plan_criterion_delta": 0,
+      "acceptance_delta_pp": 0,
+      "rollback": "ordinary revert governance evidence commit; immutable product snapshots unaffected",
+      "next": "MI01/10 exact patched supplier provenance and build-tool prerequisites; prefer reviewed stable publisher wheel if available; approved dependency closure before signed tests. Independent source work continues.",
+      "path": "docs/master-integration/MI01-REV36-WINDOWS-SOURCE-RECONCILIATION/EVIDENCE.json"
     }
   },
   "detail_rows": [
@@ -2947,7 +3099,7 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0.",
+      "ready": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
       "missing": "Tam master/ek uzlaştırması ve imzalı bağımlılık onayı açık.",
       "next": "MI01/10: exact signed/native bağımlılık; MI03/04/07/08: kalan 15 kaynağı gerçek bağımlılık bazında çöz.",
       "as_of": "2026-11-29",
@@ -2972,10 +3124,11 @@
         "rev32_projection_elapsed_deadline_candidate_20261129",
         "rev33_projection_deadline_canonical_transfer_20261129",
         "rev34_read_transport_integration_20261129",
-        "rev35_runtime_recovered_memory_source_transfer_20261129"
+        "rev35_runtime_recovered_memory_source_transfer_20261129",
+        "rev36_windows_exact_archive_reconciliation_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0.",
+      "delta": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
       "plan_checklist": {
         "done": 3,
         "total": 4,
@@ -3076,7 +3229,7 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "DEVAM",
-      "ready": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0.",
+      "ready": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
       "missing": "15 kaynak farkı: 12 IAM/ORG/T1, 2 imzalı Runtime/Model/Memory tüketici, 1 frontend lock. Approved C50/R9 ve signed test, native SCA/lisans açık.",
       "next": "MI03/04: 12 IAM/ORG/T1; MI07/08: signed sample adapter ve özgün tüketici testi; MI01/10: frontend lock. Exact gate kapanışı.",
       "as_of": "2026-11-29",
@@ -3108,10 +3261,11 @@
         "rev32_projection_elapsed_deadline_candidate_20261129",
         "rev33_projection_deadline_canonical_transfer_20261129",
         "rev34_read_transport_integration_20261129",
-        "rev35_runtime_recovered_memory_source_transfer_20261129"
+        "rev35_runtime_recovered_memory_source_transfer_20261129",
+        "rev36_windows_exact_archive_reconciliation_20261129"
       ],
       "previous_status": "DEVAM",
-      "delta": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0.",
+      "delta": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
       "plan_checklist": {
         "done": 4,
         "total": 6,
@@ -4626,9 +4780,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "HOLD",
-      "ready": "Rev31: iki H01 ham JSON alındı ve SHA256 sabitlendi. Rev30B prior SHA exact, embedded acquisition CRLF SHA exact, 61/61 acquisition/inventory/özgün lock version+SRI+license eşleşti; 58/58 satır aynı, 3/3 hedefli düzeltme, 157/157 notice text SHA256 exact (99 benzersiz). 33 pakette 41 native, 14 versions.json, 20 pakette ayrı notice kaydı yok (lisans ihlali hükmü değil). Windows Python 3.14.3; Rust/Cargo/cl/nmake/Perl/OpenSSL PATH üzerinde bulunmadı. Native Expat 2.8.5, libarchive 3.8.9 ve libvips 8.18.7; Sharp 0.35.6/libvips 1.3.5 aday Expat 2.11.0, ancak CVE-2026-137992 ve 137951 bu sürümü de kapsıyor (ikincisi derleme koşullu). Native build/erişilebilirlik, SCA, lisans kapsamı ve bağımsız disposition HOLD. Ürün kaynakları, lock, plan ve kabul delta 0.",
+      "ready": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
       "missing": "Patch veya reviewed replacement/native provenance, bağımsız security/license, direct pins 0/2 ve install 0/1.",
-      "next": "MI01/05/10: npm SCA ve native 30 component-version kaydı için tam advisory kapsamı, Sharp/Expat patch veya exact build flags/VEX ve lisans/notice mapping; MI01/Codex: kurulu toolchain keşfi, onaylı sürüm/derleme pinleri, resmî OpenSSL düzeltmesi ve PyCA wheel native/RECORD/SCA kontrolü. PR52 DO NOT INSTALL; C07/C08/C05 ve signed akışlar kapalı. Edinim/envanter tekrar edilmez.",
+      "next": "MI01/10: doğrulanmış C50/native security/lisans ve approved runtime; Windows C++/SDK/Rust/Perl toolchain gerekiyorsa pinli hazırlık; ardından özgün signed testler, C07→C08→C05.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
@@ -4641,10 +4795,11 @@
         "rev28_crypto_source_build_feasibility_20261129",
         "rev29_pinned_upstream_dependency_acquisition_20261129",
         "rev30_windows_supplier_inventory_reported_20261129",
-        "rev31_raw_inventory_reconciliation_native_risk_20261129"
+        "rev31_raw_inventory_reconciliation_native_risk_20261129",
+        "rev36_windows_exact_archive_reconciliation_20261129"
       ],
       "previous_status": "HOLD",
-      "delta": "Rev31: iki H01 ham JSON alındı ve SHA256 sabitlendi. Rev30B prior SHA exact, embedded acquisition CRLF SHA exact, 61/61 acquisition/inventory/özgün lock version+SRI+license eşleşti; 58/58 satır aynı, 3/3 hedefli düzeltme, 157/157 notice text SHA256 exact (99 benzersiz). 33 pakette 41 native, 14 versions.json, 20 pakette ayrı notice kaydı yok (lisans ihlali hükmü değil). Windows Python 3.14.3; Rust/Cargo/cl/nmake/Perl/OpenSSL PATH üzerinde bulunmadı. Native Expat 2.8.5, libarchive 3.8.9 ve libvips 8.18.7; Sharp 0.35.6/libvips 1.3.5 aday Expat 2.11.0, ancak CVE-2026-137992 ve 137951 bu sürümü de kapsıyor (ikincisi derleme koşullu). Native build/erişilebilirlik, SCA, lisans kapsamı ve bağımsız disposition HOLD. Ürün kaynakları, lock, plan ve kabul delta 0.",
+      "delta": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
       "plan_checklist": {
         "done": 1,
         "total": 4,
@@ -4696,7 +4851,7 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0.",
+      "ready": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
       "missing": "G6A 2, PR46 12, Scheduler SQL 6, R9 9 ve gerçek signed Memory/G7; C50/R9, W8/Chromium/IV HOLD.",
       "next": "MI01/10: C50/R9 ve signed PR46/G6A/G7/Scheduler SQL6, native SCA/lisans; tam build/Chromium/IV ayrı.",
       "as_of": "2026-11-29",
@@ -4730,10 +4885,11 @@
         "rev32_projection_elapsed_deadline_candidate_20261129",
         "rev33_projection_deadline_canonical_transfer_20261129",
         "rev34_read_transport_integration_20261129",
-        "rev35_runtime_recovered_memory_source_transfer_20261129"
+        "rev35_runtime_recovered_memory_source_transfer_20261129",
+        "rev36_windows_exact_archive_reconciliation_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0.",
+      "delta": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
       "plan_checklist": {
         "done": 3,
         "total": 4,
@@ -4881,9 +5037,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "HOLD",
-      "ready": "Rev34: 5 mevcut ürün modülü + 2 özgün test kaynağı kanonik ve tek adayda aynı postimage ile birleştirildi. Lifecycle ve prefix mevcut bounded JSON helper'a bağlandı: 6/8→8/8 (%75→%100, +25 yp; yalnız bu 8 endpoint kaynak bağlantısı). Geç JSON/SSE/shared replay yayını HOLD. Strict TS5.8.3 PASS, 34 exact frontend kaynak/test girdisi; 114 PASS, 1 SKIP, 0 FAIL, 11 yeni yöntem. Gerçek backend/DB, tam build/Chromium/IV kabulü değil. 576/593 eş, 17 eski fark açık; plan/kabul delta 0.",
+      "ready": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
       "missing": "Binary/third-party notice/SBOM/security/license, approved npm ci, C07→C08→C05.",
-      "next": "MI01/10: approved lock/native SCA/lisans, C07→C08→C05; Rev34 dar test kapsamı tam W8 kabulü değildir.",
+      "next": "MI01/10: doğrulanmış C50/native security/lisans ve approved runtime; Windows C++/SDK/Rust/Perl toolchain gerekiyorsa pinli hazırlık; ardından özgün signed testler, C07→C08→C05.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4894,10 +5050,11 @@
         "rev31_raw_inventory_reconciliation_native_risk_20261129",
         "rev32_projection_elapsed_deadline_candidate_20261129",
         "rev33_projection_deadline_canonical_transfer_20261129",
-        "rev34_read_transport_integration_20261129"
+        "rev34_read_transport_integration_20261129",
+        "rev36_windows_exact_archive_reconciliation_20261129"
       ],
       "previous_status": "HOLD",
-      "delta": "Rev34: 5 mevcut ürün modülü + 2 özgün test kaynağı kanonik ve tek adayda aynı postimage ile birleştirildi. Lifecycle ve prefix mevcut bounded JSON helper'a bağlandı: 6/8→8/8 (%75→%100, +25 yp; yalnız bu 8 endpoint kaynak bağlantısı). Geç JSON/SSE/shared replay yayını HOLD. Strict TS5.8.3 PASS, 34 exact frontend kaynak/test girdisi; 114 PASS, 1 SKIP, 0 FAIL, 11 yeni yöntem. Gerçek backend/DB, tam build/Chromium/IV kabulü değil. 576/593 eş, 17 eski fark açık; plan/kabul delta 0.",
+      "delta": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
       "plan_checklist": {
         "done": 3,
         "total": 8,
@@ -5078,9 +5235,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "KISMEN HAZIR",
-      "ready": "Rev31: iki H01 ham JSON alındı ve SHA256 sabitlendi. Rev30B prior SHA exact, embedded acquisition CRLF SHA exact, 61/61 acquisition/inventory/özgün lock version+SRI+license eşleşti; 58/58 satır aynı, 3/3 hedefli düzeltme, 157/157 notice text SHA256 exact (99 benzersiz). 33 pakette 41 native, 14 versions.json, 20 pakette ayrı notice kaydı yok (lisans ihlali hükmü değil). Windows Python 3.14.3; Rust/Cargo/cl/nmake/Perl/OpenSSL PATH üzerinde bulunmadı. Native Expat 2.8.5, libarchive 3.8.9 ve libvips 8.18.7; Sharp 0.35.6/libvips 1.3.5 aday Expat 2.11.0, ancak CVE-2026-137992 ve 137951 bu sürümü de kapsıyor (ikincisi derleme koşullu). Native build/erişilebilirlik, SCA, lisans kapsamı ve bağımsız disposition HOLD. Ürün kaynakları, lock, plan ve kabul delta 0.",
+      "ready": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
       "missing": "Exact approved runtime/checkout and wheel/third-party closure; original tests NOT_RUN.",
-      "next": "MI01/05/10: npm SCA ve native 30 component-version kaydı için tam advisory kapsamı, Sharp/Expat patch veya exact build flags/VEX ve lisans/notice mapping; MI01/Codex: kurulu toolchain keşfi, onaylı sürüm/derleme pinleri, resmî OpenSSL düzeltmesi ve PyCA wheel native/RECORD/SCA kontrolü. PR52 DO NOT INSTALL; C07/C08/C05 ve signed akışlar kapalı. Edinim/envanter tekrar edilmez.",
+      "next": "MI01/10: doğrulanmış C50/native security/lisans ve approved runtime; Windows C++/SDK/Rust/Perl toolchain gerekiyorsa pinli hazırlık; ardından özgün signed testler, C07→C08→C05.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -5089,10 +5246,11 @@
         "r9_api20_static_import_review_20261128",
         "rev29_pinned_upstream_dependency_acquisition_20261129",
         "rev30_windows_supplier_inventory_reported_20261129",
-        "rev31_raw_inventory_reconciliation_native_risk_20261129"
+        "rev31_raw_inventory_reconciliation_native_risk_20261129",
+        "rev36_windows_exact_archive_reconciliation_20261129"
       ],
       "previous_status": "KISMEN HAZIR",
-      "delta": "Rev31: iki H01 ham JSON alındı ve SHA256 sabitlendi. Rev30B prior SHA exact, embedded acquisition CRLF SHA exact, 61/61 acquisition/inventory/özgün lock version+SRI+license eşleşti; 58/58 satır aynı, 3/3 hedefli düzeltme, 157/157 notice text SHA256 exact (99 benzersiz). 33 pakette 41 native, 14 versions.json, 20 pakette ayrı notice kaydı yok (lisans ihlali hükmü değil). Windows Python 3.14.3; Rust/Cargo/cl/nmake/Perl/OpenSSL PATH üzerinde bulunmadı. Native Expat 2.8.5, libarchive 3.8.9 ve libvips 8.18.7; Sharp 0.35.6/libvips 1.3.5 aday Expat 2.11.0, ancak CVE-2026-137992 ve 137951 bu sürümü de kapsıyor (ikincisi derleme koşullu). Native build/erişilebilirlik, SCA, lisans kapsamı ve bağımsız disposition HOLD. Ürün kaynakları, lock, plan ve kabul delta 0.",
+      "delta": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
       "plan_checklist": {
         "done": 1,
         "total": 3,
@@ -5516,15 +5674,16 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Tek izole aday, mevcut yetkiler ve son devir kaydı korundu.",
+      "ready": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
       "missing": "Çalışan bütünleşik ürün, tam arşiv ve eksik kabul kanıtları.",
       "next": "Her anlamlı işte ilgili satır, exact SHA, kanıt ve delta güncelle.",
-      "as_of": "2026-11-28",
+      "as_of": "2026-11-29",
       "evidence_refs": [
-        "plan"
+        "plan",
+        "rev36_windows_exact_archive_reconciliation_20261129"
       ],
-      "previous_status": null,
-      "delta": "İlk tablo kaydı; ürün kabul değişikliği yok.",
+      "previous_status": "AKTİF",
+      "delta": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
       "plan_checklist": {
         "done": 2,
         "total": 4,
@@ -5563,7 +5722,13 @@
             "scope": "plan milestone only; not independent acceptance"
           }
         ]
-      }
+      },
+      "previous_plan_checklist": {
+        "done": 2,
+        "total": 4,
+        "percent": 50
+      },
+      "delta_pp": 0
     }
   ],
   "operational_rows": [
@@ -5576,7 +5741,7 @@
       ],
       "development_percent": null,
       "status": "DEVAM",
-      "ready": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0.",
+      "ready": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
       "missing": "15 kaynak farkı: 12 IAM/ORG/T1, 2 imzalı Runtime/Model/Memory tüketici, 1 frontend lock. Approved C50/R9 ve signed test, native SCA/lisans açık.",
       "next": "MI03/04: 12 IAM/ORG/T1; MI07/08: signed sample adapter ve özgün tüketici testi; MI01/10: frontend lock. Exact gate kapanışı.",
       "as_of": "2026-11-29",
@@ -5608,7 +5773,8 @@
         "rev32_projection_elapsed_deadline_candidate_20261129",
         "rev33_projection_deadline_canonical_transfer_20261129",
         "rev34_read_transport_integration_20261129",
-        "rev35_runtime_recovered_memory_source_transfer_20261129"
+        "rev35_runtime_recovered_memory_source_transfer_20261129",
+        "rev36_windows_exact_archive_reconciliation_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -5631,7 +5797,7 @@
         "percent": 66.7
       },
       "delta_pp": 0,
-      "delta": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0."
+      "delta": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0."
     },
     {
       "operational_number": 2,
@@ -6200,9 +6366,9 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0.",
+      "ready": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
       "missing": "G6A 2, PR46 12, Scheduler SQL 6, R9 9 ve gerçek signed Memory/G7; C50/R9, W8/Chromium/IV HOLD.",
-      "next": "MI01/10: C50/R9 ve signed PR46/G6A/G7/Scheduler SQL6, native SCA/lisans; tam build/Chromium/IV ayrı.",
+      "next": "MI01/10: approved C50/native SCA/lisans ve gerekli Windows toolchain; signed 41 planlı çağrı ayrı exact test scope, C07→C08→C05.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -6239,7 +6405,8 @@
         "rev32_projection_elapsed_deadline_candidate_20261129",
         "rev33_projection_deadline_canonical_transfer_20261129",
         "rev34_read_transport_integration_20261129",
-        "rev35_runtime_recovered_memory_source_transfer_20261129"
+        "rev35_runtime_recovered_memory_source_transfer_20261129",
+        "rev36_windows_exact_archive_reconciliation_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -6299,7 +6466,7 @@
         "percent": 20.9
       },
       "delta_pp": 0,
-      "delta": "Rev35: Runtime/MEM-05E diagnostic bağlantısının iki exact PR56 payload'u kanonik ürüne aktarıldı (1 modül + 1 mevcut test); mevcut ordinary giriş byte-identical. 28/28 exact yüklenen kaynak, 7/7 özgün mock yöntem PASS; cryptography import engelli, gerçek signed recovery/provider/persistence NOT_RUN. Kaynak farkı 17→15, uyum 576/593→578/593 (%97,13→%97,47); Runtime grubu 2/4 aktarıldı. 583 manifest kaydı, 581 diğer payload korundu. Plan ve kabul delta 0."
+      "delta": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0."
     }
   ],
   "maintenance": {
@@ -7037,6 +7204,29 @@
       "evidence_ref": "rev35_runtime_recovered_memory_source_transfer_20261129",
       "closed_criteria": [],
       "acceptance_delta_pp": 0
+    },
+    {
+      "revision": 36,
+      "date": "2026-11-29",
+      "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+      "canonical": "0f131276e28de4a3651b13d2881ceb40483a5b15",
+      "changed_sections": [
+        1,
+        3,
+        27,
+        28,
+        30,
+        33,
+        40
+      ],
+      "changed_operational": [
+        1,
+        12
+      ],
+      "reason": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
+      "evidence_ref": "rev36_windows_exact_archive_reconciliation_20261129",
+      "closed_criteria": [],
+      "acceptance_delta_pp": 0
     }
   ],
   "active_subtask_progress": {
@@ -7245,19 +7435,18 @@
     },
     "full_archive_verification": {
       "status": "PASS",
-      "candidate": "db46bd4858b255bcf7e7e17aef4fae337bd91758",
-      "canonical": "f206374dd2cf463a4cea87aea9158f1647362a31",
+      "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+      "canonical": "0f131276e28de4a3651b13d2881ceb40483a5b15",
       "candidate_payloads": {
         "verified": 593,
         "total": 593
       },
       "canonical_payloads": {
-        "verified": 579,
-        "total": 579
+        "verified": 583,
+        "total": 583
       },
-      "original_preflight": "PASS_REVIEW_REQUIRED",
-      "dns": "UNRESOLVED_ARCHIVE_WORKAROUND",
-      "reference": "exact_archive_offline_projection_closure_20261129"
+      "root_trees": "2/2 exact",
+      "reference": "rev36_windows_exact_archive_reconciliation_20261129"
     },
     "projection_mime": {
       "source_transfer": {
@@ -7286,8 +7475,8 @@
     "current_payload_integrity": {
       "current": 593,
       "total": 593,
-      "classification": "586 unchanged candidate blobs plus 7 exact postimages; no new full archive",
-      "evidence_ref": "rev34_read_transport_integration_20261129"
+      "classification": "current full candidate archive directly verified",
+      "evidence_ref": "rev36_windows_exact_archive_reconciliation_20261129"
     },
     "current_readback": {
       "canonical": "0f131276e28de4a3651b13d2881ceb40483a5b15",
@@ -7297,7 +7486,7 @@
       "exact_same": 578,
       "missing": 10,
       "changed": 5,
-      "evidence_ref": "rev35_runtime_recovered_memory_source_transfer_20261129"
+      "evidence_ref": "rev36_windows_exact_archive_reconciliation_20261129"
     },
     "workitem_content_readback": {
       "source_transfer": {
@@ -7611,6 +7800,57 @@
         "missing": 10,
         "changed": 5,
         "evidence_ref": "rev35_runtime_recovered_memory_source_transfer_20261129"
+      }
+    },
+    "rev36_windows_archive_reconciliation": {
+      "evidence_ref": "rev36_windows_exact_archive_reconciliation_20261129",
+      "canonical": "0f131276e28de4a3651b13d2881ceb40483a5b15",
+      "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+      "archive_files": {
+        "previous": 0,
+        "current": 2,
+        "total": 2,
+        "classification": "exact Rev35 snapshots only; prior older archive verification preserved"
+      },
+      "payloads": {
+        "canonical": 583,
+        "candidate": 593,
+        "classification": "100% raw hash verification on both current snapshots, not product progress"
+      },
+      "root_tree_match": "2/2",
+      "report_sha256": "9a1372251e59e4b5c0a3dd683ccaedd6c517dd782c8c443b3897364601f38127",
+      "windows": {
+        "python": "3.13.17 AMD64; 3.14 default launcher also present",
+        "git_node_npm": "PATH present",
+        "chrome_edge": "known locations present; no browser run",
+        "visual_studio_buildtools": "18.3.11520.95 detected; vcvars64/cl/nmake/dumpbin not found",
+        "windows_sdk_versions": [],
+        "tools_not_detected": [
+          "rustc",
+          "cargo",
+          "cl",
+          "nmake",
+          "perl",
+          "openssl",
+          "cmake",
+          "ninja",
+          "psql",
+          "pg_ctl",
+          "dumpbin"
+        ],
+        "disk_free_bytes": 9510449152,
+        "limit": "Tool absence from checked paths is not definitive absence from workstation. No local binary execution or dependency approval by ChatGPT."
+      },
+      "supplier": "2/2 reported object availability; no build approval",
+      "readback": {
+        "canonical": "0f131276e28de4a3651b13d2881ceb40483a5b15",
+        "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+        "canonical_entries": 583,
+        "candidate_entries": 593,
+        "exact_same": 578,
+        "missing": 10,
+        "changed": 5,
+        "evidence_ref": "rev36_windows_exact_archive_reconciliation_20261129"
       }
     }
   }
