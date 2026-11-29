@@ -18017,10 +18017,10 @@
     "checklist_revision": 2,
     "checklist_status": "PROVISIONAL_REPORTING_METRIC",
     "checklist_rule": "Numeric completed/total plan milestone percentages; distinct from official weighted development and acceptance; no rollup averaging.",
-    "latest_table_revision": 18,
-    "latest_candidate": "42f16c0c8797772d38117c114de30e0f87cd4358",
+    "latest_table_revision": 19,
+    "latest_candidate": "05e0c345bb2dbe7f287ce3cfeca8667feb62f4f0",
     "latest_delta_pp": 0,
-    "latest_delivery": "İki tam ZIP CRC, kök/product Git tree ve tüm manifest ham SHA-256 PASS; aday 48/593 → 593/593, ortak 579/579. P01.04, P03.06, P28.03 kapandı; ürün kabulü ve kaynak aktarımı değişmedi.",
+    "latest_delivery": "D0 tarayıcı/proxy MIME ortaklaştırması 2 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 15/15 yerel seçili PASS; tam plan/kabul kriteri kapanışı yok.",
     "architecture_read_required": "H01 2026-11-28: every development/table update reads actual full Design Master relevant sections and applicable current addenda, exact source hash/lines, not index only; missing scope HOLD.",
     "active_subtask_progress": {
       "scope": "Existing three-file quarantine patch and four original suites only; no plan milestone closure or weighted development. Additional required PR46 signed flow separate.",
@@ -18231,20 +18231,52 @@
         "candidate": "42f16c0c8797772d38117c114de30e0f87cd4358",
         "canonical": "f206374dd2cf463a4cea87aea9158f1647362a31",
         "reference": "full_exact_archive_integrity_20261129"
+      },
+      "projection_mime": {
+        "source_transfer": {
+          "previous": 0,
+          "current": 1,
+          "total": 1,
+          "status": "ACTUAL_ISOLATED_CANDIDATE_SOURCE_INTEGRATION"
+        },
+        "implementation_modules": 2,
+        "existing_test_files": 1,
+        "local_test": {
+          "previous_pass": 1,
+          "previous_total": 3,
+          "current_pass": 3,
+          "current_total": 3,
+          "original_pass": 12,
+          "total_pass": 15,
+          "total": 15,
+          "status": "PASS_SCOPED_LOCAL"
+        },
+        "full_build": "NOT_RUN",
+        "browser": "NOT_RUN",
+        "canonical_transfer": "HOLD",
+        "evidence_ref": "projection_mime_integration_20261129"
+      },
+      "current_payload_integrity": {
+        "current": 593,
+        "total": 593,
+        "reused_exact_blob_manifest_pins": 590,
+        "new_raw_sha256": 3,
+        "new_full_archive": "NOT_RUN",
+        "evidence_ref": "projection_mime_integration_20261129"
       }
     },
     "latest_dependency_evidence_ref": "r9_api20_static_import_review_20261128",
-    "latest_source_integrity_evidence_ref": "full_exact_archive_integrity_20261129",
+    "latest_source_integrity_evidence_ref": "projection_mime_integration_20261129",
     "latest_finance_evidence_ref": "finance_positive_d0_and_candidate_transfer_20261128",
     "current_readback": {
       "canonical": "f206374dd2cf463a4cea87aea9158f1647362a31",
-      "candidate": "42f16c0c8797772d38117c114de30e0f87cd4358",
+      "candidate": "05e0c345bb2dbe7f287ce3cfeca8667feb62f4f0",
       "canonical_entries": 579,
       "candidate_entries": 593,
-      "exact_same": 567,
+      "exact_same": 564,
       "missing": 14,
-      "changed": 12,
-      "evidence_ref": "pr56_current_raw_and_workitem_carryforward_20261129"
+      "changed": 15,
+      "evidence_ref": "projection_mime_integration_20261129"
     }
   }
 }

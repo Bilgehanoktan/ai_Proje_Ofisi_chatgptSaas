@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 18,
+  "revision": 19,
   "updated": "2026-11-29",
   "purpose": "Existing plan progress presentation; no new normative architecture, acceptance, criteria, authority or task IDs.",
   "source_format": "H01 uploaded sample: Alan / Tahmini gelişim / Durum / Hazır olan / Eksik olan / Sıradaki iş. Format only; no other project evidence or estimated percentages imported.",
@@ -10,12 +10,12 @@
     "blob": "2fc0596270b585feaf91cc731102ae84d43c6d89"
   },
   "observed": {
-    "governance": "4e87e094dfbfdc692c814335a5849f43aeccde64",
+    "governance": "eed301220028880f01ec0dc4f26f0abe9e057cd6",
     "product_dev": "f206374dd2cf463a4cea87aea9158f1647362a31",
     "candidate_branch": "integration/h01-r6-research-unified-20261127",
-    "candidate": "42f16c0c8797772d38117c114de30e0f87cd4358",
-    "product_tree": "dd152f49122063567cf8378ac509596bcf8a5b2b",
-    "manifest": "c4e5ebc44a97b746d9ab92e6c13a02ffa51ca2c0",
+    "candidate": "05e0c345bb2dbe7f287ce3cfeca8667feb62f4f0",
+    "product_tree": "0ce647ec1ab2a56ffa9ebc41fe2152685d48c0c0",
+    "manifest": "d7c0caad04877f59d30e644670ea24a6eafe5f72",
     "product_files": 594,
     "manifest_entries": 593
   },
@@ -1256,6 +1256,69 @@
       "new_product_tests": 0,
       "acceptance_delta_pp": 0,
       "rollback": "Ordinary revert governance record; source branches unchanged."
+    },
+    "projection_mime_integration_20261129": {
+      "date": "2026-11-29",
+      "classification": "ACTUAL_ISOLATED_PRODUCT_SOURCE_INTEGRATION",
+      "parent": "42f16c0c8797772d38117c114de30e0f87cd4358",
+      "candidate": "05e0c345bb2dbe7f287ce3cfeca8667feb62f4f0",
+      "canonical": "f206374dd2cf463a4cea87aea9158f1647362a31",
+      "governance_parent": "eed301220028880f01ec0dc4f26f0abe9e057cd6",
+      "product_tree": "0ce647ec1ab2a56ffa9ebc41fe2152685d48c0c0",
+      "manifest_blob": "d7c0caad04877f59d30e644670ea24a6eafe5f72",
+      "manifest_entries": 593,
+      "product_files": 594,
+      "unchanged_payloads": 590,
+      "changed_payloads": 3,
+      "changed_implementation": 2,
+      "changed_tests": 1,
+      "removed": 0,
+      "changed_raw_sha256": 3,
+      "exact_prior_blob_manifest_pins_reused": 590,
+      "full_new_archive": "NOT_RUN; prior exact archive proof retained for identical payloads",
+      "source_difference": {
+        "previous": {
+          "same": 567,
+          "candidate_only": 14,
+          "changed": 12
+        },
+        "current": {
+          "same": 564,
+          "candidate_only": 14,
+          "changed": 15
+        }
+      },
+      "test": {
+        "before": {
+          "pass": 1,
+          "fail": 2,
+          "total": 3
+        },
+        "after": {
+          "pass": 15,
+          "total": 15,
+          "original": 12,
+          "new": 3
+        },
+        "scope": "Local Node22.16.0, global TS5.8.3 strict targeted compile; no installs; mocked HTTP transport, not Chromium/W8",
+        "raw_log": "tests/evidence/H01_RESEARCH_FIRST_PROJECTION_MIME_20261129.log",
+        "raw_log_blob": "dd59b2b6555d6ad412138922195f2b53901e71ca",
+        "raw_log_sha256": "c0bfd3e646ef1e530c2bf7bab6b6ea0b712aff725796d4088b8698f586bbbfb6"
+      },
+      "catalog": "catalog/revisions/H01_UNIFIED_SOURCE_RECONCILIATION_20261128.json#research_first_projection_mime_20261129",
+      "architecture": {
+        "master_sha256": "01e2258cb71a97f60a7a48aaef8a3282c905c32443cf3bd5d61a78ee5b93d0f9",
+        "lines": [
+          "58434-58438",
+          "105060-105085",
+          "116785-116800"
+        ],
+        "addendum_blob": "f314a07da8ccb97f23f1f74ce34149bd70319e0c"
+      },
+      "plan_criteria_closed": [],
+      "acceptance_delta_pp": 0,
+      "limitations": "No approved C50/R9 signed runtime, G6A 2, PR46 12, Scheduler SQL 6; no full browser/build, real authority, independent IV, canonical promotion. Full all-PR file scan exceeded tool limit; relevant paths reviewed, no uncommitted visibility.",
+      "rollback": "Normal revert isolated candidate source commit and then restore table pointer via normal governance revert."
     }
   },
   "detail_rows": [
@@ -1265,8 +1328,8 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Dört dal HEAD doğrulandı; iki tam ZIP ve tüm Git tree eşleşti. Aday 593/593, ortak 579/579 ham SHA-256 PASS.",
-      "missing": "Tam sonraki Design Master eklerinin ve etkilenen kaynak envanterinin uzlaştırılması açık.",
+      "ready": "Rev18 iki tam ZIP ve ham hash PASS; yeni adayda 590 aynı blob/pin + 3 yeniden ham SHA-256; 593/593 manifest yol/boyut. Yeni tam ZIP henüz NOT_RUN.",
+      "missing": "Tam sonraki Design Master ekleri uzlaştırması ve yeni tam ZIP ayrı doğrulama açık.",
       "next": "Tam mimari ek uzlaştırması; onaylı imzalı ortam.",
       "as_of": "2026-11-29",
       "evidence_refs": [
@@ -1278,10 +1341,11 @@
         "pr56_unchanged_raw_source_batch_01_20261128",
         "finance_positive_d0_and_candidate_transfer_20261128",
         "pr56_current_raw_and_workitem_carryforward_20261129",
-        "full_exact_archive_integrity_20261129"
+        "full_exact_archive_integrity_20261129",
+        "projection_mime_integration_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "İki tam ZIP CRC, kök/product Git tree ve tüm manifest ham SHA-256 PASS; aday 48/593 → 593/593, ortak 579/579. P01.04, P03.06, P28.03 kapandı; ürün kabulü ve kaynak aktarımı değişmedi.",
+      "delta": "D0 tarayıcı/proxy MIME ortaklaştırması 2 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 15/15 yerel seçili PASS; tam plan/kabul kriteri kapanışı yok.",
       "plan_checklist": {
         "done": 3,
         "total": 4,
@@ -1324,11 +1388,11 @@
         ]
       },
       "previous_plan_checklist": {
-        "done": 2,
+        "done": 3,
         "total": 4,
-        "percent": 50
+        "percent": 75
       },
-      "delta_pp": 25
+      "delta_pp": 0
     },
     {
       "plan_section": 2,
@@ -1382,8 +1446,8 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "DEVAM",
-      "ready": "579 ortak, 593 aday; 567 aynı blob, 14 aday-only, 12 farklı. Her iki tam ZIP Git tree ve tüm ham manifest SHA-256 PASS; aday 593/593.",
-      "missing": "26 kaynak farkı; Authority son hunk, signed testler, PR56 taslak.",
+      "ready": "579 ortak, 593 aday; 564 aynı blob, 14 aday-only, 15 farklı. 2 mevcut UI modülü + 1 test dosyası izole adayda güncellendi. Rev18 iki tam ZIP ve ham hash PASS; yeni adayda 590 aynı blob/pin + 3 yeniden ham SHA-256; 593/593 manifest yol/boyut. Yeni tam ZIP henüz NOT_RUN.",
+      "missing": "29 kaynak farkı; Authority son hunk, signed testler, PR56 taslak.",
       "next": "C50/R9 ve zorunlu akış; kontrollü uzlaştırma.",
       "as_of": "2026-11-29",
       "evidence_refs": [
@@ -1399,10 +1463,11 @@
         "pr56_unchanged_raw_source_batch_01_20261128",
         "finance_positive_d0_and_candidate_transfer_20261128",
         "pr56_current_raw_and_workitem_carryforward_20261129",
-        "full_exact_archive_integrity_20261129"
+        "full_exact_archive_integrity_20261129",
+        "projection_mime_integration_20261129"
       ],
       "previous_status": "DEVAM",
-      "delta": "İki tam ZIP CRC, kök/product Git tree ve tüm manifest ham SHA-256 PASS; aday 48/593 → 593/593, ortak 579/579. P01.04, P03.06, P28.03 kapandı; ürün kabulü ve kaynak aktarımı değişmedi.",
+      "delta": "D0 tarayıcı/proxy MIME ortaklaştırması 2 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 15/15 yerel seçili PASS; tam plan/kabul kriteri kapanışı yok.",
       "plan_checklist": {
         "done": 4,
         "total": 6,
@@ -1464,11 +1529,11 @@
         ]
       },
       "previous_plan_checklist": {
-        "done": 3,
+        "done": 4,
         "total": 6,
-        "percent": 50
+        "percent": 66.7
       },
-      "delta_pp": 16.7
+      "delta_pp": 0
     },
     {
       "plan_section": 4,
@@ -2671,16 +2736,17 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "KISMEN HAZIR",
-      "ready": "Dashboard, mevcut source summary ve RESEARCH paneli; plan/ORG shared read.",
+      "ready": "Dashboard, mevcut source summary ve RESEARCH paneli; plan/ORG shared read. Ortak exact UTF-8 JSON MIME koruması readProjection ile bağlandı; seçili 15/15 PASS.",
       "missing": "Gerçek görev, sonuç, maliyet, QA/IV ve yetkili durum.",
       "next": "İlk aynı-ID readback ve gerçek projection.",
-      "as_of": "2026-11-28",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
-        "plan"
+        "plan",
+        "projection_mime_integration_20261129"
       ],
-      "previous_status": null,
-      "delta": "İlk tablo kaydı; ürün kabul değişikliği yok.",
+      "previous_status": "KISMEN HAZIR",
+      "delta": "D0 tarayıcı/proxy MIME ortaklaştırması 2 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 15/15 yerel seçili PASS; tam plan/kabul kriteri kapanışı yok.",
       "plan_checklist": {
         "done": 1,
         "total": 3,
@@ -2711,7 +2777,13 @@
             "scope": "plan milestone only; not independent acceptance"
           }
         ]
-      }
+      },
+      "previous_plan_checklist": {
+        "done": 1,
+        "total": 3,
+        "percent": 33.3
+      },
+      "delta_pp": 0
     },
     {
       "plan_section": 25,
@@ -2719,16 +2791,17 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "KISMEN HAZIR",
-      "ready": "Mevcut Office kaynakları ve ortak ORG/plan okuma kontrolleri; JOIN_HOLD.",
+      "ready": "Mevcut Office kaynakları ve ortak ORG/plan okuma kontrolleri; JOIN_HOLD. Ortak D0 projection transport MIME doğrulaması bağlandı; gerçek event/geometry ayrı HOLD.",
       "missing": "Gerçek AgentInstance–workstation ve event projection.",
       "next": "Yetkili gerçek olaylarla ofis görünümünü bağla.",
-      "as_of": "2026-11-28",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
-        "plan"
+        "plan",
+        "projection_mime_integration_20261129"
       ],
-      "previous_status": null,
-      "delta": "İlk tablo kaydı; ürün kabul değişikliği yok.",
+      "previous_status": "KISMEN HAZIR",
+      "delta": "D0 tarayıcı/proxy MIME ortaklaştırması 2 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 15/15 yerel seçili PASS; tam plan/kabul kriteri kapanışı yok.",
       "plan_checklist": {
         "done": 1,
         "total": 3,
@@ -2759,7 +2832,13 @@
             "scope": "plan milestone only; not independent acceptance"
           }
         ]
-      }
+      },
+      "previous_plan_checklist": {
+        "done": 1,
+        "total": 3,
+        "percent": 33.3
+      },
+      "delta_pp": 0
     },
     {
       "plan_section": 26,
@@ -2889,8 +2968,8 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Tam iki ZIP CRC ve Git tree PASS; aday 593/593 ve ortak 579/579 ham SHA-256 PASS. Önceki Authority 28/30 ve Scheduler 19/19 ayrı kanıtlar.",
-      "missing": "G6A 2, PR46 12, Scheduler SQL 6 NOT_RUN; C50/R9 ve IV HOLD.",
+      "ready": "Rev18 iki tam ZIP ve ham hash PASS; yeni adayda 590 aynı blob/pin + 3 yeniden ham SHA-256; 593/593 manifest yol/boyut. Yeni tam ZIP henüz NOT_RUN. Yeni D0 projection seçili 15/15 PASS. Önceki Authority 28/30 ve Scheduler 19/19 ayrı kanıtlar.",
+      "missing": "G6A 2, PR46 12, Scheduler SQL 6 NOT_RUN; C50/R9 ve IV HOLD. Tam W8/Chromium NOT_RUN.",
       "next": "Onaylı exact signed ortam ve etkilenen özgün testler.",
       "as_of": "2026-11-29",
       "evidence_refs": [
@@ -2906,10 +2985,11 @@
         "pr56_unchanged_raw_source_batch_01_20261128",
         "finance_positive_d0_and_candidate_transfer_20261128",
         "pr56_current_raw_and_workitem_carryforward_20261129",
-        "full_exact_archive_integrity_20261129"
+        "full_exact_archive_integrity_20261129",
+        "projection_mime_integration_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "İki tam ZIP CRC, kök/product Git tree ve tüm manifest ham SHA-256 PASS; aday 48/593 → 593/593, ortak 579/579. P01.04, P03.06, P28.03 kapandı; ürün kabulü ve kaynak aktarımı değişmedi.",
+      "delta": "D0 tarayıcı/proxy MIME ortaklaştırması 2 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 15/15 yerel seçili PASS; tam plan/kabul kriteri kapanışı yok.",
       "plan_checklist": {
         "done": 3,
         "total": 4,
@@ -2952,11 +3032,11 @@
         ]
       },
       "previous_plan_checklist": {
-        "done": 2,
+        "done": 3,
         "total": 4,
-        "percent": 50
+        "percent": 75
       },
-      "delta_pp": 25
+      "delta_pp": 0
     },
     {
       "plan_section": 29,
@@ -3181,16 +3261,17 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Merkezi teknik yazıcı olarak üç mevcut dosyaya yönelik somut uzlaştırma yaması kaydedildi.",
-      "missing": "Kaynak yaması karantinada; doğrulanmış ürün aktarımı yapılmadı.",
-      "next": "Zorunlu closure incelemesi ve bağımsız uygun kaynakların aktarımı.",
-      "as_of": "2026-11-28",
+      "ready": "Merkezi teknik yazıcı tarafından mevcut D0 proxy ve browser okuyucusu ortak MIME fonksiyonuna bağlandı; izole aday 05e0c345, 15/15 seçili PASS. Authority/Scheduler önceki yamaları korunuyor.",
+      "missing": "Kalan kritik Authority/Scheduler yamaları ve gerçek ürün bağlantıları HOLD.",
+      "next": "Zorunlu closure ve bağımsız uygun ürün bağlantıları.",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
-        "protected_preclaim_patch"
+        "protected_preclaim_patch",
+        "projection_mime_integration_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "Kaynak yaması hazır; uygulama ve zorunlu davranış doğrulaması HOLD; kriter kapanışı yok.",
+      "delta": "D0 tarayıcı/proxy MIME ortaklaştırması 2 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 15/15 yerel seçili PASS; tam plan/kabul kriteri kapanışı yok.",
       "plan_checklist": {
         "done": 2,
         "total": 3,
@@ -3589,9 +3670,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "26 kaynak farkı tam Git blob karşılaştırmasıyla saptandı; önceki D0 WorkItem +4 net kanonik kazanım ve Finance aday aktarımı korunuyor; 48/593 ham kapsam.",
+      "ready": "29 güncel kaynak farkı (14 yalnız adayda +15 farklı); 2 UI modülü + 1 mevcut test izole adayda değişti; 590 korunan ve 3 yeni ham pin. Önceki WorkItem ve Finance kazanımları korundu.",
       "missing": "C50 pin 0/2 and install 0/1; runtime/licence/independent disposition; G6A 2, PR46 12, Scheduler SQL 6; PR56 draft. Finance kanonik transfer ayrı HOLD.",
-      "next": "C50 exact signed runtime/security/license, G6A/PR46/Scheduler SQL; bağımsız kaynak doğrulamasına devam.",
+      "next": "C50 exact signed runtime/security/license, G6A/PR46/Scheduler SQL; bağımsız uygun ürün bağlantıları.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -3609,10 +3690,11 @@
         "finance_task_budget_mount_20261128",
         "finance_local_build_browser_precheck_handover_20261128",
         "finance_positive_d0_and_candidate_transfer_20261128",
-        "pr56_current_raw_and_workitem_carryforward_20261129"
+        "pr56_current_raw_and_workitem_carryforward_20261129",
+        "projection_mime_integration_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "Güncel iki ağaç ve manifest doğrulandı; önceki Codex WorkItem aktarımı kaynak düzeyinde doğrulandı. 4 eski pin güncel baytla yenilendi, 6 yeni ayrı ham SHA-256 PASS; 42/593 → 48/593. Yeni ürün kodu/test/kabul yok.",
+      "delta": "D0 tarayıcı/proxy MIME ortaklaştırması 2 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 15/15 yerel seçili PASS; tam plan/kabul kriteri kapanışı yok.",
       "plan_checklist": {
         "done": 2,
         "total": 3,
@@ -3718,8 +3800,8 @@
       ],
       "development_percent": null,
       "status": "DEVAM",
-      "ready": "Tam iki ZIP ve Git tree, aday 593/593 ve ortak 579/579 ham SHA-256 PASS. 567 aynı blob, 14 eksik, 12 farklı.",
-      "missing": "26 kaynak farkı ve signed testler; PR56 taslak.",
+      "ready": "579 ortak, 593 aday; 564 aynı blob, 14 yalnız adayda, 15 farklı. Rev18 iki tam ZIP ve ham hash PASS; yeni adayda 590 aynı blob/pin + 3 yeniden ham SHA-256; 593/593 manifest yol/boyut. Yeni tam ZIP henüz NOT_RUN.",
+      "missing": "29 kaynak farkı ve signed testler; PR56 taslak.",
       "next": "C50/R9 ve zorunlu akış; kalan kaynakları uzlaştır.",
       "as_of": "2026-11-29",
       "evidence_refs": [
@@ -3735,7 +3817,8 @@
         "pr56_unchanged_raw_source_batch_01_20261128",
         "finance_positive_d0_and_candidate_transfer_20261128",
         "pr56_current_raw_and_workitem_carryforward_20261129",
-        "full_exact_archive_integrity_20261129"
+        "full_exact_archive_integrity_20261129",
+        "projection_mime_integration_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -3753,12 +3836,12 @@
       },
       "previous_status": "DEVAM",
       "previous_plan_checklist": {
-        "done": 3,
+        "done": 4,
         "total": 6,
-        "percent": 50
+        "percent": 66.7
       },
-      "delta_pp": 16.7,
-      "delta": "İki tam ZIP CRC, kök/product Git tree ve tüm manifest ham SHA-256 PASS; aday 48/593 → 593/593, ortak 579/579. P01.04, P03.06, P28.03 kapandı; ürün kabulü ve kaynak aktarımı değişmedi."
+      "delta_pp": 0,
+      "delta": "D0 tarayıcı/proxy MIME ortaklaştırması 2 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 15/15 yerel seçili PASS; tam plan/kabul kriteri kapanışı yok."
     },
     {
       "operational_number": 2,
@@ -4067,16 +4150,17 @@
       ],
       "development_percent": null,
       "status": "KISMEN HAZIR",
-      "ready": "Finance overview mevcut TaskBudgetPanel kaynak aktarımı 1/1 izole adayda; yerel build, browser 503 HOLD ve gerçek loopback D0 200 veri akışı PASS_REPORTED (PR56). Exact LF/CRLF postimage doğrulandı. Mevcut CEO yetkili komut akışı ayrı.",
+      "ready": "Finance overview mevcut TaskBudgetPanel kaynak aktarımı 1/1 izole adayda; yerel build, browser 503 HOLD ve gerçek loopback D0 200 veri akışı PASS_REPORTED (PR56). Exact LF/CRLF postimage doğrulandı. Mevcut CEO yetkili komut akışı ayrı. Browser/proxy MIME koruması ortaklaştırıldı; 15/15 seçili PASS. ",
       "missing": "Kanonik PR56 aktarımı, gerçek yetkili bütçe/settlement ve bağımsız kabul açık. W8 backend lock ham blob ve erişim logu bağımsız okunmadı. Gerçek CEO komutu HOLD.",
       "next": "Finance kaynak tekrar geliştirme yok; PR56 kontrollü kapıları ve signed Authority/Scheduler bağımlılık zinciri. Gerçek finance ayrı HOLD.",
-      "as_of": "2026-11-28",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
         "review",
         "finance_task_budget_mount_20261128",
         "finance_local_build_browser_precheck_handover_20261128",
-        "finance_positive_d0_and_candidate_transfer_20261128"
+        "finance_positive_d0_and_candidate_transfer_20261128",
+        "projection_mime_integration_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -4109,7 +4193,7 @@
         "percent": 31.3
       },
       "delta_pp": 0,
-      "delta": "Finance positive D0 backend/browser flow PASS_REPORTED on exact normalized postimage; isolated product source transfer 0/1 -> 1/1 ACTUAL. Canonical transfer and real finance authority remain HOLD; no frozen whole milestone closure."
+      "delta": "D0 tarayıcı/proxy MIME ortaklaştırması 2 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 15/15 yerel seçili PASS; tam plan/kabul kriteri kapanışı yok."
     },
     {
       "operational_number": 9,
@@ -4221,13 +4305,14 @@
       ],
       "development_percent": null,
       "status": "KISMEN HAZIR",
-      "ready": "Mevcut D0 plan ve projection kaynakları.",
+      "ready": "Mevcut D0 plan ve projection kaynakları. D0 projection okuyucusu ortak exact MIME doğrulamasını kullanıyor; 15/15 seçili PASS.",
       "missing": "Gerçek sonuç, bağımsız denetim ve ofis durumu.",
       "next": "Kalıcı sonuç ve gerçek event projection.",
-      "as_of": "2026-11-28",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
-        "review"
+        "review",
+        "projection_mime_integration_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -4258,7 +4343,15 @@
           "P25.02",
           "P25.03"
         ]
-      }
+      },
+      "previous_status": "KISMEN HAZIR",
+      "previous_plan_checklist": {
+        "done": 7,
+        "total": 22,
+        "percent": 31.8
+      },
+      "delta_pp": 0,
+      "delta": "D0 tarayıcı/proxy MIME ortaklaştırması 2 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 15/15 yerel seçili PASS; tam plan/kabul kriteri kapanışı yok."
     },
     {
       "operational_number": 12,
@@ -4275,8 +4368,8 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "Tam kaynak arşivi ve ham SHA-256 %100; Authority 28/30 ve Scheduler 19/19 önceki ayrı kanıtlar.",
-      "missing": "C50 0/2 pin ve 0/1 kurulum; G6A 0/2, PR46 0/12, Scheduler SQL 0/6, R9 0/9; W8/IV ve PR56 HOLD.",
+      "ready": "Rev18 iki tam ZIP ve ham hash PASS; yeni adayda 590 aynı blob/pin + 3 yeniden ham SHA-256; 593/593 manifest yol/boyut. Yeni tam ZIP henüz NOT_RUN. Yeni projection 15/15 seçili PASS; Authority 28/30 ve Scheduler 19/19 önceki ayrı kanıtlar.",
+      "missing": "C50 0/2 pin ve 0/1 kurulum; G6A 0/2, PR46 0/12, Scheduler SQL 0/6, R9 0/9; W8/IV ve PR56 HOLD. Tam W8/Chromium NOT_RUN.",
       "next": "Onaylı imzalı ortam ve zorunlu özgün etkilenen testler.",
       "as_of": "2026-11-29",
       "evidence_refs": [
@@ -4297,7 +4390,8 @@
         "finance_local_build_browser_precheck_handover_20261128",
         "finance_positive_d0_and_candidate_transfer_20261128",
         "pr56_current_raw_and_workitem_carryforward_20261129",
-        "full_exact_archive_integrity_20261129"
+        "full_exact_archive_integrity_20261129",
+        "projection_mime_integration_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -4352,12 +4446,12 @@
       },
       "previous_status": "HOLD",
       "previous_plan_checklist": {
-        "done": 8,
+        "done": 9,
         "total": 43,
-        "percent": 18.6
+        "percent": 20.9
       },
-      "delta_pp": 2.3,
-      "delta": "İki tam ZIP CRC, kök/product Git tree ve tüm manifest ham SHA-256 PASS; aday 48/593 → 593/593, ortak 579/579. P01.04, P03.06, P28.03 kapandı; ürün kabulü ve kaynak aktarımı değişmedi."
+      "delta_pp": 0,
+      "delta": "D0 tarayıcı/proxy MIME ortaklaştırması 2 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 15/15 yerel seçili PASS; tam plan/kabul kriteri kapanışı yok."
     }
   ],
   "maintenance": {
@@ -4702,6 +4796,30 @@
         "P28.03"
       ],
       "acceptance_delta_pp": 0
+    },
+    {
+      "revision": 19,
+      "date": "2026-11-29",
+      "candidate": "05e0c345bb2dbe7f287ce3cfeca8667feb62f4f0",
+      "changed_sections": [
+        1,
+        3,
+        24,
+        25,
+        28,
+        32,
+        39
+      ],
+      "changed_operational": [
+        1,
+        8,
+        11,
+        12
+      ],
+      "reason": "D0 tarayıcı/proxy MIME ortaklaştırması 2 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 15/15 yerel seçili PASS; tam plan/kabul kriteri kapanışı yok.",
+      "evidence_ref": "projection_mime_integration_20261129",
+      "closed_criteria": [],
+      "acceptance_delta_pp": 0
     }
   ],
   "active_subtask_progress": {
@@ -4913,6 +5031,48 @@
       "candidate": "42f16c0c8797772d38117c114de30e0f87cd4358",
       "canonical": "f206374dd2cf463a4cea87aea9158f1647362a31",
       "reference": "full_exact_archive_integrity_20261129"
+    },
+    "projection_mime": {
+      "source_transfer": {
+        "previous": 0,
+        "current": 1,
+        "total": 1,
+        "status": "ACTUAL_ISOLATED_CANDIDATE_SOURCE_INTEGRATION"
+      },
+      "implementation_modules": 2,
+      "existing_test_files": 1,
+      "local_test": {
+        "previous_pass": 1,
+        "previous_total": 3,
+        "current_pass": 3,
+        "current_total": 3,
+        "original_pass": 12,
+        "total_pass": 15,
+        "total": 15,
+        "status": "PASS_SCOPED_LOCAL"
+      },
+      "full_build": "NOT_RUN",
+      "browser": "NOT_RUN",
+      "canonical_transfer": "HOLD",
+      "evidence_ref": "projection_mime_integration_20261129"
+    },
+    "current_payload_integrity": {
+      "current": 593,
+      "total": 593,
+      "reused_exact_blob_manifest_pins": 590,
+      "new_raw_sha256": 3,
+      "new_full_archive": "NOT_RUN",
+      "evidence_ref": "projection_mime_integration_20261129"
+    },
+    "current_readback": {
+      "canonical": "f206374dd2cf463a4cea87aea9158f1647362a31",
+      "candidate": "05e0c345bb2dbe7f287ce3cfeca8667feb62f4f0",
+      "canonical_entries": 579,
+      "candidate_entries": 593,
+      "exact_same": 564,
+      "missing": 14,
+      "changed": 15,
+      "evidence_ref": "projection_mime_integration_20261129"
     }
   }
 }
