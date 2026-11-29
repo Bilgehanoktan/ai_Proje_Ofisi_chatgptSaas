@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 16,
-  "updated": "2026-11-28",
+  "revision": 17,
+  "updated": "2026-11-29",
   "purpose": "Existing plan progress presentation; no new normative architecture, acceptance, criteria, authority or task IDs.",
   "source_format": "H01 uploaded sample: Alan / Tahmini gelişim / Durum / Hazır olan / Eksik olan / Sıradaki iş. Format only; no other project evidence or estimated percentages imported.",
   "plan_ref": {
@@ -10,12 +10,12 @@
     "blob": "2fc0596270b585feaf91cc731102ae84d43c6d89"
   },
   "observed": {
-    "governance": "533c922974377c3f4f8ca98481354529fa1dd7ec",
-    "product_dev": "9acf778bc71568cdb20ea4298ce86ac539afe07d",
+    "governance": "a6eb5df8401bc71de03000375c8d26b05824b70d",
+    "product_dev": "f206374dd2cf463a4cea87aea9158f1647362a31",
     "candidate_branch": "integration/h01-r6-research-unified-20261127",
-    "candidate": "ab585a483b923909cd8151a7208db5f9995dd52f",
-    "product_tree": "7142d6e8de8eaf48bff057c1ebc7212aa11d49e5",
-    "manifest": "8bb5addc54523a1fd85ae8fdc013d775478635a0",
+    "candidate": "42f16c0c8797772d38117c114de30e0f87cd4358",
+    "product_tree": "dd152f49122063567cf8378ac509596bcf8a5b2b",
+    "manifest": "c4e5ebc44a97b746d9ab92e6c13a02ffa51ca2c0",
     "product_files": 594,
     "manifest_entries": 593
   },
@@ -988,6 +988,176 @@
       "rollback": "Ordinary revert of candidate commit restores prior source and manifest, preserve patch and evidence.",
       "plan_criterion_delta": 0,
       "acceptance_delta_pp": 0
+    },
+    "pr56_current_raw_and_workitem_carryforward_20261129": {
+      "date": "2026-11-29",
+      "classification": "ACTUAL_CURRENT_TREE_AND_PARTIAL_RAW_SHA256_VERIFICATION_WITH_PRIOR_CODEX_SOURCE_CARRYFORWARD",
+      "candidate": "42f16c0c8797772d38117c114de30e0f87cd4358",
+      "canonical": "f206374dd2cf463a4cea87aea9158f1647362a31",
+      "governance_parent": "a6eb5df8401bc71de03000375c8d26b05824b70d",
+      "candidate_product_tree": "dd152f49122063567cf8378ac509596bcf8a5b2b",
+      "canonical_product_tree": "33ce1df9498c754ccf2dfdeb7ca15b5b99c491db",
+      "candidate_manifest": "c4e5ebc44a97b746d9ab92e6c13a02ffa51ca2c0",
+      "canonical_manifest": "b67bd7513c848b3342f7e3d5c8a7bbea2a625569",
+      "tree_verification": {
+        "candidate": "593/593 paths, sizes, regular 100644 mode, no missing, nontruncated tree",
+        "canonical": "579/579 paths, sizes, regular 100644 mode, no missing, nontruncated tree",
+        "same_blob": 567,
+        "candidate_only": 14,
+        "different": 12,
+        "canonical_only": 0
+      },
+      "architecture": {
+        "v135_sha256": "01e2258cb71a97f60a7a48aaef8a3282c905c32443cf3bd5d61a78ee5b93d0f9",
+        "v135_bytes": 12011382,
+        "v135_lines": [
+          8436,
+          13134,
+          18893,
+          18900,
+          30859,
+          51323,
+          102041
+        ],
+        "doc0155_sha256": "b812f48d155d03bf717a6cc5a6d9f3770db72da01404622890a4fa7ef0fc8fd2",
+        "doc0155_bytes": 12193137,
+        "doc0155_lines": [
+          424,
+          10055,
+          14753
+        ],
+        "current_mapping_addendum": "docs/architecture/H01_MVP03_PROTECTED_WORKITEM_MAPPING_REVIEW_20261127.md",
+        "limit": "Relevant source-integrity and current mapping sections read, later complete master/archive not verified; no normative change."
+      },
+      "method": "Exact recursive product trees and manifests, fetch_file(base64), decode and independently recompute SHA256 with empty/abc known-answer checks, compare raw length, digest and exact blob IDs; four refreshed files compared byte-for-byte in both branches. Six unchanged paths outside previous 31/10/Finance evidence. Prior candidate-to-current tree difference exactly four WorkItem files plus previously verified Finance. No new product tests.",
+      "results": [
+        {
+          "path": "ai-company-os-backend/app/core/agent_runtime/scheduler_review.py",
+          "blob": "eb3e283e3406996254283595e14711e90b2bca8c",
+          "bytes": 3864,
+          "sha256": "17baa0df6e3884a496165aef0efb4de2f80011a63d3593b5813588a264e194c2",
+          "scope": "NEW_UNCHANGED",
+          "status": "PASS"
+        },
+        {
+          "path": "ai-company-os-backend/app/core/transaction/effect_fence_reference.py",
+          "blob": "3730a404de13673a1cbcd36353ff75d1b3642004",
+          "bytes": 5572,
+          "sha256": "5a33d0491766e5b06790ee6799ea37c43514fbe7e1f4f6fd8aabf565a254414f",
+          "scope": "NEW_UNCHANGED",
+          "status": "PASS"
+        },
+        {
+          "path": "ai-company-os-backend/app/core/transaction/fence_review.py",
+          "blob": "d922dab553ba96577a8247d4f4667ee967e2a5a5",
+          "bytes": 2367,
+          "sha256": "f20c4a7f095ef68eb5bb933568a45ea2b0c33e0af35222363521bc84ace9360e",
+          "scope": "NEW_UNCHANGED",
+          "status": "PASS"
+        },
+        {
+          "path": "ai-company-os-backend/app/core/transaction/fenced_transition.py",
+          "blob": "b43a8d1129138b917c499ad1091ac61940af1846",
+          "bytes": 20298,
+          "sha256": "892c6e534d30c59d985e5c9d3e37719d6279110c02c1c1b439500e098d389881",
+          "scope": "NEW_UNCHANGED",
+          "status": "PASS"
+        },
+        {
+          "path": "ai-company-os-backend/app/core/transaction/identity_binding.py",
+          "blob": "e1e977880324664bb359eee3286223a796878f44",
+          "bytes": 5178,
+          "sha256": "7cb7d1d4607fb41479cfd42378b390dda4fc4ad6e59a581a92b3db483fa29229",
+          "scope": "NEW_UNCHANGED",
+          "status": "PASS"
+        },
+        {
+          "path": "ai-company-os-backend/app/core/transaction/intent_identity.py",
+          "blob": "472b2a5fd935b59cec22a248853cd5b0f301a8e9",
+          "bytes": 3393,
+          "sha256": "ba5f41d29ba0350683aba443aefa06759b4d0f3c44bfc95a7d9dd721af22b326",
+          "scope": "NEW_UNCHANGED",
+          "status": "PASS"
+        },
+        {
+          "path": "ai-company-os-backend/app/core/orchestrator/research_command_review.py",
+          "blob": "5e4e1b14dc371b24f992e6e2c436479a211b1f5f",
+          "bytes": 9515,
+          "sha256": "18b00ff61a6d35c24bee6c14a5df6eb69ab11fc5e6b8533225dfa952764c76e8",
+          "scope": "REFRESHED_BOTH_TREES",
+          "status": "PASS"
+        },
+        {
+          "path": "ai-company-os-backend/app/core/transaction/readback_review.py",
+          "blob": "5fc916112129a15cddc16b41bdebee7f0417c7ea",
+          "bytes": 12079,
+          "sha256": "aac634152528460c6ec0b993a937236b8a58a586af45f871af71b03f72ec7c61",
+          "scope": "REFRESHED_BOTH_TREES",
+          "status": "PASS"
+        },
+        {
+          "path": "ai-company-os-backend/app/core/transaction/review.py",
+          "blob": "18ee9a28365d876ba53076be0abed888e93e38db",
+          "bytes": 7708,
+          "sha256": "8d8827f2ce5feee65fff22c4912f8e95fb2ab01eb5262e09209bfb8615a0cb8d",
+          "scope": "REFRESHED_BOTH_TREES",
+          "status": "PASS"
+        },
+        {
+          "path": "ai-company-os-backend/tests/test_workitem_readback_mvp03.py",
+          "blob": "5d64b54f65b04a1d40fd03791b524c2efe2fa4c5",
+          "bytes": 13881,
+          "sha256": "60c50de7f59a75cd35bee6d7465ebb01f12180a5762cab84ec9b2bc252134310",
+          "scope": "REFRESHED_BOTH_TREES",
+          "status": "PASS"
+        }
+      ],
+      "coverage": {
+        "previous": 42,
+        "current": 48,
+        "total": 593,
+        "previous_percent": 7.1,
+        "current_percent": 8.1,
+        "delta_pp": 1,
+        "remaining": 545,
+        "previous_reported_changed": 27,
+        "new_actual_unchanged": 16,
+        "unchanged_total": 561,
+        "unchanged_remaining": 545,
+        "new_actual_changed": 5,
+        "refreshed_reported_paths": 4,
+        "direct_total": 21,
+        "reported_total": 27,
+        "classification": "27 unchanged prior reported payloads + 10 prior directly verified unchanged + 1 Finance direct + 4 refreshed WorkItem direct (replace stale reported pins) + 6 newly verified unchanged = 48 distinct current payloads. No full archive or new acceptance.",
+        "evidence_ref": "pr56_current_raw_and_workitem_carryforward_20261129"
+      },
+      "source_carryforward": {
+        "previous_canonical": "9acf778bc71568cdb20ea4298ce86ac539afe07d",
+        "previous_manifest_entries": 575,
+        "current_manifest_entries": 579,
+        "net_added": 4,
+        "payloads_transferred_by_prior_commit": 7,
+        "origin": "Codex prior commit; not this chat's new source transfer",
+        "test_claim": "13+18+9+25 PASS per canonical commit message; raw test logs not independently retrieved, do not aggregate or count as new run",
+        "scope": "D0 review/readback only; 4 refreshed files identical both trees",
+        "port": {
+          "canonical": "7f2e93273d3e9543fb7c1676703632c39876db47",
+          "candidate": "fe7e471405f49fd3e118b44df72e472e7ef02315",
+          "difference": "Candidate includes explicit for_protected_postgres constructor calling existing fail-closed protected_postgres_transaction; canonical intentionally excludes it. Retain both, no bypass or promotion."
+        }
+      },
+      "gates": {
+        "pr56": "OPEN_DRAFT",
+        "finance_canonical": "HOLD",
+        "authority": "2/3; 28/30 prior",
+        "scheduler": "19/19 prior; 0/6 SQL; 0/2 transfer",
+        "c50": "0/2 pins, 0/1 install",
+        "full_archive": "BLOCKED direct git network DNS in local container; partial connector data only",
+        "new_product_code": 0,
+        "new_product_tests": 0,
+        "acceptance_delta_pp": 0
+      },
+      "rollback": "Ordinary revert of this governance-only commit; product refs unchanged."
     }
   },
   "detail_rows": [
@@ -997,10 +1167,10 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Tam v135 ZIP yeniden açıldı; 12.011.382 byte, SHA-256 exact; 13655–13664,105060–105095,116785–116827 okundu. Tam ham kaynak kapsamı 41/593 (%6,9): önceki 31 devir + 10 yeni doğrudan SHA-256 PASS. Yeni Finance exact kaynak ve manifest aktarımı: 42/593 ham kapsam (%7,1), 593/593 yol/boyut.",
+      "ready": "Kanonik 579/579, tek aday 593/593 manifest yol/boyut/mod; exact SHA ve iki tam Git product tree okundu. v135 ve DOC-REV-0155 özgün hash ve ilgili bölümleri doğrulandı. Ham kapsam 48/593 (%8,1).",
       "missing": "Tam sonraki ek uzlaştırması ve güncel tam ürün arşivi açık.",
       "next": "Onaylı imzalı zincir ve tam arşiv.",
-      "as_of": "2026-11-28",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
         "architecture_closure_review_20261128",
@@ -1008,10 +1178,11 @@
         "g6a_preclaim_actual_validation_20261128",
         "r8_org_transfer_20261128",
         "pr56_unchanged_raw_source_batch_01_20261128",
-        "finance_positive_d0_and_candidate_transfer_20261128"
+        "finance_positive_d0_and_candidate_transfer_20261128",
+        "pr56_current_raw_and_workitem_carryforward_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "Finance positive D0 backend/browser flow PASS_REPORTED on exact normalized postimage; isolated product source transfer 0/1 -> 1/1 ACTUAL. Canonical transfer and real finance authority remain HOLD; no frozen whole milestone closure.",
+      "delta": "Güncel iki ağaç ve manifest doğrulandı; önceki Codex WorkItem aktarımı kaynak düzeyinde doğrulandı. 4 eski pin güncel baytla yenilendi, 6 yeni ayrı ham SHA-256 PASS; 42/593 → 48/593. Yeni ürün kodu/test/kabul yok.",
       "plan_checklist": {
         "done": 2,
         "total": 4,
@@ -1110,10 +1281,10 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "DEVAM",
-      "ready": "594 ürün dosyası; 593/593 manifest yol/boyut. PR56 devir kanıtı: değişen ham hash 31/31 (11→31), 562 korunan, 18 eklenen, 13 değişen, 0 silinen. Authority 2/3. Tam ham kaynak kapsamı 41/593 (%6,9): önceki 31 devir + 10 yeni doğrudan SHA-256 PASS. Yeni Finance exact kaynak ve manifest aktarımı: 42/593 ham kapsam (%7,1), 593/593 yol/boyut.",
-      "missing": "Tam arşiv/tüm ham hash; son Authority hunkı, G6A 2, PR46; PR56 taslak.",
-      "next": "C50 pin/inceleme ve zorunlu akış; kontrollü aktarım.",
-      "as_of": "2026-11-28",
+      "ready": "579 ortak, 593 aday payload; 567 aynı blob, 14 aday-only, 12 farklı, 0 kanonik-only. Önceki Codex WorkItem aktarımı +4 net; Finance adayda. Güncel ham 48/593: 27 bildirilen + 21 doğrudan; 10 bu tur kontrol (4 yenileme, 6 yeni).",
+      "missing": "545 ham payload ve tam arşiv, 26 kaynak farkı, signed Authority/SQL ve PR56 taslak.",
+      "next": "C50 ve zorunlu akış; farklı kaynakları kapsamlarına göre uzlaştır.",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
         "plan",
@@ -1125,10 +1296,11 @@
         "r8_org_transfer_20261128",
         "pr56_raw_and_pr52_windows_preflight_handover_20261128",
         "pr56_unchanged_raw_source_batch_01_20261128",
-        "finance_positive_d0_and_candidate_transfer_20261128"
+        "finance_positive_d0_and_candidate_transfer_20261128",
+        "pr56_current_raw_and_workitem_carryforward_20261129"
       ],
       "previous_status": "DEVAM",
-      "delta": "Finance positive D0 backend/browser flow PASS_REPORTED on exact normalized postimage; isolated product source transfer 0/1 -> 1/1 ACTUAL. Canonical transfer and real finance authority remain HOLD; no frozen whole milestone closure.",
+      "delta": "Güncel iki ağaç ve manifest doğrulandı; önceki Codex WorkItem aktarımı kaynak düzeyinde doğrulandı. 4 eski pin güncel baytla yenilendi, 6 yeni ayrı ham SHA-256 PASS; 42/593 → 48/593. Yeni ürün kodu/test/kabul yok.",
       "plan_checklist": {
         "done": 3,
         "total": 6,
@@ -1389,17 +1561,18 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "HOLD",
-      "ready": "Exact RESEARCH paketi (4 input, key, E01–E10 oracle) master yayın ve ayrık yetki ilkeleriyle içerik düzeyinde eşlendi.",
+      "ready": "Mevcut request-only RESEARCH yayın paketi; content/provenance digest WorkItem taslağı ve readback ile D0 düzeyinde bağlı, 4 güncel dosya iki dalda exact. Önceki binder/readback PASS commit bildirimi.",
       "missing": "QA/IV gerçek değerlendirmesi, exact yayın, entitlement ve G8 ayrı; tam RESEARCH yürütme kapsamı değil.",
       "next": "Mevcut exact request-only yayın adayı için QA/IV/custody kararları.",
-      "as_of": "2026-11-28",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
         "plan",
-        "architecture_closure_review_20261128"
+        "architecture_closure_review_20261128",
+        "pr56_current_raw_and_workitem_carryforward_20261129"
       ],
       "previous_status": "HOLD",
-      "delta": "Mimari ve kaynak eşlemesi tamamlanan teknik inceleme; yeni kriter kapanışı yok, product/acceptance delta 0.",
+      "delta": "Güncel iki ağaç ve manifest doğrulandı; önceki Codex WorkItem aktarımı kaynak düzeyinde doğrulandı. 4 eski pin güncel baytla yenilendi, 6 yeni ayrı ham SHA-256 PASS; 42/593 → 48/593. Yeni ürün kodu/test/kabul yok.",
       "plan_checklist": {
         "done": 2,
         "total": 5,
@@ -1530,10 +1703,10 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "HOLD",
-      "ready": "Strict factory ve ProtectedOrgTransition/require_protected_org_commit üründe. R8 10/10 yerel birleşik aday, G5 12/12 + direct 3/3 ORG-only PASS.",
+      "ready": "Strict T1 factory adayda, ORG guard; önceki Codex kanonik D0 review/readback seam aktarımı. port.py ayrımı doğrulandı: aday for_protected_postgres, kanonik yalnız review. 4 güncel postimage iki dalda exact.",
       "missing": "Authority bağlantısı, G6A fullchain 2 ve PR46; gerçek HUMAN COMMIT yok.",
       "next": "İmzalı zorunlu akışı doğrula, son hunkı bağla; fallback yok.",
-      "as_of": "2026-11-28",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
         "plan",
@@ -1542,10 +1715,11 @@
         "signature_reconciliation_20261128",
         "r6_strict_route_transfer_20261128",
         "g6a_preclaim_actual_validation_20261128",
-        "r8_org_transfer_20261128"
+        "r8_org_transfer_20261128",
+        "pr56_current_raw_and_workitem_carryforward_20261129"
       ],
       "previous_status": "HOLD",
-      "delta": "R8 ORG modülü ürüne aktarıldı; 10 yeni özgün metot, 12 G5 regresyonu ve 3 ek kontrol PASS; tam plan kriteri kapanışı yok.",
+      "delta": "Güncel iki ağaç ve manifest doğrulandı; önceki Codex WorkItem aktarımı kaynak düzeyinde doğrulandı. 4 eski pin güncel baytla yenilendi, 6 yeni ayrı ham SHA-256 PASS; 42/593 → 48/593. Yeni ürün kodu/test/kabul yok.",
       "plan_checklist": {
         "done": 2,
         "total": 5,
@@ -1669,17 +1843,18 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "HOLD",
-      "ready": "Mevcut postgres_write.py run_id bağımlı; postgres_snapshot.py D0 tarihsel plan okuması; gerçek komut ayrıldı.",
+      "ready": "D0 WorkItem publication digest/readback bağlantısı ortak üründe; önceki Codex aktarımı; 4/4 güncel raw hash iki dalda eşleşti. Gerçek yetkili POST/GET yok.",
       "missing": "Yetkili HUMAN POST/GET, protected COMMIT ve fresh same-ID readback yok.",
       "next": "Onaylı Project/WorkType/HUMAN otoritesiyle mevcut API ve T1 bağlantısı.",
-      "as_of": "2026-11-28",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
         "plan",
-        "architecture_closure_review_20261128"
+        "architecture_closure_review_20261128",
+        "pr56_current_raw_and_workitem_carryforward_20261129"
       ],
       "previous_status": "HOLD",
-      "delta": "Mimari ve kaynak eşlemesi tamamlanan teknik inceleme; yeni kriter kapanışı yok, product/acceptance delta 0.",
+      "delta": "Güncel iki ağaç ve manifest doğrulandı; önceki Codex WorkItem aktarımı kaynak düzeyinde doğrulandı. 4 eski pin güncel baytla yenilendi, 6 yeni ayrı ham SHA-256 PASS; 42/593 → 48/593. Yeni ürün kodu/test/kabul yok.",
       "plan_checklist": {
         "done": 1,
         "total": 4,
@@ -2610,10 +2785,10 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "PR56 devir 31/31 değişen ham hash, 593/593 yol/boyut; Authority 28/30; ayrı Scheduler 19/19 yerel aday PASS. Tam ham kaynak kapsamı 41/593 (%6,9): önceki 31 devir + 10 yeni doğrudan SHA-256 PASS. Yeni Finance exact kaynak ve manifest aktarımı: 42/593 ham kapsam (%7,1), 593/593 yol/boyut.",
-      "missing": "Tam arşiv ve tüm ürün raw hash; G6A 2, PR46 12, Scheduler SQL 6 NOT_RUN.",
+      "ready": "593/593 aday ve 579/579 ortak manifest yol/boyut/mod; ham kapsam 42/593 → 48/593 (27 önceki bildirilen, 21 doğrudan). Authority 28/30 ve Scheduler 19/19 önceki kanıt. 4 yenilenen + 6 yeni raw kontrol; yeni ürün testleri yok.",
+      "missing": "545 ham payload ve tam arşiv; G6A 2, PR46 12, Scheduler SQL 6 NOT_RUN; C50/R9/IV HOLD.",
       "next": "Onaylı imzalı ortam ve özgün etkilenen testler.",
-      "as_of": "2026-11-28",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
         "protected_preclaim_patch",
@@ -2625,10 +2800,11 @@
         "scheduler_state_distance_20261128",
         "pr56_raw_and_pr52_windows_preflight_handover_20261128",
         "pr56_unchanged_raw_source_batch_01_20261128",
-        "finance_positive_d0_and_candidate_transfer_20261128"
+        "finance_positive_d0_and_candidate_transfer_20261128",
+        "pr56_current_raw_and_workitem_carryforward_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "Finance positive D0 backend/browser flow PASS_REPORTED on exact normalized postimage; isolated product source transfer 0/1 -> 1/1 ACTUAL. Canonical transfer and real finance authority remain HOLD; no frozen whole milestone closure.",
+      "delta": "Güncel iki ağaç ve manifest doğrulandı; önceki Codex WorkItem aktarımı kaynak düzeyinde doğrulandı. 4 eski pin güncel baytla yenilendi, 6 yeni ayrı ham SHA-256 PASS; 42/593 → 48/593. Yeni ürün kodu/test/kabul yok.",
       "plan_checklist": {
         "done": 2,
         "total": 4,
@@ -3306,10 +3482,10 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Prior 31/31 raw hash and Windows preflight preserved. R9 scoped 73-path static import review now recorded. Tam ham kaynak kapsamı 41/593 (%6,9): önceki 31 devir + 10 yeni doğrudan SHA-256 PASS. Finance bağımsız kaynak yaması 1/1; ürün ağacı değişmedi. Finance build ve browser precheck PASS_REPORTED. Finance izole aday aktarımı 1/1; ham kapsam 42/593 (%7,1).",
+      "ready": "26 kaynak farkı tam Git blob karşılaştırmasıyla saptandı; önceki D0 WorkItem +4 net kanonik kazanım ve Finance aday aktarımı korunuyor; 48/593 ham kapsam.",
       "missing": "C50 pin 0/2 and install 0/1; runtime/licence/independent disposition; G6A 2, PR46 12, Scheduler SQL 6; PR56 draft. Finance kanonik transfer ayrı HOLD.",
-      "next": "Finance kaynak tekrar geliştirme yok; PR56 kontrollü kapıları ve signed Authority/Scheduler bağımlılık zinciri. Gerçek finance ayrı HOLD.",
-      "as_of": "2026-11-28",
+      "next": "C50 exact signed runtime/security/license, G6A/PR46/Scheduler SQL; bağımsız kaynak doğrulamasına devam.",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
         "protected_preclaim_patch",
@@ -3325,10 +3501,11 @@
         "pr56_unchanged_raw_source_batch_01_20261128",
         "finance_task_budget_mount_20261128",
         "finance_local_build_browser_precheck_handover_20261128",
-        "finance_positive_d0_and_candidate_transfer_20261128"
+        "finance_positive_d0_and_candidate_transfer_20261128",
+        "pr56_current_raw_and_workitem_carryforward_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "Finance positive D0 backend/browser flow PASS_REPORTED on exact normalized postimage; isolated product source transfer 0/1 -> 1/1 ACTUAL. Canonical transfer and real finance authority remain HOLD; no frozen whole milestone closure.",
+      "delta": "Güncel iki ağaç ve manifest doğrulandı; önceki Codex WorkItem aktarımı kaynak düzeyinde doğrulandı. 4 eski pin güncel baytla yenilendi, 6 yeni ayrı ham SHA-256 PASS; 42/593 → 48/593. Yeni ürün kodu/test/kabul yok.",
       "plan_checklist": {
         "done": 2,
         "total": 3,
@@ -3434,10 +3611,10 @@
       ],
       "development_percent": null,
       "status": "DEVAM",
-      "ready": "PR56 devir 31/31 değişen raw hash (11→31), 593/593 manifest yol/boyut; Authority 2/3. Tam ham kaynak kapsamı 41/593 (%6,9): önceki 31 devir + 10 yeni doğrudan SHA-256 PASS. Finance 1 kaynak değişikliği ve manifest aktarımı; 42/593 ham kapsam.",
-      "missing": "Tam arşiv/tüm raw hash; son hunk ve signed testler; PR56 taslak.",
-      "next": "C50 ve zorunlu akış; kontrollü aktarım.",
-      "as_of": "2026-11-28",
+      "ready": "579 ortak, 593 aday; 567 aynı, 14 eksik, 12 farklı; 593/593 ve 579/579 yol/boyut/mod. Önceki Codex WorkItem aktarımı +4 net; 48/593 güncel ham kapsam (27 bildirilen, 21 doğrudan).",
+      "missing": "26 kaynak farkı, 545 ham payload/tam arşiv, signed testler, PR56 taslak.",
+      "next": "Kalan kaynakları sahiplik ve bağımlılık kapılarıyla uzlaştır.",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
         "review",
@@ -3449,7 +3626,8 @@
         "r8_org_transfer_20261128",
         "pr56_raw_and_pr52_windows_preflight_handover_20261128",
         "pr56_unchanged_raw_source_batch_01_20261128",
-        "finance_positive_d0_and_candidate_transfer_20261128"
+        "finance_positive_d0_and_candidate_transfer_20261128",
+        "pr56_current_raw_and_workitem_carryforward_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -3472,7 +3650,7 @@
         "percent": 50
       },
       "delta_pp": 0,
-      "delta": "Finance positive D0 backend/browser flow PASS_REPORTED on exact normalized postimage; isolated product source transfer 0/1 -> 1/1 ACTUAL. Canonical transfer and real finance authority remain HOLD; no frozen whole milestone closure."
+      "delta": "Güncel iki ağaç ve manifest doğrulandı; önceki Codex WorkItem aktarımı kaynak düzeyinde doğrulandı. 4 eski pin güncel baytla yenilendi, 6 yeni ayrı ham SHA-256 PASS; 42/593 → 48/593. Yeni ürün kodu/test/kabul yok."
     },
     {
       "operational_number": 2,
@@ -3581,14 +3759,15 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "Exact RESEARCH request-only yayın paketi içerik ve master yetki ayrımıyla incelendi.",
+      "ready": "Paket ve digest bağlantıları; D0 yayın digest'leri WorkItem readback ile bağlandı, önceki Codex aktarımı doğrulandı.",
       "missing": "Gerçek QA/IV ve exact H01 publication; scope binding/entitlement ayrı HOLD.",
       "next": "Aynı immutable paketle yetkili yayın incelemesi.",
-      "as_of": "2026-11-28",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
         "review",
-        "architecture_closure_review_20261128"
+        "architecture_closure_review_20261128",
+        "pr56_current_raw_and_workitem_carryforward_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -3610,7 +3789,7 @@
         "percent": 40
       },
       "delta_pp": 0,
-      "delta": "Mimari ve kaynak eşlemesi tamamlanan teknik inceleme; yeni kriter kapanışı yok, product/acceptance delta 0."
+      "delta": "Güncel iki ağaç ve manifest doğrulandı; önceki Codex WorkItem aktarımı kaynak düzeyinde doğrulandı. 4 eski pin güncel baytla yenilendi, 6 yeni ayrı ham SHA-256 PASS; 42/593 → 48/593. Yeni ürün kodu/test/kabul yok."
     },
     {
       "operational_number": 5,
@@ -3667,10 +3846,10 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "Strict T1 factory ve ORG guard üründe; R8 10/10 yerel aday, ORG-only G5 12/12 ve direct 3/3 PASS.",
+      "ready": "Önceki Codex D0 WorkItem review/readback ortak aktarımı +4 net; 4/4 postimage iki dalda raw eşleşti. ORG/strict aday kaynakları korunuyor; port.py strict kurucu adayda, ortak yalnız review.",
       "missing": "Authority wrapper bağlantısı ve 2 fullchain test + PR46; gerçek HUMAN COMMIT HOLD.",
       "next": "İmzalı bağımlılık onayı ve zorunlu akış, sonra Authority.",
-      "as_of": "2026-11-28",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
         "review",
@@ -3679,7 +3858,8 @@
         "signature_reconciliation_20261128",
         "r6_strict_route_transfer_20261128",
         "g6a_preclaim_actual_validation_20261128",
-        "r8_org_transfer_20261128"
+        "r8_org_transfer_20261128",
+        "pr56_current_raw_and_workitem_carryforward_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -3705,7 +3885,7 @@
         "percent": 33.3
       },
       "delta_pp": 0,
-      "delta": "R8 ORG modülü ürüne aktarıldı; 10 yeni özgün metot, 12 G5 regresyonu ve 3 ek kontrol PASS; tam plan kriteri kapanışı yok."
+      "delta": "Güncel iki ağaç ve manifest doğrulandı; önceki Codex WorkItem aktarımı kaynak düzeyinde doğrulandı. 4 eski pin güncel baytla yenilendi, 6 yeni ayrı ham SHA-256 PASS; 42/593 → 48/593. Yeni ürün kodu/test/kabul yok."
     },
     {
       "operational_number": 7,
@@ -3719,17 +3899,18 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "Strict PG fail-closed factory ve ORG guard üründe; gerçek PG yok. A1 fiziksel eşleme farkları kayıtlı.",
+      "ready": "D0 readback ve korumalar; publication digest bağlantısı iki dalda raw eşleşti; gerçek PG çalıştırılmadı.",
       "missing": "Tenant-wide dedup, gerçek protected COMMIT, same-ID readback/RLS yok.",
       "next": "A1 fiziksel sözleşme; bağımsız otorite ve son Authority bağlantısı.",
-      "as_of": "2026-11-28",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
         "review",
         "protected_preclaim_patch",
         "architecture_closure_review_20261128",
         "r6_strict_route_transfer_20261128",
-        "r8_org_transfer_20261128"
+        "r8_org_transfer_20261128",
+        "pr56_current_raw_and_workitem_carryforward_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -3764,7 +3945,7 @@
         "percent": 27.8
       },
       "delta_pp": 0,
-      "delta": "R8 ORG modülü ürüne aktarıldı; 10 yeni özgün metot, 12 G5 regresyonu ve 3 ek kontrol PASS; tam plan kriteri kapanışı yok."
+      "delta": "Güncel iki ağaç ve manifest doğrulandı; önceki Codex WorkItem aktarımı kaynak düzeyinde doğrulandı. 4 eski pin güncel baytla yenilendi, 6 yeni ayrı ham SHA-256 PASS; 42/593 → 48/593. Yeni ürün kodu/test/kabul yok."
     },
     {
       "operational_number": 8,
@@ -3986,10 +4167,10 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "Previous Authority 28/30, Scheduler 19/19 and Windows preflight preserved; R9 scoped static import review recorded. Tam ham kaynak kapsamı 41/593 (%6,9): önceki 31 devir + 10 yeni doğrudan SHA-256 PASS. Finance exact kaynak yaması ve statik kanıtı mevcut. Finance exact yama 1/1; Windows Next build ve kapsamlı olmayan headless browser önkontrolü PASS (PR56 devir kanıtı); GET ve sentetik 503 HOLD/no data doğrulandı. Finance pozitif D0 ve aday aktarımı tamamlandı; ham kapsam 42/593.",
-      "missing": "C50 install 0/1; G6A 0/2, PR46 0/12, Scheduler SQL 0/6; R9 primary 0/9; exact approval/IV/full archive. Gerçek backend 200 örnek veri dönüşü, exact yerel postimage/ham log doğrulaması ve kontrollü aday aktarımı açık. W8 backend lock okunamadı; kanonik aktarım açık.",
-      "next": "Finance kaynak tekrar geliştirme yok; PR56 kontrollü kapıları ve signed Authority/Scheduler bağımlılık zinciri. Gerçek finance ayrı HOLD.",
-      "as_of": "2026-11-28",
+      "ready": "593/593 ve 579/579 yol/boyut/mod; 48/593 ham kapsam (27 önceki bildirim + 21 doğrudan); 4 yenilenen, 6 yeni PASS. Finance pozitif D0 aday kanıtı ve Authority/Scheduler önceki ayrı sonuçları korunuyor.",
+      "missing": "545 ham payload/tam arşiv; C50 0/2 pin ve 0/1 kurulum; G6A 0/2, PR46 0/12, Scheduler SQL 0/6, R9 0/9; W8 backend lock/IV ve kanonik PR56 HOLD.",
+      "next": "Onaylı exact signed ortam, özgün etkilenen testler; kalan ham kaynaklar ve tam arşiv.",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
         "review",
@@ -4006,7 +4187,8 @@
         "pr56_unchanged_raw_source_batch_01_20261128",
         "finance_task_budget_mount_20261128",
         "finance_local_build_browser_precheck_handover_20261128",
-        "finance_positive_d0_and_candidate_transfer_20261128"
+        "finance_positive_d0_and_candidate_transfer_20261128",
+        "pr56_current_raw_and_workitem_carryforward_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -4066,7 +4248,7 @@
         "percent": 18.6
       },
       "delta_pp": 0,
-      "delta": "Finance positive D0 backend/browser flow PASS_REPORTED on exact normalized postimage; isolated product source transfer 0/1 -> 1/1 ACTUAL. Canonical transfer and real finance authority remain HOLD; no frozen whole milestone closure."
+      "delta": "Güncel iki ağaç ve manifest doğrulandı; önceki Codex WorkItem aktarımı kaynak düzeyinde doğrulandı. 4 eski pin güncel baytla yenilendi, 6 yeni ayrı ham SHA-256 PASS; 42/593 → 48/593. Yeni ürün kodu/test/kabul yok."
     }
   ],
   "maintenance": {
@@ -4365,6 +4547,30 @@
       "reason": "Finance positive D0 backend/browser flow PASS_REPORTED on exact normalized postimage; isolated product source transfer 0/1 -> 1/1 ACTUAL. Canonical transfer and real finance authority remain HOLD; no frozen whole milestone closure.",
       "evidence_ref": "finance_positive_d0_and_candidate_transfer_20261128",
       "delta_pp": 0
+    },
+    {
+      "revision": 17,
+      "date": "2026-11-29",
+      "candidate": "42f16c0c8797772d38117c114de30e0f87cd4358",
+      "changed_sections": [
+        1,
+        3,
+        7,
+        9,
+        11,
+        28,
+        39
+      ],
+      "changed_operational": [
+        1,
+        4,
+        6,
+        7,
+        12
+      ],
+      "reason": "Güncel iki ağaç ve manifest doğrulandı; önceki Codex WorkItem aktarımı kaynak düzeyinde doğrulandı. 4 eski pin güncel baytla yenilendi, 6 yeni ayrı ham SHA-256 PASS; 42/593 → 48/593. Yeni ürün kodu/test/kabul yok.",
+      "evidence_ref": "pr56_current_raw_and_workitem_carryforward_20261129",
+      "delta_pp": 0
     }
   ],
   "active_subtask_progress": {
@@ -4404,7 +4610,7 @@
       "code_modified": 1,
       "original_test_added": 0,
       "manifest_entries": 593,
-      "full_raw": "PARTIAL_42_OF_593_MIXED_REPORTED_AND_ACTUAL; FULL_ARCHIVE_NOT_VERIFIED",
+      "full_raw": "PARTIAL_48_OF_593_MIXED_REPORTED_AND_ACTUAL; FULL_ARCHIVE_NOT_VERIFIED",
       "changed_raw_sha256": {
         "previous": 31,
         "current": 32,
@@ -4492,20 +4698,23 @@
       "evidence_ref": "r9_api20_static_import_review_20261128"
     },
     "full_source_raw_coverage": {
-      "previous": 41,
-      "current": 42,
+      "previous": 42,
+      "current": 48,
       "total": 593,
-      "previous_percent": 6.9,
-      "current_percent": 7.1,
-      "delta_pp": 0.2,
-      "remaining": 551,
-      "previous_reported_changed": 31,
-      "new_actual_unchanged": 10,
+      "previous_percent": 7.1,
+      "current_percent": 8.1,
+      "delta_pp": 1,
+      "remaining": 545,
+      "previous_reported_changed": 27,
+      "new_actual_unchanged": 16,
       "unchanged_total": 561,
-      "unchanged_remaining": 551,
-      "classification": "31 prior changed-path reported evidence retained by unchanged blob; 10 prior directly verified unchanged paths retained; 1 newly verified Finance changed payload. Non-overlapping. Full archive not verified.",
-      "evidence_ref": "finance_positive_d0_and_candidate_transfer_20261128",
-      "new_actual_changed": 1
+      "unchanged_remaining": 545,
+      "new_actual_changed": 5,
+      "refreshed_reported_paths": 4,
+      "direct_total": 21,
+      "reported_total": 27,
+      "classification": "27 unchanged prior reported payloads + 10 prior directly verified unchanged + 1 Finance direct + 4 refreshed WorkItem direct (replace stale reported pins) + 6 newly verified unchanged = 48 distinct current payloads. No full archive or new acceptance.",
+      "evidence_ref": "pr56_current_raw_and_workitem_carryforward_20261129"
     },
     "finance_task_budget_mount": {
       "source_patch": {
@@ -4563,6 +4772,16 @@
       "reason": "Authorized live card mapping not verified",
       "classification": "Separate checkpoint; product Memory score unchanged",
       "evidence_ref": "finance_positive_d0_and_candidate_transfer_20261128"
+    },
+    "current_workitem_carryforward": {
+      "canonical": "f206374dd2cf463a4cea87aea9158f1647362a31",
+      "candidate": "42f16c0c8797772d38117c114de30e0f87cd4358",
+      "canonical_entries": 579,
+      "source_transfers_prior": 7,
+      "net_added_prior": 4,
+      "refreshed_raw": "4/4 both",
+      "source_transfer_this_round": 0,
+      "classification": "PRIOR_CODEX_TRANSFER_VERIFIED_NOT_NEW"
     }
   }
 }
