@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 22,
+  "revision": 23,
   "updated": "2026-11-29",
   "purpose": "Existing plan progress presentation; no new normative architecture, acceptance, criteria, authority or task IDs.",
   "source_format": "H01 uploaded sample: Alan / Tahmini gelişim / Durum / Hazır olan / Eksik olan / Sıradaki iş. Format only; no other project evidence or estimated percentages imported.",
@@ -10,12 +10,12 @@
     "blob": "2fc0596270b585feaf91cc731102ae84d43c6d89"
   },
   "observed": {
-    "governance": "eb924e940a441619a4f2ea9dc2c0756fe33b7f2c",
+    "governance": "6074db570e8867942e9d3ff65dcda580e1a19401",
     "product_dev": "f206374dd2cf463a4cea87aea9158f1647362a31",
     "candidate_branch": "integration/h01-r6-research-unified-20261127",
-    "candidate": "db46bd4858b255bcf7e7e17aef4fae337bd91758",
-    "product_tree": "048053b4da1a834c41cce88e993b9c3da6875c0d",
-    "manifest": "7ac201a10351c991a9de1c2d3bbeff797d833005",
+    "candidate": "0e0c9b089555faf3e519bb2ffdfeca8417e1519c",
+    "product_tree": "ea79791964f67af69841b4c2ddaf3d5aa8814d77",
+    "manifest": "caec15b4ec31cd09b1fd1ddd98fc7003dc0e9030",
     "product_files": 594,
     "manifest_entries": 593
   },
@@ -1892,6 +1892,37 @@
       "acceptance_delta_pp": 0,
       "limitations": "No full W8, Chromium, React consumer harness, C50/R9 signed environment, actual IAM/T1/PG/IV, direct canonical write; PR56 remains HOLD. Exact archives resolve retrieval, not DNS or dependency risk. No new source difference.",
       "next": "Use verified archive for remaining independent package reviews and approved signed dependency closure; projection remaining consumer review before scoped PR promotion."
+    },
+    "paired_read_guard_repair_20261129": {
+      "candidate": "0e0c9b089555faf3e519bb2ffdfeca8417e1519c",
+      "parent": "db46bd4858b255bcf7e7e17aef4fae337bd91758",
+      "canonical": "f206374dd2cf463a4cea87aea9158f1647362a31",
+      "catalog_path": "catalog/revisions/H01_RESEARCH_FIRST_PAIRED_READ_REV23_20261129.json",
+      "catalog_blob": "4bf7c57741c052d0281a04d8288e00da846a82cd",
+      "root_tree": "c3a8167d724b525f820ac96d1a4f5dc303ba6bc4",
+      "product_tree": "ea79791964f67af69841b4c2ddaf3d5aa8814d77",
+      "manifest": "caec15b4ec31cd09b1fd1ddd98fc7003dc0e9030",
+      "raw_payloads": "593/593 PASS",
+      "github_readback": "8/8 PASS",
+      "source_differences": {
+        "before": 31,
+        "after": 33,
+        "modified": 19,
+        "candidate_only": 14,
+        "exact_same": 560
+      },
+      "tests": {
+        "before": "22/25 PASS; 3 ERROR",
+        "after": "26/26 PASS",
+        "negative_before": "FAIL",
+        "new_methods": 1,
+        "environment": "Python 3.13.5 / SQLite 3.46.1; synthetic, unpinned dependencies"
+      },
+      "canonical_transfer": 0,
+      "acceptance_delta_pp": 0,
+      "full_zip_sha256": "dfe9e9b9e7858530395e8e480cb4bccb70e893ca9d8714de24723d550726629e",
+      "evidence_zip_sha256": "61b8c54fbb60e13016eb85bcac68734f7e3ad52b4eed2a2a1ca20b0b6608a29e",
+      "limitations": "PR56 draft; no approved C50/R9, actual IAM/T1/PG, W8 or IV; no direct canonical write."
     }
   },
   "detail_rows": [
@@ -1901,9 +1932,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Rev22 exact güncel iki ZIP CRC, tüm Git blob/kök/product tree ve ham manifest SHA-256 PASS: ortak 579/579, aday 593/593. Özgün offline preflight çalıştırıldı. DNS altyapısı değişmedi; kaynak arşiv erişim engeli kalktı. 31 fark (17 değişik, 14 aday-only) korunuyor.",
-      "missing": "Tam sonraki master ekleri uzlaştırması; DNS ağ ve dependency onayı açık.",
-      "next": "Tam mimari ek uzlaştırması; onaylı imzalı ortam.",
+      "ready": "Rev23 tam aday 593/593 ham SHA-256 ve Git tree doğrulandı; önceki ortak 579/579 kanıtı korundu. Paired-read onarımı PR56 adayında, 26/26 yerel PASS. Fark 33 (19 değişik, 14 aday-only).",
+      "missing": "Tam master ekleri uzlaştırması, DNS ve imzalı bağımlılık onayı açık.",
+      "next": "Tam mimari uzlaştırma ve onaylı ortam.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -1918,10 +1949,11 @@
         "projection_mime_integration_20261129",
         "workitem_content_readback_integration_20261129",
         "canonical_ancestry_reconciliation_20261129",
-        "exact_archive_offline_projection_closure_20261129"
+        "exact_archive_offline_projection_closure_20261129",
+        "paired_read_guard_repair_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "Exact iki ZIP ve bütün ham manifest SHA-256 PASS (579/579, 593/593); özgün offline preflight çalıştırıldı, önceki 4 çakışma teyit edildi. Projection mevcut testleri 52/52 yerel PASS; ürün kaynak farkı 31→31, yeni kod/kanonik aktarım/plan-kabul delta 0.",
+      "delta": "D0 paired-read kesin integer marker kontrolü; 1 uygulama ve 2 test dosyası mevcut PR56 adayına aktarıldı. İlk 22/25 (3 ERROR), düzeltme sonrası 26/26 PASS; yeni negatif test eski kaynakta FAIL. Tam aday 593/593 ham hash PASS, GitHub 8/8 geri okuma. Kaynak farkı 31→33 (19 değişik +14 aday-only), kanonik aktarım ve kabul/plan delta 0.",
       "plan_checklist": {
         "done": 3,
         "total": 4,
@@ -2022,9 +2054,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "DEVAM",
-      "ready": "Rev22 exact güncel iki ZIP CRC, tüm Git blob/kök/product tree ve ham manifest SHA-256 PASS: ortak 579/579, aday 593/593. Özgün offline preflight çalıştırıldı. DNS altyapısı değişmedi; kaynak arşiv erişim engeli kalktı. 31 fark (17 değişik, 14 aday-only) korunuyor.",
-      "missing": "31 içerik farkı; PR56 taslak, Authority ve signed testler.",
-      "next": "Dokuz aktarım grubunun exact kapılarını kapat; yeni fark üretme.",
+      "ready": "Rev23 tam aday 593/593 ham SHA-256 ve Git tree doğrulandı; önceki ortak 579/579 kanıtı korundu. Paired-read onarımı PR56 adayında, 26/26 yerel PASS. Fark 33 (19 değişik, 14 aday-only).",
+      "missing": "33 içerik farkı; PR56 taslak, Authority ve signed testler.",
+      "next": "Historical RESEARCH read grubu ve özgün etkilenen tüketicileri incele; kontrollü aktarım.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
@@ -2043,10 +2075,11 @@
         "projection_mime_integration_20261129",
         "workitem_content_readback_integration_20261129",
         "canonical_ancestry_reconciliation_20261129",
-        "exact_archive_offline_projection_closure_20261129"
+        "exact_archive_offline_projection_closure_20261129",
+        "paired_read_guard_repair_20261129"
       ],
       "previous_status": "DEVAM",
-      "delta": "Exact iki ZIP ve bütün ham manifest SHA-256 PASS (579/579, 593/593); özgün offline preflight çalıştırıldı, önceki 4 çakışma teyit edildi. Projection mevcut testleri 52/52 yerel PASS; ürün kaynak farkı 31→31, yeni kod/kanonik aktarım/plan-kabul delta 0.",
+      "delta": "D0 paired-read kesin integer marker kontrolü; 1 uygulama ve 2 test dosyası mevcut PR56 adayına aktarıldı. İlk 22/25 (3 ERROR), düzeltme sonrası 26/26 PASS; yeni negatif test eski kaynakta FAIL. Tam aday 593/593 ham hash PASS, GitHub 8/8 geri okuma. Kaynak farkı 31→33 (19 değişik +14 aday-only), kanonik aktarım ve kabul/plan delta 0.",
       "plan_checklist": {
         "done": 4,
         "total": 6,
@@ -3096,19 +3129,20 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "KISMEN HAZIR",
-      "ready": "Finance overview mevcut TaskBudgetPanel kaynak aktarımı 1/1 izole adayda; yerel build, browser 503 HOLD ve gerçek loopback D0 200 veri akışı PASS_REPORTED (PR56). Exact LF/CRLF postimage doğrulandı.",
-      "missing": "Kanonik PR56 aktarımı, gerçek yetkili bütçe/settlement ve bağımsız kabul açık. W8 backend lock ham blob ve erişim logu bağımsız okunmadı.",
-      "next": "Finance kaynak tekrar geliştirme yok; PR56 kontrollü kapıları ve signed Authority/Scheduler bağımlılık zinciri. Gerçek finance ayrı HOLD.",
-      "as_of": "2026-11-28",
+      "ready": "Önceki Finance D0 kanıtı korundu. Paired-read marker kesin int kontrolü, rollback ve legacy HOLD regresyonu 26/26 sentetik PASS; 1 uygulama + 2 test dosyası PR56 adayında.",
+      "missing": "Kanonik PR56 aktarımı, gerçek yetkili bütçe/settlement ve bağımsız kabul açık.",
+      "next": "Mevcut Finance kaynaklarını koru; PR56 ve signed Authority/Scheduler kapıları.",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
         "plan",
         "finance_task_budget_mount_20261128",
         "finance_local_build_browser_precheck_handover_20261128",
-        "finance_positive_d0_and_candidate_transfer_20261128"
+        "finance_positive_d0_and_candidate_transfer_20261128",
+        "paired_read_guard_repair_20261129"
       ],
       "previous_status": "KISMEN HAZIR",
-      "delta": "Finance positive D0 backend/browser flow PASS_REPORTED on exact normalized postimage; isolated product source transfer 0/1 -> 1/1 ACTUAL. Canonical transfer and real finance authority remain HOLD; no frozen whole milestone closure.",
+      "delta": "D0 paired-read kesin integer marker kontrolü; 1 uygulama ve 2 test dosyası mevcut PR56 adayına aktarıldı. İlk 22/25 (3 ERROR), düzeltme sonrası 26/26 PASS; yeni negatif test eski kaynakta FAIL. Tam aday 593/593 ham hash PASS, GitHub 8/8 geri okuma. Kaynak farkı 31→33 (19 değişik +14 aday-only), kanonik aktarım ve kabul/plan delta 0.",
       "plan_checklist": {
         "done": 1,
         "total": 3,
@@ -3552,9 +3586,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Rev22 exact güncel iki ZIP CRC, tüm Git blob/kök/product tree ve ham manifest SHA-256 PASS: ortak 579/579, aday 593/593. Özgün offline preflight çalıştırıldı. DNS altyapısı değişmedi; kaynak arşiv erişim engeli kalktı. 31 fark (17 değişik, 14 aday-only) korunuyor. Projection 27+20+5=52/52 yerel PASS; strict scoped compile PASS.",
+      "ready": "Rev23 tam aday 593/593 ham SHA-256 ve Git tree doğrulandı; önceki ortak 579/579 kanıtı korundu. Paired-read onarımı PR56 adayında, 26/26 yerel PASS. Fark 33 (19 değişik, 14 aday-only). Önceki projection 52/52 PASS ayrı kanıt olarak korunuyor.",
       "missing": "G6A 2, PR46 12, Scheduler SQL 6, R9 9; C50/R9, W8/Chromium/IV HOLD.",
-      "next": "Onaylı imzalı ortam ve kalan zorunlu etkilenen akışlar.",
+      "next": "Onaylı imzalı ortam ve kalan özgün etkilenen akışlar.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -3573,10 +3607,11 @@
         "projection_mime_integration_20261129",
         "workitem_content_readback_integration_20261129",
         "canonical_ancestry_reconciliation_20261129",
-        "exact_archive_offline_projection_closure_20261129"
+        "exact_archive_offline_projection_closure_20261129",
+        "paired_read_guard_repair_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "Exact iki ZIP ve bütün ham manifest SHA-256 PASS (579/579, 593/593); özgün offline preflight çalıştırıldı, önceki 4 çakışma teyit edildi. Projection mevcut testleri 52/52 yerel PASS; ürün kaynak farkı 31→31, yeni kod/kanonik aktarım/plan-kabul delta 0.",
+      "delta": "D0 paired-read kesin integer marker kontrolü; 1 uygulama ve 2 test dosyası mevcut PR56 adayına aktarıldı. İlk 22/25 (3 ERROR), düzeltme sonrası 26/26 PASS; yeni negatif test eski kaynakta FAIL. Tam aday 593/593 ham hash PASS, GitHub 8/8 geri okuma. Kaynak farkı 31→33 (19 değişik +14 aday-only), kanonik aktarım ve kabul/plan delta 0.",
       "plan_checklist": {
         "done": 3,
         "total": 4,
@@ -4260,9 +4295,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Rev22 exact güncel iki ZIP CRC, tüm Git blob/kök/product tree ve ham manifest SHA-256 PASS: ortak 579/579, aday 593/593. Özgün offline preflight çalıştırıldı. DNS altyapısı değişmedi; kaynak arşiv erişim engeli kalktı. 31 fark (17 değişik, 14 aday-only) korunuyor. Projection paketi 52/52 scoped PASS.",
-      "missing": "C50 pin 0/2 and install 0/1; runtime/licence/independent disposition; G6A 2, PR46 12, Scheduler SQL 6; PR56 draft. Finance kanonik transfer ayrı HOLD.",
-      "next": "Yeni fark oluşturmadan bağımsız aktarım gruplarını incele; C50/R9 ve signed zincir ayrı.",
+      "ready": "Rev23 tam aday 593/593 ham SHA-256 ve Git tree doğrulandı; önceki ortak 579/579 kanıtı korundu. Paired-read onarımı PR56 adayında, 26/26 yerel PASS. Fark 33 (19 değişik, 14 aday-only).",
+      "missing": "C50 pin 0/2 ve kurulum 0/1; G6A 2, PR46 12, Scheduler SQL 6; PR56 taslak.",
+      "next": "Historical RESEARCH read ve tüketicileri; C50/R9 ve signed zincir ayrı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4284,10 +4319,11 @@
         "projection_mime_integration_20261129",
         "workitem_content_readback_integration_20261129",
         "canonical_ancestry_reconciliation_20261129",
-        "exact_archive_offline_projection_closure_20261129"
+        "exact_archive_offline_projection_closure_20261129",
+        "paired_read_guard_repair_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "Exact iki ZIP ve bütün ham manifest SHA-256 PASS (579/579, 593/593); özgün offline preflight çalıştırıldı, önceki 4 çakışma teyit edildi. Projection mevcut testleri 52/52 yerel PASS; ürün kaynak farkı 31→31, yeni kod/kanonik aktarım/plan-kabul delta 0.",
+      "delta": "D0 paired-read kesin integer marker kontrolü; 1 uygulama ve 2 test dosyası mevcut PR56 adayına aktarıldı. İlk 22/25 (3 ERROR), düzeltme sonrası 26/26 PASS; yeni negatif test eski kaynakta FAIL. Tam aday 593/593 ham hash PASS, GitHub 8/8 geri okuma. Kaynak farkı 31→33 (19 değişik +14 aday-only), kanonik aktarım ve kabul/plan delta 0.",
       "plan_checklist": {
         "done": 2,
         "total": 3,
@@ -4393,9 +4429,9 @@
       ],
       "development_percent": null,
       "status": "DEVAM",
-      "ready": "Rev22 exact güncel iki ZIP CRC, tüm Git blob/kök/product tree ve ham manifest SHA-256 PASS: ortak 579/579, aday 593/593. Özgün offline preflight çalıştırıldı. DNS altyapısı değişmedi; kaynak arşiv erişim engeli kalktı. 31 fark (17 değişik, 14 aday-only) korunuyor.",
-      "missing": "31 içerik farkı; PR56 taslak ve signed testler.",
-      "next": "Mevcut kaynak paketlerini kanıtla, kontrollü PR aktarımı.",
+      "ready": "Rev23 tam aday 593/593 ham SHA-256 ve Git tree doğrulandı; önceki ortak 579/579 kanıtı korundu. Paired-read onarımı PR56 adayında, 26/26 yerel PASS. Fark 33 (19 değişik, 14 aday-only).",
+      "missing": "33 içerik farkı; PR56 taslak, Authority ve signed testler.",
+      "next": "Historical RESEARCH read grubu ve özgün etkilenen tüketicileri incele; kontrollü aktarım.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4414,7 +4450,8 @@
         "projection_mime_integration_20261129",
         "workitem_content_readback_integration_20261129",
         "canonical_ancestry_reconciliation_20261129",
-        "exact_archive_offline_projection_closure_20261129"
+        "exact_archive_offline_projection_closure_20261129",
+        "paired_read_guard_repair_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -4437,7 +4474,7 @@
         "percent": 66.7
       },
       "delta_pp": 0,
-      "delta": "Exact iki ZIP ve bütün ham manifest SHA-256 PASS (579/579, 593/593); özgün offline preflight çalıştırıldı, önceki 4 çakışma teyit edildi. Projection mevcut testleri 52/52 yerel PASS; ürün kaynak farkı 31→31, yeni kod/kanonik aktarım/plan-kabul delta 0."
+      "delta": "D0 paired-read kesin integer marker kontrolü; 1 uygulama ve 2 test dosyası mevcut PR56 adayına aktarıldı. İlk 22/25 (3 ERROR), düzeltme sonrası 26/26 PASS; yeni negatif test eski kaynakta FAIL. Tam aday 593/593 ham hash PASS, GitHub 8/8 geri okuma. Kaynak farkı 31→33 (19 değişik +14 aday-only), kanonik aktarım ve kabul/plan delta 0."
     },
     {
       "operational_number": 2,
@@ -4856,13 +4893,14 @@
       ],
       "development_percent": null,
       "status": "DEVAM",
-      "ready": "Güncel motor kaynakları ve korumalar mevcut.",
+      "ready": "Önceki Finance D0 kanıtı korundu. Paired-read marker kesin int kontrolü, rollback ve legacy HOLD regresyonu 26/26 sentetik PASS; 1 uygulama + 2 test dosyası PR56 adayında. Runtime/Model/Skill/Memory mevcut kaynakları korunuyor.",
       "missing": "Gerçek grant/lease/budget, retrieval ve yürütme.",
-      "next": "Yetkili Runtime bağını mevcut motorlara kur.",
-      "as_of": "2026-11-28",
+      "next": "Yetkili Runtime bağını mevcut motorlara kur; PR56 kapıları.",
+      "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
-        "review"
+        "review",
+        "paired_read_guard_repair_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -4890,7 +4928,15 @@
           "P20.02",
           "P20.03"
         ]
-      }
+      },
+      "previous_status": "DEVAM",
+      "previous_plan_checklist": {
+        "done": 7,
+        "total": 19,
+        "percent": 36.8
+      },
+      "delta_pp": 0,
+      "delta": "D0 paired-read kesin integer marker kontrolü; 1 uygulama ve 2 test dosyası mevcut PR56 adayına aktarıldı. İlk 22/25 (3 ERROR), düzeltme sonrası 26/26 PASS; yeni negatif test eski kaynakta FAIL. Tam aday 593/593 ham hash PASS, GitHub 8/8 geri okuma. Kaynak farkı 31→33 (19 değişik +14 aday-only), kanonik aktarım ve kabul/plan delta 0."
     },
     {
       "operational_number": 11,
@@ -4970,9 +5016,9 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "Rev22 exact güncel iki ZIP CRC, tüm Git blob/kök/product tree ve ham manifest SHA-256 PASS: ortak 579/579, aday 593/593. Özgün offline preflight çalıştırıldı. DNS altyapısı değişmedi; kaynak arşiv erişim engeli kalktı. 31 fark (17 değişik, 14 aday-only) korunuyor. Projection 52/52 yerel PASS; önceki ayrı WorkItem/Authority/Scheduler kanıtları korunuyor.",
-      "missing": "C50 0/2 pin ve 0/1 kurulum; G6A 0/2, PR46 0/12, Scheduler SQL 0/6, R9 0/9; W8/IV ve PR56 HOLD.",
-      "next": "Onaylı imzalı ortam ve zorunlu özgün etkilenen testler.",
+      "ready": "Rev23 tam aday 593/593 ham SHA-256 ve Git tree doğrulandı; önceki ortak 579/579 kanıtı korundu. Paired-read onarımı PR56 adayında, 26/26 yerel PASS. Fark 33 (19 değişik, 14 aday-only). Önceki projection 52/52 PASS ayrı kanıt olarak korunuyor.",
+      "missing": "G6A 2, PR46 12, Scheduler SQL 6, R9 9; C50/R9, W8/Chromium/IV HOLD.",
+      "next": "Onaylı imzalı ortam ve kalan özgün etkilenen akışlar.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4996,7 +5042,8 @@
         "projection_mime_integration_20261129",
         "workitem_content_readback_integration_20261129",
         "canonical_ancestry_reconciliation_20261129",
-        "exact_archive_offline_projection_closure_20261129"
+        "exact_archive_offline_projection_closure_20261129",
+        "paired_read_guard_repair_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -5056,7 +5103,7 @@
         "percent": 20.9
       },
       "delta_pp": 0,
-      "delta": "Exact iki ZIP ve bütün ham manifest SHA-256 PASS (579/579, 593/593); özgün offline preflight çalıştırıldı, önceki 4 çakışma teyit edildi. Projection mevcut testleri 52/52 yerel PASS; ürün kaynak farkı 31→31, yeni kod/kanonik aktarım/plan-kabul delta 0."
+      "delta": "D0 paired-read kesin integer marker kontrolü; 1 uygulama ve 2 test dosyası mevcut PR56 adayına aktarıldı. İlk 22/25 (3 ERROR), düzeltme sonrası 26/26 PASS; yeni negatif test eski kaynakta FAIL. Tam aday 593/593 ham hash PASS, GitHub 8/8 geri okuma. Kaynak farkı 31→33 (19 değişik +14 aday-only), kanonik aktarım ve kabul/plan delta 0."
     }
   ],
   "maintenance": {
@@ -5496,6 +5543,27 @@
       "evidence_ref": "exact_archive_offline_projection_closure_20261129",
       "closed_criteria": [],
       "acceptance_delta_pp": 0
+    },
+    {
+      "revision": 23,
+      "date": "2026-11-29",
+      "candidate": "0e0c9b089555faf3e519bb2ffdfeca8417e1519c",
+      "changed_sections": [
+        1,
+        3,
+        20,
+        28,
+        39
+      ],
+      "changed_operational": [
+        1,
+        10,
+        12
+      ],
+      "reason": "D0 paired-read kesin integer marker kontrolü; 1 uygulama ve 2 test dosyası mevcut PR56 adayına aktarıldı. İlk 22/25 (3 ERROR), düzeltme sonrası 26/26 PASS; yeni negatif test eski kaynakta FAIL. Tam aday 593/593 ham hash PASS, GitHub 8/8 geri okuma. Kaynak farkı 31→33 (19 değişik +14 aday-only), kanonik aktarım ve kabul/plan delta 0.",
+      "evidence_ref": "paired_read_guard_repair_20261129",
+      "closed_criteria": [],
+      "acceptance_delta_pp": 0
     }
   ],
   "active_subtask_progress": {
@@ -5747,17 +5815,17 @@
       "total": 593,
       "full_raw_verified": 593,
       "new_full_archive": "PASS",
-      "evidence_ref": "exact_archive_offline_projection_closure_20261129"
+      "evidence_ref": "paired_read_guard_repair_20261129"
     },
     "current_readback": {
       "canonical": "f206374dd2cf463a4cea87aea9158f1647362a31",
-      "candidate": "db46bd4858b255bcf7e7e17aef4fae337bd91758",
+      "candidate": "0e0c9b089555faf3e519bb2ffdfeca8417e1519c",
       "canonical_entries": 579,
       "candidate_entries": 593,
-      "exact_same": 562,
+      "exact_same": 560,
       "missing": 14,
-      "changed": 17,
-      "evidence_ref": "canonical_ancestry_reconciliation_20261129"
+      "changed": 19,
+      "evidence_ref": "paired_read_guard_repair_20261129"
     },
     "workitem_content_readback": {
       "source_transfer": {
@@ -5808,6 +5876,17 @@
       "browser": "NOT_RUN",
       "canonical_transfer": "HOLD",
       "evidence_ref": "exact_archive_offline_projection_closure_20261129"
+    },
+    "paired_read_guard": {
+      "before": "22/25",
+      "after": "26/26",
+      "negative_before": "FAIL",
+      "new_methods": 1,
+      "implementation_files": 1,
+      "test_files": 2,
+      "candidate_transfer": "PASS",
+      "canonical_transfer": "HOLD",
+      "evidence_ref": "paired_read_guard_repair_20261129"
     }
   }
 }
