@@ -26,14 +26,19 @@ export function createProjectionReader<T>(key:ProjectionKey,parse:Parser<T>,publ
  const isHidden=()=>typeof document!=='undefined'&&document.hidden;
  async function read(){
   cancel();if(isHidden()){invalidate();return;}
-  const id=generation,c=new AbortController();active=c;publish({phase:'loading',data:null});
-  timer=setTimeout(()=>{if(id!==generation)return;cancel();publish({phase:'hold',data:null,reason:'TIMEOUT'});},timeoutMs);
+  const id=generation,c=new AbortController(),deadline=performance.now()+timeoutMs;
+  const timedOut=()=>performance.now()>=deadline;
+  const timeout=()=>{if(id!==generation)return;cancel();publish({phase:'hold',data:null,reason:'TIMEOUT'});};
+  active=c;publish({phase:'loading',data:null});
+  timer=setTimeout(timeout,timeoutMs);
   try{const data=await readProjection(key,parse,c.signal,transport);if(id===generation&&!c.signal.aborted){
    if(isHidden()){invalidate();return;}
+   // A queued timer can lag behind the promise continuation or synchronous parser.
+   if(timedOut()){timeout();return;}
    publish({phase:'historical',data});
    expiry=setTimeout(()=>{if(id===generation)invalidate();},retention);
   }}
-  catch{if(id===generation&&!c.signal.aborted)publish({phase:'hold',data:null,reason:'READBACK_HOLD'});}
+  catch{if(id===generation&&!c.signal.aborted){if(timedOut())timeout();else publish({phase:'hold',data:null,reason:'READBACK_HOLD'});}}
   finally{if(id===generation){if(timer!==undefined)clearTimeout(timer);timer=undefined;active=null;}}
  }
  return {read,cancel,invalidate};

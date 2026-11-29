@@ -1,0 +1,66 @@
+{
+  "task": "MI05-REV32-PROJECTION-ELAPSED-DEADLINE",
+  "classification": "ISOLATED_D0_SOURCE_REPAIR_NOT_ACCEPTED",
+  "owner": "MI05/06, H01 central technical writer",
+  "parent": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c",
+  "canonical": "9dafc274633a611f931660ef25fd0692f5f9aac4",
+  "governance": "144c7b2eb383061f0ef052f967362afee2ff08e6",
+  "scope": "Existing nine registered independent GET projection readers; no new endpoint, database, event, authority, dependency or runtime effect",
+  "defect": "Promise continuation or synchronous parser can cross elapsed read deadline before timer callback; old code publishes historical data or wrong READBACK_HOLD",
+  "repair": "Monotonic deadline before loading; check elapsed deadline before historical publication and on errors, existing timeout cancellation/generation path reused; hidden-success remains STALE; previous MIME/TTL/scope preserved",
+  "source_pins": [
+    {
+      "path": "product/ai-company-os-frontend/features/data/projectionRead.ts",
+      "pre": "27630c21d6d5985663f9eca935639b02d6d4dbe2",
+      "blob": "5dd4ae2d44111c2917180773f93fde78e2761daf",
+      "sha256": "2b3ab67882e49faf9da900c65e9223afd58355de0bf799c51abe93bfc60e137d",
+      "bytes": 4491
+    },
+    {
+      "path": "product/ai-company-os-frontend/tests/projection-read.test.cjs",
+      "pre": "70e8858965467a26d809430e2f0be1d178a8c6cd",
+      "blob": "de01da5073f187462e07ee0657d630aaf056a128",
+      "sha256": "6181b001f56a93290f5e1a4b597526b3a523339b3a4fabaef12e0fba65d773ab",
+      "bytes": 5966
+    }
+  ],
+  "architecture": {
+    "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+    "master_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+    "lines": [
+      "15375",
+      "52058-52070",
+      "60088",
+      "100625-100632",
+      "114394-114481"
+    ],
+    "addenda": [
+      "f5cbcdc93efb127efcaeae868cc757db2b08992b",
+      "0e394e22af7314dcc962d3b9429ee3c01b71d7ba",
+      "04e644cfd103ab77f91771456920cdb417f29738"
+    ]
+  },
+  "ownership": {
+    "pr48": "59400debd73bf3b5e2df1e0d2fe008fd4e633917",
+    "pr49": "3361ae04310b9b7f51114aefca83f8c8c5255410",
+    "disposition": "Historical overlapping PRs inspected; current exact predecessor identical in canonical and unified candidate; retain original branches, write existing PR56 candidate only; no bulk merge."
+  },
+  "validation": {
+    "node": "22.16.0",
+    "typescript": "5.8.3 installed; pinned product 5.9.3 not run",
+    "strict_scoped_tsc": "PASS",
+    "baseline": "0/2 PASS; 2 reproduced FAIL",
+    "targeted": "2/2 PASS",
+    "regression": "31/31 PASS (29 original + 2 new, targeted counted once)",
+    "raw_log_sha256": {
+      "baseline": "ed00ad900caf9eacc1aa41052e4158b7882edcbf58857d202cf7ec740b7993f5",
+      "targeted": "434105f24241c18f236888d80ec4f3f2a3488a2c7d4ac719f857ed9c601ece3e",
+      "regression": "83a4a4d9340111c4bd32dd4673330b0775d55a074f570e9a8dc68ba9a6d171a7"
+    },
+    "full_build": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "independent": "HOLD"
+  },
+  "rollback": "Normal revert this candidate commit including manifest and catalog; no DB migration.",
+  "acceptance_delta_pp": 0
+}
