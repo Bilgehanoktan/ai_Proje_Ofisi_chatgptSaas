@@ -5,7 +5,7 @@ from pathlib import Path
 import unittest
 
 from app.core.orchestrator.engine import canonical_plan
-from app.core.orchestrator.research_command_review import bind_research_command
+from app.core.orchestrator.research_command_review import bind_research_command, bind_research_publication_draft
 from app.core.transaction.review import BASE_ROLES, WorkItemScopeDraft, valid_intent
 from app.core.transaction.readback_review import (WorkItemReadbackPin, WorkItemRoleReadback,
                                                   inspect_workitem_readback,
@@ -26,6 +26,7 @@ class WorkItemReadbackTests(unittest.TestCase):
                                         retained_plan=plan)
         scope = WorkItemScopeDraft('synthetic-tenant', 'synthetic-company', 'A0_SAMPLE_ONLY',
                                    body['project_ref'], 'demo-human')
+        self.binding, self.plan = binding, plan
         self.draft = binding.to_workitem_draft(scope, project_revision='project-v1',
                                                worktype_version='research-v1', workowner_ref='demo-owner')
         self.pin = WorkItemReadbackPin(self.draft, 'demo-request', 'demo-tx', 1, 'a'*64, 'b'*64,
@@ -143,6 +144,30 @@ class WorkItemReadbackTests(unittest.TestCase):
         self.assertFalse(valid_intent(self.authority_pin()))
         self.assertFalse(self.authority_check(self.pin).structural_match)
         self.assertFalse(self.authority_check(outcome_unknown=True).structural_match)
+
+    def test_reviewed_publication_digests_bind_authority_readback(self):
+        package = (Path(__file__).resolve().parents[1] /
+                   'fixtures/research.worktype.publication_candidate.json').read_bytes()
+        candidate, self.draft = bind_research_publication_draft(
+            self.binding, package, self.plan, self.draft.scope,
+            project_revision=self.draft.project_revision, workowner_ref=self.draft.workowner_ref)
+        self.pin = replace(self.pin, draft=self.draft, worktype_digest=candidate.content_digest)
+        pin = self.authority_pin()
+        refs = pin.authorities
+        pin = replace(pin, authorities=replace(
+            refs, worktype=replace(refs.worktype, provenance_digest=candidate.provenance_digest)))
+        self.assertTrue(self.authority_check(pin).structural_match)
+        refs = pin.authorities
+        for changes in (dict(content_digest='4'*64), dict(provenance_digest='5'*64)):
+            with self.subTest(changes=changes):
+                version = replace(refs.worktype, **changes)
+                binding = replace(refs.binding, content_digest=version.content_digest)
+                other = replace(pin, worktype_digest=version.content_digest,
+                                authorities=replace(refs, worktype=version, binding=binding))
+                self.assertEqual(self.authority_check(other).reason,
+                                 'WORKITEM_PUBLICATION_DIGEST_MISMATCH_HOLD')
+        partial = replace(self.draft, worktype_provenance_digest=None)
+        self.assertEqual(self.authority_check(pin, draft=partial).reason, 'WORKITEM_DRAFT_HOLD')
 
     def test_a1_project_key_revision_and_owner(self):
         pin = self.authority_pin()

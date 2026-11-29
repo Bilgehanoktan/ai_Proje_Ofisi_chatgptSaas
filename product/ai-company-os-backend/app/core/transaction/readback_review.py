@@ -244,6 +244,10 @@ def inspect_workitem_authority_readback(draft: WorkItemRequestDraft,
                (s.project_ref, draft.project_revision, draft.workowner_ref)
             or not digest_ok(p.revision_digest)):
         return ReadbackReview('WORKITEM_PROJECT_REVISION_LINK_HOLD')
+    if draft.worktype_content_digest is not None and (
+            v.content_digest != draft.worktype_content_digest
+            or v.provenance_digest != draft.worktype_provenance_digest):
+        return ReadbackReview('WORKITEM_PUBLICATION_DIGEST_MISMATCH_HOLD')
     if ((v.worktype_id, v.version, v.content_digest, v.publish_ref) !=
             (draft.worktype, draft.worktype_version, expected.worktype_digest, expected.publish_ref)
             or not digest_ok(v.provenance_digest)):

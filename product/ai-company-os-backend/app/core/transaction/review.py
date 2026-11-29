@@ -87,6 +87,8 @@ class WorkItemRequestDraft:
     plan_revision: str
     plan_digest: str
     idempotency_key: str = field(repr=False)
+    worktype_content_digest: str | None = None
+    worktype_provenance_digest: str | None = None
     operation: str = field(default='WORKITEM_REQUEST', init=False)
     worktype: str = field(default='RESEARCH', init=False)
     expected_version: int = field(default=0, init=False)
@@ -108,6 +110,9 @@ def inspect_workitem_request(draft: object) -> T1Review:
             or not digest_ok(draft.plan_digest)
             or draft.plan_revision != 'sha256:' + draft.plan_digest):
         return T1Review('WORKITEM_DRAFT_REFERENCES_INVALID', decision='DENY')
+    publication_digests = (draft.worktype_content_digest, draft.worktype_provenance_digest)
+    if publication_digests != (None, None) and not all(digest_ok(digest) for digest in publication_digests):
+        return T1Review('WORKITEM_PUBLICATION_DIGESTS_INVALID', decision='DENY')
     # No physical observations supplied: all candidate base roles remain missing.
     # Do not allocate a request_id, fake a lease, or enter the generic commit path.
     return T1Review('WORKITEM_MAPPING_AUTHORITY_HOLD', structural_match=True,

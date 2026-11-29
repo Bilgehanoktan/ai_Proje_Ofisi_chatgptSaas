@@ -1,5 +1,5 @@
 """H01-MVP03-01: isolated D0 fixed-plan binding, never persistence or admission."""
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 import json
 import hashlib
 
@@ -183,6 +183,8 @@ def bind_research_publication_draft(binding: ResearchPlanBinding, package: bytes
         raise ResearchCommandError("PUBLICATION_PLAN_PIN_MISMATCH")
     draft = binding.to_workitem_draft(scope, project_revision=project_revision,
                                       worktype_version=content["version"], workowner_ref=workowner_ref)
+    draft = replace(draft, worktype_content_digest=value["content_digest"],
+                    worktype_provenance_digest=value["provenance_digest"])
     return ResearchPublicationCandidate(content["worktype_id"], content["version"],
                                         value["content_digest"], value["provenance_digest"],
                                         provenance["source_commit"], content["plan_revision"],
