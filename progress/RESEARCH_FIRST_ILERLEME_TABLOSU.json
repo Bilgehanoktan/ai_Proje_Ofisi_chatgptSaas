@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 27,
+  "revision": 28,
   "updated": "2026-11-29",
   "purpose": "Existing plan progress presentation; no new normative architecture, acceptance, criteria, authority or task IDs.",
   "source_format": "H01 uploaded sample: Alan / Tahmini gelişim / Durum / Hazır olan / Eksik olan / Sıradaki iş. Format only; no other project evidence or estimated percentages imported.",
@@ -10,7 +10,7 @@
     "blob": "2fc0596270b585feaf91cc731102ae84d43c6d89"
   },
   "observed": {
-    "governance": "797d150f3096b30291e4f7da950a1b831ebfd804",
+    "governance": "15f7470cb4501b531e85bc8a8869def3428f059f",
     "product_dev": "9dafc274633a611f931660ef25fd0692f5f9aac4",
     "candidate_branch": "integration/h01-r6-research-unified-20261127",
     "candidate": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c",
@@ -2102,6 +2102,86 @@
       "source_transfer": 0,
       "remaining": 17,
       "acceptance_delta_pp": 0
+    },
+    "rev28_crypto_source_build_feasibility_20261129": {
+      "date": "2026-11-29",
+      "classification": "STATIC_SOURCE_REACHABILITY_AND_BUILD_FEASIBILITY_ONLY_NO_SECURITY_ACCEPTANCE",
+      "canonical": "9dafc274633a611f931660ef25fd0692f5f9aac4",
+      "candidate": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c",
+      "architecture": {
+        "rev0158_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+        "rev0158_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+        "lines": [
+          "28011-28023",
+          "28079-28094"
+        ],
+        "addenda": {
+          "docs/0202S/ARCHITECTURE_AND_CATALOG.md": "8562ffc7794a50a7d1e058f9783de72eeeec49ce",
+          "docs/0209/ARCHITECTURE_AND_CATALOG.md": "627b0fdc931c6bf524b7964dc7940d0d3235fae1",
+          "docs/0210/ARCHITECTURE_AND_CATALOG.md": "1b6f83d0c691041ea95fe88466075824652e09f9"
+        }
+      },
+      "source": {
+        "archive": "db46bd4858b255bcf7e7e17aef4fae337bd91758",
+        "archive_sha256": "1a616fbfbd17e959d78bc620950ff12c6b7e14752af633f6aae74cb58b97c76d",
+        "archive_crc": "PASS",
+        "historical_app_tree": "f2ff7d8ea676c3fff185d1bc47bc87f463bc6a72",
+        "current_app_tree": "95e306f0ea1cc911febad5cffddda3090ff833ab",
+        "python_files": 153,
+        "unchanged": 152,
+        "current_readback": {
+          "path": "product/ai-company-os-backend/app/core/development_review/task_budget_snapshot.py",
+          "blob": "ff2a78617ca7afae0d569dc4346f2947510bff58",
+          "crypto_text_matches": 0
+        },
+        "direct_crypto_import_modules": [
+          "app/core/agent_runtime/memory_checkpoint.py",
+          "app/core/agent_runtime/memory_witness.py",
+          "app/core/event_store/signed_history.py",
+          "app/core/transaction/external_claim_review.py",
+          "app/core/transaction/signed_consume_reference.py"
+        ],
+        "aes_direct_name_matches": 0,
+        "limit": "Static app scope only; no dynamic/native/transitive reachability proof or waiver; no product execution."
+      },
+      "dependency": {
+        "advisory": "https://www.openssl-library.org/news/vulnerabilities-4.0/index.html",
+        "publisher_changelog": "https://cryptography.io/en/50.0.2/changelog/",
+        "sdist": "https://pypi.org/project/cryptography/50.0.2/",
+        "build_doc": "https://cryptography.io/en/50.0.2/installation/",
+        "openssl_downloads": "https://openssl-library.org/source/",
+        "cve": "CVE-2026-95692",
+        "severity": "Low per OpenSSL advisory",
+        "bundled": "4.0.3",
+        "fixed_in_advisory": "4.0.4",
+        "distribution_source_listing": "Observed listing still 4.0.3; no authenticated 4.0.4 tarball/patch bytes verified",
+        "route": "Existing source build supported by PyCA; separate candidate only, no wheel or source pin invented. Obtain authenticated fixed upstream source, pinned build dependencies, native version + hashes + RECORD + SCA/license, owner/independent disposition.",
+        "local": {
+          "python": "3.13.5",
+          "openssl_cli": "3.5.5",
+          "rustc": "not available on PATH",
+          "cargo": "not available on PATH"
+        },
+        "status": "HOLD",
+        "install": "NOT_RUN"
+      },
+      "frontend": {
+        "lock_blob": "4cd33f437df85d7e74c7946a0999f76adf2e31fe",
+        "sharp": "0.35.5",
+        "libvips": "1.3.4",
+        "windows_x64": "Apache-2.0 AND LGPL-3.0-or-later per lock",
+        "status": "HOLD; native bytes/notice and independent supplier review"
+      },
+      "pr_heads": {
+        "10": "74b00439f2f7ef045e9c7cb5ebec9986e52dbde2",
+        "46": "098486f272047a4fef8ba07b90738f2baeb5351e",
+        "52": "28754b7b1a2c4387c03ef7df8bb6018d67f6dd08",
+        "56": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c"
+      },
+      "source_changes": 0,
+      "new_product_tests": 0,
+      "acceptance_delta_pp": 0,
+      "rollback": "Normal revert governance-only commit; no product/lock change."
     }
   },
   "detail_rows": [
@@ -2236,9 +2316,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "DEVAM",
-      "ready": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
+      "ready": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
       "missing": "17 kaynak farkı; 12 IAM/ORG/T1, 4 Runtime/Model/Memory, 1 lock. Signed/tedarikçi kapıları açık.",
-      "next": "MI01/MI10 exact patched wheel/native ve lisans disposition; ardından etkilenen gerçek signed akış ve dar transfer.",
+      "next": "MI01/MI10: doğrulanmış düzeltilmiş OpenSSL kaynak/patch ve PyCA sdist provenance, pinli Rust/C/MSVC build ortamı, offline wheel ve native/RECORD/SCA/lisans; owner+bağımsız disposition sonrası exact signed PR46/G6A/G7/Memory/Scheduler. Frontend lock tedarikçi incelemesi ayrı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
@@ -2262,10 +2342,11 @@
         "rev24_paired_read_canonical_transfer_20261129",
         "rev25_historical_projection_canonical_transfer_20261129",
         "rev26_ceo_finance_workitem_canonical_transfer_20261129",
-        "rev27_dependency_and_core_runtime_boundary_20261129"
+        "rev27_dependency_and_core_runtime_boundary_20261129",
+        "rev28_crypto_source_build_feasibility_20261129"
       ],
       "previous_status": "DEVAM",
-      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
+      "delta": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
       "plan_checklist": {
         "done": 4,
         "total": 6,
@@ -3764,9 +3845,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "HOLD",
-      "ready": "C50 PR52 25/25 wheel hash ve 809/809 RECORD tarihsel; local 46.0.4, approved değil. PyCA 50.0.2/OpenSSL 4.0.3; CVE-2026-95692 için patched wheel doğrulanamadı. Lock metadata 61 kayıt incelendi.",
+      "ready": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
       "missing": "Patch veya reviewed replacement/native provenance, bağımsız security/license, direct pins 0/2 ve install 0/1.",
-      "next": "MI01/MI10 exact patched publisher artifact veya ayrı onaylı reproducible native-build seçeneği; PR52 DO NOT INSTALL korunur.",
+      "next": "MI01/MI10: doğrulanmış düzeltilmiş OpenSSL kaynak/patch ve PyCA sdist provenance, pinli Rust/C/MSVC build ortamı, offline wheel ve native/RECORD/SCA/lisans; owner+bağımsız disposition sonrası exact signed PR46/G6A/G7/Memory/Scheduler. Frontend lock tedarikçi incelemesi ayrı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
@@ -3775,10 +3856,11 @@
         "pr56_raw_and_pr52_windows_preflight_handover_20261128",
         "c50_r9_publisher_provenance_requalification_20261128",
         "r9_api20_static_import_review_20261128",
-        "rev27_dependency_and_core_runtime_boundary_20261129"
+        "rev27_dependency_and_core_runtime_boundary_20261129",
+        "rev28_crypto_source_build_feasibility_20261129"
       ],
       "previous_status": "HOLD",
-      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
+      "delta": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
       "plan_checklist": {
         "done": 1,
         "total": 4,
@@ -3830,9 +3912,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
+      "ready": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
       "missing": "G6A 2, PR46 12, Scheduler SQL 6, R9 9 ve gerçek signed Memory/G7; C50/R9, W8/Chromium/IV HOLD.",
-      "next": "Önce exact approved dependency; ardından zorunlu etkilenmiş gerçek akışlar, mevcut mock kanıtı tekrar sayma.",
+      "next": "MI01/MI10: doğrulanmış düzeltilmiş OpenSSL kaynak/patch ve PyCA sdist provenance, pinli Rust/C/MSVC build ortamı, offline wheel ve native/RECORD/SCA/lisans; owner+bağımsız disposition sonrası exact signed PR46/G6A/G7/Memory/Scheduler. Frontend lock tedarikçi incelemesi ayrı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -3856,10 +3938,11 @@
         "rev24_paired_read_canonical_transfer_20261129",
         "rev25_historical_projection_canonical_transfer_20261129",
         "rev26_ceo_finance_workitem_canonical_transfer_20261129",
-        "rev27_dependency_and_core_runtime_boundary_20261129"
+        "rev27_dependency_and_core_runtime_boundary_20261129",
+        "rev28_crypto_source_build_feasibility_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
+      "delta": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
       "plan_checklist": {
         "done": 3,
         "total": 4,
@@ -4007,16 +4090,17 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "HOLD",
-      "ready": "Exact original npm lock PR40/43 ile eş; 61/61 integrity alanı, 4/4 root ve 2/2 override; 14 LGPL Sharp/libvips kaydı.",
+      "ready": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
       "missing": "Binary/third-party notice/SBOM/security/license, approved npm ci, C07→C08→C05.",
-      "next": "MI01/MI10 supplier/security/license disposition; onaysız npm install veya lock promotion yok.",
+      "next": "MI01/MI10: doğrulanmış düzeltilmiş OpenSSL kaynak/patch ve PyCA sdist provenance, pinli Rust/C/MSVC build ortamı, offline wheel ve native/RECORD/SCA/lisans; owner+bağımsız disposition sonrası exact signed PR46/G6A/G7/Memory/Scheduler. Frontend lock tedarikçi incelemesi ayrı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
-        "rev27_dependency_and_core_runtime_boundary_20261129"
+        "rev27_dependency_and_core_runtime_boundary_20261129",
+        "rev28_crypto_source_build_feasibility_20261129"
       ],
       "previous_status": "HOLD",
-      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
+      "delta": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
       "plan_checklist": {
         "done": 3,
         "total": 8,
@@ -4550,9 +4634,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
+      "ready": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
       "missing": "C50 pin 0/2, install 0/1; PR46/G6A/Scheduler/G7/Memory signed; frontend license/security; PR56 taslak.",
-      "next": "Öncelik bağımlılık kapısı ve exact signed source proof; bağımsız lock incelemesi. Tüm kalan source grupları HOLD.",
+      "next": "MI01/MI10: doğrulanmış düzeltilmiş OpenSSL kaynak/patch ve PyCA sdist provenance, pinli Rust/C/MSVC build ortamı, offline wheel ve native/RECORD/SCA/lisans; owner+bağımsız disposition sonrası exact signed PR46/G6A/G7/Memory/Scheduler. Frontend lock tedarikçi incelemesi ayrı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4579,10 +4663,11 @@
         "rev24_paired_read_canonical_transfer_20261129",
         "rev25_historical_projection_canonical_transfer_20261129",
         "rev26_ceo_finance_workitem_canonical_transfer_20261129",
-        "rev27_dependency_and_core_runtime_boundary_20261129"
+        "rev27_dependency_and_core_runtime_boundary_20261129",
+        "rev28_crypto_source_build_feasibility_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
+      "delta": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
       "plan_checklist": {
         "done": 2,
         "total": 3,
@@ -4688,9 +4773,9 @@
       ],
       "development_percent": null,
       "status": "DEVAM",
-      "ready": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
+      "ready": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
       "missing": "17 kaynak farkı; 12 IAM/ORG/T1, 4 Runtime/Model/Memory, 1 lock. Signed/tedarikçi kapıları açık.",
-      "next": "MI01/MI10 exact patched wheel/native ve lisans disposition; ardından etkilenen gerçek signed akış ve dar transfer.",
+      "next": "MI01/MI10: doğrulanmış düzeltilmiş OpenSSL kaynak/patch ve PyCA sdist provenance, pinli Rust/C/MSVC build ortamı, offline wheel ve native/RECORD/SCA/lisans; owner+bağımsız disposition sonrası exact signed PR46/G6A/G7/Memory/Scheduler. Frontend lock tedarikçi incelemesi ayrı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4714,7 +4799,8 @@
         "rev24_paired_read_canonical_transfer_20261129",
         "rev25_historical_projection_canonical_transfer_20261129",
         "rev26_ceo_finance_workitem_canonical_transfer_20261129",
-        "rev27_dependency_and_core_runtime_boundary_20261129"
+        "rev27_dependency_and_core_runtime_boundary_20261129",
+        "rev28_crypto_source_build_feasibility_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -4737,7 +4823,7 @@
         "percent": 66.7
       },
       "delta_pp": 0,
-      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0."
+      "delta": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok."
     },
     {
       "operational_number": 2,
@@ -4750,9 +4836,9 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "PR46 exact SHA ve PR52 NOT APPROVED readback; C50 native risk devam, patched publisher wheel doğrulanamadı.",
+      "ready": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
       "missing": "Gerçek approved C50/R9 wheel ve native/security/license; PR10 independent karar.",
-      "next": "MI01/MI10 dependency owner disposition ve exact verified runtime; bağımsız IV ayrı.",
+      "next": "MI01/MI10: doğrulanmış düzeltilmiş OpenSSL kaynak/patch ve PyCA sdist provenance, pinli Rust/C/MSVC build ortamı, offline wheel ve native/RECORD/SCA/lisans; owner+bağımsız disposition sonrası exact signed PR46/G6A/G7/Memory/Scheduler. Frontend lock tedarikçi incelemesi ayrı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4760,7 +4846,8 @@
         "pr56_raw_and_pr52_windows_preflight_handover_20261128",
         "c50_r9_publisher_provenance_requalification_20261128",
         "r9_api20_static_import_review_20261128",
-        "rev27_dependency_and_core_runtime_boundary_20261129"
+        "rev27_dependency_and_core_runtime_boundary_20261129",
+        "rev28_crypto_source_build_feasibility_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -4791,7 +4878,7 @@
         "percent": 21.4
       },
       "delta_pp": 0,
-      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0."
+      "delta": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok."
     },
     {
       "operational_number": 3,
@@ -5164,9 +5251,9 @@
       ],
       "development_percent": null,
       "status": "DEVAM",
-      "ready": "Runtime/MEM05E 7/7 crypto-import-blocked D0/mock; 4 recovered-memory/model kaynak adayı korunuyor.",
+      "ready": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
       "missing": "Approved C50 ve signed recovered-memory tüketici; gerçek model/memory/bütçe/yürütme.",
-      "next": "MI07/08 signed recovery ve exact transfer; MI01/MI10 dependency gate.",
+      "next": "MI01/MI10: doğrulanmış düzeltilmiş OpenSSL kaynak/patch ve PyCA sdist provenance, pinli Rust/C/MSVC build ortamı, offline wheel ve native/RECORD/SCA/lisans; owner+bağımsız disposition sonrası exact signed PR46/G6A/G7/Memory/Scheduler. Frontend lock tedarikçi incelemesi ayrı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -5175,7 +5262,8 @@
         "rev24_paired_read_canonical_transfer_20261129",
         "rev25_historical_projection_canonical_transfer_20261129",
         "rev26_ceo_finance_workitem_canonical_transfer_20261129",
-        "rev27_dependency_and_core_runtime_boundary_20261129"
+        "rev27_dependency_and_core_runtime_boundary_20261129",
+        "rev28_crypto_source_build_feasibility_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -5211,7 +5299,7 @@
         "percent": 36.8
       },
       "delta_pp": 0,
-      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0."
+      "delta": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok."
     },
     {
       "operational_number": 11,
@@ -5294,9 +5382,9 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
+      "ready": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
       "missing": "G6A 2, PR46 12, Scheduler SQL 6, R9 9 ve gerçek signed Memory/G7; C50/R9, W8/Chromium/IV HOLD.",
-      "next": "Önce exact approved dependency; ardından zorunlu etkilenmiş gerçek akışlar, mevcut mock kanıtı tekrar sayma.",
+      "next": "MI01/MI10: doğrulanmış düzeltilmiş OpenSSL kaynak/patch ve PyCA sdist provenance, pinli Rust/C/MSVC build ortamı, offline wheel ve native/RECORD/SCA/lisans; owner+bağımsız disposition sonrası exact signed PR46/G6A/G7/Memory/Scheduler. Frontend lock tedarikçi incelemesi ayrı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -5325,7 +5413,8 @@
         "rev24_paired_read_canonical_transfer_20261129",
         "rev25_historical_projection_canonical_transfer_20261129",
         "rev26_ceo_finance_workitem_canonical_transfer_20261129",
-        "rev27_dependency_and_core_runtime_boundary_20261129"
+        "rev27_dependency_and_core_runtime_boundary_20261129",
+        "rev28_crypto_source_build_feasibility_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -5385,7 +5474,7 @@
         "percent": 20.9
       },
       "delta_pp": 0,
-      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0."
+      "delta": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok."
     }
   ],
   "maintenance": {
@@ -5938,6 +6027,28 @@
       "evidence_ref": "rev27_dependency_and_core_runtime_boundary_20261129",
       "closed_criteria": [],
       "acceptance_delta_pp": 0
+    },
+    {
+      "revision": 28,
+      "date": "2026-11-29",
+      "candidate": "4f6d2fe3538331857cf4abb7d6a607fcc1dc6a5c",
+      "changed_sections": [
+        3,
+        27,
+        28,
+        30,
+        39
+      ],
+      "changed_operational": [
+        1,
+        2,
+        10,
+        12
+      ],
+      "reason": "Rev28: 153 backend app Python kaynağı statik kapsamda incelendi (152 eski exact blob, 1 güncel task_budget_snapshot readback). 5 doğrudan cryptography import modülü Ed25519/InvalidSignature kullanıyor; AES isim izi bulunmadı, transitif/native erişilebilirlik veya güvenlik muafiyeti kanıtlanmadı. PyCA 50.0.2 kaynak derleme yolu aday; OpenSSL advisory 4.0.4 düzeltmesini gösteriyor fakat doğrulanmış kaynak/wheel baytları yok, yerel Rust/Cargo yok. 17 fark, önceki D0 kanıtları ve kabul oranları korundu; kurulum, signed test ve merge yok.",
+      "evidence_ref": "rev28_crypto_source_build_feasibility_20261129",
+      "closed_criteria": [],
+      "acceptance_delta_pp": 0
     }
   ],
   "active_subtask_progress": {
@@ -6314,6 +6425,14 @@
         "changed": 6,
         "evidence_ref": "rev27_dependency_and_core_runtime_boundary_20261129"
       }
+    },
+    "rev28_crypto_source_build": {
+      "evidence_ref": "rev28_crypto_source_build_feasibility_20261129",
+      "static_app_scope": "153/153 historical AST + changed current text readback",
+      "direct_import_modules": 5,
+      "approved_wheel": "0/1 HOLD",
+      "canonical_transfer": 0,
+      "product_tests": "NOT_RUN"
     }
   }
 }
