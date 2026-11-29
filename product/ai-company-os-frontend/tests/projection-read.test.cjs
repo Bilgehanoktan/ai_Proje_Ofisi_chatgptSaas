@@ -34,3 +34,14 @@ test('invalid media on refresh clears previous historical projection',async()=>{
  let n=0;const states=[],r=createProjectionReader('plan',parse,s=>states.push(s),async()=>n++?mimeResponse('application/json; charset=latin1'):good());
  try{await r.read();assert.equal(states.at(-1).phase,'historical');await r.read();assert.deepEqual(states.at(-1),{phase:'hold',data:null,reason:'READBACK_HOLD'});}finally{r.cancel();}
 });
+// Timer callbacks can be delayed by synchronous browser work. Never publish a
+// response after the elapsed read deadline, even if abort has not fired yet.
+const blockPastDeadline=()=>{const until=performance.now()+30;while(performance.now()<until){};};
+test('elapsed deadline rejects valid data before delayed timer callback',async()=>{
+ const states=[],r=createProjectionReader('plan',x=>{blockPastDeadline();return parse(x)},s=>states.push(s),async()=>good(),10);
+ try{await r.read();assert.deepEqual(states,[{phase:'loading',data:null},{phase:'hold',data:null,reason:'TIMEOUT'}]);}finally{r.cancel();}
+});
+test('elapsed deadline takes precedence over late parser failure',async()=>{
+ const states=[],r=createProjectionReader('plan',()=>{blockPastDeadline();throw Error('invalid')},s=>states.push(s),async()=>good(),10);
+ try{await r.read();assert.deepEqual(states,[{phase:'loading',data:null},{phase:'hold',data:null,reason:'TIMEOUT'}]);}finally{r.cancel();}
+});
