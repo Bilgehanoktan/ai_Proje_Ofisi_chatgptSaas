@@ -45,3 +45,15 @@ test('elapsed deadline takes precedence over late parser failure',async()=>{
  const states=[],r=createProjectionReader('plan',()=>{blockPastDeadline();throw Error('invalid')},s=>states.push(s),async()=>good(),10);
  try{await r.read();assert.deepEqual(states,[{phase:'loading',data:null},{phase:'hold',data:null,reason:'TIMEOUT'}]);}finally{r.cancel();}
 });
+
+// A delayed timer cannot make an expired JSON proxy response valid.
+test('proxy elapsed deadline rejects late headers before parsing',async t=>{
+ let now=0,parsed=0; t.mock.method(performance,'now',()=>now);
+ t.mock.method(global,'fetch',async()=>{now=2500;return good()});
+ await assert.rejects(readBoundedD0Json('http://127.0.0.1:8000/demo/v1/plan',x=>{parsed++;return parse(x)},4096),/deadline/);
+ assert.equal(parsed,0);
+});
+test('proxy elapsed deadline rejects a valid but late parser result',async t=>{
+ let now=0; t.mock.method(performance,'now',()=>now); t.mock.method(global,'fetch',async()=>good());
+ await assert.rejects(readBoundedD0Json('http://127.0.0.1:8000/demo/v1/plan',x=>{now=2500;return parse(x)},4096),/contract_or_deadline/);
+});
