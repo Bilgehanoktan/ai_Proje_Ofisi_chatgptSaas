@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 32,
+  "revision": 33,
   "updated": "2026-11-29",
   "purpose": "Existing plan progress presentation; no new normative architecture, acceptance, criteria, authority or task IDs.",
   "source_format": "H01 uploaded sample: Alan / Tahmini gelişim / Durum / Hazır olan / Eksik olan / Sıradaki iş. Format only; no other project evidence or estimated percentages imported.",
@@ -10,16 +10,16 @@
     "blob": "2fc0596270b585feaf91cc731102ae84d43c6d89"
   },
   "observed": {
-    "governance": "144c7b2eb383061f0ef052f967362afee2ff08e6",
-    "product_dev": "9dafc274633a611f931660ef25fd0692f5f9aac4",
+    "governance": "b9cbe32b82ed0f612573358e8f3325350e914bcf",
+    "product_dev": "538cce2676dc774e8fd344fd07afe79256dc9ae3",
     "candidate_branch": "integration/h01-r6-research-unified-20261127",
     "candidate": "cb05f22d696ce82fdd4b5560c9df29f311a212a3",
     "product_tree": "8a8ee88a012d25e011d325d1953c0941f3e8e0f3",
     "manifest": "44aab63b2d9893301e00bd1f4e1e7a9f8de96139",
     "product_files": 594,
     "manifest_entries": 593,
-    "canonical_product_tree": "bfa6e1163e8e9c2190670b35345afa438dfde9e5",
-    "canonical_manifest": "5c0e0d5a9d075dad3c5f4d8af31f0fdd40ac402c",
+    "canonical_product_tree": "ac8a0428d3fda0180056fcd75d94797fee1f1417",
+    "canonical_manifest": "0ee9f777024b84d367b30ffd1e982d4f9f0e4795",
     "canonical_manifest_entries": 582
   },
   "measurement": {
@@ -2579,6 +2579,105 @@
       },
       "full_archive": "NOT_RUN",
       "canonical_transfer": 0
+    },
+    "rev33_projection_deadline_canonical_transfer_20261129": {
+      "task": "MI05-REV33-PROJECTION-ELAPSED-DEADLINE",
+      "classification": "CANONICAL_DEV_D0_SOURCE_ONLY_NOT_ACCEPTANCE",
+      "parent": "9dafc274633a611f931660ef25fd0692f5f9aac4",
+      "candidate": "cb05f22d696ce82fdd4b5560c9df29f311a212a3",
+      "governance": "b9cbe32b82ed0f612573358e8f3325350e914bcf",
+      "owner": "H01 central technical writer MI05/06",
+      "scope": "Existing nine registered independent GET projection readers; no new endpoint, database, event, authority, dependency or runtime effect",
+      "source_pins": [
+        {
+          "path": "product/ai-company-os-frontend/features/data/projectionRead.ts",
+          "pre": "27630c21d6d5985663f9eca935639b02d6d4dbe2",
+          "blob": "5dd4ae2d44111c2917180773f93fde78e2761daf",
+          "sha256": "2b3ab67882e49faf9da900c65e9223afd58355de0bf799c51abe93bfc60e137d",
+          "bytes": 4491
+        },
+        {
+          "path": "product/ai-company-os-frontend/tests/projection-read.test.cjs",
+          "pre": "70e8858965467a26d809430e2f0be1d178a8c6cd",
+          "blob": "de01da5073f187462e07ee0657d630aaf056a128",
+          "sha256": "6181b001f56a93290f5e1a4b597526b3a523339b3a4fabaef12e0fba65d773ab",
+          "bytes": 5966
+        }
+      ],
+      "architecture": {
+        "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+        "master_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+        "lines": [
+          "15375",
+          "52058-52070",
+          "60088",
+          "100625-100632",
+          "114394-114481"
+        ],
+        "addenda": [
+          "f5cbcdc93efb127efcaeae868cc757db2b08992b",
+          "0e394e22af7314dcc962d3b9429ee3c01b71d7ba",
+          "04e644cfd103ab77f91771456920cdb417f29738"
+        ]
+      },
+      "ownership": {
+        "pr48": "59400debd73bf3b5e2df1e0d2fe008fd4e633917",
+        "pr49": "3361ae04310b9b7f51114aefca83f8c8c5255410",
+        "disposition": "Rev32 exact canonical preimages and candidate postimages verified. PR48/49 historical overlap retained; PR56 not bulk merged. Current canonical and candidate direct imports and hook/package/tsconfig same Git blobs. No workflow paths on canonical tree."
+      },
+      "validation": {
+        "prior_rev32": {
+          "node": "22.16.0",
+          "typescript": "5.8.3 installed; pinned product 5.9.3 not run",
+          "strict_scoped_tsc": "PASS",
+          "baseline": "0/2 PASS; 2 reproduced FAIL",
+          "targeted": "2/2 PASS",
+          "regression": "31/31 PASS (29 original + 2 new, targeted counted once)",
+          "raw_log_sha256": {
+            "baseline": "ed00ad900caf9eacc1aa41052e4158b7882edcbf58857d202cf7ec740b7993f5",
+            "targeted": "434105f24241c18f236888d80ec4f3f2a3488a2c7d4ac719f857ed9c601ece3e",
+            "regression": "83a4a4d9340111c4bd32dd4673330b0775d55a074f570e9a8dc68ba9a6d171a7"
+          },
+          "full_build": "NOT_RUN",
+          "browser": "NOT_RUN",
+          "independent": "HOLD"
+        },
+        "local_current": {
+          "node": "22.16.0",
+          "typescript": "5.8.3",
+          "strict_tsc": "PASS",
+          "suite": "17/17 PASS",
+          "command": "node --test-force-exit tests/projection-read.test.cjs <compiled projectionRead.js>",
+          "exit": 0,
+          "log": "tests/evidence/H01_REV33_PROJECTION_DEADLINE_20261129.tap",
+          "sha256": "20bf1b9006c3177e8169a709647662a1e43d917dca875ab96bf9d62a4bf5c219",
+          "initial_attempt": "17 passing subtests but external 20s tool timeout; rerun with --test-force-exit; process-liveness not asserted",
+          "classification": "SCOPED_LOCAL_D0_NOT_BROWSER; archive source exact postimages verified"
+        }
+      },
+      "manifest": "0ee9f777024b84d367b30ffd1e982d4f9f0e4795",
+      "api_db_event_dependency_delta": "NONE",
+      "acceptance_delta_pp": 0,
+      "full_build": "NOT_RUN",
+      "chromium": "NOT_RUN",
+      "independent": "HOLD",
+      "rollback": "Ordinary revert of this single source transfer; no database changes.",
+      "next": "Reconcile four Runtime/Model/Memory source/test differences; signed IAM/ORG/T1 and frontend lock remain HOLD.",
+      "canonical": "538cce2676dc774e8fd344fd07afe79256dc9ae3",
+      "canonical_product_tree": "ac8a0428d3fda0180056fcd75d94797fee1f1417",
+      "catalog_blob": "a6b06b5cf2b73beb9d0186d9796069e2a1482c54",
+      "readback": {
+        "canonical": "538cce2676dc774e8fd344fd07afe79256dc9ae3",
+        "candidate": "cb05f22d696ce82fdd4b5560c9df29f311a212a3",
+        "canonical_entries": 582,
+        "candidate_entries": 593,
+        "exact_same": 576,
+        "missing": 11,
+        "changed": 6,
+        "evidence_ref": "rev33_projection_deadline_canonical_transfer_20261129"
+      },
+      "canonical_transfer": 2,
+      "full_archive": "NOT_RUN"
     }
   },
   "detail_rows": [
@@ -2588,9 +2687,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Rev32: mevcut dokuz GET projection okuyucusunda geciken timer nedeniyle deadline aşılmış yanıt tarihsel veri olarak yayınlanabiliyordu. Monotonik elapsed deadline guard ile düzeltildi; iki hedefli test eski kaynakta 0/2, yeni kaynakta 2/2; strict TS ve etkilenen üç suite 31/31 PASS (29 özgün +2 zorunlu). Mevcut izole PR56 adayında 1 ürün modülü +1 test kaynağı değişti; 591 payload korundu, 593/593 manifest yol/mode/boyut kontrolü, 4/4 geri okuma exact. 17 eski fark +2 yeni aday onarımı =19; kanonik aktarım 0, lock değişmedi, full build/browser/IV HOLD/NOT_RUN. Plan ve kabul delta 0.",
+      "ready": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0.",
       "missing": "Tam master/ek uzlaştırması ve imzalı bağımlılık onayı açık.",
-      "next": "Rev31 ham edinim/envanter doğrulandı; tekrar edinim yok. MI01/10 native SCA/lisans ve onaylı C50/R9; PR52 DO NOT INSTALL. MI05/06 exact iki Rev32 kaynağını kanonik aktarım kapısına taşı; full build/browser ayrı.",
+      "next": "MI07/08: dört Runtime/Model/Memory farkında exact kaynak ve imzalı bağımlılık koşullarını uzlaştır; MI01/10 native SCA/lisans ve onaylı C50/R9, PR52 DO NOT INSTALL. MI05/06 tam build/browser ve yetkili bağlantılar ayrı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -2610,10 +2709,11 @@
         "rev24_paired_read_canonical_transfer_20261129",
         "rev25_historical_projection_canonical_transfer_20261129",
         "rev26_ceo_finance_workitem_canonical_transfer_20261129",
-        "rev32_projection_elapsed_deadline_candidate_20261129"
+        "rev32_projection_elapsed_deadline_candidate_20261129",
+        "rev33_projection_deadline_canonical_transfer_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "Rev32: mevcut dokuz GET projection okuyucusunda geciken timer nedeniyle deadline aşılmış yanıt tarihsel veri olarak yayınlanabiliyordu. Monotonik elapsed deadline guard ile düzeltildi; iki hedefli test eski kaynakta 0/2, yeni kaynakta 2/2; strict TS ve etkilenen üç suite 31/31 PASS (29 özgün +2 zorunlu). Mevcut izole PR56 adayında 1 ürün modülü +1 test kaynağı değişti; 591 payload korundu, 593/593 manifest yol/mode/boyut kontrolü, 4/4 geri okuma exact. 17 eski fark +2 yeni aday onarımı =19; kanonik aktarım 0, lock değişmedi, full build/browser/IV HOLD/NOT_RUN. Plan ve kabul delta 0.",
+      "delta": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0.",
       "plan_checklist": {
         "done": 3,
         "total": 4,
@@ -2714,9 +2814,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "DEVAM",
-      "ready": "Rev32: mevcut dokuz GET projection okuyucusunda geciken timer nedeniyle deadline aşılmış yanıt tarihsel veri olarak yayınlanabiliyordu. Monotonik elapsed deadline guard ile düzeltildi; iki hedefli test eski kaynakta 0/2, yeni kaynakta 2/2; strict TS ve etkilenen üç suite 31/31 PASS (29 özgün +2 zorunlu). Mevcut izole PR56 adayında 1 ürün modülü +1 test kaynağı değişti; 591 payload korundu, 593/593 manifest yol/mode/boyut kontrolü, 4/4 geri okuma exact. 17 eski fark +2 yeni aday onarımı =19; kanonik aktarım 0, lock değişmedi, full build/browser/IV HOLD/NOT_RUN. Plan ve kabul delta 0.",
-      "missing": "19 kaynak farkı: 17 eski (12 IAM/ORG/T1, 4 Runtime/Model/Memory, 1 lock) +2 izole projection düzeltmesi. Signed/tedarikçi kapıları ve yeni adayın kanonik aktarımı açık.",
-      "next": "Rev31 ham edinim/envanter doğrulandı; tekrar edinim yok. MI01/10 native SCA/lisans ve onaylı C50/R9; PR52 DO NOT INSTALL. MI05/06 exact iki Rev32 kaynağını kanonik aktarım kapısına taşı; full build/browser ayrı.",
+      "ready": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0.",
+      "missing": "17 kaynak farkı: 12 IAM/ORG/T1, 4 Runtime/Model/Memory, 1 frontend lock. Signed/tedarikçi kapıları açık.",
+      "next": "MI07/08: dört Runtime/Model/Memory farkında exact kaynak ve imzalı bağımlılık koşullarını uzlaştır; MI01/10 native SCA/lisans ve onaylı C50/R9, PR52 DO NOT INSTALL. MI05/06 tam build/browser ve yetkili bağlantılar ayrı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
@@ -2743,10 +2843,11 @@
         "rev27_dependency_and_core_runtime_boundary_20261129",
         "rev28_crypto_source_build_feasibility_20261129",
         "rev29_pinned_upstream_dependency_acquisition_20261129",
-        "rev32_projection_elapsed_deadline_candidate_20261129"
+        "rev32_projection_elapsed_deadline_candidate_20261129",
+        "rev33_projection_deadline_canonical_transfer_20261129"
       ],
       "previous_status": "DEVAM",
-      "delta": "Rev32: mevcut dokuz GET projection okuyucusunda geciken timer nedeniyle deadline aşılmış yanıt tarihsel veri olarak yayınlanabiliyordu. Monotonik elapsed deadline guard ile düzeltildi; iki hedefli test eski kaynakta 0/2, yeni kaynakta 2/2; strict TS ve etkilenen üç suite 31/31 PASS (29 özgün +2 zorunlu). Mevcut izole PR56 adayında 1 ürün modülü +1 test kaynağı değişti; 591 payload korundu, 593/593 manifest yol/mode/boyut kontrolü, 4/4 geri okuma exact. 17 eski fark +2 yeni aday onarımı =19; kanonik aktarım 0, lock değişmedi, full build/browser/IV HOLD/NOT_RUN. Plan ve kabul delta 0.",
+      "delta": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0.",
       "plan_checklist": {
         "done": 4,
         "total": 6,
@@ -2820,18 +2921,19 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "KISMEN HAZIR",
-      "ready": "ResearchRequestPanel ve Dashboard PR59 ile kanonik; gözleme bağlı sabit plan seçimi ve 6/6 hedefli UI kontrolü. Rev32: mevcut izole adayda elapsed deadline guard; strict TS, 31/31 scoped PASS, kanonik aktarım HOLD.",
+      "ready": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0.",
       "missing": "Yetkili Project, gerçek POST ve request ID; tam UI build/browser.",
-      "next": "MI05/06: Rev32 exact kaynak aktarım incelemesi; Mevcut paneli yetkili server-owned komut akışına bağla, HOLD kapısını koru.",
+      "next": "MI05/06: Rev33 aktarım tamamlandı; Mevcut paneli yetkili server-owned komut akışına bağla, HOLD kapısını koru.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
         "plan",
         "rev26_ceo_finance_workitem_canonical_transfer_20261129",
-        "rev32_projection_elapsed_deadline_candidate_20261129"
+        "rev32_projection_elapsed_deadline_candidate_20261129",
+        "rev33_projection_deadline_canonical_transfer_20261129"
       ],
       "previous_status": "KISMEN HAZIR",
-      "delta": "Rev32: mevcut dokuz GET projection okuyucusunda geciken timer nedeniyle deadline aşılmış yanıt tarihsel veri olarak yayınlanabiliyordu. Monotonik elapsed deadline guard ile düzeltildi; iki hedefli test eski kaynakta 0/2, yeni kaynakta 2/2; strict TS ve etkilenen üç suite 31/31 PASS (29 özgün +2 zorunlu). Mevcut izole PR56 adayında 1 ürün modülü +1 test kaynağı değişti; 591 payload korundu, 593/593 manifest yol/mode/boyut kontrolü, 4/4 geri okuma exact. 17 eski fark +2 yeni aday onarımı =19; kanonik aktarım 0, lock değişmedi, full build/browser/IV HOLD/NOT_RUN. Plan ve kabul delta 0.",
+      "delta": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0.",
       "plan_checklist": {
         "done": 2,
         "total": 5,
@@ -3375,18 +3477,19 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "HOLD",
-      "ready": "CEO plan seçimi ve kalıcı kayıt readback placeholder PR59 ile kanonik; gerçek gönderim ve kayıt okuma disabled. Rev32: mevcut izole adayda elapsed deadline guard; strict TS, 31/31 scoped PASS, kanonik aktarım HOLD.",
+      "ready": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0.",
       "missing": "Gerçek request ID, reload/restart, yetkili GET ve revoke kanıtı.",
-      "next": "MI05/06: Rev32 exact kaynak aktarım incelemesi; Protected COMMIT sonrası gerçek readback bağlantısı.",
+      "next": "MI05/06: Rev33 aktarım tamamlandı; Protected COMMIT sonrası gerçek readback bağlantısı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
         "plan",
         "rev26_ceo_finance_workitem_canonical_transfer_20261129",
-        "rev32_projection_elapsed_deadline_candidate_20261129"
+        "rev32_projection_elapsed_deadline_candidate_20261129",
+        "rev33_projection_deadline_canonical_transfer_20261129"
       ],
       "previous_status": "HOLD",
-      "delta": "Rev32: mevcut dokuz GET projection okuyucusunda geciken timer nedeniyle deadline aşılmış yanıt tarihsel veri olarak yayınlanabiliyordu. Monotonik elapsed deadline guard ile düzeltildi; iki hedefli test eski kaynakta 0/2, yeni kaynakta 2/2; strict TS ve etkilenen üç suite 31/31 PASS (29 özgün +2 zorunlu). Mevcut izole PR56 adayında 1 ürün modülü +1 test kaynağı değişti; 591 payload korundu, 593/593 manifest yol/mode/boyut kontrolü, 4/4 geri okuma exact. 17 eski fark +2 yeni aday onarımı =19; kanonik aktarım 0, lock değişmedi, full build/browser/IV HOLD/NOT_RUN. Plan ve kabul delta 0.",
+      "delta": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0.",
       "plan_checklist": {
         "done": 1,
         "total": 4,
@@ -4014,19 +4117,20 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "KISMEN HAZIR",
-      "ready": "PR58 ile ortak JSON MIME/UTF-8, deadline ve historical projection korumaları kanonik; 76/76 yerel kapsamlı PASS. Rev32: mevcut izole adayda elapsed deadline guard; strict TS, 31/31 scoped PASS, kanonik aktarım HOLD.",
+      "ready": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0.",
       "missing": "Gerçek WorkItem/AgentRun olayları ve ortak yetkili read model.",
-      "next": "MI05/06: Rev32 exact kaynak aktarım incelemesi; Korumalı kayıttan gerçek olay tüketimine bağla.",
+      "next": "MI05/06: Rev33 aktarım tamamlandı; Korumalı kayıttan gerçek olay tüketimine bağla.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
         "plan",
         "rev24_paired_read_canonical_transfer_20261129",
         "rev25_historical_projection_canonical_transfer_20261129",
-        "rev32_projection_elapsed_deadline_candidate_20261129"
+        "rev32_projection_elapsed_deadline_candidate_20261129",
+        "rev33_projection_deadline_canonical_transfer_20261129"
       ],
       "previous_status": "KISMEN HAZIR",
-      "delta": "Rev32: mevcut dokuz GET projection okuyucusunda geciken timer nedeniyle deadline aşılmış yanıt tarihsel veri olarak yayınlanabiliyordu. Monotonik elapsed deadline guard ile düzeltildi; iki hedefli test eski kaynakta 0/2, yeni kaynakta 2/2; strict TS ve etkilenen üç suite 31/31 PASS (29 özgün +2 zorunlu). Mevcut izole PR56 adayında 1 ürün modülü +1 test kaynağı değişti; 591 payload korundu, 593/593 manifest yol/mode/boyut kontrolü, 4/4 geri okuma exact. 17 eski fark +2 yeni aday onarımı =19; kanonik aktarım 0, lock değişmedi, full build/browser/IV HOLD/NOT_RUN. Plan ve kabul delta 0.",
+      "delta": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0.",
       "plan_checklist": {
         "done": 1,
         "total": 4,
@@ -4078,9 +4182,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "KISMEN HAZIR",
-      "ready": "Dashboard RESEARCH paneli ve mevcut plan/ORG read kaynakları kanonik; 6/6 TSX/mock doğrulaması. Rev32: mevcut izole adayda elapsed deadline guard; strict TS, 31/31 scoped PASS, kanonik aktarım HOLD.",
+      "ready": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0.",
       "missing": "Gerçek görev/agent/QA/IV/maliyet ve tam build/browser.",
-      "next": "MI05/06: Rev32 exact kaynak aktarım incelemesi; Yetkili backend zinciri ve gerçek projection.",
+      "next": "MI05/06: Rev33 aktarım tamamlandı; Yetkili backend zinciri ve gerçek projection.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
@@ -4088,10 +4192,11 @@
         "projection_mime_integration_20261129",
         "exact_archive_offline_projection_closure_20261129",
         "rev26_ceo_finance_workitem_canonical_transfer_20261129",
-        "rev32_projection_elapsed_deadline_candidate_20261129"
+        "rev32_projection_elapsed_deadline_candidate_20261129",
+        "rev33_projection_deadline_canonical_transfer_20261129"
       ],
       "previous_status": "KISMEN HAZIR",
-      "delta": "Rev32: mevcut dokuz GET projection okuyucusunda geciken timer nedeniyle deadline aşılmış yanıt tarihsel veri olarak yayınlanabiliyordu. Monotonik elapsed deadline guard ile düzeltildi; iki hedefli test eski kaynakta 0/2, yeni kaynakta 2/2; strict TS ve etkilenen üç suite 31/31 PASS (29 özgün +2 zorunlu). Mevcut izole PR56 adayında 1 ürün modülü +1 test kaynağı değişti; 591 payload korundu, 593/593 manifest yol/mode/boyut kontrolü, 4/4 geri okuma exact. 17 eski fark +2 yeni aday onarımı =19; kanonik aktarım 0, lock değişmedi, full build/browser/IV HOLD/NOT_RUN. Plan ve kabul delta 0.",
+      "delta": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0.",
       "plan_checklist": {
         "done": 1,
         "total": 3,
@@ -4136,19 +4241,20 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "KISMEN HAZIR",
-      "ready": "Mevcut Office kaynakları ve ortak ORG/plan okuma kontrolleri; JOIN_HOLD. Ortak D0 projection transport MIME doğrulaması bağlandı; gerçek event/geometry ayrı HOLD. Rev22 Office dahil dört proxy MIME/timeout kontrolleri yerel PASS. Rev32: mevcut izole adayda elapsed deadline guard; strict TS, 31/31 scoped PASS, kanonik aktarım HOLD.",
+      "ready": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0.",
       "missing": "Gerçek AgentInstance–workstation ve event projection.",
-      "next": "MI05/06: Rev32 exact kaynak aktarım incelemesi; Gerçek olay ve geometry yetkisi ayrı; kalan UI tüketici/build incelemesi.",
+      "next": "MI05/06: Rev33 aktarım tamamlandı; Gerçek olay ve geometry yetkisi ayrı; kalan UI tüketici/build incelemesi.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
         "plan",
         "projection_mime_integration_20261129",
         "exact_archive_offline_projection_closure_20261129",
-        "rev32_projection_elapsed_deadline_candidate_20261129"
+        "rev32_projection_elapsed_deadline_candidate_20261129",
+        "rev33_projection_deadline_canonical_transfer_20261129"
       ],
       "previous_status": "KISMEN HAZIR",
-      "delta": "Rev32: mevcut dokuz GET projection okuyucusunda geciken timer nedeniyle deadline aşılmış yanıt tarihsel veri olarak yayınlanabiliyordu. Monotonik elapsed deadline guard ile düzeltildi; iki hedefli test eski kaynakta 0/2, yeni kaynakta 2/2; strict TS ve etkilenen üç suite 31/31 PASS (29 özgün +2 zorunlu). Mevcut izole PR56 adayında 1 ürün modülü +1 test kaynağı değişti; 591 payload korundu, 593/593 manifest yol/mode/boyut kontrolü, 4/4 geri okuma exact. 17 eski fark +2 yeni aday onarımı =19; kanonik aktarım 0, lock değişmedi, full build/browser/IV HOLD/NOT_RUN. Plan ve kabul delta 0.",
+      "delta": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0.",
       "plan_checklist": {
         "done": 1,
         "total": 3,
@@ -4320,9 +4426,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Rev31: iki H01 ham JSON alındı ve SHA256 sabitlendi. Rev30B prior SHA exact, embedded acquisition CRLF SHA exact, 61/61 acquisition/inventory/özgün lock version+SRI+license eşleşti; 58/58 satır aynı, 3/3 hedefli düzeltme, 157/157 notice text SHA256 exact (99 benzersiz). 33 pakette 41 native, 14 versions.json, 20 pakette ayrı notice kaydı yok (lisans ihlali hükmü değil). Windows Python 3.14.3; Rust/Cargo/cl/nmake/Perl/OpenSSL PATH üzerinde bulunmadı. Native Expat 2.8.5, libarchive 3.8.9 ve libvips 8.18.7; Sharp 0.35.6/libvips 1.3.5 aday Expat 2.11.0, ancak CVE-2026-137992 ve 137951 bu sürümü de kapsıyor (ikincisi derleme koşullu). Native build/erişilebilirlik, SCA, lisans kapsamı ve bağımsız disposition HOLD. Ürün kaynakları, lock, plan ve kabul delta 0. Rev32: mevcut izole adayda elapsed deadline guard; strict TS, 31/31 scoped PASS, kanonik aktarım HOLD.",
+      "ready": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0.",
       "missing": "G6A 2, PR46 12, Scheduler SQL 6, R9 9 ve gerçek signed Memory/G7; C50/R9, W8/Chromium/IV HOLD.",
-      "next": "MI05/06: Rev32 exact kaynak aktarım incelemesi; MI01/05/10: npm SCA ve native 30 component-version kaydı için tam advisory kapsamı, Sharp/Expat patch veya exact build flags/VEX ve lisans/notice mapping; MI01/Codex: kurulu toolchain keşfi, onaylı sürüm/derleme pinleri, resmî OpenSSL düzeltmesi ve PyCA wheel native/RECORD/SCA kontrolü. PR52 DO NOT INSTALL; C07/C08/C05 ve signed akışlar kapalı. Edinim/envanter tekrar edilmez.",
+      "next": "MI05/06: Rev33 aktarım tamamlandı; MI01/05/10: npm SCA ve native 30 component-version kaydı için tam advisory kapsamı, Sharp/Expat patch veya exact build flags/VEX ve lisans/notice mapping; MI01/Codex: kurulu toolchain keşfi, onaylı sürüm/derleme pinleri, resmî OpenSSL düzeltmesi ve PyCA wheel native/RECORD/SCA kontrolü. PR52 DO NOT INSTALL; C07/C08/C05 ve signed akışlar kapalı. Edinim/envanter tekrar edilmez.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4351,10 +4457,11 @@
         "rev29_pinned_upstream_dependency_acquisition_20261129",
         "rev30_windows_supplier_inventory_reported_20261129",
         "rev31_raw_inventory_reconciliation_native_risk_20261129",
-        "rev32_projection_elapsed_deadline_candidate_20261129"
+        "rev32_projection_elapsed_deadline_candidate_20261129",
+        "rev33_projection_deadline_canonical_transfer_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "Rev32: mevcut dokuz GET projection okuyucusunda geciken timer nedeniyle deadline aşılmış yanıt tarihsel veri olarak yayınlanabiliyordu. Monotonik elapsed deadline guard ile düzeltildi; iki hedefli test eski kaynakta 0/2, yeni kaynakta 2/2; strict TS ve etkilenen üç suite 31/31 PASS (29 özgün +2 zorunlu). Mevcut izole PR56 adayında 1 ürün modülü +1 test kaynağı değişti; 591 payload korundu, 593/593 manifest yol/mode/boyut kontrolü, 4/4 geri okuma exact. 17 eski fark +2 yeni aday onarımı =19; kanonik aktarım 0, lock değişmedi, full build/browser/IV HOLD/NOT_RUN. Plan ve kabul delta 0.",
+      "delta": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0.",
       "plan_checklist": {
         "done": 3,
         "total": 4,
@@ -4502,9 +4609,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "HOLD",
-      "ready": "Rev31: iki H01 ham JSON alındı ve SHA256 sabitlendi. Rev30B prior SHA exact, embedded acquisition CRLF SHA exact, 61/61 acquisition/inventory/özgün lock version+SRI+license eşleşti; 58/58 satır aynı, 3/3 hedefli düzeltme, 157/157 notice text SHA256 exact (99 benzersiz). 33 pakette 41 native, 14 versions.json, 20 pakette ayrı notice kaydı yok (lisans ihlali hükmü değil). Windows Python 3.14.3; Rust/Cargo/cl/nmake/Perl/OpenSSL PATH üzerinde bulunmadı. Native Expat 2.8.5, libarchive 3.8.9 ve libvips 8.18.7; Sharp 0.35.6/libvips 1.3.5 aday Expat 2.11.0, ancak CVE-2026-137992 ve 137951 bu sürümü de kapsıyor (ikincisi derleme koşullu). Native build/erişilebilirlik, SCA, lisans kapsamı ve bağımsız disposition HOLD. Ürün kaynakları, lock, plan ve kabul delta 0. Rev32: mevcut izole adayda elapsed deadline guard; strict TS, 31/31 scoped PASS, kanonik aktarım HOLD.",
+      "ready": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0.",
       "missing": "Binary/third-party notice/SBOM/security/license, approved npm ci, C07→C08→C05.",
-      "next": "MI05/06: Rev32 exact kaynak aktarım incelemesi; MI01/05/10: npm SCA ve native 30 component-version kaydı için tam advisory kapsamı, Sharp/Expat patch veya exact build flags/VEX ve lisans/notice mapping; MI01/Codex: kurulu toolchain keşfi, onaylı sürüm/derleme pinleri, resmî OpenSSL düzeltmesi ve PyCA wheel native/RECORD/SCA kontrolü. PR52 DO NOT INSTALL; C07/C08/C05 ve signed akışlar kapalı. Edinim/envanter tekrar edilmez.",
+      "next": "MI05/06: Rev33 aktarım tamamlandı; MI01/05/10: npm SCA ve native 30 component-version kaydı için tam advisory kapsamı, Sharp/Expat patch veya exact build flags/VEX ve lisans/notice mapping; MI01/Codex: kurulu toolchain keşfi, onaylı sürüm/derleme pinleri, resmî OpenSSL düzeltmesi ve PyCA wheel native/RECORD/SCA kontrolü. PR52 DO NOT INSTALL; C07/C08/C05 ve signed akışlar kapalı. Edinim/envanter tekrar edilmez.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -4513,10 +4620,11 @@
         "rev29_pinned_upstream_dependency_acquisition_20261129",
         "rev30_windows_supplier_inventory_reported_20261129",
         "rev31_raw_inventory_reconciliation_native_risk_20261129",
-        "rev32_projection_elapsed_deadline_candidate_20261129"
+        "rev32_projection_elapsed_deadline_candidate_20261129",
+        "rev33_projection_deadline_canonical_transfer_20261129"
       ],
       "previous_status": "HOLD",
-      "delta": "Rev32: mevcut dokuz GET projection okuyucusunda geciken timer nedeniyle deadline aşılmış yanıt tarihsel veri olarak yayınlanabiliyordu. Monotonik elapsed deadline guard ile düzeltildi; iki hedefli test eski kaynakta 0/2, yeni kaynakta 2/2; strict TS ve etkilenen üç suite 31/31 PASS (29 özgün +2 zorunlu). Mevcut izole PR56 adayında 1 ürün modülü +1 test kaynağı değişti; 591 payload korundu, 593/593 manifest yol/mode/boyut kontrolü, 4/4 geri okuma exact. 17 eski fark +2 yeni aday onarımı =19; kanonik aktarım 0, lock değişmedi, full build/browser/IV HOLD/NOT_RUN. Plan ve kabul delta 0.",
+      "delta": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0.",
       "plan_checklist": {
         "done": 3,
         "total": 8,
@@ -5195,9 +5303,9 @@
       ],
       "development_percent": null,
       "status": "DEVAM",
-      "ready": "Rev32: mevcut dokuz GET projection okuyucusunda geciken timer nedeniyle deadline aşılmış yanıt tarihsel veri olarak yayınlanabiliyordu. Monotonik elapsed deadline guard ile düzeltildi; iki hedefli test eski kaynakta 0/2, yeni kaynakta 2/2; strict TS ve etkilenen üç suite 31/31 PASS (29 özgün +2 zorunlu). Mevcut izole PR56 adayında 1 ürün modülü +1 test kaynağı değişti; 591 payload korundu, 593/593 manifest yol/mode/boyut kontrolü, 4/4 geri okuma exact. 17 eski fark +2 yeni aday onarımı =19; kanonik aktarım 0, lock değişmedi, full build/browser/IV HOLD/NOT_RUN. Plan ve kabul delta 0.",
-      "missing": "19 kaynak farkı: 17 eski (12 IAM/ORG/T1, 4 Runtime/Model/Memory, 1 lock) +2 izole projection düzeltmesi. Signed/tedarikçi kapıları ve yeni adayın kanonik aktarımı açık.",
-      "next": "Rev31 ham edinim/envanter doğrulandı; tekrar edinim yok. MI01/10 native SCA/lisans ve onaylı C50/R9; PR52 DO NOT INSTALL. MI05/06 exact iki Rev32 kaynağını kanonik aktarım kapısına taşı; full build/browser ayrı.",
+      "ready": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0.",
+      "missing": "17 kaynak farkı: 12 IAM/ORG/T1, 4 Runtime/Model/Memory, 1 frontend lock. Signed/tedarikçi kapıları açık.",
+      "next": "MI07/08: dört Runtime/Model/Memory farkında exact kaynak ve imzalı bağımlılık koşullarını uzlaştır; MI01/10 native SCA/lisans ve onaylı C50/R9, PR52 DO NOT INSTALL. MI05/06 tam build/browser ve yetkili bağlantılar ayrı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -5224,7 +5332,8 @@
         "rev27_dependency_and_core_runtime_boundary_20261129",
         "rev28_crypto_source_build_feasibility_20261129",
         "rev29_pinned_upstream_dependency_acquisition_20261129",
-        "rev32_projection_elapsed_deadline_candidate_20261129"
+        "rev32_projection_elapsed_deadline_candidate_20261129",
+        "rev33_projection_deadline_canonical_transfer_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -5247,7 +5356,7 @@
         "percent": 66.7
       },
       "delta_pp": 0,
-      "delta": "Rev32: mevcut dokuz GET projection okuyucusunda geciken timer nedeniyle deadline aşılmış yanıt tarihsel veri olarak yayınlanabiliyordu. Monotonik elapsed deadline guard ile düzeltildi; iki hedefli test eski kaynakta 0/2, yeni kaynakta 2/2; strict TS ve etkilenen üç suite 31/31 PASS (29 özgün +2 zorunlu). Mevcut izole PR56 adayında 1 ürün modülü +1 test kaynağı değişti; 591 payload korundu, 593/593 manifest yol/mode/boyut kontrolü, 4/4 geri okuma exact. 17 eski fark +2 yeni aday onarımı =19; kanonik aktarım 0, lock değişmedi, full build/browser/IV HOLD/NOT_RUN. Plan ve kabul delta 0."
+      "delta": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0."
     },
     {
       "operational_number": 2,
@@ -5568,9 +5677,9 @@
       ],
       "development_percent": null,
       "status": "KISMEN HAZIR",
-      "ready": "CEO RESEARCH paneli ve FinanceStudio montajı PR59 ile kanonik; WorkItem 15/15 ve UI 6/6 D0 kontrolleri. Rev32: mevcut izole adayda elapsed deadline guard; strict TS, 31/31 scoped PASS, kanonik aktarım HOLD.",
+      "ready": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0.",
       "missing": "Gerçek CEO komutu/Project/request ID, imzalı T1 ve full build/browser.",
-      "next": "MI05/06: Rev32 exact kaynak aktarım incelemesi; Mevcut panel ile server-owned yetkili komut zincirini bağla; gerçek COMMIT kapısı açık.",
+      "next": "MI05/06: Rev33 aktarım tamamlandı; Mevcut panel ile server-owned yetkili komut zincirini bağla; gerçek COMMIT kapısı açık.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -5584,7 +5693,8 @@
         "rev24_paired_read_canonical_transfer_20261129",
         "rev25_historical_projection_canonical_transfer_20261129",
         "rev26_ceo_finance_workitem_canonical_transfer_20261129",
-        "rev32_projection_elapsed_deadline_candidate_20261129"
+        "rev32_projection_elapsed_deadline_candidate_20261129",
+        "rev33_projection_deadline_canonical_transfer_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -5617,7 +5727,7 @@
         "percent": 31.3
       },
       "delta_pp": 0,
-      "delta": "Rev32: mevcut dokuz GET projection okuyucusunda geciken timer nedeniyle deadline aşılmış yanıt tarihsel veri olarak yayınlanabiliyordu. Monotonik elapsed deadline guard ile düzeltildi; iki hedefli test eski kaynakta 0/2, yeni kaynakta 2/2; strict TS ve etkilenen üç suite 31/31 PASS (29 özgün +2 zorunlu). Mevcut izole PR56 adayında 1 ürün modülü +1 test kaynağı değişti; 591 payload korundu, 593/593 manifest yol/mode/boyut kontrolü, 4/4 geri okuma exact. 17 eski fark +2 yeni aday onarımı =19; kanonik aktarım 0, lock değişmedi, full build/browser/IV HOLD/NOT_RUN. Plan ve kabul delta 0."
+      "delta": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0."
     },
     {
       "operational_number": 9,
@@ -5743,9 +5853,9 @@
       ],
       "development_percent": null,
       "status": "KISMEN HAZIR",
-      "ready": "PR58 historical result/projection ve PR59 CEO/Finance kaynakları kanonik; WorkItem 15/15 D0 PASS. Rev32: mevcut izole adayda elapsed deadline guard; strict TS, 31/31 scoped PASS, kanonik aktarım HOLD.",
+      "ready": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0.",
       "missing": "Gerçek WorkItem olayları, QA/IV, gerçek Office projection ve full browser.",
-      "next": "MI05/06: Rev32 exact kaynak aktarım incelemesi; Yetkili sonuç zinciri ve gerçek projection bağlantısı.",
+      "next": "MI05/06: Rev33 aktarım tamamlandı; Yetkili sonuç zinciri ve gerçek projection bağlantısı.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -5755,7 +5865,8 @@
         "rev24_paired_read_canonical_transfer_20261129",
         "rev25_historical_projection_canonical_transfer_20261129",
         "rev26_ceo_finance_workitem_canonical_transfer_20261129",
-        "rev32_projection_elapsed_deadline_candidate_20261129"
+        "rev32_projection_elapsed_deadline_candidate_20261129",
+        "rev33_projection_deadline_canonical_transfer_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -5794,7 +5905,7 @@
         "percent": 31.8
       },
       "delta_pp": 0,
-      "delta": "Rev32: mevcut dokuz GET projection okuyucusunda geciken timer nedeniyle deadline aşılmış yanıt tarihsel veri olarak yayınlanabiliyordu. Monotonik elapsed deadline guard ile düzeltildi; iki hedefli test eski kaynakta 0/2, yeni kaynakta 2/2; strict TS ve etkilenen üç suite 31/31 PASS (29 özgün +2 zorunlu). Mevcut izole PR56 adayında 1 ürün modülü +1 test kaynağı değişti; 591 payload korundu, 593/593 manifest yol/mode/boyut kontrolü, 4/4 geri okuma exact. 17 eski fark +2 yeni aday onarımı =19; kanonik aktarım 0, lock değişmedi, full build/browser/IV HOLD/NOT_RUN. Plan ve kabul delta 0."
+      "delta": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0."
     },
     {
       "operational_number": 12,
@@ -5811,9 +5922,9 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "Rev31: iki H01 ham JSON alındı ve SHA256 sabitlendi. Rev30B prior SHA exact, embedded acquisition CRLF SHA exact, 61/61 acquisition/inventory/özgün lock version+SRI+license eşleşti; 58/58 satır aynı, 3/3 hedefli düzeltme, 157/157 notice text SHA256 exact (99 benzersiz). 33 pakette 41 native, 14 versions.json, 20 pakette ayrı notice kaydı yok (lisans ihlali hükmü değil). Windows Python 3.14.3; Rust/Cargo/cl/nmake/Perl/OpenSSL PATH üzerinde bulunmadı. Native Expat 2.8.5, libarchive 3.8.9 ve libvips 8.18.7; Sharp 0.35.6/libvips 1.3.5 aday Expat 2.11.0, ancak CVE-2026-137992 ve 137951 bu sürümü de kapsıyor (ikincisi derleme koşullu). Native build/erişilebilirlik, SCA, lisans kapsamı ve bağımsız disposition HOLD. Ürün kaynakları, lock, plan ve kabul delta 0. Rev32: mevcut izole adayda elapsed deadline guard; strict TS, 31/31 scoped PASS, kanonik aktarım HOLD.",
+      "ready": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0.",
       "missing": "G6A 2, PR46 12, Scheduler SQL 6, R9 9 ve gerçek signed Memory/G7; C50/R9, W8/Chromium/IV HOLD.",
-      "next": "MI05/06: Rev32 exact kaynak aktarım incelemesi; MI01/05/10: npm SCA ve native 30 component-version kaydı için tam advisory kapsamı, Sharp/Expat patch veya exact build flags/VEX ve lisans/notice mapping; MI01/Codex: kurulu toolchain keşfi, onaylı sürüm/derleme pinleri, resmî OpenSSL düzeltmesi ve PyCA wheel native/RECORD/SCA kontrolü. PR52 DO NOT INSTALL; C07/C08/C05 ve signed akışlar kapalı. Edinim/envanter tekrar edilmez.",
+      "next": "MI05/06: Rev33 aktarım tamamlandı; MI01/05/10: npm SCA ve native 30 component-version kaydı için tam advisory kapsamı, Sharp/Expat patch veya exact build flags/VEX ve lisans/notice mapping; MI01/Codex: kurulu toolchain keşfi, onaylı sürüm/derleme pinleri, resmî OpenSSL düzeltmesi ve PyCA wheel native/RECORD/SCA kontrolü. PR52 DO NOT INSTALL; C07/C08/C05 ve signed akışlar kapalı. Edinim/envanter tekrar edilmez.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -5847,7 +5958,8 @@
         "rev29_pinned_upstream_dependency_acquisition_20261129",
         "rev30_windows_supplier_inventory_reported_20261129",
         "rev31_raw_inventory_reconciliation_native_risk_20261129",
-        "rev32_projection_elapsed_deadline_candidate_20261129"
+        "rev32_projection_elapsed_deadline_candidate_20261129",
+        "rev33_projection_deadline_canonical_transfer_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -5907,7 +6019,7 @@
         "percent": 20.9
       },
       "delta_pp": 0,
-      "delta": "Rev32: mevcut dokuz GET projection okuyucusunda geciken timer nedeniyle deadline aşılmış yanıt tarihsel veri olarak yayınlanabiliyordu. Monotonik elapsed deadline guard ile düzeltildi; iki hedefli test eski kaynakta 0/2, yeni kaynakta 2/2; strict TS ve etkilenen üç suite 31/31 PASS (29 özgün +2 zorunlu). Mevcut izole PR56 adayında 1 ürün modülü +1 test kaynağı değişti; 591 payload korundu, 593/593 manifest yol/mode/boyut kontrolü, 4/4 geri okuma exact. 17 eski fark +2 yeni aday onarımı =19; kanonik aktarım 0, lock değişmedi, full build/browser/IV HOLD/NOT_RUN. Plan ve kabul delta 0."
+      "delta": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0."
     }
   ],
   "maintenance": {
@@ -6570,6 +6682,33 @@
       "evidence_ref": "rev32_projection_elapsed_deadline_candidate_20261129",
       "closed_criteria": [],
       "acceptance_delta_pp": 0
+    },
+    {
+      "revision": 33,
+      "date": "2026-11-29",
+      "candidate": "cb05f22d696ce82fdd4b5560c9df29f311a212a3",
+      "canonical": "538cce2676dc774e8fd344fd07afe79256dc9ae3",
+      "changed_sections": [
+        1,
+        3,
+        4,
+        12,
+        23,
+        24,
+        25,
+        28,
+        30
+      ],
+      "changed_operational": [
+        1,
+        8,
+        11,
+        12
+      ],
+      "reason": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0.",
+      "evidence_ref": "rev33_projection_deadline_canonical_transfer_20261129",
+      "closed_criteria": [],
+      "acceptance_delta_pp": 0
     }
   ],
   "active_subtask_progress": {
@@ -6823,14 +6962,14 @@
       "evidence_ref": "rev32_projection_elapsed_deadline_candidate_20261129"
     },
     "current_readback": {
-      "canonical": "9dafc274633a611f931660ef25fd0692f5f9aac4",
+      "canonical": "538cce2676dc774e8fd344fd07afe79256dc9ae3",
       "candidate": "cb05f22d696ce82fdd4b5560c9df29f311a212a3",
       "canonical_entries": 582,
       "candidate_entries": 593,
-      "exact_same": 574,
+      "exact_same": 576,
       "missing": 11,
-      "changed": 8,
-      "evidence_ref": "rev32_projection_elapsed_deadline_candidate_20261129"
+      "changed": 6,
+      "evidence_ref": "rev33_projection_deadline_canonical_transfer_20261129"
     },
     "workitem_content_readback": {
       "source_transfer": {
@@ -7039,6 +7178,29 @@
       "full_build": "NOT_RUN",
       "browser": "NOT_RUN",
       "independent": "HOLD"
+    },
+    "rev33_projection_deadline_transfer": {
+      "evidence_ref": "rev33_projection_deadline_canonical_transfer_20261129",
+      "source": {
+        "previous": 0,
+        "current": 2,
+        "total": 2,
+        "status": "CANONICAL_SOURCE_TRANSFER_PASS"
+      },
+      "tests": "17/17 PASS_FORCE_EXIT",
+      "full_build": "NOT_RUN",
+      "browser": "NOT_RUN",
+      "independent": "HOLD",
+      "readback": {
+        "canonical": "538cce2676dc774e8fd344fd07afe79256dc9ae3",
+        "candidate": "cb05f22d696ce82fdd4b5560c9df29f311a212a3",
+        "canonical_entries": 582,
+        "candidate_entries": 593,
+        "exact_same": 576,
+        "missing": 11,
+        "changed": 6,
+        "evidence_ref": "rev33_projection_deadline_canonical_transfer_20261129"
+      }
     }
   }
 }

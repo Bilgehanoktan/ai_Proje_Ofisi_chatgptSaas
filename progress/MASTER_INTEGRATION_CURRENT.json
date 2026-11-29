@@ -18017,10 +18017,10 @@
     "checklist_revision": 2,
     "checklist_status": "PROVISIONAL_REPORTING_METRIC",
     "checklist_rule": "Numeric completed/total plan milestone percentages; distinct from official weighted development and acceptance; no rollup averaging.",
-    "latest_table_revision": 32,
+    "latest_table_revision": 33,
     "latest_candidate": "cb05f22d696ce82fdd4b5560c9df29f311a212a3",
     "latest_delta_pp": 0,
-    "latest_delivery": "Rev32: mevcut dokuz GET projection okuyucusunda geciken timer nedeniyle deadline aşılmış yanıt tarihsel veri olarak yayınlanabiliyordu. Monotonik elapsed deadline guard ile düzeltildi; iki hedefli test eski kaynakta 0/2, yeni kaynakta 2/2; strict TS ve etkilenen üç suite 31/31 PASS (29 özgün +2 zorunlu). Mevcut izole PR56 adayında 1 ürün modülü +1 test kaynağı değişti; 591 payload korundu, 593/593 manifest yol/mode/boyut kontrolü, 4/4 geri okuma exact. 17 eski fark +2 yeni aday onarımı =19; kanonik aktarım 0, lock değişmedi, full build/browser/IV HOLD/NOT_RUN. Plan ve kabul delta 0.",
+    "latest_delivery": "Rev33: Rev32 iki exact projection kaynağı kanonik product-dev'e aktarıldı; 580 diğer payload korundu, 582 manifest kaydı. Strict TS 5.8.3 PASS; Node 22.16.0 17/17 PASS (--test-force-exit), ilk koşum araç timeout; süreç yaşam döngüsü kabulü değil. 593 aday girdisinden 576 eş, 6 değişik, 11 aday-only; fark 19→17. API/DB/event/dependency değişmedi; full build/Chromium NOT_RUN, IV HOLD. Plan ve kabul delta 0.",
     "architecture_read_required": "H01 2026-11-28: every development/table update reads actual full Design Master relevant sections and applicable current addenda, exact source hash/lines, not index only; missing scope HOLD.",
     "active_subtask_progress": {
       "scope": "Existing three-file quarantine patch and four original suites only; no plan milestone closure or weighted development. Additional required PR46 signed flow separate.",
@@ -18273,14 +18273,14 @@
         "evidence_ref": "rev32_projection_elapsed_deadline_candidate_20261129"
       },
       "current_readback": {
-        "canonical": "9dafc274633a611f931660ef25fd0692f5f9aac4",
+        "canonical": "538cce2676dc774e8fd344fd07afe79256dc9ae3",
         "candidate": "cb05f22d696ce82fdd4b5560c9df29f311a212a3",
         "canonical_entries": 582,
         "candidate_entries": 593,
-        "exact_same": 574,
+        "exact_same": 576,
         "missing": 11,
-        "changed": 8,
-        "evidence_ref": "rev32_projection_elapsed_deadline_candidate_20261129"
+        "changed": 6,
+        "evidence_ref": "rev33_projection_deadline_canonical_transfer_20261129"
       },
       "workitem_content_readback": {
         "source_transfer": {
@@ -18489,20 +18489,43 @@
         "full_build": "NOT_RUN",
         "browser": "NOT_RUN",
         "independent": "HOLD"
+      },
+      "rev33_projection_deadline_transfer": {
+        "evidence_ref": "rev33_projection_deadline_canonical_transfer_20261129",
+        "source": {
+          "previous": 0,
+          "current": 2,
+          "total": 2,
+          "status": "CANONICAL_SOURCE_TRANSFER_PASS"
+        },
+        "tests": "17/17 PASS_FORCE_EXIT",
+        "full_build": "NOT_RUN",
+        "browser": "NOT_RUN",
+        "independent": "HOLD",
+        "readback": {
+          "canonical": "538cce2676dc774e8fd344fd07afe79256dc9ae3",
+          "candidate": "cb05f22d696ce82fdd4b5560c9df29f311a212a3",
+          "canonical_entries": 582,
+          "candidate_entries": 593,
+          "exact_same": 576,
+          "missing": 11,
+          "changed": 6,
+          "evidence_ref": "rev33_projection_deadline_canonical_transfer_20261129"
+        }
       }
     },
     "latest_dependency_evidence_ref": "rev31_raw_inventory_reconciliation_native_risk_20261129",
-    "latest_source_integrity_evidence_ref": "rev32_projection_elapsed_deadline_candidate_20261129",
+    "latest_source_integrity_evidence_ref": "rev33_projection_deadline_canonical_transfer_20261129",
     "latest_finance_evidence_ref": "rev26_ceo_finance_workitem_canonical_transfer_20261129",
     "current_readback": {
-      "canonical": "9dafc274633a611f931660ef25fd0692f5f9aac4",
+      "canonical": "538cce2676dc774e8fd344fd07afe79256dc9ae3",
       "candidate": "cb05f22d696ce82fdd4b5560c9df29f311a212a3",
       "canonical_entries": 582,
       "candidate_entries": 593,
-      "exact_same": 574,
+      "exact_same": 576,
       "missing": 11,
-      "changed": 8,
-      "evidence_ref": "rev32_projection_elapsed_deadline_candidate_20261129"
+      "changed": 6,
+      "evidence_ref": "rev33_projection_deadline_canonical_transfer_20261129"
     }
   }
 }
