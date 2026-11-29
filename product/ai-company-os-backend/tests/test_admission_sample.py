@@ -66,6 +66,9 @@ class AdmissionSampleTests(TestCase):
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("CREATE TRIGGER fail BEFORE INSERT ON sample_outbox BEGIN SELECT RAISE(ABORT,'sample'); END")
         with self.assertRaises(sqlite3.IntegrityError): self.admit()
+        with self.assertRaisesRegex(ValueError,'D0_PAIRED_READ_SCHEMA_HOLD'): self.read()
+        self.assertEqual(self.get().status_code,503)
+        with closing(sqlite3.connect(self.path)) as db, db: db.execute('DROP TRIGGER fail')
         self.assertEqual(self.read()['phase'],'PENDING')
 
     def test_settlement_rollback(self):
@@ -73,6 +76,9 @@ class AdmissionSampleTests(TestCase):
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute("CREATE TRIGGER fail BEFORE INSERT ON sample_outbox BEGIN SELECT RAISE(ABORT,'sample'); END")
         with self.assertRaises(sqlite3.IntegrityError): self.s.apply(OWNER,'KNOWN_SAMPLE',1)
+        with self.assertRaisesRegex(ValueError,'D0_PAIRED_READ_SCHEMA_HOLD'): self.read()
+        self.assertEqual(self.get().status_code,503)
+        with closing(sqlite3.connect(self.path)) as db, db: db.execute('DROP TRIGGER fail')
         self.assertEqual(self.read()['phase'],'RESERVED')
 
     def test_no_overwrite(self):

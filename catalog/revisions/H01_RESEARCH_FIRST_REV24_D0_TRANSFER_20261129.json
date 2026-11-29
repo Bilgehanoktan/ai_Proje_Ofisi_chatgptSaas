@@ -1,0 +1,91 @@
+{
+  "task": "H01-RESEARCH-FIRST-REV24-D0-SOURCE-TRANSFER",
+  "classification": "EXACT_D0_SOURCE_ONLY_SCOPED_TRANSPORT_NO_ACCEPTANCE",
+  "base": "f206374dd2cf463a4cea87aea9158f1647362a31",
+  "candidate": "0e0c9b089555faf3e519bb2ffdfeca8417e1519c",
+  "governance": "2f785fccfaccadd977ce85d3512c57eed082c013",
+  "owner": "MI02/04 central writer H01 B; transport-only PR; no second development candidate",
+  "sources": [
+    {
+      "path": "product/ai-company-os-backend/app/core/development_review/admission_sample.py",
+      "before": "a697188c51173e23d645fac95abf99c282f939b3",
+      "after": "a530d415f5fb1f7e7eff79c1aa1bda3c36057859",
+      "bytes": 8672,
+      "sha256": "bcb8e58049e96277153b98a37b054d3c59e0d2e473af52d4763c369eb56ddfe3"
+    },
+    {
+      "path": "product/ai-company-os-backend/app/core/development_review/paired_read_guard.py",
+      "before": null,
+      "after": "63659a7648bafe633cb3f80300f776bf3c842cf9",
+      "bytes": 2897,
+      "sha256": "39fb1286b05a762be5ae2099a0e66605a71783fd06cc4ab0a9b3dbd3a5d4d347"
+    },
+    {
+      "path": "product/ai-company-os-backend/app/core/development_review/task_budget_snapshot.py",
+      "before": "18b40307d069622be114b77de272aaa4adaa0f85",
+      "after": "ff2a78617ca7afae0d569dc4346f2947510bff58",
+      "bytes": 4546,
+      "sha256": "c5bbccb4f7103a36edda8fe6c4fd13694f5fbd9011e093dc8c79f0bc564b274b"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_admission_sample.py",
+      "before": "11f31bf090bd8f08826cb7fd3227a9a082bd53b8",
+      "after": "0fd65ce314175ddc270b9711692560a47ec8d75f",
+      "bytes": 6539,
+      "sha256": "6a9ae055a420b7123fdbf0c6a7aced5701531c004f19fa7fb847b83338d785f9"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_task_budget_snapshot.py",
+      "before": "94172c3b46e3858dd952162addcc83192783d31b",
+      "after": "eaaf65905b0822bc07f3205ff435dd944d9cba20",
+      "bytes": 4965,
+      "sha256": "ce901f93f2c7d7e154ba7e2c442f1d91b89be2aec0047feb12b43c7d40f436d0"
+    }
+  ],
+  "manifest": {
+    "before": "b67bd7513c848b3342f7e3d5c8a7bbea2a625569",
+    "after": "eb23689e4b52cbee95b7177f2ae96fccbc74db89",
+    "entries_before": 579,
+    "entries_after": 580,
+    "raw_sha256": "5e0b89f4968142a183c523f92f7512108ba072b65b8e7bff452bbd8f7abf3364",
+    "local_verified": "580/580"
+  },
+  "tests": {
+    "scope": "exact canonical archive plus only these 5 existing payloads; Python 3.13.5 / SQLite 3.46.1, preinstalled unpinned dependencies; no install, CI or signed production authority",
+    "pass": 26,
+    "total": 26,
+    "logs": [
+      {
+        "path": "tests/evidence/H01_RESEARCH_FIRST_REV24_D0_TRANSFER_20261129/admission.log",
+        "blob": "589902712dd482d2b10b974c973629fddc099fe2",
+        "sha256": "6afc54b0c1f3d466a61c52da39cfc73c4da7f377249109aadac180c0f3a8131d"
+      },
+      {
+        "path": "tests/evidence/H01_RESEARCH_FIRST_REV24_D0_TRANSFER_20261129/pair.log",
+        "blob": "e4bef064ce9176916f17d104992a03b6e8fcebca",
+        "sha256": "c13cf4e45ab9c25c6e3fd5218a673201ba24d47688eb1a92246a2fbf00ac81a7"
+      }
+    ]
+  },
+  "architecture": {
+    "v135_sha256": "01e2258cb71a97f60a7a48aaef8a3282c905c32443cf3bd5d61a78ee5b93d0f9",
+    "lines": [
+      "106330-106343",
+      "106397-106422",
+      "116785-116800"
+    ],
+    "rev0158_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+    "rev0158_lines": [
+      "112900-112928",
+      "119607-119626"
+    ],
+    "addenda": [
+      "docs/0186/ARCHITECTURE_AND_CATALOG.md",
+      "docs/0188/ARCHITECTURE_AND_CATALOG.md"
+    ],
+    "normative_change": false
+  },
+  "review": "No API/schema/DB migration/event/dependency change. Existing D0 routes read-only 503 HOLD on invalid schema. Exact five candidate sources, other open PR path lists checked except PR56 intended overlap. No workflow on canonical or transport tree. Existing historical evidence and test trigger rollback kept; no real grant or independent custody. Remaining 28 payload differences and signed/full gates separate.",
+  "rollback": "Normal revert scoped PR merge; restore previous five source entries incl remove only newly added guard if reverting group, preserve audit history. No reset/force.",
+  "acceptance_delta_pp": 0
+}

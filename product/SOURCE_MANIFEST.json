@@ -147,8 +147,8 @@
       "sha256": "ddf0e4295efbc02cdda05a73c207229aba2b3260adc28fd0cbae95f67c8ed08e"
     },
     "ai-company-os-backend/app/core/development_review/admission_sample.py": {
-      "bytes": 8408,
-      "sha256": "5a719f529fc8baa44e4952be73d5bc0f7d7f981ca92796f4428d15c8e7c6542d"
+      "bytes": 8672,
+      "sha256": "bcb8e58049e96277153b98a37b054d3c59e0d2e473af52d4763c369eb56ddfe3"
     },
     "ai-company-os-backend/app/core/development_review/atomic_sample.py": {
       "bytes": 6234,
@@ -243,8 +243,8 @@
       "sha256": "955ca7a382c0620cc4e5b3f658588d43bfd689e043b51be9cbed86e12fe92364"
     },
     "ai-company-os-backend/app/core/development_review/task_budget_snapshot.py": {
-      "bytes": 4591,
-      "sha256": "dc9c82ccfd1eb394405ef22cae2cf279c76b7f9c16c7e35854bf633619c005f4"
+      "bytes": 4546,
+      "sha256": "c5bbccb4f7103a36edda8fe6c4fd13694f5fbd9011e093dc8c79f0bc564b274b"
     },
     "ai-company-os-backend/app/core/development_review/trust_boundary.py": {
       "bytes": 3408,
@@ -791,8 +791,8 @@
       "sha256": "d78954c237f7aa26838c4987665108c243e5646fa6e3b8e44ac77fb321df6dc4"
     },
     "ai-company-os-backend/tests/test_admission_sample.py": {
-      "bytes": 6069,
-      "sha256": "11cad0a4f7786cee91250b531b0ebb1e1f6f94d2e5854648e51d6715143ec2d7"
+      "bytes": 6539,
+      "sha256": "6a9ae055a420b7123fdbf0c6a7aced5701531c004f19fa7fb847b83338d785f9"
     },
     "ai-company-os-backend/tests/test_api_core_plan_read_boundary_03.py": {
       "bytes": 5654,
@@ -1159,8 +1159,8 @@
       "sha256": "da403e0a5b31f0a922aeeae76be1de9e96025e6d0fc5f0e555038f835f1eca57"
     },
     "ai-company-os-backend/tests/test_task_budget_snapshot.py": {
-      "bytes": 4484,
-      "sha256": "13ba5287977be4ff25d3bd29b408d339919d7376704c8c3e401b7eed0b72b927"
+      "bytes": 4965,
+      "sha256": "ce901f93f2c7d7e154ba7e2c442f1d91b89be2aec0047feb12b43c7d40f436d0"
     },
     "ai-company-os-backend/tests/test_terminal_anchor_0203.py": {
       "bytes": 7611,
@@ -2321,6 +2321,10 @@
     "ai-company-os-backend/tests/test_workitem_readback_mvp03.py": {
       "bytes": 13881,
       "sha256": "60c50de7f59a75cd35bee6d7465ebb01f12180a5762cab84ec9b2bc252134310"
+    },
+    "ai-company-os-backend/app/core/development_review/paired_read_guard.py": {
+      "bytes": 2897,
+      "sha256": "39fb1286b05a762be5ae2099a0e66605a71783fd06cc4ab0a9b3dbd3a5d4d347"
     }
   },
   "parent_source_manifest_blob": "ca790b2764136692eb4ac1c7e09264fb22d41ea4",
@@ -2487,5 +2491,17 @@
     ],
     "classification": "D0_READ_ONLY_SHARED_PLAN_CONTROLS",
     "scope": "Existing plan read/reset actions; no new API, dispatch, execution, authority or acceptance"
+  },
+  "h01_rev24_paired_read_source_transfer_20261129": {
+    "parent": "f206374dd2cf463a4cea87aea9158f1647362a31",
+    "candidate": "0e0c9b089555faf3e519bb2ffdfeca8417e1519c",
+    "classification": "D0_SOURCE_ONLY",
+    "paths": [
+      "ai-company-os-backend/app/core/development_review/admission_sample.py",
+      "ai-company-os-backend/app/core/development_review/paired_read_guard.py",
+      "ai-company-os-backend/app/core/development_review/task_budget_snapshot.py",
+      "ai-company-os-backend/tests/test_admission_sample.py",
+      "ai-company-os-backend/tests/test_task_budget_snapshot.py"
+    ]
   }
 }
