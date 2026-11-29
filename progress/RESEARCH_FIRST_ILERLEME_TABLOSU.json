@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 20,
+  "revision": 21,
   "updated": "2026-11-29",
   "purpose": "Existing plan progress presentation; no new normative architecture, acceptance, criteria, authority or task IDs.",
   "source_format": "H01 uploaded sample: Alan / Tahmini gelişim / Durum / Hazır olan / Eksik olan / Sıradaki iş. Format only; no other project evidence or estimated percentages imported.",
@@ -10,10 +10,10 @@
     "blob": "2fc0596270b585feaf91cc731102ae84d43c6d89"
   },
   "observed": {
-    "governance": "1df1d739f33fc96a541339a3a0f2b2f69f0d2dc4",
+    "governance": "d9deb09fda6b71b9094c7e58f8b329109cf9f854",
     "product_dev": "f206374dd2cf463a4cea87aea9158f1647362a31",
     "candidate_branch": "integration/h01-r6-research-unified-20261127",
-    "candidate": "b0c0c31b56e24fea922e628e9cc7f907b74a8c14",
+    "candidate": "db46bd4858b255bcf7e7e17aef4fae337bd91758",
     "product_tree": "048053b4da1a834c41cce88e993b9c3da6875c0d",
     "manifest": "7ac201a10351c991a9de1c2d3bbeff797d833005",
     "product_files": 594,
@@ -1401,6 +1401,379 @@
       "acceptance_delta_pp": 0,
       "limitations": "C50/R9 signed runtime, G6A 2, PR46 12, Scheduler SQL 6, independent IV, real publication and HUMAN authority/PG/COMMIT, W8 and canonical promotion HOLD; new full ZIP NOT_RUN.",
       "rollback": "Normal revert isolated candidate source commit and governance pointer."
+    },
+    "canonical_ancestry_reconciliation_20261129": {
+      "date": "2026-11-29",
+      "classification": "ACTUAL_NON_FORCE_CANDIDATE_ANCESTRY_MERGE_NO_PAYLOAD_CHANGE",
+      "parent": "b0c0c31b56e24fea922e628e9cc7f907b74a8c14",
+      "merge_parent": "f206374dd2cf463a4cea87aea9158f1647362a31",
+      "candidate": "db46bd4858b255bcf7e7e17aef4fae337bd91758",
+      "previous_merge_base": "9acf778bc71568cdb20ea4298ce86ac539afe07d",
+      "current_merge_base": "f206374dd2cf463a4cea87aea9158f1647362a31",
+      "root_tree": "64f34eebf8eb14ad373f19639997abf1d2956213",
+      "product_tree": "048053b4da1a834c41cce88e993b9c3da6875c0d",
+      "manifest": "7ac201a10351c991a9de1c2d3bbeff797d833005",
+      "governance_parent": "d9deb09fda6b71b9094c7e58f8b329109cf9f854",
+      "three_way": {
+        "base_files": 1895,
+        "candidate_files": 1953,
+        "canonical_files": 1899,
+        "local_only": 70,
+        "same_change": 4,
+        "diverged": 4,
+        "incoming_only": 0,
+        "case_collisions": 0,
+        "canonical_deletions": 0,
+        "candidate_deletions": 0,
+        "canonical_mode_mismatches": 0,
+        "manual_review": 23,
+        "canonical_delta": {
+          "identical": 4,
+          "additive_source_and_tests": 3,
+          "manifest_retains_all_metadata_and_entries": 1
+        },
+        "method": "Complete Git trees in connector; equivalent three-way classifier; repository Python script NOT_RUN due local DNS and no full local inventories. Ancestry only, no product tree mutation."
+      },
+      "ancestry": {
+        "previous": {
+          "ahead": 27,
+          "behind": 1,
+          "status": "diverged"
+        },
+        "current": {
+          "ahead": 28,
+          "behind": 0,
+          "status": "ahead"
+        }
+      },
+      "pr56": {
+        "base": "f206374dd2cf463a4cea87aea9158f1647362a31",
+        "head": "db46bd4858b255bcf7e7e17aef4fae337bd91758",
+        "draft": true,
+        "mergeable": "UNKNOWN",
+        "canonical_transfer": "HOLD"
+      },
+      "source_counts": {
+        "canonical": 579,
+        "candidate": 593,
+        "same": 562,
+        "candidate_only": 14,
+        "modified": 17,
+        "total_differences": 31,
+        "delta": 0,
+        "removed": 0
+      },
+      "preserved_candidate_files": 1953,
+      "preserved_product_payloads": 593,
+      "new_product_code": 0,
+      "new_tests": 0,
+      "groups": [
+        {
+          "id": "01",
+          "name": "D0 paired read",
+          "owner": "MI02/04",
+          "gate": "Exact D0 consumer dependency and affected regression review; no actual authority",
+          "files": [
+            {
+              "path": "product/ai-company-os-backend/app/core/development_review/admission_sample.py",
+              "canonical_blob": "a697188c51173e23d645fac95abf99c282f939b3",
+              "candidate_blob": "a530d415f5fb1f7e7eff79c1aa1bda3c36057859",
+              "bytes": 8672,
+              "mode": "100644"
+            },
+            {
+              "path": "product/ai-company-os-backend/app/core/development_review/paired_read_guard.py",
+              "canonical_blob": null,
+              "candidate_blob": "63659a7648bafe633cb3f80300f776bf3c842cf9",
+              "bytes": 2897,
+              "mode": "100644"
+            },
+            {
+              "path": "product/ai-company-os-backend/app/core/development_review/task_budget_snapshot.py",
+              "canonical_blob": "18b40307d069622be114b77de272aaa4adaa0f85",
+              "candidate_blob": "086584de235756f24aebea16657fa51793fc06e2",
+              "bytes": 4515,
+              "mode": "100644"
+            }
+          ]
+        },
+        {
+          "id": "02",
+          "name": "RESEARCH historical result",
+          "owner": "MI02/04",
+          "gate": "Historical read-only chain; exact source/consumer proof before promotion",
+          "files": [
+            {
+              "path": "product/ai-company-os-backend/app/core/development_review/research_slice.py",
+              "canonical_blob": "720044a4e4954820b8d298f73b6b75f2189b4f94",
+              "candidate_blob": "51f48cbfc0ae1b776927d7733dcbf3a3b0506fc7",
+              "bytes": 12525,
+              "mode": "100644"
+            },
+            {
+              "path": "product/ai-company-os-backend/tests/test_canonical_research_0224.py",
+              "canonical_blob": "ff879639270a6015ff62ccc2744c585a21f43c4b",
+              "candidate_blob": "abb77d69cd01f078201a837cd4cf37c86063adaa",
+              "bytes": 12222,
+              "mode": "100644"
+            }
+          ]
+        },
+        {
+          "id": "03",
+          "name": "IAM / ORG / T1 strict route",
+          "owner": "MI03/04",
+          "gate": "C50 signed closure, G6A 2 and PR46 12; real PG/authority separate",
+          "files": [
+            {
+              "path": "product/ai-company-os-backend/app/core/iam_session.py",
+              "canonical_blob": "864fe30c72ebcc6783575c62f98748fb2d9cfff6",
+              "candidate_blob": "f3c37428acd475e09c228bce47d534d6584cd944",
+              "bytes": 15424,
+              "mode": "100644"
+            },
+            {
+              "path": "product/ai-company-os-backend/app/core/transaction/core_org_session_review.py",
+              "canonical_blob": null,
+              "candidate_blob": "83f8b81925025fe1dc8fdf5128455862be7bd2c2",
+              "bytes": 6746,
+              "mode": "100644"
+            },
+            {
+              "path": "product/ai-company-os-backend/app/core/transaction/identity_fence_review.py",
+              "canonical_blob": null,
+              "candidate_blob": "7dcf5ce03df531f369b1705b8aacfe9c1d61385d",
+              "bytes": 8738,
+              "mode": "100644"
+            },
+            {
+              "path": "product/ai-company-os-backend/app/core/transaction/intent_authority.py",
+              "canonical_blob": "fa47acd32adb309896f762ec50e47bf26641adbb",
+              "candidate_blob": "d492c6d3ea99214e28c0fa4e772139169bd39a17",
+              "bytes": 10066,
+              "mode": "100644"
+            },
+            {
+              "path": "product/ai-company-os-backend/app/core/transaction/org_membership_review.py",
+              "canonical_blob": null,
+              "candidate_blob": "14787a8c7e73e68f25d3ccc91b414e2c1b0d12ee",
+              "bytes": 9219,
+              "mode": "100644"
+            },
+            {
+              "path": "product/ai-company-os-backend/app/core/transaction/port.py",
+              "canonical_blob": "7f2e93273d3e9543fb7c1676703632c39876db47",
+              "candidate_blob": "fe7e471405f49fd3e118b44df72e472e7ef02315",
+              "bytes": 4924,
+              "mode": "100644"
+            },
+            {
+              "path": "product/ai-company-os-backend/tests/test_authority_wrapper_0213.py",
+              "canonical_blob": "f921dbe2abc114cb2b7ff2eb384468a5779eee5b",
+              "candidate_blob": "f2176332ebdef0c0b0597977582bab5c5b34c59d",
+              "bytes": 8792,
+              "mode": "100644"
+            },
+            {
+              "path": "product/ai-company-os-backend/tests/test_core_org_session_sqlite_d5g7.py",
+              "canonical_blob": null,
+              "candidate_blob": "ed8963a87d69d62ae8a827a2d5c681c6cd1eb463",
+              "bytes": 13538,
+              "mode": "100644"
+            },
+            {
+              "path": "product/ai-company-os-backend/tests/test_iam_authority_d5g2.py",
+              "canonical_blob": null,
+              "candidate_blob": "16bfc7013ae77cdcf437227b9fb6ac8a9a69d08c",
+              "bytes": 11216,
+              "mode": "100644"
+            },
+            {
+              "path": "product/ai-company-os-backend/tests/test_iam_identity_d5g4.py",
+              "canonical_blob": null,
+              "candidate_blob": "8c6f69cf0a489b7bef9a26f7f67b73307c738f6f",
+              "bytes": 7172,
+              "mode": "100644"
+            },
+            {
+              "path": "product/ai-company-os-backend/tests/test_iam_org_d5g5.py",
+              "canonical_blob": null,
+              "candidate_blob": "23dda21091b82f0da61753b266e765d5c0d3c96f",
+              "bytes": 6390,
+              "mode": "100644"
+            },
+            {
+              "path": "product/ai-company-os-backend/tests/test_postgres_strict_expiry_d5c_r6.py",
+              "canonical_blob": null,
+              "candidate_blob": "cde0ed2b841c6b48500a464979096aad55a635b1",
+              "bytes": 6387,
+              "mode": "100644"
+            }
+          ]
+        },
+        {
+          "id": "04",
+          "name": "WorkItem readback",
+          "owner": "MI02/04",
+          "gate": "Rev20 15/15 D0 proof; physical A1 and canonical scope review",
+          "files": [
+            {
+              "path": "product/ai-company-os-backend/app/core/transaction/readback_review.py",
+              "canonical_blob": "5fc916112129a15cddc16b41bdebee7f0417c7ea",
+              "candidate_blob": "19b9b55ae54871bd8cac5f0be9cbb2c6cee0bbc7",
+              "bytes": 12431,
+              "mode": "100644"
+            },
+            {
+              "path": "product/ai-company-os-backend/tests/test_workitem_readback_mvp03.py",
+              "canonical_blob": "5d64b54f65b04a1d40fd03791b524c2efe2fa4c5",
+              "candidate_blob": "46882cda26a9ee14c273888a81bfd4d8f3eb764c",
+              "bytes": 15952,
+              "mode": "100644"
+            }
+          ]
+        },
+        {
+          "id": "05",
+          "name": "Runtime / Model / Memory",
+          "owner": "MI07/08",
+          "gate": "Exact existing recovered-source dependencies and affected consumers",
+          "files": [
+            {
+              "path": "product/ai-company-os-backend/app/engines/model_gateway/runtime_model_review.py",
+              "canonical_blob": "6e25b4d3429f821bb1b55e0bc2bdcf7dc98a5bf1",
+              "candidate_blob": "bd8df4e1ed65f83ca2b34ea01fca825cc14932af",
+              "bytes": 3836,
+              "mode": "100644"
+            },
+            {
+              "path": "product/ai-company-os-backend/app/engines/model_gateway/sample_adapter.py",
+              "canonical_blob": "86ddb2771c881dd3da6bc2b5845bf98f3577c713",
+              "candidate_blob": "39b7b65eb55cb29530120d477a334543e0ba3dfe",
+              "bytes": 8796,
+              "mode": "100644"
+            },
+            {
+              "path": "product/ai-company-os-backend/tests/test_recovered_sample_consumer.py",
+              "canonical_blob": null,
+              "candidate_blob": "e5ab929cf0c4281bd51ef6f131b04831d80ef205",
+              "bytes": 6971,
+              "mode": "100644"
+            },
+            {
+              "path": "product/ai-company-os-backend/tests/test_runtime_recovered_memory_link.py",
+              "canonical_blob": null,
+              "candidate_blob": "449fc4eb642016162a8fc0fcdcc414b3cc1d8661",
+              "bytes": 5444,
+              "mode": "100644"
+            }
+          ]
+        },
+        {
+          "id": "06",
+          "name": "CEO RESEARCH UI",
+          "owner": "MI05/06",
+          "gate": "Read-only D0 UI source proof, no actual submit; scoped build/consumer review",
+          "files": [
+            {
+              "path": "product/ai-company-os-frontend/features/ceo-dashboard/Dashboard.tsx",
+              "canonical_blob": "3cf52a0fa79cdae441c5124d537f20b051d01f28",
+              "candidate_blob": "c2d4e7a2d2598f92dbd536177bdcf47a144426bb",
+              "bytes": 12532,
+              "mode": "100644"
+            },
+            {
+              "path": "product/ai-company-os-frontend/features/ceo-dashboard/ResearchRequestPanel.tsx",
+              "canonical_blob": null,
+              "candidate_blob": "660a756e345023151117cdd8f69382052dad2bc6",
+              "bytes": 4147,
+              "mode": "100644"
+            }
+          ]
+        },
+        {
+          "id": "07",
+          "name": "Finance UI",
+          "owner": "MI05/06",
+          "gate": "Existing reported loopback proof, no real budget; independent backend lock readback and promotion scope",
+          "files": [
+            {
+              "path": "product/ai-company-os-frontend/features/finance/FinanceStudio.tsx",
+              "canonical_blob": "2cb581420c2c06be4bf7161b41b682974466fa7f",
+              "candidate_blob": "f80bd6cbbd1a8adb55da482b793be493fe28c0a3",
+              "bytes": 3028,
+              "mode": "100644"
+            }
+          ]
+        },
+        {
+          "id": "08",
+          "name": "Projection MIME / deadline",
+          "owner": "MI05/06",
+          "gate": "Rev19 15/15 local proof; wallclock source and full affected consumer review",
+          "files": [
+            {
+              "path": "product/ai-company-os-frontend/features/data/projectionRead.ts",
+              "canonical_blob": "58e1085b1804c8b83f17f0e8c836feee84706164",
+              "candidate_blob": "27630c21d6d5985663f9eca935639b02d6d4dbe2",
+              "bytes": 4224,
+              "mode": "100644"
+            },
+            {
+              "path": "product/ai-company-os-frontend/features/mvp/readBoundedD0Json.ts",
+              "canonical_blob": "4b740d7a012d6daa17a8e1b2fc168ab0c26ce54c",
+              "candidate_blob": "31610d326ea0b9c9c02308a7250cc443ebb668da",
+              "bytes": 2581,
+              "mode": "100644"
+            },
+            {
+              "path": "product/ai-company-os-frontend/tests/d0-proxy-wallclock.test.cjs",
+              "canonical_blob": null,
+              "candidate_blob": "bc714ec16a144cba403c214bd1497525e5114821",
+              "bytes": 2510,
+              "mode": "100644"
+            },
+            {
+              "path": "product/ai-company-os-frontend/tests/projection-read.test.cjs",
+              "canonical_blob": "226e0e9721677235184547b8d79e91b2e6c541fb",
+              "candidate_blob": "70e8858965467a26d809430e2f0be1d178a8c6cd",
+              "bytes": 4998,
+              "mode": "100644"
+            }
+          ]
+        },
+        {
+          "id": "09",
+          "name": "Frontend lock",
+          "owner": "MI01/05",
+          "gate": "Dependency/security/licence review, no install or CI authorization",
+          "files": [
+            {
+              "path": "product/ai-company-os-frontend/package-lock.json",
+              "canonical_blob": null,
+              "candidate_blob": "4cd33f437df85d7e74c7946a0999f76adf2e31fe",
+              "bytes": 33618,
+              "mode": "100644"
+            }
+          ]
+        }
+      ],
+      "architecture": {
+        "master": "v11.6.135-rc1",
+        "sha256": "01e2258cb71a97f60a7a48aaef8a3282c905c32443cf3bd5d61a78ee5b93d0f9",
+        "bytes": 12011382,
+        "lines": [
+          "13655-13664",
+          "64044-64066",
+          "106330-106343",
+          "106397-106422",
+          "116785-116816"
+        ],
+        "addendum_blob": "59fcaeea32aa96f9b0978457e606debdc6fcbeab",
+        "normative_change": false
+      },
+      "limitations": "No source promotion to product-dev; 0.6 prohibits direct write. Full new ZIP and original local preflight script NOT_RUN; same candidate root tree and earlier pins retained. PR56 still draft; signed dependencies, independent gates and full architecture reconciliation open.",
+      "rollback": "Ancestry merge has identical first-parent tree; no product payload to revert. Retain prior SHA and history, no reset/force. Any later source promotion uses normal revert."
     }
   },
   "detail_rows": [
@@ -1410,8 +1783,8 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Rev18 tam ZIP kanıtı önceki SHA için; Rev20 adayında 591 aynı blob/mode/manifest pini + 2 yeniden ham SHA-256; 593/593 manifest yol/boyut; yeni tam ZIP NOT_RUN.",
-      "missing": "Tam sonraki Design Master ekleri uzlaştırması ve yeni tam ZIP ayrı doğrulama açık.",
+      "ready": "Rev21 adayında ortak geçmiş birleştirildi: f206374d artık merge-base, behind 0; kök tree ve 593 payload Rev20 ile birebir. 562 aynı blob, 14 yalnız adayda, 17 farklı; 31 fark dokuz aktarım grubuna eşlendi. Rev18 tam ZIP ve sonraki exact pin kanıtları korunuyor; yeni ZIP NOT_RUN.",
+      "missing": "Tam sonraki master ekleri ve yeni tam ZIP; yerel özgün preflight script NOT_RUN (DNS).",
       "next": "Tam mimari ek uzlaştırması; onaylı imzalı ortam.",
       "as_of": "2026-11-29",
       "evidence_refs": [
@@ -1425,10 +1798,11 @@
         "pr56_current_raw_and_workitem_carryforward_20261129",
         "full_exact_archive_integrity_20261129",
         "projection_mime_integration_20261129",
-        "workitem_content_readback_integration_20261129"
+        "workitem_content_readback_integration_20261129",
+        "canonical_ancestry_reconciliation_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "D0 WorkItem yayın content digest ortak readback doğrulaması: 1 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 14/15 → 15/15 seçili yerel PASS; yeni hedefli 1/2 → 2/2. Tam plan/kabul kriteri kapanışı yok.",
+      "delta": "Ortak ürün geçmişi gerçek iki ebeveynli non-force merge ile adayda birleştirildi: behind 1 → 0, dört Git içerik çakışması manuel uzlaştırıldı, 593/593 ürün payload ve 1953/1953 aday dosyası aynen korundu. 31 ürün farkı değişmedi; yeni ürün kodu/test/kanonik aktarım/kabul yok.",
       "plan_checklist": {
         "done": 3,
         "total": 4,
@@ -1529,9 +1903,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "DEVAM",
-      "ready": "579 ortak, 593 aday; 562 aynı blob, 14 yalnız adayda, 17 farklı. Rev18 tam ZIP kanıtı önceki SHA için; Rev20 adayında 591 aynı blob/mode/manifest pini + 2 yeniden ham SHA-256; 593/593 manifest yol/boyut; yeni tam ZIP NOT_RUN.",
-      "missing": "31 kaynak farkı; Authority son hunk, signed testler, PR56 taslak.",
-      "next": "C50/R9 ve zorunlu akış; kontrollü uzlaştırma.",
+      "ready": "Rev21 adayında ortak geçmiş birleştirildi: f206374d artık merge-base, behind 0; kök tree ve 593 payload Rev20 ile birebir. 562 aynı blob, 14 yalnız adayda, 17 farklı; 31 fark dokuz aktarım grubuna eşlendi. Rev18 tam ZIP ve sonraki exact pin kanıtları korunuyor; yeni ZIP NOT_RUN.",
+      "missing": "31 içerik farkı; PR56 taslak, mergeability UNKNOWN; Authority son hunk ve signed testler.",
+      "next": "Mevcut PR56 için dokuz kaynak grubunun exact aktarım kapılarını kapat; C50/R9, signed Authority/Scheduler; yeni aday farkı üretme. Doğrudan product-dev yazma yok.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "review",
@@ -1548,10 +1922,11 @@
         "pr56_current_raw_and_workitem_carryforward_20261129",
         "full_exact_archive_integrity_20261129",
         "projection_mime_integration_20261129",
-        "workitem_content_readback_integration_20261129"
+        "workitem_content_readback_integration_20261129",
+        "canonical_ancestry_reconciliation_20261129"
       ],
       "previous_status": "DEVAM",
-      "delta": "D0 WorkItem yayın content digest ortak readback doğrulaması: 1 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 14/15 → 15/15 seçili yerel PASS; yeni hedefli 1/2 → 2/2. Tam plan/kabul kriteri kapanışı yok.",
+      "delta": "Ortak ürün geçmişi gerçek iki ebeveynli non-force merge ile adayda birleştirildi: behind 1 → 0, dört Git içerik çakışması manuel uzlaştırıldı, 593/593 ürün payload ve 1953/1953 aday dosyası aynen korundu. 31 ürün farkı değişmedi; yeni ürün kodu/test/kanonik aktarım/kabul yok.",
       "plan_checklist": {
         "done": 4,
         "total": 6,
@@ -3055,8 +3430,8 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Rev18 tam ZIP kanıtı önceki SHA için; Rev20 adayında 591 aynı blob/mode/manifest pini + 2 yeniden ham SHA-256; 593/593 manifest yol/boyut; yeni tam ZIP NOT_RUN. Yeni WorkItem 15/15 yerel PASS (13 özgün + 2 hedefli), 20/20 exact bağımlı kaynak; önceki projection 15/15, Authority 28/30, Scheduler 19/19 ayrı kanıtlar.",
-      "missing": "G6A 2, PR46 12, Scheduler SQL 6 NOT_RUN; C50/R9 ve IV HOLD. Tam W8/Chromium NOT_RUN.",
+      "ready": "Rev18 tam ZIP kanıtı önceki SHA için; Rev20 adayında 591 aynı blob/mode/manifest pini + 2 yeniden ham SHA-256; 593/593 manifest yol/boyut; yeni tam ZIP NOT_RUN. Yeni WorkItem 15/15 yerel PASS (13 özgün + 2 hedefli), 20/20 exact bağımlı kaynak; önceki projection 15/15, Authority 28/30, Scheduler 19/19 ayrı kanıtlar. Rev21 kök/product tree ve manifest Rev20 ile aynıdır; yeni koşum yok.",
+      "missing": "G6A 2, PR46 12, Scheduler SQL 6 NOT_RUN; C50/R9 ve IV HOLD. Tam W8/Chromium NOT_RUN. Yerel özgün preflight ve yeni tam ZIP NOT_RUN.",
       "next": "Onaylı exact signed ortam ve etkilenen özgün testler.",
       "as_of": "2026-11-29",
       "evidence_refs": [
@@ -3074,10 +3449,11 @@
         "pr56_current_raw_and_workitem_carryforward_20261129",
         "full_exact_archive_integrity_20261129",
         "projection_mime_integration_20261129",
-        "workitem_content_readback_integration_20261129"
+        "workitem_content_readback_integration_20261129",
+        "canonical_ancestry_reconciliation_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "D0 WorkItem yayın content digest ortak readback doğrulaması: 1 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 14/15 → 15/15 seçili yerel PASS; yeni hedefli 1/2 → 2/2. Tam plan/kabul kriteri kapanışı yok.",
+      "delta": "Ortak ürün geçmişi gerçek iki ebeveynli non-force merge ile adayda birleştirildi: behind 1 → 0, dört Git içerik çakışması manuel uzlaştırıldı, 593/593 ürün payload ve 1953/1953 aday dosyası aynen korundu. 31 ürün farkı değişmedi; yeni ürün kodu/test/kanonik aktarım/kabul yok.",
       "plan_checklist": {
         "done": 3,
         "total": 4,
@@ -3349,18 +3725,19 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Merkezi teknik yazıcı önceki MIME bağlantısını korudu; D0 WorkItem content readback guard ve mevcut test dosyası izole aday b0c0c31b, 15/15 PASS.",
+      "ready": "Merkezi teknik yazıcı, mevcut aday ve ortak ürünün commit geçmişini kayıpsız birleştirdi; tüm önceki ürün kazanımları aynı tree ile korundu.",
       "missing": "Kalan kritik Authority/Scheduler yamaları ve gerçek ürün bağlantıları HOLD.",
-      "next": "Zorunlu closure ve bağımsız uygun ürün bağlantıları.",
+      "next": "Mevcut PR56 için dokuz kaynak grubunun exact aktarım kapılarını kapat; C50/R9, signed Authority/Scheduler; yeni aday farkı üretme. Doğrudan product-dev yazma yok.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
         "protected_preclaim_patch",
         "projection_mime_integration_20261129",
-        "workitem_content_readback_integration_20261129"
+        "workitem_content_readback_integration_20261129",
+        "canonical_ancestry_reconciliation_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "D0 WorkItem yayın content digest ortak readback doğrulaması: 1 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 14/15 → 15/15 seçili yerel PASS; yeni hedefli 1/2 → 2/2. Tam plan/kabul kriteri kapanışı yok.",
+      "delta": "Ortak ürün geçmişi gerçek iki ebeveynli non-force merge ile adayda birleştirildi: behind 1 → 0, dört Git içerik çakışması manuel uzlaştırıldı, 593/593 ürün payload ve 1953/1953 aday dosyası aynen korundu. 31 ürün farkı değişmedi; yeni ürün kodu/test/kanonik aktarım/kabul yok.",
       "plan_checklist": {
         "done": 2,
         "total": 3,
@@ -3759,9 +4136,9 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "31 güncel kaynak farkı (14 yalnız adayda +17 farklı); 1 Core modülü + 1 mevcut test izole adaya aktarıldı; 591 korunan ve 2 yeni ham pin. Önceki UI/Finance kazanımları korundu.",
+      "ready": "Rev21 adayında ortak geçmiş birleştirildi: f206374d artık merge-base, behind 0; kök tree ve 593 payload Rev20 ile birebir. 562 aynı blob, 14 yalnız adayda, 17 farklı; 31 fark dokuz aktarım grubuna eşlendi. Rev18 tam ZIP ve sonraki exact pin kanıtları korunuyor; yeni ZIP NOT_RUN.",
       "missing": "C50 pin 0/2 and install 0/1; runtime/licence/independent disposition; G6A 2, PR46 12, Scheduler SQL 6; PR56 draft. Finance kanonik transfer ayrı HOLD.",
-      "next": "C50 exact signed runtime/security/license, G6A/PR46/Scheduler SQL; bağımsız uygun ürün bağlantıları.",
+      "next": "Mevcut PR56 için dokuz kaynak grubunun exact aktarım kapılarını kapat; C50/R9, signed Authority/Scheduler; yeni aday farkı üretme. Doğrudan product-dev yazma yok.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -3781,10 +4158,11 @@
         "finance_positive_d0_and_candidate_transfer_20261128",
         "pr56_current_raw_and_workitem_carryforward_20261129",
         "projection_mime_integration_20261129",
-        "workitem_content_readback_integration_20261129"
+        "workitem_content_readback_integration_20261129",
+        "canonical_ancestry_reconciliation_20261129"
       ],
       "previous_status": "AKTİF",
-      "delta": "D0 WorkItem yayın content digest ortak readback doğrulaması: 1 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 14/15 → 15/15 seçili yerel PASS; yeni hedefli 1/2 → 2/2. Tam plan/kabul kriteri kapanışı yok.",
+      "delta": "Ortak ürün geçmişi gerçek iki ebeveynli non-force merge ile adayda birleştirildi: behind 1 → 0, dört Git içerik çakışması manuel uzlaştırıldı, 593/593 ürün payload ve 1953/1953 aday dosyası aynen korundu. 31 ürün farkı değişmedi; yeni ürün kodu/test/kanonik aktarım/kabul yok.",
       "plan_checklist": {
         "done": 2,
         "total": 3,
@@ -3890,9 +4268,9 @@
       ],
       "development_percent": null,
       "status": "DEVAM",
-      "ready": "579 ortak, 593 aday; 562 aynı blob, 14 yalnız adayda, 17 farklı. Rev18 tam ZIP kanıtı önceki SHA için; Rev20 adayında 591 aynı blob/mode/manifest pini + 2 yeniden ham SHA-256; 593/593 manifest yol/boyut; yeni tam ZIP NOT_RUN.",
-      "missing": "31 kaynak farkı ve signed testler; PR56 taslak.",
-      "next": "C50/R9 ve zorunlu akış; kalan kaynakları uzlaştır.",
+      "ready": "Rev21 adayında ortak geçmiş birleştirildi: f206374d artık merge-base, behind 0; kök tree ve 593 payload Rev20 ile birebir. 562 aynı blob, 14 yalnız adayda, 17 farklı; 31 fark dokuz aktarım grubuna eşlendi. Rev18 tam ZIP ve sonraki exact pin kanıtları korunuyor; yeni ZIP NOT_RUN.",
+      "missing": "31 içerik farkı; PR56 taslak ve signed testler.",
+      "next": "Mevcut PR56 için dokuz kaynak grubunun exact aktarım kapılarını kapat; C50/R9, signed Authority/Scheduler; yeni aday farkı üretme. Doğrudan product-dev yazma yok.",
       "as_of": "2026-11-29",
       "evidence_refs": [
         "plan",
@@ -3909,7 +4287,8 @@
         "pr56_current_raw_and_workitem_carryforward_20261129",
         "full_exact_archive_integrity_20261129",
         "projection_mime_integration_20261129",
-        "workitem_content_readback_integration_20261129"
+        "workitem_content_readback_integration_20261129",
+        "canonical_ancestry_reconciliation_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -3932,7 +4311,7 @@
         "percent": 66.7
       },
       "delta_pp": 0,
-      "delta": "D0 WorkItem yayın content digest ortak readback doğrulaması: 1 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 14/15 → 15/15 seçili yerel PASS; yeni hedefli 1/2 → 2/2. Tam plan/kabul kriteri kapanışı yok."
+      "delta": "Ortak ürün geçmişi gerçek iki ebeveynli non-force merge ile adayda birleştirildi: behind 1 → 0, dört Git içerik çakışması manuel uzlaştırıldı, 593/593 ürün payload ve 1953/1953 aday dosyası aynen korundu. 31 ürün farkı değişmedi; yeni ürün kodu/test/kanonik aktarım/kabul yok."
     },
     {
       "operational_number": 2,
@@ -4463,8 +4842,8 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "Rev18 tam ZIP kanıtı önceki SHA için; Rev20 adayında 591 aynı blob/mode/manifest pini + 2 yeniden ham SHA-256; 593/593 manifest yol/boyut; yeni tam ZIP NOT_RUN. Yeni WorkItem 15/15 yerel PASS (13 özgün + 2 hedefli), 20/20 exact bağımlı kaynak; önceki projection 15/15, Authority 28/30, Scheduler 19/19 ayrı kanıtlar.",
-      "missing": "C50 0/2 pin ve 0/1 kurulum; G6A 0/2, PR46 0/12, Scheduler SQL 0/6, R9 0/9; W8/IV ve PR56 HOLD. Tam W8/Chromium NOT_RUN.",
+      "ready": "Rev18 tam ZIP kanıtı önceki SHA için; Rev20 adayında 591 aynı blob/mode/manifest pini + 2 yeniden ham SHA-256; 593/593 manifest yol/boyut; yeni tam ZIP NOT_RUN. Yeni WorkItem 15/15 yerel PASS (13 özgün + 2 hedefli), 20/20 exact bağımlı kaynak; önceki projection 15/15, Authority 28/30, Scheduler 19/19 ayrı kanıtlar. Rev21 kök/product tree ve manifest Rev20 ile aynıdır, 593/593 yol/boyut; new test NOT_RUN.",
+      "missing": "C50 0/2 pin ve 0/1 kurulum; G6A 0/2, PR46 0/12, Scheduler SQL 0/6, R9 0/9; W8/IV ve PR56 HOLD. Tam W8/Chromium NOT_RUN. Yerel özgün preflight ve yeni tam ZIP NOT_RUN.",
       "next": "Onaylı imzalı ortam ve zorunlu özgün etkilenen testler.",
       "as_of": "2026-11-29",
       "evidence_refs": [
@@ -4487,7 +4866,8 @@
         "pr56_current_raw_and_workitem_carryforward_20261129",
         "full_exact_archive_integrity_20261129",
         "projection_mime_integration_20261129",
-        "workitem_content_readback_integration_20261129"
+        "workitem_content_readback_integration_20261129",
+        "canonical_ancestry_reconciliation_20261129"
       ],
       "closed": false,
       "plan_checklist": {
@@ -4547,7 +4927,7 @@
         "percent": 20.9
       },
       "delta_pp": 0,
-      "delta": "D0 WorkItem yayın content digest ortak readback doğrulaması: 1 ürün modülü + 1 mevcut test dosyası izole adaya aktarıldı. 14/15 → 15/15 seçili yerel PASS; yeni hedefli 1/2 → 2/2. Tam plan/kabul kriteri kapanışı yok."
+      "delta": "Ortak ürün geçmişi gerçek iki ebeveynli non-force merge ile adayda birleştirildi: behind 1 → 0, dört Git içerik çakışması manuel uzlaştırıldı, 593/593 ürün payload ve 1953/1953 aday dosyası aynen korundu. 31 ürün farkı değişmedi; yeni ürün kodu/test/kanonik aktarım/kabul yok."
     }
   ],
   "maintenance": {
@@ -4943,6 +5323,26 @@
       "evidence_ref": "workitem_content_readback_integration_20261129",
       "closed_criteria": [],
       "acceptance_delta_pp": 0
+    },
+    {
+      "revision": 21,
+      "date": "2026-11-29",
+      "candidate": "db46bd4858b255bcf7e7e17aef4fae337bd91758",
+      "changed_sections": [
+        1,
+        3,
+        28,
+        32,
+        39
+      ],
+      "changed_operational": [
+        1,
+        12
+      ],
+      "reason": "Ortak ürün geçmişi gerçek iki ebeveynli non-force merge ile adayda birleştirildi: behind 1 → 0, dört Git içerik çakışması manuel uzlaştırıldı, 593/593 ürün payload ve 1953/1953 aday dosyası aynen korundu. 31 ürün farkı değişmedi; yeni ürün kodu/test/kanonik aktarım/kabul yok.",
+      "evidence_ref": "canonical_ancestry_reconciliation_20261129",
+      "closed_criteria": [],
+      "acceptance_delta_pp": 0
     }
   ],
   "active_subtask_progress": {
@@ -5183,19 +5583,20 @@
       "current": 593,
       "total": 593,
       "reused_exact_blob_manifest_pins": 591,
-      "new_raw_sha256": 2,
+      "new_raw_sha256": 0,
       "new_full_archive": "NOT_RUN",
-      "evidence_ref": "workitem_content_readback_integration_20261129"
+      "evidence_ref": "canonical_ancestry_reconciliation_20261129",
+      "unchanged_from_rev20": 593
     },
     "current_readback": {
       "canonical": "f206374dd2cf463a4cea87aea9158f1647362a31",
-      "candidate": "b0c0c31b56e24fea922e628e9cc7f907b74a8c14",
+      "candidate": "db46bd4858b255bcf7e7e17aef4fae337bd91758",
       "canonical_entries": 579,
       "candidate_entries": 593,
       "exact_same": 562,
       "missing": 14,
       "changed": 17,
-      "evidence_ref": "workitem_content_readback_integration_20261129"
+      "evidence_ref": "canonical_ancestry_reconciliation_20261129"
     },
     "workitem_content_readback": {
       "source_transfer": {
@@ -5223,6 +5624,19 @@
       },
       "canonical_transfer": "HOLD",
       "evidence_ref": "workitem_content_readback_integration_20261129"
+    },
+    "canonical_ancestry": {
+      "previous_behind": 1,
+      "current_behind": 0,
+      "previous_ahead": 27,
+      "current_ahead": 28,
+      "divergent_paths_reviewed": 4,
+      "divergent_paths_total": 4,
+      "source_differences_before": 31,
+      "source_differences_after": 31,
+      "source_groups": 9,
+      "canonical_transfer": "HOLD",
+      "evidence_ref": "canonical_ancestry_reconciliation_20261129"
     }
   }
 }
