@@ -1727,5 +1727,229 @@
     "acceptance_delta_pp": 0,
     "rollback": "Normal revert of isolated source+manifest+record commit; previous source and evidence retained.",
     "next": "Existing C50/R9 signed closure, G6A 2/PR46 12/Scheduler SQL 6 remain HOLD; full UI build and Chromium separate."
+  },
+  "research_first_workitem_content_20261129": {
+    "status": "ISOLATED_D0_WORKITEM_CONTENT_BINDING_INTEGRATED_15_PASS",
+    "parent": "05e0c345bb2dbe7f287ce3cfeca8667feb62f4f0",
+    "canonical": "f206374dd2cf463a4cea87aea9158f1647362a31",
+    "governance": "1df1d739f33fc96a541339a3a0f2b2f69f0d2dc4",
+    "previous_manifest": "d7c0caad04877f59d30e644670ea24a6eafe5f72",
+    "owner": "H01 central technical writer / MI02-04 / existing A1",
+    "architecture": {
+      "master": "v11.6.135-rc1",
+      "sha256": "01e2258cb71a97f60a7a48aaef8a3282c905c32443cf3bd5d61a78ee5b93d0f9",
+      "bytes": 12011382,
+      "lines": 119818,
+      "read_ranges": [
+        "13655-13664",
+        "106330-106343",
+        "106397-106422",
+        "116785-116816"
+      ],
+      "mapping_addendum": "f314a07da8ccb97f23f1f74ce34149bd70319e0c",
+      "normative_change": false
+    },
+    "finding": "Base six-role readback accepted a mutually consistent wrong WorkType content digest on a publication-bound draft. A1 authority readback already rejected this; reconcile the existing shared seam.",
+    "change": "Check expected.worktype_digest against draft.worktype_content_digest if provided before role equality; reuse WORKITEM_PUBLICATION_DIGEST_MISMATCH_HOLD. Exact publication positive and six single-role drift checks; legacy unbound D0 path unchanged. No actual publish, identity, permission, idempotency, DB/receipt or request_id; extended authority check still verifies provenance.",
+    "changes": [
+      {
+        "path": "ai-company-os-backend/app/core/transaction/readback_review.py",
+        "previous_blob": "5fc916112129a15cddc16b41bdebee7f0417c7ea",
+        "blob": "19b9b55ae54871bd8cac5f0be9cbb2c6cee0bbc7",
+        "bytes": 12431,
+        "sha256": "cda31f6483966f7e92ef0d306937cfb1c8e99e1054893bf7cd824e2e35bb6268"
+      },
+      {
+        "path": "ai-company-os-backend/tests/test_workitem_readback_mvp03.py",
+        "previous_blob": "5d64b54f65b04a1d40fd03791b524c2efe2fa4c5",
+        "blob": "46882cda26a9ee14c273888a81bfd4d8f3eb764c",
+        "bytes": 15952,
+        "sha256": "87ece6d4e3d11a780b61a5f90c24842d2b868cccc019723b58159d1300ad7e8a"
+      }
+    ],
+    "ownership": {
+      "open_pr_count": 45,
+      "file_lists_checked": 45,
+      "active_pr": 56,
+      "expected_pr_head": "05e0c345bb2dbe7f287ce3cfeca8667feb62f4f0",
+      "overlap": [
+        {
+          "pr": 56,
+          "paths": [
+            "ai-company-os-backend/app/core/transaction/readback_review.py",
+            "ai-company-os-backend/tests/test_workitem_readback_mvp03.py"
+          ]
+        },
+        {
+          "pr": 2,
+          "blob": "bba032b058a8c9406e58fa90091b1894cd795190",
+          "status": "older historical preimage"
+        },
+        {
+          "pr": 3,
+          "blob": "bba032b058a8c9406e58fa90091b1894cd795190",
+          "status": "older historical preimage"
+        }
+      ],
+      "disposition": "retain current preimage, no alternate active owner write seen; uncommitted work invisible; no PR merge"
+    },
+    "test": {
+      "environment": "Python 3.13.5 -S -B stdlib; exact files restored, no stubs, install, DB, crypto import or network",
+      "command": "python -S -B -m unittest discover -s tests -p test_workitem_readback_mvp03.py -v",
+      "closure": {
+        "verified": 20,
+        "total": 20,
+        "pins": [
+          {
+            "path": "product/ai-company-os-backend/app/core/agent_runtime/lifecycle.py",
+            "blob": "4c4ecbba9b2b1ec56dd8f73378b56b50f6578b49",
+            "bytes": 7251,
+            "sha256": "28a9576d9d2be18ec70293dc4b1d1a67f678ebc8026bd9af52b8656b679ef90d"
+          },
+          {
+            "path": "product/ai-company-os-backend/app/core/transaction/review.py",
+            "blob": "18ee9a28365d876ba53076be0abed888e93e38db",
+            "bytes": 7708,
+            "sha256": "8d8827f2ce5feee65fff22c4912f8e95fb2ab01eb5262e09209bfb8615a0cb8d"
+          },
+          {
+            "path": "product/ai-company-os-backend/app/core/transaction/readback_review.py",
+            "blob": "5fc916112129a15cddc16b41bdebee7f0417c7ea",
+            "bytes": 12079,
+            "sha256": "aac634152528460c6ec0b993a937236b8a58a586af45f871af71b03f72ec7c61"
+          },
+          {
+            "path": "product/ai-company-os-backend/app/engines/budget_engine/reservation_review.py",
+            "blob": "b1d7ee6a08604b7726e1b0ec98d00723e7d75961",
+            "bytes": 2965,
+            "sha256": "92a7ea399f2b18b463397911631206e7c09ac775e94f809fe736aa3e5494e1a1"
+          },
+          {
+            "path": "product/ai-company-os-backend/app/__init__.py",
+            "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "path": "product/ai-company-os-backend/app/core/__init__.py",
+            "blob": "9d457472970b7f581687ba142d1bf99ba91c7388",
+            "bytes": 59,
+            "sha256": "967386f3247a32fddf49b7a671cb0355f6dfd384a856d587486f89364c43d920"
+          },
+          {
+            "path": "product/ai-company-os-backend/app/core/agent_runtime/__init__.py",
+            "blob": "5b19819cd7070302e874ecee80170a3921ce8fb0",
+            "bytes": 49,
+            "sha256": "c7026b133d77cf305584108cf30743db8884c2f2f4bc96c1e6a8d1c1ecd8cefe"
+          },
+          {
+            "path": "product/ai-company-os-backend/app/core/transaction/__init__.py",
+            "blob": "5b19819cd7070302e874ecee80170a3921ce8fb0",
+            "bytes": 49,
+            "sha256": "c7026b133d77cf305584108cf30743db8884c2f2f4bc96c1e6a8d1c1ecd8cefe"
+          },
+          {
+            "path": "product/ai-company-os-backend/app/engines/__init__.py",
+            "blob": "30a8f8f99c47f5c7acae166c57006ef927f3ea73",
+            "bytes": 52,
+            "sha256": "c20195c4fd1449df4233719e0a99a2f8fc5c573e1cc2be3ff2c74591f1ef1635"
+          },
+          {
+            "path": "product/ai-company-os-backend/app/engines/budget_engine/__init__.py",
+            "blob": "7c4a1ee842b17dd0a26947a2c43f4c3b46b4ffb2",
+            "bytes": 60,
+            "sha256": "8fe2b04756e71c23a436bcd26e82ddf6259959509153127d903c4b8ab9d22b01"
+          },
+          {
+            "path": "product/ai-company-os-backend/app/core/orchestrator/engine.py",
+            "blob": "f327ab8a69336cd1ba4d61f56035f540c66d700e",
+            "bytes": 3082,
+            "sha256": "354e3b173c50f3c9de55209f33bd6045e53feb48c09808d97e705c0671c91ca3"
+          },
+          {
+            "path": "product/ai-company-os-backend/app/core/orchestrator/__init__.py",
+            "blob": "9c1e71bb5024a99ec60f934c5944584f63217692",
+            "bytes": 259,
+            "sha256": "cd74278df227a78b80471aedc67632239e6ac815406ee01a1e7ab48390c10cb6"
+          },
+          {
+            "path": "product/ai-company-os-backend/app/core/orchestrator/research_command_review.py",
+            "blob": "5e4e1b14dc371b24f992e6e2c436479a211b1f5f",
+            "bytes": 9515,
+            "sha256": "18b00ff61a6d35c24bee6c14a5df6eb69ab11fc5e6b8533225dfa952764c76e8"
+          },
+          {
+            "path": "product/ai-company-os-backend/app/core/task_engine/dag.py",
+            "blob": "6e389fe77252eecb29e4f152760f1dd7ffe07bc1",
+            "bytes": 3542,
+            "sha256": "23e86ebf365d48889a1cf64b4a2a410728164542abfe8fb7dc6ed7765783d051"
+          },
+          {
+            "path": "product/ai-company-os-backend/app/core/task_engine/__init__.py",
+            "blob": "5b19819cd7070302e874ecee80170a3921ce8fb0",
+            "bytes": 49,
+            "sha256": "c7026b133d77cf305584108cf30743db8884c2f2f4bc96c1e6a8d1c1ecd8cefe"
+          },
+          {
+            "path": "product/ai-company-os-backend/app/core/policy/denial.py",
+            "blob": "9768b34e447c08136440c891b1974fae131f3ebd",
+            "bytes": 1335,
+            "sha256": "5f5d63e4a4a37e909b2f09c3e9216387d9cddd2ec2c19eb6ca7a815d1e1bc0d4"
+          },
+          {
+            "path": "product/ai-company-os-backend/app/core/policy/__init__.py",
+            "blob": "5b19819cd7070302e874ecee80170a3921ce8fb0",
+            "bytes": 49,
+            "sha256": "c7026b133d77cf305584108cf30743db8884c2f2f4bc96c1e6a8d1c1ecd8cefe"
+          },
+          {
+            "path": "product/ai-company-os-backend/fixtures/core.preview.json",
+            "blob": "1e36d523d5fb326b1bc9a4acc5197ef6b29a5dc7",
+            "bytes": 8418,
+            "sha256": "3f06282142ca685f21cce6a83ebb6341fe3b8c470027b912662c6d879f15256b"
+          },
+          {
+            "path": "product/ai-company-os-backend/fixtures/research.worktype.publication_candidate.json",
+            "blob": "f443a28be483118d4e54d8494a122126e551198d",
+            "bytes": 4107,
+            "sha256": "4c5f0b8ab9efa7e0525f1b5e3d2da1072fab8e6f219df2fe4f565605dfd2ce4e"
+          },
+          {
+            "path": "product/ai-company-os-backend/tests/test_workitem_readback_mvp03.py",
+            "blob": "5d64b54f65b04a1d40fd03791b524c2efe2fa4c5",
+            "bytes": 13881,
+            "sha256": "60c50de7f59a75cd35bee6d7465ebb01f12180a5762cab84ec9b2bc252134310"
+          }
+        ]
+      },
+      "before": {
+        "path": "tests/evidence/H01_RESEARCH_FIRST_WORKITEM_CONTENT_20261129_BEFORE.log",
+        "blob": "dea698da59a29401689b9725042fc5874a62ff15",
+        "sha256": "14757e8e1b957c3a29193a093b0d0d152e12cbd8090327a2669d77f23c2272f0",
+        "methods": 15,
+        "pass": 14,
+        "fail": 1,
+        "exit": 1
+      },
+      "after": {
+        "path": "tests/evidence/H01_RESEARCH_FIRST_WORKITEM_CONTENT_20261129_AFTER.log",
+        "blob": "306a856bb0827715d791d81a52dd96438b8ac662",
+        "sha256": "ad610097ba9876a2cc83658826cf58e29562144cfa42a9020c84c78d60559f1a",
+        "methods": 15,
+        "pass": 15,
+        "fail": 0,
+        "exit": 0,
+        "original": 13,
+        "new": 2
+      },
+      "limits": "Only affected WorkItem suite. inspect_admission body unchanged; prior AGENT evidence retained without rerun. Full W8, signed flows, PG and independent acceptance NOT_RUN/HOLD."
+    },
+    "api_changes": [],
+    "db_changes": [],
+    "event_changes": [],
+    "dependency_changes": [],
+    "acceptance_delta_pp": 0,
+    "rollback": "Normal revert this isolated source/manifest/evidence commit; preserve immutable publication package and prior refs.",
+    "next": "C50/R9 owner/security/licence exact environment; G6A 2, PR46 12, Scheduler SQL 6 then permitted source transfer; independent Project/WorkType authority and same-ID real protected readback remain HOLD."
   }
 }

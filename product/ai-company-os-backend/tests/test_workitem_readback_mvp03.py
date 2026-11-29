@@ -216,5 +216,37 @@ class WorkItemReadbackTests(unittest.TestCase):
         self.assertFalse(self.authority_check(pin, rows=self.rows).structural_match)
 
 
+    def test_base_readback_rejects_consistent_wrong_publication_content(self):
+        package = (Path(__file__).resolve().parents[1] /
+                   'fixtures/research.worktype.publication_candidate.json').read_bytes()
+        candidate, self.draft = bind_research_publication_draft(
+            self.binding, package, self.plan, self.draft.scope,
+            project_revision=self.draft.project_revision, workowner_ref=self.draft.workowner_ref)
+        good = replace(self.pin, draft=self.draft, worktype_digest=candidate.content_digest)
+        wrong = replace(good, worktype_digest='f'*64)
+        rows = tuple(replace(r, pin=wrong) for r in self.rows)
+        result = self.check(expected=wrong, observed=wrong, rows=rows)
+        self.assertFalse(result.structural_match)
+        self.assertEqual(result.reason, 'WORKITEM_PUBLICATION_DIGEST_MISMATCH_HOLD')
+
+    def test_base_readback_accepts_exact_publication_as_d0_only(self):
+        package = (Path(__file__).resolve().parents[1] /
+                   'fixtures/research.worktype.publication_candidate.json').read_bytes()
+        candidate, self.draft = bind_research_publication_draft(
+            self.binding, package, self.plan, self.draft.scope,
+            project_revision=self.draft.project_revision, workowner_ref=self.draft.workowner_ref)
+        good = replace(self.pin, draft=self.draft, worktype_digest=candidate.content_digest)
+        rows = tuple(replace(r, pin=good) for r in self.rows)
+        result = self.check(expected=good, observed=good, rows=rows)
+        self.assertTrue(result.structural_match)
+        self.assertEqual(result.reason, 'D0_WORKITEM_READBACK_MATCH_AUTHORITY_UNPROVEN')
+        for role in BASE_ROLES:
+            with self.subTest(role=role):
+                wrong = replace(good, worktype_digest='f'*64)
+                drifted = tuple(replace(r, pin=wrong) if r.role == role else r for r in rows)
+                self.assertEqual(self.check(expected=good, observed=good, rows=drifted).reason,
+                                 'WORKITEM_ROLE_PIN_MISMATCH_HOLD')
+
+
 if __name__ == '__main__':
     unittest.main()
