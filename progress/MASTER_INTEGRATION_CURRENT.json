@@ -18017,10 +18017,10 @@
     "checklist_revision": 2,
     "checklist_status": "PROVISIONAL_REPORTING_METRIC",
     "checklist_rule": "Numeric completed/total plan milestone percentages; distinct from official weighted development and acceptance; no rollup averaging.",
-    "latest_table_revision": 38,
+    "latest_table_revision": 39,
     "latest_candidate": "aed1175329856d37c654ad9d87f92d0d6526ccc7",
     "latest_delta_pp": 0,
-    "latest_delivery": "Rev38: CEO/Office sonlu D0 SSE MIME sınırı düzeltildi; kanonik ve birleşik adayda iki mevcut dosya aynı postimage ile aktarıldı. Baseline 23/24, düzeltme 24/24 (22 özgün + 2 yeni), ayrıca mock transport ile gerçek derlenmiş proxy/session 3/3 PASS. Exact 9 kaynak pini, 45 açık PR yol incelemesi, iki tree geri okuma. 580/593 (%97,81), 13 fark değişmedi; 584 ve 593 manifest, iki yeni source SHA. Tam build/Chromium/gerçek HTTP/IV kabulü değil. PR52 DO NOT INSTALL; plan/kabul delta 0. Yerel tam ZIP 1916 Git blob yolu, 584/584 manifest SHA256, CRC ve yeniden hesaplanan root tree exact; ZIP SHA256 `460ae82ba3a7c3e755e46c313274412da6b3f21f1aaf6602492b006ad6c50b64`.",
+    "latest_delivery": "Rev39 D5-B independent read-only source and test transfer; 49/49 PASS, 8 new tests; 131/131 staged group remains HOLD",
     "architecture_read_required": "H01 2026-11-28: every development/table update reads actual full Design Master relevant sections and applicable current addenda, exact source hash/lines, not index only; missing scope HOLD.",
     "active_subtask_progress": {
       "scope": "Existing three-file quarantine patch and four original suites only; no plan milestone closure or weighted development. Additional required PR46 signed flow separate.",
@@ -18272,14 +18272,14 @@
         "evidence_ref": "rev36_windows_exact_archive_reconciliation_20261129"
       },
       "current_readback": {
-        "canonical": "85fb2ff79632777e3499aaab3550ec5460ed944b",
+        "canonical": "cd081a27f95a4a8823fda83f03c72b767b58b893",
         "candidate": "aed1175329856d37c654ad9d87f92d0d6526ccc7",
-        "canonical_entries": 584,
+        "canonical_entries": 586,
         "candidate_entries": 593,
         "exact_same": 580,
-        "missing": 9,
-        "changed": 4,
-        "evidence_ref": "rev38_shared_sse_mime_20261201"
+        "missing": 8,
+        "changed": 5,
+        "evidence_ref": "rev39_d5b_readback_transfer_20261201"
       },
       "workitem_content_readback": {
         "source_transfer": {
@@ -18792,20 +18792,118 @@
             "classification": "local conversation artifact"
           }
         }
+      },
+      "rev39_d5b_readback_transfer_20261201": {
+        "revision": 39,
+        "date": "2026-12-01",
+        "classification": "CANONICAL_D0_READ_ONLY_SOURCE_TRANSFER; SHARED_AUTHORITY_GROUP_STAGED_HOLD",
+        "parent": "85fb2ff79632777e3499aaab3550ec5460ed944b",
+        "candidate": "aed1175329856d37c654ad9d87f92d0d6526ccc7",
+        "governance": "7ed2b8fba0c14613e9f6680e852548f395b44c78",
+        "architecture": {
+          "master_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+          "lines": [
+            "21114-21145",
+            "21201-21232",
+            "21319-21330",
+            "51866-51887",
+            "53091-53112"
+          ],
+          "normative_change": false
+        },
+        "scope": [
+          {
+            "path": "product/ai-company-os-backend/app/core/transaction/identity_fence_review.py",
+            "preimage": null,
+            "blob": "0de8015bc124b4cb2c6bee921bc57ef9a2b77bb3",
+            "bytes": 3241,
+            "sha256": "3b5298543c3d25fb90f906c0fac128dbc9865aca7ca46bf438f9420cf960fcd6"
+          },
+          {
+            "path": "product/ai-company-os-backend/tests/test_identity_fence_readback_d5b.py",
+            "preimage": null,
+            "blob": "37c7b4302abc3f95c81c3c25cfa49d9413d8f1da",
+            "bytes": 3707,
+            "sha256": "f2f034c3528e0765aa21c6ca89a5b7a6cdcf5fe0981c6aae3c58739fd20cd531"
+          }
+        ],
+        "selection": "Exact independent D5-B prefix of candidate identity_fence_review.py before G4 durable IAM imports. Current RootPin, identity binding and intent review unchanged. No authority mutation, no new caller, API, DB, events, dependencies or grant. All results HOLD even on structural match. New regression checks reader noninvocation via explicit call tracking; initial assertion inside caught callback corrected.",
+        "validation": {
+          "python": "3.13.5 -I -S -B",
+          "sqlite": "3.46.1",
+          "imports_denied": [
+            "cryptography",
+            "psycopg",
+            "fastapi",
+            "httpx",
+            "requests"
+          ],
+          "canonical_selected_pass": 49,
+          "new_methods": 8,
+          "existing_methods": 41,
+          "fail": 0,
+          "error": 0,
+          "skip": 0,
+          "log_sha256": "48739508e8923b6e3faa2c2acef81568e44c9fd5927fa46c4fb6dd3e4808b2a2",
+          "staged_group_pass": 131,
+          "staged_group_log_sha256": [
+            "c85e44e6916cab822b4762b81f6ade02a73bb7146e37ce00103bbb6505ffd9fd",
+            "6ba900f350ca9c51180b26ca4681fe4b231490a5af615045a98966f93d122622"
+          ],
+          "candidate_original_pass": 64,
+          "candidate_log_sha256": "fc7a5c09e978fce8c90d14b0158208a67e151c54031c4d7bc8f5c432dda0452f",
+          "not_additive": "Overlapping test suites; do not sum as unique methods.",
+          "raw_storage": "local evidence package"
+        },
+        "held_group": {
+          "prepared_commit": "7f7622017765e173f4751df9bd056c289e805630",
+          "status": "UNPROMOTED; isolated nine-file integration, not product-dev",
+          "reason": "Shared D0IntentAuthority class is also consumed by the existing signed wrapper. Although legacy wrapper bytes unchanged, mandatory current signed regression remains NOT_RUN. PR19/46 source hold not waived. 131 D0 PASS is not signed verification.",
+          "projected_alignment_if_later_approved": "588/593, 5 remaining (not achieved)"
+        },
+        "source_alignment": {
+          "previous": 580,
+          "current": 580,
+          "total": 593,
+          "remaining": 13,
+          "missing": 8,
+          "changed": 5,
+          "canonical_entries": 586,
+          "candidate_entries": 593,
+          "canonical_only_test": 1
+        },
+        "gates": {
+          "pr52": "DO NOT INSTALL",
+          "signed": "HOLD",
+          "protected_commit": "HOLD",
+          "full_build": "NOT_RUN",
+          "browser": "NOT_RUN",
+          "independent": "HOLD",
+          "restore": "known joint-restore residual not fixed"
+        },
+        "rollback": "Normal revert of the two added D0 source/test paths and manifest/catalog/handover; preserve original candidate and previous tests.",
+        "acceptance_delta": 0,
+        "canonical": "cd081a27f95a4a8823fda83f03c72b767b58b893",
+        "canonical_tree": "afff6adb9da21f03d515e4e1e8f05ab53f386269",
+        "canonical_manifest": "a7401f6829a273dd455bce9a802c4d8f4657409d",
+        "catalog_blob": "56b1c52c563a9d07f0ba95e2866a0013722e996a",
+        "archive_sha256": "0206fc5a05072d0d192ed35c20d20cd3d507eb2aa46afd8d88f1ad49e11450ca",
+        "evidence_archive_sha256": "e7c977f717f70975987f21cb9904de4cbb8abab38557049bef89bb841aad78fc",
+        "main": "b4e055e25a59e25fc87d846aeb36540fbaa91f67"
       }
     },
     "latest_dependency_evidence_ref": "rev31_raw_inventory_reconciliation_native_risk_20261129",
-    "latest_source_integrity_evidence_ref": "rev38_shared_sse_mime_20261201",
+    "latest_source_integrity_evidence_ref": "rev39_d5b_readback_transfer_20261201",
     "latest_finance_evidence_ref": "rev26_ceo_finance_workitem_canonical_transfer_20261129",
     "current_readback": {
-      "canonical": "85fb2ff79632777e3499aaab3550ec5460ed944b",
+      "canonical": "cd081a27f95a4a8823fda83f03c72b767b58b893",
       "candidate": "aed1175329856d37c654ad9d87f92d0d6526ccc7",
-      "canonical_entries": 584,
+      "canonical_entries": 586,
       "candidate_entries": 593,
       "exact_same": 580,
-      "missing": 9,
-      "changed": 4,
-      "evidence_ref": "rev38_shared_sse_mime_20261201"
+      "missing": 8,
+      "changed": 5,
+      "evidence_ref": "rev39_d5b_readback_transfer_20261201"
     }
   },
   "h01_maximum_controlled_integration_20261129": {
@@ -18988,5 +19086,103 @@
         "classification": "local conversation artifact"
       }
     }
+  },
+  "h01_rev39_d5b_readback_transfer_20261201": {
+    "revision": 39,
+    "date": "2026-12-01",
+    "classification": "CANONICAL_D0_READ_ONLY_SOURCE_TRANSFER; SHARED_AUTHORITY_GROUP_STAGED_HOLD",
+    "parent": "85fb2ff79632777e3499aaab3550ec5460ed944b",
+    "candidate": "aed1175329856d37c654ad9d87f92d0d6526ccc7",
+    "governance": "7ed2b8fba0c14613e9f6680e852548f395b44c78",
+    "architecture": {
+      "master_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+      "lines": [
+        "21114-21145",
+        "21201-21232",
+        "21319-21330",
+        "51866-51887",
+        "53091-53112"
+      ],
+      "normative_change": false
+    },
+    "scope": [
+      {
+        "path": "product/ai-company-os-backend/app/core/transaction/identity_fence_review.py",
+        "preimage": null,
+        "blob": "0de8015bc124b4cb2c6bee921bc57ef9a2b77bb3",
+        "bytes": 3241,
+        "sha256": "3b5298543c3d25fb90f906c0fac128dbc9865aca7ca46bf438f9420cf960fcd6"
+      },
+      {
+        "path": "product/ai-company-os-backend/tests/test_identity_fence_readback_d5b.py",
+        "preimage": null,
+        "blob": "37c7b4302abc3f95c81c3c25cfa49d9413d8f1da",
+        "bytes": 3707,
+        "sha256": "f2f034c3528e0765aa21c6ca89a5b7a6cdcf5fe0981c6aae3c58739fd20cd531"
+      }
+    ],
+    "selection": "Exact independent D5-B prefix of candidate identity_fence_review.py before G4 durable IAM imports. Current RootPin, identity binding and intent review unchanged. No authority mutation, no new caller, API, DB, events, dependencies or grant. All results HOLD even on structural match. New regression checks reader noninvocation via explicit call tracking; initial assertion inside caught callback corrected.",
+    "validation": {
+      "python": "3.13.5 -I -S -B",
+      "sqlite": "3.46.1",
+      "imports_denied": [
+        "cryptography",
+        "psycopg",
+        "fastapi",
+        "httpx",
+        "requests"
+      ],
+      "canonical_selected_pass": 49,
+      "new_methods": 8,
+      "existing_methods": 41,
+      "fail": 0,
+      "error": 0,
+      "skip": 0,
+      "log_sha256": "48739508e8923b6e3faa2c2acef81568e44c9fd5927fa46c4fb6dd3e4808b2a2",
+      "staged_group_pass": 131,
+      "staged_group_log_sha256": [
+        "c85e44e6916cab822b4762b81f6ade02a73bb7146e37ce00103bbb6505ffd9fd",
+        "6ba900f350ca9c51180b26ca4681fe4b231490a5af615045a98966f93d122622"
+      ],
+      "candidate_original_pass": 64,
+      "candidate_log_sha256": "fc7a5c09e978fce8c90d14b0158208a67e151c54031c4d7bc8f5c432dda0452f",
+      "not_additive": "Overlapping test suites; do not sum as unique methods.",
+      "raw_storage": "local evidence package"
+    },
+    "held_group": {
+      "prepared_commit": "7f7622017765e173f4751df9bd056c289e805630",
+      "status": "UNPROMOTED; isolated nine-file integration, not product-dev",
+      "reason": "Shared D0IntentAuthority class is also consumed by the existing signed wrapper. Although legacy wrapper bytes unchanged, mandatory current signed regression remains NOT_RUN. PR19/46 source hold not waived. 131 D0 PASS is not signed verification.",
+      "projected_alignment_if_later_approved": "588/593, 5 remaining (not achieved)"
+    },
+    "source_alignment": {
+      "previous": 580,
+      "current": 580,
+      "total": 593,
+      "remaining": 13,
+      "missing": 8,
+      "changed": 5,
+      "canonical_entries": 586,
+      "candidate_entries": 593,
+      "canonical_only_test": 1
+    },
+    "gates": {
+      "pr52": "DO NOT INSTALL",
+      "signed": "HOLD",
+      "protected_commit": "HOLD",
+      "full_build": "NOT_RUN",
+      "browser": "NOT_RUN",
+      "independent": "HOLD",
+      "restore": "known joint-restore residual not fixed"
+    },
+    "rollback": "Normal revert of the two added D0 source/test paths and manifest/catalog/handover; preserve original candidate and previous tests.",
+    "acceptance_delta": 0,
+    "canonical": "cd081a27f95a4a8823fda83f03c72b767b58b893",
+    "canonical_tree": "afff6adb9da21f03d515e4e1e8f05ab53f386269",
+    "canonical_manifest": "a7401f6829a273dd455bce9a802c4d8f4657409d",
+    "catalog_blob": "56b1c52c563a9d07f0ba95e2866a0013722e996a",
+    "archive_sha256": "0206fc5a05072d0d192ed35c20d20cd3d507eb2aa46afd8d88f1ad49e11450ca",
+    "evidence_archive_sha256": "e7c977f717f70975987f21cb9904de4cbb8abab38557049bef89bb841aad78fc",
+    "main": "b4e055e25a59e25fc87d846aeb36540fbaa91f67"
   }
 }
