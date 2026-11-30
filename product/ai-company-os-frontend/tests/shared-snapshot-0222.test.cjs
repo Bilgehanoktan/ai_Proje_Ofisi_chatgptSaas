@@ -25,3 +25,15 @@ test('wrong media type fails',async()=>assert.rejects(readSharedText(response(sa
 test('oversize fails',async()=>assert.rejects(readSharedText(response('x'.repeat(16385)),new AbortController().signal)));
 test('invalid UTF8 fails',async()=>assert.rejects(readSharedText(response(Uint8Array.of(255)),new AbortController().signal)));
 test('aborted read fails',async()=>{const c=new AbortController();c.abort();await assert.rejects(readSharedText(response(sample(1)),c.signal));});
+
+// The finite D0 replay has a single UTF-8 wire profile. Reject ambiguous MIME
+// parameters rather than silently decoding under a different declared charset.
+test('explicit UTF-8 SSE media types accepted',async()=>{
+ for(const mime of ['text/event-stream','Text/Event-Stream; Charset=UTF-8','text/event-stream; charset="utf-8"'])
+  assert.equal(await readSharedText(response(sample(1),mime),new AbortController().signal),sample(1));
+});
+test('unsupported or malformed SSE parameters fail before consuming body',async()=>{
+ for(const mime of ['text/event-stream; charset=iso-8859-1','text/event-stream; charset=utf-8; charset=utf-8','text/event-stream; profile=x','text/event-stream;','text/event-stream; charset=utf-8, text/event-stream']){
+  await assert.rejects(readSharedText(response(sample(1),mime),new AbortController().signal),/D0_SHARED_RESPONSE_HOLD/,mime);
+ }
+});
