@@ -18017,10 +18017,10 @@
     "checklist_revision": 2,
     "checklist_status": "PROVISIONAL_REPORTING_METRIC",
     "checklist_rule": "Numeric completed/total plan milestone percentages; distinct from official weighted development and acceptance; no rollup averaging.",
-    "latest_table_revision": 36,
+    "latest_table_revision": 37,
     "latest_candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
     "latest_delta_pp": 0,
-    "latest_delivery": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
+    "latest_delivery": "Rev37: PR60 kanonik merge PASS; iki exact PR56 payload (1 mevcut T1 port + 1 özgün R6 test) aktarıldı. 57/57 etkilenen özgün D0 test PASS, yeni benzersiz yöntem 0. Kaynak uyumu 578/593→580/593 (%97,47→%97,81); 15→13 fark. 584/584 manifest, 1915 dosya tam ZIP, Git tree exact. Protected COMMIT, signed C50/R9, W8 ve IV HOLD; plan/kabul delta 0.",
     "architecture_read_required": "H01 2026-11-28: every development/table update reads actual full Design Master relevant sections and applicable current addenda, exact source hash/lines, not index only; missing scope HOLD.",
     "active_subtask_progress": {
       "scope": "Existing three-file quarantine patch and four original suites only; no plan milestone closure or weighted development. Additional required PR46 signed flow separate.",
@@ -18272,14 +18272,14 @@
         "evidence_ref": "rev36_windows_exact_archive_reconciliation_20261129"
       },
       "current_readback": {
-        "canonical": "0f131276e28de4a3651b13d2881ceb40483a5b15",
+        "canonical": "2800aa0546f62c726f040b070897f39b4087704f",
         "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
-        "canonical_entries": 583,
+        "canonical_entries": 584,
         "candidate_entries": 593,
-        "exact_same": 578,
-        "missing": 10,
-        "changed": 5,
-        "evidence_ref": "rev36_windows_exact_archive_reconciliation_20261129"
+        "exact_same": 580,
+        "missing": 9,
+        "changed": 4,
+        "evidence_ref": "rev37_strict_t1_route_transfer_20261130"
       },
       "workitem_content_readback": {
         "source_transfer": {
@@ -18645,20 +18645,97 @@
           "changed": 5,
           "evidence_ref": "rev36_windows_exact_archive_reconciliation_20261129"
         }
+      },
+      "rev37_strict_t1_route_transfer": {
+        "revision": 37,
+        "date": "2026-11-30",
+        "classification": "ACTUAL_CANONICAL_SOURCE_TRANSFER_AND_ISOLATED_D0_REGRESSION_NOT_ACCEPTANCE",
+        "canonical": "2800aa0546f62c726f040b070897f39b4087704f",
+        "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+        "previous_canonical": "0f131276e28de4a3651b13d2881ceb40483a5b15",
+        "pr": 60,
+        "source_commit": "5027ed479dec8518e1a0924a7c5ef34a2a9e65a2",
+        "manifest": "7e04628a8e7fca2c6c922aa2860e514f0d422b40",
+        "root_tree": "a4cf8200df075711f8a9a9fbf2a8ebd93540569a",
+        "product_tree": "3cbee6ea628c5c407cbbedaa855a4975092fb852",
+        "catalog": "catalog/revisions/H01_REV37_STRICT_T1_ROUTE_TRANSFER_20261130.json",
+        "catalog_blob": "e078780c049327994d7b1f18ac701149776f0bc6",
+        "source": {
+          "modified": 1,
+          "added_original_test": 1,
+          "retained": 582,
+          "prior_differences": 15,
+          "remaining_differences": 13,
+          "remaining_groups": {
+            "iam_org_t1": 10,
+            "runtime_model_memory": 2,
+            "frontend_lock": 1
+          }
+        },
+        "validation": {
+          "pass": 57,
+          "fail": 0,
+          "error": 0,
+          "skip": 0,
+          "new_unique_methods": 0,
+          "raw_log_sha256": "a3ee6ec64ee25964b20287b2ce7cd09de7b133a53a68d92e4b970f927ca0cbbb",
+          "raw_log_storage": "conversation artifact; GitHub catalog records exact hash and result",
+          "classification": "D0 stdlib SQLite and mocks; no external dependency imports"
+        },
+        "archive": {
+          "name": "AIOS_REV37_FULL_SOURCE_2800aa05.zip",
+          "bytes": 6308688,
+          "sha256": "c55fbd328a09b23a0f495856e36f9fa080cc981121fe58296c8d3cd775727969",
+          "repository_blob_paths": 1915,
+          "payloads": 584,
+          "root_tree": "a4cf8200df075711f8a9a9fbf2a8ebd93540569a",
+          "verification": "Local exact base + six postimages, 6/6 remote blob match; reconstructed root equals created GitHub tree; ZIP CRC and manifest PASS."
+        },
+        "architecture": {
+          "master_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+          "read_ranges": [
+            "21114-21118",
+            "21201-21232",
+            "21319-21330"
+          ],
+          "normative_change": false
+        },
+        "readback": {
+          "canonical": "2800aa0546f62c726f040b070897f39b4087704f",
+          "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+          "canonical_entries": 584,
+          "candidate_entries": 593,
+          "exact_same": 580,
+          "missing": 9,
+          "changed": 4,
+          "evidence_ref": "rev37_strict_t1_route_transfer_20261130"
+        },
+        "plan_criterion_delta": 0,
+        "acceptance_delta_pp": 0,
+        "gates": {
+          "protected_commit": "HOLD",
+          "signed": "HOLD",
+          "dependency": "PR52 DO NOT INSTALL",
+          "build": "NOT_RUN",
+          "browser": "NOT_RUN",
+          "independent": "HOLD"
+        },
+        "rollback": "Normal revert PR60; no history rewrite.",
+        "next": "MI03/04 remaining signed IAM/ORG/T1 group; MI07/08 signed sample; MI01/10 lock. Continue independently applicable product work."
       }
     },
     "latest_dependency_evidence_ref": "rev31_raw_inventory_reconciliation_native_risk_20261129",
-    "latest_source_integrity_evidence_ref": "rev36_windows_exact_archive_reconciliation_20261129",
+    "latest_source_integrity_evidence_ref": "rev37_strict_t1_route_transfer_20261130",
     "latest_finance_evidence_ref": "rev26_ceo_finance_workitem_canonical_transfer_20261129",
     "current_readback": {
-      "canonical": "0f131276e28de4a3651b13d2881ceb40483a5b15",
+      "canonical": "2800aa0546f62c726f040b070897f39b4087704f",
       "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
-      "canonical_entries": 583,
+      "canonical_entries": 584,
       "candidate_entries": 593,
-      "exact_same": 578,
-      "missing": 10,
-      "changed": 5,
-      "evidence_ref": "rev36_windows_exact_archive_reconciliation_20261129"
+      "exact_same": 580,
+      "missing": 9,
+      "changed": 4,
+      "evidence_ref": "rev37_strict_t1_route_transfer_20261130"
     }
   },
   "h01_maximum_controlled_integration_20261129": {
@@ -18694,5 +18771,82 @@
     "acceptance_delta_pp": 0,
     "plan_revision_unchanged": 36,
     "next": "Confirm active Docker VHDX; retain all copies; parallel source work and existing security review."
+  },
+  "h01_rev37_strict_t1_route_transfer_20261130": {
+    "revision": 37,
+    "date": "2026-11-30",
+    "classification": "ACTUAL_CANONICAL_SOURCE_TRANSFER_AND_ISOLATED_D0_REGRESSION_NOT_ACCEPTANCE",
+    "canonical": "2800aa0546f62c726f040b070897f39b4087704f",
+    "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+    "previous_canonical": "0f131276e28de4a3651b13d2881ceb40483a5b15",
+    "pr": 60,
+    "source_commit": "5027ed479dec8518e1a0924a7c5ef34a2a9e65a2",
+    "manifest": "7e04628a8e7fca2c6c922aa2860e514f0d422b40",
+    "root_tree": "a4cf8200df075711f8a9a9fbf2a8ebd93540569a",
+    "product_tree": "3cbee6ea628c5c407cbbedaa855a4975092fb852",
+    "catalog": "catalog/revisions/H01_REV37_STRICT_T1_ROUTE_TRANSFER_20261130.json",
+    "catalog_blob": "e078780c049327994d7b1f18ac701149776f0bc6",
+    "source": {
+      "modified": 1,
+      "added_original_test": 1,
+      "retained": 582,
+      "prior_differences": 15,
+      "remaining_differences": 13,
+      "remaining_groups": {
+        "iam_org_t1": 10,
+        "runtime_model_memory": 2,
+        "frontend_lock": 1
+      }
+    },
+    "validation": {
+      "pass": 57,
+      "fail": 0,
+      "error": 0,
+      "skip": 0,
+      "new_unique_methods": 0,
+      "raw_log_sha256": "a3ee6ec64ee25964b20287b2ce7cd09de7b133a53a68d92e4b970f927ca0cbbb",
+      "raw_log_storage": "conversation artifact; GitHub catalog records exact hash and result",
+      "classification": "D0 stdlib SQLite and mocks; no external dependency imports"
+    },
+    "archive": {
+      "name": "AIOS_REV37_FULL_SOURCE_2800aa05.zip",
+      "bytes": 6308688,
+      "sha256": "c55fbd328a09b23a0f495856e36f9fa080cc981121fe58296c8d3cd775727969",
+      "repository_blob_paths": 1915,
+      "payloads": 584,
+      "root_tree": "a4cf8200df075711f8a9a9fbf2a8ebd93540569a",
+      "verification": "Local exact base + six postimages, 6/6 remote blob match; reconstructed root equals created GitHub tree; ZIP CRC and manifest PASS."
+    },
+    "architecture": {
+      "master_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+      "read_ranges": [
+        "21114-21118",
+        "21201-21232",
+        "21319-21330"
+      ],
+      "normative_change": false
+    },
+    "readback": {
+      "canonical": "2800aa0546f62c726f040b070897f39b4087704f",
+      "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+      "canonical_entries": 584,
+      "candidate_entries": 593,
+      "exact_same": 580,
+      "missing": 9,
+      "changed": 4,
+      "evidence_ref": "rev37_strict_t1_route_transfer_20261130"
+    },
+    "plan_criterion_delta": 0,
+    "acceptance_delta_pp": 0,
+    "gates": {
+      "protected_commit": "HOLD",
+      "signed": "HOLD",
+      "dependency": "PR52 DO NOT INSTALL",
+      "build": "NOT_RUN",
+      "browser": "NOT_RUN",
+      "independent": "HOLD"
+    },
+    "rollback": "Normal revert PR60; no history rewrite.",
+    "next": "MI03/04 remaining signed IAM/ORG/T1 group; MI07/08 signed sample; MI01/10 lock. Continue independently applicable product work."
   }
 }
