@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-30",
+  "task": "MI01-WINDOWS-TOOLCHAIN-DOCKER-PG-RECOVERY-20261130",
+  "classification": "H01_REPORTED_ACTUAL_LOCAL_TOOLCHAIN_AND_SYNTHETIC_INFRASTRUCTURE; NOT PRODUCT TEST OR INDEPENDENT ACCEPTANCE",
+  "authority": {
+    "request": "H01: GİTHUBA YÜKLE ŞUANA KADAR OLANLARİ",
+    "scope": "Governance evidence only; existing MI-01/02/03/10 ownership; no new execution, security, dependency or acceptance authority",
+    "working_standard_blob": "5bf76c2d01dbbed36524c0e422c413af5f1b1473",
+    "reporting_standard_blob": "bffbe56c0801999c46107c1a9bceb3d33e262529"
+  },
+  "source_refs": {
+    "governance_parent": "1faf16da13acc655c407eced847fc3c7a4e02b6b",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "canonical": "0f131276e28de4a3651b13d2881ceb40483a5b15",
+    "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+    "canonical_manifest": 583,
+    "candidate_manifest": 593,
+    "exact_same": 578,
+    "missing": 10,
+    "changed": 5,
+    "prior_evidence": "docs/master-integration/MI01-REV36-WINDOWS-SOURCE-RECONCILIATION/EVIDENCE.json",
+    "prior_table_revision": 36
+  },
+  "provenance": {
+    "type": "H01 supplied Windows console outputs; ChatGPT reviewed text, did not execute workstation commands. Earlier C++ native build and baseline tool versions carried forward as reported; full original C++ log not included.",
+    "attachments": [
+      {
+        "name": "Yapıştırılan metin(20261130-034950).txt",
+        "bytes": 13424,
+        "sha256": "e3c2a18857145709f3bc997bada3347b697adcf0b66965714e8ba498b13a6a62",
+        "scope": "Initial Docker inventory and storage preflight"
+      },
+      {
+        "name": "Yapıştırılan metin(20261130-201838).txt",
+        "bytes": 10098,
+        "sha256": "1eb742ec79842d0be0989e27c2d164ad1239ac6521331e0f50b118c7a79c56bf",
+        "scope": "Recovered inventory and latest storage/restart preflight"
+      }
+    ],
+    "hash_scope": "Direct SHA256 of mounted conversation files; not independent runtime attestation",
+    "raw_storage": "Original transcripts retained in conversation; normalized evidence here, machine username and credentials omitted. No binary/VHDX/customer data uploaded."
+  },
+  "windows": {
+    "os": "10.0.26300.9818",
+    "visual_studio": "Build Tools 2026, MSVC/SDK C++ x64 compile PASS_REPORTED (prior)",
+    "python": "3.13.17",
+    "python_314": "3.14.3 prior reported",
+    "git": "2.54.0 prior reported",
+    "node": "24.14.0 prior reported",
+    "npm": "11.9.0 via npm.cmd PASS",
+    "powershell": "5.1; npm.ps1 restricted, no execution policy change",
+    "cmake": "4.3.1-msvc1 CLI PASS exit0",
+    "ninja": "1.13.2 CLI PASS exit0",
+    "perl": "5.42.2 x86_64-cygwin-thread-multi, Git usr/bin CLI PASS exit0; MSVC native suitability NOT_RUN",
+    "openssl": "3.5.6 Msys-x86_64 and mingw64 CLI PASS exit0; MSVC native suitability and C50 supplier approval HOLD",
+    "restart": {
+      "cbs_reboot_pending": true,
+      "windows_update_reboot_required": true,
+      "status": "OPEN"
+    }
+  },
+  "rust": {
+    "rustup": "1.29.3",
+    "rustc": "1.100.1",
+    "cargo": "1.100.1",
+    "llvm": "23.1.5",
+    "host": "x86_64-pc-windows-msvc",
+    "rustc_commit": "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+    "installer_sha256": "38027D51D69A5D05493627A0634DBEA52D6CD793C8F072D2373D3F4163EEC7DB",
+    "installer_hash_limit": "Recorded user hash only; publisher verification not proven",
+    "rustup_home": "E:\\Rust",
+    "cargo_home": "E:\\Cargo",
+    "user_path": "E:\\Cargo\\bin added by supplied script",
+    "test_directory": "E:\\AIOS\\Toolchain\\RUST_20261130_063927",
+    "offline": true,
+    "release_build_seconds": 0.5,
+    "unit_build_seconds": 0.24,
+    "unit_tests": {
+      "pass": 1,
+      "fail": 0,
+      "ignored": 0
+    },
+    "native_execution": "AIOS_RUST_NATIVE_BUILD_PASS",
+    "exe_sha256": "96D2BFAB1E3FCA38215089A404E935502F5BDA90AE8D935F76A9F395A7F52F9F",
+    "status": "RUST_NATIVE_TOOLCHAIN=PASS_REPORTED"
+  },
+  "docker": {
+    "desktop": "4.88.1 (237512)",
+    "engine": "29.7.2",
+    "api": "1.55",
+    "compose": "5.4.0",
+    "context": "desktop-linux",
+    "server_os": "linux/amd64",
+    "wsl": "2.6.3.0",
+    "wsl_kernel": "6.6.87.2-1",
+    "cpus": 4,
+    "memory_gib": 7.757,
+    "ubuntu": "Ubuntu-E WSL2 E:\\WSL\\Ubuntu-E",
+    "initial_failure": "Named pipe missing exit1",
+    "recovery": "Desktop started; server version exit0",
+    "engine_status": "PASS_REPORTED",
+    "container_execution": "PASS_REPORTED via PG smoke"
+  },
+  "postgres": {
+    "image": "pgvector/pgvector:pg16",
+    "image_id": "sha256:0dd3149a06e4579a0d70d8fef9945636cd514005e7237deb27f9b67886f8dc4f",
+    "image_id_match": "PASS_REPORTED",
+    "server": "PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) x86_64 Linux",
+    "pgvector_available": "0.8.7",
+    "extension_execution": "NOT_RUN",
+    "scope": "Ephemeral synthetic isolated container, network none, no published port, pull never, tmpfs 256m, memory 1g, CPU1; trust only for isolated ephemeral smoke, not approved for durable DB",
+    "sql": [
+      "BEGIN",
+      "CREATE TABLE",
+      "INSERT 0 1",
+      "SELECT id=42",
+      "ROLLBACK",
+      "to_regclass IS NULL = t"
+    ],
+    "status": "POSTGRES_SMOKE=PASS_REPORTED",
+    "cleanup_exit_code": 0,
+    "permanent_dev": "NOT_RUN",
+    "canonical_version_compatibility": "HOLD",
+    "protected_T1_RLS": "NOT_RUN/HOLD",
+    "native_windows_pg_service": "Not detected; Docker PG is not native Windows PG qualification"
+  },
+  "recovery": {
+    "before": {
+      "images": 11,
+      "containers": 11,
+      "volumes": 5,
+      "active_containers": 0,
+      "source_size_gib": 47.49
+    },
+    "first_move": {
+      "status": "FAIL_INVENTORY_VISIBILITY",
+      "images": 0,
+      "containers": 0,
+      "volumes": 0,
+      "source_found": "E:\\DockerData\\DockerDesktopWSL\\disk\\docker_data.vhdx",
+      "new_empty_disk_gib": 1.54,
+      "historical_disk_gib": 258.09,
+      "historical_disk_date": "2026-07-09",
+      "historical_disk": "E:\\DockerData\\data\\docker_data.vhdx",
+      "historical_disk_status": "UNTOUCHED_NOT_QUALIFIED"
+    },
+    "shutdown": "DOCKER_STILL_RUNNING initially; safety stop before writes. Then no Docker backend processes; both WSL distributions stopped.",
+    "copy": {
+      "source": "E:\\DockerData\\DockerDesktopWSL\\disk\\docker_data.vhdx",
+      "target": "%LOCALAPPDATA%\\Docker\\wsl\\disk\\docker_data.vhdx",
+      "empty_backup": "docker_data.vhdx.empty_backup_20261130_212256",
+      "source_sha256": "BD539D8EEB45AF55574E85845FBE926B08E97377C5C1C8868C5DC04EA4FD5320",
+      "copy_sha256": "BD539D8EEB45AF55574E85845FBE926B08E97377C5C1C8868C5DC04EA4FD5320",
+      "size_gib": 47.49,
+      "status": "VHDX_COPY_INTEGRITY=PASS; VHDX_RESTORE_COPY=PASS; ORIGINAL_SOURCE_PRESERVED=YES at copy time"
+    },
+    "inventory": {
+      "images": [
+        [
+          "ai_company_faz121-app",
+          "d03bb366dac815d90b8b139d8ea80fdee0858792035d37d0d54a6f1f6d4106a5"
+        ],
+        [
+          "ai_company_faz121-telegram-bot",
+          "b31c0a2ba805fa243d81ea22ed914c8ebef4ff0bbdc656dc6eeb3363bbb36bb1"
+        ],
+        [
+          "ai_company_faz121-deerflow-worker",
+          "d26d3473feaa29f3e2e00bd1359c76932a3f73ab9ff94337ff58ea87cc0cc126"
+        ],
+        [
+          "ai_company_faz121-worker",
+          "d3a380102088667eb8b2a25632ba9c60cfb384184d2a7a3a6dedd91c3ae9f9dc"
+        ],
+        [
+          "ai_company_faz121-beat",
+          "cfdae534282b87149affa8b126799658ba86927e49a8aad59759eb42d83b2b79"
+        ],
+        [
+          "ai_company_faz121-bilgeapi",
+          "85ffd3bf9473471dbe06a5648063302a6300bcf0c6541694f6e32a6926b63dd4"
+        ],
+        [
+          "ai_company_faz121-deerflow-bridge",
+          "0fc6950a9030f8b56d45b051d9fca4797005c36ebd954c8716411efe91bdeda6"
+        ],
+        [
+          "ai_company_faz121-cms",
+          "fead07161d1050d449e40094158a0a03e92d98d4c93d9f830c94df5ea3a10100"
+        ],
+        [
+          "pgvector/pgvector:pg16",
+          "0dd3149a06e4579a0d70d8fef9945636cd514005e7237deb27f9b67886f8dc4f"
+        ],
+        [
+          "ollama/ollama:latest",
+          "b2f0122c476bc9fe7ce679d8bb4bd555351e25e2554eefb156f61cb0a89cf429"
+        ],
+        [
+          "redis:7-alpine",
+          "8da19c7399dca900c6822a1cf30f9d2285585e2c4b457ff4095b0f4500054d3f"
+        ]
+      ],
+      "containers": [
+        [
+          "6ddcc7194363",
+          "ai_company_faz121-app-1"
+        ],
+        [
+          "e594b8dc4a82",
+          "ai_company_faz121-worker-1"
+        ],
+        [
+          "ea49b58f7981",
+          "ai_company_faz121-bilgeapi-1"
+        ],
+        [
+          "371927c88aff",
+          "ai_company_faz121-deerflow-worker-1"
+        ],
+        [
+          "c6fcd5874e34",
+          "ai_company_faz121-telegram-bot-1"
+        ],
+        [
+          "136ed71a1f31",
+          "ai_company_faz121-beat-1"
+        ],
+        [
+          "0b69c5d48d5c",
+          "ai_company_faz121-cms-1"
+        ],
+        [
+          "d956bfb3f3d9",
+          "deerflow-bridge"
+        ],
+        [
+          "2d91493d342a",
+          "sovereign-ollama"
+        ],
+        [
+          "34b564b9042a",
+          "ai_company_faz121-redis-1"
+        ],
+        [
+          "d53b518ef2e2",
+          "ai_company_faz121-db-1"
+        ]
+      ],
+      "volumes": [
+        "3665cecbf75a0e623a862a22ee480b874bdbf95f397c61a3197a9032217c88f5",
+        "ai_company_faz121_ollama_data",
+        "ai_company_faz121_pgdata",
+        "ai_company_faz121_redis_data",
+        "ai_company_faz121_runtime_data"
+      ],
+      "counts": {
+        "images": "11/11",
+        "containers": "11/11",
+        "volumes": "5/5"
+      },
+      "postgres_image_id": "PASS",
+      "status": "RECOVERY_INVENTORY_CHECK=PASS",
+      "volume_functional_data_integrity": "NOT_RUN",
+      "old_containers": "All stopped; no legacy runtime started"
+    }
+  },
+  "storage": {
+    "free_gib": {
+      "C": 11.88,
+      "E": 48.56
+    },
+    "vhdx": [
+      {
+        "path": "%LOCALAPPDATA%\\Docker\\wsl\\disk\\docker_data.vhdx",
+        "size_gib": 47.49,
+        "last_write_local": "2026-11-30 18:39:24"
+      },
+      {
+        "path": "%LOCALAPPDATA%\\Docker\\wsl\\disk\\docker_data.vhdx.empty_backup_20261130_212256",
+        "size_gib": 1.54,
+        "last_write_local": "2026-11-30 18:48:10"
+      },
+      {
+        "path": "E:\\DockerData\\data\\docker_data.vhdx",
+        "size_gib": 258.09,
+        "last_write_local": "2026-07-09 21:38:34"
+      },
+      {
+        "path": "E:\\DockerData\\DockerDesktopWSL\\disk\\docker_data.vhdx",
+        "size_gib": 47.49,
+        "last_write_local": "2026-11-30 23:17:20"
+      },
+      {
+        "path": "E:\\DockerData\\DockerDesktopWSL\\main\\ext4.vhdx",
+        "size_gib": 0.12,
+        "last_write_local": "2026-11-30 23:17:18"
+      }
+    ],
+    "docker_system_df": {
+      "images_gb": 20.08,
+      "volumes_mb": 759.1,
+      "build_cache_gb": 19.95,
+      "reclaimable_cache_gb": 8.899
+    },
+    "active_disk": "HOLD: E timestamps suggest active disk but do not prove it; hash match refers to copy time, E disk may have changed since startup",
+    "optimization": "HOLD: no deletion, prune, reset, unregister or relocation before active path/rollback verification"
+  },
+  "gates": {
+    "PR52_cryptography": "DO NOT INSTALL; security/supplier HOLD",
+    "native_qualification": "Perl/OpenSSL CLI only; no approved MSVC C50 wheel or signed/IV acceptance",
+    "backend_41": "NOT_RUN in this session",
+    "C07": "HOLD",
+    "C08": "NOT_RUN in this session",
+    "C05": "HOLD independent",
+    "real_IAM_T1": "HOLD",
+    "CI": "NOT_RUN; no new authority",
+    "main": "NO_CHANGE_BY_THIS_DELIVERY",
+    "PROD": "NOT_AUTHORIZED"
+  },
+  "metrics": {
+    "product_source_changes": 0,
+    "new_product_tests": 0,
+    "source_manifest_delta": 0,
+    "weighted_development_previous": "HESAPLANAMADI",
+    "weighted_development_current": "HESAPLANAMADI",
+    "acceptance_delta_pp": 0,
+    "ordinal_24_area_delta": 0,
+    "plan_milestone_delta": 0,
+    "table_revision_unchanged": 36,
+    "classification": "Infrastructure evidence only; no new product criterion or scoring"
+  },
+  "next": {
+    "P0": "MI-01/H01: confirm configured Docker disk image location, WSL registrations and file lock evidence; keep every VHDX until verified. Pending Windows restart open.",
+    "parallel": "MI-02/03: match canonical PG dependency and protected commit prerequisites before durable isolated DEV, no old project volume reuse. MI-01/10/Security: existing C50/PR52 supplier review, no install.",
+    "after_gates": "Authorized exact original affected backend/C07 then C08 then independent C05. Independent product source work may continue on existing ownership.",
+    "rollback": "Normal reviewed revert of this governance evidence commit if needed. Local rollback: preserve both candidate VHDX copies and empty backup; no deletion or overwrite without verified active disk and safe rollback."
+  }
+}

@@ -18676,5 +18676,23 @@
     "scope": "Maximum compatible dependency-group integration per round; historical unique deltas; no blanket HOLD or blind branch merge; existing mandatory gates retained",
     "acceptance_delta_pp": 0,
     "product_changes_this_record": 0
+  },
+  "mi01_windows_toolchain_docker_pg_recovery_20261130": {
+    "status": "LOCAL_INFRASTRUCTURE_EVIDENCE_RECORDED_STORAGE_ACTIVE_PATH_HOLD",
+    "path": "docs/master-integration/MI01-WINDOWS-TOOLCHAIN-DOCKER-RECOVERY-20261130/EVIDENCE.json",
+    "canonical": "0f131276e28de4a3651b13d2881ceb40483a5b15",
+    "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+    "previous_evidence": "rev36_windows_exact_archive_reconciliation_20261129",
+    "classification": "H01_REPORTED_REAL_LOCAL_SYNTHETIC_INFRASTRUCTURE_NOT_ACCEPTANCE",
+    "rust": "native build, 1/1 unit, EXE PASS",
+    "docker": "Engine PASS; 11/11 images, 11/11 containers, 5/5 volumes recovered",
+    "postgres": "16.15 SQL/rollback PASS; pgvector 0.8.7 available; canonical version and protected PG HOLD",
+    "storage": "C 11.88 GiB; E 48.56 GiB; active VHDX HOLD",
+    "restart": "PENDING",
+    "cryptography": "PR52 DO NOT INSTALL",
+    "product_changes": 0,
+    "acceptance_delta_pp": 0,
+    "plan_revision_unchanged": 36,
+    "next": "Confirm active Docker VHDX; retain all copies; parallel source work and existing security review."
   }
 }
