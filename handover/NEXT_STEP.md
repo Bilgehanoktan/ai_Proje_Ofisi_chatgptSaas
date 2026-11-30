@@ -96,3 +96,7 @@ Two exact PR56 payloads selected: existing LogicalT1Coordinator.for_protected_po
 
 ## H01 Rev38 — CEO/Office shared SSE MIME boundary (01.12.2026)
 Existing readSharedText rejects unsupported/ambiguous SSE media parameters before body consumption; UTF-8 profile, digest and all HOLD boundaries retained. Isolated TypeScript/Node: baseline 23/24, fixed 24/24, separate actual compiled proxy/session with injected transport 3/3; not real HTTP, browser or independent acceptance. Two existing product paths updated; 13 signed/native source differences unchanged when both branches aligned. See [catalog](../catalog/revisions/H01_REV38_SHARED_SSE_MIME_20261201.json). PR52 DO NOT INSTALL, signed IAM/ORG/Model, real PG, W8 and IV HOLD. Normal revert. Next approved dependency/owner closure or independent applicable source work.
+
+
+## H01 Rev39 — independent D5-B readback transfer (01.12.2026)
+Exact read-only D5-B prefix transferred with eight new focused checks; 49/49 scoped methods PASS. Existing authority class and signed wrapper untouched. Nine-file G2/G4/G5/G7 source combination 131/131 local D0 PASS, but shared authority dependency requires mandatory signed verification; staged commit is NOT promoted. Source parity stays 580/593, 13 differences (8 missing, 5 changed); 586 manifest entries. PR52 DO NOT INSTALL, real grants/PG/build/browser/IV HOLD. See [catalog](../catalog/revisions/H01_REV39_D5B_READBACK_TRANSFER_20261201.json). Normal revert. Next approved signed runtime and affected shared-authority closure.
