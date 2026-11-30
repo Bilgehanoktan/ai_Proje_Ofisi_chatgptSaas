@@ -188,3 +188,7 @@ C50 signed Authority HOLD unchanged (2/3 patch files, 28/30 original methods). I
 
 ## H01 Rev34 — canonical read transport parity (29.11.2026)
 Seven exact postimages from canonical 8d773ec7fc9eceb19cc9bde6f99e2149a7b4b7cc; 5 source modules and 2 existing test files, 6→8 JSON routes sharing existing bounded helper, no wire/authority changes. Canonical scoped 114 PASS, 1 SKIP, 0 FAIL, 34 exact frontend compile/test inputs; D0 only, no duplicate test count. 593 candidate payloads, 586 unchanged; 17 prior signed/native differences retained. See [canonical catalog](../catalog/revisions/H01_REV34_READ_TRANSPORT_INTEGRATION_20261129.json). No new dependency/build/PG/IV acceptance; ordinary revert. Next: real signed dependency and remaining independent source review.
+
+
+## H01 Rev38 — CEO/Office shared SSE MIME boundary (01.12.2026)
+Existing readSharedText rejects unsupported/ambiguous SSE media parameters before body consumption; UTF-8 profile, digest and all HOLD boundaries retained. Isolated TypeScript/Node: baseline 23/24, fixed 24/24, separate actual compiled proxy/session with injected transport 3/3; not real HTTP, browser or independent acceptance. Two existing product paths updated; 13 signed/native source differences unchanged when both branches aligned. See [catalog](../catalog/revisions/H01_REV38_SHARED_SSE_MIME_20261201.json). PR52 DO NOT INSTALL, signed IAM/ORG/Model, real PG, W8 and IV HOLD. Normal revert. Next approved dependency/owner closure or independent applicable source work.

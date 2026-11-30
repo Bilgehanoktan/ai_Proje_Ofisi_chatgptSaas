@@ -34,8 +34,12 @@ export async function parseSharedReplay(text:string):Promise<SharedSnapshot>{
  if(!same(frame(frames.length-1,'complete'),{digest,sequence:prefix.head_version}))throw Error('D0_SHARED_COMPLETE_HOLD');
  return snapshot;
 }
+/** Finite D0 replay uses UTF-8 only; reject ambiguous media parameters. */
+function isD0SseMediaType(value:string|null):boolean{
+ return /^[\t ]*text\/event-stream[\t ]*(?:;[\t ]*charset[\t ]*=[\t ]*(?:utf-8|"utf-8")[\t ]*)?(?![\s\S])/i.test(value??'');
+}
 export async function readSharedText(response:Response,signal:AbortSignal):Promise<string>{
- if(signal.aborted||!response.ok||response.redirected||response.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='text/event-stream'||!response.body){cancelResponse(response);throw Error('D0_SHARED_RESPONSE_HOLD');}
+ if(signal.aborted||!response.ok||response.redirected||!isD0SseMediaType(response.headers.get('content-type'))||!response.body){cancelResponse(response);throw Error('D0_SHARED_RESPONSE_HOLD');}
  const reader=response.body.getReader(),decoder=new TextDecoder('utf-8',{fatal:true});let size=0,text='';
  try{for(;;){const {done,value}=await beforeDeadline(reader.read(),signal);if(signal.aborted)throw Error('D0_SHARED_ABORT');if(done)break;size+=value.byteLength;if(size>sharedCap)throw Error('D0_SHARED_SIZE_HOLD');text+=decoder.decode(value,{stream:true});}return text+decoder.decode();}
  finally{void reader.cancel().catch(()=>{});reader.releaseLock();}
