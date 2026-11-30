@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "revision": 36,
-  "updated": "2026-11-29",
+  "revision": 37,
+  "updated": "2026-11-30",
   "purpose": "Existing plan progress presentation; no new normative architecture, acceptance, criteria, authority or task IDs.",
   "source_format": "H01 uploaded sample: Alan / Tahmini gelişim / Durum / Hazır olan / Eksik olan / Sıradaki iş. Format only; no other project evidence or estimated percentages imported.",
   "plan_ref": {
@@ -10,17 +10,17 @@
     "blob": "2fc0596270b585feaf91cc731102ae84d43c6d89"
   },
   "observed": {
-    "governance": "94db35751ed84ab37a1ea23880b4490ed0492db5",
-    "product_dev": "0f131276e28de4a3651b13d2881ceb40483a5b15",
+    "governance": "65a8c5b5ad23a623595c2a42a6457a68d0e4228a",
+    "product_dev": "2800aa0546f62c726f040b070897f39b4087704f",
     "candidate_branch": "integration/h01-r6-research-unified-20261127",
     "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
     "product_tree": "1f22ba08223f0e2080ea9bff8e1dd5c0969b91d7",
     "manifest": "1d95c51e75404e16a04ca0b0a611ff074ab95c81",
     "product_files": 594,
     "manifest_entries": 593,
-    "canonical_product_tree": "6bb5323918727a1258ed5d1f3e15625eea2fe571",
-    "canonical_manifest": "3dcd8d9187e3e21872b995fe2a195ff4ee431e53",
-    "canonical_manifest_entries": 583
+    "canonical_product_tree": "3cbee6ea628c5c407cbbedaa855a4975092fb852",
+    "canonical_manifest": "7e04628a8e7fca2c6c922aa2860e514f0d422b40",
+    "canonical_manifest_entries": 584
   },
   "measurement": {
     "development_percent": null,
@@ -3090,6 +3090,83 @@
       "rollback": "ordinary revert governance evidence commit; immutable product snapshots unaffected",
       "next": "MI01/10 exact patched supplier provenance and build-tool prerequisites; prefer reviewed stable publisher wheel if available; approved dependency closure before signed tests. Independent source work continues.",
       "path": "docs/master-integration/MI01-REV36-WINDOWS-SOURCE-RECONCILIATION/EVIDENCE.json"
+    },
+    "rev37_strict_t1_route_transfer_20261130": {
+      "revision": 37,
+      "date": "2026-11-30",
+      "classification": "ACTUAL_CANONICAL_SOURCE_TRANSFER_AND_ISOLATED_D0_REGRESSION_NOT_ACCEPTANCE",
+      "canonical": "2800aa0546f62c726f040b070897f39b4087704f",
+      "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+      "previous_canonical": "0f131276e28de4a3651b13d2881ceb40483a5b15",
+      "pr": 60,
+      "source_commit": "5027ed479dec8518e1a0924a7c5ef34a2a9e65a2",
+      "manifest": "7e04628a8e7fca2c6c922aa2860e514f0d422b40",
+      "root_tree": "a4cf8200df075711f8a9a9fbf2a8ebd93540569a",
+      "product_tree": "3cbee6ea628c5c407cbbedaa855a4975092fb852",
+      "catalog": "catalog/revisions/H01_REV37_STRICT_T1_ROUTE_TRANSFER_20261130.json",
+      "catalog_blob": "e078780c049327994d7b1f18ac701149776f0bc6",
+      "source": {
+        "modified": 1,
+        "added_original_test": 1,
+        "retained": 582,
+        "prior_differences": 15,
+        "remaining_differences": 13,
+        "remaining_groups": {
+          "iam_org_t1": 10,
+          "runtime_model_memory": 2,
+          "frontend_lock": 1
+        }
+      },
+      "validation": {
+        "pass": 57,
+        "fail": 0,
+        "error": 0,
+        "skip": 0,
+        "new_unique_methods": 0,
+        "raw_log_sha256": "a3ee6ec64ee25964b20287b2ce7cd09de7b133a53a68d92e4b970f927ca0cbbb",
+        "raw_log_storage": "conversation artifact; GitHub catalog records exact hash and result",
+        "classification": "D0 stdlib SQLite and mocks; no external dependency imports"
+      },
+      "archive": {
+        "name": "AIOS_REV37_FULL_SOURCE_2800aa05.zip",
+        "bytes": 6308688,
+        "sha256": "c55fbd328a09b23a0f495856e36f9fa080cc981121fe58296c8d3cd775727969",
+        "repository_blob_paths": 1915,
+        "payloads": 584,
+        "root_tree": "a4cf8200df075711f8a9a9fbf2a8ebd93540569a",
+        "verification": "Local exact base + six postimages, 6/6 remote blob match; reconstructed root equals created GitHub tree; ZIP CRC and manifest PASS."
+      },
+      "architecture": {
+        "master_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+        "read_ranges": [
+          "21114-21118",
+          "21201-21232",
+          "21319-21330"
+        ],
+        "normative_change": false
+      },
+      "readback": {
+        "canonical": "2800aa0546f62c726f040b070897f39b4087704f",
+        "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+        "canonical_entries": 584,
+        "candidate_entries": 593,
+        "exact_same": 580,
+        "missing": 9,
+        "changed": 4,
+        "evidence_ref": "rev37_strict_t1_route_transfer_20261130"
+      },
+      "plan_criterion_delta": 0,
+      "acceptance_delta_pp": 0,
+      "gates": {
+        "protected_commit": "HOLD",
+        "signed": "HOLD",
+        "dependency": "PR52 DO NOT INSTALL",
+        "build": "NOT_RUN",
+        "browser": "NOT_RUN",
+        "independent": "HOLD"
+      },
+      "rollback": "Normal revert PR60; no history rewrite.",
+      "next": "MI03/04 remaining signed IAM/ORG/T1 group; MI07/08 signed sample; MI01/10 lock. Continue independently applicable product work."
     }
   },
   "detail_rows": [
@@ -3099,10 +3176,10 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
+      "ready": "Rev37: PR60 kanonik merge PASS; iki exact PR56 payload (1 mevcut T1 port + 1 özgün R6 test) aktarıldı. 57/57 etkilenen özgün D0 test PASS, yeni benzersiz yöntem 0. Kaynak uyumu 578/593→580/593 (%97,47→%97,81); 15→13 fark. 584/584 manifest, 1915 dosya tam ZIP, Git tree exact. Protected COMMIT, signed C50/R9, W8 ve IV HOLD; plan/kabul delta 0.",
       "missing": "Tam master/ek uzlaştırması ve imzalı bağımlılık onayı açık.",
-      "next": "MI01/10: exact signed/native bağımlılık; MI03/04/07/08: kalan 15 kaynağı gerçek bağımlılık bazında çöz.",
-      "as_of": "2026-11-29",
+      "next": "MI03/04: 10 IAM/ORG/T1; MI07/08: signed sample adapter ve tüketici testi; MI01/10: frontend lock. Bağımsız uygun kaynak incelemeleri devam.",
+      "as_of": "2026-11-30",
       "evidence_refs": [
         "plan",
         "architecture_closure_review_20261128",
@@ -3125,10 +3202,11 @@
         "rev33_projection_deadline_canonical_transfer_20261129",
         "rev34_read_transport_integration_20261129",
         "rev35_runtime_recovered_memory_source_transfer_20261129",
-        "rev36_windows_exact_archive_reconciliation_20261129"
+        "rev36_windows_exact_archive_reconciliation_20261129",
+        "rev37_strict_t1_route_transfer_20261130"
       ],
       "previous_status": "AKTİF",
-      "delta": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
+      "delta": "Rev37: PR60 kanonik merge PASS; iki exact PR56 payload (1 mevcut T1 port + 1 özgün R6 test) aktarıldı. 57/57 etkilenen özgün D0 test PASS, yeni benzersiz yöntem 0. Kaynak uyumu 578/593→580/593 (%97,47→%97,81); 15→13 fark. 584/584 manifest, 1915 dosya tam ZIP, Git tree exact. Protected COMMIT, signed C50/R9, W8 ve IV HOLD; plan/kabul delta 0.",
       "plan_checklist": {
         "done": 3,
         "total": 4,
@@ -3229,10 +3307,10 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "DEVAM",
-      "ready": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
-      "missing": "15 kaynak farkı: 12 IAM/ORG/T1, 2 imzalı Runtime/Model/Memory tüketici, 1 frontend lock. Approved C50/R9 ve signed test, native SCA/lisans açık.",
-      "next": "MI03/04: 12 IAM/ORG/T1; MI07/08: signed sample adapter ve özgün tüketici testi; MI01/10: frontend lock. Exact gate kapanışı.",
-      "as_of": "2026-11-29",
+      "ready": "Rev37: PR60 kanonik merge PASS; iki exact PR56 payload (1 mevcut T1 port + 1 özgün R6 test) aktarıldı. 57/57 etkilenen özgün D0 test PASS, yeni benzersiz yöntem 0. Kaynak uyumu 578/593→580/593 (%97,47→%97,81); 15→13 fark. 584/584 manifest, 1915 dosya tam ZIP, Git tree exact. Protected COMMIT, signed C50/R9, W8 ve IV HOLD; plan/kabul delta 0.",
+      "missing": "13 kaynak farkı: 10 IAM/ORG/T1, 2 imzalı Runtime/Model/Memory tüketici, 1 frontend lock. Approved C50/R9, signed test, native SCA/lisans açık.",
+      "next": "MI03/04: 10 IAM/ORG/T1; MI07/08: signed sample adapter ve tüketici testi; MI01/10: frontend lock. Bağımsız uygun kaynak incelemeleri devam.",
+      "as_of": "2026-11-30",
       "evidence_refs": [
         "review",
         "plan",
@@ -3262,10 +3340,11 @@
         "rev33_projection_deadline_canonical_transfer_20261129",
         "rev34_read_transport_integration_20261129",
         "rev35_runtime_recovered_memory_source_transfer_20261129",
-        "rev36_windows_exact_archive_reconciliation_20261129"
+        "rev36_windows_exact_archive_reconciliation_20261129",
+        "rev37_strict_t1_route_transfer_20261130"
       ],
       "previous_status": "DEVAM",
-      "delta": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
+      "delta": "Rev37: PR60 kanonik merge PASS; iki exact PR56 payload (1 mevcut T1 port + 1 özgün R6 test) aktarıldı. 57/57 etkilenen özgün D0 test PASS, yeni benzersiz yöntem 0. Kaynak uyumu 578/593→580/593 (%97,47→%97,81); 15→13 fark. 584/584 manifest, 1915 dosya tam ZIP, Git tree exact. Protected COMMIT, signed C50/R9, W8 ve IV HOLD; plan/kabul delta 0.",
       "plan_checklist": {
         "done": 4,
         "total": 6,
@@ -3688,10 +3767,10 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "HOLD",
-      "ready": "D0 WorkItem readback önceki PR59'da kanonik. G7 19/19 tarihsel mock; gerçek protected COMMIT yok.",
+      "ready": "PR60 ile fail-closed for_protected_postgres ve özgün R6 kaynakları kanonik. 57/57 D0 regresyon; gerçek protected COMMIT yok.",
       "missing": "PR46 signed 12, G6A 2, gerçek G7, typed HUMAN COMMIT ve bağımsız custody.",
       "next": "Onaylı signed ortamda zorunlu gerçek akış; sonra exact dar kaynak transferi.",
-      "as_of": "2026-11-29",
+      "as_of": "2026-11-30",
       "evidence_refs": [
         "review",
         "plan",
@@ -3703,10 +3782,11 @@
         "r8_org_transfer_20261128",
         "pr56_current_raw_and_workitem_carryforward_20261129",
         "workitem_content_readback_integration_20261129",
-        "rev27_dependency_and_core_runtime_boundary_20261129"
+        "rev27_dependency_and_core_runtime_boundary_20261129",
+        "rev37_strict_t1_route_transfer_20261130"
       ],
       "previous_status": "HOLD",
-      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0.",
+      "delta": "Rev37: PR60 kanonik merge PASS; iki exact PR56 payload (1 mevcut T1 port + 1 özgün R6 test) aktarıldı. 57/57 etkilenen özgün D0 test PASS, yeni benzersiz yöntem 0. Kaynak uyumu 578/593→580/593 (%97,47→%97,81); 15→13 fark. 584/584 manifest, 1915 dosya tam ZIP, Git tree exact. Protected COMMIT, signed C50/R9, W8 ve IV HOLD; plan/kabul delta 0.",
       "plan_checklist": {
         "done": 2,
         "total": 5,
@@ -4851,10 +4931,10 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
+      "ready": "Rev37: PR60 kanonik merge PASS; iki exact PR56 payload (1 mevcut T1 port + 1 özgün R6 test) aktarıldı. 57/57 etkilenen özgün D0 test PASS, yeni benzersiz yöntem 0. Kaynak uyumu 578/593→580/593 (%97,47→%97,81); 15→13 fark. 584/584 manifest, 1915 dosya tam ZIP, Git tree exact. Protected COMMIT, signed C50/R9, W8 ve IV HOLD; plan/kabul delta 0.",
       "missing": "G6A 2, PR46 12, Scheduler SQL 6, R9 9 ve gerçek signed Memory/G7; C50/R9, W8/Chromium/IV HOLD.",
       "next": "MI01/10: C50/R9 ve signed PR46/G6A/G7/Scheduler SQL6, native SCA/lisans; tam build/Chromium/IV ayrı.",
-      "as_of": "2026-11-29",
+      "as_of": "2026-11-30",
       "evidence_refs": [
         "plan",
         "protected_preclaim_patch",
@@ -4886,10 +4966,11 @@
         "rev33_projection_deadline_canonical_transfer_20261129",
         "rev34_read_transport_integration_20261129",
         "rev35_runtime_recovered_memory_source_transfer_20261129",
-        "rev36_windows_exact_archive_reconciliation_20261129"
+        "rev36_windows_exact_archive_reconciliation_20261129",
+        "rev37_strict_t1_route_transfer_20261130"
       ],
       "previous_status": "AKTİF",
-      "delta": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
+      "delta": "Rev37: PR60 kanonik merge PASS; iki exact PR56 payload (1 mevcut T1 port + 1 özgün R6 test) aktarıldı. 57/57 etkilenen özgün D0 test PASS, yeni benzersiz yöntem 0. Kaynak uyumu 578/593→580/593 (%97,47→%97,81); 15→13 fark. 584/584 manifest, 1915 dosya tam ZIP, Git tree exact. Protected COMMIT, signed C50/R9, W8 ve IV HOLD; plan/kabul delta 0.",
       "plan_checklist": {
         "done": 3,
         "total": 4,
@@ -5176,20 +5257,21 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Tam exact ZIP ve preflight erişimi sağlandı; mevcut projection paketi 52/52 yerel doğrulandı; ürün tree değişmedi.",
+      "ready": "Rev37: PR60 kanonik merge PASS; iki exact PR56 payload (1 mevcut T1 port + 1 özgün R6 test) aktarıldı. 57/57 etkilenen özgün D0 test PASS, yeni benzersiz yöntem 0. Kaynak uyumu 578/593→580/593 (%97,47→%97,81); 15→13 fark. 584/584 manifest, 1915 dosya tam ZIP, Git tree exact. Protected COMMIT, signed C50/R9, W8 ve IV HOLD; plan/kabul delta 0.",
       "missing": "Kalan kritik Authority/Scheduler yamaları ve gerçek ürün bağlantıları HOLD.",
       "next": "Mevcut 31 farkın kalan teknik aktarım koşullarını kapat.",
-      "as_of": "2026-11-29",
+      "as_of": "2026-11-30",
       "evidence_refs": [
         "plan",
         "protected_preclaim_patch",
         "projection_mime_integration_20261129",
         "workitem_content_readback_integration_20261129",
         "canonical_ancestry_reconciliation_20261129",
-        "exact_archive_offline_projection_closure_20261129"
+        "exact_archive_offline_projection_closure_20261129",
+        "rev37_strict_t1_route_transfer_20261130"
       ],
       "previous_status": "AKTİF",
-      "delta": "Exact iki ZIP ve bütün ham manifest SHA-256 PASS (579/579, 593/593); özgün offline preflight çalıştırıldı, önceki 4 çakışma teyit edildi. Projection mevcut testleri 52/52 yerel PASS; ürün kaynak farkı 31→31, yeni kod/kanonik aktarım/plan-kabul delta 0.",
+      "delta": "Rev37: PR60 kanonik merge PASS; iki exact PR56 payload (1 mevcut T1 port + 1 özgün R6 test) aktarıldı. 57/57 etkilenen özgün D0 test PASS, yeni benzersiz yöntem 0. Kaynak uyumu 578/593→580/593 (%97,47→%97,81); 15→13 fark. 584/584 manifest, 1915 dosya tam ZIP, Git tree exact. Protected COMMIT, signed C50/R9, W8 ve IV HOLD; plan/kabul delta 0.",
       "plan_checklist": {
         "done": 2,
         "total": 3,
@@ -5674,16 +5756,17 @@
       "development_percent": null,
       "development_status": "HESAPLANAMADI",
       "status": "AKTİF",
-      "ready": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
+      "ready": "Rev37: PR60 kanonik merge PASS; iki exact PR56 payload (1 mevcut T1 port + 1 özgün R6 test) aktarıldı. 57/57 etkilenen özgün D0 test PASS, yeni benzersiz yöntem 0. Kaynak uyumu 578/593→580/593 (%97,47→%97,81); 15→13 fark. 584/584 manifest, 1915 dosya tam ZIP, Git tree exact. Protected COMMIT, signed C50/R9, W8 ve IV HOLD; plan/kabul delta 0.",
       "missing": "Çalışan bütünleşik ürün, tam arşiv ve eksik kabul kanıtları.",
       "next": "Her anlamlı işte ilgili satır, exact SHA, kanıt ve delta güncelle.",
-      "as_of": "2026-11-29",
+      "as_of": "2026-11-30",
       "evidence_refs": [
         "plan",
-        "rev36_windows_exact_archive_reconciliation_20261129"
+        "rev36_windows_exact_archive_reconciliation_20261129",
+        "rev37_strict_t1_route_transfer_20261130"
       ],
       "previous_status": "AKTİF",
-      "delta": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
+      "delta": "Rev37: PR60 kanonik merge PASS; iki exact PR56 payload (1 mevcut T1 port + 1 özgün R6 test) aktarıldı. 57/57 etkilenen özgün D0 test PASS, yeni benzersiz yöntem 0. Kaynak uyumu 578/593→580/593 (%97,47→%97,81); 15→13 fark. 584/584 manifest, 1915 dosya tam ZIP, Git tree exact. Protected COMMIT, signed C50/R9, W8 ve IV HOLD; plan/kabul delta 0.",
       "plan_checklist": {
         "done": 2,
         "total": 4,
@@ -5741,10 +5824,10 @@
       ],
       "development_percent": null,
       "status": "DEVAM",
-      "ready": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
-      "missing": "15 kaynak farkı: 12 IAM/ORG/T1, 2 imzalı Runtime/Model/Memory tüketici, 1 frontend lock. Approved C50/R9 ve signed test, native SCA/lisans açık.",
-      "next": "MI03/04: 12 IAM/ORG/T1; MI07/08: signed sample adapter ve özgün tüketici testi; MI01/10: frontend lock. Exact gate kapanışı.",
-      "as_of": "2026-11-29",
+      "ready": "Rev37: PR60 kanonik merge PASS; iki exact PR56 payload (1 mevcut T1 port + 1 özgün R6 test) aktarıldı. 57/57 etkilenen özgün D0 test PASS, yeni benzersiz yöntem 0. Kaynak uyumu 578/593→580/593 (%97,47→%97,81); 15→13 fark. 584/584 manifest, 1915 dosya tam ZIP, Git tree exact. Protected COMMIT, signed C50/R9, W8 ve IV HOLD; plan/kabul delta 0.",
+      "missing": "13 kaynak farkı: 10 IAM/ORG/T1, 2 imzalı Runtime/Model/Memory tüketici, 1 frontend lock. Approved C50/R9, signed test, native SCA/lisans açık.",
+      "next": "MI03/04: 10 IAM/ORG/T1; MI07/08: signed sample adapter ve tüketici testi; MI01/10: frontend lock. Bağımsız uygun kaynak incelemeleri devam.",
+      "as_of": "2026-11-30",
       "evidence_refs": [
         "plan",
         "review",
@@ -5774,7 +5857,8 @@
         "rev33_projection_deadline_canonical_transfer_20261129",
         "rev34_read_transport_integration_20261129",
         "rev35_runtime_recovered_memory_source_transfer_20261129",
-        "rev36_windows_exact_archive_reconciliation_20261129"
+        "rev36_windows_exact_archive_reconciliation_20261129",
+        "rev37_strict_t1_route_transfer_20261130"
       ],
       "closed": false,
       "plan_checklist": {
@@ -5797,7 +5881,7 @@
         "percent": 66.7
       },
       "delta_pp": 0,
-      "delta": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0."
+      "delta": "Rev37: PR60 kanonik merge PASS; iki exact PR56 payload (1 mevcut T1 port + 1 özgün R6 test) aktarıldı. 57/57 etkilenen özgün D0 test PASS, yeni benzersiz yöntem 0. Kaynak uyumu 578/593→580/593 (%97,47→%97,81); 15→13 fark. 584/584 manifest, 1915 dosya tam ZIP, Git tree exact. Protected COMMIT, signed C50/R9, W8 ve IV HOLD; plan/kabul delta 0."
     },
     {
       "operational_number": 2,
@@ -6000,10 +6084,10 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "D0 WorkItem readback önceki PR59'da kanonik. G7 19/19 tarihsel mock; gerçek protected COMMIT yok.",
+      "ready": "PR60 fail-closed strict T1 giriş ve R6 kaynak aktarımı kanonik; 57/57 D0 regresyon. Gerçek PG/COMMIT ve signed chain açık.",
       "missing": "PR46 signed 12, G6A 2, gerçek G7, typed HUMAN COMMIT ve bağımsız custody.",
       "next": "Onaylı signed ortamda zorunlu gerçek akış; sonra exact dar kaynak transferi.",
-      "as_of": "2026-11-29",
+      "as_of": "2026-11-30",
       "evidence_refs": [
         "plan",
         "review",
@@ -6015,7 +6099,8 @@
         "r8_org_transfer_20261128",
         "pr56_current_raw_and_workitem_carryforward_20261129",
         "workitem_content_readback_integration_20261129",
-        "rev27_dependency_and_core_runtime_boundary_20261129"
+        "rev27_dependency_and_core_runtime_boundary_20261129",
+        "rev37_strict_t1_route_transfer_20261130"
       ],
       "closed": false,
       "plan_checklist": {
@@ -6041,7 +6126,7 @@
         "percent": 33.3
       },
       "delta_pp": 0,
-      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0."
+      "delta": "Rev37: PR60 kanonik merge PASS; iki exact PR56 payload (1 mevcut T1 port + 1 özgün R6 test) aktarıldı. 57/57 etkilenen özgün D0 test PASS, yeni benzersiz yöntem 0. Kaynak uyumu 578/593→580/593 (%97,47→%97,81); 15→13 fark. 584/584 manifest, 1915 dosya tam ZIP, Git tree exact. Protected COMMIT, signed C50/R9, W8 ve IV HOLD; plan/kabul delta 0."
     },
     {
       "operational_number": 7,
@@ -6055,10 +6140,10 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "Core/ORG 19/19 SQLite tarihsel mock, 7/7 SQL fixture pin; PR59 D0 readback kanonik.",
+      "ready": "PR60 fail-closed strict T1 giriş ve R6 kaynak aktarımı kanonik; 57/57 D0 regresyon. Gerçek PG/COMMIT ve signed chain açık.",
       "missing": "Gerçek PG/RLS/COMMIT ve A1 owner/custody; signed T1 zinciri.",
       "next": "Gerçek A1 sözleşme ve approved signed ortam; mock kanıtını kabul sayma.",
-      "as_of": "2026-11-29",
+      "as_of": "2026-11-30",
       "evidence_refs": [
         "plan",
         "review",
@@ -6069,7 +6154,8 @@
         "pr56_current_raw_and_workitem_carryforward_20261129",
         "workitem_content_readback_integration_20261129",
         "rev26_ceo_finance_workitem_canonical_transfer_20261129",
-        "rev27_dependency_and_core_runtime_boundary_20261129"
+        "rev27_dependency_and_core_runtime_boundary_20261129",
+        "rev37_strict_t1_route_transfer_20261130"
       ],
       "closed": false,
       "plan_checklist": {
@@ -6104,7 +6190,7 @@
         "percent": 27.8
       },
       "delta_pp": 0,
-      "delta": "17 kalan kaynak farkı korundu; yeni kanonik merge yok. Yerel 593 aday ve 582 kanonik payload exact Git tree rekonstrüksiyonu PASS; güncel manifest blob pinleri ağaç hesabında kullanıldı. Runtime/MEM05E 7 + Core/ORG G7 19 = 26/26 kripto importu engellenmiş D0/mock PASS; ilk eksik SQL fixture koşumu 7 PASS/19 ERROR, ardından 7/7 SQL blob doğrulandı. Lock 61/61 integrity alanı, 4/4 kök metadata ve 2/2 override eşleşmesi; 14 LGPL içeren Sharp/libvips kaydı, binary/security/lisans HOLD. C50 signed, PR46, G6A, G7 gerçek zincir, W8 ve IV açık. Plan/kabul delta 0."
+      "delta": "Rev37: PR60 kanonik merge PASS; iki exact PR56 payload (1 mevcut T1 port + 1 özgün R6 test) aktarıldı. 57/57 etkilenen özgün D0 test PASS, yeni benzersiz yöntem 0. Kaynak uyumu 578/593→580/593 (%97,47→%97,81); 15→13 fark. 584/584 manifest, 1915 dosya tam ZIP, Git tree exact. Protected COMMIT, signed C50/R9, W8 ve IV HOLD; plan/kabul delta 0."
     },
     {
       "operational_number": 8,
@@ -6366,10 +6452,10 @@
       ],
       "development_percent": null,
       "status": "HOLD",
-      "ready": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0.",
+      "ready": "Rev37: PR60 kanonik merge PASS; iki exact PR56 payload (1 mevcut T1 port + 1 özgün R6 test) aktarıldı. 57/57 etkilenen özgün D0 test PASS, yeni benzersiz yöntem 0. Kaynak uyumu 578/593→580/593 (%97,47→%97,81); 15→13 fark. 584/584 manifest, 1915 dosya tam ZIP, Git tree exact. Protected COMMIT, signed C50/R9, W8 ve IV HOLD; plan/kabul delta 0.",
       "missing": "G6A 2, PR46 12, Scheduler SQL 6, R9 9 ve gerçek signed Memory/G7; C50/R9, W8/Chromium/IV HOLD.",
       "next": "MI01/10: approved C50/native SCA/lisans ve gerekli Windows toolchain; signed 41 planlı çağrı ayrı exact test scope, C07→C08→C05.",
-      "as_of": "2026-11-29",
+      "as_of": "2026-11-30",
       "evidence_refs": [
         "plan",
         "review",
@@ -6406,7 +6492,8 @@
         "rev33_projection_deadline_canonical_transfer_20261129",
         "rev34_read_transport_integration_20261129",
         "rev35_runtime_recovered_memory_source_transfer_20261129",
-        "rev36_windows_exact_archive_reconciliation_20261129"
+        "rev36_windows_exact_archive_reconciliation_20261129",
+        "rev37_strict_t1_route_transfer_20261130"
       ],
       "closed": false,
       "plan_checklist": {
@@ -6466,7 +6553,7 @@
         "percent": 20.9
       },
       "delta_pp": 0,
-      "delta": "Rev36: H01 Windows 3 dosya SHA256 3/3; iki tam ZIP CRC, manifest 583/583 ve 593/593, tüm 1913+1966 Git blob yolu ve yeniden hesaplanan root tree SHA 2/2 exact canlı GitHub ile eş. Tam kaynak arşivi güncel, ürün uyumu 578/593 (%97,47), 15 fark değişmedi. Windows Python3.13.17, Chrome/Edge mevcut bildirildi; MSVC C++/SDK/Rust/Perl/PG tespit edilmedi. OpenSSL/PyCA 2/2 object availability bildirildi, bağımsız binary/onay değil. PR52 DO NOT INSTALL, signed/build/IV HOLD. Plan/kabul delta 0."
+      "delta": "Rev37: PR60 kanonik merge PASS; iki exact PR56 payload (1 mevcut T1 port + 1 özgün R6 test) aktarıldı. 57/57 etkilenen özgün D0 test PASS, yeni benzersiz yöntem 0. Kaynak uyumu 578/593→580/593 (%97,47→%97,81); 15→13 fark. 584/584 manifest, 1915 dosya tam ZIP, Git tree exact. Protected COMMIT, signed C50/R9, W8 ve IV HOLD; plan/kabul delta 0."
     }
   ],
   "maintenance": {
@@ -7227,6 +7314,30 @@
       "evidence_ref": "rev36_windows_exact_archive_reconciliation_20261129",
       "closed_criteria": [],
       "acceptance_delta_pp": 0
+    },
+    {
+      "revision": 37,
+      "date": "2026-11-30",
+      "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+      "canonical": "2800aa0546f62c726f040b070897f39b4087704f",
+      "changed_sections": [
+        1,
+        3,
+        9,
+        28,
+        32,
+        40
+      ],
+      "changed_operational": [
+        1,
+        6,
+        7,
+        12
+      ],
+      "reason": "Rev37: PR60 kanonik merge PASS; iki exact PR56 payload (1 mevcut T1 port + 1 özgün R6 test) aktarıldı. 57/57 etkilenen özgün D0 test PASS, yeni benzersiz yöntem 0. Kaynak uyumu 578/593→580/593 (%97,47→%97,81); 15→13 fark. 584/584 manifest, 1915 dosya tam ZIP, Git tree exact. Protected COMMIT, signed C50/R9, W8 ve IV HOLD; plan/kabul delta 0.",
+      "evidence_ref": "rev37_strict_t1_route_transfer_20261130",
+      "closed_criteria": [],
+      "acceptance_delta_pp": 0
     }
   ],
   "active_subtask_progress": {
@@ -7479,14 +7590,14 @@
       "evidence_ref": "rev36_windows_exact_archive_reconciliation_20261129"
     },
     "current_readback": {
-      "canonical": "0f131276e28de4a3651b13d2881ceb40483a5b15",
+      "canonical": "2800aa0546f62c726f040b070897f39b4087704f",
       "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
-      "canonical_entries": 583,
+      "canonical_entries": 584,
       "candidate_entries": 593,
-      "exact_same": 578,
-      "missing": 10,
-      "changed": 5,
-      "evidence_ref": "rev36_windows_exact_archive_reconciliation_20261129"
+      "exact_same": 580,
+      "missing": 9,
+      "changed": 4,
+      "evidence_ref": "rev37_strict_t1_route_transfer_20261130"
     },
     "workitem_content_readback": {
       "source_transfer": {
@@ -7852,6 +7963,83 @@
         "changed": 5,
         "evidence_ref": "rev36_windows_exact_archive_reconciliation_20261129"
       }
+    },
+    "rev37_strict_t1_route_transfer": {
+      "revision": 37,
+      "date": "2026-11-30",
+      "classification": "ACTUAL_CANONICAL_SOURCE_TRANSFER_AND_ISOLATED_D0_REGRESSION_NOT_ACCEPTANCE",
+      "canonical": "2800aa0546f62c726f040b070897f39b4087704f",
+      "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+      "previous_canonical": "0f131276e28de4a3651b13d2881ceb40483a5b15",
+      "pr": 60,
+      "source_commit": "5027ed479dec8518e1a0924a7c5ef34a2a9e65a2",
+      "manifest": "7e04628a8e7fca2c6c922aa2860e514f0d422b40",
+      "root_tree": "a4cf8200df075711f8a9a9fbf2a8ebd93540569a",
+      "product_tree": "3cbee6ea628c5c407cbbedaa855a4975092fb852",
+      "catalog": "catalog/revisions/H01_REV37_STRICT_T1_ROUTE_TRANSFER_20261130.json",
+      "catalog_blob": "e078780c049327994d7b1f18ac701149776f0bc6",
+      "source": {
+        "modified": 1,
+        "added_original_test": 1,
+        "retained": 582,
+        "prior_differences": 15,
+        "remaining_differences": 13,
+        "remaining_groups": {
+          "iam_org_t1": 10,
+          "runtime_model_memory": 2,
+          "frontend_lock": 1
+        }
+      },
+      "validation": {
+        "pass": 57,
+        "fail": 0,
+        "error": 0,
+        "skip": 0,
+        "new_unique_methods": 0,
+        "raw_log_sha256": "a3ee6ec64ee25964b20287b2ce7cd09de7b133a53a68d92e4b970f927ca0cbbb",
+        "raw_log_storage": "conversation artifact; GitHub catalog records exact hash and result",
+        "classification": "D0 stdlib SQLite and mocks; no external dependency imports"
+      },
+      "archive": {
+        "name": "AIOS_REV37_FULL_SOURCE_2800aa05.zip",
+        "bytes": 6308688,
+        "sha256": "c55fbd328a09b23a0f495856e36f9fa080cc981121fe58296c8d3cd775727969",
+        "repository_blob_paths": 1915,
+        "payloads": 584,
+        "root_tree": "a4cf8200df075711f8a9a9fbf2a8ebd93540569a",
+        "verification": "Local exact base + six postimages, 6/6 remote blob match; reconstructed root equals created GitHub tree; ZIP CRC and manifest PASS."
+      },
+      "architecture": {
+        "master_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+        "read_ranges": [
+          "21114-21118",
+          "21201-21232",
+          "21319-21330"
+        ],
+        "normative_change": false
+      },
+      "readback": {
+        "canonical": "2800aa0546f62c726f040b070897f39b4087704f",
+        "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+        "canonical_entries": 584,
+        "candidate_entries": 593,
+        "exact_same": 580,
+        "missing": 9,
+        "changed": 4,
+        "evidence_ref": "rev37_strict_t1_route_transfer_20261130"
+      },
+      "plan_criterion_delta": 0,
+      "acceptance_delta_pp": 0,
+      "gates": {
+        "protected_commit": "HOLD",
+        "signed": "HOLD",
+        "dependency": "PR52 DO NOT INSTALL",
+        "build": "NOT_RUN",
+        "browser": "NOT_RUN",
+        "independent": "HOLD"
+      },
+      "rollback": "Normal revert PR60; no history rewrite.",
+      "next": "MI03/04 remaining signed IAM/ORG/T1 group; MI07/08 signed sample; MI01/10 lock. Continue independently applicable product work."
     }
   }
 }
