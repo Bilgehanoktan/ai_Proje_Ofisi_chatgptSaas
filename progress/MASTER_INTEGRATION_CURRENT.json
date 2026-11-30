@@ -18017,10 +18017,10 @@
     "checklist_revision": 2,
     "checklist_status": "PROVISIONAL_REPORTING_METRIC",
     "checklist_rule": "Numeric completed/total plan milestone percentages; distinct from official weighted development and acceptance; no rollup averaging.",
-    "latest_table_revision": 39,
-    "latest_candidate": "aed1175329856d37c654ad9d87f92d0d6526ccc7",
+    "latest_table_revision": 40,
+    "latest_candidate": "02ebc3fba445e9405a9cfe027410668cdb47cc3c",
     "latest_delta_pp": 0,
-    "latest_delivery": "Rev39 D5-B independent read-only source and test transfer; 49/49 PASS, 8 new tests; 131/131 staged group remains HOLD",
+    "latest_delivery": "Rev40: 13/13 local review source union; candidate retains Rev39 regression; 594 payloads verified; canonical 13 open; dependency gates unchanged.",
     "architecture_read_required": "H01 2026-11-28: every development/table update reads actual full Design Master relevant sections and applicable current addenda, exact source hash/lines, not index only; missing scope HOLD.",
     "active_subtask_progress": {
       "scope": "Existing three-file quarantine patch and four original suites only; no plan milestone closure or weighted development. Additional required PR46 signed flow separate.",
@@ -18273,13 +18273,15 @@
       },
       "current_readback": {
         "canonical": "cd081a27f95a4a8823fda83f03c72b767b58b893",
-        "candidate": "aed1175329856d37c654ad9d87f92d0d6526ccc7",
+        "candidate": "02ebc3fba445e9405a9cfe027410668cdb47cc3c",
         "canonical_entries": 586,
-        "candidate_entries": 593,
-        "exact_same": 580,
+        "candidate_entries": 594,
+        "exact_same": 581,
+        "fixed_reference_same": 580,
+        "fixed_reference_total": 593,
         "missing": 8,
         "changed": 5,
-        "evidence_ref": "rev39_d5b_readback_transfer_20261201"
+        "evidence_ref": "rev40_remaining_13_closure_20261201"
       },
       "workitem_content_readback": {
         "source_transfer": {
@@ -18890,20 +18892,243 @@
         "archive_sha256": "0206fc5a05072d0d192ed35c20d20cd3d507eb2aa46afd8d88f1ad49e11450ca",
         "evidence_archive_sha256": "e7c977f717f70975987f21cb9904de4cbb8abab38557049bef89bb841aad78fc",
         "main": "b4e055e25a59e25fc87d846aeb36540fbaa91f67"
+      },
+      "rev40_remaining_13_closure_20261201": {
+        "revision": 40,
+        "date": "2026-12-01",
+        "classification": "REVIEW_UNION_COMPLETE_CANONICAL_PROMOTION_HOLD",
+        "canonical": "cd081a27f95a4a8823fda83f03c72b767b58b893",
+        "prior_candidate": "aed1175329856d37c654ad9d87f92d0d6526ccc7",
+        "candidate": "02ebc3fba445e9405a9cfe027410668cdb47cc3c",
+        "candidate_tree": "031057b159e054cb5b532f8e56ace84bb2f08254",
+        "candidate_manifest": "a467a601fc0a71c3aff097f99c83f0d382f37763",
+        "architecture": {
+          "blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+          "sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+          "lines": [
+            "21114-21145",
+            "21201-21232",
+            "21319-21330",
+            "51866-51887",
+            "53091-53112",
+            "51432-51450",
+            "51545-51563",
+            "52077-52095",
+            "52298-52315"
+          ],
+          "normative_change": false
+        },
+        "scope": [
+          {
+            "path": "product/ai-company-os-backend/app/core/iam_session.py",
+            "preimage": "864fe30c72ebcc6783575c62f98748fb2d9cfff6",
+            "blob": "f3c37428acd475e09c228bce47d534d6584cd944",
+            "bytes": 15424,
+            "sha256": "f2850117721cad5d8b5f0d981a8562da8f81359fae9aa9b28c46b63b8b3193e3",
+            "group": "A"
+          },
+          {
+            "path": "product/ai-company-os-backend/app/core/transaction/core_org_session_review.py",
+            "preimage": null,
+            "blob": "83f8b81925025fe1dc8fdf5128455862be7bd2c2",
+            "bytes": 6746,
+            "sha256": "3be4022d3c5530b860282e12108f9a424ed2e7504bd6b99b259e6321806c47ae",
+            "group": "A"
+          },
+          {
+            "path": "product/ai-company-os-backend/app/core/transaction/identity_fence_review.py",
+            "preimage": "0de8015bc124b4cb2c6bee921bc57ef9a2b77bb3",
+            "blob": "7dcf5ce03df531f369b1705b8aacfe9c1d61385d",
+            "bytes": 8738,
+            "sha256": "9ea2425e28d3bb98ac7a9a50bf581cc47c17f080f5217cc41ec07619a80f5347",
+            "group": "A"
+          },
+          {
+            "path": "product/ai-company-os-backend/app/core/transaction/intent_authority.py",
+            "preimage": "fa47acd32adb309896f762ec50e47bf26641adbb",
+            "blob": "d492c6d3ea99214e28c0fa4e772139169bd39a17",
+            "bytes": 10066,
+            "sha256": "c1d0cef446a374885054d6cda8852c273297c05f92eed3debcde42e4c5127125",
+            "group": "A"
+          },
+          {
+            "path": "product/ai-company-os-backend/app/core/transaction/org_membership_review.py",
+            "preimage": null,
+            "blob": "14787a8c7e73e68f25d3ccc91b414e2c1b0d12ee",
+            "bytes": 9219,
+            "sha256": "99def2fc353d2b704bc6dca49548133695317b3c2c583d3d01383dba2cac28bd",
+            "group": "A"
+          },
+          {
+            "path": "product/ai-company-os-backend/app/engines/model_gateway/sample_adapter.py",
+            "preimage": "86ddb2771c881dd3da6bc2b5845bf98f3577c713",
+            "blob": "39b7b65eb55cb29530120d477a334543e0ba3dfe",
+            "bytes": 8796,
+            "sha256": "cb34d32c1bdd3c129f90767f422395630b5239ab6b653f7a95994f5e5dcb830b",
+            "group": "B"
+          },
+          {
+            "path": "product/ai-company-os-backend/tests/test_authority_wrapper_0213.py",
+            "preimage": "f921dbe2abc114cb2b7ff2eb384468a5779eee5b",
+            "blob": "f2176332ebdef0c0b0597977582bab5c5b34c59d",
+            "bytes": 8792,
+            "sha256": "d8363de0bab41ed8ee6625d996f8ba63d21ff24d33e831c87ad7a3dc8a993c1f",
+            "group": "A"
+          },
+          {
+            "path": "product/ai-company-os-backend/tests/test_core_org_session_sqlite_d5g7.py",
+            "preimage": null,
+            "blob": "ed8963a87d69d62ae8a827a2d5c681c6cd1eb463",
+            "bytes": 13538,
+            "sha256": "7d4e811a54aec1dd81ad3a27a86ec0af394896244d907040f28b946935d65e9e",
+            "group": "A"
+          },
+          {
+            "path": "product/ai-company-os-backend/tests/test_iam_authority_d5g2.py",
+            "preimage": null,
+            "blob": "16bfc7013ae77cdcf437227b9fb6ac8a9a69d08c",
+            "bytes": 11216,
+            "sha256": "d3ee505241afee5255080ce046bd078d76e9e12dce8c1c438f1cf228b2f1f043",
+            "group": "A"
+          },
+          {
+            "path": "product/ai-company-os-backend/tests/test_iam_identity_d5g4.py",
+            "preimage": null,
+            "blob": "8c6f69cf0a489b7bef9a26f7f67b73307c738f6f",
+            "bytes": 7172,
+            "sha256": "c324e7ef91f4b106f76113b03cec40e4fc3d493b5405a1b249458b4756c3f331",
+            "group": "A"
+          },
+          {
+            "path": "product/ai-company-os-backend/tests/test_iam_org_d5g5.py",
+            "preimage": null,
+            "blob": "23dda21091b82f0da61753b266e765d5c0d3c96f",
+            "bytes": 6390,
+            "sha256": "2ee0f3d580038c2b60464324385bbb5c135807588671fc10929535e89ea8e8df",
+            "group": "A"
+          },
+          {
+            "path": "product/ai-company-os-backend/tests/test_recovered_sample_consumer.py",
+            "preimage": null,
+            "blob": "e5ab929cf0c4281bd51ef6f131b04831d80ef205",
+            "bytes": 6971,
+            "sha256": "28fe78023ad0fa8c20a25732766ee90d58c279f02f611b92fb653d29e556f9f2",
+            "group": "B"
+          },
+          {
+            "path": "product/ai-company-os-frontend/package-lock.json",
+            "preimage": null,
+            "blob": "4cd33f437df85d7e74c7946a0999f76adf2e31fe",
+            "bytes": 33618,
+            "sha256": "036fd649daf67874646018c12de91b6e27bb38acc3a0aef2989f7b67aad06c88",
+            "group": "C"
+          }
+        ],
+        "metrics": {
+          "fixed_reference_same": 580,
+          "fixed_reference_total": 593,
+          "live_candidate_same": 581,
+          "live_candidate_total": 594,
+          "canonical_entries": 586,
+          "missing": 8,
+          "changed": 5,
+          "remaining": 13,
+          "local_union_entries": 594,
+          "canonical_source_delta": 0,
+          "new_unique_test_methods": 0,
+          "acceptance_delta_pp": 0,
+          "weighted": "HESAPLANAMADI"
+        },
+        "validation": {
+          "source_archive": "594/594 bytes/SHA256 local; all 13 target blob IDs exact remote",
+          "candidate_test_transfer": "canonical D5-B test exact blob 37c7b4302abc3f95c81c3c25cfa49d9413d8f1da",
+          "python_ast": "12/12 target paths",
+          "lock_root_metadata": "PASS; 61 non-root package records, no installation",
+          "d5b": "8/8 existing tests in full union; Python 3.13.5 -I -S -B; cryptography/psycopg/fastapi/httpx/requests imports denied",
+          "raw_log_sha256": "0c562fd8ebf361e1951916b1e14af969f0007db8ab59be07f0a0c44bbc1a3099",
+          "initial_runner_invocation": "zero tests, argument omitted; corrected invocation counted 8 only",
+          "crypto_static_inventory": "10 direct imports across 5 product app Python files; Ed25519 and InvalidSignature; not dynamic or transitive reachability proof",
+          "crypto_inventory_sha256": "f3bee66784475286f978cef4cc6fb14d9f08a6c3227eaf39553a9b5d8eaf2bee",
+          "prior_131": "Rev39 D0 nine-file stage; not exact full signed wrapper; retain only scoped evidence"
+        },
+        "dependency": {
+          "pr52": "28754b7b1a2c4387c03ef7df8bb6018d67f6dd08",
+          "c50_lock": "46cec5f605701a5b8c97c91f3d412f9907b71021",
+          "r9_record": "38b4c8249b9747c53f49b3840405fb63caa61756",
+          "status": "DO NOT INSTALL",
+          "observed_local_metadata": "cryptography 46.0.4/cffi 2.0.0/pycparser 3.0 not approved; no imports or installs",
+          "crypto": "50.0.2 vendor wheels OpenSSL 4.0.3; CVE-2026-95692 affects 4.0 <4.0.4 and 3.5 <3.5.10; old 46.0.4 also predates CVE-2026-39892 fix; source build or patched publisher wheel needs full fresh advisory/ABI/hash/license review. Narrow Ed25519-only D0 disposition possible only by independent Security, no inference from static import inventory.",
+          "native": "Original lock sharp 0.35.5/libvips 1.3.4. Previous Rev31 successor 0.35.6/1.3.5 still Expat 2.11.0 affected CVE-2026-137992; CVE-2026-137951 requires build applicability. Require exact patched build or independently accepted narrow disposition. No blind npm ci or npm lock regeneration.",
+          "r9": "R9 API20 FastAPI 0.163.2 separate review candidate; current C50 lock FastAPI 0.163.0. Need scoped crypto-only runtime or reviewed complete R9/C50 union, no global upgrade. CPython runtime/OpenSSL separate from bundled wheel."
+        },
+        "groups": [
+          {
+            "id": "P0-CRYPTO",
+            "owner": "MI01 + independent Security",
+            "prerequisites": [],
+            "status": "HOLD",
+            "exit": "reviewed immutable patched publisher wheel or reproducible source wheel, exact Python ABI/OS, OpenSSL supported patched version, full advisory + license + provenance + lock + RECORD; independent bounded D0 disposition if applicable; no install before required review"
+          },
+          {
+            "id": "A",
+            "owner": "MI03/04 central writer; independent Security for gate",
+            "count": 10,
+            "prerequisites": [
+              "P0-CRYPTO"
+            ],
+            "status": "STAGED_HOLD",
+            "exit": "full PR46 12 original methods + affected authority/T1/fullchain/signed witness/ORG current-store tests on exact approved environment; preserve existing D0 checks, known joint-restore risk HOLD and no real grant/COMMIT; atomic ten-file source group + manifest and readback; rollback normal revert",
+            "target_remaining": 3
+          },
+          {
+            "id": "B",
+            "owner": "MI07/08",
+            "count": 2,
+            "prerequisites": [
+              "P0-CRYPTO"
+            ],
+            "status": "STAGED_HOLD",
+            "exit": "original test_recovered_sample_consumer and affected signed checkpoint/recovery/MEM05E chain; invalid pins/expiry/revocation/no provider/no spend/no fallback; source and tests transferred together, actual independent acceptance remains HOLD",
+            "target_remaining": 1
+          },
+          {
+            "id": "C",
+            "owner": "MI01/05/10",
+            "count": 1,
+            "prerequisites": [
+              "native security/license disposition"
+            ],
+            "status": "STAGED_HOLD",
+            "exit": "native binaries + lock transitive provenance/SRI/license/notice/CVE/build flags, exact supported patched package successor or independent bounded disposition, package.json alignment, affected build/typecheck/regression; no full W8 claim; if changed pin align both branches without deleting original",
+            "target_remaining": 0
+          }
+        ],
+        "archive": {
+          "name": "AIOS_REV40_REVIEW_ONLY_594.zip",
+          "sha256": "a8ea8634e0084c198afe346c4c31ea2adfd55862cfeba67cde2f3aa24944bab3",
+          "bytes": 6351725,
+          "repo_files": 1928,
+          "classification": "Local full review union from canonical plus 13 exact candidate product payloads, includes HOLD README; not exact candidate Git root or release."
+        },
+        "plan_path": "docs/master-integration/REMAINING_13_INTEGRATION_PLAN_20261201.md",
+        "rollback": "Revert candidate test/manifest only if necessary; no branch deletion, retain prior candidate and all gates. Future authorized groups use separate nonforce commits with expected-parent and exact readback.",
+        "next": "MI01/10 prepare patched cryptography artifact disposition first; run A/B scoped mandatory tests only after dependency approval; C parallel."
       }
     },
     "latest_dependency_evidence_ref": "rev31_raw_inventory_reconciliation_native_risk_20261129",
-    "latest_source_integrity_evidence_ref": "rev39_d5b_readback_transfer_20261201",
+    "latest_source_integrity_evidence_ref": "rev40_remaining_13_closure_20261201",
     "latest_finance_evidence_ref": "rev26_ceo_finance_workitem_canonical_transfer_20261129",
     "current_readback": {
       "canonical": "cd081a27f95a4a8823fda83f03c72b767b58b893",
-      "candidate": "aed1175329856d37c654ad9d87f92d0d6526ccc7",
+      "candidate": "02ebc3fba445e9405a9cfe027410668cdb47cc3c",
       "canonical_entries": 586,
-      "candidate_entries": 593,
-      "exact_same": 580,
+      "candidate_entries": 594,
+      "exact_same": 581,
+      "fixed_reference_same": 580,
+      "fixed_reference_total": 593,
       "missing": 8,
       "changed": 5,
-      "evidence_ref": "rev39_d5b_readback_transfer_20261201"
+      "evidence_ref": "rev40_remaining_13_closure_20261201"
     }
   },
   "h01_maximum_controlled_integration_20261129": {
@@ -19184,5 +19409,226 @@
     "archive_sha256": "0206fc5a05072d0d192ed35c20d20cd3d507eb2aa46afd8d88f1ad49e11450ca",
     "evidence_archive_sha256": "e7c977f717f70975987f21cb9904de4cbb8abab38557049bef89bb841aad78fc",
     "main": "b4e055e25a59e25fc87d846aeb36540fbaa91f67"
+  },
+  "h01_rev40_remaining_13_closure_20261201": {
+    "revision": 40,
+    "date": "2026-12-01",
+    "classification": "REVIEW_UNION_COMPLETE_CANONICAL_PROMOTION_HOLD",
+    "canonical": "cd081a27f95a4a8823fda83f03c72b767b58b893",
+    "prior_candidate": "aed1175329856d37c654ad9d87f92d0d6526ccc7",
+    "candidate": "02ebc3fba445e9405a9cfe027410668cdb47cc3c",
+    "candidate_tree": "031057b159e054cb5b532f8e56ace84bb2f08254",
+    "candidate_manifest": "a467a601fc0a71c3aff097f99c83f0d382f37763",
+    "architecture": {
+      "blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+      "sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+      "lines": [
+        "21114-21145",
+        "21201-21232",
+        "21319-21330",
+        "51866-51887",
+        "53091-53112",
+        "51432-51450",
+        "51545-51563",
+        "52077-52095",
+        "52298-52315"
+      ],
+      "normative_change": false
+    },
+    "scope": [
+      {
+        "path": "product/ai-company-os-backend/app/core/iam_session.py",
+        "preimage": "864fe30c72ebcc6783575c62f98748fb2d9cfff6",
+        "blob": "f3c37428acd475e09c228bce47d534d6584cd944",
+        "bytes": 15424,
+        "sha256": "f2850117721cad5d8b5f0d981a8562da8f81359fae9aa9b28c46b63b8b3193e3",
+        "group": "A"
+      },
+      {
+        "path": "product/ai-company-os-backend/app/core/transaction/core_org_session_review.py",
+        "preimage": null,
+        "blob": "83f8b81925025fe1dc8fdf5128455862be7bd2c2",
+        "bytes": 6746,
+        "sha256": "3be4022d3c5530b860282e12108f9a424ed2e7504bd6b99b259e6321806c47ae",
+        "group": "A"
+      },
+      {
+        "path": "product/ai-company-os-backend/app/core/transaction/identity_fence_review.py",
+        "preimage": "0de8015bc124b4cb2c6bee921bc57ef9a2b77bb3",
+        "blob": "7dcf5ce03df531f369b1705b8aacfe9c1d61385d",
+        "bytes": 8738,
+        "sha256": "9ea2425e28d3bb98ac7a9a50bf581cc47c17f080f5217cc41ec07619a80f5347",
+        "group": "A"
+      },
+      {
+        "path": "product/ai-company-os-backend/app/core/transaction/intent_authority.py",
+        "preimage": "fa47acd32adb309896f762ec50e47bf26641adbb",
+        "blob": "d492c6d3ea99214e28c0fa4e772139169bd39a17",
+        "bytes": 10066,
+        "sha256": "c1d0cef446a374885054d6cda8852c273297c05f92eed3debcde42e4c5127125",
+        "group": "A"
+      },
+      {
+        "path": "product/ai-company-os-backend/app/core/transaction/org_membership_review.py",
+        "preimage": null,
+        "blob": "14787a8c7e73e68f25d3ccc91b414e2c1b0d12ee",
+        "bytes": 9219,
+        "sha256": "99def2fc353d2b704bc6dca49548133695317b3c2c583d3d01383dba2cac28bd",
+        "group": "A"
+      },
+      {
+        "path": "product/ai-company-os-backend/app/engines/model_gateway/sample_adapter.py",
+        "preimage": "86ddb2771c881dd3da6bc2b5845bf98f3577c713",
+        "blob": "39b7b65eb55cb29530120d477a334543e0ba3dfe",
+        "bytes": 8796,
+        "sha256": "cb34d32c1bdd3c129f90767f422395630b5239ab6b653f7a95994f5e5dcb830b",
+        "group": "B"
+      },
+      {
+        "path": "product/ai-company-os-backend/tests/test_authority_wrapper_0213.py",
+        "preimage": "f921dbe2abc114cb2b7ff2eb384468a5779eee5b",
+        "blob": "f2176332ebdef0c0b0597977582bab5c5b34c59d",
+        "bytes": 8792,
+        "sha256": "d8363de0bab41ed8ee6625d996f8ba63d21ff24d33e831c87ad7a3dc8a993c1f",
+        "group": "A"
+      },
+      {
+        "path": "product/ai-company-os-backend/tests/test_core_org_session_sqlite_d5g7.py",
+        "preimage": null,
+        "blob": "ed8963a87d69d62ae8a827a2d5c681c6cd1eb463",
+        "bytes": 13538,
+        "sha256": "7d4e811a54aec1dd81ad3a27a86ec0af394896244d907040f28b946935d65e9e",
+        "group": "A"
+      },
+      {
+        "path": "product/ai-company-os-backend/tests/test_iam_authority_d5g2.py",
+        "preimage": null,
+        "blob": "16bfc7013ae77cdcf437227b9fb6ac8a9a69d08c",
+        "bytes": 11216,
+        "sha256": "d3ee505241afee5255080ce046bd078d76e9e12dce8c1c438f1cf228b2f1f043",
+        "group": "A"
+      },
+      {
+        "path": "product/ai-company-os-backend/tests/test_iam_identity_d5g4.py",
+        "preimage": null,
+        "blob": "8c6f69cf0a489b7bef9a26f7f67b73307c738f6f",
+        "bytes": 7172,
+        "sha256": "c324e7ef91f4b106f76113b03cec40e4fc3d493b5405a1b249458b4756c3f331",
+        "group": "A"
+      },
+      {
+        "path": "product/ai-company-os-backend/tests/test_iam_org_d5g5.py",
+        "preimage": null,
+        "blob": "23dda21091b82f0da61753b266e765d5c0d3c96f",
+        "bytes": 6390,
+        "sha256": "2ee0f3d580038c2b60464324385bbb5c135807588671fc10929535e89ea8e8df",
+        "group": "A"
+      },
+      {
+        "path": "product/ai-company-os-backend/tests/test_recovered_sample_consumer.py",
+        "preimage": null,
+        "blob": "e5ab929cf0c4281bd51ef6f131b04831d80ef205",
+        "bytes": 6971,
+        "sha256": "28fe78023ad0fa8c20a25732766ee90d58c279f02f611b92fb653d29e556f9f2",
+        "group": "B"
+      },
+      {
+        "path": "product/ai-company-os-frontend/package-lock.json",
+        "preimage": null,
+        "blob": "4cd33f437df85d7e74c7946a0999f76adf2e31fe",
+        "bytes": 33618,
+        "sha256": "036fd649daf67874646018c12de91b6e27bb38acc3a0aef2989f7b67aad06c88",
+        "group": "C"
+      }
+    ],
+    "metrics": {
+      "fixed_reference_same": 580,
+      "fixed_reference_total": 593,
+      "live_candidate_same": 581,
+      "live_candidate_total": 594,
+      "canonical_entries": 586,
+      "missing": 8,
+      "changed": 5,
+      "remaining": 13,
+      "local_union_entries": 594,
+      "canonical_source_delta": 0,
+      "new_unique_test_methods": 0,
+      "acceptance_delta_pp": 0,
+      "weighted": "HESAPLANAMADI"
+    },
+    "validation": {
+      "source_archive": "594/594 bytes/SHA256 local; all 13 target blob IDs exact remote",
+      "candidate_test_transfer": "canonical D5-B test exact blob 37c7b4302abc3f95c81c3c25cfa49d9413d8f1da",
+      "python_ast": "12/12 target paths",
+      "lock_root_metadata": "PASS; 61 non-root package records, no installation",
+      "d5b": "8/8 existing tests in full union; Python 3.13.5 -I -S -B; cryptography/psycopg/fastapi/httpx/requests imports denied",
+      "raw_log_sha256": "0c562fd8ebf361e1951916b1e14af969f0007db8ab59be07f0a0c44bbc1a3099",
+      "initial_runner_invocation": "zero tests, argument omitted; corrected invocation counted 8 only",
+      "crypto_static_inventory": "10 direct imports across 5 product app Python files; Ed25519 and InvalidSignature; not dynamic or transitive reachability proof",
+      "crypto_inventory_sha256": "f3bee66784475286f978cef4cc6fb14d9f08a6c3227eaf39553a9b5d8eaf2bee",
+      "prior_131": "Rev39 D0 nine-file stage; not exact full signed wrapper; retain only scoped evidence"
+    },
+    "dependency": {
+      "pr52": "28754b7b1a2c4387c03ef7df8bb6018d67f6dd08",
+      "c50_lock": "46cec5f605701a5b8c97c91f3d412f9907b71021",
+      "r9_record": "38b4c8249b9747c53f49b3840405fb63caa61756",
+      "status": "DO NOT INSTALL",
+      "observed_local_metadata": "cryptography 46.0.4/cffi 2.0.0/pycparser 3.0 not approved; no imports or installs",
+      "crypto": "50.0.2 vendor wheels OpenSSL 4.0.3; CVE-2026-95692 affects 4.0 <4.0.4 and 3.5 <3.5.10; old 46.0.4 also predates CVE-2026-39892 fix; source build or patched publisher wheel needs full fresh advisory/ABI/hash/license review. Narrow Ed25519-only D0 disposition possible only by independent Security, no inference from static import inventory.",
+      "native": "Original lock sharp 0.35.5/libvips 1.3.4. Previous Rev31 successor 0.35.6/1.3.5 still Expat 2.11.0 affected CVE-2026-137992; CVE-2026-137951 requires build applicability. Require exact patched build or independently accepted narrow disposition. No blind npm ci or npm lock regeneration.",
+      "r9": "R9 API20 FastAPI 0.163.2 separate review candidate; current C50 lock FastAPI 0.163.0. Need scoped crypto-only runtime or reviewed complete R9/C50 union, no global upgrade. CPython runtime/OpenSSL separate from bundled wheel."
+    },
+    "groups": [
+      {
+        "id": "P0-CRYPTO",
+        "owner": "MI01 + independent Security",
+        "prerequisites": [],
+        "status": "HOLD",
+        "exit": "reviewed immutable patched publisher wheel or reproducible source wheel, exact Python ABI/OS, OpenSSL supported patched version, full advisory + license + provenance + lock + RECORD; independent bounded D0 disposition if applicable; no install before required review"
+      },
+      {
+        "id": "A",
+        "owner": "MI03/04 central writer; independent Security for gate",
+        "count": 10,
+        "prerequisites": [
+          "P0-CRYPTO"
+        ],
+        "status": "STAGED_HOLD",
+        "exit": "full PR46 12 original methods + affected authority/T1/fullchain/signed witness/ORG current-store tests on exact approved environment; preserve existing D0 checks, known joint-restore risk HOLD and no real grant/COMMIT; atomic ten-file source group + manifest and readback; rollback normal revert",
+        "target_remaining": 3
+      },
+      {
+        "id": "B",
+        "owner": "MI07/08",
+        "count": 2,
+        "prerequisites": [
+          "P0-CRYPTO"
+        ],
+        "status": "STAGED_HOLD",
+        "exit": "original test_recovered_sample_consumer and affected signed checkpoint/recovery/MEM05E chain; invalid pins/expiry/revocation/no provider/no spend/no fallback; source and tests transferred together, actual independent acceptance remains HOLD",
+        "target_remaining": 1
+      },
+      {
+        "id": "C",
+        "owner": "MI01/05/10",
+        "count": 1,
+        "prerequisites": [
+          "native security/license disposition"
+        ],
+        "status": "STAGED_HOLD",
+        "exit": "native binaries + lock transitive provenance/SRI/license/notice/CVE/build flags, exact supported patched package successor or independent bounded disposition, package.json alignment, affected build/typecheck/regression; no full W8 claim; if changed pin align both branches without deleting original",
+        "target_remaining": 0
+      }
+    ],
+    "archive": {
+      "name": "AIOS_REV40_REVIEW_ONLY_594.zip",
+      "sha256": "a8ea8634e0084c198afe346c4c31ea2adfd55862cfeba67cde2f3aa24944bab3",
+      "bytes": 6351725,
+      "repo_files": 1928,
+      "classification": "Local full review union from canonical plus 13 exact candidate product payloads, includes HOLD README; not exact candidate Git root or release."
+    },
+    "plan_path": "docs/master-integration/REMAINING_13_INTEGRATION_PLAN_20261201.md",
+    "rollback": "Revert candidate test/manifest only if necessary; no branch deletion, retain prior candidate and all gates. Future authorized groups use separate nonforce commits with expected-parent and exact readback.",
+    "next": "MI01/10 prepare patched cryptography artifact disposition first; run A/B scoped mandatory tests only after dependency approval; C parallel."
   }
 }
