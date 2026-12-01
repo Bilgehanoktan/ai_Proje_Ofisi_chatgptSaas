@@ -20587,5 +20587,151 @@
     },
     "next": "Receive actual D2 review-evidence.zip, inspect nested packages, tool inventory, dependency closure and license evidence; complete preliminary advisory review and independent disposition, then freeze reviewed build lock. No additional repeat acquisition or unapproved build.",
     "rollback": "Normal revert of evidence-only governance record; original source locks and product unchanged."
+  },
+  "h01_rev42_e_evidence_review_and_candidate_lock_20261201": {
+    "classification": "RECEIVED_EVIDENCE_CONTAINER_AND_PIN_REVIEW_PASS_PRELIMINARY_SECURITY_ONLY",
+    "date": "2026-12-01",
+    "canonical": "22892e9b72a9175777b7fa836d7d97d18093d80b",
+    "candidate": "2fcc66ec8ebe98deea75d1c019fd13762c798658",
+    "evidence": {
+      "report_sha256": "6e55bc9f1c7e6d90dfe68b585f6a63d98441af292ad8cf301234c7f8380e26c7",
+      "zip_sha256": "bfaa1f2da858950297a7e61a3a07cf82fd5d21ef940451c3e475c32009220e62",
+      "zip_bytes": 69710,
+      "zip_members": 14,
+      "crc": "PASS",
+      "report_byte_match": true,
+      "prior_report_sha256": "f1505ba9fd7c5e34c49b84d98c70c1a2e9971afb891909d1a94caffd78671148",
+      "prior_hash_match": true,
+      "upstream_blob_matches": 4,
+      "rust_lock_exact_matches": 32,
+      "python_wheel_hash_allowlist_matches": 4,
+      "reported_record_members": 489,
+      "actual_wheel_crate_archive_bytes_received": false
+    },
+    "candidate_lock": {
+      "classification": "REVIEW_ONLY_DO_NOT_INSTALL_OR_BUILD",
+      "target": "CPython 3.13.17 win_amd64 MSVC; OpenSSL 4.0.4 static target proposed",
+      "upstream_commit": "4dda5c7fe4ae71b8925f2551910a0ef959df9c7a",
+      "upstream_cargo_lock_blob": "c40011072488099d4caf558b3407ada49829d805",
+      "upstream_python_lock_blob": "5d3d08703eadd110dfece070ef03d6fefc414429",
+      "python": [
+        {
+          "name": "cffi",
+          "version": "2.1.0",
+          "filename": "cffi-2.1.0-cp313-cp313-win_amd64.whl",
+          "sha256": "8e74a6135550c4748af665b1b1118b6aab33b1fc6a16f9aff630af107c3b4512",
+          "status": "REPORTED_BYTES_RECORD_PASS_SECURITY_HOLD"
+        },
+        {
+          "name": "maturin",
+          "version": "1.14.1",
+          "filename": "maturin-1.14.1-py3-none-win_amd64.whl",
+          "sha256": "3c9f94640ecc4895e94abaf834a0684430032c865b2748a36c12461fd9252fdd",
+          "status": "REPORTED_BYTES_RECORD_PASS_BINARY_SBOM_HOLD"
+        },
+        {
+          "name": "pycparser",
+          "version": "3.0",
+          "filename": "pycparser-3.0-py3-none-any.whl",
+          "sha256": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992",
+          "status": "REPORTED_BYTES_RECORD_PASS_SECURITY_HOLD"
+        },
+        {
+          "name": "setuptools",
+          "version": "84.2.1",
+          "filename": "setuptools-84.2.1-py3-none-any.whl",
+          "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+          "url": "https://files.pythonhosted.org/packages/ef/55/6dc6d6bb953bdfc52519a0059592c52b6e3b8ad51cf8256dffceb55b0610/setuptools-84.2.1-py3-none-any.whl",
+          "status": "METADATA_ONLY_NOT_ACQUIRED_SECURITY_HOLD"
+        }
+      ],
+      "original_setuptools": {
+        "version": "82.0.1",
+        "sha256": "a59e362652f08dcd477c78bb6e7bd9d80a7995bc73ce773050228a348ce2e5bb",
+        "status": "PRESERVE_DO_NOT_INSTALL"
+      },
+      "selection_reason": "Minimize delta to upstream reference; change only confirmed affected setuptools candidate, no unreviewed upgrade or runtime lock change. Candidate not executable approval."
+    },
+    "rustsec": {
+      "db_commit": "8b46c1ad6c00f8bf237b4b12a64652364eb3b2e8",
+      "crates_tree": "86187f5d14b1e4db6ec7aacecb1ff8e2a0ea4a25",
+      "tree_truncated": false,
+      "package_names_checked": 32,
+      "names_with_advisories": 6,
+      "records_reviewed": 29,
+      "all_patched_version_ranges_match": true,
+      "highest_patch_floor": {
+        "base64": "0.5.2",
+        "once_cell": "1.0.1",
+        "openssl": "0.10.80",
+        "pyo3": "0.29.0",
+        "self_cell": "1.0.2",
+        "shlex": "1.3.0"
+      },
+      "scope": "RustSec exact package names in this snapshot only; not full vulnerability or binary SBOM/independent security disposition"
+    },
+    "license_review": {
+      "rust_declared_and_paths": 32,
+      "license_texts_not_received": true,
+      "exceptions": [
+        "self_cell Apache-2.0 OR GPL-2.0-only; candidate Apache option, license text verify",
+        "target-lexicon Apache-2.0 WITH LLVM-exception",
+        "unicode-ident (MIT OR Apache-2.0) AND Unicode-3.0"
+      ],
+      "setuptools_old_nested": 12,
+      "autocommand": "LGPLv3 declared; check text and distribution obligations; build-only not presumed distributed",
+      "unknown_nested_license_metadata": [
+        "backports.tarfile",
+        "jaraco.text"
+      ],
+      "new_candidate_vendor_inventory": "NOT_RECEIVED",
+      "strawberry_members": 23022,
+      "strawberry_license_paths": 36,
+      "strawberry_bundled_openssl": "3.6.1 tool library; must not leak into link; reviewed tool usage HOLD",
+      "nasm_license_path": "nasm-3.02/LICENSE",
+      "nasm_binary_sha256": "04ec2385879f7e1c45dbe76c4020970555de48eeb97c23f59620ede061328f51",
+      "nasm_provenance": "publisher archive checksum still NOT_VERIFIED"
+    },
+    "advisory_updates": [
+      {
+        "id": "GHSA-h35f-9h28-mq5c",
+        "patched": "83.0.0",
+        "source": "https://github.com/advisories/GHSA-h35f-9h28-mq5c",
+        "note": "supersedes prior note that maintainer advisory listed no fix"
+      },
+      {
+        "id": "GHSA-xmj3-9gf7-h52w",
+        "patched": "84.1.0",
+        "source": "https://github.com/advisories/GHSA-xmj3-9gf7-h52w"
+      },
+      {
+        "id": "GHSA-58pv-8j8x-9vj2",
+        "patched": "6.1.0",
+        "observed_vendor": "jaraco.context 6.1.0 in original setuptools",
+        "source": "https://github.com/advisories/GHSA-58pv-8j8x-9vj2"
+      },
+      {
+        "id": "CVE-2026-6068",
+        "source": "https://security-tracker.debian.org/tracker/CVE-2026-6068",
+        "fix": "3.02rc12 source; final binary provenance and remaining advisories HOLD"
+      }
+    ],
+    "security": "HOLD",
+    "build": "NOT_RUN",
+    "product_transfer": "HOLD",
+    "metrics": {
+      "fixed": "580/593",
+      "live": "581/594",
+      "canonical_entries": 586,
+      "candidate_entries": 594,
+      "missing": 8,
+      "changed": 5,
+      "remaining": 13,
+      "product_source_delta": 0,
+      "acceptance_delta_pp": 0,
+      "weighted": "HESAPLANAMADI"
+    },
+    "next": "Acquire only candidate setuptools 84.2.1, verify pinned archive/RECORD and actual vendor license metadata; independently review CFFI/Maturin tool binary graph and Perl/NASM provenance/license and usage, then authorize immutable offline build. Preserve original lock. No product transfer.",
+    "rollback": "Normal revert of this governance-only record; all existing evidence, product and source locks unchanged."
   }
 }
