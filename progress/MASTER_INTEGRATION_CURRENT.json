@@ -20287,5 +20287,68 @@
     },
     "next": "Complete PGP verification using existing downloaded archive, signature and key bundle; acquire and review pinned native Perl and NASM candidates before use; freeze complete build graph; no unapproved install.",
     "rollback": "Normal revert of evidence-only governance record."
+  },
+  "h01_rev42_windows_pgp_technical_pass_20261201": {
+    "classification": "USER_REPORTED_PGP_TECHNICAL_PASS_NOT_INDEPENDENT_SECURITY_ACCEPTANCE",
+    "date": "2026-12-01",
+    "canonical": "22892e9b72a9175777b7fa836d7d97d18093d80b",
+    "candidate": "2fcc66ec8ebe98deea75d1c019fd13762c798658",
+    "openssl_archive_sha256": "88224ea8adb1e1802465e2c9095decc7ab8b44b55b9bcf734745bfc2acfa4cd2",
+    "signature_sha256": "57c81c6fa2ad8613c367bf6b76111e5e3d1131ac0242b71e85b6cc621082ec7d",
+    "pgp": {
+      "gpg": "2.4.9",
+      "path_fix": "POSIX absolute /e/...",
+      "import_exit": 0,
+      "keys_imported": 3,
+      "verify_exit": 0,
+      "status": "PASS_TECHNICAL_REPORTED",
+      "primary": "B146647E45A7B33947AB226B2A2C87D161692D40",
+      "signing_subkey": "C46ED3F2CBEFDA1FDAADA44264ED7B1DCCE71CB2",
+      "signature_timestamp": 1796134638,
+      "good_sig": true,
+      "valid_sig": true,
+      "trust": "TRUST_UNDEFINED",
+      "publisher_reference": "https://www.openssl-library.org/source/",
+      "independent_trust_review": "HOLD",
+      "raw_status_file_received": false
+    },
+    "tool_candidates": {
+      "strawberry_perl": {
+        "version": "5.42.3.1",
+        "url": "https://github.com/StrawberryPerl/Perl-Dist-Strawberry/releases/download/SP_54231_64bit/strawberry-perl-5.42.3.1-64bit-portable.zip",
+        "sha256": "6a081a811781c30aca51dbc036afd93092af91e3297901f02c17043795a10690",
+        "bytes": 304765269,
+        "reference": "https://github.com/StrawberryPerl/strawberryperl.com/blob/gh-pages/releases.json",
+        "bundled_openssl": "3.6.1 per release notes; review tool-only dependencies; never use for target linking",
+        "status": "ACQUISITION_CANDIDATE_ONLY"
+      },
+      "nasm": {
+        "version": "3.02",
+        "url": "https://www.nasm.us/pub/nasm/releasebuilds/3.02/win64/nasm-3.02-win64.zip",
+        "sha256": "161d0bfaff53c2f9e9f3e69fd0672323ebabafd1268976a5cec11be92a19aee7",
+        "reference": [
+          "https://github.com/baulk/bucket/blob/master/bucket/nasm.json"
+        ],
+        "hash_provenance": "third-party corroboration only, publisher checksum NOT_VERIFIED",
+        "status": "ACQUISITION_CANDIDATE_ONLY"
+      }
+    },
+    "build": "NOT_RUN",
+    "security": "HOLD",
+    "source_transfer": "HOLD",
+    "metrics": {
+      "fixed": "580/593",
+      "live": "581/594",
+      "canonical_entries": 586,
+      "candidate_entries": 594,
+      "missing": 8,
+      "changed": 5,
+      "remaining": 13,
+      "product_source_delta": 0,
+      "acceptance_delta_pp": 0,
+      "weighted": "HESAPLANAMADI"
+    },
+    "next": "Acquire exact tool archives without extraction or execution; review provenance, bundled dependencies, licenses and known vulnerabilities; inspect cryptography source build metadata and Cargo.lock read-only, freeze full graph before build; preserve native C and A/B gates.",
+    "rollback": "Normal revert of this evidence-only governance record."
   }
 }
