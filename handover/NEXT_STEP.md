@@ -126,3 +126,7 @@ Existing sample_task_output rejects non-ProviderRequest nested objects before de
 
 ## H01 Rev43 — Scheduler/RESEARCH handoff (01.12.2026)
 Existing D0 Scheduler denies same-attempt QUEUED re-entry/CREATED rewind and excludes exhausted CAS heads; RESEARCH binding validates project_ref at WorkItem draft handoff. 23 exact common source pins; 38/38 + 19/19 scoped stdlib methods PASS; no signed SQL6, real grant, persistence or dispatch. See [catalog](../catalog/revisions/H01_REV43_SCHEDULER_RESEARCH_HANDOFF_20261201.json). A/B/C and W8/IV HOLD. Normal revert. Next: approved dependency evidence and exact A/B/C transfer.
+
+
+## H01 Rev45 / CL-06 — WorkItem identity grammar (02.12.2026)
+Existing `inspect_workitem_request` reuses canonical DAG identifier validation for project_ref and plan_ref at direct T1/readback entry. Four malformed subcases reproduced; 16/16 scoped stdlib tests PASS after correction (one new method), no transaction factory, grant, real persistence or dispatch. Two existing payloads replaced, 594 manifest entries preserved. [Catalog/evidence](../catalog/revisions/H01_REV45_CL06_WORKITEM_ID_20261202.json). CL-01/02/03/04/05 and full CL-06, W8/IV gates remain HOLD; normal revert. Next: exact CL-05 native artifact/lock closure and independent CL-06 source work.

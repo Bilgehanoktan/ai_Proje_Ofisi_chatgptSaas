@@ -77,6 +77,32 @@ class WorkItemReadbackTests(unittest.TestCase):
             with self.subTest(changes=changes):
                 self.assertFalse(self.check(observed=replace(self.pin, draft=replace(self.draft, **changes))).structural_match)
 
+    def test_direct_workitem_rejects_noncanonical_project_and_plan_ids(self):
+        from app.core.transaction.review import inspect_workitem_request
+        from app.core.transaction.port import LogicalT1Coordinator
+
+        def forbidden_transaction():
+            self.fail('D0 WorkItem review must not enter a transaction')
+
+        coordinator = LogicalT1Coordinator(forbidden_transaction)
+        for draft in (
+            replace(self.draft, scope=replace(self.draft.scope, project_ref='demo:project')),
+            replace(self.draft, scope=replace(self.draft.scope, project_ref='demo.project')),
+            replace(self.draft, plan_ref='demo:plan'),
+            replace(self.draft, plan_ref='demo.plan'),
+        ):
+            with self.subTest(draft=draft):
+                pin = replace(self.pin, draft=draft)
+                rows = tuple(replace(row, pin=pin) for row in self.rows)
+                self.assertFalse(inspect_workitem_request(draft).structural_match)
+                self.assertFalse(coordinator.review_workitem_request(draft).structural_match)
+                self.assertEqual(self.check(draft=draft, expected=pin, observed=pin, rows=rows).reason,
+                                 'WORKITEM_DRAFT_HOLD')
+                self.assertEqual(self.authority_check(pin, draft=draft, rows=rows).reason,
+                                 'WORKITEM_DRAFT_HOLD')
+        self.assertTrue(coordinator.review_workitem_request(self.draft).structural_match)
+        self.assertTrue(self.check().structural_match)
+
     def test_expected_draft_and_readback_digest(self):
         for changes in (dict(request_id='other-request'),dict(transaction_ref='other-tx'),
                         dict(version=2),dict(version=True),dict(request_digest='c'*64),
