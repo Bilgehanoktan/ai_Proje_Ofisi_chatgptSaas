@@ -65,3 +65,10 @@ class SampleTaskTests(TestCase):
         self.hold(cap=replace(self.cap,effect=e))
     def test_effectful_request(self):
         self.hold(env=replace(self.env,request=replace(self.env.request,effects=('write',))))
+
+    def test_malformed_nested_provider_request_holds(self):
+        for request in (None, object(), {'requested': ('demo-tool',)}):
+            with self.subTest(request=type(request).__name__):
+                r=self.check(env=replace(self.env,request=request))
+                self.assertEqual(r.reason,'D0_SAMPLE_TASK_SHAPE_HOLD')
+                self.assertIsNone(r.output)

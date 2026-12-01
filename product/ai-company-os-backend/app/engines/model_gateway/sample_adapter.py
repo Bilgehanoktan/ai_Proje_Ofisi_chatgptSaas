@@ -61,6 +61,7 @@ def sample_task_output(envelope, registry, capabilities, clock, raw):
     if (type(capabilities) is not SampleCapabilityContext
             or type(envelope) is not InvocationEnvelope or type(clock) is not ClockSample
             or type(capabilities.effect) is not EffectScope
+            or type(envelope.request) is not ProviderRequest
             or envelope.request.requested != ('demo-tool',)):
         return SampleOutput('D0_SAMPLE_TASK_SHAPE_HOLD')
     try:

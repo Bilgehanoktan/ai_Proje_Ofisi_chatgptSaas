@@ -192,3 +192,7 @@ Seven exact postimages from canonical 8d773ec7fc9eceb19cc9bde6f99e2149a7b4b7cc; 
 
 ## H01 Rev38 — CEO/Office shared SSE MIME boundary (01.12.2026)
 Existing readSharedText rejects unsupported/ambiguous SSE media parameters before body consumption; UTF-8 profile, digest and all HOLD boundaries retained. Isolated TypeScript/Node: baseline 23/24, fixed 24/24, separate actual compiled proxy/session with injected transport 3/3; not real HTTP, browser or independent acceptance. Two existing product paths updated; 13 signed/native source differences unchanged when both branches aligned. See [catalog](../catalog/revisions/H01_REV38_SHARED_SSE_MIME_20261201.json). PR52 DO NOT INSTALL, signed IAM/ORG/Model, real PG, W8 and IV HOLD. Normal revert. Next approved dependency/owner closure or independent applicable source work.
+
+
+## H01 Rev41 — D0 sample request shape repair (01.12.2026)
+Existing sample_task_output rejects non-ProviderRequest nested objects before dereference; original malformed cases reproduced AttributeError, corrected 37/37 scoped methods on both trees. Signed recovered-memory suffix unchanged, NOT_RUN. One new test method. Source differences remain 13, 580/593 fixed and 581/594 live. No grant, provider, dependency or acceptance change. See [catalog](../catalog/revisions/H01_REV41_SAMPLE_REQUEST_SHAPE_20261201.json). Normal revert. Next approved signed/native dependency closure.

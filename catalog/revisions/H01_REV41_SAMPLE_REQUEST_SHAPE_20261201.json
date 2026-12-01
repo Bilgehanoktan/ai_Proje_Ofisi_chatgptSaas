@@ -1,0 +1,83 @@
+{
+  "revision": 41,
+  "date": "2026-12-01",
+  "classification": "COMMON_D0_SAMPLE_REQUEST_SHAPE_FIX_NOT_SIGNED_TRANSFER",
+  "governance": "0ef756bd6fe78eb55ed55a7f2a249192ce7ba2d6",
+  "architecture": {
+    "blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+    "sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+    "sections": [
+      "51432-51450",
+      "51545-51563",
+      "52077-52095",
+      "52298-52315"
+    ],
+    "normative_change": false
+  },
+  "source": "product/ai-company-os-backend/app/engines/model_gateway/sample_adapter.py",
+  "test": "product/ai-company-os-backend/tests/test_sample_task_0221.py",
+  "branches": [
+    {
+      "ref": "cd081a27f95a4a8823fda83f03c72b767b58b893",
+      "branch": "integration/product-dev",
+      "tree": "afff6adb9da21f03d515e4e1e8f05ab53f386269",
+      "manifest": "a7401f6829a273dd455bce9a802c4d8f4657409d",
+      "size": 586,
+      "blob": "f4a0167b26cbe1bc5147d5e3c98459d86b4be038",
+      "bytes": 4844,
+      "sha256": "d53c48194ae3c9eedc488c5f1dbf7a0593f17d56212d48d6a498b224fc74e377",
+      "pre": "86ddb2771c881dd3da6bc2b5845bf98f3577c713"
+    },
+    {
+      "ref": "02ebc3fba445e9405a9cfe027410668cdb47cc3c",
+      "branch": "integration/h01-r6-research-unified-20261127",
+      "tree": "031057b159e054cb5b532f8e56ace84bb2f08254",
+      "manifest": "a467a601fc0a71c3aff097f99c83f0d382f37763",
+      "size": 594,
+      "blob": "87fa0d2028cd6fe4f804352ae23dcfb92f9667c6",
+      "bytes": 8857,
+      "sha256": "aac38ac6ec8a3c1505098b62c379b37bb4e3d9f8449283e39598173bbf152a21",
+      "pre": "39b7b65eb55cb29530120d477a334543e0ba3dfe"
+    }
+  ],
+  "test_pin": {
+    "blob": "67ea3c96b213c78ca5f289dad822fdb9e2bbdb2d",
+    "bytes": 4661,
+    "sha256": "ce895108bbe644201d891998851c955468c866595ab62433972a8a4945fac8ae",
+    "pre": "010eec304471c547af45514a2d8208e8752da20f"
+  },
+  "defect": "sample_task_output dereferenced envelope.request.requested before checking nested ProviderRequest type; malformed None/object/dict raised AttributeError. Exact type guard returns existing D0_SAMPLE_TASK_SHAPE_HOLD before dereference. No new execution permission, API/DB/event/lock change. Signed candidate suffix unchanged.",
+  "validation": {
+    "python": "3.13.5 -I -S -B",
+    "denied_imports": [
+      "cryptography",
+      "psycopg",
+      "fastapi",
+      "httpx",
+      "requests"
+    ],
+    "suites": [
+      "test_sample_task_0221",
+      "test_provider_contract",
+      "test_model_invocation_0196",
+      "test_adapter_skill_integration"
+    ],
+    "baseline": "12/13 methods passed; 3 subtest errors in one new method",
+    "canonical": "37/37 PASS",
+    "candidate": "37/37 PASS; overlapping methods not summed",
+    "new_unique": 1,
+    "baseline_log": "fab80b9edd2ad74b0d89be809c4e033e0bf22d3303f867ea10b92b2fab9c327e",
+    "canonical_log": "a4480f4f7c8abf64f25a2bad5eebacaac19ca31b4fd64cd227a099df7bfe304e",
+    "candidate_log": "0c8023a348739db900d34dd99dd436fec9e9869a5c1729f01c7ea966c96a063c",
+    "runner": "c50194712824ca1e9d6366fff67486ae0791a4e06ff1da552f1fc98f03c09675",
+    "signed": "NOT_RUN"
+  },
+  "ownership": "45 open PR filename checks; only PR56 overlaps sample_adapter; existing central candidate updated in place. No other product writers or CI changes.",
+  "remaining": 13,
+  "fixed_reference": "580/593",
+  "live_reference": "581/594",
+  "acceptance_delta_pp": 0,
+  "gates": "C50/R9 PR52 DO NOT INSTALL; signed A/B, native C, real PG, W8, IV HOLD. No real provider or grant.",
+  "rollback": "Ordinary revert matching scoped commit on each branch; retain previous evidence and independent gates.",
+  "next": "Independent dependency/security disposition or patched approved artifact; then original affected signed A/B regression, native C in parallel."
+}
