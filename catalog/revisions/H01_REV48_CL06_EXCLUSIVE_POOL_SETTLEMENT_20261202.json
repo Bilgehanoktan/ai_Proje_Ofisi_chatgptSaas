@@ -1,0 +1,74 @@
+{
+  "revision": 48,
+  "date": "2026-12-02",
+  "scope": "CL-06",
+  "parent": "c78290149be63d8039269c0566063d4340651bc2",
+  "source_manifest_preimage": "9d5711ba7512c9981478a570462f9f1d730aae38",
+  "files": [
+    {
+      "path": "ai-company-os-backend/app/core/event_store/plan_history_review.py",
+      "old_bytes": 9251,
+      "old_sha256": "d81e3c5fc8cee82f306787f1d1d5dca594350f9df278d7ee7d3d7219602996d3",
+      "bytes": 9803,
+      "sha256": "cc8f0e4983eaf3590fa8214aa49a60b9038737df17a1980049ee37d46c8f7167",
+      "blob": "3a14f57e756617fb0b5c611b51a28d2f133de2ba"
+    },
+    {
+      "path": "ai-company-os-backend/tests/test_plan_history_review_0199.py",
+      "old_bytes": 9848,
+      "old_sha256": "adb6e42cc994d90ff90ecfb74527f36cee22a43867abd830c579067744e92e79",
+      "bytes": 12568,
+      "sha256": "024fabdd8d0718dd85461e006a43735386e1ff0cc555b276840b25d6481c21c9",
+      "blob": "ad11004971681339af72afc8e42705f778cba5be"
+    }
+  ],
+  "architecture": {
+    "design_master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+    "sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+    "sections": "D15/D17; lines 15388–15422, 52186–52202, 52404–52420",
+    "normative_change": false
+  },
+  "tests": {
+    "environment": "Python 3.13.5 -I -S -B; SQLite synthetic; external imports blocked",
+    "before": "FAIL (new negative case)",
+    "after": "180/180 PASS",
+    "existing": 179,
+    "new": 1,
+    "imported_pins": 34,
+    "ddl_pins": 7,
+    "logs": [
+      {
+        "path": "tests/evidence/rev48-cl06-20261202/before.log.gz",
+        "sha": "71d96498e69722e4ac5f244056f28b5044007624",
+        "sha256": "088378bf7edfda708d638ce1dea13da70f76b1e4e60c40b51b0fcf4063058ba8",
+        "raw_sha256": "9165bb7282e7d05c51568f7262863cc334bb439d4cc319e7ed6bb08ed604a144"
+      },
+      {
+        "path": "tests/evidence/rev48-cl06-20261202/after.log.gz",
+        "sha": "a5b84c6e505938ebbef8bebf2feeef8c5c783287",
+        "sha256": "ed2f02578baf7d82235cce69978ea606f98fc432578ce530a3899a215c44ceb3",
+        "raw_sha256": "ee3ba65863105654a48d86236d5d85fc9c0c86baf7c8dcc615e838d454ccf5af"
+      }
+    ],
+    "full_build": "NOT_RUN",
+    "postgresql": "NOT_RUN",
+    "independent": "HOLD"
+  },
+  "ownership": {
+    "open_prs_checked": 45,
+    "overlap": 0,
+    "codex": "CL-01/02 separate"
+  },
+  "progress": {
+    "source_parity": "581/594",
+    "core": "12/16",
+    "ui": "21/40",
+    "w8": "3/8",
+    "mvp": "0/11",
+    "iv": "0/7",
+    "weighted": "HESAPLANAMADI",
+    "acceptance_delta": 0
+  },
+  "rollback": "revert scoped commit; no schema change",
+  "next": "CL-06 existing WorkItem/Project/Event Store linkage; CL-05 physical artifact evidence remains missing"
+}
