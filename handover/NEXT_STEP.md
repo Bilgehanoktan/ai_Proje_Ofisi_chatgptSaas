@@ -100,3 +100,7 @@ Existing readSharedText rejects unsupported/ambiguous SSE media parameters befor
 
 ## H01 Rev39 — independent D5-B readback transfer (01.12.2026)
 Exact read-only D5-B prefix transferred with eight new focused checks; 49/49 scoped methods PASS. Existing authority class and signed wrapper untouched. Nine-file G2/G4/G5/G7 source combination 131/131 local D0 PASS, but shared authority dependency requires mandatory signed verification; staged commit is NOT promoted. Source parity stays 580/593, 13 differences (8 missing, 5 changed); 586 manifest entries. PR52 DO NOT INSTALL, real grants/PG/build/browser/IV HOLD. See [catalog](../catalog/revisions/H01_REV39_D5B_READBACK_TRANSFER_20261201.json). Normal revert. Next approved signed runtime and affected shared-authority closure.
+
+
+## H01 Rev41 — D0 sample request shape repair (01.12.2026)
+Existing sample_task_output rejects non-ProviderRequest nested objects before dereference; original malformed cases reproduced AttributeError, corrected 37/37 scoped methods on both trees. Signed recovered-memory suffix unchanged, NOT_RUN. One new test method. Source differences remain 13, 580/593 fixed and 581/594 live. No grant, provider, dependency or acceptance change. See [catalog](../catalog/revisions/H01_REV41_SAMPLE_REQUEST_SHAPE_20261201.json). Normal revert. Next approved signed/native dependency closure.
