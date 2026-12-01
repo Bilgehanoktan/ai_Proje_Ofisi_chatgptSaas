@@ -38,6 +38,10 @@ class ResearchRosterTests(unittest.TestCase):
         r=self.check(self.update('plan',state=RunState.VERIFYING,version=3)); self.assertEqual(r.root_state,'VERIFYING'); self.assertEqual(r.ready,())
     def test_wrong_revision(self): self.reject(revision='sha256:'+'a'*64)
     def test_wrong_project_profile(self): self.reject(project='project-a')
+    def test_noncanonical_project_identity(self):
+        for project in ('demo-project:other', 'demo-project.other'):
+            with self.subTest(project=project):
+                self.reject(project=project)
     def test_missing_roster(self): self.reject(current=self.initial[:-1])
     def test_duplicate_roster(self): self.reject(current=self.initial+(self.initial[0],))
     def test_forged_success(self): self.reject(current=self.update('plan',state=RunState.SUCCEEDED,version=4))

@@ -65,6 +65,14 @@ class ResearchCompanySnapshotTests(unittest.TestCase):
     def test_exact_zero_event_roster(self):
         r=self.read(); self.assertTrue(r.structural_match); self.assertEqual((r.event_count,r.outstanding_minor),(0,0))
     def test_wrong_project(self): self.assertFalse(self.read(project_id='demo-other').structural_match)
+    def test_consistent_noncanonical_project_readback(self):
+        for project in ('demo-research:project', 'demo-research.project'):
+            with self.subTest(project=project):
+                with closing(sqlite3.connect(self.path)) as db,db:
+                    db.execute('UPDATE company_run_membership SET project_id=?', (project,))
+                members=tuple(replace(m,project_id=project) for m in self.members)
+                pool=replace(self.pool,allocations=(Allocation(project,100),))
+                self.assertFalse(self.read(project_id=project,members=members,pool=pool).structural_match)
     def test_wrong_member_pin(self):
         self.assertFalse(self.read(members=(replace(self.members[0],principal_id='demo-other'),*self.members[1:])).structural_match)
     def test_tampered_db_head(self):
