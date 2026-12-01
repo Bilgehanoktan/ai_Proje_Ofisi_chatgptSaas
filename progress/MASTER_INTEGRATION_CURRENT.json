@@ -20970,5 +20970,92 @@
     },
     "next": "Reuse actual approved source archives; verify publisher archive checksum and patch preimage against extracted release, pin MXE image/dependencies and obtain independent security/license disposition; apply only in isolated existing v8.18.8 build; test both upstream corrections, rebuild sharp Windows native packages and verify actual SRI/provenance/complete SBOM; then prepare reviewed 0.35.6 successor lock without altering existing canonical package.json until authorized. No blind npm ci or replacement of original lock.",
     "rollback": "normal revert governance candidate; original product and locks unchanged"
+  },
+  "h01_rev42_h_codex_handover_and_expat_entropy_backport_20261201": {
+    "date": "2026-12-01",
+    "classification": "CODEX_REPORTED_EVIDENCE_RECONCILED_EXACT_THIRD_UPSTREAM_BACKPORT_STAGED_NO_PRODUCT_PROMOTION",
+    "parent": "10ee16b8f92902bc31db7ebb77d083b5d914240f",
+    "canonical": "22892e9b72a9175777b7fa836d7d97d18093d80b",
+    "candidate": "2fcc66ec8ebe98deea75d1c019fd13762c798658",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "architecture": {
+      "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+      "sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+      "sections": [
+        "21114-21145",
+        "51432-51450",
+        "51866-51887",
+        "52077-52095",
+        "52298-52315",
+        "53091-53112"
+      ],
+      "normative_change": false
+    },
+    "codex": {
+      "source": "H01 pasted Codex handover 2026-12-01; local rev42-f-evidence/offline-build-review.md and raw artifacts not accessible to this session",
+      "maturin": "reported exact publisher SHA-256, size 10575645, ZIP and 9/9 RECORD pass, EXE rustls 0.23.46, PyPI provenance; raw evidence/attestation pending",
+      "maturin_source_pin_verified": true,
+      "toolchain": "reported MSVC x64, nmake, SDK, Rust, CPython 3.13.17 present; Git Perl 0xC0000142",
+      "libvips": "reported Windows x64 1.3.5 npm SRI and DLL SHA verified; raw hashes/bytes, embedded version/license pending",
+      "memory_checkpoint": "reported actual guard exit 2, workspace not allowlisted, no exact canonical card; external development checkpoint, no product Memory acceptance inference; no bypass or modification",
+      "build": "NOT_RUN"
+    },
+    "lock": {
+      "path": "candidates/H01-REV42-H-DEPENDENCY-REVIEW-20261201/offline-build-review-lock.json",
+      "sha256": "3af7bf1d99e895167d820922686c0f493233aed2cf733fa15d7472e2aa33a5b9",
+      "wheel_count": 4,
+      "crate_count": 32,
+      "status": "REVIEW_ONLY_INCOMPLETE_DO_NOT_INSTALL_OR_BUILD",
+      "source_lock_inventory_not_binary_sbom": true
+    },
+    "frontend": {
+      "prior_patch_blob": "523e71f73151dced57b6da8371c50e5476caca10",
+      "prior_patch_preserved": true,
+      "new_advisory": "CVE-2026-139881 (published 2026-11-30)",
+      "upstream_pr": "https://github.com/libexpat/libexpat/pull/1542",
+      "fix_commit": "506dc1424afcfea4837f3b402aa9de0ce44e08b4",
+      "source_blob": "9353fbbdf9db2af103bce6c484078350bc6fad64",
+      "source_sha256": "4d2a204c94285b0c459397619acfca5a8f5d690fbd8f419ac45879074e6afebd",
+      "patched_source_sha256": "09c5165725280b1e286527701a16406e493855406f41e957b201c5c906564500",
+      "patch_path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/build/patches/expat-2-entropy.patch",
+      "patch_sha256": "1527e366408b7a911f25ebda88768a40420277add090da64b17a788d13bf27f4",
+      "static_preimage": "1/1 unique exact hunk; cumulative 3/3 source hunks in two patches; no build/test",
+      "windows_applicability": "xmlparse.c generate_hash_secret_salt uses rand_s on _WIN32; /dev/urandom call gated !defined(_WIN32) && defined(XML_DEV_URANDOM). Not independent binary disposition; include backport for cross-platform candidate",
+      "mxe_source_commit": "ed10e008aa5926ab4aa9fb1226aee9e889f1aa1f",
+      "mxe_makefile_blob": "02584ce23f0e3c7f38002842f2d2f707d2bcda26",
+      "mxe_expat_recipe_blob": "741b5ffe9cfdcddfcc8aec4f012651a05c9d14ad",
+      "mxe_patch_application": "Makefile line 348 patch -p1 -u; strict offline preimage verification required before actual build",
+      "mxe_container_blobs": [
+        "f43bec7e043a04136195f29e3ab4bafc7c00a765",
+        "107571ce7728cbada295360c8e336e0aff714842"
+      ],
+      "mxe_container_blocker": "upstream uses ghcr.io/libvips/build-win64-mxe:latest and buildpack-deps:trixie; image digest and full source/tool pins required; no Docker in local container",
+      "license": "Rev42-G exact MIT COPYING preserved"
+    },
+    "gates": {
+      "security": "HOLD",
+      "install": "NOT_RUN",
+      "openssl_build": "NOT_RUN",
+      "cryptography_wheel": "NOT_RUN",
+      "frontend_native": "HOLD",
+      "A": "HOLD",
+      "B": "HOLD",
+      "C": "HOLD",
+      "W8": "HOLD",
+      "product_transfer": "HOLD"
+    },
+    "metrics": {
+      "fixed": "580/593",
+      "live": "581/594",
+      "canonical_entries": 586,
+      "candidate_entries": 594,
+      "remaining": 13,
+      "product_source_delta": 0,
+      "acceptance_delta_pp": 0,
+      "weighted": "HESAPLANAMADI",
+      "ordinal_delta": 0
+    },
+    "next": "Codex export existing raw Maturin wheel/report and libvips tgz/report in one evidence archive, no reacquisition; complete toolchain and actual binary provenance/licensing/SBOM and independent disposition. Central writer review exact patched native build inputs and A/B dependency scope; no install/build until gates met; then exact original tests and atomic product transfer. Memory checkpoint remains blocked outside product until real canonical workspace mapping verified.",
+    "rollback": "Normal revert governance-only successor; prior patches, locks, product manifest, authority and decisions unchanged."
   }
 }
