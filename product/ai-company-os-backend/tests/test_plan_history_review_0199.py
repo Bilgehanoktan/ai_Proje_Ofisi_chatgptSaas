@@ -79,6 +79,29 @@ class PlanHistoryTests(unittest.TestCase):
     def test_foreign_reservation(self):
         self.change("INSERT INTO sample_reservations SELECT tenant_id,company_id,environment_id,'demo-other',budget_id,budget_revision,amount_minor,currency,request_digest,transaction_ref FROM sample_reservations WHERE run_id='demo-a'")
         self.hold(self.review(anchors=(admission.BUDGET,)))
+    def test_exclusive_pool_rejects_foreign_settlement_without_foreign_reservation(self):
+        self.f.chain()
+        self.assertTrue(self.review(anchors=(admission.BUDGET,)).budget_reconciled)
+        # Seed a distinct plan and pool with a foreign-key-valid terminal row.
+        # Its settlement must not be counted in this plan's exclusive pool.
+        with closing(sqlite3.connect(self.path)) as db,db:
+            db.execute('PRAGMA foreign_keys=ON')
+            db.execute("INSERT INTO run_heads SELECT tenant_id,company_id,environment_id,?,'a','demo-foreign','demo-foreign-agent','demo-foreign-principal',state,version,attempt FROM run_heads WHERE task_id='a'",('sha256:'+'f'*64,))
+            db.execute("INSERT INTO sample_budgets SELECT tenant_id,company_id,environment_id,'other-budget',revision,currency,limit_minor,outstanding_minor,recognized_cost_minor,unknown_cost,policy_epoch,witness_epoch,source_digest FROM sample_budgets WHERE budget_id='sample-budget'")
+            db.execute("INSERT INTO run_admissions SELECT tenant_id,company_id,environment_id,'demo-foreign','foreign-admission','foreign-admission-tx',request_digest,'foreign-lease','foreign-grant','other-budget' FROM run_admissions WHERE run_id='demo-a'")
+            db.execute("INSERT INTO sample_reservations SELECT tenant_id,company_id,environment_id,'demo-foreign','other-budget',budget_revision,amount_minor,currency,request_digest,'foreign-admission-tx' FROM sample_reservations WHERE run_id='demo-a'")
+            db.execute("INSERT INTO run_mutations SELECT tenant_id,company_id,environment_id,'demo-foreign',version,'foreign-terminal-tx',request_digest,before_state,after_state,attempt FROM run_mutations WHERE run_id='demo-a' AND after_state='FAILED'")
+            db.execute("INSERT INTO sample_settlements SELECT tenant_id,company_id,environment_id,'demo-foreign',version,'foreign-terminal-tx',request_digest,'foreign-admission','other-budget',released_minor,recognized_minor,budget_revision,lease_digest,outcome FROM sample_settlements WHERE run_id='demo-a'")
+            self.assertEqual(db.execute('PRAGMA foreign_key_check').fetchall(),[])
+        self.assertTrue(self.review(anchors=(admission.BUDGET,)).budget_reconciled)
+        with closing(sqlite3.connect(self.path)) as db,db:
+            db.execute('PRAGMA foreign_keys=ON')
+            db.execute("UPDATE sample_settlements SET budget_id='sample-budget' WHERE run_id='demo-foreign'")
+            self.assertEqual(db.execute('PRAGMA foreign_key_check').fetchall(),[])
+        before=self.f.f.dump()
+        self.assertTrue(self.review().structural_match)
+        self.hold(self.review(anchors=(admission.BUDGET,)))
+        self.assertEqual(self.f.f.dump(),before)
     def test_separate_read_transaction_consistency(self):
         with closing(sqlite3.connect(self.path)) as db: db.execute('PRAGMA journal_mode=WAL')
         with closing(sqlite3.connect(self.path)) as reader:

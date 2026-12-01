@@ -74,7 +74,7 @@ def _reconcile_pools(c, anchors, pins):
         if not valid_budget(b) or b.budget_id in by_id or b.outstanding_minor or b.recognized_cost_minor or b.unknown_cost:
             raise ValueError('D0_PLAN_POOL_ANCHOR_HOLD')
         by_id[b.budget_id]=b
-    operations={k:[] for k in by_id}; reservations={k:[] for k in by_id}
+    operations={k:[] for k in by_id}; reservations={k:[] for k in by_id}; settlements={k:[] for k in by_id}
     for p in pins:
         if p.admission is None: continue
         claim=p.admission.claim; b=claim.budget
@@ -85,6 +85,8 @@ def _reconcile_pools(c, anchors, pins):
             if isinstance(cmd,LifecyclePin):
                 s=cmd.spec
                 operations[b.budget_id].append((s.budget,0 if s.renewal is not None else -claim.amount_minor))
+                if s.renewal is None:
+                    settlements[b.budget_id].append(p.initial.scope.run_id)
     for bid,anchor in by_id.items():
         current=anchor
         for before,delta in sorted(operations[bid],key=lambda item:item[0].revision):
@@ -98,6 +100,10 @@ def _reconcile_pools(c, anchors, pins):
         if observed!=current: raise ValueError('D0_PLAN_POOL_POSTIMAGE_HOLD')
         actual=_rows(c,'SELECT run_id FROM t1_candidate.sample_reservations WHERE '+_POOL_KEY+' ORDER BY run_id',(*_SCOPE,bid),100)
         if actual!=[(r,) for r in sorted(reservations[bid])]: raise ValueError('D0_PLAN_POOL_FOREIGN_RESERVATION_HOLD')
+        # Per-run history checks terminal payloads; the pool must also have
+        # exactly the pinned terminal runs, including no foreign settlements.
+        actual=_rows(c,'SELECT run_id FROM t1_candidate.sample_settlements WHERE '+_POOL_KEY+' ORDER BY run_id',(*_SCOPE,bid),100)
+        if actual!=[(r,) for r in sorted(settlements[bid])]: raise ValueError('D0_PLAN_POOL_FOREIGN_SETTLEMENT_HOLD')
 
 
 def inspect_plan_history(cursor, plan, expected_revision, pins, *, exclusive_budget_anchors=None):
