@@ -22265,5 +22265,68 @@
       "unchanged": true,
       "successor": "required after concrete technical preflight; no flags flipped in this revision"
     }
+  },
+  "h01_rev45_cl06_workitem_id_validation_20261202": {
+    "date": "2026-12-02",
+    "classification": "EXACT_COMMON_PRODUCT_SOURCE_FIX_CL06_D0_NO_ACCEPTANCE",
+    "parent": "2b5990d22f2a8d3699f0e61535b57ab4cd265ad1",
+    "operational_reference": "h01_rev45_b_development_preflight_final_independent_acceptance_20261201",
+    "canonical": "ab23adb8e29200ed1aad41378ac8148829021e4b",
+    "candidate": "01bb9de32e05bec1eb595ba9b20a3cbe4669e9db",
+    "main_observed": "3e69d436af10abe5207f02df33309985c839ba16",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "canonical_tree": "0bed860ab2a350580710823490c745c2a3d933e7",
+    "candidate_tree": "6e0e205eb68ac70d18fca66ec800698a10cd6c70",
+    "canonical_manifest": "30a9407bad83a86c68df5863a46678fd06ebf96a",
+    "candidate_manifest": "3d13be04f2fa8e2d51518e39d9ee897cf46bad7c",
+    "manifest_counts": [
+      586,
+      594
+    ],
+    "canonical_parent": "b32392397b0dc8bd1578d4b7168555fcb9697497",
+    "candidate_parent": "30223fc310877c1e05b25e5662698276feb3f3ae",
+    "ownership": "H01 central writer; parallel W8 test_w8_local.py and test_w8_unified.py retained via exact parent diff and non-force ref update; no signed/native source change",
+    "source": {
+      "path": "product/ai-company-os-backend/app/core/transaction/review.py",
+      "before": "18ee9a28365d876ba53076be0abed888e93e38db",
+      "after": "0b26009f55a98f5fd85fa33fcda7d94ee038a33c",
+      "sha256": "4c5e7bad6932d0447c39a86d95f578fa375305d818a22435614e2d2ca0d816c6",
+      "symbol": "inspect_workitem_request",
+      "fix": "reuse existing DAG valid_id for direct project and plan reference validation; preserve opaque tokens and all HOLD gates"
+    },
+    "test": {
+      "path": "product/ai-company-os-backend/tests/test_workitem_readback_mvp03.py",
+      "before": "46882cda26a9ee14c273888a81bfd4d8f3eb764c",
+      "after": "1103bd48524837a443952f50d99c5955a713d8a5",
+      "sha256": "dc90218474342c75e40bc093870cbdd45b0c62f8e313353ca850c79159dfd135",
+      "python": "3.13.5 -I -S -B",
+      "before_result": "4 failing subcases in one new method, 15 existing methods PASS",
+      "after_result": "16/16 PASS, 1 new unique method",
+      "scope": "exact common stdlib source pins, no full checkout, build, actual PG, grant or execution"
+    },
+    "catalog": {
+      "path": "catalog/revisions/H01_REV45_CL06_WORKITEM_ID_20261202.json",
+      "canonical_blob": "91509710f4c6949c28b47117468d22489b588ea8",
+      "candidate_blob": "152aa13107c73b579117ff7c8788dba7ab105e72"
+    },
+    "readback": "product source and both manifests PASS; 581/594 exact manifest parity, remaining 13",
+    "metrics": {
+      "source_previous": "581/594",
+      "source_current": "581/594",
+      "delta": 0,
+      "product_source_replacements": 1,
+      "existing_test_replacements": 1,
+      "core": "12/16",
+      "ui": "21/40",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7",
+      "acceptance_delta_pp": 0,
+      "weighted": "HESAPLANAMADI",
+      "ordinal_delta": 0
+    },
+    "tasks": "CL-06 independent source gain; existing full-chain requirements remain. CL-01/02, CL-03/04 and CL-05 gates not changed. CL-07 HOLD.",
+    "next": "CL-05 physical patched native artifact/SRI/dependency/license/build flags; CL-01/02 Codex exact technical preflight and offline build; continue critical independent CL-06 API/DB/WorkItem/projection gap where safe; do not produce duplicate report or change normative criteria.",
+    "rollback": "normal revert scoped source commits; preserve prior parallel W8 changes and older history."
   }
 }
