@@ -20084,5 +20084,91 @@
       "acceptance_delta_pp": 0,
       "weighted": "HESAPLANAMADI"
     }
+  },
+  "h01_rev42_source_acquisition_20261201": {
+    "revision": 42,
+    "date": "2026-12-01",
+    "classification": "SUPPLIER_SOURCE_PIN_ACQUISITION_BLOCKED_NOT_PRODUCT_TRANSFER",
+    "canonical": "22892e9b72a9175777b7fa836d7d97d18093d80b",
+    "candidate": "2fcc66ec8ebe98deea75d1c019fd13762c798658",
+    "canonical_manifest": "a91ccc30e7971fe864832be811332ea14b8f39df",
+    "candidate_manifest": "cc25fdb282c263a16804c72423a62c9992b1cbb2",
+    "architecture": {
+      "blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+      "sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+      "sections": [
+        "51432-51450",
+        "51545-51563",
+        "52077-52095",
+        "52298-52315"
+      ],
+      "normative_change": false
+    },
+    "supplier": {
+      "openssl": {
+        "version": "4.0.4",
+        "release": "https://github.com/openssl/openssl/releases/tag/openssl-4.0.4",
+        "published_utc": "2026-12-01T14:22:37Z",
+        "tag": "62a68575038f2bbf1483b4f692ba88021a918b87",
+        "commit": "17b1bb350226597ba99c8670164dc63576f0d715",
+        "archive_sha256": "88224ea8adb1e1802465e2c9095decc7ab8b44b55b9bcf734745bfc2acfa4cd2",
+        "asc_sha256": "57c81c6fa2ad8613c367bf6b76111e5e3d1131ac0242b71e85b6cc621082ec7d",
+        "tag_verification": "unknown_key; independent trusted-key verification NOT_RUN",
+        "advisory": "https://openssl-library.org/news/secadv/20261110.txt"
+      },
+      "cryptography": {
+        "version": "50.0.2",
+        "sdist_sha256": "7b46165bb56eb4704e2eaaf86f3c940d19154535d9b0ca7d6d590b04060e00d5",
+        "sdist_source": "https://pypi.org/project/cryptography/50.0.2/",
+        "rust_min": "1.83.0",
+        "build_requires": [
+          "maturin>=1.14.1,<2",
+          "cffi>=2.0.0 on CPython 3.13",
+          "setuptools excluding 74.0.0,74.1.0,74.1.1,74.1.2"
+        ],
+        "runtime_review_candidates": [
+          "cffi 2.1.1",
+          "pycparser 3.12"
+        ],
+        "license_expression": "Apache-2.0 OR BSD-3-Clause",
+        "dependency_scope": "source build graph distinct from runtime; no approved build lock, Rust crates, license/notice, Python runtime or wheel"
+      },
+      "native": {
+        "expat_latest": "R_2_11_0",
+        "fix_pr": "https://github.com/libexpat/libexpat/pull/1537",
+        "fix_merge": "ae1ada35c87169f48202ac37b007c27c92cc5a61",
+        "status": "upstream merge metadata only; no patched sharp/libvips binary proven"
+      }
+    },
+    "acquisition": {
+      "path": "docs/master-integration/AIOS_REV42_ACQUIRE_SOURCES.py",
+      "blob": "e392271400676b8819e85e7a2edb3a63e466d466",
+      "sha256": "acd52fd5c026d4a61613ca9eaa92a42dd55ad234651290a1c8960fd06e2ea374",
+      "local_run": "BLOCKED exit 2, DNS; zero of three artifacts acquired",
+      "python": "3.13.5",
+      "rustc": null,
+      "cargo": null,
+      "build": "NOT_RUN",
+      "scope": "download exact archives and detached signature; no extract, execute, build, install or independent approval"
+    },
+    "pr52": {
+      "head": "28754b7b1a2c4387c03ef7df8bb6018d67f6dd08",
+      "submitted_reviews": 0,
+      "status": "DO NOT INSTALL"
+    },
+    "metrics": {
+      "fixed": "580/593",
+      "live": "581/594",
+      "canonical_entries": 586,
+      "candidate_entries": 594,
+      "missing": 8,
+      "changed": 5,
+      "remaining": 13,
+      "product_source_delta": 0,
+      "acceptance_delta_pp": 0,
+      "weighted": "HESAPLANAMADI"
+    },
+    "next": "Acquire three pinned files on Windows, verify publisher PGP with separately trusted key, freeze toolchain and build dependency graph, reproducible isolated wheel, full security/license/RECORD review before install; mandatory A/B original regressions and atomic transfer; C independent native review.",
+    "rollback": "Normal revert of governance record/helper only; product, candidate, main, CI and independent gates unchanged."
   }
 }
