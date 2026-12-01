@@ -151,6 +151,14 @@ class ResearchCommandReviewTests(unittest.TestCase):
             with self.subTest(changes=changes), self.assertRaises(ResearchCommandError):
                 self.workitem_draft(scope=replace(scope, **changes))
 
+    def test_workitem_handoff_rejects_noncanonical_project_ref(self):
+        binding = self.bind()
+        scope = self.workitem_draft().scope
+        for project_ref in ('demo:project', 'demo.project'):
+            with self.subTest(project_ref=project_ref), self.assertRaises(ResearchCommandError):
+                self.workitem_draft(binding=replace(binding, project_ref=project_ref),
+                                    scope=replace(scope, project_ref=project_ref))
+
     def test_workitem_invalid_reference_and_plan_pins(self):
         draft = self.workitem_draft()
         for change in (dict(project_revision=""), dict(worktype_version=None), dict(workowner_ref="a b"),

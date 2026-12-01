@@ -41,7 +41,9 @@ def inspect_schedule(plan, observations):
         if run.state not in (RunState.CREATED, RunState.QUEUED, RunState.CANCELLED, RunState.TIMED_OUT):
             if any(states[d] != RunState.SUCCEEDED for d in tasks[k]['depends_on']):
                 raise ValueError('SCHEDULER_CAUSAL_ORDER_HOLD')
-    return SchedulerReview('D0_READY_ONLY_ADMISSION_AND_LEASE_REQUIRED', ready_tasks(plan, states))
+    # Admission consumes one CAS version; an exhausted head is never ready.
+    ready = tuple(k for k in ready_tasks(plan, states) if by_id[k].version < 2**63 - 1)
+    return SchedulerReview('D0_READY_ONLY_ADMISSION_AND_LEASE_REQUIRED', ready)
 
 
 def inspect_pinned_schedule(plan, observations, initial_observations):
@@ -67,6 +69,11 @@ def inspect_pinned_schedule(plan, observations, initial_observations):
         # A state transition cannot reuse the pinned initial run version.
         if current.version == pin.version and current.state is not pin.state:
             raise ValueError('D0_SCHEDULE_STATE_VERSION_HOLD')
+        # The same attempt cannot return to CREATED or re-enter QUEUED after
+        # consuming a version. Active lease renewals are not queue transitions.
+        if (current.state is RunState.CREATED
+                or (current.state is RunState.QUEUED and current.version != pin.version)):
+            raise ValueError('D0_SCHEDULE_QUEUE_REENTRY_HOLD')
     if not set(review.ready).issubset(baseline.ready):
         raise ValueError('D0_SCHEDULE_PREDECESSOR_PROOF_HOLD')
     return SchedulerReview('D0_PINNED_READY_ONLY_HISTORY_AND_ADMISSION_REQUIRED', review.ready)

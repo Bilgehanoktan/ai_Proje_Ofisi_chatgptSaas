@@ -104,3 +104,24 @@ class PinnedScheduleTests(TestCase):
         self.assertEqual(review.ready,('a',))
         self.assertEqual(review.decision,'HOLD')
         self.assertFalse(review.claim_allowed or review.dispatch_allowed)
+
+    def test_advanced_queued_head_cannot_reenter_same_attempt(self):
+        rows=initial()
+        changed=(replace(rows[0],version=1),*rows[1:])
+        with self.assertRaisesRegex(ValueError,'D0_SCHEDULE_QUEUE_REENTRY_HOLD'):
+            inspect_pinned_schedule(PLAN,changed,rows)
+
+    def test_created_after_queued_rejected(self):
+        rows=initial()
+        changed=(replace(rows[0],state=RunState.CREATED,version=1),*rows[1:])
+        with self.assertRaisesRegex(ValueError,'D0_SCHEDULE_QUEUE_REENTRY_HOLD'):
+            inspect_pinned_schedule(PLAN,changed,rows)
+
+    def test_exhausted_version_is_not_ready(self):
+        rows=initial()
+        changed=(replace(rows[0],version=2**63-1),*rows[1:])
+        for review in (inspect_schedule(PLAN,changed),
+                       inspect_pinned_schedule(PLAN,changed,changed)):
+            self.assertEqual(review.ready,())
+            self.assertEqual(review.decision,'HOLD')
+            self.assertFalse(review.claim_allowed or review.dispatch_allowed)

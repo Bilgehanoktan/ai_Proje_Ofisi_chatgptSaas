@@ -40,7 +40,8 @@ class ResearchPlanBinding:
     def to_workitem_draft(self, scope: WorkItemScopeDraft, *, project_revision: str,
                           worktype_version: str, workowner_ref: str) -> WorkItemRequestDraft:
         """Transfer D0 pins to T1 review, not authenticated scope or write authority."""
-        if (type(scope) is not WorkItemScopeDraft or scope.project_ref != self.project_ref
+        if (type(scope) is not WorkItemScopeDraft or not valid_id(self.project_ref)
+                or scope.project_ref != self.project_ref
                 or self.plan_ref != _D0_PLAN_REF or self.plan_revision != _D0_PLAN_REVISION
                 or self.root_task_id != 'plan'):
             raise ResearchCommandError("WORKITEM_BINDING_MISMATCH")

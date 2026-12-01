@@ -196,3 +196,7 @@ Existing readSharedText rejects unsupported/ambiguous SSE media parameters befor
 
 ## H01 Rev41 — D0 sample request shape repair (01.12.2026)
 Existing sample_task_output rejects non-ProviderRequest nested objects before dereference; original malformed cases reproduced AttributeError, corrected 37/37 scoped methods on both trees. Signed recovered-memory suffix unchanged, NOT_RUN. One new test method. Source differences remain 13, 580/593 fixed and 581/594 live. No grant, provider, dependency or acceptance change. See [catalog](../catalog/revisions/H01_REV41_SAMPLE_REQUEST_SHAPE_20261201.json). Normal revert. Next approved signed/native dependency closure.
+
+
+## H01 Rev43 — Scheduler/RESEARCH handoff (01.12.2026)
+Existing D0 Scheduler denies same-attempt QUEUED re-entry/CREATED rewind and excludes exhausted CAS heads; RESEARCH binding validates project_ref at WorkItem draft handoff. 23 exact common source pins; 38/38 + 19/19 scoped stdlib methods PASS; no signed SQL6, real grant, persistence or dispatch. See [catalog](../catalog/revisions/H01_REV43_SCHEDULER_RESEARCH_HANDOFF_20261201.json). A/B/C and W8/IV HOLD. Normal revert. Next: approved dependency evidence and exact A/B/C transfer.
