@@ -20350,5 +20350,96 @@
     },
     "next": "Acquire exact tool archives without extraction or execution; review provenance, bundled dependencies, licenses and known vulnerabilities; inspect cryptography source build metadata and Cargo.lock read-only, freeze full graph before build; preserve native C and A/B gates.",
     "rollback": "Normal revert of this evidence-only governance record."
+  },
+  "h01_rev42_build_graph_and_tool_acquisition_20261201": {
+    "classification": "USER_REPORTED_TOOL_BYTES_PASS_AND_UPSTREAM_BUILD_GRAPH_PINNED_NOT_APPROVED",
+    "date": "2026-12-01",
+    "canonical": "22892e9b72a9175777b7fa836d7d97d18093d80b",
+    "candidate": "2fcc66ec8ebe98deea75d1c019fd13762c798658",
+    "tools": {
+      "strawberry_perl": {
+        "version": "5.42.3.1",
+        "sha256": "6a081a811781c30aca51dbc036afd93092af91e3297901f02c17043795a10690",
+        "bytes": 304765269,
+        "status": "PASS_BYTES_ONLY_REPORTED",
+        "provenance": "PUBLISHER_SHA256",
+        "bundled_openssl": "3.6.1; 3.6.5 upstream security release observed; tool dependency review HOLD"
+      },
+      "nasm": {
+        "version": "3.02",
+        "sha256": "161d0bfaff53c2f9e9f3e69fd0672323ebabafd1268976a5cec11be92a19aee7",
+        "bytes": 641314,
+        "status": "PASS_BYTES_ONLY_REPORTED",
+        "provenance": "THIRD_PARTY_SHA256; official download directory verified, publisher hash NOT_VERIFIED",
+        "advisories": [
+          "CVE-2026-6067",
+          "CVE-2026-6068",
+          "CVE-2026-6069"
+        ],
+        "disposition": "review affected prerelease and actual final fix; no safe conclusion"
+      }
+    },
+    "archives_extracted": false,
+    "tools_executed": false,
+    "upstream_graph": {
+      "repo": "pyca/cryptography",
+      "tag": "50.0.2",
+      "commit": "4dda5c7fe4ae71b8925f2551910a0ef959df9c7a",
+      "tree": "1e7132e1f5ba3d0c7be7989cd15cf10c7d3a157a",
+      "pyproject_blob": "d0187a8a7587ed4ae4d3993fd242bc7a079419a2",
+      "cargo_lock_blob": "c40011072488099d4caf558b3407ada49829d805",
+      "build_requirements_blob": "5d3d08703eadd110dfece070ef03d6fefc414429",
+      "rust_packages": 40,
+      "workspace": 8,
+      "registry_checksum_pinned": 32,
+      "python_reference": {
+        "cffi": "2.1.0",
+        "maturin": "1.14.1",
+        "pycparser": "3.0",
+        "setuptools": "82.0.1"
+      },
+      "python_alternatives_metadata_only": {
+        "cffi": "2.1.1",
+        "pycparser": "3.12",
+        "maturin": "1.16.0",
+        "setuptools": "84.2.1"
+      },
+      "note": "CI universal lock includes vectors-only uv-build; crypto build subset pending actual wheel METADATA and target review. CFFI exact wheel publication not independently confirmed; fail closed, no substitution."
+    },
+    "local_helper": {
+      "filename": "AIOS_REV42_D_BUILD_GRAPH.py",
+      "sha256": "502f6bb851f9d68d878ba3372d6d5d99bb9029e7fc269462ebafd12615e4e86c",
+      "computed_git_blob": "2f38a91c1783677fe2ad05113fed383fa2446ace",
+      "bytes": 18915,
+      "remote_blob": "NOT_UPLOADED",
+      "scope": "read-only archive metadata, exact publisher graph and candidate acquisition with pinned hashes; no extraction, dependency import, install, build or approval",
+      "local_checks": "py_compile PASS and 8/8 synthetic helper checks, not product tests",
+      "windows_run": "NOT_RUN"
+    },
+    "parallel_native": {
+      "sharp": "0.35.6 published 2026-11-28",
+      "sharp_libvips": "1.3.5 published 2026-11-28",
+      "expat": "2.11.0 published 2026-11-23",
+      "expat_fix_merge": "ae1ada35c87169f48202ac37b007c27c92cc5a61",
+      "patched_native_release_proven": false,
+      "status": "HOLD"
+    },
+    "security": "HOLD",
+    "build": "NOT_RUN",
+    "product_transfer": "HOLD",
+    "metrics": {
+      "fixed": "580/593",
+      "live": "581/594",
+      "canonical_entries": 586,
+      "candidate_entries": 594,
+      "missing": 8,
+      "changed": 5,
+      "remaining": 13,
+      "product_source_delta": 0,
+      "acceptance_delta_pp": 0,
+      "weighted": "HESAPLANAMADI"
+    },
+    "next": "Execute local helper only for archive review and exact candidate acquisition, return review-evidence.zip; resolve reported errors and full license/provenance/security graph, approve isolated tool use before compile. Native lane separate; no approved new release yet.",
+    "rollback": "Normal revert of evidence-only governance update; local helper and candidate downloads isolated; no product changes."
   }
 }
