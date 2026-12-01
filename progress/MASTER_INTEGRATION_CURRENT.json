@@ -20170,5 +20170,63 @@
     },
     "next": "Acquire three pinned files on Windows, verify publisher PGP with separately trusted key, freeze toolchain and build dependency graph, reproducible isolated wheel, full security/license/RECORD review before install; mandatory A/B original regressions and atomic transfer; C independent native review.",
     "rollback": "Normal revert of governance record/helper only; product, candidate, main, CI and independent gates unchanged."
+  },
+  "h01_rev42_windows_source_acquisition_pass_20261201": {
+    "classification": "USER_REPORTED_WINDOWS_SOURCE_ACQUISITION_HASH_MATCH_NOT_INDEPENDENT_ACCEPTANCE",
+    "date": "2026-12-01",
+    "canonical": "22892e9b72a9175777b7fa836d7d97d18093d80b",
+    "candidate": "2fcc66ec8ebe98deea75d1c019fd13762c798658",
+    "helper_blob": "e392271400676b8819e85e7a2edb3a63e466d466",
+    "helper_expected_sha256": "acd52fd5c026d4a61613ca9eaa92a42dd55ad234651290a1c8960fd06e2ea374",
+    "windows_report_name": "AIOS_REV42_20261201_190254/report.json",
+    "source_report_raw_file": "NOT_RECEIVED",
+    "exit_code": 0,
+    "status": "PASS_SOURCE_BYTES_ONLY_REPORTED",
+    "files": {
+      "openssl-4.0.4.tar.gz": {
+        "sha256": "88224ea8adb1e1802465e2c9095decc7ab8b44b55b9bcf734745bfc2acfa4cd2",
+        "bytes": 55309766
+      },
+      "openssl-4.0.4.tar.gz.asc": {
+        "sha256": "57c81c6fa2ad8613c367bf6b76111e5e3d1131ac0242b71e85b6cc621082ec7d",
+        "bytes": 931
+      },
+      "cryptography-50.0.2.tar.gz": {
+        "sha256": "7b46165bb56eb4704e2eaaf86f3c940d19154535d9b0ca7d6d590b04060e00d5",
+        "bytes": 880623
+      }
+    },
+    "tool_inventory": {
+      "python": "3.13.17 AMD64",
+      "rustc": "E:\\Cargo\\bin\\rustc.EXE",
+      "cargo": "E:\\Cargo\\bin\\cargo.EXE",
+      "rust_versions": "NOT_RUN",
+      "cl": null,
+      "nmake": null,
+      "perl": null,
+      "nasm": null,
+      "gpg": null,
+      "missing_meaning": "not on PATH; installation unknown"
+    },
+    "pgp_verification": "NOT_RUN",
+    "build": "NOT_RUN",
+    "security_approval": "HOLD",
+    "pr52": "DO NOT INSTALL",
+    "official_release_signing_primary_fingerprint_candidate": "B146647E45A7B33947AB226B2A2C87D161692D40",
+    "fingerprint_reference": "https://www.openssl-library.org/source/",
+    "metrics": {
+      "fixed": "580/593",
+      "live": "581/594",
+      "canonical_entries": 586,
+      "candidate_entries": 594,
+      "missing": 8,
+      "changed": 5,
+      "remaining": 13,
+      "product_source_delta": 0,
+      "acceptance_delta_pp": 0,
+      "weighted": "HESAPLANAMADI"
+    },
+    "next": "Verify local artifact hashes and PGP in isolated keyring; inventory existing MSVC x64/SDK/Perl/NASM/GPG/Rust tools and versions; freeze reviewed offline build graph before source wheel; retain independent Security and native C gate. No install or transfer yet.",
+    "rollback": "Normal revert of this evidence-only governance update; all product and main refs unchanged."
   }
 }
