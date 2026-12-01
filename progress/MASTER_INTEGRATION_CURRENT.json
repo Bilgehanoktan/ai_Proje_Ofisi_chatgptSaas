@@ -20495,5 +20495,97 @@
     },
     "next": "Run D2 offline and return review-evidence.zip with previous report and metadata; independent tool/bundled dependency and licenses/advisories disposition still required, no approved build yet.",
     "rollback": "Normal revert governance record; previous run remains intact."
+  },
+  "h01_rev42_d2_windows_review_inputs_ready_20261201": {
+    "classification": "USER_REPORTED_OFFLINE_ACQUISITION_INTEGRITY_PASS_NOT_SECURITY_APPROVAL",
+    "date": "2026-12-01",
+    "canonical": "22892e9b72a9175777b7fa836d7d97d18093d80b",
+    "candidate": "2fcc66ec8ebe98deea75d1c019fd13762c798658",
+    "windows_run": {
+      "directory": "AIOS42_D2_20261201_203302",
+      "helper_sha256": "878c683197d8d7930c3a8d2fc9816529df9c6294c5779e80d066be565ba4e070",
+      "exit_code": 0,
+      "status": "REVIEW_INPUTS_READY_NOT_APPROVED",
+      "rust_verified": 32,
+      "python_verified": 4,
+      "errors": 0,
+      "wheels": [
+        {
+          "name": "cffi",
+          "root_metadata": 1,
+          "nested_metadata": 0,
+          "record_verified_members": 30
+        },
+        {
+          "name": "maturin",
+          "root_metadata": 1,
+          "nested_metadata": 0,
+          "record_verified_members": 9
+        },
+        {
+          "name": "pycparser",
+          "root_metadata": 1,
+          "nested_metadata": 0,
+          "record_verified_members": 12
+        },
+        {
+          "name": "setuptools",
+          "root_metadata": 1,
+          "nested_metadata": 12,
+          "record_verified_members": 438
+        }
+      ],
+      "record_verified_members_total": 489,
+      "raw_report_received": false,
+      "evidence_zip_received": false
+    },
+    "metadata_issue": "Resolved in reported D2 run; setuptools root 1/nested 12; prior failed run preserved.",
+    "preliminary_security": {
+      "setuptools_reference": "82.0.1",
+      "disposition": "HOLD_DO_NOT_INSTALL",
+      "findings": [
+        {
+          "id": "GHSA-xmj3-9gf7-h52w",
+          "affected": ">=38.2.2,<84.1.0",
+          "patched": "84.1.0",
+          "scope": "Windows legacy wheel install as egg",
+          "source": "https://github.com/pypa/setuptools/security/advisories/GHSA-xmj3-9gf7-h52w"
+        },
+        {
+          "id": "GHSA-h35f-9h28-mq5c",
+          "affected": "<=82.0.1",
+          "scope": "sdist exclusion on Unicode normalization preserving filesystems, notably macOS",
+          "source": "https://github.com/pypa/setuptools/security/advisories/GHSA-h35f-9h28-mq5c",
+          "patched": "None listed by maintainer advisory; no independent disposition"
+        }
+      ],
+      "alternative_candidate": {
+        "version": "84.2.1",
+        "filename": "setuptools-84.2.1-py3-none-any.whl",
+        "sha256": "ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2",
+        "source": "https://pypi.org/project/setuptools/84.2.1/",
+        "trusted_publishing": false,
+        "provenance_attestation": "not published",
+        "status": "METADATA_ONLY_REVIEW_CANDIDATE_NOT_APPROVED",
+        "note": "Do not alter original publisher lock; separate reviewed local build lock needed."
+      }
+    },
+    "security": "HOLD",
+    "build": "NOT_RUN",
+    "product_transfer": "HOLD",
+    "metrics": {
+      "fixed": "580/593",
+      "live": "581/594",
+      "canonical_entries": 586,
+      "candidate_entries": 594,
+      "missing": 8,
+      "changed": 5,
+      "remaining": 13,
+      "product_source_delta": 0,
+      "acceptance_delta_pp": 0,
+      "weighted": "HESAPLANAMADI"
+    },
+    "next": "Receive actual D2 review-evidence.zip, inspect nested packages, tool inventory, dependency closure and license evidence; complete preliminary advisory review and independent disposition, then freeze reviewed build lock. No additional repeat acquisition or unapproved build.",
+    "rollback": "Normal revert of evidence-only governance record; original source locks and product unchanged."
   }
 }
