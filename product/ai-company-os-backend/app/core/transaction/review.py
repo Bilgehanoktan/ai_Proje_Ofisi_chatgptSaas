@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 from enum import Enum
 import re
 from app.core.agent_runtime.lifecycle import Scope, LeaseObservation, ClockSample, valid_scope, token, uint, inspect_lease
+from app.core.task_engine.dag import valid_id
 
 
 class Operation(str, Enum):
@@ -100,13 +101,14 @@ def inspect_workitem_request(draft: object) -> T1Review:
         return T1Review('WORKITEM_DRAFT_INVALID', decision='DENY')
     s = draft.scope
     if (s.tenant_id != 'synthetic-tenant' or s.company_id != 'synthetic-company'
-            or s.environment_id != 'A0_SAMPLE_ONLY' or not token(s.project_ref)
+            or s.environment_id != 'A0_SAMPLE_ONLY' or not valid_id(s.project_ref)
             or not token(s.principal_id) or not s.principal_id.startswith('demo-')):
         return T1Review('WORKITEM_D0_SCOPE_HOLD', decision='DENY')
     if (draft.operation != 'WORKITEM_REQUEST' or draft.worktype != 'RESEARCH'
             or type(draft.expected_version) is not int or draft.expected_version != 0
             or not all(token(v) for v in (draft.project_revision, draft.worktype_version,
-                                          draft.workowner_ref, draft.plan_ref, draft.idempotency_key))
+                                          draft.workowner_ref, draft.idempotency_key))
+            or not valid_id(draft.plan_ref)
             or not digest_ok(draft.plan_digest)
             or draft.plan_revision != 'sha256:' + draft.plan_digest):
         return T1Review('WORKITEM_DRAFT_REFERENCES_INVALID', decision='DENY')
