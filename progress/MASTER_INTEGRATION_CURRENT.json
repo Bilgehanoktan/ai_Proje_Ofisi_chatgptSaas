@@ -22377,5 +22377,54 @@
     "gates": "CL-01/02/03/04/05, full CL-06 and CL-07 HOLD; no actual provider, protected PostgreSQL COMMIT, CI, main/PROD, IV or release. Generic company consumers intentionally unchanged.",
     "next": "CL-05 exact native artifact/provenance/lock technical closure; CL-01/02 Codex technical preflight/build; critical independent CL-06 links",
     "rollback": "normal revert of exact commits, preserve prior parallel history"
+  },
+  "h01_rev47_cl06_projection_generation_20261202": {
+    "date": "2026-12-02",
+    "classification": "EXACT_COMMON_PRODUCT_D0_PROJECTION_FIX_NO_ACCEPTANCE",
+    "parent": "2fdfaa950a9f862b01a1536e10772f9a21fdd6d0",
+    "operational_reference": "h01_rev45_b_development_preflight_final_independent_acceptance_20261201",
+    "canonical": "ab3b4abe193fcf122ec7f23866dbaecd54c8cc1c",
+    "candidate": "c78290149be63d8039269c0566063d4340651bc2",
+    "canonical_tree": "72293a8df51d091befd20562198ae6f62bb0cef8",
+    "candidate_tree": "f19a572ab5820404db2b9a5db15caca5471c8ac2",
+    "canonical_manifest": "b738233c2ba780bb7fc46731e64e84bc82380fea",
+    "candidate_manifest": "9d5711ba7512c9981478a570462f9f1d730aae38",
+    "manifest_counts": [
+      586,
+      594
+    ],
+    "main_observed": "3e69d436af10abe5207f02df33309985c839ba16",
+    "catalog": "catalog/revisions/H01_REV47_CL06_PROJECTION_GENERATION_20261202.json",
+    "change": "Existing D0 nine-endpoint projection reader; reentrant generation ownership, no orphan expiry, elapsed deadline before transport; no backend/API/DB/lock/authority changes.",
+    "validation": {
+      "before": "0/3 new test cases PASS (3 reproduced failures)",
+      "after": "22/22 projection-read + 9/9 UI03 freshness = 31/31 PASS (28 existing, 3 new)",
+      "environment": "Node22.16.0, TS5.8.3 strict targeted compile",
+      "exact_source_test_pins": 6,
+      "open_pr_paths_reviewed": 45,
+      "readback": "Both refs updated expected-parent nonforce and HEAD observed; changed source/test and 3 raw compressed evidence blobs and both manifest pins verified before transfer; both untruncated parent/post Git trees read back; exact 9 paths changed each, no removed blobs; 586/586 and 594/594 product path/size matched; no full payload byte audit or full checkout",
+      "full_build": "NOT_RUN",
+      "browser": "NOT_RUN",
+      "pg": "NOT_RUN"
+    },
+    "metrics": {
+      "source_previous": "581/594",
+      "source_current": "581/594",
+      "remaining": 13,
+      "source_delta": 0,
+      "product_source_replacements": 1,
+      "test_file_replacements": 1,
+      "core": "12/16",
+      "ui": "21/40",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7",
+      "weighted": "HESAPLANAMADI",
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0
+    },
+    "gates": "CL-05 native artifact missing from supplied review-inputs.zip; CL-01/02 Codex separate; CL-03/04/05 and full CL-06/07 HOLD; no real grant/COMMIT/provider/CI/main/PROD/IV. Full source ZIP NOT_RUN; exact commits available.",
+    "next": "CL-05 physical patched artifact/provenance/lock technical closure, CL-01/02 Codex; critical independent CL-06 WorkItem/Core/EventStore/CEO/Office links",
+    "rollback": "Normal scoped revert exact commits; no reset or force."
   }
 }
