@@ -53,20 +53,34 @@ class Preflight(unittest.TestCase):
         w.validate_ports(17300,17301)
     def test_occupied_port_holds(self):
         import socket
-        with socket.socket() as sock:
-            sock.bind(('127.0.0.1',0));sock.listen()
-            port=sock.getsockname()[1]
-            if not 1024 <= port <= 49151:self.skipTest('ephemeral port outside allowed range')
-            with self.assertRaisesRegex(ValueError,'unavailable'):
-                w.check_ports(port,17301 if port!=17301 else 17300)
+        for port in range(17300, 17310):
+            with socket.socket() as sock:
+                try:
+                    sock.bind(('127.0.0.1', port))
+                except OSError:
+                    continue
+                sock.listen()
+                with self.assertRaisesRegex(ValueError, f'local port unavailable: {port}'):
+                    w.check_ports(port, port + 1)
+                return
+        self.skipTest('no bindable loopback port in the test range')
 
     def test_auxiliary_fixture_integrity(self):
         path = self.root/'database/fixture.sql'
         path.parent.mkdir()
         path.write_bytes(b'SELECT 1;')
+        milestone_name = 'progress/W1_0198_MILESTONES.json'
+        milestone_source = Path(__file__).resolve().parents[2] / milestone_name
+        milestone_bytes = milestone_source.read_bytes()
+        milestone = self.root / milestone_name
+        mirror = self.prod / 'ai-company-os-frontend/features/progress/w1PlanProgress.json'
+        for fixture in (milestone, mirror):
+            fixture.parent.mkdir(parents=True, exist_ok=True)
+            fixture.write_bytes(milestone_bytes)
+
         pins = {'database/fixture.sql': w.blob(path)}
-        with patch.object(w,'HARNESS',{}),patch.object(w,'DATABASE_FIXTURES',pins):
-            self.assertEqual(w.verify_aux(self.root),pins)
+        with patch.object(w, 'HARNESS', {}), patch.object(w, 'DATABASE_FIXTURES', pins):
+            self.assertEqual(w.verify_aux(self.root), {**pins, milestone_name: w.blob(milestone)})
             path.write_bytes(b'SELECT 2;')
             with self.assertRaisesRegex(ValueError,'auxiliary source'):w.verify_aux(self.root)
             path.unlink()
