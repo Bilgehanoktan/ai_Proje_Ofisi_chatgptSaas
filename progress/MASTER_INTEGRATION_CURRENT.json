@@ -20441,5 +20441,59 @@
     },
     "next": "Execute local helper only for archive review and exact candidate acquisition, return review-evidence.zip; resolve reported errors and full license/provenance/security graph, approve isolated tool use before compile. Native lane separate; no approved new release yet.",
     "rollback": "Normal revert of evidence-only governance update; local helper and candidate downloads isolated; no product changes."
+  },
+  "h01_rev42_d_windows_acquisition_and_metadata_recovery_20261201": {
+    "classification": "USER_REPORTED_WINDOWS_ACQUISITION_PARTIAL_AND_LOCAL_HELPER_FIX_NOT_APPROVAL",
+    "date": "2026-12-01",
+    "canonical": "22892e9b72a9175777b7fa836d7d97d18093d80b",
+    "candidate": "2fcc66ec8ebe98deea75d1c019fd13762c798658",
+    "windows_run": {
+      "directory": "AIOS42_REVIEW_20261201_201535",
+      "exit_code": 2,
+      "status": "PARTIAL_OR_METADATA_ONLY_HOLD",
+      "input_archives_pass": 5,
+      "tool_inventory_count": 2,
+      "rust_acquired": 32,
+      "rust_total": 32,
+      "python_acquired": 3,
+      "python_total": 4,
+      "errors": 1,
+      "error": "wheel:setuptools INVALID_WHEEL_METADATA",
+      "report_received": false,
+      "evidence_zip_received": false
+    },
+    "diagnosis": {
+      "old_helper_sha256": "502f6bb851f9d68d878ba3372d6d5d99bb9029e7fc269462ebafd12615e4e86c",
+      "source_inspected": true,
+      "issue": "wheel_metadata counted every .dist-info/METADATA including nested vendor entries; exact cause of actual wheel rejection unconfirmed until archive inspection; hash acquisition stage preceded metadata check",
+      "no_hash_failure_reported": true
+    },
+    "recovery": {
+      "file": "AIOS_REV42_D2_RECOVER.py",
+      "sha256": "878c683197d8d7930c3a8d2fc9816529df9c6294c5779e80d066be565ba4e070",
+      "computed_git_blob": "6e6d84df6c12bb74ba8142f838886d027baf1c13",
+      "bytes": 9354,
+      "remote_blob": "NOT_UPLOADED",
+      "scope": "offline recovery from existing run; verify exact lock blob, cached 32 crate hashes, four wheel publisher hash allowlist, root metadata identity, nested metadata inventory and RECORD hashes/sizes; preserve previous report; no package import/install/extraction/build",
+      "checks": "py_compile PASS; 6/6 synthetic helper checks (nested metadata, reject ambiguous root, tamper, unlisted entry, unsafe path, wrong identity)",
+      "windows_run": "NOT_RUN"
+    },
+    "security": "HOLD",
+    "build": "NOT_RUN",
+    "product_transfer": "HOLD",
+    "metrics": {
+      "fixed": "580/593",
+      "live": "581/594",
+      "canonical_entries": 586,
+      "candidate_entries": 594,
+      "missing": 8,
+      "changed": 5,
+      "remaining": 13,
+      "product_source_delta": 0,
+      "acceptance_delta_pp": 0,
+      "weighted": "HESAPLANAMADI"
+    },
+    "next": "Run D2 offline and return review-evidence.zip with previous report and metadata; independent tool/bundled dependency and licenses/advisories disposition still required, no approved build yet.",
+    "rollback": "Normal revert governance record; previous run remains intact."
   }
 }
