@@ -1,0 +1,10 @@
+# Rev46 CL-01 native Windows Maturin applicability
+
+Status: PARTIAL_TECHNICAL_EVIDENCE. CL-01 remains ACTIVE_TECHNICAL_PREFLIGHT. CL-02 remains NOT_RUN.
+
+- Authority: Rev45-B governance `2fdfaa950a9f862b01a1536e10772f9a21fdd6d0`, Working Standard §0.10. Review parent `d25e8cafc5362eb8ce64205ab56edfe39cadca82`. Product reference `dce9e0c0fb45516fcc654fac7aa84426883f013c`.
+- Exact local Maturin 1.16.0 Windows x64 wheel SHA-256 `9d43a2adf51a2794e907a8f7dbad06eb114d5edb0909c73c1fa9040f15e584e9`. Re-read the publisher SBOM dependency edges and prior 345-component OSV result SHA-256 `4d8203c86d4471fd0a2c154fc9b6797d53e4191aff25289fd81673eae1a8bd61`.
+- Source-supported applicability for the proposed native Windows x64 build command: the sole parent of flagged ZIP 8.6.0 is xwin 0.10.0, which is reached through cargo-xwin 0.23.1. The Maturin and python-pkginfo branches use ZIP 9.1.3. Upstream v1.16.0 selects the cargo-xwin backend only inside the MSVC cross-compilation branch. Constrain the future lock to matching `x86_64-pc-windows-msvc` host/target, plain native Cargo, no cross-tool overrides, and offline reviewed inputs. This finding covers the native build-command selection only. It does not attest every entry point or every component of the publisher executable. [Maturin build selection](https://github.com/PyO3/maturin/blob/v1.16.0/src/compile.rs#L699-L749) · [Publisher manifest](https://github.com/PyO3/maturin/blob/v1.16.0/Cargo.toml#L58-L64)
+- Humantime's RUSTSEC-2026-0542 is an unmaintained-package notice. Remaining ZIP entry-point exposure, URL, cookie, block-buffer, ruzstd and the supply-chain/license rows remain open pending disposition. [RustSec maintenance notice](https://rustsec.org/advisories/RUSTSEC-2026-0542.html)
+- Rev42-H SHA-256 `3af7bf1d99e895167d820922686c0f493233aed2cf733fa15d7472e2aa33a5b9`; install/build remain false. No Maturin, Perl, OpenSSL or Cryptography build was executed. Existing MSVC, NASM provenance and CFFI COFF evidence was retained. No independent C05 acceptance.
+- Rollback: revert this evidence commit. No product, policy or runtime files change.
