@@ -1,0 +1,41 @@
+diff --git a/lib/xmlparse.c b/lib/xmlparse.c
+--- a/lib/xmlparse.c
++++ b/lib/xmlparse.c
+@@ -8042,8 +8042,9 @@
+ storeSelfEntityValue(XML_Parser parser, ENTITY *entity) {
+   // This will store "&amp;entity123;" in entity->textPtr
+   // to end up as "&entity123;" in the handler.
+-  const char *const entity_start = "&amp;";
+-  const char *const entity_end = ";";
++  const XML_Char entity_start[]
++      = {ASCII_AMP, ASCII_a, ASCII_m, ASCII_p, ASCII_SEMI, '\0'};
++  const XML_Char entity_end[] = {ASCII_SEMI, '\0'};
+ 
+   STRING_POOL *const pool = &(parser->m_dtd->entityValuePool);
+   if (! poolAppendString(pool, entity_start)
+@@ -8218,16 +8219,15 @@
+ defineAttribute(ELEMENT_TYPE *type, ATTRIBUTE_ID *attId, bool isCdata,
+                 bool isId, const XML_Char *value, XML_Parser parser) {
+   DEFAULT_ATTRIBUTE *att;
+-  if (value || isId) {
+-    /* The handling of default attributes gets messed up if we have
+-       a default which duplicates a non-default. */
+-    NAMED *const nameFound
+-        = lookup(parser, &(type->defaultAttForName), attId->name, 0);
+-    if (nameFound)
+-      return 1;
+-    if (isId && ! type->idAtt && ! attId->xmlns)
+-      type->idAtt = attId;
+-  }
++
++  NAMED *const nameFound
++      = lookup(parser, &(type->defaultAttForName), attId->name, 0);
++  if (nameFound)
++    return 1;
++
++  if (isId && ! type->idAtt && ! attId->xmlns)
++    type->idAtt = attId;
++
+   if (type->nDefaultAtts == type->allocDefaultAtts) {
+     /* Detect and prevent integer overflow */
+     if (type->allocDefaultAtts > SIZE_MAX / 2) {

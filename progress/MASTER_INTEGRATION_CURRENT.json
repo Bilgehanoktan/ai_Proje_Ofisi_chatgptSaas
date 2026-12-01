@@ -20882,5 +20882,93 @@
     },
     "next": "Acquire only reviewed replacement Maturin candidate after publisher hash confirmation, verify RECORD/SBOM/advisories/provenance; review previously acquired native tools, independent scoped disposition and full immutable offline lock. C independently review exact native successor. Then build/test OpenSSL 4.0.4 and wheel, original A/B regressions, atomic source transfers. Do not repeat valid acquisitions or tests.",
     "rollback": "Normal revert of this governance-only record; immutable archives and source locks unchanged."
+  },
+  "h01_rev42_g_frontend_native_backport_20261201": {
+    "date": "2026-12-01",
+    "classification": "FRONTEND_NATIVE_BACKPORT_SOURCE_CANDIDATE_ONLY_DO_NOT_BUILD_OR_INSTALL",
+    "parent": "0899aba968bf99cbffd62638716e886db8109c32",
+    "canonical": "22892e9b72a9175777b7fa836d7d97d18093d80b",
+    "candidate": "2fcc66ec8ebe98deea75d1c019fd13762c798658",
+    "owner": "H01 central technical writer MI01/05; independent security separate; Codex Windows crypto lane not modified",
+    "architecture": {
+      "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+      "sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+      "scope": "full source recovered from pinned local archive; T1 21114-21145, D12 51866-51887, RM05-09 53091-53112; no runtime authority changes",
+      "normative_change": false
+    },
+    "frontend": {
+      "package_json_blob": "55a6d296ee20daad2cd36f4552f9feb3f4440ba3",
+      "candidate_lock_blob": "4cd33f437df85d7e74c7946a0999f76adf2e31fe",
+      "current": "sharp 0.35.5; no canonical package-lock",
+      "latest": "sharp 0.35.6 / sharp-libvips v1.3.5, declared Expat 2.11.0, still affected by CVE-2026-137992; CVE-2026-137951 conditional XML_GE=0 and XML_UNICODE",
+      "latest_release_check": "2026-12-01 GitHub releases/latest Expat R_2_11_0, sharp-libvips v1.3.5; no patched publisher release established",
+      "mxe": {
+        "tag": "v8.18.8",
+        "tree": "0b873b8e526fafc41840a4007c123213febf04ea",
+        "overrides_blob": "0517bde8195d28e33866dcda0bc77cfaeb9fae0d",
+        "build_blob": "b10ea5320d61fdddebadad48ff8c6d92ff8dabc8",
+        "patch_discovery": "build/patches/expat-[0-9]*.patch; release uses expat-2.11.0.tar.xz (publisher checksum agrees with overrides)",
+        "archive_sha256": "61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa",
+        "archive_bytes": 559812,
+        "build_target": "x86_64-w64-mingw32.static web; exact build image digest, tools, all dependencies and resulting artifacts still HOLD"
+      },
+      "expat": {
+        "release_commit": "bbdb35e85b68284cb20ad8876c56e9b80175babb",
+        "source_blob": "c252bce84734a82c501980f55cee223bcb7538e5",
+        "source_sha256": "9fb20afd85f627248e637f150f5f1031bdaaed2ec3b96fd1c99d56a02fda74d9",
+        "patched_source_sha256": "1ca9e68a4ecc9d8fbe7775c6f6dd4ff0bf038e8933c8577160b15d1a07cc82f4",
+        "patch_path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/build/patches/expat-1-security.patch",
+        "patch_sha256": "c76db71b18be276cc4152317b106f39b836d01f166779f071042c58cd9c41f5b",
+        "license_path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/LICENSE.Expat",
+        "license_blob": "c6d184a8aae845ce7bf4d195b214d8244d457f8f",
+        "license_sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+        "upstream_fixes": [
+          {
+            "cve": "CVE-2026-137951",
+            "commit": "caa656b196091ab0aaf9086c445b77e1c545331e"
+          },
+          {
+            "cve": "CVE-2026-137992",
+            "commit": "ae1ada35c87169f48202ac37b007c27c92cc5a61"
+          }
+        ],
+        "hunks": [
+          {
+            "id": "caa656b196091ab0aaf9086c445b77e1c545331e",
+            "oldStart": 8042,
+            "oldCount": 8,
+            "newStart": 8042,
+            "newCount": 9
+          },
+          {
+            "id": "ae1ada35c87169f48202ac37b007c27c92cc5a61",
+            "oldStart": 8218,
+            "oldCount": 16,
+            "newStart": 8219,
+            "newCount": 15
+          }
+        ],
+        "static_unique_exact_hunk_application": "2/2 PASS against Git release file; no fuzz; source text only, tar.xz actual bytes not acquired; no compile or regression executed"
+      }
+    },
+    "gates": {
+      "frontend_native": "HOLD",
+      "source_patch": "STAGED_REVIEW_ONLY",
+      "archive_actual": "NOT_ACQUIRED",
+      "native_build": "NOT_RUN",
+      "npm_install": "NOT_RUN",
+      "independent_security": "HOLD",
+      "product_transfer": "HOLD",
+      "A_B": "unchanged HOLD; Codex lane"
+    },
+    "metrics": {
+      "source": "581/594 unchanged",
+      "remaining": 13,
+      "product_delta": 0,
+      "acceptance_delta_pp": 0,
+      "weighted": "HESAPLANAMADI"
+    },
+    "next": "Reuse actual approved source archives; verify publisher archive checksum and patch preimage against extracted release, pin MXE image/dependencies and obtain independent security/license disposition; apply only in isolated existing v8.18.8 build; test both upstream corrections, rebuild sharp Windows native packages and verify actual SRI/provenance/complete SBOM; then prepare reviewed 0.35.6 successor lock without altering existing canonical package.json until authorized. No blind npm ci or replacement of original lock.",
+    "rollback": "normal revert governance candidate; original product and locks unchanged"
   }
 }
