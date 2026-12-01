@@ -130,3 +130,7 @@ Existing D0 Scheduler denies same-attempt QUEUED re-entry/CREATED rewind and exc
 
 ## H01 Rev45 / CL-06 — WorkItem identity grammar (02.12.2026)
 Existing `inspect_workitem_request` reuses canonical DAG identifier validation for project_ref and plan_ref at direct T1/readback entry. Four malformed subcases reproduced; 16/16 scoped stdlib tests PASS after correction (one new method), no transaction factory, grant, real persistence or dispatch. Two existing payloads replaced, 594 manifest entries preserved. [Catalog/evidence](../catalog/revisions/H01_REV45_CL06_WORKITEM_ID_20261202.json). CL-01/02/03/04/05 and full CL-06, W8/IV gates remain HOLD; normal revert. Next: exact CL-05 native artifact/lock closure and independent CL-06 source work.
+
+
+## H01 Rev46 / CL-06 — RESEARCH project readback identity (02.12.2026)
+Existing RESEARCH roster now reuses canonical DAG ID grammar already used by WorkItem. Two new methods reproduce four invalid but consistent project references (including actual temporary SQLite membership/pool readback); 79/79 selected stdlib tests PASS after fix. Generic company engine and signed IAM/T1 consumers unchanged. 594 manifest entries, 591 unchanged. [Catalog/evidence](../catalog/revisions/H01_REV46_CL06_RESEARCH_PROJECT_READBACK_20261202.json). No real grant, protected PostgreSQL COMMIT, dispatch, provider or independent acceptance; CL-01/02/03/04/05, full CL-06 and W8/IV HOLD. Normal revert. Next exact CL-05 native artifact/lock and remaining critical independent RESEARCH links.

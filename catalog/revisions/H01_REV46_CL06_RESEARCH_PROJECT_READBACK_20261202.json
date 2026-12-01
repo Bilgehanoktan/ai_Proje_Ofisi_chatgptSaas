@@ -1,0 +1,116 @@
+{
+  "date": "2026-12-02",
+  "scope": "CL-06 RESEARCH project identity boundary",
+  "classification": "COMMON_D0_SOURCE_INTEGRATION_NO_SIGNED_DEPENDENCY_CHANGE",
+  "parent": "01bb9de32e05bec1eb595ba9b20a3cbe4669e9db",
+  "base_tree": "6e0e205eb68ac70d18fca66ec800698a10cd6c70",
+  "old_manifest": "3d13be04f2fa8e2d51518e39d9ee897cf46bad7c",
+  "new_manifest": "c355a932f318559a5149b38563b69ff6d179aba7",
+  "payloads": 594,
+  "unchanged_payloads": 591,
+  "changes": [
+    {
+      "path": "ai-company-os-backend/app/core/development_review/research_slice.py",
+      "before": {
+        "bytes": 12525,
+        "sha256": "48348d9745985a1555fdbe855a038a9eabddf8bbc77545925392f5aec451e37d",
+        "blob": "51f48cbfc0ae1b776927d7733dcbf3a3b0506fc7"
+      },
+      "after": {
+        "bytes": 12567,
+        "sha256": "39f5106109edd9f735bca381a9c6125afa27c829a4bb236c58e6378927c7e7fa",
+        "blob": "08dc0ccc1d56989501622942a7f3c54d56917659"
+      }
+    },
+    {
+      "path": "ai-company-os-backend/tests/test_research_roster_0224.py",
+      "before": {
+        "bytes": 3929,
+        "sha256": "8fa34ac09e9d910ac4d63befcb1d4d3189823333cf9ecd3d775f0edf3ecc6f90",
+        "blob": "4d7c76bd92edac2c5b9b963369d92774a61c5605"
+      },
+      "after": {
+        "bytes": 4141,
+        "sha256": "5a885952bb85e77431fc5bfc2f627d69def14f8b82661e1bf0cd55e8993acfbb",
+        "blob": "1804f1bc2b1999f96cc8c17af7553c763ecd748c"
+      }
+    },
+    {
+      "path": "ai-company-os-backend/tests/test_research_company_snapshot_0224.py",
+      "before": {
+        "bytes": 6416,
+        "sha256": "f6c7c52337ae149fcad0be278eb8c63077460ac54ef5c81228a3e1efbe87a3d4",
+        "blob": "55181725d71b976141b0a079ba37f4b35d03b065"
+      },
+      "after": {
+        "bytes": 7029,
+        "sha256": "e5282f52aff8ffab2b8cdbc3670c4a3940e2099027e68fabf5162d0b4ab7d037",
+        "blob": "acb4a3eeb852ae47168c7c8680db55660223be59"
+      }
+    }
+  ],
+  "architecture": {
+    "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+    "sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+    "sections": [
+      "15288-15317",
+      "51114-51127",
+      "51322-51335",
+      "52077-52095"
+    ],
+    "addendum": "docs/0225/ARCHITECTURE_AND_CATALOG.md@3d89bce8012f6a3cb8ce75239fe32f9f82327218",
+    "normative_change": false
+  },
+  "impact": "review_research_roster uses existing task_engine.dag.valid_id; inspect_research_company_roster and inspect_research_slice inherit check; reject coherent but malformed project ID even if member rows and pool allocations agree. Existing generic company coordination, signed dependencies, API, DDL, event formats, grant, dispatch and real persistence unchanged.",
+  "ownership": "H01 central writer, existing MI source scope; two complete untruncated parent trees verified; common exact three paths; no full branch merge",
+  "validation": {
+    "environment": "Python 3.13.5 -I -S -B; isolated local source subset, temporary SQLite, denied cryptography/psycopg/psycopg2/fastapi/httpx/requests/uvicorn imports",
+    "source_pins": 21,
+    "sql_blob_pins": 7,
+    "architecture_blob_pins": 2,
+    "baseline": "79 tests, four failing subcases across two new methods",
+    "after": "79/79 PASS; 77 existing + 2 new methods; no new signed/fullchain test",
+    "suites": [
+      "test_research_roster_0224",
+      "test_research_company_snapshot_0224",
+      "test_company_coordination_0204"
+    ],
+    "new_methods": [
+      "test_noncanonical_project_identity",
+      "test_consistent_noncanonical_project_readback"
+    ],
+    "logs": [
+      {
+        "path": "tests/evidence/H01_REV46_CL06_RESEARCH_PROJECT_BEFORE_20261202.log.gz",
+        "blob": "9da7f398addd0be663f5cb39cf37ba8ed26de607",
+        "sha256": "12821885ac28c2b580ee9abda065258d0f3026f160af7b43cb41c4261b4337a0",
+        "raw_sha256": "0c73a112f0995f885bd6e00987473520486551b59d388b6e9a805d9328a7ec73"
+      },
+      {
+        "path": "tests/evidence/H01_REV46_CL06_RESEARCH_PROJECT_AFTER_20261202.log.gz",
+        "blob": "ae3d073c48269ef079ea510bbe246b243bf79a11",
+        "sha256": "e497fd99409bb12b9a6d4443603a452bf658c27dd84f84cfc5b440c937c92cf1",
+        "raw_sha256": "37998cdb2572e181cd56b6ec63d81ced2037857e0c9cdea8b7ed906b01564c47"
+      }
+    ],
+    "full_checkout": "NOT_RUN",
+    "full_result_signed_chain": "NOT_RUN",
+    "full_build_and_browser": "NOT_RUN",
+    "real_pg": "NOT_RUN"
+  },
+  "metrics": {
+    "source": "581/594 before and after if both branches aligned",
+    "remaining": 13,
+    "core": "12/16",
+    "ui": "21/40",
+    "w8": "3/8",
+    "mvp": "0/11",
+    "iv": "0/7",
+    "weighted": "HESAPLANAMADI",
+    "ordinal_delta": 0,
+    "acceptance_delta_pp": 0
+  },
+  "gates": "CL-01/02/03/04/05 and full CL-06, W8/IV remain HOLD; generic company engine kept intact because signed paths consume it",
+  "rollback": "ordinary revert of exact commit; no DB migration; preserve parallel changes",
+  "next": "CL-05 physical artifact/provenance/lock; CL-01/02 Codex technical preflight and build; remaining critical independent CL-06 contracts."
+}
