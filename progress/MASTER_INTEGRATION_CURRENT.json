@@ -20228,5 +20228,64 @@
     },
     "next": "Verify local artifact hashes and PGP in isolated keyring; inventory existing MSVC x64/SDK/Perl/NASM/GPG/Rust tools and versions; freeze reviewed offline build graph before source wheel; retain independent Security and native C gate. No install or transfer yet.",
     "rollback": "Normal revert of this evidence-only governance update; all product and main refs unchanged."
+  },
+  "h01_rev42_windows_toolchain_diagnosis_20261201": {
+    "classification": "USER_REPORTED_WINDOWS_TOOL_DISCOVERY_AND_PATH_FAILURE_NOT_BUILD_OR_ACCEPTANCE",
+    "date": "2026-12-01",
+    "canonical": "22892e9b72a9175777b7fa836d7d97d18093d80b",
+    "candidate": "2fcc66ec8ebe98deea75d1c019fd13762c798658",
+    "source_integrity": "3/3 reported PASS; no new source acquisition",
+    "rust": {
+      "version": "1.100.1",
+      "commit": "20ddd01716a87c0fcf06ae4752d85a4abc15bcdf",
+      "host": "x86_64-pc-windows-msvc",
+      "cargo": "1.100.1"
+    },
+    "msvc": {
+      "buildtools": "18.12.1",
+      "toolset": "14.52.37025",
+      "sdk": "10.0.26100.0",
+      "vcvars": "x64",
+      "where_tools": [
+        "cl.exe",
+        "nmake.exe",
+        "link.exe",
+        "rc.exe"
+      ],
+      "exit_code": 0,
+      "status": "PASS_ENVIRONMENT_DISCOVERY_ONLY",
+      "compile": "NOT_RUN"
+    },
+    "perl": {
+      "git_perl_os": "cygwin",
+      "text_template_exit": 2,
+      "status": "NATIVE_PERL_NOT_FOUND; module missing"
+    },
+    "nasm": "NOT_FOUND_IN_CHECKED_PATHS",
+    "gpg": {
+      "version": "2.4.9",
+      "key_bytes": 45049,
+      "import_exit": 2,
+      "error": "POSIX executable interpreted E:\\ path as relative under /c/Users/...; no writable keyring",
+      "fix": "Use /e/AIOS42_20261201_192322/... POSIX paths for all arguments with fresh isolated keyring; retain pinned primary fingerprint.",
+      "signature": "NOT_RUN"
+    },
+    "security": "HOLD",
+    "build": "NOT_RUN",
+    "source_transfer": "HOLD",
+    "metrics": {
+      "fixed": "580/593",
+      "live": "581/594",
+      "canonical_entries": 586,
+      "candidate_entries": 594,
+      "missing": 8,
+      "changed": 5,
+      "remaining": 13,
+      "product_source_delta": 0,
+      "acceptance_delta_pp": 0,
+      "weighted": "HESAPLANAMADI"
+    },
+    "next": "Complete PGP verification using existing downloaded archive, signature and key bundle; acquire and review pinned native Perl and NASM candidates before use; freeze complete build graph; no unapproved install.",
+    "rollback": "Normal revert of evidence-only governance record."
   }
 }
