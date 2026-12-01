@@ -22426,5 +22426,54 @@
     "gates": "CL-05 native artifact missing from supplied review-inputs.zip; CL-01/02 Codex separate; CL-03/04/05 and full CL-06/07 HOLD; no real grant/COMMIT/provider/CI/main/PROD/IV. Full source ZIP NOT_RUN; exact commits available.",
     "next": "CL-05 physical patched artifact/provenance/lock technical closure, CL-01/02 Codex; critical independent CL-06 WorkItem/Core/EventStore/CEO/Office links",
     "rollback": "Normal scoped revert exact commits; no reset or force."
+  },
+  "h01_rev48_cl06_exclusive_pool_settlement_20261202": {
+    "date": "2026-12-02",
+    "classification": "EXACT_COMMON_PRODUCT_D0_BUDGET_FIX_NO_ACCEPTANCE",
+    "parent": "ce9be2f190f084ac792855dcbc23fec90543923a",
+    "operational_reference": "h01_rev45_b_development_preflight_final_independent_acceptance_20261201",
+    "canonical": "622562381f29dc1534bb4b65beed99ac8db5630a",
+    "candidate": "764c5bc966f1e3839dd9d56610f33da992172c1d",
+    "canonical_tree": "d2ad40fe84a0acefd419ebb9b3d9af5094c9589e",
+    "candidate_tree": "096bb59563be22e51a741b037fb60fc1bf3ecf0b",
+    "canonical_manifest": "4d427e2377f595a7f8d550ce5d6bed51b456ff5c",
+    "candidate_manifest": "9bfeca2565830d4b770aba65d03945a65f459f7b",
+    "manifest_counts": [
+      586,
+      594
+    ],
+    "catalog": "catalog/revisions/H01_REV48_CL06_EXCLUSIVE_POOL_SETTLEMENT_20261202.json",
+    "change": "Bounded exact terminal settlement set check in existing plan history pool reconciliation; reject foreign settlements; no schema change or write authorization.",
+    "validation": {
+      "before": "New negative case FAIL",
+      "after": "180/180 PASS (179 existing + 1 new)",
+      "environment": "Python 3.13.5 isolated stdlib/SQLite",
+      "imported_pins": 34,
+      "ddl_pins": 7,
+      "open_pr_paths_reviewed": 45,
+      "readback": "Both refs nonforce expected-parent updated; changed source/test and two compressed log blobs confirmed on both; manifests counted and parity recalculated. No full checkout/byte audit.",
+      "full_build": "NOT_RUN",
+      "pg": "NOT_RUN",
+      "browser": "NOT_RUN"
+    },
+    "metrics": {
+      "source_previous": "581/594",
+      "source_current": "581/594",
+      "remaining": 13,
+      "source_delta": 0,
+      "product_source_replacements": 1,
+      "test_file_replacements": 1,
+      "core": "12/16",
+      "ui": "21/40",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7",
+      "weighted": "HESAPLANAMADI",
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0
+    },
+    "gates": "CL-01/02 separate Codex; CL-03/04/05 and acceptance HOLD; CL-05 physical patched artifact missing. No CI/main/PROD/real grant/independent acceptance.",
+    "next": "Existing CL-06 WorkItem/Project/Event Store links; CL-05 exact physical artifact closure when available.",
+    "rollback": "Scoped revert; no reset, force or schema changes."
   }
 }
