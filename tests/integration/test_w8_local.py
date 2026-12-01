@@ -53,11 +53,16 @@ class Preflight(unittest.TestCase):
         w.validate_ports(17300,17301)
     def test_occupied_port_holds(self):
         import socket
-        with socket.socket() as sock:
-            sock.bind(('127.0.0.1',0));sock.listen()
-            port=sock.getsockname()[1]
-            if not 1024 <= port <= 49151:self.skipTest('ephemeral port outside allowed range')
-            with self.assertRaisesRegex(ValueError,'unavailable'):
-                w.check_ports(port,17301 if port!=17301 else 17300)
+        for port in range(17300, 17310):
+            with socket.socket() as sock:
+                try:
+                    sock.bind(('127.0.0.1', port))
+                except OSError:
+                    continue
+                sock.listen()
+                with self.assertRaisesRegex(ValueError, f'local port unavailable: {port}'):
+                    w.check_ports(port, port + 1)
+                return
+        self.skipTest('no bindable loopback port in the test range')
 
 if __name__=='__main__':unittest.main()
