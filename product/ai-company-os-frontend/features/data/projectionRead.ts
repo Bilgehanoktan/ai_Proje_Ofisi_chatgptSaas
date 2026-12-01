@@ -30,13 +30,20 @@ export function createProjectionReader<T>(key:ProjectionKey,parse:Parser<T>,publ
   const timedOut=()=>performance.now()>=deadline;
   const timeout=()=>{if(id!==generation)return;cancel();publish({phase:'hold',data:null,reason:'TIMEOUT'});};
   active=c;publish({phase:'loading',data:null});
-  timer=setTimeout(timeout,timeoutMs);
+  // Publication may synchronously replace the reader or consume its deadline.
+  // Only the still-current generation may own timers or start transport.
+  if(id!==generation||c.signal.aborted)return;
+  if(isHidden()){invalidate();return;}
+  if(timedOut()){timeout();return;}
+  timer=setTimeout(timeout,Math.max(0,deadline-performance.now()));
   try{const data=await readProjection(key,parse,c.signal,transport);if(id===generation&&!c.signal.aborted){
    if(isHidden()){invalidate();return;}
    // A queued timer can lag behind the promise continuation or synchronous parser.
    if(timedOut()){timeout();return;}
-   publish({phase:'historical',data});
+   if(timer!==undefined)clearTimeout(timer);timer=undefined;active=null;
+   // Install expiry before publication so synchronous cancel/reset clears it.
    expiry=setTimeout(()=>{if(id===generation)invalidate();},retention);
+   publish({phase:'historical',data});
   }}
   catch{if(id===generation&&!c.signal.aborted){if(timedOut())timeout();else publish({phase:'hold',data:null,reason:'READBACK_HOLD'});}}
   finally{if(id===generation){if(timer!==undefined)clearTimeout(timer);timer=undefined;active=null;}}
