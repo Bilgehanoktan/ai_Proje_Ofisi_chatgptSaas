@@ -57,3 +57,25 @@ test('proxy elapsed deadline rejects a valid but late parser result',async t=>{
  let now=0; t.mock.method(performance,'now',()=>now); t.mock.method(global,'fetch',async()=>good());
  await assert.rejects(readBoundedD0Json('http://127.0.0.1:8000/demo/v1/plan',x=>{now=2500;return parse(x)},4096),/contract_or_deadline/);
 });
+
+// A consumer may synchronously replace/cancel its read while receiving a state.
+test('reentrant loading refresh keeps only the newest display timer',async t=>{
+ const pending=new Map();let next=0;
+ t.mock.method(global,'setTimeout',(fn,ms)=>{const id=++next;pending.set(id,{fn,ms});return id;});
+ t.mock.method(global,'clearTimeout',id=>pending.delete(id));
+ const states=[];let nested,calls=0;
+ const r=createProjectionReader('plan',parse,s=>{states.push(s);if(s.phase==='loading'&&states.length===1)nested=r.read();},async()=>{calls++;return good()},4000,30000);
+ try{await r.read();await nested;assert.equal(calls,1);assert.equal(states.at(-1).phase,'historical');assert.deepEqual([...pending.values()].map(x=>x.ms),[30000]);}finally{r.cancel();}
+});
+test('cancel during historical publication does not leave an orphan display timer',async t=>{
+ const pending=new Map();let next=0;
+ t.mock.method(global,'setTimeout',(fn,ms)=>{const id=++next;pending.set(id,{fn,ms});return id;});
+ t.mock.method(global,'clearTimeout',id=>pending.delete(id));
+ const r=createProjectionReader('plan',parse,s=>{if(s.phase==='historical')r.cancel();},async()=>good());
+ try{await r.read();assert.equal(pending.size,0);}finally{r.cancel();}
+});
+test('elapsed deadline during loading publication prevents transport start',async t=>{
+ let now=0,calls=0;const states=[];t.mock.method(performance,'now',()=>now);
+ const r=createProjectionReader('plan',parse,s=>{states.push(s);if(s.phase==='loading')now=4000;},async()=>{calls++;return good()});
+ try{await r.read();assert.equal(calls,0);assert.deepEqual(states.map(x=>x.phase),['loading','hold']);assert.equal(states.at(-1).reason,'TIMEOUT');}finally{r.cancel();}
+});

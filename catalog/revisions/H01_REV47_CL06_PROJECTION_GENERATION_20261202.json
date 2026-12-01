@@ -1,0 +1,129 @@
+{
+  "date": "2026-12-02",
+  "classification": "COMMON_D0_SOURCE_INTEGRATION_NO_ACCEPTANCE",
+  "scope": "CL-06 existing CEO/Office/Workflow historical projection reader",
+  "parent": "bf10bc6028ce7d57e048e1c6447dc08fa11ef533",
+  "base_tree": "68c31cb12299ac8447069cc8002408b5f2660ff0",
+  "old_manifest": "c355a932f318559a5149b38563b69ff6d179aba7",
+  "new_manifest": "9d5711ba7512c9981478a570462f9f1d730aae38",
+  "payloads": 594,
+  "unchanged_payloads": 592,
+  "changes": [
+    {
+      "path": "ai-company-os-frontend/features/data/projectionRead.ts",
+      "before": {
+        "bytes": 4491,
+        "sha256": "2b3ab67882e49faf9da900c65e9223afd58355de0bf799c51abe93bfc60e137d",
+        "blob": "5dd4ae2d44111c2917180773f93fde78e2761daf"
+      },
+      "after": {
+        "bytes": 4947,
+        "sha256": "663dab9d6916549a6e4b7fa677fed14771da5da0815aee973aef8c80ee657b53",
+        "blob": "79ee389c5c7e759fdd1149a93b6f1e196b4e3de6"
+      }
+    },
+    {
+      "path": "ai-company-os-frontend/tests/projection-read.test.cjs",
+      "before": {
+        "bytes": 6720,
+        "sha256": "71f39e355623eee62bfebb6fdf06ef154f209453a6d1878f827d433170b9cd55",
+        "blob": "5a26a59aebee64ae61b7648bbaffb80ae4bc4b1c"
+      },
+      "after": {
+        "bytes": 8419,
+        "sha256": "3a8137a14320108745e720abae0e32c584bb9d6e974803bbec03abefcc923e3c",
+        "blob": "b559829e96d55a375f0b8e849e96eb48eba22d79"
+      }
+    }
+  ],
+  "pins": [
+    {
+      "path": "ai-company-os-frontend/features/mvp/readBoundedD0Json.ts",
+      "bytes": 2790,
+      "sha256": "0b6b98f95fde46b24bbf92ee876535f526411035d40cda9bf6b8aef95b509788",
+      "blob": "acb56f2219e637e8ebc3b17216caf53016f83d31"
+    },
+    {
+      "path": "ai-company-os-frontend/features/organization/organizationProjection.ts",
+      "bytes": 3939,
+      "sha256": "254a188851fa2f0e63661f2dd6977d7446a7f5ae7d4dd0622ea4a40f578dd461",
+      "blob": "cb824d03aa76b45aae3f7f11237f4f6fa82fd96f"
+    },
+    {
+      "path": "ai-company-os-frontend/features/data/useProjectionRead.ts",
+      "bytes": 1143,
+      "sha256": "ab564790a16f07c27c6bb69d5440b13ef843e62fbd8364c580baeac9b95f5eb1",
+      "blob": "4294f67533cd1ff0d92a117935393bbee84d2abe"
+    },
+    {
+      "path": "ai-company-os-frontend/tests/ui03-projection-freshness.test.cjs",
+      "bytes": 3007,
+      "sha256": "5944af18fa2d29b42956851731e7d8658d305605ec09fb60ba3acc9c6e4f3a90",
+      "blob": "27a8c8989d1a253af205c61eb21738bf3958329a"
+    }
+  ],
+  "architecture": {
+    "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+    "sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+    "reference": "docs/UNIFIED-U2/ARCHITECTURE_AND_PLAN.md@f5cbcdc93efb127efcaeae868cc757db2b08992b; master D13/D07 freshness and historical-only limits",
+    "normative_change": false
+  },
+  "impact": "createProjectionReader only; generation-owned timer, loading deadline before transport, expiry installed before historical publication; no new engine, endpoint, schema or signed dependency; retained 30s display TTL and all HOLD semantics",
+  "ownership": "H01 central writer, PR48/49 historical reader variants reviewed, PR56 current candidate; 45 open PR path inventories inspected; Codex CL01/02 separate; previous Rev46 exact tree pins reused at unchanged HEAD; no full fresh checkout/tree inventory in this round",
+  "validation": {
+    "environment": "isolated Linux Node 22.16.0, TS 5.8.3 strict ES2022 CommonJS, no install; actual local run against six exact common files from archived checkout",
+    "baseline": "0/3 new tests PASS, reproduced all three; initial incorrect node --test invocation discarded as harness invocation error (no product assertion ran)",
+    "after": "22/22 projection-read + 9/9 UI03 freshness = 31/31 PASS, 28 existing + 3 new",
+    "commands": [
+      "tsc --strict --target ES2022 --lib ESNext,DOM --module commonjs --rootDir . --outDir /tmp/rev47-build features/data/projectionRead.ts",
+      "node tests/projection-read.test.cjs /tmp/rev47-build/features/data/projectionRead.js",
+      "node tests/ui03-projection-freshness.test.cjs /tmp/rev47-build/features/data/projectionRead.js <exact frontend>/features/data/useProjectionRead.ts"
+    ],
+    "logs": [
+      {
+        "name": "BEFORE",
+        "blob": "491394bc827cf5a910e082df8e5274c7faf04741",
+        "sha256": "049a998377d1a27ff10bcd3d5139b6912600d5d33d5cc2efb8d89240ee8aa702",
+        "raw_sha256": "671633e6341bc2b362c667b8e8a03625cc96bece4791587138eceed061d876bc",
+        "exit": 1,
+        "path": "tests/evidence/H01_REV47_CL06_PROJECTION_BEFORE_20261202.log.gz"
+      },
+      {
+        "name": "AFTER",
+        "blob": "cec36f37b06ef66e6f2b82839733bd20fbefea1b",
+        "sha256": "90e59becbc910004f5c82e50f996fcebeb4f883043c1ce80b0a40515d59233d2",
+        "raw_sha256": "2170ab64cc5b89d917c1bb8863c089f4baa83001a162b10fd0a61613175d35a6",
+        "exit": 0,
+        "path": "tests/evidence/H01_REV47_CL06_PROJECTION_AFTER_20261202.log.gz"
+      },
+      {
+        "name": "FRESHNESS",
+        "blob": "7475f837481574ed44a15b4d104b452f8a2c618b",
+        "sha256": "d9dc8b84e294938018a1ba3b7e9779a2bbb066030d1609559a6611ed9f478b41",
+        "raw_sha256": "a1750fbb2b49433301b80790cc41f0801d0005dfa5abffe4daa733c12e376dfc",
+        "exit": 0,
+        "path": "tests/evidence/H01_REV47_CL06_PROJECTION_FRESHNESS_20261202.log.gz"
+      }
+    ],
+    "full_checkout": "NOT_RUN",
+    "full_build": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "real_pg": "NOT_RUN"
+  },
+  "metrics": {
+    "source_previous": "581/594",
+    "source_current": "581/594",
+    "remaining": 13,
+    "core": "12/16",
+    "ui": "21/40",
+    "w8": "3/8",
+    "mvp": "0/11",
+    "iv": "0/7",
+    "weighted": "HESAPLANAMADI",
+    "acceptance_delta_pp": 0,
+    "ordinal_delta": 0
+  },
+  "gates": "CL-01/02/03/04/05, full CL-06 and CL-07 HOLD; CL-05 native artifact absent in uploaded review-inputs.zip; no independent acceptance, main, CI, PROD or execution authorization",
+  "rollback": "ordinary scoped revert of this commit; no DB migration; preserve later parallel changes",
+  "next": "CL-05 actual patched native artifact and exact lock; critical independent WorkItem/EventStore/CEO/Office links; full archive not available in current runtime"
+}
