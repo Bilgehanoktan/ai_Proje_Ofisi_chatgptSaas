@@ -1,8 +1,10 @@
 # AI Company OS — Proje ilerleme tablosu
 
-Son güncelleme: 2026-12-01 · Revizyon 40 · Tek aday `aed1175329856d37c654ad9d87f92d0d6526ccc7`.
+Son güncelleme: 2026-12-01 · Revizyon 41 · Tek aday `aed1175329856d37c654ad9d87f92d0d6526ccc7`.
 
-**Rev40 güncel teslim:** [13 kaynak kapanış programı](REMAINING_13_INTEGRATION_PLAN_20261201.md) — 13/13 yerel inceleme birleşimi, 594/594 manifest; mevcut aday 02ebc3fba445e9405a9cfe027410668cdb47cc3c; kanonik 13 fark açık (580/593 sabit referans; 581/594 canlı aday). 8/8 korunan D5-B testi; imzalı/native HOLD. Kaynak ve kabul ayrı.
+**Rev41 güncel teslim:** Model Gateway ortak D0 sample çağrısında nested ProviderRequest tip hatası giderildi; iki dalda 37/37 scoped PASS, 1 yeni test yöntemi. Kanonik 22892e9b72a9175777b7fa836d7d97d18093d80b; aday 2fcc66ec8ebe98deea75d1c019fd13762c798658. 13 fark açık, 580/593 sabit ve 581/594 canlı eşleşme; imzalı A/B ve native C HOLD. Tam ZIP SHA256 d6676d7b0806e6fa7f119675abbd028944bbaf8c121ea2ca57411095a5059f99; kanıt SHA256 f7726e2e3fd619b253824a2d2d3379a8cd32b670fa69aaa6eee3b3ef807e2a07.
+
+**Rev40 önceki teslim:** [13 kaynak kapanış programı](REMAINING_13_INTEGRATION_PLAN_20261201.md) — 13/13 yerel inceleme birleşimi, 594/594 manifest; mevcut aday 02ebc3fba445e9405a9cfe027410668cdb47cc3c; kanonik 13 fark açık (580/593 sabit referans; 581/594 canlı aday). 8/8 korunan D5-B testi; imzalı/native HOLD. Kaynak ve kabul ayrı.
 
 **Rev39 önceki teslim:** D5-B bağımsız salt-okunur kaynak ve test kanonik ürüne aktarıldı (`cd081a27f95a4a8823fda83f03c72b767b58b893`); 49/49 seçili yöntem PASS (8 yeni). Dokuz dosyalık 131/131 D0 kombinasyonu imzalı bağımlılık doğrulaması eksik olduğundan HOLD; kanonik aktarım yapılmadı. 580/593 eşleşme, 8 eksik + 5 farklı; 586 manifest girdisi. Kabul oranları değişmedi. [Teknik katalog](../../catalog/revisions/H01_REV39_D5B_READBACK_TRANSFER_20261201.json). Tam kaynak ZIP SHA256: `0206fc5a05072d0d192ed35c20d20cd3d507eb2aa46afd8d88f1ad49e11450ca`; kanıt/HOLD ZIP SHA256: `e7c977f717f70975987f21cb9904de4cbb8abab38557049bef89bb841aad78fc`.
 
