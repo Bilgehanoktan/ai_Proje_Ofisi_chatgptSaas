@@ -22584,5 +22584,66 @@
     "gates": "CL01/02 Codex separate; CL03/04/05 and full CL06/07 HOLD; no CI/main/PROD/independent acceptance or actual grant; no product path modified.",
     "next": "Review independent CEO/Office result projection; use CL02 signed evidence to close Rev50 archive gate; CL05 physical artifact missing.",
     "rollback": "No product rollback required; normal revert candidate-only delivery if needed."
+  },
+  "h01_rev51_cl06_shared_audit_projection_20261202": {
+    "date": "2026-12-02",
+    "classification": "EXACT_COMMON_PRODUCT_SHARED_AUDIT_PROJECTION_NO_ACCEPTANCE",
+    "parent": "842e45dd5f0b3917a923163133b75f2ebb0e6198",
+    "operational_reference": "h01_rev45_b_development_preflight_final_independent_acceptance_20261201",
+    "canonical": "a5a318be127f69f996bc848637bbbd0f0f12c2c0",
+    "candidate": "389389dd5d00cb7e02ec42c399dd77217bc5f391",
+    "canonical_tree": "906c72e1290ac33e6215c1a045e7912dab0fda4f",
+    "candidate_tree": "c07198eea49358fab44c11334c860d6ed784cdef",
+    "canonical_manifest": "9f936093407786b93bcf4b32fa0b98878d4b8147",
+    "candidate_manifest": "cfa746602d64273f23b5056c14617822e42b6ef3",
+    "product_trees": [
+      "11e740912ee37d711bdfcd8dfdf7ac10cab26b04",
+      "0db8b3c566a359bdca868e324681bd2c2b8ace5a"
+    ],
+    "manifest_counts": [
+      586,
+      594
+    ],
+    "catalog": "catalog/revisions/H01_REV51_CL06_SHARED_AUDIT_PROJECTION_20261202.json",
+    "validation": {
+      "full_product_payload_hashes": "586/586 and 594/594 exact, locally reconstructed product trees match remote",
+      "baseline": "23/26 PASS, all 3 new assertions failed",
+      "after": "43/43 PASS (40 existing +3 new)",
+      "raw_after_blob": "cfaf8950460e8e36f28430bd8899d51236c70435",
+      "baseline_raw_sha256": "780f8ac1de85ff668df6b40385c532556bc0b35e9a6c792c4e21ac0c07e37170",
+      "three_way": "original script 126 changed rows, 27 manual review, 0 aliases, scope conflict absent; 45 open PRs screened",
+      "readback": "Both expected-parent nonforce refs and untruncated exact 10-path changes verified, no deletions",
+      "browser": "NOT_RUN",
+      "full_build": "NOT_RUN",
+      "full_repo_archive": "BLOCKED (remote download unavailable); complete product archive separately verified",
+      "real_QA": "NOT_RUN"
+    },
+    "review": {
+      "head": "b5b48f03b1cb5f50b4d03d3bbfebe63255babcf5",
+      "nasm": "publisher HTTPS size/SHA match reported by Codex; provenance PASS for exact artifact; isolated smoke and applicable advisory disposition remain",
+      "windows": "isolated guest blocked by Sandbox startup error 1053; Perl runtime NOT_RUN",
+      "maturin": "native Windows applicability narrowed; remaining entry point, advisory, license and attestation review OPEN",
+      "cl02": "no approved successor lock or original signed build/test evidence",
+      "cl05": "actual patched native artifact provenance/SRI and complete build/license/security evidence missing"
+    },
+    "metrics": {
+      "source_previous": "581/594",
+      "source_current": "581/594",
+      "remaining": 13,
+      "source_delta": 0,
+      "product_source_replacements": 2,
+      "test_file_replacements": 2,
+      "core": "12/16",
+      "ui": "21/40",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7",
+      "weighted": "HESAPLANAMADI",
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0
+    },
+    "gates": "Rev50 remains candidate-only. CL03/04 signed gates and CL05 technical artifact/build gate HOLD; CL06 actual protected RESEARCH/PG/result/QA chain and full loopback/browser HOLD; CL07 independent acceptance HOLD. No new authority or CI/main/PROD change.",
+    "next": "Close exact native technical review gaps and obtain approved CL02 signed evidence, then A/B and Rev50 controlled source transfer; physical CL05 artifact required; use exact Rev51 product trees.",
+    "rollback": "Normal scoped revert on both product branches; preserve parallel changes and prior governance records."
   }
 }
