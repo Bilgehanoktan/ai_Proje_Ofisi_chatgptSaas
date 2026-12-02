@@ -13,9 +13,9 @@ const actions=[];let shared,planRead,orgRead,security;
 const s=(phase,data=null)=>({phase,data});
 const useSharedSnapshot=()=>({state:shared,read:()=>actions.push('snapshot-read'),reset:()=>actions.push('snapshot-reset'),planRead,organizationRead:orgRead});
 const orgParser=load('features/organization/organizationProjection.ts',{});
-const projectionRead=load('features/data/projectionRead.ts',{'../organization/organizationProjection':orgParser});
+const projectionRead=load('features/data/projectionRead.ts',{'../organization/organizationProjection':orgParser,'../mvp/readBoundedD0Json':load('features/mvp/readBoundedD0Json.ts',{})});
 const mod=load('features/data/SharedSnapshotPanel.tsx',{'react/jsx-runtime':{jsx,jsxs:jsx},'./SharedSnapshotProvider':{useSharedSnapshot},'next/link':'a','./projectionRead':projectionRead,'../mvp/historicalJoin':load('features/mvp/historicalJoin.ts',{}),'../security/securityModel':{readSecurityView:()=>security}});
-const render=(office=false)=>mod.default({office});
+const render=(office=false,audit=false)=>mod.default({office,audit});
 const plan={scope:{tenant_id:'synthetic-tenant',environment_id:'A0_SAMPLE_ONLY'},revision:'sha256:'+'a'.repeat(64),tasks:[{id:'plan',state:'HOLD',run_id:null},{id:'qa',state:'HOLD',run_id:null}],waves:[['plan'],['qa']]};
 const org={positions:[{id:'p1',occupied:true},{id:'p2',occupied:false}],units:[{id:'d1'}]};
 function state(share=s('idle'),p=s('idle'),o=s('idle'),sec={ok:true,trust:[{id:'iv',status:'INCONCLUSIVE'},{id:'release',status:'HOLD'}]}){shared=share;planRead={state:p,data:p.data,read:()=>actions.push('plan-read'),reset:()=>actions.push('plan-reset')};orgRead={state:o,data:o.data,read:()=>actions.push('org-read'),reset:()=>actions.push('org-reset')};security=sec;}
@@ -40,3 +40,30 @@ test('actual pinned plan and historical Runtime revision mismatch is explicit in
 test('expired plan or Runtime evidence removes the comparison reason immediately',()=>{state(runtime(),s('hold',fixedPlan));assert.match(joinText(render()),/SOURCE_UNAVAILABLE\s+· JOIN_HOLD/);state(s('hold',runtime().data),s('historical',fixedPlan));assert.match(joinText(render(true)),/SOURCE_UNAVAILABLE\s+· JOIN_HOLD/);});
 test('matching plan task run and scope remain historical only, no live join',()=>{const exact={...fixedPlan,scope:{tenant_id:runtimePrefix.tenant,company_id:runtimePrefix.company,environment_id:runtimePrefix.environment},revision:runtimePrefix.plan_revision,tasks:[{id:runtimePrefix.task_id,run_id:runtimePrefix.run_id}]};state(runtime(),s('historical',exact));assert.match(joinText(render()),/HISTORICAL_ONLY\s+· JOIN_HOLD/);});
 test('mismatched tenant cannot be presented as a matched Runtime plan',()=>{state(runtime({...runtimePrefix,tenant:'synthetic-other'}),s('historical',fixedPlan));assert.match(joinText(render()),/SCOPE_MISMATCH\s+· JOIN_HOLD/);});
+
+// Rev51: the audit surface consumes the exact same provider observation as CEO and Office.
+const auditTimeline=[{version:1,kind:'D0_RUN_ADMISSION',state:'ADMITTED'},{version:2,kind:'D0_RUN_TRANSITION',state:'RUNNING'},{version:3,kind:'D0_LEASE_RENEWAL',state:'RUNNING'},{version:4,kind:'D0_RUN_TRANSITION',state:'VERIFYING'}];
+const auditDigest='d'.repeat(64);
+const auditSnapshot={...runtime().data,digest:auditDigest,prefix:{...runtimePrefix,timeline:auditTimeline}};
+function auditEvidence(x){return nodes(x,'section').find(n=>n.props['aria-label']==='Ortak tarihsel görev kanıtı');}
+test('audit consumes the same provider digest and displays only observed history, not QA success',()=>{
+ state(s('historical',auditSnapshot),s('historical',fixedPlan));
+ const ceo=render(),office=render(true),audit=render(false,true);
+ for(const x of [ceo,office,audit])assert.match(words(x),new RegExp(auditDigest));
+ assert.ok(auditEvidence(audit));assert.deepEqual(nodes(auditEvidence(audit),'li').map(n=>n.props.value),[1,2,3,4]);
+ assert.match(words(auditEvidence(audit)),/QA sonucu doğrulanmadı/);assert.match(words(auditEvidence(audit)),/Bağımsız IV: HOLD/);
+ assert.doesNotMatch(words(auditEvidence(audit)),/SUCCEEDED|QA PASS|Yayın: PASS/);
+ assert.equal(nodes(audit,'section').filter(n=>n.props['aria-label']==='CEO kaynak ve kontrol özeti').length,0);
+});
+test('audit never retains a stale timeline or digest and uses existing shared callbacks',()=>{
+ actions.length=0;state(s('historical',auditSnapshot));let x=render(false,true);
+ button(x,'Ortak geçmişi temizle').props.onClick();assert.deepEqual(actions,['snapshot-reset']);
+ for(const phase of ['idle','loading','hold']){state(s(phase,auditSnapshot));x=render(false,true);assert.ok(auditEvidence(x));assert.equal(nodes(auditEvidence(x),'li').length,0);assert.doesNotMatch(words(x),new RegExp(auditDigest));assert.match(words(auditEvidence(x)),/Tarihsel görev kaydı yok/);}
+ state();button(render(false,true),'Snapshot yeniden oku').props.onClick();assert.deepEqual(actions,['snapshot-reset','snapshot-read']);
+});
+test('existing CEO evidence and work audit mount the shared panel without creating another provider',()=>{
+ const dashboard=fs.readFileSync(path.join(dir,'features/ceo-dashboard/Dashboard.tsx'),'utf8');
+ assert.match(dashboard,/ceoSection==='evidence'&&<><SharedSnapshotPanel audit\/>/);
+ assert.match(dashboard,/workSection==='audit'&&<><SharedSnapshotPanel audit\/>/);
+ assert.doesNotMatch(dashboard,/<SharedSnapshotProvider/);
+});

@@ -1,0 +1,82 @@
+{
+  "revision": 51,
+  "scope": "Existing shared historical snapshot provider: CEO evidence and Work audit consume the same read-only observation as CEO/Office. Audit history does not establish QA success, IV, release or runtime authority.",
+  "environment": "Node 22.16.0 / TypeScript 5.8.3; VM TSX rendering with synthetic provider; no dependency installation, browser, full typecheck or full build",
+  "test_suites": [
+    "ui02-ceo-source-summary",
+    "ui03-readstatus-presentation-r3",
+    "ui-p10j16-office-composition",
+    "ui-p10j17-ceo"
+  ],
+  "baseline": {
+    "tests": 26,
+    "pass": 23,
+    "fail": 3,
+    "new_tests_pass": 0,
+    "raw_sha256": "780f8ac1de85ff668df6b40385c532556bc0b35e9a6c792c4e21ac0c07e37170",
+    "failed": [
+      "audit consumes the same provider digest and displays only observed history, not QA success",
+      "audit never retains a stale timeline or digest and uses existing shared callbacks",
+      "existing CEO evidence and work audit mount the shared panel without creating another provider"
+    ]
+  },
+  "after": {
+    "tests": 43,
+    "pass": 43,
+    "fail": 0,
+    "existing": 40,
+    "new": 3,
+    "raw_sha256": "f855fdf8db655ab02c5dc5ba665cfdc4e7af478ab0f7c9e9436ed23c854b147d",
+    "gzip_blob": "cfaf8950460e8e36f28430bd8899d51236c70435",
+    "gzip_sha256": "629643b22ca0d77ef14624cda6a53658d92de3860106e34bd0728cc375baae56"
+  },
+  "harness_fix": "Two prior VM test harness import lists omitted existing readBoundedD0Json transport; corrected before exact baseline. Initial import failure preserved locally.",
+  "three_way": {
+    "ancestor": "9dafc274633a611f931660ef25fd0692f5f9aac4",
+    "preflight_blob": "e8f492a2a6fe27a1b971c0900d4e21bd4c9b8760",
+    "rows": 126,
+    "manual": 27,
+    "case_aliases": 0,
+    "scope_conflicts": 0,
+    "open_prs_reviewed": 45,
+    "report_sha256": "99f5721393a53451e96c7bec6d727824f9be4b901c28746e79402a8d277f48bf"
+  },
+  "raw_baseline_delivery": "Local evidence archive; GitHub has baseline digest and failure summary",
+  "full_product_audit": "All payload bytes verified against exact manifests; local product git tree reproduced; complete product directory only, not complete repository",
+  "acceptance": "HOLD",
+  "rollback": "Revert scoped Rev51 commit on affected branch; do not discard other branch work",
+  "blocked": "CL03/04, Rev50 signed consumer gates; CL05 native artifact and security preflight; CL06 actual QA/runtime and full build/Chromium; CL07 independent acceptance",
+  "branch": "integration/h01-r6-research-unified-20261127",
+  "parent": "64e86c70af096d5496ce3b2b0bfc4569a9c06cc3",
+  "manifest": "cfa746602d64273f23b5056c14617822e42b6ef3",
+  "manifest_sha256": "b88696005694e2be334f29ac4cb4b15d332bdacdd18677bdd2d19239b30c8b63",
+  "product_tree": "0db8b3c566a359bdca868e324681bd2c2b8ace5a",
+  "payload_count": 594,
+  "changes": [
+    {
+      "path": "product/ai-company-os-frontend/features/data/SharedSnapshotPanel.tsx",
+      "blob": "9da06090273c6ba847d3baf9ef7c22c63abf0aec"
+    },
+    {
+      "path": "product/ai-company-os-frontend/features/ceo-dashboard/Dashboard.tsx",
+      "blob": "7f147b7ab73f3b698db7c0edb2114e8a5a81e16c"
+    },
+    {
+      "path": "product/ai-company-os-frontend/tests/ui02-ceo-source-summary.test.cjs",
+      "blob": "fb5762b6252cd5aff58941bb5f44533909ce457d"
+    },
+    {
+      "path": "product/ai-company-os-frontend/tests/ui03-readstatus-presentation-r3.test.cjs",
+      "blob": "768de1ab970dcfefb3879ce4b24364c954a3196e"
+    }
+  ],
+  "metrics": {
+    "source_parity": "581/594",
+    "core": "12/16",
+    "ui": "21/40",
+    "mvp": "0/11",
+    "iv": "0/7",
+    "weighted": "HESAPLANAMADI",
+    "acceptance_delta": 0
+  }
+}

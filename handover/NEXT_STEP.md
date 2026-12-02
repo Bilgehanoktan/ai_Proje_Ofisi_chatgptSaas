@@ -146,3 +146,10 @@ Existing plan history reader checks bounded exact terminal settlement run set ag
 
 ## H01 Rev49 / CL-06 — shared RESEARCH project profile (02.12.2026)
 Existing D0 command binder, WorkItem/T1 draft and roster now reuse the same synthetic `demo-` + DAG identity rule, preserving the existing roster boundary. The base and authority WorkItem readbacks inherit the denial. Three new methods cover command/direct handoff, consistent synthetic readback and command→WorkItem→T1 review→actual temporary SQLite company roster; no request ID, actual project association, transaction, grant, dispatch or new engine. Baseline 10 failing subcases; 126/126 selected local stdlib tests after fix (123 existing + 3 new). 39 exact source/test/fixture pins and 7 SQL Git blobs checked on both branches. [Catalog/evidence](../catalog/revisions/H01_REV49_CL06_RESEARCH_PROJECT_PROFILE_20261202.json). Physical A1/real HUMAN IAM/PG, signed A/B, CL-05 native artifact, full build/browser and independent acceptance remain HOLD. Normal scoped revert. Next: existing canonical Project/WorkItem physical mapping review and independent critical result/event/UI links; no fake persistence.
+
+
+## Rev51 — CL06 shared audit projection (2026-12-02)
+- Existing shared snapshot now feeds CEO evidence and Work audit; no additional provider, endpoint, persistence or authority. Historical QA/IV/release remain HOLD.
+- Selected Node regression 43/43 PASS (40 existing + 3 new); exact baseline 23/26, all three new failures. Full typecheck/build/browser, real QA/PG and independent acceptance NOT_RUN.
+- Product manifest `cfa746602d64273f23b5056c14617822e42b6ef3`, exact product tree `0db8b3c566a359bdca868e324681bd2c2b8ace5a`, 594 verified payloads. See `catalog/revisions/H01_REV51_CL06_SHARED_AUDIT_PROJECTION_20261202.json` and `tests/evidence/rev51-cl06-shared-audit-20261202`.
+- Next: approved CL02 signed test evidence for CL03/04 and Rev50; CL05 physical native artifact and mandatory technical review. No main/CI/PROD or policy change. Scoped revert for rollback.

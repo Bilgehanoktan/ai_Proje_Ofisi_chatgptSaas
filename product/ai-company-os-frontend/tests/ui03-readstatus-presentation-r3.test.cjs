@@ -22,7 +22,7 @@ const compile=(text,mocks)=>{
  },module,module.exports);
  return module.exports;
 };
-const {readStatus}=compile(moduleCompile(helper),{'../organization/organizationProjection':{organizationCap:1048576}});
+const {readStatus}=compile(moduleCompile(helper),{'../organization/organizationProjection':{organizationCap:1048576},'../mvp/readBoundedD0Json':compile(moduleCompile(path.resolve(__dirname,'../features/mvp/readBoundedD0Json.ts')),{})});
 let snapshot,organization;
 const actions={plan:0,org:0,planReset:0,orgReset:0};
 const panel=compile(moduleCompile(target),{
