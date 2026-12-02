@@ -95,13 +95,18 @@ class WorkItemRequestDraft:
     expected_version: int = field(default=0, init=False)
 
 
+def valid_d0_research_project_ref(value: object) -> bool:
+    """Use the existing RESEARCH roster's synthetic project namespace only."""
+    return valid_id(value) and value.startswith('demo-')
+
+
 def inspect_workitem_request(draft: object) -> T1Review:
     """Review candidate references and role needs; no authority or transaction."""
     if type(draft) is not WorkItemRequestDraft or type(draft.scope) is not WorkItemScopeDraft:
         return T1Review('WORKITEM_DRAFT_INVALID', decision='DENY')
     s = draft.scope
     if (s.tenant_id != 'synthetic-tenant' or s.company_id != 'synthetic-company'
-            or s.environment_id != 'A0_SAMPLE_ONLY' or not valid_id(s.project_ref)
+            or s.environment_id != 'A0_SAMPLE_ONLY' or not valid_d0_research_project_ref(s.project_ref)
             or not token(s.principal_id) or not s.principal_id.startswith('demo-')):
         return T1Review('WORKITEM_D0_SCOPE_HOLD', decision='DENY')
     if (draft.operation != 'WORKITEM_REQUEST' or draft.worktype != 'RESEARCH'

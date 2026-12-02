@@ -5,7 +5,7 @@ snapshot or independent custody. No API, live placement, execution or release.
 """
 from dataclasses import dataclass, field, replace
 from app.core.agent_runtime.lifecycle import RunState
-from app.core.task_engine.dag import valid_id
+from app.core.transaction.review import valid_d0_research_project_ref
 from app.core.agent_runtime.scheduler_review import inspect_pinned_schedule
 from app.core.orchestrator.engine import canonical_plan
 
@@ -30,7 +30,7 @@ def review_research_roster(plan, expected_revision, project_id, initial, observa
     try:
         projection = canonical_plan(plan)
         if (expected_revision != RESEARCH_REVISION or projection['revision'] != expected_revision
-                or not valid_id(project_id) or not project_id.startswith('demo-')):
+                or not valid_d0_research_project_ref(project_id)):
             raise ValueError('D0_RESEARCH_PLAN_PIN_HOLD')
         schedule = inspect_pinned_schedule(plan, observations, initial)
         if any(r.version != 0 or r.attempt != 0 for r in initial):
