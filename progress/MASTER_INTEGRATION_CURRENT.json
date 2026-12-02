@@ -22703,5 +22703,56 @@
     "gates": "CL-01/02 separate Codex; CL03/04 signed evidence and Rev50 retained archive, CL05 physical native artifact/build/license/security remain HOLD; actual protected RESEARCH/PG/results/QA, browser and CL07 independent acceptance HOLD. No main/CI/PROD/real grant change.",
     "next": "Prioritize exact CL05 native artifact and remaining mandatory CL02 toolchain/lock/signed proof, then A/B/C and Rev50 transfer. Independent critical RESEARCH/QA/Office links continue without duplicating Codex or inventing persistence.",
     "rollback": "Scoped normal revert on both development branches; preserve previous history and parallel changes."
+  },
+  "h01_rev53_cl06_canonical_shared_replay_source_20261202": {
+    "date": "2026-12-02",
+    "classification": "EXACT_COMMON_D0_REPLAY_SERIALIZATION_FIX_NO_ACCEPTANCE",
+    "parent": "23687a504ea15cce758e5558abc2f6346eac56b4",
+    "operational_reference": "h01_rev45_b_development_preflight_final_independent_acceptance_20261201",
+    "canonical": "b9707f9b604d355cd21741ff187ad928c3d241dd",
+    "candidate": "d707729c08811bf2e2359bad7421d7b123a509a6",
+    "canonical_parent": "f951abb2f0c4f7b94212c401625c1dfc03802782",
+    "candidate_parent": "c792640852472abf0617c7471bb2ae8183dc87e0",
+    "canonical_tree": "5c8bd3ba93f211bfcc51e788dc1949cfddf7b479",
+    "candidate_tree": "ebcdedb5fee2df9895fbbba9599fbae374887ab6",
+    "canonical_manifest": "cd5c0ebec2eb478b8605437339974a0dd970ad12",
+    "candidate_manifest": "fc19ac63da74edb3815e24a7282dcdadad4a671d",
+    "manifest_counts": [
+      586,
+      594
+    ],
+    "catalog": "catalog/revisions/H01_REV53_CL06_SHARED_REPLAY_SOURCE_20261202.json",
+    "catalog_blob": "275c4609e640bb8003a5ddfb30a105978091ea38",
+    "change": "Existing backend shared replay serialization uses private canonical validated prefix only; two existing product file replacements; no API, DB or runtime changes.",
+    "validation": {
+      "baseline": "6/8, both new tests FAIL",
+      "after": "8/8 distinct (6 original + 2 new)",
+      "environment": "Python 3.13.5 -I -S -B stdlib",
+      "open_pr_paths_screened": 45,
+      "readback": "Both parent-to-post diffs exactly six paths, source and test postimage Git blobs exact, manifest entries and unchanged non-target metadata semantically exact, expected-parent non-force branch updates and HEAD readback PASS. Full new archive audit NOT_RUN.",
+      "raw_local_zip_sha256": "7c5af08c4edff3bab2f5ed01126562df6dd38ca90e34f8cc330f2e14665c234d",
+      "raw_zip_bytes": 6689,
+      "actual_fastapi_db_browser": "NOT_RUN",
+      "full_build": "NOT_RUN",
+      "pg": "NOT_RUN"
+    },
+    "metrics": {
+      "source_previous": "581/594",
+      "source_current": "581/594",
+      "remaining": 13,
+      "source_delta": 0,
+      "core": "12/16",
+      "ui": "21/40",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7",
+      "weighted": "HESAPLANAMADI",
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0,
+      "plan_criterion_delta": 0
+    },
+    "gates": "CL01/02 Codex separate; CL03/04 signed, Rev50, CL05 patched native and real RESEARCH/QA/PG/W8/IV HOLD. No main/CI/PROD/real grants.",
+    "rollback": "Normal scoped revert on each product branch. No history rewrite.",
+    "next": "Approved CL02 signed evidence then A/B and Rev50, CL05 actual native artifact, independent critical WorkItem/result/QA connections."
   }
 }
