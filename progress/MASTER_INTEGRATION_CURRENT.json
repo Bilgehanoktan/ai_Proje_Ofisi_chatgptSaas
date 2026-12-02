@@ -22810,5 +22810,71 @@
     "gates": "CL01/02 Codex separate; CL03/04 signed, Rev50 archive, CL05 patched native, real protected WorkItem/RESEARCH/result/QA/PG/W8/IV remain HOLD. No main/CI/PROD/real grants.",
     "rollback": "Normal scoped revert both development branches; no history rewrite.",
     "next": "Close approved CL02 evidence and CL05 native artifact; actual WorkItem/result/QA physical links remain priority."
+  },
+  "h01_rev55_r1_cl06_existing_scheduler_candidate_rebase_20261202": {
+    "date": "2026-12-02",
+    "classification": "REBASE_EXISTING_20261128_QUARANTINE_ONLY_NO_NEW_PRODUCT_FIX",
+    "parent": "6a3bfc5e57abe597f7bd806e6c4e3551d54c3e7e",
+    "operational_reference": "h01_rev45_b_development_preflight_final_independent_acceptance_20261201",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "candidate_parent": "176887ede96cb6dfb88fa5f3f07e160877479c3c",
+    "candidate_tree": "8c7bb0c44a085934f145103d44e98edbce38795d",
+    "catalog": "catalog/revisions/H01_UNIFIED_SOURCE_RECONCILIATION_20261128.json",
+    "catalog_blob": "13c0f7cece184efd5838d43e40187fd5bde54621",
+    "original_patch_blob": "6c2b9f07e75744343a6cd771300fb5d9af960baa",
+    "rebased_patch": "quarantine/H01_RESEARCH_FIRST_SCHEDULER_STATE_DISTANCE_REBASE_REV55.patch",
+    "rebased_patch_blob": "3d52cdb4e2e8922f5eee8f7b8b7abf1dcbcd0f6f",
+    "evidence": "tests/evidence/H01_RESEARCH_FIRST_SCHEDULER_STATE_DISTANCE_REV55_R1.json.gz",
+    "evidence_blob": "bcb2b59180ef894f12ecd55bbf6e50206bcb2462",
+    "evidence_sha256": "2f8f9d47ab2c9bc057beda3642deb037709b71016d6b100ff60fde80568b9258",
+    "canonical_manifest": "f735d2f7cb75b9b4000c4d8d31214896dbec91b6",
+    "candidate_manifest": "117b88ef661eabf30b3f731a1f28a7ff5d0911c6",
+    "manifest_counts": [
+      586,
+      594
+    ],
+    "validation": {
+      "before": "40/41 methods; 5 failing subcases",
+      "after": "41/41 unique selected (22 scheduler, 19 RESEARCH roster)",
+      "additional_affected_methods": 19,
+      "exact_inputs": "19/19 bytes/SHA256 both manifests",
+      "signed_sql": "6 NOT_RUN",
+      "open_pr_paths": 45,
+      "overlap": "PR54 historical, PR56 current candidate; no product source write",
+      "readback": "Exactly three non-product paths; preserved original patch and manifest; expected-parent nonforce update and HEAD readback PASS",
+      "full_build": "NOT_RUN",
+      "actual_pg": "NOT_RUN",
+      "browser": "NOT_RUN",
+      "full_archive": "NOT_CREATED"
+    },
+    "codex": {
+      "branch": "review/rev43-native-build-security-license-20261201",
+      "head": "107d11ff050d88a9c1d09f6bf83037b82ff385d0",
+      "latest": "Windows Sandbox Perl loader missing libwinpthread-1.dll; selection/extraction/rerun pending; no newer remote record observed",
+      "work_not_duplicated": true
+    },
+    "metrics": {
+      "source_previous": "581/594",
+      "source_current": "581/594",
+      "remaining": 13,
+      "source_delta": 0,
+      "plan_checklist_previous": "55/170",
+      "plan_checklist_current": "55/170",
+      "plan_criterion_delta": 0,
+      "core": "12/16",
+      "ui": "21/40",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7",
+      "weighted": "HESAPLANAMADI",
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0,
+      "canonical_source_delta": 0,
+      "existing_candidate_rebase": 1
+    },
+    "gates": "CL01/02 Codex separate, CL03/04 signed, CL05 native, Scheduler signed 6 and affected signed history, Rev50 archive, real WorkItem/RESEARCH/result/QA/PG/W8/IV HOLD. No main/CI/PROD/real grants.",
+    "next": "Exact approved CL02 environment: apply rebased candidate only in isolated checkout; run original signed 6 and affected consumers; then controlled transfer A/B and Rev50/Scheduler if tests and ownership pass. CL05 separate actual patched native artifact required. Prioritize existing closure rather than duplicating D0 fixes.",
+    "rollback": "Ordinary scoped revert of candidate evidence/catalog/patch commit; no product rollback needed."
   }
 }
