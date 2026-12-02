@@ -103,6 +103,26 @@ class WorkItemReadbackTests(unittest.TestCase):
         self.assertTrue(coordinator.review_workitem_request(self.draft).structural_match)
         self.assertTrue(self.check().structural_match)
 
+    def test_consistent_non_sample_project_cannot_match_direct_readbacks(self):
+        from app.core.transaction.review import inspect_workitem_request
+        from app.core.transaction.port import LogicalT1Coordinator
+        def forbidden_transaction():
+            self.fail('D0 review must not open a transaction')
+        coordinator = LogicalT1Coordinator(forbidden_transaction)
+        for project_ref in ('project-a', 'demo_project', 'Demo-project'):
+            with self.subTest(project_ref=project_ref):
+                draft = replace(self.draft, scope=replace(self.draft.scope, project_ref=project_ref))
+                pin = self.authority_pin()
+                authorities = replace(pin.authorities, project=replace(pin.authorities.project, project_ref=project_ref))
+                pin = replace(pin, draft=draft, authorities=authorities)
+                rows = tuple(replace(r, pin=pin) for r in self.rows)
+                self.assertFalse(inspect_workitem_request(draft).structural_match)
+                self.assertFalse(coordinator.review_workitem_request(draft).structural_match)
+                self.assertEqual(self.check(draft=draft, expected=pin, observed=pin, rows=rows).reason,
+                                 'WORKITEM_DRAFT_HOLD')
+                self.assertEqual(self.authority_check(pin, draft=draft, rows=rows).reason,
+                                 'WORKITEM_DRAFT_HOLD')
+
     def test_expected_draft_and_readback_digest(self):
         for changes in (dict(request_id='other-request'),dict(transaction_ref='other-tx'),
                         dict(version=2),dict(version=True),dict(request_digest='c'*64),

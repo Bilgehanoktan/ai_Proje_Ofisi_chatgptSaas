@@ -7,7 +7,7 @@ from app.core.agent_runtime.lifecycle import token
 from app.core.orchestrator.engine import canonical_plan
 from app.core.task_engine.dag import valid_id
 from app.core.transaction.review import (digest_ok, WorkItemScopeDraft, WorkItemRequestDraft,
-                                         inspect_workitem_request)
+                                         inspect_workitem_request, valid_d0_research_project_ref)
 
 
 _FIELDS = {"worktype", "project_ref", "plan_ref", "expected_plan_revision"}
@@ -40,7 +40,7 @@ class ResearchPlanBinding:
     def to_workitem_draft(self, scope: WorkItemScopeDraft, *, project_revision: str,
                           worktype_version: str, workowner_ref: str) -> WorkItemRequestDraft:
         """Transfer D0 pins to T1 review, not authenticated scope or write authority."""
-        if (type(scope) is not WorkItemScopeDraft or not valid_id(self.project_ref)
+        if (type(scope) is not WorkItemScopeDraft or not valid_d0_research_project_ref(self.project_ref)
                 or scope.project_ref != self.project_ref
                 or self.plan_ref != _D0_PLAN_REF or self.plan_revision != _D0_PLAN_REVISION
                 or self.root_task_id != 'plan'):
@@ -97,13 +97,13 @@ def bind_research_command(
 
     if (type(request) is not dict or set(request) != _FIELDS
             or request["worktype"] != "RESEARCH"
-            or not valid_id(request["project_ref"])
+            or not valid_d0_research_project_ref(request["project_ref"])
             or not valid_id(request["plan_ref"])):
         raise ResearchCommandError("COMMAND_FIELDS_INVALID")
     revision = request["expected_plan_revision"]
     if not isinstance(revision, str) or not revision.startswith("sha256:") or not digest_ok(revision[7:]):
         raise ResearchCommandError("COMMAND_REVISION_INVALID")
-    if (not valid_id(project_ref) or revision != approved_revision
+    if (not valid_d0_research_project_ref(project_ref) or revision != approved_revision
             or request["project_ref"] != project_ref
             or request["plan_ref"] != _D0_PLAN_REF or revision != _D0_PLAN_REVISION):
         raise ResearchCommandError("COMMAND_PIN_MISMATCH")

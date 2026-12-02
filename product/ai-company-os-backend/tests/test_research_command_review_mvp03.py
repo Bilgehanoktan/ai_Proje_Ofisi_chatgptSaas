@@ -159,6 +159,19 @@ class ResearchCommandReviewTests(unittest.TestCase):
                 self.workitem_draft(binding=replace(binding, project_ref=project_ref),
                                     scope=replace(scope, project_ref=project_ref))
 
+    def test_consistent_non_sample_project_rejected_at_command_and_handoff(self):
+        binding = self.bind()
+        scope = self.workitem_draft(binding).scope
+        for project_ref in ('project-a', 'demo_project', 'Demo-project'):
+            self.body['project_ref'] = project_ref
+            with self.subTest(project_ref=project_ref, seam='command'):
+                with self.assertRaises(ResearchCommandError):
+                    self.bind(project_ref=project_ref)
+            with self.subTest(project_ref=project_ref, seam='handoff'):
+                with self.assertRaises(ResearchCommandError):
+                    self.workitem_draft(binding=replace(binding, project_ref=project_ref),
+                                        scope=replace(scope, project_ref=project_ref))
+
     def test_workitem_invalid_reference_and_plan_pins(self):
         draft = self.workitem_draft()
         for change in (dict(project_revision=""), dict(worktype_version=None), dict(workowner_ref="a b"),

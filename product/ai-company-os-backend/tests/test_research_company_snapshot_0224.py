@@ -73,6 +73,38 @@ class ResearchCompanySnapshotTests(unittest.TestCase):
                 members=tuple(replace(m,project_id=project) for m in self.members)
                 pool=replace(self.pool,allocations=(Allocation(project,100),))
                 self.assertFalse(self.read(project_id=project,members=members,pool=pool).structural_match)
+    def test_command_draft_and_company_roster_share_project_profile(self):
+        from app.core.orchestrator.research_command_review import bind_research_command, ResearchCommandError
+        from app.core.transaction.review import WorkItemScopeDraft
+        from app.core.transaction.port import LogicalT1Coordinator
+        def forbidden_transaction():
+            self.fail('D0 WorkItem review must not open a transaction')
+        coordinator = LogicalT1Coordinator(forbidden_transaction)
+        def draft_for(project):
+            body = dict(worktype='RESEARCH', project_ref=project, plan_ref=self.plan['id'],
+                        expected_plan_revision=RESEARCH_REVISION)
+            binding = bind_research_command(json.dumps(body).encode(), 'demo-key', max_body_bytes=4096,
+                                            project_ref=project, approved_revision=RESEARCH_REVISION,
+                                            retained_plan=self.plan)
+            scope = WorkItemScopeDraft(*SCOPE, project, 'demo-human')
+            return binding.to_workitem_draft(scope, project_revision='project-v1',
+                                             worktype_version='research-v1', workowner_ref='demo-owner')
+        draft = draft_for(self.project)
+        self.assertTrue(coordinator.review_workitem_request(draft).structural_match)
+        self.assertFalse(coordinator.review_workitem_request(draft).commit_allowed)
+        self.assertTrue(self.read(project_id=draft.scope.project_ref,
+                                  expected_revision=draft.plan_revision).structural_match)
+        # The same syntactically canonical non-sample project must be denied at
+        # the command seam even if its persisted fixture membership agrees.
+        project = 'project-a'
+        with closing(sqlite3.connect(self.path)) as db,db:
+            db.execute('UPDATE company_run_membership SET project_id=?', (project,))
+        members = tuple(replace(m, project_id=project) for m in self.members)
+        pool = replace(self.pool, allocations=(Allocation(project,100),))
+        self.assertFalse(self.read(project_id=project,members=members,pool=pool).structural_match)
+        with self.assertRaises(ResearchCommandError):
+            draft_for(project)
+
     def test_wrong_member_pin(self):
         self.assertFalse(self.read(members=(replace(self.members[0],principal_id='demo-other'),*self.members[1:])).structural_match)
     def test_tampered_db_head(self):
