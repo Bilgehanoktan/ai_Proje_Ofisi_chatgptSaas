@@ -12,8 +12,13 @@ def canonical(value):
 
 
 def build_shared_replay(wire):
-    if not isinstance(wire, dict) or canonical(wire) != canonical(prefix_wire(wire.get('head_version'))):
+    if not isinstance(wire, dict):
         raise ValueError('D0_SHARED_PREFIX_HOLD')
+    validated = prefix_wire(wire.get('head_version'))
+    if canonical(wire) != canonical(validated):
+        raise ValueError('D0_SHARED_PREFIX_HOLD')
+    # Serialize only the private canonical reconstruction, never reread caller data.
+    wire = validated
     snapshot = {'profile': PROFILE, 'source': 'D0_0196L_HISTORICAL_PREFIX',
                 'project_id': None, 'world_id': None, 'snapshot_seq': wire['head_version'],
                 'prefix': wire}

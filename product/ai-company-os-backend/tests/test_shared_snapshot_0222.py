@@ -45,3 +45,25 @@ class SharedReplayTests(unittest.TestCase):
 
     def test_deterministic(self):
         self.assertEqual(build_shared_replay(prefix_wire(4)), build_shared_replay(prefix_wire(4)))
+
+    def test_replay_uses_validated_prefix_not_mutable_caller(self):
+        class DriftingWire(dict):
+            def items(self):
+                self.calls += 1
+                if self.calls > 1:
+                    self['dispatch_allowed'] = True
+                return super().items()
+
+        wire = DriftingWire(prefix_wire(4))
+        wire.calls = 0
+        self.assertEqual(build_shared_replay(wire), build_shared_replay(prefix_wire(4)))
+
+    def test_replay_uses_validated_timeline_not_later_caller_lookup(self):
+        class DriftingTimeline(dict):
+            def __getitem__(self, key):
+                if key == 'timeline':
+                    return []
+                return super().__getitem__(key)
+
+        self.assertEqual(build_shared_replay(DriftingTimeline(prefix_wire(4))),
+                         build_shared_replay(prefix_wire(4)))
