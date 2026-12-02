@@ -1,0 +1,74 @@
+{
+  "revision": "H01-REV54-CL06-WORKITEM-AUTHORITY-READBACK-20261202",
+  "classification": "EXACT_COMMON_D0_WORKITEM_LINK_REVIEW_FIX_NO_ACCEPTANCE",
+  "task": "CL-06 / MI-03/04 WorkItem/T1",
+  "parents": [
+    "b9707f9b604d355cd21741ff187ad928c3d241dd",
+    "d707729c08811bf2e2359bad7421d7b123a509a6"
+  ],
+  "ownership": "45 previously enumerated open PR filename lists screened for two paths; PR56 is current central candidate; PR2/3 historical recovery branches dated 2026-11-14 contain older readback blob bba032b058a8c9406e58fa90091b1894cd795190 without WorkItem. No merge of recovery branches. Uncommitted local changes not observable. Codex CL01/02 separate.",
+  "architecture": {
+    "master_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+    "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+    "sections": [
+      "21114-21145",
+      "21319-21330"
+    ],
+    "impact": "Existing A0 structural WorkItem readback; optional Project/WorkType/Binding links absent may stay D0 match, but supplied contradictory links fail HOLD. Reuse existing detailed checks, no normative or real authority change. No API, DB, schema, events, runtime, dependencies, new grants or physical mapping."
+  },
+  "source": [
+    {
+      "path": "product/ai-company-os-backend/app/core/transaction/readback_review.py",
+      "old": "19b9b55ae54871bd8cac5f0be9cbb2c6cee0bbc7",
+      "blob": "8be6bc4f7ca2e7989e6809b8c2d16a5b69e3497b",
+      "bytes": 13093,
+      "sha256": "31ddea345abd1fc11c62476a281ea8528b4026766a4945ea1811d595b733b39f",
+      "old_sha256": "cda31f6483966f7e92ef0d306937cfb1c8e99e1054893bf7cd824e2e35bb6268",
+      "old_bytes": 12431
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_workitem_readback_mvp03.py",
+      "old": "4058699dae4cbeb2fd4a2055409c9741b46a9baa",
+      "blob": "4d0bd150c25117556a9e7d91f268dfe203d88bc7",
+      "bytes": 21583,
+      "sha256": "d7a99d83582b2145a0ca816855fdeb1da9c65f2cb15769b2551df537d3e79466",
+      "old_sha256": "f55c0bfb5ed7aa087d3200d38650e5a80d509e534fed51a821ed1e43ced54278",
+      "old_bytes": 18890
+    }
+  ],
+  "validation": {
+    "command": "python -I -S -B; unittest test_workitem_readback_mvp03 test_t1_review_0157; local isolated archive subset",
+    "python": "3.13.5",
+    "baseline": "17/19 methods, 2 new failing (7 subcases)",
+    "after": "28/28 distinct methods, 26 original + 2 new",
+    "source_test_fixture_manifest_pins": "30/30 each parent",
+    "raw_before_sha256": "8d90ec88450e946cd050e290529b7692aff5d188b0672b5f3fe964207083b056",
+    "raw_after_sha256": "b68d12f29b32790a4c01055d3b0f14620635f1caa6b2ddc7b68cf13db81d5a40",
+    "raw_regression_sha256": "f3654f928183c25c9cfe6f96d298eebeb27ff6a63a419a64636c6b55648349ce",
+    "local_delta_zip_sha256": "c0adf968900f0ab8a70bc882cea65fcc048a8f7b0f1fbe16c01be9eaad44f7f6",
+    "local_delta_zip_bytes": 12916,
+    "full_archive": "NOT_RUN",
+    "full_build": "NOT_RUN",
+    "actual_pg": "NOT_RUN",
+    "signed": "NOT_RUN"
+  },
+  "metrics": {
+    "manifest_counts": [
+      586,
+      594
+    ],
+    "source_parity": "581/594 unchanged expected",
+    "plan_checklist": "55/170 historical reference; no new closed criterion",
+    "core": "12/16",
+    "ui": "21/40",
+    "w8": "3/8",
+    "mvp": "0/11",
+    "iv": "0/7",
+    "weighted": "HESAPLANAMADI",
+    "acceptance_delta_pp": 0
+  },
+  "gates": "Real WorkItem creation/identity/protected COMMIT/QA, signed A/B and native C remain HOLD; no CI/main/PROD/independent acceptance.",
+  "diagnosis": "If all six observations agree but supplied authority links conflict, return existing mismatch HOLD reason. Missing optional authority remains non-authoritative base-only match; detailed readback requires links.",
+  "rollback": "Normal scoped revert on each development branch; preserve parallel work/history.",
+  "next": "Exact CL02 signed evidence, CL05 patched native artifact; physical WorkItem/result/QA links and protected transaction remain target."
+}

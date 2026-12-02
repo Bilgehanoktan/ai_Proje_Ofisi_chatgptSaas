@@ -217,6 +217,11 @@ def inspect_workitem_readback(draft: WorkItemRequestDraft,
         return ReadbackReview('WORKITEM_ROLE_SET_HOLD')
     if event_refs['EVENT'] != event_refs['OUTBOX']:
         return ReadbackReview('WORKITEM_EVENT_OUTBOX_LINK_HOLD')
+    # Optional authority observations may be absent, but never contradictory.
+    if expected.authorities is not None:
+        links = _inspect_workitem_authority_links(draft, expected)
+        if not links.structural_match:
+            return links
     return ReadbackReview('D0_WORKITEM_READBACK_MATCH_AUTHORITY_UNPROVEN', True)
 
 
@@ -235,6 +240,14 @@ def inspect_workitem_authority_readback(draft: WorkItemRequestDraft,
                                      outcome_unknown=outcome_unknown)
     if not base.structural_match:
         return base
+    if expected.authorities is None:
+        return ReadbackReview('WORKITEM_AUTHORITY_REFERENCE_HOLD')
+    return ReadbackReview('D0_WORKITEM_AUTHORITY_LINKS_MATCH_HOLD', True)
+
+
+def _inspect_workitem_authority_links(draft: WorkItemRequestDraft,
+                                      expected: WorkItemReadbackPin) -> ReadbackReview:
+    """Validate supplied links once; no authentication or physical proof."""
     refs = expected.authorities
     if (type(refs) is not WorkItemAuthorityPins
             or type(refs.project) is not ProjectRevisionPin
