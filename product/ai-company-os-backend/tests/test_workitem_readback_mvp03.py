@@ -294,5 +294,48 @@ class WorkItemReadbackTests(unittest.TestCase):
                                  'WORKITEM_ROLE_PIN_MISMATCH_HOLD')
 
 
+    def test_base_readback_rejects_consistent_invalid_authority_links(self):
+        pin = self.authority_pin()
+        refs = pin.authorities
+        cases = (
+            (replace(refs, project=replace(refs.project, scope=('other', *refs.project.scope[1:]))),
+             'WORKITEM_PROJECT_REVISION_LINK_HOLD'),
+            (replace(refs, project=replace(refs.project, workowner_ref='other-owner')),
+             'WORKITEM_PROJECT_REVISION_LINK_HOLD'),
+            (replace(refs, worktype=replace(refs.worktype, publish_ref='other-publish')),
+             'WORKITEM_CATALOG_VERSION_LINK_HOLD'),
+            (replace(refs, binding=replace(refs.binding, entitlement_ref='other-entitlement')),
+             'WORKITEM_SCOPE_BINDING_LINK_HOLD'),
+            (replace(refs, binding=replace(refs.binding, scope=(*refs.binding.scope[:2], 'PROD'))),
+             'WORKITEM_SCOPE_BINDING_LINK_HOLD'),
+            ('invalid', 'WORKITEM_AUTHORITY_REFERENCE_HOLD'),
+        )
+        for authority, reason in cases:
+            with self.subTest(reason=reason, authority=authority):
+                wrong = replace(pin, authorities=authority)
+                rows = tuple(replace(r, pin=wrong) for r in self.rows)
+                self.assertEqual(self.check(expected=wrong, observed=wrong, rows=rows).reason, reason)
+                self.assertFalse(self.check(expected=wrong, observed=wrong, rows=rows).structural_match)
+
+    def test_base_readback_checks_optional_publication_provenance(self):
+        package = (Path(__file__).resolve().parents[1] /
+                   'fixtures/research.worktype.publication_candidate.json').read_bytes()
+        candidate, self.draft = bind_research_publication_draft(
+            self.binding, package, self.plan, self.draft.scope,
+            project_revision=self.draft.project_revision, workowner_ref=self.draft.workowner_ref)
+        self.pin = replace(self.pin, draft=self.draft, worktype_digest=candidate.content_digest)
+        pin = self.authority_pin()
+        refs = pin.authorities
+        good = replace(pin, authorities=replace(refs, worktype=replace(
+            refs.worktype, provenance_digest=candidate.provenance_digest)))
+        rows = tuple(replace(r, pin=good) for r in self.rows)
+        self.assertTrue(self.check(expected=good, observed=good, rows=rows).structural_match)
+        bad = replace(good, authorities=replace(good.authorities, worktype=replace(
+            good.authorities.worktype, provenance_digest='5'*64)))
+        rows = tuple(replace(r, pin=bad) for r in self.rows)
+        self.assertEqual(self.check(expected=bad, observed=bad, rows=rows).reason,
+                         'WORKITEM_PUBLICATION_DIGEST_MISMATCH_HOLD')
+
+
 if __name__ == '__main__':
     unittest.main()
