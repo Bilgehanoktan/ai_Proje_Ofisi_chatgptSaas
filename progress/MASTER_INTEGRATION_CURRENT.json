@@ -22645,5 +22645,63 @@
     "gates": "Rev50 remains candidate-only. CL03/04 signed gates and CL05 technical artifact/build gate HOLD; CL06 actual protected RESEARCH/PG/result/QA chain and full loopback/browser HOLD; CL07 independent acceptance HOLD. No new authority or CI/main/PROD change.",
     "next": "Close exact native technical review gaps and obtain approved CL02 signed evidence, then A/B and Rev50 controlled source transfer; physical CL05 artifact required; use exact Rev51 product trees.",
     "rollback": "Normal scoped revert on both product branches; preserve parallel changes and prior governance records."
+  },
+  "h01_rev52_cl06_shared_replay_session_20261202": {
+    "date": "2026-12-02",
+    "classification": "EXACT_COMMON_PRODUCT_D0_SHARED_SESSION_FIX_NO_ACCEPTANCE",
+    "parent": "331aeec379614363744259691803f2cccd8bb92f",
+    "operational_reference": "h01_rev45_b_development_preflight_final_independent_acceptance_20261201",
+    "canonical": "f951abb2f0c4f7b94212c401625c1dfc03802782",
+    "candidate": "c792640852472abf0617c7471bb2ae8183dc87e0",
+    "canonical_parent": "a5a318be127f69f996bc848637bbbd0f0f12c2c0",
+    "candidate_parent": "389389dd5d00cb7e02ec42c399dd77217bc5f391",
+    "canonical_tree": "f70fb9c4a1a91f71d251808fba387493c5807ae6",
+    "candidate_tree": "8c08b7999076f2060d9360774a59e52ab2778cc8",
+    "product_trees": [
+      "1a72df123e5649f9b2aedc30196b53423c5fbc92",
+      "8f26ae47e3ab7763ead650441ec2c258d848554a"
+    ],
+    "canonical_manifest": "a157317167528b03eceaa37b6199318dabe386c4",
+    "candidate_manifest": "0d32c7dc05279bfb21f87329668da45675d6f96e",
+    "manifest_counts": [
+      586,
+      594
+    ],
+    "catalog": "catalog/revisions/H01_REV52_CL06_SHARED_REPLAY_SESSION_20261202.json",
+    "catalog_blob": "753d86dace92d506959e4100f733d29da73da929",
+    "change": "One existing shared CEO/Office replay controller and its existing test suite; generation ownership, hidden-before-transport, remaining absolute deadline; no extra authority or runtime.",
+    "validation": {
+      "baseline": "0/3",
+      "after": "50/50 distinct selected (47 existing + 3 new), targeted 3/3 included",
+      "environment": "Node 22.16.0 TS5.8.3 strict; original Python stdlib wire fixture; stdlib HTTP loopback instead of FastAPI",
+      "raw_blob": "49a48b77aa4ddc98a36ab08735beaf9c8b5f40ca",
+      "raw_sha256": "4015ddecd8d9d89f0d5aae0debc8f1adc257a20547643d6dee0e23480058575d",
+      "exact_source_pins": 17,
+      "open_prs_screened": 45,
+      "readback": "Both untruncated parent/post trees, exactly 7 blob paths each, no removed blobs, 586/586 and 594/594 manifest path/size, expected-parent nonforce ref update and HEAD readback PASS. Prior Rev51 full payload proof reused; no new full archive audit.",
+      "full_build": "NOT_RUN",
+      "browser": "NOT_RUN",
+      "actual_fastapi_harness": "NOT_RUN",
+      "pg": "NOT_RUN"
+    },
+    "metrics": {
+      "source_previous": "581/594",
+      "source_current": "581/594",
+      "remaining": 13,
+      "source_delta": 0,
+      "product_source_replacements": 1,
+      "test_file_replacements": 1,
+      "core": "12/16",
+      "ui": "21/40",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7",
+      "weighted": "HESAPLANAMADI",
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0
+    },
+    "gates": "CL-01/02 separate Codex; CL03/04 signed evidence and Rev50 retained archive, CL05 physical native artifact/build/license/security remain HOLD; actual protected RESEARCH/PG/results/QA, browser and CL07 independent acceptance HOLD. No main/CI/PROD/real grant change.",
+    "next": "Prioritize exact CL05 native artifact and remaining mandatory CL02 toolchain/lock/signed proof, then A/B/C and Rev50 transfer. Independent critical RESEARCH/QA/Office links continue without duplicating Codex or inventing persistence.",
+    "rollback": "Scoped normal revert on both development branches; preserve previous history and parallel changes."
   }
 }
