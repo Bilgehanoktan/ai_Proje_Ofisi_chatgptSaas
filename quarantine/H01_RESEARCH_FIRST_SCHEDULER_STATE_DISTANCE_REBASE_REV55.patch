@@ -1,0 +1,72 @@
+--- a/product/ai-company-os-backend/app/core/agent_runtime/scheduler_review.py
++++ b/product/ai-company-os-backend/app/core/agent_runtime/scheduler_review.py
+@@ -2,7 +2,7 @@
+ This is an observation of dependency readiness, not admission or lease issuance.
+ """
+ from dataclasses import dataclass, field
+-from app.core.agent_runtime.lifecycle import RunObservation, RunState, valid_scope, uint
++from app.core.agent_runtime.lifecycle import RunObservation, RunState, valid_scope, uint, EDGES
+ from app.core.orchestrator.engine import canonical_plan
+ from app.core.orchestrator.readiness import ready_tasks
+ 
+@@ -46,6 +46,18 @@
+     return SchedulerReview('D0_READY_ONLY_ADMISSION_AND_LEASE_REQUIRED', ready)
+ 
+ 
++def _minimum_state_distance(start, target):
++    """Lower bound from the existing lifecycle graph; not history proof."""
++    frontier, seen, distance = {start}, {start}, 0
++    while frontier:
++        if target in frontier:
++            return distance
++        frontier = {end for state in frontier for end in EDGES.get(state, ())} - seen
++        seen.update(frontier)
++        distance += 1
++    return None
++
++
+ def inspect_pinned_schedule(plan, observations, initial_observations):
+     """D0 readiness with exact initial identity/attempt roster; no success proof yet.
+ 
+@@ -74,6 +86,11 @@
+         if (current.state is RunState.CREATED
+                 or (current.state is RunState.QUEUED and current.version != pin.version)):
+             raise ValueError('D0_SCHEDULE_QUEUE_REENTRY_HOLD')
++        # Each lifecycle edge consumes at least one version. Renewals can
++        # consume additional versions, but cannot shorten a transition path.
++        minimum = _minimum_state_distance(pin.state, current.state)
++        if minimum is None or current.version - pin.version < minimum:
++            raise ValueError('D0_SCHEDULE_STATE_VERSION_HOLD')
+     if not set(review.ready).issubset(baseline.ready):
+         raise ValueError('D0_SCHEDULE_PREDECESSOR_PROOF_HOLD')
+     return SchedulerReview('D0_PINNED_READY_ONLY_HISTORY_AND_ADMISSION_REQUIRED', review.ready)
+--- a/product/ai-company-os-backend/tests/test_pinned_schedule_0220.py
++++ b/product/ai-company-os-backend/tests/test_pinned_schedule_0220.py
+@@ -125,3 +125,27 @@
+             self.assertEqual(review.ready,())
+             self.assertEqual(review.decision,'HOLD')
+             self.assertFalse(review.claim_allowed or review.dispatch_allowed)
++
++    def test_pinned_state_requires_minimum_transition_distance(self):
++        rows=tuple(replace(r,version=7) for r in initial())
++        for state, minimum in ((RunState.PLANNING,2), (RunState.RUNNING,2),
++                               (RunState.WAITING_APPROVAL,3), (RunState.VERIFYING,3),
++                               (RunState.FAILED,3)):
++            with self.subTest(state=state):
++                changed=(replace(rows[0],state=state,version=7+minimum-1),*rows[1:])
++                with self.assertRaisesRegex(ValueError,'D0_SCHEDULE_STATE_VERSION_HOLD'):
++                    inspect_pinned_schedule(PLAN,changed,rows)
++
++    def test_reachable_states_at_or_above_minimum_remain_hold_only(self):
++        rows=tuple(replace(r,version=7) for r in initial())
++        for state, minimum in ((RunState.ADMITTED,1), (RunState.PLANNING,2),
++                               (RunState.RUNNING,2), (RunState.WAITING_APPROVAL,3),
++                               (RunState.VERIFYING,3), (RunState.FAILED,3),
++                               (RunState.CANCELLED,1), (RunState.TIMED_OUT,1)):
++            for extra in (0,2):
++                with self.subTest(state=state,extra=extra):
++                    changed=(replace(rows[0],state=state,version=7+minimum+extra),*rows[1:])
++                    result=inspect_pinned_schedule(PLAN,changed,rows)
++                    self.assertEqual(result.ready,())
++                    self.assertEqual(result.decision,'HOLD')
++                    self.assertFalse(result.claim_allowed or result.dispatch_allowed)
