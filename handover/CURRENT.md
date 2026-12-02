@@ -215,3 +215,9 @@ Existing D0 command binder, WorkItem/T1 draft and roster now reuse the same synt
 - Selected Node regression 43/43 PASS (40 existing + 3 new); exact baseline 23/26, all three new failures. Full typecheck/build/browser, real QA/PG and independent acceptance NOT_RUN.
 - Product manifest `9f936093407786b93bcf4b32fa0b98878d4b8147`, exact product tree `11e740912ee37d711bdfcd8dfdf7ac10cab26b04`, 586 verified payloads. See `catalog/revisions/H01_REV51_CL06_SHARED_AUDIT_PROJECTION_20261202.json` and `tests/evidence/rev51-cl06-shared-audit-20261202`.
 - Next: approved CL02 signed test evidence for CL03/04 and Rev50; CL05 physical native artifact and mandatory technical review. No main/CI/PROD or policy change. Scoped revert for rollback.
+
+
+## Rev52 — CL-06 shared CEO/Office historical replay session (2026-12-02)
+- Existing reader: detach retired generation before cancel callbacks, preserve latest ownership, enforce visibility before transport/display and the remaining absolute 4s deadline. No API, DB, event, lock, runtime or authority change.
+- Targeted baseline 0/3, after 3/3; existing parser 24/24 and expanded session suite 26/26 = 50 unique selected PASS. TS5.8.3 strict/Node22.16.0; pinned Python wire via stdlib fixture HTTP, NOT actual FastAPI or real DB/browser/full build. See `catalog/revisions/H01_REV52_CL06_SHARED_REPLAY_SESSION_20261202.json` and `tests/evidence/rev52-cl06-shared-replay-20261202/RUN.json.gz`. 17 manifest-pinned source/test/fixture paths; 45 open PR paths screened.
+- 586 product manifest entries retained; only two existing product payload replacements. Rev51 full parent payload proof reused; no new full archive audit. CL01/02 remain Codex; signed A/B and Rev50, physical CL05 artifact, actual RESEARCH chain and independent acceptance HOLD. Next close signed/physical artifact gaps and independent critical CL06 links. Normal scoped revert; no main/CI/PROD change.
