@@ -22754,5 +22754,61 @@
     "gates": "CL01/02 Codex separate; CL03/04 signed, Rev50, CL05 patched native and real RESEARCH/QA/PG/W8/IV HOLD. No main/CI/PROD/real grants.",
     "rollback": "Normal scoped revert on each product branch. No history rewrite.",
     "next": "Approved CL02 signed evidence then A/B and Rev50, CL05 actual native artifact, independent critical WorkItem/result/QA connections."
+  },
+  "h01_rev54_cl06_workitem_authority_readback_20261202": {
+    "date": "2026-12-02",
+    "classification": "EXACT_COMMON_D0_WORKITEM_LINK_REVIEW_FIX_NO_ACCEPTANCE",
+    "parent": "706617a69b20ee1f78e45512b3aec9d1a404523b",
+    "operational_reference": "h01_rev45_b_development_preflight_final_independent_acceptance_20261201",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "176887ede96cb6dfb88fa5f3f07e160877479c3c",
+    "canonical_parent": "b9707f9b604d355cd21741ff187ad928c3d241dd",
+    "candidate_parent": "d707729c08811bf2e2359bad7421d7b123a509a6",
+    "canonical_tree": "df822985335caaffa570eb0e4dc9c6eaca654c22",
+    "candidate_tree": "332acdc3cfd98cd1809107e0dc17db4fe20dbc85",
+    "canonical_manifest": "f735d2f7cb75b9b4000c4d8d31214896dbec91b6",
+    "candidate_manifest": "117b88ef661eabf30b3f731a1f28a7ff5d0911c6",
+    "manifest_counts": [
+      586,
+      594
+    ],
+    "catalog": "catalog/revisions/H01_REV54_CL06_WORKITEM_AUTHORITY_READBACK_20261202.json",
+    "catalog_blob": "71baae74ce6fcbecb82c27851544bf69ab984d59",
+    "change": "Existing WorkItem base readback validates optional authority links with existing detailed checks; no real authority. Absent optional pins retain D0 match only.",
+    "validation": {
+      "baseline": "17/19 methods, 2 new failing methods, 7 subcases",
+      "after": "28/28 selected methods, 26 original + 2 new",
+      "source_test_fixture_pins": "30/30 in both parent manifests",
+      "environment": "Python 3.13.5 -I -S -B",
+      "open_pr_paths_screened": 45,
+      "overlap": "PR56 central candidate; PR2/3 historical source without WorkItem, unchanged",
+      "readback": "Both exact parent to postimage six paths, two tested Git blobs identical, manifest target records and all unaffected records exact, expected-parent non-force ref updates and branch HEAD readback PASS. Full new archive NOT_RUN.",
+      "raw_local_zip_sha256": "c0adf968900f0ab8a70bc882cea65fcc048a8f7b0f1fbe16c01be9eaad44f7f6",
+      "raw_zip_bytes": 12916,
+      "full_build": "NOT_RUN",
+      "actual_pg": "NOT_RUN",
+      "signed": "NOT_RUN",
+      "browser": "NOT_RUN"
+    },
+    "metrics": {
+      "source_previous": "581/594",
+      "source_current": "581/594",
+      "remaining": 13,
+      "source_delta": 0,
+      "plan_checklist_previous": "55/170",
+      "plan_checklist_current": "55/170",
+      "plan_criterion_delta": 0,
+      "core": "12/16",
+      "ui": "21/40",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7",
+      "weighted": "HESAPLANAMADI",
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0
+    },
+    "gates": "CL01/02 Codex separate; CL03/04 signed, Rev50 archive, CL05 patched native, real protected WorkItem/RESEARCH/result/QA/PG/W8/IV remain HOLD. No main/CI/PROD/real grants.",
+    "rollback": "Normal scoped revert both development branches; no history rewrite.",
+    "next": "Close approved CL02 evidence and CL05 native artifact; actual WorkItem/result/QA physical links remain priority."
   }
 }
