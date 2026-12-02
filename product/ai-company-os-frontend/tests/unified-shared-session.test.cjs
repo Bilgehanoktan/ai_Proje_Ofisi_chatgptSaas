@@ -11,7 +11,7 @@ const proxy=()=>GET(new Request('http://localhost/api/demo/shared-snapshot'));
 const choose=v=>fs.writeFileSync(selector,String(v));
 const wire=[];
 function response(text){return new Response(text,{headers:{'Content-Type':'text/event-stream'}});}
-function fixture(request=async()=>response(wire[4])){let hidden=false;const changes=[],timers=[];const s=createSharedReplaySession({request,onChange:x=>changes.push(x),isHidden:()=>hidden,schedule:(cb,ms)=>{const t={cb,ms,cancelled:false};timers.push(t);return ()=>{t.cancelled=true;};}});return {s,changes,timers,hide:()=>{hidden=true;},fire:ms=>{const t=timers.find(x=>x.ms===ms&&!x.cancelled);assert.ok(t);t.cb();}};}
+function fixture(request=async()=>response(wire[4])){let hidden=false;const changes=[],timers=[];const s=createSharedReplaySession({request,onChange:x=>changes.push(x),isHidden:()=>hidden,schedule:(cb,ms)=>{const t={cb,ms,cancelled:false};timers.push(t);return ()=>{t.cancelled=true;};}});return {s,changes,timers,hide:()=>{hidden=true;},fire:ms=>{const t=timers.find(x=>(ms===SHARED_READ_TIMEOUT_MS?x.ms<=ms:x.ms===ms)&&!x.cancelled);assert.ok(t);t.cb();}};}
 before(async()=>{for(let i=1;i<=4;i++){choose(i);const r=await proxy();assert.equal(r.status,200);wire[i]=await r.text();}});
 for(const i of [1,2,3,4])test('HTTP route and shared session prefix '+i,async()=>{choose(i);const {s}=fixture(proxy);await s.read();const state=s.snapshot();assert.equal(state.phase,'historical');assert.equal(state.data.snapshot_seq,i);assert.equal(state.data.prefix.timeline.length,i);assert.equal(state.data.prefix.geometry_join,'HOLD');assert.equal(state.data.world_id,null);assert.equal(state.data.project_id,null);assert.equal(state.data.prefix.dispatch_allowed,false);const a=reviewStudioEvidence(plan,{kind:'role',id:'research'},state.data),b=reviewStudioEvidence(plan,{kind:'task',id:'research'},state.data);assert.equal(a.reason,'PLAN_REVISION_MISMATCH');assert.equal(a.observation.digest,state.data.digest);assert.deepEqual(a.observation,b.observation);assert.equal(a.assignment,null);assert.equal(b.joinAllowed,false);s.reset();assert.equal(s.snapshot().data,null);});
 test('actual backend rejects invalid fixture and proxy rejects resume',async()=>{choose(9);assert.equal((await proxy()).status,503);const {s}=fixture(proxy);await s.read();assert.equal(s.snapshot().phase,'hold');choose(1);const r=await GET(new Request('http://localhost/api/demo/shared-snapshot',{headers:{'Last-Event-ID':'1'}}));assert.equal(r.status,503);assert.equal(r.headers.get('cache-control'),'no-store');});
@@ -58,3 +58,26 @@ for(const [name,fixtureBody] of [['lifecycle',()=>require(path.join(root,'featur
   assert.equal((await read()).status,503);
  });
 }
+
+// Generation ownership and elapsed transport deadline (CL-06).
+test('loading publication that hides the document denies transport',async()=>{
+ let hidden=false,calls=0;
+ const s=createSharedReplaySession({request:async()=>{calls++;return response(wire[4]);},isHidden:()=>hidden,onChange:x=>{if(x.phase==='loading')hidden=true;}});
+ await s.read();assert.equal(calls,0);assert.deepEqual(s.snapshot(),{phase:'hold',data:null});
+});
+test('loading publication consumes part of the absolute read deadline',async t=>{
+ let now=0,delay;t.mock.method(performance,'now',()=>now);
+ const s=createSharedReplaySession({request:async()=>{throw Error('fixture');},isHidden:()=>false,onChange:x=>{if(x.phase==='loading')now=1500;},schedule:(_,ms)=>{delay=ms;return ()=>{};}});
+ await s.read();assert.equal(delay,SHARED_READ_TIMEOUT_MS-1500);assert.equal(s.snapshot().phase,'hold');
+});
+test('abort listener replacement owns its new generation and timeout',async()=>{
+ let s,latest,calls=0;const timers=[];
+ s=createSharedReplaySession({isHidden:()=>false,onChange:()=>{},schedule:(cb,ms)=>{const timer={cb,ms,cancelled:false};timers.push(timer);return ()=>{timer.cancelled=true;};},request:signal=>{
+  calls++;if(calls===1)signal.addEventListener('abort',()=>{latest=s.read();},{once:true});
+  return new Promise(()=>{});
+ }});
+ const old=s.read();s.reset();await old;
+ try{assert.equal(s.snapshot().phase,'loading');assert.equal(timers.length,2);assert.equal(timers[0].cancelled,true);assert.equal(timers[1].cancelled,false);}
+ finally{s.cancel();}
+ await latest;
+});
