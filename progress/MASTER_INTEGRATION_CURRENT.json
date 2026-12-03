@@ -23394,5 +23394,51 @@
       "acceptance_delta_pp": 0
     },
     "rollback": "ordinary scoped revert of governance record; no product source or checkpoint modified"
+  },
+  "h01_rev61_cl05_archive_and_pg_environment_20261203": {
+    "revision": 61,
+    "date": "2026-12-03",
+    "classification": "H01_REPORTED_LOCAL_ARTIFACT_AND_INFRASTRUCTURE_EVIDENCE_NOT_PRODUCT_ACCEPTANCE",
+    "parent": "a57dde21b18dfca27fd3b88eaad7e1ed7bf7bd51",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "cl05": {
+      "archive": "E:\\AIOS-CL05\\expat-2.11.0.tar.xz",
+      "bytes": 559812,
+      "sha256": "61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa",
+      "status": "PASS_REPORTED matches publisher pin; physical bytes not received in chat",
+      "patches": "Rev56 four exact patches retained; physical replay NOT_RUN",
+      "native": "MXE build image not in reported 11-image inventory; exact toolchain/dependencies still HOLD",
+      "cmake": "4.3.1-msvc1 existing VS BuildTools located",
+      "artifact": "NOT_RUN",
+      "lock": "HOLD"
+    },
+    "cl06": {
+      "docker": "29.7.2 PASS_REPORTED after startup",
+      "image": "sha256:0dd3149a06e4579a0d70d8fef9945636cd514005e7237deb27f9b67886f8dc4f",
+      "image_match": "PASS_REPORTED matches Nov30",
+      "old_containers": "11 stopped; no old volume reuse",
+      "postgres": "actual server query NOT_RUN",
+      "python313": "3.13.17; psycopg inventory empty",
+      "python314": "3.14.3; psycopg 3.3.4, psycopg-binary 3.3.4, psycopg2-binary 2.9.11 reported installed; approval/actual binaries not verified",
+      "driver_gate": "HOLD independent version/direct/transitive lock review per docs/0215/PG_RUNBOOK.md",
+      "tests": "0/13 executed; prior discovery retained",
+      "next": "Exact authenticated candidate checkout; reviewed isolated driver; fresh loopback disposable databases only; original runner"
+    },
+    "disk": {
+      "C_GiB": 8.28,
+      "E_GiB": 30.2,
+      "classification": "reported free space, not build capacity approval"
+    },
+    "gates": "CL02 remains HOLD; no system settings changes, CI, main, PROD, real grants or independent acceptance; no product mutation",
+    "metrics": {
+      "source": "581/594 unchanged",
+      "plan": "55/170 unchanged",
+      "weighted": "HESAPLANAMADI",
+      "product_source_delta": 0,
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0
+    },
+    "rollback": "ordinary scoped revert; preserve archives, checkpoints, Docker inventory and product refs"
   }
 }
