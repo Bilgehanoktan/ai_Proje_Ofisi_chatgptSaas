@@ -23327,5 +23327,72 @@
     },
     "tests": "NOT_RUN; preflight only",
     "rollback": "Scoped ordinary revert of three governance files; preserve prior checkpoints, locks and product refs."
+  },
+  "h01_rev60_cl05_cl06_parallel_source_preflight_20261203": {
+    "revision": 60,
+    "date": "2026-12-03",
+    "classification": "EXACT_SELECTED_SOURCE_AND_DISCOVERY_ONLY_NOT_PG_ACCEPTANCE",
+    "parent": "6db2a12187c3971d942b41d3b47b53e7a8251721",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "codex": "107d11ff050d88a9c1d09f6bf83037b82ff385d0",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "authority": "Rev59 existing scope; no new permissions",
+    "cl05": {
+      "state": "BLOCKED_RELEASE_ARCHIVE_ACQUISITION_AND_NATIVE_ENVIRONMENT",
+      "attempt": "Actual isolated curl exact pinned publisher release URL failed exit 6 DNS github.com; container download unavailable; no artifact acquired",
+      "expected_archive_sha256": "61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa",
+      "retained": "Rev56 four patches and existing native build pins unchanged",
+      "build": "NOT_RUN",
+      "lock_transfer": "HOLD"
+    },
+    "cl06": {
+      "state": "EXACT_SELECTED_PG_SOURCE_AND_DISCOVERY_READY_ACTUAL_PG_NOT_RUN",
+      "archive_base": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+      "archive_sha256": "e007f31231aa727358006adcad747889780e597e1dd1f1ebe4cdb12406ee00ae",
+      "candidate_manifest": "117b88ef661eabf30b3f731a1f28a7ff5d0911c6",
+      "canonical_manifest": "f735d2f7cb75b9b4000c4d8d31214896dbec91b6",
+      "source": "37/37 exact byte/SHA256 against current manifest; 34 unchanged historical pins, 3 exact already integrated updates; both current manifests equal on selected 37",
+      "recovered": [
+        "app/core/agent_runtime/scheduler_review.py",
+        "app/core/event_store/plan_history_review.py",
+        "app/core/transaction/review.py"
+      ],
+      "ddl_runner": "7/7 exact Git blobs; original check_ddl() PASS 5/5; original runner and verifier unchanged",
+      "runner_blob": "7cde2a62eee46ce4e682451f82a1c6b3245cf94a",
+      "verify_blob": "dd414ebd0b65d8e9c3eec47fdeed03a00e5879e8",
+      "python": "3.13.5 -S -B; sanitized environment; no install",
+      "stdout": [
+        "DDL+runner exact Git blob 7/7 PASS",
+        "ORIGINAL_DDL_GATE=PASS",
+        "{'test_pg_transition_mapping_0194': 5, 'test_pg_lifecycle_mapping_0196': 5, 'test_pg_snapshot_0200': 3}",
+        "CRYPTO_IMPORTED=False; DB_NOT_CONNECTED; TEST_METHODS_NOT_EXECUTED"
+      ],
+      "discovery": "13/13 original methods imported and collected; no cryptography imported at discovery; actual runtime dependency/approved driver/PG still to verify",
+      "actual_pg": "0/13 executed, NOT_RUN; no server or psycopg in current environment; no full current checkout",
+      "local_archive": "AIOS_REV60_PG_SOURCE_PREFLIGHT.zip",
+      "archive_sha256_delivery": "33a0fce4c1cb32fc074fbf9009bd7aa5d041d1f6532246d8063a229712cba440",
+      "report_sha256": "2575f7d03f89b090ab303d355000b8c2dc98761fa2f5df0c1c1cb7e11e04632f",
+      "archive_scope": "47 files; scoped source/evidence package delivered in chat; not full repo, not uploaded to GitHub; do not use partial checkout for original acceptance runner",
+      "existing_pc": "2026-11-30 reported PG16.15 Docker SQL/rollback infrastructure evidence retained, current availability/version/driver not reverified",
+      "next": "Use current full authenticated checkout + existing approved isolated loopback disposable DBs and reviewed psycopg; original runner --manifest-blob 117b88ef661eabf30b3f731a1f28a7ff5d0911c6; no system settings or new VM; strict protected COMMIT and RLS/real authority remain HOLD"
+    },
+    "parallel_pr": {
+      "PR53": "router + test exact blobs already canonical; no duplicate",
+      "PR55": "test exact canonical; newer resolver 0c6829a006f28f283e39d7aca62a8de1c3683949 in both current refs has strict type checks beyond old PR55 1a448e4658ffd8dcf3884fef150dab8d77b766ca; preserve current, no merge",
+      "PR54": "existing Rev55-R1 signed consumer HOLD retained",
+      "UI": "PR49 visibility test exact canonical, existing Rev51-53 projection newer; no old overwrite; build/browser NOT_RUN"
+    },
+    "gates": "CL02 disk HOLD; CL03/04 signed HOLD; CL05 lock HOLD; actual protected PG, W8, IV HOLD. No new system setting, CI, main, PROD, grants or spend.",
+    "metrics": {
+      "source": "581/594 unchanged",
+      "plan": "55/170 unchanged",
+      "weighted": "HESAPLANAMADI",
+      "acceptance": "Core 12/16; UI 21/40; W8 3/8; MVP 0/11; IV 0/7",
+      "product_source_delta": 0,
+      "ordinal_delta": 0,
+      "acceptance_delta_pp": 0
+    },
+    "rollback": "ordinary scoped revert of governance record; no product source or checkpoint modified"
   }
 }
