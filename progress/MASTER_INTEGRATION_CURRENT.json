@@ -23440,5 +23440,43 @@
       "ordinal_delta": 0
     },
     "rollback": "ordinary scoped revert; preserve archives, checkpoints, Docker inventory and product refs"
+  },
+  "h01_rev62_cl05_physical_preimage_and_pg_version_20261203": {
+    "revision": 62,
+    "date": "2026-12-03",
+    "classification": "H01_REPORTED_PHYSICAL_SOURCE_PREIMAGE_AND_IMAGE_VERSION_NOT_BUILD_OR_TEST_ACCEPTANCE",
+    "parent": "d673909da9e73c8eee888cf2a3dfd3f9f7cbd480",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "cl05": {
+      "source_root": "E:\\AIOS-CL05\\source-20261203-224609\\expat-2.11.0",
+      "preimage": "3/3 PASS_REPORTED",
+      "sha256": {
+        "lib/xmlparse.c": "9fb20afd85f627248e637f150f5f1031bdaaed2ec3b96fd1c99d56a02fda74d9",
+        "lib/random_dev_urandom.c": "4d2a204c94285b0c459397619acfca5a8f5d690fbd8f419ac45879074e6afebd",
+        "tests/basic_tests.c": "2497fc66434dd9c6824689ec7dfdbd51ff3d819b24fc498cf837b668d86e4ab0"
+      },
+      "next": "Replay existing four pinned patches in fresh copy with exact SHA256 pre/post guards; source-only, no native build before approved environment/dependencies.",
+      "physical_patch": "NOT_RUN",
+      "native": "HOLD",
+      "lock": "HOLD"
+    },
+    "cl06": {
+      "image": "sha256:0dd3149a06e4579a0d70d8fef9945636cd514005e7237deb27f9b67886f8dc4f",
+      "version": "PostgreSQL 16.15 (Debian 16.15-1.pgdg12+2) PASS_REPORTED via postgres --version only; no actual DB connection",
+      "driver": "Python 3.14 psycopg/psycopg-binary 3.3.4 metadata; Windows runtime dependency tzdata, binary extra matching 3.3.4. Python 3.13 base missing; four existing historical W8 venvs enumerated, not executed/modified. Publisher latest 3.3.9; no automatic upgrade or independent dependency disposition. Binary bundled dependencies still HOLD.",
+      "next": "Read-only existing distribution RECORD/native dependency inventory, exact full candidate source, independently reviewed driver and isolated DB then original 0215 runner",
+      "tests": "0/13 NOT_RUN; duplicate user output counted once"
+    },
+    "gates": "CL02 HOLD unchanged; CL03/04/07 HOLD; no product source mutation, system settings, CI, main or PROD",
+    "metrics": {
+      "source": "581/594 unchanged",
+      "plan": "55/170 unchanged",
+      "weighted": "HESAPLANAMADI",
+      "product_source_delta": 0,
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0
+    },
+    "rollback": "ordinary scoped revert; preserve physical original archive, source directory and checkpoints"
   }
 }
