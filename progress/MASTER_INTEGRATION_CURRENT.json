@@ -22990,7 +22990,40 @@
       "acceptance_delta_pp": 0,
       "ordinal_delta": 0
     },
-    "next": "Resolve exact upstream test prerequisites on pinned extracted release, apply all three existing patch files (10 total source hunks); run native tests on approved pinned MXE toolchain and produce patched actual artifact/complete provenance/SRI/license, then reviewed lock and affected build. Do not install, transfer or approve while missing. Continue CL02 separately.",
-    "rollback": "Normal revert of governance candidate commit; previous two patches and all product sources remain unchanged."
+    "next": "Apply existing four patch files (10 source hunks and 2 test hunks) against exact extracted release only after approved pinned MXE/toolchain preflight. Run all five upstream methods and affected original native regression; produce actual artifact/complete provenance/SRI/license; then reviewed lock and affected build. CL02 stays separate.",
+    "rollback": "Normal revert of governance candidate commit; previous two patches and all product sources remain unchanged.",
+    "regression_patch": {
+      "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/build/patches/expat-4-default-attribute-regression.patch",
+      "git_blob": "c88ba764468d52ad1a8a4f167a1ab84fd473d299",
+      "bytes": 6301,
+      "sha256": "c467b1a0e64d0fd57a7ce3695314082cf025b121d78a80c2b5430db9bbd3412c",
+      "release_test_blob": "7d5083409199250fd2d33df622833c58b92374d9",
+      "release_test_sha256": "2497fc66434dd9c6824689ec7dfdbd51ff3d819b24fc498cf837b668d86e4ab0",
+      "backport_post_sha256": "947678efec8a0fca19da0224031db52824836f80980a137a6956a618c08e7699",
+      "merged_test_blob": "fea17ca2d39fd18dbeb951ae4147ccd4144ea116",
+      "exact_hunks": [
+        {
+          "oldLine": 3345,
+          "newLine": 3345,
+          "ac": 6,
+          "bc": 140
+        },
+        {
+          "oldLine": 7713,
+          "newLine": 7847,
+          "ac": 6,
+          "bc": 11
+        }
+      ],
+      "original_methods": [
+        "test_implied_attribute_specified",
+        "test_implied_attribute_unspecified",
+        "test_implied_attribute_duplicate",
+        "test_implied_attribute_with_value_default",
+        "test_many_implied_attributes_many_tags"
+      ],
+      "validation": "2/2 unique exact hunks; exact merged upstream test postimage independently replayed; five original methods registered; NOT_RUN",
+      "note": "Existing upstream tests, not invented tests; preserve native build/compile/test HOLD."
+    }
   }
 }
