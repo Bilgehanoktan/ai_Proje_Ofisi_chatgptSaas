@@ -22876,5 +22876,121 @@
     "gates": "CL01/02 Codex separate, CL03/04 signed, CL05 native, Scheduler signed 6 and affected signed history, Rev50 archive, real WorkItem/RESEARCH/result/QA/PG/W8/IV HOLD. No main/CI/PROD/real grants.",
     "next": "Exact approved CL02 environment: apply rebased candidate only in isolated checkout; run original signed 6 and affected consumers; then controlled transfer A/B and Rev50/Scheduler if tests and ownership pass. CL05 separate actual patched native artifact required. Prioritize existing closure rather than duplicating D0 fixes.",
     "rollback": "Ordinary scoped revert of candidate evidence/catalog/patch commit; no product rollback needed."
+  },
+  "h01_rev56_cl05_expat_default_attribute_backport_20261203": {
+    "date": "2026-12-03",
+    "classification": "CL05_NEW_UPSTREAM_SECURITY_BACKPORT_STATIC_SOURCE_ONLY_NO_BUILD",
+    "parent": "d73f214607b723a98ce481edaaeb431e23d8f049",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "codex": "107d11ff050d88a9c1d09f6bf83037b82ff385d0 unchanged; CL01/02 not duplicated",
+    "owner": "ChatGPT central CL05 source/lock technical review under Rev45 B; existing native build owner Codex",
+    "architecture": {
+      "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+      "sections": [
+        "21114-21145",
+        "51866-51887",
+        "53091-53112"
+      ],
+      "normative_change": false
+    },
+    "advisory": {
+      "id": "CVE-2026-141595",
+      "published": "2026-12-02",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-141595",
+      "upstream_pr": "https://github.com/libexpat/libexpat/pull/1535",
+      "merge_commit": "d6febd894fd9e1df62af203d16bd478f7e7e50b4",
+      "merge_parent": "b448ca1b345352e0103bfcc952eed7b51af37f2f",
+      "upstream_post_blob": "8b84707d4741867a3f1833e0b13e54d1c77b22d1",
+      "affected": "Expat <=2.11.0; sharp-libvips v1.3.5 release declares 2.11.0; actual native reachability pending"
+    },
+    "patch": {
+      "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/build/patches/expat-3-default-attribute-index.patch",
+      "sha256": "f2bb2e042dea27bca4abe1c7422a483ffc9d1ca89a505d41ee95f5c41e630e08",
+      "bytes": 3728,
+      "original_blob": "c252bce84734a82c501980f55cee223bcb7538e5",
+      "original_sha256": "9fb20afd85f627248e637f150f5f1031bdaaed2ec3b96fd1c99d56a02fda74d9",
+      "prior_patch_blob": "523e71f73151dced57b6da8371c50e5476caca10",
+      "prior_source_sha256": "1ca9e68a4ecc9d8fbe7775c6f6dd4ff0bf038e8933c8577160b15d1a07cc82f4",
+      "post_source_sha256": "870ef47b3c217909454a675105482385190ac172a86976674894183c9eb92282",
+      "exact_hunks": [
+        {
+          "oldLine": 383,
+          "newLine": 383,
+          "ac": 6,
+          "bc": 11
+        },
+        {
+          "oldLine": 4508,
+          "newLine": 4513,
+          "ac": 9,
+          "bc": 10
+        },
+        {
+          "oldLine": 8244,
+          "newLine": 8250,
+          "ac": 12,
+          "bc": 21
+        },
+        {
+          "oldLine": 8276,
+          "newLine": 8291,
+          "ac": 6,
+          "bc": 8
+        },
+        {
+          "oldLine": 8591,
+          "newLine": 8608,
+          "ac": 6,
+          "bc": 7
+        },
+        {
+          "oldLine": 8633,
+          "newLine": 8651,
+          "ac": 6,
+          "bc": 7
+        },
+        {
+          "oldLine": 8732,
+          "newLine": 8751,
+          "ac": 16,
+          "bc": 27
+        }
+      ],
+      "upstream_first_parent_replay": "PASS exact upstream merged source bytes",
+      "backport_replay": "PASS 7/7 unique exact hunks without fuzz; source text only",
+      "upstream_test_blob": "fea17ca2d39fd18dbeb951ae4147ccd4144ea116",
+      "upstream_test_preimage": "7d5083409199250fd2d33df622833c58b92374d9",
+      "upstream_test_context": "STATIC_APPLIES_ONLY_NOT_RUN",
+      "git_blob": "51f795e8ccbdfd64d67afb3bca7d5f42570d0dfd"
+    },
+    "gates": {
+      "physical_tar": "NOT_RUN",
+      "upstream_tests": "NOT_RUN",
+      "native_build": "NOT_RUN",
+      "npm_install": "NOT_RUN",
+      "CL05": "HOLD",
+      "CL03": "HOLD",
+      "CL04": "HOLD",
+      "CL06": "HOLD",
+      "CL07": "HOLD"
+    },
+    "metrics": {
+      "source_previous": "581/594",
+      "source_current": "581/594",
+      "remaining": 13,
+      "canonical_source_delta": 0,
+      "plan": "55/170",
+      "core": "12/16",
+      "ui": "21/40",
+      "mvp": "0/11",
+      "w8": "3/8",
+      "iv": "0/7",
+      "weighted": "HESAPLANAMADI",
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0
+    },
+    "next": "Resolve exact upstream test prerequisites on pinned extracted release, apply all three existing patch files (10 total source hunks); run native tests on approved pinned MXE toolchain and produce patched actual artifact/complete provenance/SRI/license, then reviewed lock and affected build. Do not install, transfer or approve while missing. Continue CL02 separately.",
+    "rollback": "Normal revert of governance candidate commit; previous two patches and all product sources remain unchanged."
   }
 }
