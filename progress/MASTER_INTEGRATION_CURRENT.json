@@ -23271,5 +23271,61 @@
       "architecture_change": false
     },
     "rollback": "Normal revert of this governance-only record; original checkpoints, historical locks and product refs unchanged; no main/CI/PROD/real authority or independent approval."
+  },
+  "h01_rev59_cl05_cl06_parallel_priority_20261203": {
+    "revision": 59,
+    "date": "2026-12-03",
+    "classification": "H01_OPERATIONAL_REPRIORITIZATION_AND_LIVE_SOURCE_PREFLIGHT_ONLY",
+    "parent": "cd25580e362fbc601044b6375ea1ef29c769778e",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "codex": "107d11ff050d88a9c1d09f6bf83037b82ff385d0",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "user_direction": "No pagefile relocation, new VM or system settings changes; preserve Rev58 and prioritize CL05/06 independently of CL02 disk HOLD.",
+    "authority": "Existing Rev45 B / CEO-0174/0179=B; no extension",
+    "retained": [
+      "h01_rev56_cl05_expat_default_attribute_backport_20261203",
+      "h01_rev57_execution_first_closure_plan_20261203",
+      "h01_rev58_cl02_local_recovery_disk_handover_20261203"
+    ],
+    "tasks": {
+      "CL01": "Retain scoped PASS; no blanket closure",
+      "CL02": "HOLD_DISK_CAPACITY; no new environment/system changes",
+      "CL03": "HOLD signed A10",
+      "CL04": "HOLD signed B2",
+      "CL05": "P0 ACTIVE_PREPARATION; actual native artifact/lock HOLD",
+      "CL06": "P0 ACTIVE_DEV_PREPARATION; actual authority/PG/COMMIT HOLD; independent runtime/UI preparation continues",
+      "CL07": "HOLD"
+    },
+    "preflight": {
+      "canonical_manifest": "f735d2f7cb75b9b4000c4d8d31214896dbec91b6",
+      "candidate_manifest": "117b88ef661eabf30b3f731a1f28a7ff5d0911c6",
+      "live_manifest_records": "586/594; 581 exact matched, 8 missing, 5 changed; metadata comparison, not full physical archive",
+      "cl05_patch_tree": "fe1db03529eb309f9a16c2109c7d8ac3b79260de",
+      "cl05_patch_blobs": [
+        "523e71f73151dced57b6da8371c50e5476caca10",
+        "1775ca4060d5bc688af8543b235b9766f0c1f5fb",
+        "51f795e8ccbdfd64d67afb3bca7d5f42570d0dfd",
+        "c88ba764468d52ad1a8a4f167a1ab84fd473d299"
+      ],
+      "local_environment": "No postgres/psql binaries or psycopg/psycopg2; review-inputs.zip contains Rust crates and Windows wheels, no Expat/Sharp/PG release archive. No install/build performed.",
+      "open_pr": "PR56 live matches candidate; PR54 historical; no product path write; uncommitted work not visible."
+    },
+    "next": [
+      "CL05: existing four patches, approved exact native build toolchain and release bytes; original upstream/native regression; physical artifact/provenance/SRI/license then affected frontend verification and C1 transfer.",
+      "CL06: existing PostgreSQL session, admission/lifecycle/transition mapping, run/event write/snapshot and WorkItem readback; approved isolated PG environment and original tests, no real authority. Independent Runtime/DAG/Office preparation without duplicate candidates.",
+      "CL02: resume retained Rev58 checkpoint only when suitable capacity/approved environment available."
+    ],
+    "metrics": {
+      "source": "581/594 unchanged",
+      "plan": "55/170 unchanged",
+      "weighted": "HESAPLANAMADI",
+      "acceptance": "Core 12/16; UI 21/40; W8 3/8; MVP 0/11; IV 0/7",
+      "product_source_delta": 0,
+      "ordinal_delta": 0,
+      "acceptance_delta_pp": 0
+    },
+    "tests": "NOT_RUN; preflight only",
+    "rollback": "Scoped ordinary revert of three governance files; preserve prior checkpoints, locks and product refs."
   }
 }

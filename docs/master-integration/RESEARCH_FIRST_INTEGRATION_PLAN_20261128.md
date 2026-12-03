@@ -1,6 +1,21 @@
 # AI COMPANY OS — Detaylı ana entegrasyon ve geliştirme planı | 28.11.2026
 Durum: H01'in planı kaydetme talebiyle sürümlenen uygulama planı. Yeni normatif mimari, yürütme izni, kabul, atama veya CI izni değildir. 21 alan, 63 alt modül, 24 teknik alan, 3 WorkType, 8 faz, özgün 8 hat, A–G ve MI-01–MI-10 korunur. Aşağıdaki 40 başlık ve T01–T12 yalnız plan içi takip etiketleridir; kanonik görev/kapı ID'lerini değiştirmez. Mevcut CEO/ADR/security kuralları üstündür.
  
+## 0A. Rev59 — aktif çalışma sırası | 03.12.2026
+
+H01'in yeni çalışma önceliği, aşağıdaki Rev57 tablosunun yürütme sırasını yalnız ilgili kapsamda günceller. [Çalışma standardı §0.12](WORKING_STANDARD.md) ve merkezi Rev59 kaydı uygulanır. Rev58 checkpoint/kanıt ve Rev56 dört yama aynen korunur.
+
+| Öncelik | Görev | Uygulanabilir sonraki işlem |
+|---|---|---|
+| P0 paralel | CL-05 / T01,T12 | Mevcut dört exact yama; onaylı toolchain ile fiziksel artifact, özgün upstream/native test, SRI/provenance/license, etkilenen frontend doğrulaması; ardından C1 kontrollü transfer |
+| P0 paralel | CL-06 / T02–T05 | Mevcut Project/WorkItem/WorkType ve PostgreSQL/T1 fiziksel DEV hazırlığı, exact şema ve test ortamı; gerçek yetki/COMMIT HOLD |
+| P1 paralel | CL-06 / T06–T11 | Mevcut Orchestrator/DAG/Runtime/Model/Skill/Memory ve CEO/Office bağlantıları; yalnız bağımsız izinli kapsam |
+| HOLD | CL-02, CL-03/04 | Disk kapasitesi; mevcut checkpoint korunur; bağımlı A10/B2 aktarımı ve signed tüketici kapıları HOLD |
+| Kanıt korunur | CL-01 | Mevcut PASS kanıtları kendi kapsamıyla saklanır; blanket PASS yok |
+| HOLD | CL-07 | Tam resmî C07 → gerçek Chromium C08 → bağımsız C05 ve mevcut MVP/IV/H01 kapıları |
+
+Sanal bellek taşıma, yeni VM, sistem ayarı değişikliği veya disk temizliği yok. CL-02 uygun ortam oluştuğunda mevcut checkpoint'ten sürdürülür. Bağımsız CL-05/06 işleri CL-02'yi beklemez. Ürün kaynak/kabul kazanımı yalnız somut yeni kanıtla kaydedilir. Rev57'nin 40 bölüm, T01–T12 ve 170 kriteri değişmez.
+
 ## 0. Rev57 — yürütme ve kapanış önceliği | 03.12.2026
 
 **Aktif uygulama sırası:** H01'in çalışan bütünleşik ürüne odaklanma yönü uyarınca aşağıdaki sıra, özgün §39–40 ve T01–T12'yi güncel CL-01–07 kapanış kuyruğuyla ilişkilendirir. 40 özgün bölüm, 12 teslimat etiketi, 170 plan kriteri, normatif mimari ve mevcut yetkiler değişmez. [Çalışma standardı §0.11](WORKING_STANDARD.md) ve [tek merkezi kayıt](../../progress/MASTER_INTEGRATION_CURRENT.json) geçerlidir. Rev45 B DEV teknik ön inceleme / nihai bağımsız kabul ayrımı korunur.
