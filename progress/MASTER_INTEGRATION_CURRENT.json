@@ -23025,5 +23025,166 @@
       "validation": "2/2 unique exact hunks; exact merged upstream test postimage independently replayed; five original methods registered; NOT_RUN",
       "note": "Existing upstream tests, not invented tests; preserve native build/compile/test HOLD."
     }
+  },
+  "h01_rev57_execution_first_closure_plan_20261203": {
+    "revision": 57,
+    "date": "2026-12-03",
+    "classification": "H01_EXECUTION_FIRST_EXISTING_PLAN_REPRIORITIZATION_ONLY_NO_PRODUCT_OR_ACCEPTANCE_CHANGE",
+    "user_direction": "Önceliğimiz artık yeni kod miktarını artırmak değil, mevcut kodları gerçekten birlikte çalıştırmak olmalı. Özellikle kalan 13 kaynak farkı, korumalı PostgreSQL işlemleri ve gerçek ajan görev zinciri kapanmadan MVP hedefimiz gerçekleşmiş olmayacak. ilerle bu şekilde planı düzenle",
+    "parent": "910ca4af40d029b3b52785bdd61dc737f216dcbc",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "codex": "107d11ff050d88a9c1d09f6bf83037b82ff385d0",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "authority": "Existing CEO-0174/0179=B, WORKING_STANDARD §0.5/0.8/0.10 and Rev45 B; no new actual execution/authority/CI/main/PROD/independent acceptance permission",
+    "operational_reference": "h01_rev45_b_development_preflight_final_independent_acceptance_20261201",
+    "retained_records": [
+      "h01_rev50_cl06_retained_archive_candidate_20261202",
+      "h01_rev55_r1_cl06_existing_scheduler_candidate_rebase_20261202",
+      "h01_rev56_cl05_expat_default_attribute_backport_20261203"
+    ],
+    "mode": "INTEGRATED_EXECUTION_FIRST_EXISTING_ENGINE_CLOSURE",
+    "source_scope": {
+      "canonical_manifest": "f735d2f7cb75b9b4000c4d8d31214896dbec91b6",
+      "candidate_manifest": "117b88ef661eabf30b3f731a1f28a7ff5d0911c6",
+      "canonical_entries": 586,
+      "candidate_entries": 594,
+      "exact_same": 581,
+      "missing": 8,
+      "changed": 5,
+      "remaining": 13,
+      "groups": [
+        {
+          "id": "CL-03",
+          "count": 10,
+          "paths": [
+            "ai-company-os-backend/app/core/iam_session.py",
+            "ai-company-os-backend/app/core/transaction/core_org_session_review.py",
+            "ai-company-os-backend/app/core/transaction/identity_fence_review.py",
+            "ai-company-os-backend/app/core/transaction/intent_authority.py",
+            "ai-company-os-backend/app/core/transaction/org_membership_review.py",
+            "ai-company-os-backend/tests/test_authority_wrapper_0213.py",
+            "ai-company-os-backend/tests/test_core_org_session_sqlite_d5g7.py",
+            "ai-company-os-backend/tests/test_iam_authority_d5g2.py",
+            "ai-company-os-backend/tests/test_iam_identity_d5g4.py",
+            "ai-company-os-backend/tests/test_iam_org_d5g5.py"
+          ]
+        },
+        {
+          "id": "CL-04",
+          "count": 2,
+          "paths": [
+            "ai-company-os-backend/app/engines/model_gateway/sample_adapter.py",
+            "ai-company-os-backend/tests/test_recovered_sample_consumer.py"
+          ]
+        },
+        {
+          "id": "CL-05",
+          "count": 1,
+          "paths": [
+            "ai-company-os-frontend/package-lock.json"
+          ]
+        }
+      ],
+      "validation": "Live pinned manifest records compared and exact remaining path set matches Rev45 B A/B/C; full archive and physical runtime NOT_RUN"
+    },
+    "architecture": {
+      "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+      "sections": [
+        "21114-21118",
+        "21201-21232",
+        "21319-21330",
+        "51114-51127",
+        "51322-51335",
+        "52077-52095",
+        "52298-52315"
+      ],
+      "normative_change": false,
+      "scope": "Relevant actual master ranges reread; existing full master pin preserved; no complete fresh master/addenda audit or product mutation in this plan-only round"
+    },
+    "plan": {
+      "path": "docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
+      "standard": "docs/master-integration/WORKING_STANDARD.md",
+      "sections": 40,
+      "delivery_labels": "T01–T12 unchanged",
+      "checklist": "55/170 unchanged; not weighted development or acceptance",
+      "steps": [
+        {
+          "sequence": 1,
+          "existing": "CL-01/02; CL-05 in parallel; T01/T12 (§3,27,28)",
+          "owner": "Codex exact local build/toolchain; ChatGPT technical dependency/native review",
+          "state": "ACTIVE_WITH_BLOCKERS",
+          "action": "Reuse existing acquisition and review evidence. Resolve exact Windows Sandbox Perl loader dependency and remaining mandatory technical rows; create reviewed immutable successor lock, build OpenSSL 4.0.4/cryptography 50.0.2 and verify runtime/ABI/hash/RECORD. In parallel close Rev56 four-patch Expat native artifact path on approved pinned build inputs, then verify actual SRI/license/notice/affected frontend checks.",
+          "exit": "CL-02 verified patched wheel and CL-05 verified patched native/lock evidence; separate lanes, neither blocks unrelated backend preparation."
+        },
+        {
+          "sequence": 2,
+          "existing": "CL-03/04/05; T01 (§3,27,28)",
+          "owner": "ChatGPT central writer; Codex original signed/native checks",
+          "state": "STAGED_HOLD",
+          "action": "Transfer A=10 and B=2 atomically per group once approved CL-02 and required original/affected signed tests pass; C=1 once CL-05 artifact and affected build/typecheck/regression pass; preserve prior pins. Close already prepared Rev50 retained archive and Rev55-R1 scheduler signed consumer gates with exact existing patches, not new variants.",
+          "exit": "All 13 current source differences reconciled; exact manifests and full archive/readback; no unreviewed overwrite. Record actual new denominator if justified, not artificial 100%."
+        },
+        {
+          "sequence": 3,
+          "existing": "CL-06; T02–T05 (§4–12,29 E01–E10)",
+          "owner": "MI02/03/04 + ChatGPT existing integration; Codex approved isolated PostgreSQL/loopback tests; authorized authority owners/H01",
+          "state": "HOLD_REAL_AUTHORITY; DEV_PREPARATION_PARALLEL",
+          "action": "Confirm existing A1 Project/WorkItem/WorkType physical authority and publication scope; use approved isolated PostgreSQL with existing T1 Coordinator and exact schema; prove protected HUMAN request COMMIT and fresh same-ID authorized GET across restart, atomic write set, non-owner RLS, concurrency/CAS, idempotency, revoke/expiry, rollback/UNKNOWN and restore fencing. Synthetic DEV rehearsals are not real authority or acceptance.",
+          "exit": "Actual protected same-ID persisted request/readback under existing authorization and E01–E10 evidence; no AGENT dispatch from HUMAN request; unresolved real authority/PG gates remain HOLD."
+        },
+        {
+          "sequence": 4,
+          "existing": "CL-06; T06–T08 (§13–20)",
+          "owner": "MI02/03/04/07/08/09; ChatGPT integration; Codex approved runtime execution checks",
+          "state": "HOLD_REAL_EXECUTION; DEV_PREPARATION_PARALLEL",
+          "action": "Connect existing Orchestrator/DAG/Scheduler to the same persisted WorkItem, approved plan and separate AGENT admission/lease/fence/budget. Exercise existing Runtime, Model Gateway, Skill/Tool and Memory in approved isolated DEV, then separately authorized actual model/tool chain. No fake provider success, grant, running state or unapproved spend.",
+          "exit": "Same WorkItem/Task/AgentRun provenance, DAG order, admission and terminal output, allowed model/tool/context, budget and failure/recovery evidence; actual execution only when respective real gates pass."
+        },
+        {
+          "sequence": 5,
+          "existing": "CL-06; T09–T11 (§19–25)",
+          "owner": "MI02/05/06/08/10; ChatGPT integration; Codex approved runtime/browser checks; QA/IV/H01 separate",
+          "state": "HOLD_FULL_CHAIN; DEV_PREPARATION_PARALLEL",
+          "action": "Persist result/Evidence/Memory/Event Store/Outbox via existing protected paths; bind QA verdict and separate IV/H01 decision to same WorkItem and exact result. CEO/Office uses real authorized projection/readback of persisted states; prove restart, freshness and negative cases without synthetic live claims.",
+          "exit": "Same-ID durable outcome and trace, QA verdict, separate independent decision/H01 where required; truthful CEO/Office projection; no release on FAIL/HOLD."
+        },
+        {
+          "sequence": 6,
+          "existing": "CL-07; T12 (§29–30,35–37)",
+          "owner": "MI01/W8, independent MI10/Security/IV and H01",
+          "state": "HOLD_FINAL_ACCEPTANCE",
+          "action": "Use exact integrated checkout, existing source owner and mandatory security/dependency/license preflight; full official C07, actual Chromium C08, independent C05, existing E01–E10/MVP11/IV checks and authorized H01 decision. Do not merge main or deploy.",
+          "exit": "Existing acceptance criteria actually evidenced and approved; release/main/PROD separately authorized."
+        }
+      ],
+      "parallel": "1A/1B independent; A/B/C transfer when own exact gates pass; PG/authority/runtime source and approved isolated preparation parallel; full actual execution and final acceptance keep real dependencies."
+    },
+    "rules": [
+      "No new feature, alternate engine, duplicate candidate, noncritical D0 patch or routine rerun ahead of current closure; necessary fixes and mandatory validations only.",
+      "Reuse exact prior evidence; do not duplicate Codex. Every turn select next actionable critical barrier, complete eligible work and record owner/exit/rollback; if blocked move to genuinely independent critical work.",
+      "Real operation and DEV synthetic evidence remain separate; no approval inferred from plan update."
+    ],
+    "metrics": {
+      "source_previous": "581/594",
+      "source_current": "581/594",
+      "remaining": 13,
+      "canonical_source_delta": 0,
+      "plan_previous": "55/170",
+      "plan_current": "55/170",
+      "plan_criterion_delta": 0,
+      "core": "12/16",
+      "ui": "21/40",
+      "mvp": "0/11",
+      "w8": "3/8",
+      "iv": "0/7",
+      "weighted": "HESAPLANAMADI",
+      "integration": "HESAPLANAMADI",
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0
+    },
+    "tests": "NOT_RUN plan-only",
+    "next": "Codex CL01/02 resolve existing loader and mandatory technical evidence; ChatGPT CL05 approved physical native artifact readiness and exact source transfer preparation, plus independent existing protected PG/WorkItem contract closure; no routine D0 candidate work.",
+    "rollback": "Ordinary scoped revert of three governance files, preserving all previous history and product branches."
   }
 }

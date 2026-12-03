@@ -1,6 +1,24 @@
 # AI COMPANY OS — Detaylı ana entegrasyon ve geliştirme planı | 28.11.2026
 Durum: H01'in planı kaydetme talebiyle sürümlenen uygulama planı. Yeni normatif mimari, yürütme izni, kabul, atama veya CI izni değildir. 21 alan, 63 alt modül, 24 teknik alan, 3 WorkType, 8 faz, özgün 8 hat, A–G ve MI-01–MI-10 korunur. Aşağıdaki 40 başlık ve T01–T12 yalnız plan içi takip etiketleridir; kanonik görev/kapı ID'lerini değiştirmez. Mevcut CEO/ADR/security kuralları üstündür.
  
+## 0. Rev57 — yürütme ve kapanış önceliği | 03.12.2026
+
+**Aktif uygulama sırası:** H01'in çalışan bütünleşik ürüne odaklanma yönü uyarınca aşağıdaki sıra, özgün §39–40 ve T01–T12'yi güncel CL-01–07 kapanış kuyruğuyla ilişkilendirir. 40 özgün bölüm, 12 teslimat etiketi, 170 plan kriteri, normatif mimari ve mevcut yetkiler değişmez. [Çalışma standardı §0.11](WORKING_STANDARD.md) ve [tek merkezi kayıt](../../progress/MASTER_INTEGRATION_CURRENT.json) geçerlidir. Rev45 B DEV teknik ön inceleme / nihai bağımsız kabul ayrımı korunur.
+
+| Sıra | Mevcut görev/plan bağı | Somut çıkış | Sorumlu |
+|---|---|---|---|
+| 1A | CL-01/02 · T01/T12 | Approved immutable DEV lock; patched OpenSSL/Cryptography gerçek wheel, ABI/runtime/RECORD ve zorunlu signed test ortamı | Codex + merkezi teknik inceleme |
+| 1B (paralel) | CL-05 · T01/T12 | Rev56 dört yama ile fiziksel native artifact, provenance/SRI/license ve etkilenen frontend doğrulaması | ChatGPT kaynak/lock, Codex build |
+| 2 | CL-03/04/05 · T01 | A10+B2+C1 exact aktarım, kalan fark 0; Rev50/Rev55-R1 signed kapanışları kendi ayrı kanıtıyla; tek manifest/full archive/readback | Merkezi yazıcı + Codex |
+| 3 | CL-06 · T02–T05 · E01–E10 | Yetkili HUMAN RESEARCH isteği, korumalı PostgreSQL COMMIT, restart sonrası aynı-ID yetkili geri okuma, negatif IAM/RLS/rollback/idempotency | MI02/03/04 + Codex + mevcut authority sahipleri |
+| 4 | CL-06 · T06–T08 | Aynı WorkItem ve plan → DAG/Scheduler → ayrı AGENT admission → Runtime/Model/Skill/Tool/Memory; izinli yürütme ve izlenebilir çıktı | Mevcut MI sahipleri + Codex |
+| 5 | CL-06 · T09–T11 | Kalıcı sonuç/Evidence/Event/QA, ayrı IV/H01, CEO/Office gerçek kapsamlı projection | MI02/05/06/08/10; QA/IV/H01 ayrı |
+| 6 | CL-07 · T12 | Tam C07 → gerçek Chromium C08 → bağımsız C05; mevcut MVP11/IV ve H01 kabulü | MI01, bağımsız MI10, H01 |
+
+**Uygulama ilkeleri:** 1A/1B bağımsız yürür; uygun A/B/C grubu kendi gerçek kapısı geçince bekletilmeden exact aktarılır. CL-06'nın bağımsız mevcut PG/authority/Runtime bağlantı hazırlığı paralel devam eder; tam bütünleşik kabul ve gerçek işlem yalnız kendi önkoşullarıyla. Rev50 ve Rev55-R1 yeni adayla değiştirilmez. Gerçek HUMAN kimliği/Project/WorkType yayını, protected COMMIT, F0/W-A, RLS, fencing, bütçe, grant, provider ve bağımsız Security/IV kapıları kaldırılmaz. DEV sentetik uçtan uca koşum gerçek kabul değildir. Yeni özellik ve kritik olmayan yama ertelenir; mevcut akışı çalıştırmak için gereken kod ve zorunlu doğrulama yapılır. Kalan 13 dosyanın kapanması MVP kabulü değildir.
+
+**Rev57 başlangıç pinleri:** canonical `c5e904d568a03b592575645158b3f452731a0b1a`, candidate `4c4589c18f9c2386b03296ce398f4027574a06c3`, Codex `107d11ff050d88a9c1d09f6bf83037b82ff385d0`, governance parent `910ca4af40d029b3b52785bdd61dc737f216dcbc`. Manifest: 581/594 exact eş, 8 eksik + 5 farklı; A10/B2/C1. Ana plan 55/170 (%32,35), Core12/16, UI21/40, MVP0/11, W8 3/8, IV0/7. Bu uygulama yönü değişikliği kriter kapatmaz. Yeni turda canlı HEAD/kanıt kullanılır. §40'taki eski doğrudan product-dev yazmama ifadesi, daha sonraki H01 merkezi yazıcı §0.5/0.8 ve Rev45 B sınırlarında kontrollü exact transferi yasaklamaz; main ve diğer yasaklar aynen geçerlidir.
+
 ## 1. Başlangıç ve kaynak otoritesi
 - [ ] Her tur canlı HEAD, sahiplik, etkilenen tam Design Master ve ekleri, AGENTS, katalog, ADR/CEO, manifest, CURRENT/NEXT_STEP ve kanıtları denetle.
 - Başlangıç gözlemi: product-dev `9acf778bc71568cdb20ea4298ce86ac539afe07d` (576 dosya/575 manifest); tek aday `integration/h01-r6-research-unified-20261127@4245b569797a2742579e4619a0e546d25281c0ca` (593 dosya/592 manifest, blob `4e0bd2dfc2265e191b1a5f008f3e541174b81c12`); raporlama `b6983047430cecde80a02c6384a22fe80301ad93`.
