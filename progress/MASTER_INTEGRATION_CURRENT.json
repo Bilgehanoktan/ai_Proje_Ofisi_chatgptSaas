@@ -23573,5 +23573,89 @@
       "ordinal_delta": 0
     },
     "rollback": "ordinary scoped revert; preserve original and exact patched source directories, installed packages and old Docker data"
+  },
+  "h01_rev65_rev64_report_readback_20261204": {
+    "revision": 65,
+    "date": "2026-12-04",
+    "classification": "H01_SUPPLIED_RAW_WINDOWS_PREPARATION_REPORT_REVIEWED_SOURCE_AND_ACQUISITION_ONLY",
+    "parent": "273082e4bd041e70da6fef8de4d5811b2bf36faf",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "codex": "107d11ff050d88a9c1d09f6bf83037b82ff385d0",
+    "authority": "Rev45 B / Rev59 unchanged; H01 requests review and save only",
+    "raw_report": {
+      "path": "docs/master-integration/REV65-CL05-CL06-LOCAL-PREPARATION-20261204/REV64_REPORT.json",
+      "bytes": 9842,
+      "sha256": "5448e927a6e7c839413ae8fd8e8d41adfd72e4ad9508d7f1aad5406e6ab40626",
+      "git_blob": "9c3a29c30ff409f63212412541204879553d5dcd",
+      "source": "H01 uploaded REV64_REPORT.json; raw Windows CRLF preserved",
+      "runner_sha256": "4673791b63a1e18c1f4c29179cbe8da8a9c50d252ce415aed32367a7bfad382d",
+      "runner_bytes": 11449,
+      "review_limit": "Read report and exact delivered Python helper; report is H01-reported local evidence, not independent verification of physical checkout, wheels or native binaries. Raw input blob matches locally calculated Git blob."
+    },
+    "cl05": {
+      "status": "PASS_SOURCE_TREE_ONLY",
+      "verified_files": 188,
+      "postimages": 3,
+      "retained_patches": "4/4, hunks 12/12, postimages 3/3 Rev64 retained; no double count",
+      "toolchain": "6/6 reported Authenticode Valid; CMake/CTest 4.3.1-msvc1; cl 19.52.37029.0; link/lib/dumpbin 14.52.37029.0; hashes in raw report",
+      "native_build": "NOT_RUN",
+      "mxe": "HOLD_NO_APPROVED_PINNED_IMAGE",
+      "technical_disposition": "source tree complete at exact archive+postimage pins; toolchain inventory only, remaining MSVC SDK/build-input checks before standalone DEV regression; not Sharp/MXE qualification",
+      "next": "Reuse current 188-file exact tree, verify toolchain and build prerequisites, then bounded standalone Expat original upstream MSVC x64 build/ctest; separately pin approved MXE image, dependencies and artifact/lock/ABI/license chain.",
+      "lock_transfer": "HOLD"
+    },
+    "cl06": {
+      "status": "PASS_SOURCE_ONLY",
+      "checkout": "E:\\AIOS-REV64\\run-20261204-002644-420665\\repo",
+      "candidate_manifest": "117b88ef661eabf30b3f731a1f28a7ff5d0911c6",
+      "verified_files": 594,
+      "original_runner": "7cde2a62eee46ce4e682451f82a1c6b3245cf94a",
+      "verifier": "dd414ebd0b65d8e9c3eec47fdeed03a00e5879e8",
+      "runner_preflight": "source_verified=true; ddl_verified=true; HOLD EXPLICIT_EXECUTION_ACK_REQUIRED expected in preflight-only mode; no suites run",
+      "driver": {
+        "status": "PASS_ACQUISITION_RECORD_ONLY",
+        "wheels": 3,
+        "total_bytes": 3474527,
+        "record_verified": 735,
+        "record_counts": [
+          89,
+          14,
+          632
+        ],
+        "files": [
+          "psycopg-3.3.9-py3-none-any.whl",
+          "psycopg_binary-3.3.9-cp313-cp313-win_amd64.whl",
+          "tzdata-2026.6-py2.py3-none-any.whl"
+        ],
+        "native_files": 5,
+        "embedded_openssl_string": "OpenSSL 3.6.5 29 Sep 2026 (static string only, not runtime or security PASS)",
+        "review": "HOLD_REVIEW_REQUIRED; exact wheel hashes and license file hashes in raw report; verify provenance, complete native dependency/advisory/license disposition, exact libpq/libssl versions and runtime ABI before any install. No cp314 transplant.",
+        "install": "NOT_RUN"
+      },
+      "actual_pg": "0/13 NOT_RUN",
+      "rls": "NOT_RUN",
+      "next": "Use existing exact full checkout and acquired wheels, complete mandatory technical review and approved immutable DEV lock, then original 0215 runner on new disposable loopback DBs with explicit ACK; real protected COMMIT and IV remain HOLD."
+    },
+    "gates": "CL02 HOLD; CL03/04 12 signed transfers HOLD; CL05 native/lock HOLD; CL07 HOLD; no CI/main/PROD/real grants/secret/customer data or system setting changes",
+    "metrics": {
+      "source_previous": "581/594",
+      "source_current": "581/594",
+      "source_delta": 0,
+      "plan_previous": "55/170",
+      "plan_current": "55/170",
+      "weighted": "HESAPLANAMADI",
+      "core": "12/16",
+      "ui": "21/40",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7",
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0,
+      "product_source_delta": 0
+    },
+    "architecture_catalog": "No normative architecture, catalog, API/DB/event or product manifest change.",
+    "rollback": "ordinary scoped revert of evidence commit only; retain all earlier records, exact local checkout, acquired review wheels, CL02 checkpoint and old Docker data."
   }
 }
