@@ -23478,5 +23478,41 @@
       "ordinal_delta": 0
     },
     "rollback": "ordinary scoped revert; preserve physical original archive, source directory and checkpoints"
+  },
+  "h01_rev63_cl05_local_postimage_hold_exact_replay_20261203": {
+    "revision": 63,
+    "date": "2026-12-03",
+    "classification": "H01_REPORTED_LOCAL_POSTIMAGE_FAILURE_AND_INDEPENDENT_STATIC_REPLAY_NOT_BUILD_ACCEPTANCE",
+    "parent": "c2348fb4e06fae3ac7df8f5dedbc98f0b1030042",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "cl05": {
+      "reported": "4/4 patch SHA256 and git apply exit success; postimage tests/basic_tests.c HOLD. Actual local hash not printed; other final hashes not established. Preserve failed directory.",
+      "independent_replay": "Three upstream release files fetched at bbdb35e85b68284cb20ad8876c56e9b80175babb; original SHA256 3/3 and patches 4/4 match stored pins. Exact unique byte-context replay 12/12 at declared new-line positions; final expected hashes 3/3 matched. SHA256 implementation checked against abc known vector.",
+      "hunk_counts": [
+        2,
+        1,
+        7,
+        2
+      ],
+      "diagnostic": "Actual local mismatch cause unknown; check raw SHA256, original equality and CRLF normalization without modifying files. Reuse already downloaded patch bytes; fresh copy and exact byte-context replay with pre/post pins, no weakening expected hashes.",
+      "build": "HOLD; native toolchain gate unchanged",
+      "lock": "HOLD"
+    },
+    "cl06": {
+      "reported": "Four historical Python 3.13 venvs contained no detected psycopg/tzdata dist-info; fixed C:\\Python314\\Lib\\site-packages scan yielded no files despite prior metadata detection. Actual distribution location unknown.",
+      "next": "Use importlib.metadata locate_file and verify installed RECORD hashes; inventory native DLL/PYD and tzdata without importing driver. Driver provenance and independent direct/transitive lock disposition remain HOLD.",
+      "tests": "0/13 NOT_RUN"
+    },
+    "gates": "CL02 checkpoint untouched HOLD; CL03/04/07 HOLD; no product code, CI, main or PROD",
+    "metrics": {
+      "source": "581/594 unchanged",
+      "plan": "55/170 unchanged",
+      "weighted": "HESAPLANAMADI",
+      "product_source_delta": 0,
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0
+    },
+    "rollback": "ordinary scoped revert of record; preserve failed and original source directories and checkpoints"
   }
 }
