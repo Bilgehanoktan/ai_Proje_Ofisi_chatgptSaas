@@ -23514,5 +23514,64 @@
       "ordinal_delta": 0
     },
     "rollback": "ordinary scoped revert of record; preserve failed and original source directories and checkpoints"
+  },
+  "h01_rev64_cl05_exact_physical_replay_and_parallel_preparation_20261203": {
+    "revision": 64,
+    "date": "2026-12-03",
+    "classification": "H01_REPORTED_EXACT_PHYSICAL_PATCH_CLOSURE_AND_SCOPED_PREPARATION_NOT_NATIVE_OR_PG_ACCEPTANCE",
+    "parent": "1f57a4dfafbe967b9962eae708926ef519e79c69",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "authority": "Rev45 B and Rev59 unchanged; mandatory technical security/license/provenance preflight required; final independent separate",
+    "input": {
+      "bytes": 19442,
+      "sha256": "c4fa2a6cb8cadd9b0d2cde94f3ee8103623a6be1ac15cc775479bfa25c60bb7e",
+      "type": "H01 supplied terminal transcript; actual source/DLL bytes not received"
+    },
+    "cl05": {
+      "previous_failure": "CRLF conversion confirmed for all 3 files: normalized SHA256 matches prior pinned LF postimage; raw CRLF hashes match independent Rev63 calculations",
+      "source_root": "E:\\AIOS-CL05\\exact-run-20261203-225944",
+      "physical_patch": "4/4 PASS_REPORTED",
+      "hunks": "12/12 PASS_REPORTED",
+      "postimage": "3/3 PASS_REPORTED",
+      "sha256": {
+        "lib/xmlparse.c": "870ef47b3c217909454a675105482385190ac172a86976674894183c9eb92282",
+        "lib/random_dev_urandom.c": "09c5165725280b1e286527701a16406e493855406f41e957b201c5c906564500",
+        "tests/basic_tests.c": "947678efec8a0fca19da0224031db52824836f80980a137a6956a618c08e7699"
+      },
+      "native": "HOLD full MXE environment; upstream MSVC standalone diagnostic preparation only; CMake options and original runtests registration reviewed from release; no native build performed",
+      "lock": "HOLD"
+    },
+    "cl06": {
+      "installed": "CPython 3.14.3 user-site psycopg 3.3.4 + binary 3.3.4 + tzdata 2025.3",
+      "records": "91+19+633=743 hashed entries checked, zero mismatch reported, 111 unhashed entries (84+4+23) not independently verified",
+      "native_sha256": {
+        "libcrypto": "c249d510d3f87c7ff712ef611f5e6616790408152d49e30d6130b18802e479b4",
+        "libpq": "10a6bb14df30eab022449588fe96cce7e3c44ad82f7169301509eebc12320436",
+        "libssl": "a799927a70d9c812d86aa2f2f7e3a6e5788cd4575d4ada5dfda84b38f3c46abb",
+        "_psycopg": "d55f409af0bdc1b304251ad5140c0a4e1231ed69d0c4bc3d90334ba7f5d45764",
+        "pq": "b7560fb8d8665b355dcf9b6ca85f9c02d0683ca7bb01042d32ac15886143cc7b"
+      },
+      "technical": "bundled libcrypto/libssl/libpq version, vulnerability disposition, provenance/license still HOLD; no cp314 to cp313 transplant",
+      "candidate": "CP313 win_amd64 psycopg and psycopg-binary 3.3.9 (PyPI Nov12; no attestation), tzdata 2026.6 (Oct28); acquisition/review only, not approved",
+      "tests": "0/13 physical execution NOT_RUN"
+    },
+    "local_delivery": {
+      "file": "AIOS_REV64_parallel.py",
+      "sha256": "4673791b63a1e18c1f4c29179cbe8da8a9c50d252ce415aed32367a7bfad382d",
+      "classification": "chat delivery only; parallel Windows source/toolchain/wheel preparation, no install/build/DB execution",
+      "checks": "Python syntax PASS; wheel RECORD helper initial nested vendored metadata failure corrected; attached setuptools wheel 347 hashed entries PASS, unrelated helper test only; Windows NOT_RUN",
+      "next": "Run once on existing Windows Python3.13; collect REV64_REPORT.json, then resolve native/driver technical disposition; exact existing 0215 runner only."
+    },
+    "gates": "CL02 HOLD no checkpoint mutation; CL03/04/07 HOLD; no system settings/CI/main/PROD; product source unchanged",
+    "metrics": {
+      "source": "581/594 unchanged",
+      "plan": "55/170 unchanged",
+      "weighted": "HESAPLANAMADI",
+      "product_source_delta": 0,
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0
+    },
+    "rollback": "ordinary scoped revert; preserve original and exact patched source directories, installed packages and old Docker data"
   }
 }
