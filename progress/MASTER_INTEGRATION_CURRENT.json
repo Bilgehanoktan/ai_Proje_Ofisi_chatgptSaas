@@ -24162,6 +24162,115 @@
       },
       "next": "Codex supplies only sanitized CL05 local MXE inventory with OCI digest/config/platform/source provenance and dependency/license gaps; compare against retained pins, resolve missing prebuild gates. Do not repeat Expat MSVC test or start installation/download/build without applicable approval.",
       "rollback": "Ordinary revert of this evidence-only central JSON change; earlier Rev69 transcript and historical entries retained."
+    },
+    "mxe_publisher_candidate_20261204": {
+      "classification": "CL05_PUBLISHER_BUILD_METADATA_VERIFIED_CANDIDATE_ONLY_RAW_OCI_HOLD",
+      "date": "2026-12-04",
+      "authority": "H01 explicit candidate review/central record only; no latest/pull/build/install, no independent acceptance",
+      "parent": "7e0a6faba3276e0c0afb477ea0e4e3acfff19ca2",
+      "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+      "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+      "source_owner": "ChatGPT central dependency review; Codex local read-only inventory; prior Rev57/59/69 scope",
+      "local_inventory": {
+        "classification": "H01-reported Codex inventory; no physical rehash here",
+        "docker_engine": "29.7.2 linux/x86_64 reported working",
+        "mxe": "No matching image among 11 local images; no matching archive in scanned directories; not proof of universal absence",
+        "archives": [
+          {
+            "name": "sharp-win32-x64-0.35.6.tgz",
+            "bytes": 8673686,
+            "sha256": "06ef6ca2a5f796e0ee177765089e65c26eb5cbbe244e1843620c82846ce7bb37"
+          },
+          {
+            "name": "sharp-win32-x64-0.35.5.tgz",
+            "bytes": 8575353,
+            "sha256": "16a804181ddd258ca6fe7079b2faa0c0356654c9db3d93ab0a80ec5e5161c3d4"
+          },
+          {
+            "name": "sharp-libvips-win32-x64-1.3.5.tgz",
+            "bytes": 8445833,
+            "sha256": "2075a0d74eab0b2d7ac9aa3f9e32135e97e16012b0e3319962e4a9c0275ce539"
+          },
+          {
+            "name": "glib-2.91.0.tar.xz",
+            "bytes": 5935904,
+            "sha256": "f1bd54b70a58aabd408adf9bb48c5e9e2dfa7894c4c5be26ba508f088a704dcf"
+          },
+          {
+            "name": "gvdb-93b9891-source.tar",
+            "bytes": 143360,
+            "sha256": "747c6c28525c403fc685e88b8fcf6ddead75e46721b0c9152b8ab5f495765358"
+          }
+        ],
+        "reuse": "No redownload; inventory does not prove six patches in bundled Sharp binaries; GVDB two reported identical copies."
+      },
+      "publisher": {
+        "repo": "libvips/build-win64-mxe",
+        "tag": "sha-cfb2c80",
+        "package_url": "https://github.com/libvips/build-win64-mxe/pkgs/container/build-win64-mxe/1510740861?tag=sha-cfb2c80",
+        "run_id": 42072378461,
+        "job_id": 127403478941,
+        "job_url": "https://github.com/libvips/build-win64-mxe/actions/runs/42072378461/job/127403478941",
+        "run_conclusion": "success",
+        "source_commit": "cfb2c800d051e6821694032e9036b9543dc4a447",
+        "source_checkout": "PASS publisher log rev-parse",
+        "build_platform": "linux/amd64",
+        "published_digest": "sha256:bbb2b0346962df0c7d258a13c10370e062eb83b5ebe9e657597a2a53a0b73ad1",
+        "config_digest": "sha256:79ce2eaf8e9f8655c7fc97754898c4eec0932ec9572f735a543542e0e2ab5f2e",
+        "base_image": "docker.io/library/buildpack-deps:trixie",
+        "base_digest": "sha256:059b2051d977584f515d03f39881bbf3c53cad9a0d1938c69d1b108ccddda48b",
+        "log_timestamps_utc": {
+          "base": "2026-11-05T17:13:01.4842977Z",
+          "platform": "2026-11-05T19:55:21.9613176Z",
+          "config": "2026-11-05T19:55:21.9614816Z",
+          "digest": "2026-11-05T19:55:21.9615577Z"
+        },
+        "raw_registry_manifest": "BLOCKED: GHCR DNS resolution failed in local sandbox; web package/manifest endpoints unavailable; digest type (index vs single manifest), platform child descriptor and config bytes not independently validated",
+        "base_platform_descriptor": "NOT_VERIFIED; publisher resolved base reference only",
+        "mxe_internal_commit": "HOLD; recipe clones mutable llvm-mingw-20261105 branch from kleisauke/mxe; embedded checkout commit and packages not established",
+        "attestation": "Publisher log metadata is not independently verified signed attestation/SBOM"
+      },
+      "source_compare": {
+        "target_commit": "0b873b8e526fafc41840a4007c123213febf04ea",
+        "target_tree_prior_pin": "12409a0090a2ae5923ed35e6e0e08712e3fbe376",
+        "ahead": 4,
+        "behind": 0,
+        "changed_paths": 13,
+        "identical_blobs": {
+          "container/Dockerfile": "f43bec7e043a04136195f29e3ab4bafc7c00a765",
+          "container/base.Dockerfile": "107571ce7728cbada295360c8e336e0aff714842",
+          ".github/workflows/oci-publish.yml": "72e7878332fbc9f480052a34b06e67665ee3dd2b"
+        },
+        "vips_recipe": {
+          "base_blob": "cfb0098181e98a8bd36a4dcea87beee2196b2bdb",
+          "target_blob": "cd1ed61c49eb5303172649c86adb89c5ab723b85",
+          "base_version": "8.18.7",
+          "target_version": "8.18.8",
+          "target_release_sha256": "7871fc98498d90879d866b7de46cb52209dc859de7662dd6f596e7b0ff95014b"
+        },
+        "scope": "Base Dockerfile uses mutable trixie and apt packages and git clone branch; final Dockerfile defaults to latest; workflow used base.Dockerfile only; recipe changes include GLib and other overrides. No source-to-artifact proof."
+      },
+      "status": {
+        "cl05": "HOLD_NATIVE_ARTIFACT_AND_LOCK",
+        "cl02": "HOLD unchanged; guard digest and Memory checkpoint not verified; OpenSSL NMAKE U1073 latest evidence bca8f533c85cc4f141738ebdad7d76e9b46902d3",
+        "raw_oci": "BLOCKED",
+        "local_image": "HOLD",
+        "build": "NOT_RUN",
+        "tests": "NOT_RUN",
+        "approval": "NOT_GRANTED"
+      },
+      "next": "Codex read-only remote digest inspection (no pull/build): fetch raw manifest bytes by immutable digest, distinguish index/single manifest, select linux/amd64 descriptor if index, hash raw platform manifest and config, compare expected config, OS/arch/source labels, base descriptor and provenance. No latest. Preserve five local archives and prior Expat evidence; resolve embedded MXE commit, offline toolchain and transitive license/SBOM/advisory and six-patch provenance before any authorized pull/build. CL02 independent HOLD.",
+      "metrics": {
+        "source": "581/594 unchanged; 13 remaining (prior pinned record)",
+        "plan": "55/170 unchanged",
+        "weighted": "HESAPLANAMADI",
+        "product_source_delta": 0,
+        "acceptance_delta_pp": 0,
+        "ordinal_delta": 0,
+        "new_tests": 0
+      },
+      "scope": "Evidence-only extension to existing Rev69 central record; full master/archive not reaudited; no product, lock, manifest, CI, main, PROD or CL02 mutation.",
+      "rollback": "Ordinary scoped revert of this central evidence change; preserve Rev69 and previous source/evidence."
     }
   }
 }
