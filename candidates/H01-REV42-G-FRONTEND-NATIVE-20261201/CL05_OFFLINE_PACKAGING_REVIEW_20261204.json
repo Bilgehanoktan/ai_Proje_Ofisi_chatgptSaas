@@ -883,5 +883,184 @@
     },
     "next": "Obtain original cargo-c release lock bytes via existing approved route, check exact size/hash. Resolve bootstrap/host Cargo advisory reachability and distinct compatible pins, stage0 binaries and vendor/cache completeness; physical source/target graph and license review before offline build. Keep original locks and CL06 Rev70-73.",
     "rollback": "Ordinary scoped revert of review-only inventory and appended fields; preserve prior records and product refs."
+  },
+  "cl05_host_lock_remediation_and_cargo_c_secondary_inventory_20261204": {
+    "classification": "CL05_STATIC_LOCK_VERSION_COMPARATOR_AND_SECONDARY_CARGO_C_ACQUISITION_INVENTORY_NOT_APPROVED",
+    "date": "2026-12-04",
+    "parent": "ca880295c1a685860685cf0e771cbbb62b504547",
+    "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/CL05_HOST_LOCK_REMEDIATION_20261204.json",
+    "stats": {
+      "original_static_registry_identities": 1167,
+      "oe_uri_rows": 410,
+      "oe_distinct": 410,
+      "oe_valid_checksum_rows": 410,
+      "oe_invalid_or_missing_checksums": 0,
+      "oe_duplicate_uri": 0,
+      "oe_duplicate_checksum": 0,
+      "oe_additional_identities": 140,
+      "remediation_versions": 4,
+      "union_original_oe_and_remediation_identities": 1311,
+      "union_conflicting_identities": 0,
+      "union_invalid_pin_identities": 0,
+      "static_patches": 3,
+      "static_changed_records": 8,
+      "static_unchanged_records": 1287
+    },
+    "patches": [
+      {
+        "id": "rust-bootstrap",
+        "repository": "rust-lang/rust",
+        "source_path": "src/bootstrap/Cargo.lock",
+        "commit": "2d20b42b883dcfc014f3c2c56081eeb6091c2179",
+        "original_blob": "4d72f562a0bc6725aa0e6d1d894b19f85e633fa9",
+        "original_sha256": "db2e6910cc9c916d56398fee8e6ce04a06a04004101379fc702c625fb37938f0",
+        "review_patch": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/review/rust-bootstrap-Cargo.lock.cl05.version-only.patch",
+        "records": 121,
+        "changed_records": 2,
+        "unchanged_records": 119,
+        "hunks": 2,
+        "exact_replay": true,
+        "changes": [
+          {
+            "name": "bitflags",
+            "from": "2.6.0",
+            "to": "2.9.2",
+            "old_sha256": "b048fb63fd8b5923fc5aa7b340d8e156aec7ec02f0c78fa8a6ddc2613f6f71de",
+            "new_sha256": "6a65b545ab31d687cff52899d4890855fec459eb6afe0da6417b8a18da87aa29",
+            "index_blob": "2c105e706953b5d64835d2064063ebfcb894ab4a",
+            "msrv": "1.56.0",
+            "yanked": false
+          },
+          {
+            "name": "rustix",
+            "from": "1.1.4",
+            "to": "1.1.6",
+            "old_sha256": "b6fe4565b9518b83ef4f91bb47ce29620ca828bd32cb7e408f0062e9930ba190",
+            "new_sha256": "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa",
+            "index_blob": "57451ee990e1116c4065ae8e044c01b04432ed97",
+            "msrv": "1.65",
+            "yanked": false
+          }
+        ],
+        "status": "HOLD_REVIEW_ONLY_VERSION_COMPARATOR_NOT_RESOLVER_OUTPUT"
+      },
+      {
+        "id": "rust-root",
+        "repository": "rust-lang/rust",
+        "source_path": "Cargo.lock",
+        "commit": "2d20b42b883dcfc014f3c2c56081eeb6091c2179",
+        "original_blob": "feeba051664e2fb683fdc8914790a81261b3b5d7",
+        "original_sha256": "080fd4f801bd66eac0f2e1ec5de21ccd845ec75063922d35efe7a0203e46fcca",
+        "review_patch": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/review/rust-root-Cargo.lock.cl05.version-only.patch",
+        "records": 648,
+        "changed_records": 3,
+        "unchanged_records": 645,
+        "hunks": 3,
+        "exact_replay": true,
+        "changes": [
+          {
+            "name": "form_urlencoded",
+            "from": "1.2.2",
+            "to": "1.2.3",
+            "old_sha256": "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf",
+            "new_sha256": "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e",
+            "index_blob": "53e97cf6e7a1fd88ededfdd7f8cd09f5bd9bdb86",
+            "msrv": "1.51",
+            "yanked": false
+          },
+          {
+            "name": "rustix",
+            "from": "1.1.5",
+            "to": "1.1.6",
+            "old_sha256": "891efababe418670775f199f0d233d84843c227a0949a883ce15b37c78d6629d",
+            "new_sha256": "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa",
+            "index_blob": "57451ee990e1116c4065ae8e044c01b04432ed97",
+            "msrv": "1.65",
+            "yanked": false
+          },
+          {
+            "name": "url",
+            "from": "2.5.7",
+            "to": "2.5.9",
+            "old_sha256": "08bc136a29a3d1758e07a9cca267be308aeebf5cfd5a10f3f67ab2097683ef5b",
+            "new_sha256": "f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a",
+            "index_blob": "d14bf8ce09bee5f69a2c78c37524176a18526284",
+            "msrv": "1.63",
+            "yanked": false
+          }
+        ],
+        "status": "HOLD_REVIEW_ONLY_VERSION_COMPARATOR_NOT_RESOLVER_OUTPUT"
+      },
+      {
+        "id": "rust-cargo-tool",
+        "repository": "rust-lang/cargo",
+        "source_path": "Cargo.lock",
+        "commit": "3c747ea3ead23951c1b43a5edfcbdb449135ddeb",
+        "original_blob": "8af3a6d2fbbc40a8c7aa0d97045eebc29c9a6253",
+        "original_sha256": "f394b1d1e68c7f7cd11261b1623493c3da407a88f0f50519a403c339b750b5c7",
+        "review_patch": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/review/rust-cargo-tool-Cargo.lock.cl05.version-only.patch",
+        "records": 526,
+        "changed_records": 3,
+        "unchanged_records": 523,
+        "hunks": 3,
+        "exact_replay": true,
+        "changes": [
+          {
+            "name": "form_urlencoded",
+            "from": "1.2.2",
+            "to": "1.2.3",
+            "old_sha256": "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf",
+            "new_sha256": "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e",
+            "index_blob": "53e97cf6e7a1fd88ededfdd7f8cd09f5bd9bdb86",
+            "msrv": "1.51",
+            "yanked": false
+          },
+          {
+            "name": "rustix",
+            "from": "1.1.4",
+            "to": "1.1.6",
+            "old_sha256": "b6fe4565b9518b83ef4f91bb47ce29620ca828bd32cb7e408f0062e9930ba190",
+            "new_sha256": "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa",
+            "index_blob": "57451ee990e1116c4065ae8e044c01b04432ed97",
+            "msrv": "1.65",
+            "yanked": false
+          },
+          {
+            "name": "url",
+            "from": "2.5.8",
+            "to": "2.5.9",
+            "old_sha256": "ff67a8a4397373c3ef660812acab3268222035010ab8680ec4215f38ba3d0eed",
+            "new_sha256": "f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a",
+            "index_blob": "d14bf8ce09bee5f69a2c78c37524176a18526284",
+            "msrv": "1.63",
+            "yanked": false
+          }
+        ],
+        "status": "HOLD_REVIEW_ONLY_VERSION_COMPARATOR_NOT_RESOLVER_OUTPUT"
+      }
+    ],
+    "authority": "Existing Rev45 B/Rev59; ChatGPT central CL05 technical review, Codex native execution owner. No install/system change/execution/permission expansion.",
+    "gates": {
+      "cargo_resolver": "NOT_RUN",
+      "actual_feature_graph": "NOT_RUN",
+      "release_lock": "HOLD",
+      "physical_cache": "HOLD",
+      "security_license": "HOLD",
+      "native": "HOLD",
+      "product": "HOLD"
+    },
+    "metrics": {
+      "source_previous": "581/594",
+      "source_current": "581/594",
+      "plan_previous": "55/170",
+      "plan_current": "55/170",
+      "weighted": "HESAPLANAMADI",
+      "product_source_delta": 0,
+      "new_product_tests": 0,
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0
+    },
+    "next": "Acquire original Cargo-c lock under approved acquisition, reconcile secondary mismatches, obtain pinned source/vendor and stage0; offline resolver per workspace with precise package updates, inspect actual graph/diff including serde features. Approved build/original tests only after gates. No CL02 restart or CL06 change.",
+    "rollback": "Normal scoped revert; original locks, previous librsvg patch, Rev42-H and CL06 preserved."
   }
 }
