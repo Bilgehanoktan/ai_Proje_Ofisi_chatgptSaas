@@ -25555,5 +25555,49 @@
     },
     "next": "Physical acquisition and native evidence only to Codex; central license/advisory/lock review after exact bytes; CL05 parallel, CL02 HOLD. No install, DB, CI/main/PROD or real grant.",
     "rollback": "Normal scoped revert of appended record; previous sources and locks preserved."
+  },
+  "h01_cl06_exact_oci_acquisition_handoff_20261205": {
+    "date": "2026-12-05",
+    "parent": "38a7423271ae297b16db226558f691d408943669",
+    "classification": "LOCAL_ACQUISITION_HELPER_SYNTHETIC_CHECKS_ONLY_PHYSICAL_PG_BLOCKED",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "authority": "Existing Rev45 B and Rev59; public artifact acquisition only; Codex physical owner. No new install/build/DB/CI/main/PROD/authority permission.",
+    "ownership": "Live four refs, 39 open PR metadata, PR56 exact candidate. No matching branch from cl06/codex name search; uncommitted work not visible. Existing review directory only; no product paths touched.",
+    "helper": {
+      "path": "candidates/H01-REV71-CL06-OFFLINE-REVIEW-20261204/acquire_cl06_oci.py",
+      "blob": "053e6c9b636718ac740628fdfdf859c68d8073b0",
+      "sha256": "583e65c918627c81c0599e6e48953e6704736b26520bf1938449d02d4262c030",
+      "purpose": "Download immutable 16 OCI raw blobs (index/manifest/config/13 layers), size/hash check, no overwrite, HTTPS-only redirected request without bearer; reuse hash-matching files. Existing Rev71 verifier and Rev73 inventory unchanged.",
+      "local_checks": [
+        "exact bytes and reuse",
+        "wrong bytes and cleanup",
+        "size cap and cleanup",
+        "redirect credential stripping",
+        "HTTP redirect rejection"
+      ],
+      "result": "5/5 local synthetic checks; actual network and Windows NOT_RUN",
+      "limits": "Requires NTFS or filesystem supporting hard links, Python >=3.11, TLS/network and pinned Rev71 lock; registry token fetch needed even if cache complete. No native DLL/EDB acquisition implemented."
+    },
+    "physical": {
+      "local": "postgres/psql/pg_ctl/docker/podman/skopeo/crane and psycopg/psycopg2 absent; DNS fails auth.docker.io, registry-1.docker.io, pypi.org, files.pythonhosted.org; repository Actions artifact list 0",
+      "layers": "0/13",
+      "db": "0/2",
+      "tests": "0/13 NOT_RUN",
+      "reuse": "Rev65 reported verified 594-source checkout and 3 downloaded wheels; reuse the existing two pure wheels, no re-download; exact native -2 archive/sidecar and runtime review HOLD"
+    },
+    "metrics": {
+      "checklist": "4/10 unchanged",
+      "source": "581/594 unchanged",
+      "plan": "55/170 unchanged",
+      "weighted": "HESAPLANAMADI",
+      "product_source_delta": 0,
+      "new_product_tests": 0,
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0
+    },
+    "next": "Codex run acquisition on existing isolated local environment with existing Rev71 lock, verify with unchanged Rev71 and Rev73 tools, collect raw bytes and inventory plus Rev72 exact -2 libpq archive/publisher checksum, native/license/security evidence. Central mandatory technical review and immutable DEV successor lock before install/DB/runner. No rerun CL02, no CL05 change; actual protected same-ID request and real authority remain HOLD.",
+    "rollback": "Normal scoped revert of helper and appended central record; no product or historical lock change."
   }
 }
