@@ -719,5 +719,169 @@
     },
     "next": "Import raw three-archive gate output bound to corrected verifier or physical bytes; inspect pinned Rust std and cargo-c locks; approved offline Cargo/cache and complete source required for actual resolver and host/target graph. Native build HOLD.",
     "rollback": "Scoped revert; historical evidence and previous lock patch preserved."
+  },
+  "cl05_rust_host_target_lock_review_20261204": {
+    "classification": "CL05_RUST_HOST_TARGET_SEPARATE_LOCK_SOURCE_REVIEW_NOT_RELEASE_BYTES_OR_RESOLVER",
+    "date": "2026-12-04",
+    "parent": "09a34afe35c5a8cfb8a6829f6b61dde0a63a542e",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "authority": "WORKING_STANDARD 0.10-0.12; ChatGPT dependency review; native execution owner Codex; no execution or acquisition this turn",
+    "inventory": {
+      "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/CL05_RUST_HOST_TARGET_LOCK_INVENTORY_20261204.json",
+      "sha256": "e46e01cc0229598c1e7445473b1ef91c70dcd16ec3a4786c55343e92c947614e",
+      "stats": {
+        "lock_records": 1706,
+        "registry_occurrences": 1517,
+        "distinct_registry_identities": 1167,
+        "additional_vs_librsvg_original": 815,
+        "checksum_conflicts": 0,
+        "invalid_registry_rows": 0,
+        "duplicate_registry_identity_within_lock": 0
+      },
+      "sources": [
+        {
+          "id": "rust-root",
+          "repository": "rust-lang/rust",
+          "path": "Cargo.lock",
+          "commit": "2d20b42b883dcfc014f3c2c56081eeb6091c2179",
+          "blob": "feeba051664e2fb683fdc8914790a81261b3b5d7",
+          "sha256": "080fd4f801bd66eac0f2e1ec5de21ccd845ec75063922d35efe7a0203e46fcca",
+          "records": 648,
+          "registry": 517,
+          "local": 131
+        },
+        {
+          "id": "rust-std",
+          "repository": "rust-lang/rust",
+          "path": "library/Cargo.lock",
+          "commit": "2d20b42b883dcfc014f3c2c56081eeb6091c2179",
+          "blob": "bd63144008d6cc93567f6b9ef4ff5d9194d77978",
+          "sha256": "e3007071f73ee4fddcf817e4a19c1ecea766b590c9a5469980341aa79473914e",
+          "records": 50,
+          "registry": 31,
+          "local": 19
+        },
+        {
+          "id": "rust-bootstrap",
+          "repository": "rust-lang/rust",
+          "path": "src/bootstrap/Cargo.lock",
+          "commit": "2d20b42b883dcfc014f3c2c56081eeb6091c2179",
+          "blob": "4d72f562a0bc6725aa0e6d1d894b19f85e633fa9",
+          "sha256": "db2e6910cc9c916d56398fee8e6ce04a06a04004101379fc702c625fb37938f0",
+          "records": 121,
+          "registry": 118,
+          "local": 3
+        },
+        {
+          "id": "rust-cargo-tool",
+          "repository": "rust-lang/cargo",
+          "path": "Cargo.lock",
+          "commit": "3c747ea3ead23951c1b43a5edfcbdb449135ddeb",
+          "blob": "8af3a6d2fbbc40a8c7aa0d97045eebc29c9a6253",
+          "sha256": "f394b1d1e68c7f7cd11261b1623493c3da407a88f0f50519a403c339b750b5c7",
+          "records": 526,
+          "registry": 499,
+          "local": 27
+        },
+        {
+          "id": "librsvg-original",
+          "repository": "Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas",
+          "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/CL05_LIBRSVG_CARGO_INVENTORY_20261204.json",
+          "commit": "09a34afe35c5a8cfb8a6829f6b61dde0a63a542e",
+          "blob": "72794f31682115cf26ca0706560099f1bfb6b5ba",
+          "sha256": "15634d33faaae8cd0454ff3531f2907dc0ed94c2c4b3adea97011ffcdca5d5f6",
+          "upstream_lock_blob": "5de35fb53eebc6ce5b7e0299927cdad6fabc0be3",
+          "records": 361,
+          "registry": 352,
+          "local": 9
+        }
+      ]
+    },
+    "mxe": {
+      "commit": "ed10e008aa5926ab4aa9fb1226aee9e889f1aa1f",
+      "rust_recipe_blob": "7259145e0f848123d0c8762bf777d4898f9888f5",
+      "cargo_c_recipe_blob": "6011ad2012c4264dfdb02804d5d49eb78cdd819e",
+      "host": "x86_64-unknown-linux-gnu",
+      "target": "x86_64-pc-windows-gnullvm",
+      "findings": "Rust stage1 configure --enable-vendor --tools=cargo,rust-src; recipe explicitly enables network for x.py install. cargo-c is BUILD-only; PREPARE explicitly downloads release lock and runs network-enabled cargo fetch --locked --target host-tuple, followed by frozen build/install. A frozen build alone is not offline acquisition/preparation. Use approved pre-staged sources and reviewed offline recipe candidate, not as-is network preparation."
+    },
+    "stage0": {
+      "blob": "65357a133fe0930b2c7a876fc46fa63cbd572daf",
+      "date": "2026-09-29",
+      "compiler": "beta",
+      "compiler_commit": "e3feeb59cd1bdd011a2bfcc0747b55125d9b8527",
+      "manifest_hash": "748739f565e7977153cc87b1bf606072e31088a751ed351c1a076cfc4ebd04ed",
+      "linux_x64_xz": {
+        "rustc": "e562beb9a7ccda3e99c79b2f37149fe5dacdb1f3bb7bdb77ec94b1a947daf009",
+        "rust_std": "9095fa52e354f1441568af9e3a9839b16268f7ae7707fd4bc48b2a2bcd1d547f",
+        "cargo": "6ed534d029be58d7c0fcebaba581166fee81167de58806540d9d6ffb0f68836d"
+      },
+      "physical": "NOT_VERIFIED; actual selected archive format and installed stage0 need evidence"
+    },
+    "std": {
+      "workspace_blob": "788c990c163440c389f4891cc0b3fa521ba79ad4",
+      "std_manifest_blob": "2f21b78352abbef4f9bfdf77b342bbea69b38eaa",
+      "finding": "50 records/31 registry/19 local; no rustix, url, form_urlencoded, bitflags or chrono. Local workspace core/alloc 1.99.0 via [patch.crates-io], compiler_builtins local 0.1.160. Therefore prior rustix feature removal not a direct issue in this source std lock; actual build-std graph and release archive match NOT_RUN."
+    },
+    "host_risks": {
+      "advisory_db": "8dd68b7c17215d78c6e099d5b13e1443128276df",
+      "url": {
+        "id": "RUSTSEC-2026-0592",
+        "blob": "1e509a7c084d13aabbdc5e60349f9bf4e70d0a3d",
+        "patched": ">=2.5.9",
+        "locks": {
+          "rust-root": "2.5.7",
+          "rust-cargo-tool": "2.5.8",
+          "librsvg-original": "2.5.8"
+        },
+        "status": "AFFECTED_VERSION_RANGE; function/target reachability and remediation not established"
+      },
+      "rustix": {
+        "id": "RUSTSEC-2026-0486",
+        "blob": "771621348de211646db0157792e6d23637b28581",
+        "patched": ">=1.1.6",
+        "locks": {
+          "rust-root": "1.1.5",
+          "rust-bootstrap": "1.1.4",
+          "rust-cargo-tool": "1.1.4",
+          "librsvg-original": "1.1.5"
+        },
+        "status": "AFFECTED_VERSION_RANGE; Unix xattr API reachability pending; bootstrap bitflags 2.6.0 is below new ^2.9.2 requirement, so three-record patch cannot be blindly reused; root 2.10.0, Cargo tool 2.13.0"
+      },
+      "chrono": {
+        "id": "RUSTSEC-2026-0543",
+        "blob": "e8129671299e6dfbde59591b103d0764995c39fc",
+        "locks": {
+          "rust-root": "0.4.42",
+          "rust-bootstrap": "0.4.41",
+          "librsvg-original": "0.4.45"
+        },
+        "status": "MAINTENANCE_REVIEW, not proof of vulnerability; bootstrap chrono optional tracing; selected graph pending"
+      }
+    },
+    "cargo_c": {
+      "version": "0.10.26+cargo-0.100.0",
+      "tag_commit": "22591c05bff0f705ef93530e743f2546236544cf",
+      "asset_id": 630463078,
+      "bytes": 104788,
+      "sha256": "d3cb865d40625de197b71fa591f1f24c0593b5a24b46b7c126eae7fecf7be315",
+      "status": "METADATA_ONLY; actual asset inaccessible; not substituted with Cargo 0.102 lock"
+    },
+    "status": "HOLD_NATIVE_ARTIFACT_AND_LOCK",
+    "validation": "Static parsing, exact blob IDs, SHA256 of returned UTF-8 content, checksum format, union conflict/duplicate inventory; no actual Cargo resolution, physical archive or product tests",
+    "metrics": {
+      "source_previous": "581/594",
+      "source_current": "581/594",
+      "plan_previous": "55/170",
+      "plan_current": "55/170",
+      "weighted": "HESAPLANAMADI",
+      "product_source_delta": 0,
+      "new_product_tests": 0,
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0
+    },
+    "next": "Obtain original cargo-c release lock bytes via existing approved route, check exact size/hash. Resolve bootstrap/host Cargo advisory reachability and distinct compatible pins, stage0 binaries and vendor/cache completeness; physical source/target graph and license review before offline build. Keep original locks and CL06 Rev70-73.",
+    "rollback": "Ordinary scoped revert of review-only inventory and appended fields; preserve prior records and product refs."
   }
 }
