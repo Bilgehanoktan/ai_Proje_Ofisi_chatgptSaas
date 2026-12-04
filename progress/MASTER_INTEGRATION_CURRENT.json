@@ -23887,7 +23887,8 @@
       "actual_compile": "NOT_RUN",
       "original_tests_run": "0/2 NOT_RUN",
       "physical_source": "Rev65 188/188 retained for OLD four-patch tree only; new six-patch physical replay NOT_RUN",
-      "cumulative": "6 patches, 17 hunks, 5 distinct postimages; 12 source hunks and 5 test hunks; all prior four patches untouched"
+      "cumulative": "6 patches, 17 hunks, 5 distinct postimages; 13 source hunks and 4 test hunks; all prior four patches untouched",
+      "correction": "Initial Rev68 descriptive source/test split 12/5 was a counting typo; total 17 and patch bytes unchanged. Correct split 13/4 (2+1+7+3 source, 2+2 tests)."
     },
     "gates": "CL02 disk HOLD, CL03/04 159 NOT_RUN, CL05 native/artifact/lock HOLD, CL06 PG and real authority HOLD, CL07 HOLD; no main/CI/PROD/secret/spend or system change",
     "metrics": {
@@ -23906,6 +23907,22 @@
       "ordinal_delta": 0
     },
     "next": "Preserve Rev65 physical tree. Replay new two exact patches on fresh copy with strict pre/post hashes, verify all 188 files and 5 postimages. SDK/build-input preflight, original upstream MSVC CTest, then approved MXE/native artifact and lock/SRI/license/affected frontend tests; no old four-patch artifact promotion. CL02 unchanged. Full source archive and Design Master re-audit not performed in this source-only round.",
-    "rollback": "Ordinary revert of two candidate patches and revision-specific governance record; preserve old patch files, physical source, CL02 checkpoint and product refs."
+    "rollback": "Ordinary revert of two candidate patches and revision-specific governance record; preserve old patch files, physical source, CL02 checkpoint and product refs.",
+    "readback": {
+      "commit": "3bb69293ca31103bd07944aca6460e7afb4f0091",
+      "tree": "928b29df037ce9e847a63b063bb5670f56c6f6d3",
+      "patch_blobs": [
+        "f9a5f1bcb42907bdbba01986be4ae9996a37a6a3",
+        "e5c6bce94da44d2693c78eb9ad5c93b5bc7bb247"
+      ],
+      "local_sha256_and_git_blob_match": "2/2 PASS, exact patch delivery bytes",
+      "product_paths_changed": 0
+    },
+    "local_delivery": {
+      "name": "prepare_rev68.py",
+      "sha256": "868642c3e6abb391523aae6342415370ed101b4eb251cb88bf592d222553aaac",
+      "scope": "chat-delivered offline source replay in new copy, full archive manifest comparison, SDK/Authenticode inventory; no compile/install/download; Windows NOT_RUN",
+      "helper_checks": "8/8 synthetic checks PASS; not native or product tests"
+    }
   }
 }
