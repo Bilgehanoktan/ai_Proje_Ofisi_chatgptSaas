@@ -24271,6 +24271,127 @@
       },
       "scope": "Evidence-only extension to existing Rev69 central record; full master/archive not reaudited; no product, lock, manifest, CI, main, PROD or CL02 mutation.",
       "rollback": "Ordinary scoped revert of this central evidence change; preserve Rev69 and previous source/evidence."
+    },
+    "mxe_registry_and_publisher_build_record_20261204": {
+      "classification": "CL05_PUBLISHER_BUILD_RECORD_PHYSICAL_BYTES_VERIFIED_BASE_CONFIG_LINK_PASS_PARTIAL_PROVENANCE_HOLD",
+      "date": "2026-12-04",
+      "authority": "Existing Rev45 B / Rev59; user requests actual progress; no pull/build/install, no extension of approvals",
+      "parent": "cfcf503216a00d05a1f80ea9055ac31aded8a6ab",
+      "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+      "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+      "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+      "registry": {
+        "classification": "CODEX_REPORTED_RAW_REGISTRY_HASH_MATCH; raw manifest/local JSON not supplied to this chat",
+        "local_record": "C:/AIOS/CL05-MXE-REGISTRY-EVIDENCE.json",
+        "manifest_media_type": "application/vnd.docker.distribution.manifest.v2+json",
+        "single_manifest": true,
+        "manifest_bytes": 2216,
+        "manifest_digest": "sha256:bbb2b0346962df0c7d258a13c10370e062eb83b5ebe9e657597a2a53a0b73ad1",
+        "config_bytes": 4418,
+        "config_digest": "sha256:79ce2eaf8e9f8655c7fc97754898c4eec0932ec9572f735a543542e0e2ab5f2e",
+        "platform": "linux/amd64",
+        "source": "cfb2c800d051e6821694032e9036b9543dc4a447",
+        "referrers": "404 reported; not absence of build provenance"
+      },
+      "publisher_record": {
+        "run": 42072378461,
+        "job": 127403478941,
+        "artifact": 13447898760,
+        "artifact_url": "https://github.com/libvips/build-win64-mxe/actions/runs/42072378461/artifacts/13447898760",
+        "artifact_name": "libvips~build-win64-mxe~IS8AHX.dockerbuild",
+        "bytes": 27658,
+        "sha256": "2b2872fc013215ec093b118713cc3ba09aceac936d6c443b3c69a01379a05f3e",
+        "archive_format": "gzip-compressed OCI-layout tar, not ZIP despite download name",
+        "artifact_hash": "PASS independently computed physical downloaded bytes match GitHub artifact metadata",
+        "descriptors": [
+          {
+            "kind": "build history OCI manifest (not runnable registry image manifest)",
+            "size": 1228,
+            "sha256": "a3ac0c018df2b664380824013d5492661ee3dc0eb6fa2d53c4ba5e80fe27b8b0"
+          },
+          {
+            "kind": "history record",
+            "size": 10531,
+            "sha256": "9c2437e4f52740a78b846815945e607769c2f0dc39fe572a2016245cbc24eb33"
+          },
+          {
+            "kind": "OTLP trace",
+            "size": 113327,
+            "sha256": "407f7e8fb72275e04d3421cd6c576d1795c3c32111df3bec722616c4d0757017"
+          },
+          {
+            "kind": "BuildKit status",
+            "size": 54874,
+            "sha256": "7529ea28c76c4b04235ff634e1c92d0660eda4cb16ec680923465d5fbc1b573a"
+          },
+          {
+            "kind": "BuildKit provenance predicate",
+            "size": 66459,
+            "sha256": "580c394f04111b887a2fd9257f48f7634fe5a7aedc7602a37537153d9acb8857"
+          },
+          {
+            "kind": "published config",
+            "size": 4418,
+            "sha256": "79ce2eaf8e9f8655c7fc97754898c4eec0932ec9572f735a543542e0e2ab5f2e"
+          }
+        ],
+        "descriptor_check": "6/6 descriptor size and raw SHA256 PASS against OCI layout; no layer image bytes obtained",
+        "config_check": "PASS physical config hash matches prior publisher log and reported registry config; linux/amd64 and source/revision match",
+        "base_material": {
+          "uri": "pkg:docker/buildpack-deps@trixie?platform=linux%2Famd64",
+          "digest": "sha256:059b2051d977584f515d03f39881bbf3c53cad9a0d1938c69d1b108ccddda48b",
+          "base_config_embedded_bytes": 2101,
+          "base_config_embedded_sha256": "c7b1de45d28a259768cfa827bcdc781ea5d736471ce1c859a7d9b08a0df10a6b",
+          "scope": "Hash of exact embedded ExporterResponse base config string, not independently retrieved upstream registry config descriptor",
+          "rootfs_diff_id_prefix": [
+            "sha256:f487d0da9ce0cd3b17ddb89deff39644274b08f2ff71e321a9e0e476ec2d46fe",
+            "sha256:d854713c22704d1fe77bbec5d21c0ac052d26fc4aae53794849d1027e0bfac7a",
+            "sha256:afb0368a2a32f312f7c9f43e3375a54e1a5c3946a76293426362f17120f49c0c",
+            "sha256:eb15a3da96ed2d6f3d5ab5a4dce90c59633632840bf15f6a1cf0e3148b8b15b4"
+          ],
+          "rootfs_prefix": "4/4 PASS, base history 4/4 prefix PASS, final config 9 diff_ids; no physical layer verification"
+        },
+        "dockerfile": {
+          "embedded_bytes": 867,
+          "git_blob": "107571ce7728cbada295360c8e336e0aff714842",
+          "match": "PASS exact blob at source cfb2c80 and target 0b873b8"
+        },
+        "provenance": {
+          "predicate_type": "https://slsa.dev/provenance/v0.2",
+          "source_revision": "cfb2c800d051e6821694032e9036b9543dc4a447",
+          "build_steps": "10/10 completed publisher record",
+          "completeness": {
+            "parameters": true,
+            "environment": true,
+            "materials": false
+          },
+          "reproducible": false,
+          "builder_id": "",
+          "classification": "Original publisher BuildKit predicate and history, not verified signed independent attestation; base material and config link verified within artifact; embedded clone commit/package graph still unpinned",
+          "remaining": "Base upstream manifest/config descriptor and diff_ids crosscheck; exact embedded MXE source commit, offline dependency graph, SBOM/security/license/notice dispositions; no unpatched artifacts promoted."
+        }
+      },
+      "cl02": {
+        "state": "HOLD_OPENSSL_NMAKE_U1073; guard hash unverified; Memory checkpoint BLOCKED per H01",
+        "evidence": "bca8f533c85cc4f141738ebdad7d76e9b46902d3",
+        "fatal": "NMAKE U1073 apps/openssl.exe (normalized in report); U1077 _build_inst_sw; root cause not verified",
+        "required": "Retrieve existing openssl-build.log (expected SHA256 82439dce944a4c0c16adaab8234defdd17427bd4feb3a3ff453924812b0d083) plus generated Makefile/configdata.pm, original failing target path and exact nmake invocation, build directory and file/target inventory; isolate first fatal edge without full rebuild. Preserve original checkpoint, guard and disk isolation. After cause-specific repair only in reviewed new copy, rerun failed target then original full build/tests and wheel ABI/RECORD. No automatic restart."
+      },
+      "cl06": {
+        "status": "HOLD physical PG environment and real authority; independent DEV tasks remain eligible",
+        "source_check": "live canonical/candidate/reporting refs verified; PR56 current, PR54 older scheduler; retained Rev50/55 signed gates remain. Local sandbox Python3.13.5 has no postgres/psql/docker, so original 13 PG tests not run. Existing protected_postgres_transaction deliberately denies before connecting; no bypass",
+        "next": "Codex on approved existing environment only: use exact Rev65 checkout and retained wheels, resolve Rev66 native driver/PG security and immutable image lock, then original 0215 13-method DEV run on new disposable loopback DBs. No duplicate D0 candidates or repeat valid tests."
+      },
+      "scope": "Physical publisher build record inspection, user-reported registry summary, root-cause action alignment. No new product code or tests, no actual pull/build, no full archive/master re-audit. No new CEO decision for read-only evidence; actual approvals and mandatory preflight unchanged.",
+      "metrics": {
+        "source": "581/594 -> 581/594 (13 outstanding)",
+        "plan": "55/170 unchanged",
+        "weighted": "HESAPLANAMADI",
+        "product_source_delta": 0,
+        "acceptance_delta_pp": 0,
+        "ordinal_delta": 0
+      },
+      "rollback": "Ordinary scoped revert of this record only; earlier Rev69 and all prior checkpoint/evidence preserved."
     }
   }
 }
