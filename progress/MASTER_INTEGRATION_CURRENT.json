@@ -24417,6 +24417,48 @@
         "metrics": "581/594 and 55/170 unchanged; zero product delta, zero acceptance delta; weighted HESAPLANAMADI",
         "rollback": "Ordinary revert of this one field; preserve all concurrent evidence and product refs."
       }
+    },
+    "cl02_nmake_report_and_guard_reference_review_20261204": {
+      "date": "2026-12-04",
+      "classification": "H01_REPORTED_LOCAL_TARGET_RESOLUTION_DIAGNOSIS_AND_HASH_CORRIGENDUM; GUARD_REFERENCE_NOT_FOUND; BUILD_HOLD",
+      "authority": "Existing Rev45 B, Rev59, CL-X; no new guard pin approval or bypass",
+      "source_report": "H01 supplied Codex report in conversation; raw log, diagnosis workspace, guard.py, protocol and reproduction outputs not received",
+      "log_corrigendum": {
+        "original_evidence_commit": "bca8f533c85cc4f141738ebdad7d76e9b46902d3",
+        "run": "run-20261204-185511-ff5959",
+        "invalid_previous_sha256": "82439dce944a4c0c16adaab8234defdd17427bd4feb3a3ff453924812b0d083",
+        "previous_length": 63,
+        "reported_corrected_sha256": "82439dce944a4c0c16adaab8234dedfdd17427bd4feb3a3ff453924812b0d083",
+        "corrected_length": 64,
+        "verification": "format and original 63-character transcription error confirmed; corrected digest supplied by H01/Codex, raw bytes not independently checked; historical evidence preserved"
+      },
+      "nmake": {
+        "status": "ROOT_CAUSE_REPORTED_REPRODUCED; FIX_CANDIDATE_ONLY",
+        "finding": "quoted INSTALL_PROGRAMS double-backslash target vs single-backslash explicit target; no-build same-pinned NMAKE probe exit 2 vs 0 reported; U1077 propagated",
+        "workspace": "cl02-nmake-diagnosis-9ec5b096",
+        "change": "one INSTALL_PROGRAMS template line reported; generated files from failed run not exported, comparison uses preserved checkpoint and original failed log",
+        "remaining": "exact pre/post source hashes and diff, generated Makefile in new isolated workspace, targeted build and original full OpenSSL tests and cryptography wheel runtime ABI RECORD NOT_RUN"
+      },
+      "guard": {
+        "observed_sha256": "603a033239418d676d48ea97b1f3a0f0b7775b0a974aef0ec8a4b45d8798e6bd",
+        "observed_only": true,
+        "approved_reference": null,
+        "checkpoint": "BLOCKED",
+        "search": "current governance WORKING_STANDARD.md and MASTER_INTEGRATION_CURRENT.json, reporting standard, product AGENTS.md, governance/canonical/Codex tree names and prior accessible conversation context; no verified H01 guard digest reference found; search not exhaustive of external workspace",
+        "existing_task": "CL-X per h01_rev44_closure_execution_coordination_20261201 and h01_rev45_b_development_preflight_final_independent_acceptance_20261201",
+        "owner": "Codex workspace/canonical card owner",
+        "exit": "authorized canonical workspace mapping and original guard success; no bypass; not a blocker of product A/B/C absent proven dependency",
+        "next": "Retrieve exact local guard.py bytes, canonical full path, provenance/history, authorized closure protocol and BLOCKED reason; compare existing trusted historical pin if found; otherwise submit exact source and scoped reference for H01 review without self-approval. Preserve guard and checkpoint, do not restart build until applicable gates pass."
+      },
+      "metrics": {
+        "source": "581/594 unchanged",
+        "plan": "55/170 unchanged",
+        "weighted": "HESAPLANAMADI",
+        "product_source_delta": 0,
+        "new_product_tests": 0,
+        "acceptance_delta_pp": 0
+      },
+      "rollback": "Normal scoped revert of appended record only; no change to product, build scripts, guard, checkpoints, historical locks, main, CI or PROD"
     }
   }
 }
