@@ -23657,5 +23657,86 @@
     },
     "architecture_catalog": "No normative architecture, catalog, API/DB/event or product manifest change.",
     "rollback": "ordinary scoped revert of evidence commit only; retain all earlier records, exact local checkout, acquired review wheels, CL02 checkpoint and old Docker data."
+  },
+  "h01_rev66_cl06_upstream_wheel_provenance_and_pg_security_20261204": {
+    "revision": 66,
+    "date": "2026-12-04",
+    "classification": "NEW_UPSTREAM_WHEEL_BUILD_LOG_HASH_MATCH_AND_POSTGRES_SECURITY_REVIEW_NOT_RUNTIME_ACCEPTANCE",
+    "parent": "c8b025d62ff89e7b36eaa0172f602091d04c661b",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "codex": "107d11ff050d88a9c1d09f6bf83037b82ff385d0",
+    "authority": "Rev45 B / Rev59 unchanged; read-only public evidence and central handover; no new authority",
+    "reuse": "Rev65 188/188 Expat, 4 patches/12 hunks, 6 tool signatures, 594/594 source, 735/735 RECORD, 3 wheels and DDL preflight retained at prior evidence scope; no repeated acquisitions or tests",
+    "cl06": {
+      "driver": {
+        "status": "PASS_UPSTREAM_LOG_TO_PUBLISHER_AND_REV65_REPORTED_WHEEL_SHA256_MATCH_ONLY; NATIVE_TECHNICAL_LOCK_HOLD",
+        "tag": "3.3.9",
+        "tag_object": "bdf05275c90ed4053905c23cba1bc288ba136b4a",
+        "tag_verified_by_github": true,
+        "source_commit": "bced8a8993064a378d5ca852215d99f73f4c6cae",
+        "workflow_blob": "40a4cda0eeec10e974b11575431ae4371409d635",
+        "windows_script_blob": "cde913b87141b5d5e97a4225f40df7cd010d293d",
+        "build_run": 43127304274,
+        "job": 130919135658,
+        "job_url": "https://github.com/psycopg/psycopg/actions/runs/43127304274/job/130919135658",
+        "artifact": 13909631704,
+        "merged_artifact_digest": "sha256:41daa1f4f492d3079193b4d70847c5471b1d8e19a58f32f7c687c4cf14b317fd",
+        "wheel": "psycopg_binary-3.3.9-cp313-cp313-win_amd64.whl",
+        "wheel_sha256": "417c3fe0ac2079a82a8c72ba214a65c66c22036a5d2d8c24c77c5708a58938b9",
+        "log_line": "2026-11-12T00:39:58.7150626Z   cp313-win_amd64: psycopg_binary-3.3.9-cp313-cp313-win_amd64.whl 2.9 MB in 13 minutes, SHA256=417c3fe0ac2079a82a8c72ba214a65c66c22036a5d2d8c24c77c5708a58938b9",
+        "native_build_inputs": {
+          "libpq": "18.4#2 (vcpkg build input; not 18.6 workflow generic env)",
+          "openssl": "3.6.5#2",
+          "lz4": "1.10.0",
+          "zlib": "1.3.2#2",
+          "features": "core,lz4,openssl,zlib",
+          "libpq_abi": "06d3c35b6038a74452c4414063823490a4aa1b916245d43ba8a782e5bbb29c05",
+          "openssl_abi": "40367827954b01dd2976ee148777668a71a3aa96e70fefcf52fe053456a40570"
+        },
+        "upstream_tests": "5289 passed, 232 skipped, 988 deselected, 37 xfailed; upstream only, not AIOS tests",
+        "license_inventory": "vcpkg declares Apache-2.0, BSD-2-Clause, MIT, PostgreSQL, Zlib; Psycopg LGPL-3.0-only from Rev65; actual bundled notices/static-linked component obligations and exact port source/patch provenance not closed",
+        "limits": "No attestation or physical wheel download this round; matched logged wheel hash with retained publisher/reported local hash. Windows vcpkg is not version pinned in upstream script; actual loaded DLL ABI and full advisory/notice disposition still required. libpq 18.4#2 predates subsequent bug fixes, including SSL/GSS read-drain fixes in 18.6; not blanket vulnerable by server-only CVE. No install."
+      },
+      "server": {
+        "previous": "16.15 image/version evidence retained; new security disposition HOLD",
+        "candidate": "postgres:16.16-bookworm, review candidate only; digest not verified or pulled",
+        "release_date": "2026-11-12",
+        "release": "https://www.postgresql.org/docs/release/16.16/",
+        "advisories": [
+          "https://www.postgresql.org/support/security/CVE-2026-120154/",
+          "https://www.postgresql.org/support/security/CVE-2026-116311/",
+          "https://www.postgresql.org/support/security/CVE-2026-116328/",
+          "https://www.postgresql.org/support/security/CVE-2026-116327/"
+        ],
+        "scope": "16.15 affected by upstream version ranges; exact Debian image backports not established. RLS and protected DB operation criteria relevant; do not claim exploit in AIOS or reuse 16.15 identity PASS as security approval. Use reviewed immutable 16.16 or documented equivalent patched artifact, no existing volume/DB changes."
+      },
+      "source": "Existing 0215 PG runbook and 0217 RLS criteria preserved; D0 five DDL lack RLS per existing 0217 evidence; no new PG run. 5+5+3 original methods remain 0/13 NOT_RUN.",
+      "next": "Close exact image digest, source/license/advisory and native client/ABI dispositions; reviewed immutable DEV lock then use existing 594/594 checkout and original 0215 runner on new isolated disposable loopback DBs only; real RLS/authority/protected COMMIT separate HOLD."
+    },
+    "cl05": {
+      "status": "Rev65 source evidence retained; native build NOT_RUN",
+      "reason": "Current execution container is Linux Python 3.13.5, no Windows MSVC/SDK or Docker; no physical exact patched source tree present; no approved MXE image. Codex native build owner unchanged.",
+      "next": "Existing Windows 188-file tree and signed tool paths: SDK/build-input preflight, standalone original upstream MSVC x64 CMake/CTest, separate MXE/Sharp artifact, SRI, provenance/license/ABI and affected build gate."
+    },
+    "gates": "CL02 disk HOLD; CL03/04 signed A10/B2 HOLD; CL05 artifact/lock HOLD; CL06 physical PG/real authority HOLD; CL07 HOLD. No source transfer, CI, main, PROD, customer data, external effects, grants, spend or system changes.",
+    "metrics": {
+      "source_previous": "581/594",
+      "source_current": "581/594",
+      "source_delta": 0,
+      "plan_previous": "55/170",
+      "plan_current": "55/170",
+      "weighted": "HESAPLANAMADI",
+      "core": "12/16",
+      "ui": "21/40",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7",
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0,
+      "product_source_delta": 0
+    },
+    "rollback": "Ordinary scoped revert of governance record only. Preserve original Rev65 evidence, wheels, old image/volumes, CL02 checkpoint, product refs."
   }
 }
