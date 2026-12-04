@@ -25748,5 +25748,143 @@
     },
     "next": "Resolve parent compatibility or exact reviewed backports; continue advisory triage; obtain exact original Cargo-c release lock and approved vendor/stage0 physical inputs. Actual offline resolver and native tests before product lock promotion.",
     "rollback": "Ordinary scoped revert of review-only files; retain all historical locks, patches and CL06 records."
+  },
+  "cl05_parent_compatibility_and_libssh2_comparator_20261205": {
+    "classification": "CL05_PARENT_MANIFEST_AND_YANKED_LOCK_COMPARATORS_NOT_APPROVED",
+    "date": "2026-12-05",
+    "parent": "b962d7b8e6ec2d7389292e824100c9777d1aafc7",
+    "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/CL05_PARENT_COMPATIBILITY_20261205.json",
+    "sha256": "b1eb4bffdd26ec576d6fa7ed4d7fd4d8f6e869cbbea8fed86915bdf7bfada01f",
+    "patches": [
+      {
+        "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/review/rust-cargo-tool-Cargo.lock.cl05-libssh2-only.patch",
+        "source_repo": "rust-lang/cargo",
+        "source_commit": "3c747ea3ead23951c1b43a5edfcbdb449135ddeb",
+        "source_path": "Cargo.lock",
+        "source_blob": "8af3a6d2fbbc40a8c7aa0d97045eebc29c9a6253",
+        "source_sha256": "f394b1d1e68c7f7cd11261b1623493c3da407a88f0f50519a403c339b750b5c7",
+        "postimage_sha256": "32b9af9273b1fdd67aa59a7be00dd994b6a7c6154432acf9e7d7c02670deb96e",
+        "patch_sha256": "1bb6fb05c81d0f30bee1343df600ec72ad0b3dc9f35d6e853b69f9b0d1f21cc9",
+        "exact_replay": true,
+        "scope": "REVIEW_ONLY_NOT_RESOLVER_OUTPUT"
+      },
+      {
+        "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/review/rust-cargo-tool-Cargo.toml.cl05-rusqlite-parent.patch",
+        "source_repo": "rust-lang/cargo",
+        "source_commit": "3c747ea3ead23951c1b43a5edfcbdb449135ddeb",
+        "source_path": "Cargo.toml",
+        "source_blob": "cab07c7266523556a2d34f55730bfa4d400fd1c1",
+        "source_sha256": "9d0c66cdabeadf5e93b39be145579ad599d5d49b33843094dbf946388907d3fe",
+        "postimage_sha256": "595aff985139683446c92e218af0bbce8e054f4b1ae751514468e6a9d320905c",
+        "patch_sha256": "d073dc5640e5dbc9892627ff13d1ff5d878905a06b9de6a975823945ddda2c25",
+        "exact_replay": true,
+        "scope": "REVIEW_ONLY_NOT_RESOLVER_OUTPUT"
+      },
+      {
+        "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/review/rust-genmc-sys-Cargo.toml.cl05-git2-parent.patch",
+        "source_repo": "rust-lang/rust",
+        "source_commit": "2d20b42b883dcfc014f3c2c56081eeb6091c2179",
+        "source_path": "src/tools/miri/genmc-sys/Cargo.toml",
+        "source_blob": "a67d1cc2e77f510416e8ae3b5a69e69d8c74be47",
+        "source_sha256": "0941b187cc096f4274c92fdb72daf3b346e2e8e562540483fd37e77daceb3091",
+        "postimage_sha256": "1c136ccce3a2e7bbc3be648f2104dfc648351af53fd24fc5e3cfcabd59476437",
+        "patch_sha256": "72fbc580138c39200124f72ac4c020196dd4edb1d0b25d6faafd7331918d2413",
+        "exact_replay": true,
+        "scope": "REVIEW_ONLY_NOT_RESOLVER_OUTPUT"
+      }
+    ],
+    "findings": {
+      "libssh2": {
+        "from": "0.3.2",
+        "to": "0.3.3",
+        "index_blob": "ea3c462f65503e9016b24de6d5ce5d667ae19dce",
+        "old_checksum": "c04141a07bb0c0bc461cb657808764de571702a59bc5c726c400ac9a7625e3ab",
+        "new_checksum": "0f5eb74291e8691cab524a01274a1b1e7742b1a94f29d8b101d8aadc8372c1cd",
+        "dependencies": 7,
+        "features": 3,
+        "metadata_equal": true,
+        "consumer": "host libgit2-sys 0.18.7+1.9.6 requires ^0.3.0; index blob 5358cefbafa34c602e35eedda924e179f5ec5340",
+        "reason": "0.3.2 yanked; 0.3.3 identical dependency/feature declarations, 0.3.4 adds semver build dependency. Native source/licensing/advisory clearance pending.",
+        "lock_records": 526,
+        "changed": 1,
+        "preserved": 525
+      },
+      "sqlite": {
+        "source_manifest_blob": "cab07c7266523556a2d34f55730bfa4d400fd1c1",
+        "current_req": "^0.40.0",
+        "candidate_req": "^0.41.0",
+        "features_preserved": [
+          "bundled",
+          "fallible_uint"
+        ],
+        "sys_target": "0.39.0",
+        "rusqlite_index_blob": "8d48243aa0472f8aace1017a2a6cf55e7e73435c",
+        "status": "manifest comparator only; cargo-c 0.100.0 independent parent remains ^0.40.0; API and actual graph unresolved"
+      },
+      "git2": {
+        "source_manifest_blob": "a67d1cc2e77f510416e8ae3b5a69e69d8c74be47",
+        "build_rs_blob": "df8f468e25a8d975b28313b64532c502217e347d",
+        "old": "0.20.2",
+        "new": "0.21.0",
+        "features_preserved": [
+          "https"
+        ],
+        "default_features": false,
+        "index_blob": "6dc69f6954563532fe9c40bb17303f14f85ef893",
+        "advisory_ids": [
+          "RUSTSEC-2026-0008",
+          "RUSTSEC-2026-0183",
+          "RUSTSEC-2026-0184"
+        ],
+        "status": "genmc-sys local source parent comparator only; libgit2-sys ^0.18.4 and build.rs API compatibility not tested"
+      },
+      "heapless": {
+        "source": "host lock",
+        "consumers": [
+          {
+            "name": "gix-hash",
+            "version": "0.28.1",
+            "blob": "e6186b3b603d5f3c65f1679e0cfaef8ee9ca873f"
+          },
+          {
+            "name": "gix-packetline",
+            "version": "0.24.1",
+            "blob": "099c4e9284f6345f5e9ce8972cb85e6b53c5fc05"
+          }
+        ],
+        "constraint": "both require faster-hex ^0.10.1 with std",
+        "candidate": "faster-hex 2.0.0 requires optional heapless ^0.9.4; incompatible with current parent range; MSRV 1.95",
+        "index_blob": "392cde7d8ba0c72a893cafd894354039484c2a7b",
+        "doc": "https://doc.rust-lang.org/cargo/reference/specifying-dependencies.html#platform-specific-dependencies",
+        "status": "HOLD; cfg(feature) not a supported Cargo dependency selection mechanism, no inactive dependency assumption; resolver graph or reviewed source backport needed"
+      }
+    },
+    "validation": {
+      "sha256_selfcheck": "PASS",
+      "source_pin_check": "PASS",
+      "static_patch_exact_replay": "3/3 PASS",
+      "lock_records_preserved": 525,
+      "cargo_resolver": "NOT_RUN",
+      "physical": "NOT_VERIFIED",
+      "product_tests": "NOT_RUN"
+    },
+    "gates": {
+      "physical_cache": "HOLD",
+      "security_license": "HOLD",
+      "native": "HOLD",
+      "frontend": "HOLD",
+      "promotion": "HOLD"
+    },
+    "metrics": {
+      "source_previous": "581/594",
+      "source_current": "581/594",
+      "plan_previous": "55/170",
+      "plan_current": "55/170",
+      "weighted": "HESAPLANAMADI",
+      "product_delta": 0,
+      "acceptance_delta": 0
+    },
+    "next": "Resolve physical Cargo-c lock and stage0/vendor bytes under approved acquisition; review remaining RustSec ranges; resolve parent changes with actual offline resolver and original tests. Do not install or use comparator patches as approved locks.",
+    "rollback": "Scoped normal revert; historical locks/patches/CL06 remain intact."
   }
 }
