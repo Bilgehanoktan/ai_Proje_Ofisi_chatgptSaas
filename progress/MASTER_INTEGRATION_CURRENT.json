@@ -23924,5 +23924,109 @@
       "scope": "chat-delivered offline source replay in new copy, full archive manifest comparison, SDK/Authenticode inventory; no compile/install/download; Windows NOT_RUN",
       "helper_checks": "8/8 synthetic checks PASS; not native or product tests"
     }
+  },
+  "h01_rev69_cl05_windows_evidence_readback_20261204": {
+    "revision": 69,
+    "date": "2026-12-04",
+    "classification": "H01_REPORTED_WINDOWS_BUILD_CTEST_AND_EXACT_INVENTORY_EVIDENCE_NOT_MXE_OR_PRODUCT_ACCEPTANCE",
+    "parent": "2065a2e88a5517640c866b0e96bd90b372e8db92",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "authority": "H01 explicit evidence upload; existing CL05 scope only, no install/download/build or product transfer; CL02 unchanged",
+    "input": {
+      "path": "docs/master-integration/REV69-CL05-WINDOWS-EVIDENCE-20261204/WINDOWS_INVENTORY.txt",
+      "bytes": 12387,
+      "sha256": "25182334e7cbaee4bbf658ee4a38fcf6bec834d15effa1c95a9dd812827cfe20",
+      "git_blob": "24dd8fd7a283505d956167331eff3ba4694503c2",
+      "classification": "exact uploaded PowerShell transcript bytes, CRLF preserved; not underlying artifact bytes"
+    },
+    "cl05": {
+      "source_pins": "6/6 patch and 1/1 release archive reported hashes/size match existing pins; not rerun or rehashed physical Windows sources",
+      "source_root": "E:\\AIOS-CL05\\rev68-20261204-154327-399662\\expat-2.11.0",
+      "build_root": "E:\\AIOS-CL05\\rev68-20261204-154327-399662\\msvc-x64-20261204-184645-619\\build",
+      "standalone_build": "PASS_REPORTED",
+      "ctest": "PASS_REPORTED, LastTest.log Test Passed excerpt; full raw log and exact method roster not received; no rerun",
+      "build_config": {
+        "compiler": "MSVC 14.52.37025 Hostx64/x64",
+        "generator": "NMake Makefiles",
+        "EXPAT_BUILD_TESTS": "ON",
+        "EXPAT_SHARED_LIBS": "ON",
+        "EXPAT_GE": "ON",
+        "EXPAT_DTD": "ON",
+        "EXPAT_NS": "ON",
+        "EXPAT_CHAR_TYPE": "char",
+        "EXPAT_BUILD_FUZZERS": "OFF"
+      },
+      "reported_artifacts": [
+        {
+          "Path": "E:\\AIOS-CL05\\rev68-20261204-154327-399662\\msvc-x64-20261204-184645-619\\build\\CMakeCache.txt",
+          "Bytes": 22450,
+          "SHA256": "70a436c9a38490e8551e4716a278537bf15abbecd66dc2a9507a186bd95b3f03",
+          "SRI": null
+        },
+        {
+          "Path": "E:\\AIOS-CL05\\rev68-20261204-154327-399662\\msvc-x64-20261204-184645-619\\build\\libexpat.dll",
+          "Bytes": 183296,
+          "SHA256": "d034cf7d510a7efa23c50c70e7003106ebb14923bb79be71ef8be0119e4449fa",
+          "SRI": null
+        },
+        {
+          "Path": "E:\\AIOS-CL05\\rev68-20261204-154327-399662\\msvc-x64-20261204-184645-619\\build\\libexpat.lib",
+          "Bytes": 22306,
+          "SHA256": "ab719ed409531ee39f1d5ace347b9583b7c510387ec797c187f16942d081bc37",
+          "SRI": null
+        },
+        {
+          "Path": "E:\\AIOS-CL05\\rev68-20261204-154327-399662\\msvc-x64-20261204-184645-619\\build\\Testing\\Temporary\\LastTest.log",
+          "Bytes": 861,
+          "SHA256": "d14ccdefbccb94d5577a8c19063db4623f2de55657072a014ecd80ae2e31982e",
+          "SRI": null
+        },
+        {
+          "Path": "E:\\AIOS-CL05\\rev68-20261204-154327-399662\\REV68_REPORT.json",
+          "Bytes": 9608,
+          "SHA256": "8bf511a71ad692a910f04edf390f3f0c629a77d414a5a81faead40b6a7ea700f",
+          "SRI": null
+        }
+      ],
+      "raw_artifact_status": "NOT_RECEIVED; inventory hash and excerpts only; preserve local existing files",
+      "mxe": {
+        "status": "HOLD_LOCAL_DOCKER_UNAVAILABLE",
+        "detail": "Linux engine named pipe unavailable, no image inventory obtained; absence of image not established; no daemon startup/pull",
+        "source_commit": "0b873b8e526fafc41840a4007c123213febf04ea",
+        "source_tree": "12409a0090a2ae5923ed35e6e0e08712e3fbe376",
+        "correction": "Rev42-G historical field tree is commit SHA; retain historical entry unchanged",
+        "target": "x86_64-w64-mingw32.static vips-web",
+        "base_image": "ghcr.io/libvips/build-win64-mxe:latest",
+        "base_image_digest": "HOLD_UNVERIFIED",
+        "platform_manifest_digest": "HOLD_UNVERIFIED",
+        "transitive": "buildpack-deps:trixie, MXE/toolchain and Sharp packaging debian:trixie and mutable notices must be pinned"
+      },
+      "native_chain": {
+        "sharp": "0.35.6",
+        "sharp_commit": "7fc8ce09e7ec0f57555ab6dec4f47a0a85a4dea7",
+        "sharp_libvips": "1.3.5",
+        "sharp_libvips_commit": "2f980c03e4bdb18da89c4761bfd9828d6b4dd158",
+        "libvips": "8.18.8",
+        "libvips_commit": "e6a50357a4267357b948f8fd48bc6ec19a29ef0f",
+        "publisher_base_lock_sha256": "a231d3b4af04d091c5a4cea6e308a6121f92e5fc180ac7139ea434d461d44d4c",
+        "status": "HOLD; Windows sharp-win32-x64 bundles DLLs; standalone MSVC Expat is not MXE/MinGW artifact; patched ZIP/DLL/Node ABI/TGZ SRI/provenance/SBOM/license/advisory and affected frontend tests required",
+        "frontend_lock": "UNCHANGED; HOLD"
+      }
+    },
+    "gates": "CL02 untouched; no product source, CI, main, PROD, installation, download, build or test; no independent acceptance",
+    "metrics": {
+      "source_previous": "581/594",
+      "source_current": "581/594",
+      "product_source_delta": 0,
+      "plan": "55/170",
+      "weighted": "HESAPLANAMADI",
+      "new_product_tests": 0,
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0
+    },
+    "next": "Reuse existing standalone Windows PASS_REPORTED without rerun. Collect existing REV68_REPORT.json, LastTest.log and CMakeCache.txt raw bytes when available; verify local MXE RepoDigest/platform/identity when engine is already available; pin complete native build graph before any separately authorized native build. No new CEO decision for evidence review.",
+    "rollback": "ordinary scoped revert of evidence/record only, preserve existing local artifacts, prior patches, product refs and CL02 checkpoint"
   }
 }

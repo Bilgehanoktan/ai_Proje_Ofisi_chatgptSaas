@@ -1,0 +1,210 @@
+Windows PowerShell 5.1
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\Users\BİLGEHAN>
+PS C:\Users\BİLGEHAN> & {
+>>     $ErrorActionPreference = "Continue"
+>>
+>>     Write-Host "`n=== CL05 EXISTING ARTIFACTS ==="
+>>
+>>     $roots = @(
+>>         "E:\AIOS-CL05",
+>>         "$env:USERPROFILE\Downloads\AIOS_REV68"
+>>     )
+>>
+>>     $files = foreach ($root in $roots) {
+>>         if (Test-Path -LiteralPath $root) {
+>>             Get-ChildItem -LiteralPath $root -File -Recurse `
+>>                 -ErrorAction SilentlyContinue |
+>>                 Where-Object {
+>>                     $_.Name -match `
+>>                     '(?i)REV68.*\.json$|LastTest\.log$|Test\.xml$|CMakeCache\.txt$|versions\.json$|expat.*\.patch$|(?:sharp|vips|expat|gvdb|glib|mxe).*\.(tgz|gz|xz|zip|dll|lib|node|tar)$'
+>>                 }
+>>         }
+>>     }
+>>
+>>     $files = @($files | Sort-Object FullName -Unique)
+>>
+>>     foreach ($f in $files) {
+>>         $sha256 = (Get-FileHash -LiteralPath $f.FullName `
+>>             -Algorithm SHA256).Hash.ToLower()
+>>
+>>         $sri = $null
+>>
+>>         if ($f.Extension -eq ".tgz") {
+>>             $hex = (Get-FileHash -LiteralPath $f.FullName `
+>>                 -Algorithm SHA512).Hash
+>>
+>>             $bytes = [byte[]]@(
+>>                 for ($i = 0; $i -lt $hex.Length; $i += 2) {
+>>                     [Convert]::ToByte($hex.Substring($i, 2), 16)
+>>                 }
+>>             )
+>>
+>>             $sri = "sha512-" + `
+>>                 [Convert]::ToBase64String($bytes)
+>>         }
+>>
+>>         [PSCustomObject]@{
+>>             Path   = $f.FullName
+>>             Bytes  = $f.Length
+>>             SHA256 = $sha256
+>>             SRI    = $sri
+>>         } | ConvertTo-Json -Compress
+>>
+>>         if ($f.Name -eq "LastTest.log") {
+>>             Select-String -LiteralPath $f.FullName `
+>>                 -Pattern "Test Passed|Test Failed|End testing|tests passed"
+>>         }
+>>
+>>         if ($f.Name -eq "CMakeCache.txt") {
+>>             Select-String -LiteralPath $f.FullName `
+>>                 -Pattern "^(CMAKE_GENERATOR|CMAKE_GENERATOR_PLATFORM|CMAKE_C_COMPILER|EXPAT_.*):"
+>>         }
+>>     }
+>>
+>>     Write-Host "`n=== LOCAL MXE IMAGE INVENTORY ==="
+>>
+>>     $docker = Get-Command docker.exe `
+>>         -ErrorAction SilentlyContinue
+>>
+>>     if ($docker) {
+>>         $endpoint = "npipe:////./pipe/dockerDesktopLinuxEngine"
+>>
+>>         $images = @(
+>>             & $docker.Source --host $endpoint `
+>>                 image ls --no-trunc --format '{{json .}}'
+>>         )
+>>
+>>         if ($LASTEXITCODE -eq 0) {
+>>             $selected = $images |
+>>                 ForEach-Object { $_ | ConvertFrom-Json } |
+>>                 Where-Object {
+>>                     $_.Repository -match `
+>>                         "mxe|libvips|buildpack-deps|vips-dev|debian"
+>>                 }
+>>
+>>             foreach ($image in $selected) {
+>>                 & $docker.Source --host $endpoint `
+>>                     image inspect $image.ID `
+>>                     --format '{"Id":{{json .Id}},"RepoTags":{{json .RepoTags}},"RepoDigests":{{json .RepoDigests}},"OS":{{json .Os}},"Architecture":{{json .Architecture}},"Created":{{json .Created}},"Labels":{{json .Config.Labels}}}'
+>>             }
+>>         }
+>>         else {
+>>             Write-Host "LOCAL_DOCKER_UNAVAILABLE"
+>>         }
+>>     }
+>>     else {
+>>         Write-Host "DOCKER_CLI_NOT_FOUND"
+>>     }
+>>
+>>     Write-Host "`n=== CL05 READ-ONLY INVENTORY COMPLETE ==="
+>> }
+
+=== CL05 EXISTING ARTIFACTS ===
+{"Path":"C:\\Users\\BİLGEHAN\\Downloads\\AIOS_REV68\\expat-5-cdata-entity-suspension.patch","Bytes":2573,"SHA256":"51c24da17110fdd736ca059d54b3689bce424202cd68c961587bc4b48e36dbce","SRI":null}
+{"Path":"C:\\Users\\BİLGEHAN\\Downloads\\AIOS_REV68\\expat-6-cdata-entity-regression.patch","Bytes":3027,"SHA256":"265096e6c175fb6e09de5dfee768fdbe691f8beb0920a92c0e38f7f4481f27e7","SRI":null}
+{"Path":"E:\\AIOS-CL05\\expat-2.11.0.tar.xz","Bytes":559812,"SHA256":"61e7614b602201c28a189dafee78f5bceaee192bbde46a930752ff09cf5542fa","SRI":null}
+{"Path":"E:\\AIOS-CL05\\patch-run-20261203-225634\\patches\\expat-1-security.patch","Bytes":1545,"SHA256":"c76db71b18be276cc4152317b106f39b836d01f166779f071042c58cd9c41f5b","SRI":null}
+{"Path":"E:\\AIOS-CL05\\patch-run-20261203-225634\\patches\\expat-2-entropy.patch","Bytes":1132,"SHA256":"1527e366408b7a911f25ebda88768a40420277add090da64b17a788d13bf27f4","SRI":null}
+{"Path":"E:\\AIOS-CL05\\patch-run-20261203-225634\\patches\\expat-3-default-attribute-index.patch","Bytes":3728,"SHA256":"f2bb2e042dea27bca4abe1c7422a483ffc9d1ca89a505d41ee95f5c41e630e08","SRI":null}
+{"Path":"E:\\AIOS-CL05\\patch-run-20261203-225634\\patches\\expat-4-default-attribute-regression.patch","Bytes":6301,"SHA256":"c467b1a0e64d0fd57a7ce3695314082cf025b121d78a80c2b5430db9bbd3412c","SRI":null}
+{"Path":"E:\\AIOS-CL05\\rev68-20261204-154327-399662\\msvc-x64-20261204-184645-619\\build\\CMakeCache.txt","Bytes":22450,"SHA256":"70a436c9a38490e8551e4716a278537bf15abbecd66dc2a9507a186bd95b3f03","SRI":null}
+
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:28:CMAKE_C_COMPILER:FILEPAT
+H=C:/Program Files (x86)/Microsoft Visual Studio/18/BuildTools/VC/Tools/MSVC/14.52.37025/bin/Hostx64/x64/cl.exe
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:248:EXPAT_ATTR_INFO:BOOL=OF
+F
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:251:EXPAT_BUILD_DOCS:UNINIT
+IALIZED=OFF
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:254:EXPAT_BUILD_EXAMPLES:BO
+OL=ON
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:257:EXPAT_BUILD_FUZZERS:UNI
+NITIALIZED=OFF
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:260:EXPAT_BUILD_PKGCONFIG:B
+OOL=OFF
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:263:EXPAT_BUILD_TESTS:UNINI
+TIALIZED=ON
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:266:EXPAT_BUILD_TOOLS:BOOL=
+ON
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:269:EXPAT_CHAR_TYPE:STRING=
+char
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:273:EXPAT_CONTEXT_BYTES:STR
+ING=1024
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:277:EXPAT_DEBUG_POSTFIX:STR
+ING=d
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:280:EXPAT_DTD:BOOL=ON
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:283:EXPAT_ENABLE_INSTALL:BO
+OL=ON
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:286:EXPAT_GE:BOOL=ON
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:290:EXPAT_LARGE_SIZE:BOOL=O
+FF
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:294:EXPAT_MINSIZEREL_POSTFI
+X:STRING=
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:297:EXPAT_MIN_SIZE:BOOL=OFF
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:300:EXPAT_MSVC_STATIC_CRT:B
+OOL=OFF
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:303:EXPAT_NS:BOOL=ON
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:306:EXPAT_OSSFUZZ_BUILD:BOO
+L=OFF
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:310:EXPAT_RELEASE_POSTFIX:S
+TRING=
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:314:EXPAT_RELWITHDEBINFO_PO
+STFIX:STRING=
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:317:EXPAT_SHARED_LIBS:BOOL=
+ON
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:320:EXPAT_SYMBOL_VERSIONING
+:BOOL=OFF
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:323:EXPAT_WARNINGS_AS_ERROR
+S:BOOL=OFF
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:332:expat_BINARY_DIR:STATIC
+=E:/AIOS-CL05/rev68-20261204-154327-399662/msvc-x64-20261204-184645-619/build
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:335:expat_IS_TOP_LEVEL:STAT
+IC=ON
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:338:expat_SOURCE_DIR:STATIC
+=E:/AIOS-CL05/rev68-20261204-154327-399662/expat-2.11.0
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:392:CMAKE_GENERATOR:INTERNA
+L=NMake Makefiles
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:396:CMAKE_GENERATOR_PLATFOR
+M:INTERNAL=
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:500:EXPAT_ATTR_INFO-ADVANCE
+D:INTERNAL=1
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:502:EXPAT_CONTEXT_BYTES-ADV
+ANCED:INTERNAL=1
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:504:EXPAT_DEBUG_POSTFIX-ADV
+ANCED:INTERNAL=1
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:506:EXPAT_DTD-ADVANCED:INTE
+RNAL=1
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:508:EXPAT_GE-ADVANCED:INTER
+NAL=1
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:510:EXPAT_LARGE_SIZE-ADVANC
+ED:INTERNAL=1
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:512:EXPAT_MINSIZEREL_POSTFI
+X-ADVANCED:INTERNAL=1
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:514:EXPAT_MIN_SIZE-ADVANCED
+:INTERNAL=1
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:516:EXPAT_NS-ADVANCED:INTER
+NAL=1
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:518:EXPAT_OSSFUZZ_BUILD-ADV
+ANCED:INTERNAL=1
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:520:EXPAT_RELEASE_POSTFIX-A
+DVANCED:INTERNAL=1
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\CMakeCache.txt:522:EXPAT_RELWITHDEBINFO_PO
+STFIX-ADVANCED:INTERNAL=1
+{"Path":"E:\\AIOS-CL05\\rev68-20261204-154327-399662\\msvc-x64-20261204-184645-619\\build\\libexpat.dll","Bytes":183296,"SHA256":"d034cf7d510a7efa23c50c70e7003106ebb14923bb79be71ef8be0119e4449fa","SRI":null}
+{"Path":"E:\\AIOS-CL05\\rev68-20261204-154327-399662\\msvc-x64-20261204-184645-619\\build\\libexpat.lib","Bytes":22306,"SHA256":"ab719ed409531ee39f1d5ace347b9583b7c510387ec797c187f16942d081bc37","SRI":null}
+{"Path":"E:\\AIOS-CL05\\rev68-20261204-154327-399662\\msvc-x64-20261204-184645-619\\build\\Testing\\Temporary\\LastTest.log","Bytes":861,"SHA256":"d14ccdefbccb94d5577a8c19063db4623f2de55657072a014ecd80ae2e31982e","SRI":null}
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\Testing\Temporary\LastTest.log:15:Test Pas
+sed.
+E:\AIOS-CL05\rev68-20261204-154327-399662\msvc-x64-20261204-184645-619\build\Testing\Temporary\LastTest.log:20:End test
+ing: Dec 04 18:48 T�rkiye Standart Saati
+{"Path":"E:\\AIOS-CL05\\rev68-20261204-154327-399662\\REV68_REPORT.json","Bytes":9608,"SHA256":"8bf511a71ad692a910f04edf390f3f0c629a77d414a5a81faead40b6a7ea700f","SRI":null}
+
+=== LOCAL MXE IMAGE INVENTORY ===
+failed to connect to the docker API at npipe:////./pipe/dockerDesktopLinuxEngine; check if the path is correct and if the daemon is running: open //./pipe/dockerDesktopLinuxEngine: Sistem belirtilen dosyayı bulamıyor.
+LOCAL_DOCKER_UNAVAILABLE
+
+=== CL05 READ-ONLY INVENTORY COMPLETE ===
+
+
+PS C:\Users\BİLGEHAN>
