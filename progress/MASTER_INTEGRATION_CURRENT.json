@@ -25156,5 +25156,96 @@
     },
     "next": "Obtain original cargo-c release lock bytes via existing approved route, check exact size/hash. Resolve bootstrap/host Cargo advisory reachability and distinct compatible pins, stage0 binaries and vendor/cache completeness; physical source/target graph and license review before offline build. Keep original locks and CL06 Rev70-73.",
     "rollback": "Ordinary scoped revert of review-only inventory and appended fields; preserve prior records and product refs."
+  },
+  "h01_cl06_non_dpkg_publisher_security_review_20261204": {
+    "date": "2026-12-04",
+    "parent": "58442aa42a61394d2dc4cb8283729183eff81232",
+    "classification": "PUBLISHER_SOURCE_AND_METADATA_REVIEW_NOT_PHYSICAL_IMAGE_OR_SECURITY_APPROVAL",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "authority": "Existing Rev45 B / Rev59; no CL02 reopen; preserve parallel CL05 new record",
+    "architecture": {
+      "master_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+      "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+      "read_sections": "R03, IBR-C, T1 03.2",
+      "effect": "No normative, API, schema or product source change."
+    },
+    "image": {
+      "manifest": "sha256:d755a91aff87574a57060f86ecc0d55f83ccb51ceec6ec6f904c1210d018d998",
+      "dockerfile": "docker-library/postgres@ac9627dcf544a8454f212a12ddeebfcdc0803d3e:16/bookworm/Dockerfile",
+      "dockerfile_blob": "18f3c6a83b73434def54ccfa53cad795f91496f6",
+      "repo_info_blob": "92c17fcc697dabb5b28cac4f9aef11ac32876e15",
+      "finding": "Gosu and copied entrypoint scripts are outside dpkg inventory; sample listen_addresses=* and volume require isolated disposable runtime/network and no trust authentication. Publisher metadata only."
+    },
+    "gosu": {
+      "status": "HOLD_ACTUAL_NON_DPKG_BINARY_PROVENANCE_AND_REACHABILITY",
+      "source_commit": "29b939aa5bd4dc588af765b8248f6e39150d2565",
+      "version": "1.20",
+      "binary_path": "/usr/local/bin/gosu",
+      "publisher_release": "https://github.com/tianon/gosu/releases/tag/1.20",
+      "asset_bytes": 1774474,
+      "asset_sha256": "b1892636c281590f34bc63c1118f058cd9de66c4ea463772e3909672d8b302ac",
+      "signature_sha256": "cc08c8b99953396c88ea15955b489d378ad28da511c69ec0deccf137679ef827",
+      "dockerfile_key_fingerprint": "B42F6819007F00F88E364FD4036A9C25BF357DD4",
+      "go_version": "1.24.6 (publisher report)",
+      "go_mod_blob": "6abe2ddfa1e3de4ab334463463c7c7c14cb1668f",
+      "license": "Apache-2.0",
+      "license_blob": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+      "security_blob": "62f44a15b25e18b72d9f44c74280a7a8b84da9f0",
+      "dependencies": {
+        "github.com/moby/sys/user": "0.4.1",
+        "golang.org/x/sys": "0.1.0"
+      },
+      "advisory": "https://pkg.go.dev/vuln/GO-2026-6686; release reports update; older compiler requires reachability review, not blanket vulnerability",
+      "next": "Hash actual final image member without executing; compare publisher binary/signature with trusted key, inspect mode/build/module metadata and reachable Go advisories and static dependency license/notice obligations. Include copied entrypoint scripts."
+    },
+    "client": {
+      "status": "PUBLISHER_HASH_AND_DECLARED_DEPENDENCIES_MATCH_ONLY",
+      "pyproject_blob": "feba73988e0df8d02974e0ce705fc8fa87bb0cbd",
+      "python": "3.13.17 win_amd64",
+      "requires": "tzdata on win32; typing-extensions only Python <3.13; no binary/c extra in selected pure driver",
+      "psycopg": {
+        "url": "https://pypi.org/project/psycopg/3.3.9/",
+        "sha256": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6",
+        "license": "LGPL-3.0-only"
+      },
+      "tzdata": {
+        "url": "https://pypi.org/pypi/tzdata/2026.6/json",
+        "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+        "bytes": 348210,
+        "license": "Apache-2.0",
+        "publisher_vulnerabilities": "empty array; not full clearance"
+      },
+      "native": "Rev72 -2 archive candidate; official sidecar and actual archive unavailable; historical Rev71 lock unchanged."
+    },
+    "debian": {
+      "status": "HOLD_ACTUAL_PACKAGE_VERSIONS_AND_REACHABILITY",
+      "openssl": "https://security-tracker.debian.org/tracker/CVE-2026-63072; bookworm fix 3.0.22-1~deb12u1 for this CVE only",
+      "libxml2": "https://security-tracker.debian.org/tracker/source-package/libxml2",
+      "curl": "https://security-tracker.debian.org/tracker/source-package/curl",
+      "postgres": "https://www.postgresql.org/about/news/postgresql-187-1712-1616-1520-1425-and-19-rc-2-released-3442/; release fixes do not close base/native chain"
+    },
+    "physical": {
+      "registry": "curl exit 6 DNS resolution",
+      "edb": "curl exit 28 DNS timeout; official sidecar web inaccessible",
+      "tzdata_download": "failed",
+      "archives": "Seven top-level ZIP inventories; no CL06 raw OCI/DLL/wheel identified; nested historical archives not exhaustively expanded",
+      "layers": "0/13",
+      "db": "0/2",
+      "tests": "0/13 NOT_RUN"
+    },
+    "metrics": {
+      "checklist": "4/10 unchanged",
+      "source": "581/594 unchanged",
+      "plan": "55/170 unchanged",
+      "weighted": "HESAPLANAMADI",
+      "new_product_tests": 0,
+      "product_source_delta": 0,
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0
+    },
+    "next": "Codex only physical raw image and native artifact collection/checks unavailable here. Central owner reviews resulting inventory/advisories/license/lock; original runner after approval. CL05 parallel; CL02 HOLD. No install, container start, DB, real grant or CI.",
+    "rollback": "Normal scoped revert of this record; prior records and product preserved."
   }
 }
