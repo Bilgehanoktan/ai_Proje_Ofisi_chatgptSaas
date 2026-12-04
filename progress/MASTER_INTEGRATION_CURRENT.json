@@ -23186,8 +23186,7 @@
     "tests": "NOT_RUN plan-only",
     "next": "Codex CL01/02 resolve existing loader and mandatory technical evidence; ChatGPT CL05 approved physical native artifact readiness and exact source transfer preparation, plus independent existing protected PG/WorkItem contract closure; no routine D0 candidate work.",
     "rollback": "Ordinary scoped revert of three governance files, preserving all previous history and product branches."
-  }
-,
+  },
   "h01_rev58_cl02_local_recovery_disk_handover_20261203": {
     "revision": 58,
     "date": "2026-12-03",
@@ -23820,5 +23819,93 @@
       "evidence_files_transferred": 1
     },
     "rollback": "Ordinary scoped revert of evidence and central record, preserving Codex original branch, source, checkpoint and prior evidence."
+  },
+  "h01_rev68_cl05_cdata_entity_suspension_backport_20261204": {
+    "revision": 68,
+    "date": "2026-12-04",
+    "classification": "NEW_UPSTREAM_SECURITY_BACKPORT_AND_ORIGINAL_REGRESSION_CANDIDATE_NOT_NATIVE_BUILD_OR_PRODUCT_TRANSFER",
+    "parent": "b899037e03c1825a0e0970d3c5413b8f8e30b591",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "authority": "Existing Rev45 B / Rev59 and WORKING_STANDARD; CL05 central writer, no new installation, build approval or product promotion",
+    "advisory": {
+      "id": "CVE-2026-141596",
+      "published": "2026-12-02",
+      "source": "https://security-tracker.debian.org/tracker/CVE-2026-141596",
+      "upstream_pr": "https://github.com/libexpat/libexpat/pull/1545",
+      "merge": "c878885fe8fbee8b63ab2d7068be70c83cd7f1b4",
+      "first_parent": "d6febd894fd9e1df62af203d16bd478f7e7e50b4",
+      "release": "bbdb35e85b68284cb20ad8876c56e9b80175babb",
+      "scope": "Affected through Expat 2.11.0; actual AIOS native reachability not proven; retain HOLD"
+    },
+    "patches": [
+      {
+        "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/build/patches/expat-5-cdata-entity-suspension.patch",
+        "blob": "f9a5f1bcb42907bdbba01986be4ae9996a37a6a3",
+        "sha256": "51c24da17110fdd736ca059d54b3689bce424202cd68c961587bc4b48e36dbce",
+        "bytes": 2573,
+        "hunks": 3
+      },
+      {
+        "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/build/patches/expat-6-cdata-entity-regression.patch",
+        "blob": "e5c6bce94da44d2693c78eb9ad5c93b5bc7bb247",
+        "sha256": "265096e6c175fb6e09de5dfee768fdbe691f8beb0920a92c0e38f7f4481f27e7",
+        "bytes": 3027,
+        "hunks": 2
+      }
+    ],
+    "postimages": [
+      {
+        "path": "lib/entities.h",
+        "pre": "ed3546fec0e33f14a99c95753357becfaec7c577965dc442d1cefd437acc5e92",
+        "post": "a932c25aeec55bb2d3a0e714739d89380c0c0f2b3452063466ad51441d89c4e1",
+        "upstream_blob": "00edce39efdee3029b3df5ed54159c76b148e63a"
+      },
+      {
+        "path": "lib/xmlparse.c",
+        "pre": "870ef47b3c217909454a675105482385190ac172a86976674894183c9eb92282",
+        "post": "5a53cade85d3ec545fff3064483b880b62525f2d2e8a509b9a02bd82f5553e25",
+        "upstream_blob": "00a98af170073abea05cff296c6a194ad6a615e5"
+      },
+      {
+        "path": "tests/misc_tests.c",
+        "pre": "46f513837611c15cd97b8998abdc1c7b90f1faea0a8533f384b23c0109cf8ee7",
+        "post": "79be03e4f84eaaf3bd8bd091b3524566e1ca5c7d7259e5fc97e434cadbd54a78",
+        "upstream_blob": "a0bac0f3a90ccf5418860e9f5f3ed895efd97213"
+      }
+    ],
+    "validation": {
+      "upstream_first_parent": "3/3 exact postimage replay",
+      "prior_xmlparse": "Rev64/65 exact LF postimage independently matched",
+      "backport": "5/5 unique exact text hunks, no fuzz; source/test additions unchanged; test registration context adapted to release, excludes unrelated upstream XML declaration test",
+      "test_helpers": "handlers.c and handlers.h exact same Git blobs release/parent, helper and type present",
+      "original_tests": [
+        "test_misc_cdata_entity_suspend_wellformed",
+        "test_misc_cdata_entity_suspend_malformed"
+      ],
+      "actual_compile": "NOT_RUN",
+      "original_tests_run": "0/2 NOT_RUN",
+      "physical_source": "Rev65 188/188 retained for OLD four-patch tree only; new six-patch physical replay NOT_RUN",
+      "cumulative": "6 patches, 17 hunks, 5 distinct postimages; 12 source hunks and 5 test hunks; all prior four patches untouched"
+    },
+    "gates": "CL02 disk HOLD, CL03/04 159 NOT_RUN, CL05 native/artifact/lock HOLD, CL06 PG and real authority HOLD, CL07 HOLD; no main/CI/PROD/secret/spend or system change",
+    "metrics": {
+      "source_previous": "581/594",
+      "source_current": "581/594",
+      "remaining": 13,
+      "product_source_delta": 0,
+      "plan": "55/170",
+      "weighted": "HESAPLANAMADI",
+      "core": "12/16",
+      "ui": "21/40",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7",
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0
+    },
+    "next": "Preserve Rev65 physical tree. Replay new two exact patches on fresh copy with strict pre/post hashes, verify all 188 files and 5 postimages. SDK/build-input preflight, original upstream MSVC CTest, then approved MXE/native artifact and lock/SRI/license/affected frontend tests; no old four-patch artifact promotion. CL02 unchanged. Full source archive and Design Master re-audit not performed in this source-only round.",
+    "rollback": "Ordinary revert of two candidate patches and revision-specific governance record; preserve old patch files, physical source, CL02 checkpoint and product refs."
   }
 }
