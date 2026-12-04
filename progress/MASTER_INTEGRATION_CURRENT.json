@@ -24391,7 +24391,32 @@
         "acceptance_delta_pp": 0,
         "ordinal_delta": 0
       },
-      "rollback": "Ordinary scoped revert of this record only; earlier Rev69 and all prior checkpoint/evidence preserved."
+      "rollback": "Ordinary scoped revert of this record only; earlier Rev69 and all prior checkpoint/evidence preserved.",
+      "mxe_head_resolution": {
+        "date": "2026-12-04",
+        "classification": "PASS_PUBLISHER_BUILD_LOG_HEAD_RESOLUTION_ONLY",
+        "repo": "kleisauke/mxe",
+        "branch": "llvm-mingw-20261105",
+        "short_sha": "ed10e008",
+        "commit": "ed10e008aa5926ab4aa9fb1226aee9e889f1aa1f",
+        "tree": "9d0efa837fba5a3caf875920b64c747e991f6731",
+        "commit_date_utc": "2026-11-05T09:16:56Z",
+        "commit_url": "https://github.com/kleisauke/mxe/commit/ed10e008aa5926ab4aa9fb1226aee9e889f1aa1f",
+        "job_url": "https://github.com/libvips/build-win64-mxe/actions/runs/42072378461/job/127403478941",
+        "job_log_line": "2026-11-05T17:13:30.2642330Z #10 5.237 [git-log]   ed10e008 Add `SOURCE_DATE_EPOCH` to environment variables whitelist",
+        "status_blob": "7529ea28c76c4b04235ff634e1c92d0660eda4cb16ec680923465d5fbc1b573a",
+        "makefile_blob": "02584ce23f0e3c7f38002842f2d2f707d2bcda26",
+        "makefile_lines": "91, 526-532: GIT_HEAD := $(shell git rev-parse HEAD); git log --pretty=tformat:'[git-log]   %h %s' -1 | cat",
+        "verification": "Same short SHA and subject in independently hash-checked artifact status blob and original successful Actions job; GitHub API resolves short SHA to full commit; branch head corroborates. Original job emits registry manifest/config digest matching the existing record, and physical artifact config hash matches. Not inferred from branch tip alone.",
+        "registry_manifest": "sha256:bbb2b0346962df0c7d258a13c10370e062eb83b5ebe9e657597a2a53a0b73ad1",
+        "registry_config": "sha256:79ce2eaf8e9f8655c7fc97754898c4eec0932ec9572f735a543542e0e2ab5f2e",
+        "base_material": "sha256:059b2051d977584f515d03f39881bbf3c53cad9a0d1938c69d1b108ccddda48b",
+        "limits": "No physical registry layer .git/HEAD extraction or new registry raw retrieval; Codex raw registry result remains reported evidence. BuildKit materials=false, reproducible=false, no independent signature. Earlier 'embedded clone commit unpinned' superseded only at publisher-log resolution level. Base registry descriptor/layer crosscheck, offline toolchain/packages, SBOM/security/license and six-patch native output evidence remain HOLD.",
+        "status": "CL05 HOLD_NATIVE_ARTIFACT_AND_LOCK; no build/install/pull/test or acceptance; CL02/06 unchanged",
+        "next": "Reconcile existing raw registry evidence and exact immutable base descriptor/layers, then remaining offline material/security/license gates before authorized CL05 native build.",
+        "metrics": "581/594 and 55/170 unchanged; zero product delta, zero acceptance delta; weighted HESAPLANAMADI",
+        "rollback": "Ordinary revert of this one field; preserve all concurrent evidence and product refs."
+      }
     }
   }
 }
