@@ -87,7 +87,7 @@
     "cl02": "UNCHANGED",
     "cl06": "UNCHANGED"
   },
-  "next": "Use approved isolated full source and pinned Cargo/cache; precise updates form_urlencoded@1.2.2 -> 1.2.3, url@2.5.8 -> 2.5.9, rustix@1.1.5 -> 1.1.6; capture actual Cargo-produced diff, compare to review patch; separately resolve host and target metadata; verify archives/licenses before build.",
+  "next": "Supply three physical publisher .crate archives using existing approved acquisition route; run python verify_crates.py DIRECTORY (Python 3.11+); only after verified material and full dependency/license gate, perform pinned offline Cargo resolution and host/target graphs. cargo-c separate release lock and 352 workspace registry artifacts remain open.",
   "metrics": {
     "source": "581/594 unchanged",
     "plan": "55/170 unchanged",
@@ -522,5 +522,91 @@
     "next": "Use approved isolated full source and pinned Cargo/cache; precise updates form_urlencoded@1.2.2 -> 1.2.3, url@2.5.8 -> 2.5.9, rustix@1.1.5 -> 1.1.6; capture actual Cargo-produced diff, compare to review patch; separately resolve host and target metadata; verify archives/licenses before build.",
     "rollback": "Normal scoped revert of review patch and references; original upstream lock intact.",
     "patch_path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/review/librsvg-Cargo.lock.cl05.patch"
+  },
+  "archive_gate_20261204": {
+    "classification": "THREE_CRATE_PHYSICAL_GATE_IMPLEMENTED_SYNTHETIC_PASS_ACTUAL_HOLD",
+    "date": "2026-12-04",
+    "parent": "678be23d7e6d8e954e31edef871db249bcb67d87",
+    "source_owner": "ChatGPT CL05 source review, Codex approved local native execution",
+    "license_refs": [
+      {
+        "name": "url",
+        "version": "2.5.9",
+        "source_commit": "ad1c66cbff6e318393d872641e30589ff9687b9c",
+        "manifest_blob": "f4ac3eafc0f3b8aadd13253c61bf2450ada316ef",
+        "expression": "MIT OR Apache-2.0",
+        "license_blobs": {
+          "LICENSE-APACHE": "965b606f331b51d566b46025f9ff311a7aad0c12",
+          "LICENSE-MIT": "76219eb72e8524f15c21ec93b9b2592da49b5460"
+        }
+      },
+      {
+        "name": "form_urlencoded",
+        "version": "1.2.3",
+        "source_commit": "ad1c66cbff6e318393d872641e30589ff9687b9c",
+        "manifest_blob": "f58689e08e654f9fa54c8c93fc3001b89c86c0e0",
+        "expression": "MIT OR Apache-2.0",
+        "license_blobs": {
+          "LICENSE-APACHE": "16fe87b06e802f094b3fbb0894b137bca2b16ef1",
+          "LICENSE-MIT": "24de6b418eaff2dd4483d3727fd11268eab2f9f7"
+        }
+      },
+      {
+        "name": "rustix",
+        "version": "1.1.6",
+        "source_commit": "4a563ad698b2c20ff848515821023d2265a788d0",
+        "manifest_blob": "289398f255a53b7cff9d3b8f633714586cbb16f4",
+        "expression": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+        "license_blobs": {
+          "LICENSE-APACHE": "16fe87b06e802f094b3fbb0894b137bca2b16ef1",
+          "LICENSE-MIT": "31aa79387f27e730e33d871925e152e35e428031",
+          "LICENSE-Apache-2.0_WITH_LLVM-exception": "f9d81955f4bcb8f96a025e2ecc46f39ec536d465"
+        }
+      }
+    ],
+    "files": [
+      {
+        "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/review/verify_crates.py",
+        "blob": "161743b35bfd7992104ed47e54541ef3d16fc43e",
+        "sha256": "6482dc96fbdd120eeed9e485aae8c3455dafce5fa65b1af24b8915cc84e72067"
+      },
+      {
+        "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/review/test_verify_crates.py",
+        "blob": "ef949f086dbedec9ddaf91e45859e357a449bcfc",
+        "sha256": "d05ccab44e3228e2edfc2f1a0450e672b805d53967d802ace21e69d5a19a8096"
+      },
+      {
+        "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/review/actual_archive_gate.json",
+        "blob": "0e3f75bafcf45868d1e79e7c56c97e093842beee",
+        "sha256": "2a1982a9d6b19a6e94a25c4df3d760b274557d081b916e8f12d9b5a22d26dd7a"
+      }
+    ],
+    "validation": {
+      "synthetic_tests": "8/8 PASS",
+      "tests": [
+        "valid",
+        "wrong checksum",
+        "wrong identity",
+        "changed license bytes",
+        "missing license",
+        "traversal",
+        "duplicate",
+        "missing archive"
+      ],
+      "actual_archive_gate": "HOLD 0/3; exit 2",
+      "cargo_resolver": "NOT_RUN: Cargo absent",
+      "native_build": "NOT_RUN",
+      "actual_licenses": "NOT_VERIFIED"
+    },
+    "scope": "Local Python stdlib read-only archive inspection; no extraction, download, install, build, CI or product lock. License declarations and upstream Git tree references verified; license bytes in physical crates not verified; exact-byte mismatch fails closed pending review. Bounds and path/type checks not a general archive sandbox. Previous tests retained, no repeated product tests. Existing Rev70 and Rev71 CL06 records unchanged.",
+    "next": "Supply three physical publisher .crate archives using existing approved acquisition route; run python verify_crates.py DIRECTORY (Python 3.11+); only after verified material and full dependency/license gate, perform pinned offline Cargo resolution and host/target graphs. cargo-c separate release lock and 352 workspace registry artifacts remain open.",
+    "metrics": {
+      "source": "581/594 unchanged",
+      "plan": "55/170 unchanged",
+      "weighted": "HESAPLANAMADI",
+      "product_delta": 0,
+      "acceptance_delta": 0
+    },
+    "rollback": "Normal scoped revert of this gate candidate and its review references; prior lock patch, evidence and product preserved."
   }
 }

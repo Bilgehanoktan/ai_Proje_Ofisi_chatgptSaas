@@ -24560,6 +24560,57 @@
       },
       "next": "Use approved isolated full source and pinned Cargo/cache; precise updates form_urlencoded@1.2.2 -> 1.2.3, url@2.5.8 -> 2.5.9, rustix@1.1.5 -> 1.1.6; capture actual Cargo-produced diff, compare to review patch; separately resolve host and target metadata; verify archives/licenses before build.",
       "rollback": "Normal scoped revert of review patch and references; original upstream lock intact."
+    },
+    "crate_physical_archive_gate_20261204": {
+      "classification": "THREE_CRATE_PHYSICAL_GATE_IMPLEMENTED_SYNTHETIC_PASS_ACTUAL_HOLD",
+      "parent": "678be23d7e6d8e954e31edef871db249bcb67d87",
+      "source_owner": "ChatGPT CL05 source review, Codex approved local native execution",
+      "review_path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/CL05_OFFLINE_PACKAGING_REVIEW_20261204.json",
+      "files": [
+        {
+          "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/review/verify_crates.py",
+          "blob": "161743b35bfd7992104ed47e54541ef3d16fc43e",
+          "sha256": "6482dc96fbdd120eeed9e485aae8c3455dafce5fa65b1af24b8915cc84e72067"
+        },
+        {
+          "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/review/test_verify_crates.py",
+          "blob": "ef949f086dbedec9ddaf91e45859e357a449bcfc",
+          "sha256": "d05ccab44e3228e2edfc2f1a0450e672b805d53967d802ace21e69d5a19a8096"
+        },
+        {
+          "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/review/actual_archive_gate.json",
+          "blob": "0e3f75bafcf45868d1e79e7c56c97e093842beee",
+          "sha256": "2a1982a9d6b19a6e94a25c4df3d760b274557d081b916e8f12d9b5a22d26dd7a"
+        }
+      ],
+      "validation": {
+        "synthetic_tests": "8/8 PASS",
+        "tests": [
+          "valid",
+          "wrong checksum",
+          "wrong identity",
+          "changed license bytes",
+          "missing license",
+          "traversal",
+          "duplicate",
+          "missing archive"
+        ],
+        "actual_archive_gate": "HOLD 0/3; exit 2",
+        "cargo_resolver": "NOT_RUN: Cargo absent",
+        "native_build": "NOT_RUN",
+        "actual_licenses": "NOT_VERIFIED"
+      },
+      "status": "HOLD_NATIVE_ARTIFACT_AND_LOCK",
+      "scope": "Local Python stdlib read-only archive inspection; no extraction, download, install, build, CI or product lock. License declarations and upstream Git tree references verified; license bytes in physical crates not verified; exact-byte mismatch fails closed pending review. Bounds and path/type checks not a general archive sandbox. Previous tests retained, no repeated product tests. Existing Rev70 and Rev71 CL06 records unchanged.",
+      "metrics": {
+        "source": "581/594 unchanged",
+        "plan": "55/170 unchanged",
+        "weighted": "HESAPLANAMADI",
+        "product_delta": 0,
+        "acceptance_delta": 0
+      },
+      "next": "Supply three physical publisher .crate archives using existing approved acquisition route; run python verify_crates.py DIRECTORY (Python 3.11+); only after verified material and full dependency/license gate, perform pinned offline Cargo resolution and host/target graphs. cargo-c separate release lock and 352 workspace registry artifacts remain open.",
+      "rollback": "Normal scoped revert of this gate candidate and its review references; prior lock patch, evidence and product preserved."
     }
   },
   "h01_rev70_cl06_postgres_publisher_image_and_pure_driver_review_20261204": {
