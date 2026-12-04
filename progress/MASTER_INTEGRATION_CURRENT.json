@@ -24508,5 +24508,71 @@
       "next": "Pin patched URL and rustix source/checksums and resolve target reachability; generate compatible lock only in approved isolated source with pinned Cargo/cache, inspect full effective target graph, verify material/license/advisory closure before native build. Do not repeat retained Expat standalone or CL02 work.",
       "rollback": "Normal revert of this appended pointer only; evidence commit and previous records retained."
     }
+  },
+  "h01_rev70_cl06_postgres_publisher_image_and_pure_driver_review_20261204": {
+    "revision": 70,
+    "date": "2026-12-04",
+    "classification": "PUBLISHER_METADATA_PINS_AND_EXACT_DRIVER_SOURCE_REVIEW_NOT_PHYSICAL_IMAGE_OR_DEPENDENCY_APPROVAL",
+    "parent": "acccd005c3ec1fc2923fff06fa2a4232602eb03a",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "authority": "WORKING_STANDARD 0.10/0.11/0.12; existing isolated DEV only; no acquisition/install/DB execution or independent acceptance this round",
+    "server": {
+      "status": "PASS_PUBLISHER_METADATA_ONLY_PHYSICAL_REGISTRY_AND_SECURITY_HOLD",
+      "tag": "postgres:16.16-bookworm",
+      "repo_info_commit": "417fe1c8b2e6ba3fc82c581480c15f1c53573e03",
+      "repo_info_blob": "92c17fcc697dabb5b28cac4f9aef11ac32876e15",
+      "url": "https://github.com/docker-library/repo-info/blob/417fe1c8b2e6ba3fc82c581480c15f1c53573e03/repos/postgres/remote/16.16-bookworm.md",
+      "index": "sha256:cd0e9518bda5f2ea667ff84d22795d089720c883f288e215d97ce57437e8ef37",
+      "platform": "linux/amd64",
+      "platform_manifest": "sha256:d755a91aff87574a57060f86ecc0d55f83ccb51ceec6ec6f904c1210d018d998",
+      "config": "sha256:76500a7555b1f245546af93974bb208366013cf537fa3038f0bdd493efe0c612",
+      "layers": 13,
+      "compressed_bytes": 161384368,
+      "package": "16.16-1.pgdg12+1",
+      "dockerfile_commit": "ac9627dcf544a8454f212a12ddeebfcdc0803d3e",
+      "dockerfile_blob": "18f3c6a83b73434def54ccfa53cad795f91496f6",
+      "limits": "Publisher repo-info snapshot, not raw registry JSON or physical local image. Direct Hub API inaccessible; local DNS fails, no Docker/postgres/psql. Package inventory, base advisories, license/notice and raw layer/config verification pending; no mutable tag pull."
+    },
+    "driver": {
+      "status": "PURE_PYTHON_ALTERNATIVE_SOURCE_REVIEW_PASS_NATIVE_LOCK_HOLD",
+      "source_commit": "bced8a8993064a378d5ca852215d99f73f4c6cae",
+      "pins": {
+        "psycopg/psycopg/pq/_pq_ctypes.py": "eab01f57fbc49834c480162981095c381055e5cd",
+        "psycopg/psycopg/pq/misc.py": "871f13a81d33a3332493b685145b223ce76be052",
+        "psycopg/psycopg/pq/__init__.py": "bf0b55f2c400345e3db5f9252a8289b448f799a8",
+        "psycopg/pyproject.toml": "feba73988e0df8d02974e0ce705fc8fa87bb0cbd"
+      },
+      "candidate": "Existing pure psycopg 3.3.9 + tzdata 2026.6 with reviewed external libpq 18.7 x64 or equivalent patched libpq; not a new engine. Preserve binary wheel and Rev66 provenance; do not approve/transplant old DLLs.",
+      "finding": "Windows ctypes.util.find_library('libpq.dll') then Path.resolve and ctypes.cdll.LoadLibrary; PSYCOPG_IMPL not forwarded by original runner child_env. Clean dedicated venv without psycopg-binary/psycopg-c or user-site leakage and pinned child PATH/working directory required; verify actual loaded DLL path/hash, native dependencies and pq.__impl__/pq.version() in equivalent child process before execution. No runner change.",
+      "supplier_candidate": {
+        "url": "https://get.enterprisedb.com/postgresql/postgresql-18.7-1-windows-x64-binaries.zip",
+        "checksum_url": "https://get.enterprisedb.com/postgresql/postgresql-18.7-1-windows-x64-binaries.zip.sha256",
+        "publisher_statement": "https://github.com/EnterpriseDB/edb-installers/issues/802#issuecomment-7308369424",
+        "status": "HOLD: sidecar inaccessible, no verified supplier checksum value, physical ZIP or Authenticode validation. Prefer already acquired reviewed artifacts; no new download."
+      },
+      "upstream_security": "https://www.postgresql.org/docs/18/release-18-7.html; 18.7 includes GSS connection leak fix; no blanket claim all 18.4 vulnerabilities affect AIOS."
+    },
+    "source": {
+      "manifest": "117b88ef661eabf30b3f731a1f28a7ff5d0911c6",
+      "runner_blob": "7cde2a62eee46ce4e682451f82a1c6b3245cf94a",
+      "verify_blob": "dd414ebd0b65d8e9c3eec47fdeed03a00e5879e8",
+      "previous": "Rev65 594/594 source and 735 RECORD checks; Rev60 discovery 13/13 retained; original 5+5+3",
+      "actual_pg": "0/13 NOT_RUN",
+      "rls": "NOT_RUN",
+      "protected_commit": "HOLD"
+    },
+    "metrics": {
+      "source": "581/594 unchanged",
+      "plan": "55/170 unchanged",
+      "weighted": "HESAPLANAMADI",
+      "product_source_delta": 0,
+      "new_product_tests": 0,
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0
+    },
+    "next": "Codex: read-only exact registry manifests/config and existing local images; reviewed supplier checksum and physical native inventory via approved route, no daemon/system change or unreviewed download/install. Central technical review exact lock, then two new loopback disposable DBs and original runner. CL05 and CL02 parallel ownership unchanged.",
+    "rollback": "Ordinary scoped revert of record only; preserve all prior records and product refs."
   }
 }
