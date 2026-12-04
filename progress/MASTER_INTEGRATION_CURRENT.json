@@ -24810,5 +24810,76 @@
     },
     "next": "Codex local physical owner: exact -2 publisher sidecar and archive if available under existing authority, static and Authenticode/loaded module evidence, then immutable lock review; original runner unchanged. No repeated Rev71 helper checks or CL02 reopen.",
     "rollback": "Normal scoped revert; retain Rev70/71 historical source/lock and all other work."
+  },
+  "h01_rev73_cl06_offline_image_inventory_20261204": {
+    "revision": 73,
+    "date": "2026-12-04",
+    "parent": "69d2a4e1c9895a264a303511d160250f765cd4ee",
+    "classification": "OFFLINE_DPKG_PACKAGE_AND_COPYRIGHT_INVENTORY_HELPER_ONLY",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "authority": "Existing Rev45 B/Rev59 isolated review; no CL02 reopen, no system/CI/main/PROD or real authority changes",
+    "architecture": {
+      "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+      "bytes": 12198871,
+      "sections": [
+        "396-418 R03",
+        "10398-10419 IBR-C",
+        "21201-21237 T1"
+      ],
+      "effect": "Relevant exact full master sections reread; no normative, product, DB, schema, API or event changes."
+    },
+    "files": [
+      {
+        "path": "candidates/H01-REV71-CL06-OFFLINE-REVIEW-20261204/inventory_cl06_image.py",
+        "blob": "76f865b8ef76febd5cb15f4447dc4f953f963b57",
+        "sha256": "473278b81db490df2ed69df963e2f0fb793da58dcc403970650afebfad8a4ca1"
+      },
+      {
+        "path": "candidates/H01-REV71-CL06-OFFLINE-REVIEW-20261204/test_inventory_cl06_image.py",
+        "blob": "be0527e00aabdd4aa372d7c1a16846258b911e58",
+        "sha256": "191bfc9b0c7e6764105c703bb1683fcda55139807f5472a0be0efcf23075e804"
+      },
+      {
+        "path": "candidates/H01-REV71-CL06-OFFLINE-REVIEW-20261204/CL06-inventory-helper-tests.txt",
+        "blob": "2f9ceb5d3c84f7481d4a81711de989199de0e785",
+        "sha256": "6fd808ba557346a5f79db5a64de1509c5c378a21825022a8b09204a482397928"
+      },
+      {
+        "path": "candidates/H01-REV71-CL06-OFFLINE-REVIEW-20261204/CL06-image-inventory-preflight.json",
+        "blob": "d0f6e0fa1844234dfa412eb1b8114b95b13a8649",
+        "sha256": "6b7eb412bb1d52c3b780f19de9bdeefa6116ae41e490def0807521a11ab940ed"
+      }
+    ],
+    "implementation": "Reuse exact Rev71 verify_image/check_file; offline read of dpkg/status and regular copyright metadata from hashed ordered layers. Apply whiteouts, reject traversal/duplicate layer paths, do not follow links or extract. Exact installed postgresql-16 package version check. This is not full SBOM: non-dpkg components, symlinked copyright resolution, file ownership, full license obligations and advisories require separate review.",
+    "tests": {
+      "command": "python -B -m unittest -v test_inventory_cl06_image",
+      "scope": "Six synthetic helper tests, not product tests or full OCI end-to-end test",
+      "passed": 6,
+      "total": 6,
+      "preflight": "HOLD exit1; missing pinned index raw bytes",
+      "original_pg": "0/13 NOT_RUN"
+    },
+    "blockers": {
+      "registry": "Current container DNS fails for auth.docker.io and EDB sidecar; official sidecar also inaccessible via web. No local Docker/PG or approved raw OCI blobs.",
+      "libpq": "Rev72 actual -2 checksum, Authenticode, physical ABI, transitive dependencies and license/advisory review remain HOLD."
+    },
+    "metrics": {
+      "source_previous": "581/594",
+      "source_current": "581/594",
+      "plan_previous": "55/170",
+      "plan_current": "55/170",
+      "checklist_previous": "4/10",
+      "checklist_current": "4/10",
+      "checklist_scope": "Operational PG closure checklist only, not weighted development or product acceptance",
+      "weighted": "HESAPLANAMADI",
+      "product_source_delta": 0,
+      "new_product_tests": 0,
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0
+    },
+    "next": "Physical owner: use approved original raw registry blobs, exact supplier checksum/archive and existing wheel evidence; run existing byte verifier and new offline inventory, complete actual native and image advisory/license review before approved immutable lock. No system change or unreviewed acquisition; original two local DB/13 PG runner remains unchanged.",
+    "rollback": "Normal scoped revert of this commit; Rev71/72 and product refs preserved."
   }
 }
