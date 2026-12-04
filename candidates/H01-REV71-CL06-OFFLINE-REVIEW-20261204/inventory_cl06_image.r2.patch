@@ -1,0 +1,37 @@
+--- a/inventory_cl06_image.py
++++ b/inventory_cl06_image.py
+@@ -31,6 +31,25 @@
+     return p == q or p.startswith(q + '/') or not q
+ 
+ 
++def member_path(member):
++    # OCI is a POSIX namespace, never a host filesystem path. A literal
++    # backslash in an unrelated regular systemd member is not a separator.
++    raw = member.name
++    if '\\' not in raw:
++        return clean(raw)
++    parts = PurePosixPath(raw).parts
++    require(not raw.startswith('/') and '\0' not in raw and '..' not in parts,
++            'UNSAFE_TAR_PATH')
++    name = '/'.join(parts)
++    roots = ('etc/systemd/', 'usr/lib/systemd/', 'lib/systemd/')
++    require(member.isfile() and name.startswith(roots) and
++            not any(p.startswith('.wh.') for p in parts) and
++            not (tracked(name) or ancestor(STATUS, name) or
++                 ancestor(DOC, name) or name.startswith(DOC + '/')),
++            'UNSAFE_TAR_PATH')
++    return name
++
++
+ def overlay(root, layers):
+     state, kinds = {}, {}
+     for digest, size in layers:
+@@ -38,7 +57,7 @@
+         changes, removals, opaque, seen = {}, [], [], set()
+         with tarfile.open(blob, 'r|gz') as tf:
+             for member in tf:
+-                name = clean(member.name)
++                name = member_path(member)
+                 if not name:
+                     continue
+                 pp = PurePosixPath(name)

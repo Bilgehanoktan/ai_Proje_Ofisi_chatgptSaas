@@ -25886,5 +25886,85 @@
     },
     "next": "Resolve physical Cargo-c lock and stage0/vendor bytes under approved acquisition; review remaining RustSec ranges; resolve parent changes with actual offline resolver and original tests. Do not install or use comparator patches as approved locks.",
     "rollback": "Scoped normal revert; historical locks/patches/CL06 remain intact."
+  },
+  "h01_cl06_physical_evidence_and_inventory_r2_20261205": {
+    "date": "2026-12-05",
+    "parent": "052b51e12db1604508ca8cbafbada0bca8a802fc",
+    "classification": "REPORTED_PHYSICAL_ACQUISITION_AND_EXACT_REVIEW_PATCH_ONLY",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "authority": "Rev45 B / Rev59 unchanged; no install, container start, DB, CI/main/PROD or real authority; independent final separate.",
+    "architecture": {
+      "blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+      "sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+      "bytes": 12198871,
+      "scope": "R03 and 03.2 actual archived master sections reread; no normative changes."
+    },
+    "reported": {
+      "comment": 213470507,
+      "commit": "1153f1c018b710896f33b5ca769a9dc6faec6c73",
+      "zip_bytes": 551662734,
+      "zip_sha256": "a2f924d3589d96652a60a4571a4709edfcce6cf0d110c13edb609a279c7ea238",
+      "manifest_rows": 33,
+      "oci": "16/16 reported; all 16 manifest identities match exact Rev71 lock; raw bytes not present centrally",
+      "wheels": "2/2 manifest hashes match exact lock; reported local copy origin directory unverified",
+      "native": "EDB -2 389514869 bytes; reported official SHA256 74f3740a2e7844118857f297c2067d226f8f2b0652de96022ce54bb27cd60a79 matches Rev72 candidate; 22284 CRC and 450 selected hashes reported. Publisher checksum URL not accessible centrally.",
+      "inventory": "Unmodified Rev73 HOLD UNSAFE_TAR_PATH. Reported alternate single 454-byte regular systemd member omission yielded 155 packages and 152 direct copyright hashes; missing libgcc-s1, libncursesw6, libstdc++6; exact member and inventory JSON not supplied centrally.",
+      "raw_available": false
+    },
+    "review_patch": {
+      "preimage_blob": "76f865b8ef76febd5cb15f4447dc4f953f963b57",
+      "postimage_blob": "e293cfc37ee61a8bb849aa199f7611b6adf686aa",
+      "postimage_sha256": "b9ad16932db3978bdce4bfa1c3e657f648ec796923b8152b55c69f438808a03e",
+      "files": [
+        {
+          "path": "candidates/H01-REV71-CL06-OFFLINE-REVIEW-20261204/inventory_cl06_image.r2.patch",
+          "blob": "665dbb00e9f075cdb36984f6e5723e960e28283a",
+          "sha256": "f89703133e1ae7b97a0ac9cbe3433e6ce8f7a8a713d9ac8ea60ca66221e24bcb"
+        },
+        {
+          "path": "candidates/H01-REV71-CL06-OFFLINE-REVIEW-20261204/test_inventory_cl06_r2.py",
+          "blob": "1536204b8451b6bacb45a7f1688c44da46b67bc0",
+          "sha256": "30a1de4977ba23adf9d2d643f0bffd5f29354215dd07fb0ecc7a991bf687b91c"
+        },
+        {
+          "path": "candidates/H01-REV71-CL06-OFFLINE-REVIEW-20261204/CL06-r2-before.log",
+          "blob": "04e0cffe88c74c6cd2b4ddf815c47a2aa1f16bb8",
+          "sha256": "efdfc2b59558eaa3414d08e67e2bfc01a260a44862bbaf1e50408b7c82612a2d"
+        },
+        {
+          "path": "candidates/H01-REV71-CL06-OFFLINE-REVIEW-20261204/CL06-r2-after.log",
+          "blob": "84593ecc9037114aef35215fc3c635b6ec7ef672",
+          "sha256": "431dc2c8112553327efcbd79a9091006c72a0b3e15679f78978a9ca1ef0186ec"
+        }
+      ],
+      "scope": "Narrow regular systemd POSIX literal-backslash handling only; duplicate detection retained, traversal, metadata path, whiteout, symlink and other roots remain fail closed; no extraction. Preserve original Rev73; patch reviewed but actual member path unknown and physical replay NOT_RUN. Copyright alias handling not changed.",
+      "tests": "Python 3.13.5; 7 new methods before 5 PASS, 1 failure, 1 error; after 13/13 PASS including original 6; synthetic helper only, no product test."
+    },
+    "gates": {
+      "physical": "REPORTED_PASS",
+      "inventory": "HOLD_R2_PHYSICAL_REPLAY",
+      "license": "HOLD",
+      "advisory": "HOLD",
+      "native": "HOLD",
+      "lock": "HOLD",
+      "db": "0/2",
+      "pg": "0/13 NOT_RUN",
+      "rls": "NOT_RUN",
+      "ai_brain": "BLOCKED reported; no bypass, no modification"
+    },
+    "metrics": {
+      "checklist": "4/10 retained pending criteria mapping",
+      "source": "581/594 unchanged",
+      "plan": "55/170 unchanged",
+      "weighted": "HESAPLANAMADI",
+      "product_source_delta": 0,
+      "new_product_tests": 0,
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0
+    },
+    "next": "Use existing raw bytes only. Obtain small raw verify.json, image-inventory.json, image-inventory-observed-member.json, image-path-diagnostics.json, native-inventory.json and checksum sidecar; apply exact R2 patch in fresh review copy, compare resulting package rows; inspect 3 actual copyright aliases, native PE import/export/signature and dependency/version/license/advisory closure, gosu/entrypoint physical review. New immutable approved DEV lock only after technical gates. CL05 separate and CL02 not reopened.",
+    "rollback": "Scoped normal revert of four review files and appended central record; original Rev71/73 and product preserved."
   }
 }

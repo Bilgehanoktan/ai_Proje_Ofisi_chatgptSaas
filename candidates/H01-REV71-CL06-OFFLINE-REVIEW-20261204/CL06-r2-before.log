@@ -1,0 +1,43 @@
+test_literal_duplicate_still_rejected (test_inventory_cl06_r2.PathTests.test_literal_duplicate_still_rejected) ... FAIL
+test_literal_in_metadata_rejected (test_inventory_cl06_r2.PathTests.test_literal_in_metadata_rejected) ... ok
+test_literal_outside_systemd_rejected (test_inventory_cl06_r2.PathTests.test_literal_outside_systemd_rejected) ... ok
+test_literal_symlink_rejected (test_inventory_cl06_r2.PathTests.test_literal_symlink_rejected) ... ok
+test_literal_systemd_path (test_inventory_cl06_r2.PathTests.test_literal_systemd_path) ... ERROR
+test_literal_traversal_rejected (test_inventory_cl06_r2.PathTests.test_literal_traversal_rejected) ... ok
+test_literal_whiteout_rejected (test_inventory_cl06_r2.PathTests.test_literal_whiteout_rejected) ... ok
+
+======================================================================
+ERROR: test_literal_systemd_path (test_inventory_cl06_r2.PathTests.test_literal_systemd_path)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/data/cl06_review_r2/test_inventory_cl06_r2.py", line 13, in test_literal_systemd_path
+    state, _ = overlay(self.root, [a])
+               ~~~~~~~^^^^^^^^^^^^^^^^
+  File "/mnt/data/cl06_review_r2/inventory_cl06_image.py", line 41, in overlay
+    name = clean(member.name)
+  File "/mnt/data/cl06_review_r2/inventory_cl06_image.py", line 19, in clean
+    require(not name.startswith('/') and '\\' not in name and '\0' not in name,
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            'UNSAFE_TAR_PATH')
+            ^^^^^^^^^^^^^^^^^^
+  File "/mnt/data/cl06_review_r2/verify_cl06_artifacts.py", line 13, in require
+    raise ValueError(reason)
+ValueError: UNSAFE_TAR_PATH
+
+======================================================================
+FAIL: test_literal_duplicate_still_rejected (test_inventory_cl06_r2.PathTests.test_literal_duplicate_still_rejected)
+----------------------------------------------------------------------
+ValueError: UNSAFE_TAR_PATH
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/mnt/data/cl06_review_r2/test_inventory_cl06_r2.py", line 19, in test_literal_duplicate_still_rejected
+    with self.assertRaisesRegex(ValueError, 'DUPLICATE_LAYER_PATH'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "DUPLICATE_LAYER_PATH" does not match "UNSAFE_TAR_PATH"
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.015s
+
+FAILED (failures=1, errors=1)
