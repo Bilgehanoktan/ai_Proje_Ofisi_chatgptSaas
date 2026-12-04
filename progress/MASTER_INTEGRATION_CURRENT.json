@@ -23738,5 +23738,87 @@
       "product_source_delta": 0
     },
     "rollback": "Ordinary scoped revert of governance record only. Preserve original Rev65 evidence, wheels, old image/volumes, CL02 checkpoint, product refs."
+  },
+  "h01_rev67_codex_cl02_evidence_integration_20261204": {
+    "revision": 67,
+    "date": "2026-12-04",
+    "classification": "EXACT_CODEX_EVIDENCE_TRANSFER_NOT_PRODUCT_SOURCE_OR_ACCEPTANCE",
+    "parent": "f1e24c116a8812225303267c09ae899e2ad8044d",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "codex": {
+      "previous_review": "107d11ff050d88a9c1d09f6bf83037b82ff385d0",
+      "new_branch": "review/cl02-windows-native-evidence-20261203",
+      "head": "d27366544a51b4f37fac7e5ffdc41183d30fdbda",
+      "tree": "10c4783fe7550dc9601fa4047a06ecd375594bda",
+      "exact_delta": {
+        "path": "evidence/Rev43/windows-native-build-20261203.md",
+        "blob": "7a568b0b48f52601aa90f565e75783c3acef77d9",
+        "bytes": 3082,
+        "product_paths": 0
+      },
+      "tree_comparison": {
+        "codex_product_files": 393,
+        "canonical_product_files": 587,
+        "candidate_product_files": 595,
+        "canonical_same": 319,
+        "canonical_only": 194,
+        "canonical_changed": 74,
+        "candidate_same": 317,
+        "candidate_only": 202,
+        "candidate_changed": 76,
+        "codex_only": 0,
+        "decision": "No branch merge or historical product overwrite; exact evidence blob only."
+      }
+    },
+    "cl01": {
+      "status": "CODEX_REPORTED_SCOPED_PASS_REUSED_NOT_INDEPENDENT",
+      "perl": "5.42.3 Text::Template 1.56 output42 exit0; five native components, two DLLs from publisher archive",
+      "nasm": "3.02 x64 COFF and MSVC 14.52.37025 link/export smoke",
+      "maturin": "1.16.0 upstream Sigstore matching source/version/workflow/hash reported",
+      "cffi": "2.1.0 cp313.17 x64 wheel SHA256 e102b029690e850ebba3e75d5df278c50f4bd0414ab010ea1db7d42dba203409; 30 RECORD files; C and callback42; 13 source input pins",
+      "cargo": "2488 files and 32 package summaries; separate local lock, historical review lock unchanged",
+      "limit": "Raw wheel, full logs, lock bytes not supplied in new commit; evidence report only; do not count again or approve entire environment."
+    },
+    "cl02": {
+      "status": "HOLD_DISK_CAPACITY",
+      "latest": "Codex reports OpenSSL 4.0.4 VC-WIN64A no-shared configure, 6052 source and 1393 work files verified, seven invalid COFF archives rebuilt on guest, legacy.dll link passed; missing PDB warnings",
+      "reconciliation": "Intermediate Codex build steps do not supersede later Rev58 host disk interruption, no durable new checkpoint or wheel. No rerun, pagefile/VM/system change.",
+      "next": "When adequate approved capacity exists, resume preserved exact checkpoint; full OpenSSL build/upstream tests, cryptography wheel and runtime ABI/RECORD still required."
+    },
+    "cl03_04": {
+      "status": "HOLD",
+      "reported": "12 candidate preimages, 593 historical manifest source report and 159 methods in 12 modules. Rev65 later 594/594 source evidence retained at exact candidate SHA, not conflicting test result.",
+      "tests": "159 NOT_RUN; no transfer A10/B2; Rev50/55-R1 signed consumer gates retained."
+    },
+    "cl05": {
+      "status": "HOLD_NATIVE_ARTIFACT",
+      "reported": "Codex Sharp 0.35.6/libvips 8.18.8 graph and GVDB input; publisher base lock SHA256 a231d3b4af04d091c5a4cea6e308a6121f92e5fc180ac7139ea434d461d44d4c; two older patch checks retained but Rev65 four patches/188 files supersede source subset. No npm install or patched native artifact.",
+      "next": "Use Rev65 exact source, standalone MSVC/SDK prerequisite and original CTest; separate approved MXE/libvips chain and actual artifact SRI, affected frontend tests before C1."
+    },
+    "cl06": {
+      "status": "REV66_DRIVER_REVIEW_RETAINED",
+      "next": "Exact safe PostgreSQL image and native client/advisory/license/ABI technical gate; 13 original PG tests on approved isolated environment, no real authority."
+    },
+    "authority": "CEO-0174/0179=B and Rev45/59; Codex final text about owner approval is not new main merge or release authority. No CI/main/PROD changes.",
+    "metrics": {
+      "source_previous": "581/594",
+      "source_current": "581/594",
+      "plan_previous": "55/170",
+      "plan_current": "55/170",
+      "weighted": "HESAPLANAMADI",
+      "core": "12/16",
+      "ui": "21/40",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7",
+      "product_source_delta": 0,
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0,
+      "new_product_tests": 0,
+      "evidence_files_transferred": 1
+    },
+    "rollback": "Ordinary scoped revert of evidence and central record, preserving Codex original branch, source, checkpoint and prior evidence."
   }
 }
