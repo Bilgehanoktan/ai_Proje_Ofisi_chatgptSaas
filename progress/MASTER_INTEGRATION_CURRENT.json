@@ -24027,6 +24027,141 @@
       "ordinal_delta": 0
     },
     "next": "Reuse existing standalone Windows PASS_REPORTED without rerun. Collect existing REV68_REPORT.json, LastTest.log and CMakeCache.txt raw bytes when available; verify local MXE RepoDigest/platform/identity when engine is already available; pin complete native build graph before any separately authorized native build. No new CEO decision for evidence review.",
-    "rollback": "ordinary scoped revert of evidence/record only, preserve existing local artifacts, prior patches, product refs and CL02 checkpoint"
+    "rollback": "ordinary scoped revert of evidence/record only, preserve existing local artifacts, prior patches, product refs and CL02 checkpoint",
+    "artifact_readback_20261204": {
+      "classification": "STANDALONE_MSVC_X64_RELEASE_BUILD_AND_CTEST_EVIDENCE_VERIFIED_NOT_MXE_SHARP_OR_PRODUCT_ACCEPTANCE",
+      "review_parent": "ccad0d661ee43919c7ae49bd4eb409f6cc212fb5",
+      "authority": "H01 requested reuse and evidence-only update; no rerun; no raw logs/binaries uploaded to GitHub",
+      "source_report": {
+        "hash_match": "PASS",
+        "prior_source_verified": 188,
+        "successor_source_verified": 188,
+        "postimage_pins": "5/5 PASS against Rev64/Rev68",
+        "postimages": {
+          "lib/xmlparse.c": "5a53cade85d3ec545fff3064483b880b62525f2d2e8a509b9a02bd82f5553e25",
+          "lib/random_dev_urandom.c": "09c5165725280b1e286527701a16406e493855406f41e957b201c5c906564500",
+          "tests/basic_tests.c": "947678efec8a0fca19da0224031db52824836f80980a137a6956a618c08e7699",
+          "lib/entities.h": "a932c25aeec55bb2d3a0e714739d89380c0c0f2b3452063466ad51441d89c4e1",
+          "tests/misc_tests.c": "79be03e4f84eaaf3bd8bd091b3524566e1ca5c7d7259e5fc97e434cadbd54a78"
+        },
+        "toolchain_inventory_entries": 22,
+        "reported_valid_signatures": 12,
+        "prior_six_tools_match": true,
+        "scope": "Verified uploaded report bytes and matching claims; actual source tree not uploaded or rehashed. Preparation report compile/ctest NOT_RUN is historical pre-build state superseded by later CTest/cache and DLL evidence."
+      },
+      "prior_inventory_artifacts": [
+        {
+          "file": "REV68_REPORT.json",
+          "bytes": 9608,
+          "sha256": "8bf511a71ad692a910f04edf390f3f0c629a77d414a5a81faead40b6a7ea700f",
+          "byte_hash_match": "PASS"
+        },
+        {
+          "file": "LastTest.log",
+          "bytes": 861,
+          "sha256": "d14ccdefbccb94d5577a8c19063db4623f2de55657072a014ecd80ae2e31982e",
+          "byte_hash_match": "PASS"
+        },
+        {
+          "file": "CMakeCache.txt",
+          "bytes": 22450,
+          "sha256": "70a436c9a38490e8551e4716a278537bf15abbecd66dc2a9507a186bd95b3f03",
+          "byte_hash_match": "PASS"
+        },
+        {
+          "file": "libexpat.dll",
+          "bytes": 183296,
+          "sha256": "d034cf7d510a7efa23c50c70e7003106ebb14923bb79be71ef8be0119e4449fa",
+          "byte_hash_match": "PASS"
+        },
+        {
+          "file": "libexpat.lib",
+          "bytes": 22306,
+          "sha256": "ab719ed409531ee39f1d5ace347b9583b7c510387ec797c187f16942d081bc37",
+          "byte_hash_match": "PASS"
+        }
+      ],
+      "additional_artifacts": [
+        {
+          "file": "CTestCostData.txt",
+          "bytes": 25,
+          "sha256": "0eedf67ea525310edfba5adcf7d018a29fa6d6c5b626d26dd774ecac94a1452a",
+          "scope": "runtests 1 56.3646"
+        },
+        {
+          "file": "CTestTestfile.cmake",
+          "bytes": 777,
+          "sha256": "ac6ab2341cc17be5dff13f174d149f2a6114ad539a41e7871be7b19ec4a35299",
+          "scope": "one original runtests registration matches log executable/build directory"
+        },
+        {
+          "file": "expat_config.h",
+          "bytes": 3408,
+          "sha256": "a7aa061e201678596e2ac6bc0161663ad409bc160848a13731062b36599ac2bb",
+          "scope": "2.11.0 XML_GE=1 XML_DTD XML_NS context1024"
+        },
+        {
+          "file": "libexpat.exp",
+          "bytes": 13297,
+          "sha256": "d272bcc2f28052c1316325f96650f24310add9ad14d0730b702dc3f251e0a045",
+          "scope": "AMD64 COFF export object"
+        }
+      ],
+      "standalone": {
+        "build": "PASS_EVIDENCE_VERIFIED",
+        "ctest": "PASS_EVIDENCE_VERIFIED",
+        "version": "2.11.0",
+        "configuration": "Release",
+        "compiler": "MSVC 14.52.37025 Hostx64/x64",
+        "generator": "NMake Makefiles",
+        "target": "x64",
+        "flags": "/O2 /Ob2 /DNDEBUG; /machine:x64",
+        "shared_library": true,
+        "xml_ge": 1,
+        "xml_dtd": true,
+        "xml_ns": true,
+        "char_type": "char",
+        "fuzzers": false,
+        "asan": false,
+        "ctest_registered": 1,
+        "ctest_passed": 1,
+        "ctest_failed": 0,
+        "checks": 5640,
+        "failed_checks": 0,
+        "elapsed_seconds": 56.36,
+        "executed_at_local": "2026-12-04 18:47–18:48 Europe/Istanbul",
+        "binary_static_inspection": "PE32+ AMD64 0x8664 DLL, six sections; XML_ExpatVersion/Info exports; imports KERNEL32.dll, VCRUNTIME140.dll and UCRT API-set libraries; .lib ar archive, .exp AMD64 COFF",
+        "limitations": "Original aggregate runtime log verified; no individual named method results, no runtests.exe or full compile/link logs, no independent source-to-binary reproducibility or runtime-loaded DLL path verification; no execution in this review. 5640 checks are not unique test methods. MSVC shared library is not MXE static Expat input."
+      },
+      "mxe_current": {
+        "status": "HOLD_AWAITING_CODEX_CL05_INVENTORY",
+        "prior_inventory": "Rev69 LOCAL_DOCKER_UNAVAILABLE, not proof image absent",
+        "codex_review_refs": "No new CL05/MXE review ref found in review/ matching refs; CL02 review advanced separately to bca8f533c85cc4f141738ebdad7d76e9b46902d3, untouched",
+        "reuse": "Retain existing Rev69 native chain source pins, MXE commit/tree and publisher base lock hash; no repeated Sharp/libvips source review",
+        "required_before_build": [
+          "Exact existing OCI image repository digest/index, linux/amd64 platform manifest digest and config image ID; verify raw descriptor/config and local identity against trusted publisher provenance/source revision and pinned base Dockerfile; labels alone insufficient.",
+          "Bind build-win64-mxe source commit 0b873b8e526fafc41840a4007c123213febf04ea / tree 12409a0090a2ae5923ed35e6e0e08712e3fbe376, actual embedded MXE source/toolchain and immutable base layers/packages; pin packaging debian image and offline build inputs.",
+          "Complete SHA256 inventory of exact dependency archives, GLib/GVDB pins, six existing Expat patches, all five postimages, configure/build flags and static linkage; prove no network fetch or unpatched prebuilt substitution.",
+          "Transitive dependency SBOM, current security advisory applicability/mitigation and license/notice/corresponding-source obligations incl. LGPL static linkage; pin notices rather than mutable main. Resolve missing evidence before build."
+        ],
+        "required_after_build_before_transfer": [
+          "Patched MXE libvips 8.18.8 native ZIP and DLL/import library hashes with build log and affected native tests; provenance from six-patch MXE tree to actual linked outputs.",
+          "Sharp 0.35.6 Windows x64 .node and bundled DLL PE/ABI/imports/load-path, Node-API compatibility and original affected tests; verify actual TGZ SHA256/SHA512 SRI, SBOM and license notice chain.",
+          "Reviewed immutable successor package/lock and affected frontend build/typecheck/regression; no change to lock in this round."
+        ],
+        "native_package": "HOLD_NOT_RUN",
+        "frontend_lock": "UNCHANGED_HOLD"
+      },
+      "scope": "One existing central Rev69 record extended, no new parallel record, no sensitive logs or binary uploads. No product, manifest, lock, CI, main or CL02 modifications. No new test or build. No normative architecture change; full Design Master not re-audited for evidence-only update.",
+      "metrics": {
+        "source": "581/594 unchanged",
+        "product_source_delta": 0,
+        "new_tests_executed": 0,
+        "acceptance_delta_pp": 0,
+        "weighted": "HESAPLANAMADI"
+      },
+      "next": "Codex supplies only sanitized CL05 local MXE inventory with OCI digest/config/platform/source provenance and dependency/license gaps; compare against retained pins, resolve missing prebuild gates. Do not repeat Expat MSVC test or start installation/download/build without applicable approval.",
+      "rollback": "Ordinary revert of this evidence-only central JSON change; earlier Rev69 transcript and historical entries retained."
+    }
   }
 }
