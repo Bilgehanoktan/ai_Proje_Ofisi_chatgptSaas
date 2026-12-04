@@ -26075,5 +26075,165 @@
     "next": "Existing authorized workstation only: run exact R2 using existing Rev71 HOLD lock and existing OCI blobs, no acquisition; compare original and R2 inventory and actual member diagnostic, then separate alias observation candidate on same bytes. Collect requested small raw evidence ZIP plus official sidecar, native static Authenticode/PE/import-export/version inventory and Gosu/entrypoint readback; independent technical review before new lock. No CL02/CL05/AI-BRAIN change.",
     "rollback": "Normal scoped revert of review helper files and appended central record; original R2, Rev73, Rev71 and all CL05/CL02 records remain untouched.",
     "path": "candidates/H01-REV71-CL06-OFFLINE-REVIEW-20261204/CL06_R2_ALIAS_REVIEW_PREPARATION_20261205.json"
+  },
+  "h01_cl06_r2_physical_evidence_readback_and_native_security_triage_20261205": {
+    "date": "2026-12-05",
+    "parent": "f35cc9466b723bf41cac0fc1777a770e3a99a9db",
+    "classification": "CENTRAL_EVIDENCE_ZIP_BYTE_HASH_READBACK_AND_TARGETED_ADVISORY_TRIAGE_NOT_RUNTIME_OR_APPROVAL",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "authority": "Rev45 B/Rev57/Rev59; read-only evidence assessment and central record only; all install/start/DB/CI/main/PROD/real authority gates unchanged",
+    "evidence": {
+      "branch": "review/cl06-r2-physical-evidence-20261205",
+      "commit": "d70c3f1089e4ed1c2714bf1133b4132f8dac9c8d",
+      "parent": "1ac2e27952a3632e64c528ba2e6bf668a5912941",
+      "tree": "eca3841fed1a14b812796857ba3094c111cb1248",
+      "path": "candidates/H01-REV71-CL06-OFFLINE-REVIEW-20261204/CL06-R2-small-evidence-20261205.zip",
+      "blob": "128a8cba615ed892cee22b11cd4d5e6957dd0fd3",
+      "bytes": 348103,
+      "sha256": "f2a68c307ee495f9f99a1893a9e66de42325e78f0820310646b13ee5d64d6237",
+      "manifest_sha256": "42ddccb7b51a3862c0693fe75f14bbae55b7ebd7a4d86c9081eee13826676292",
+      "verification": "Central base64 readback, recomputed ZIP SHA256, decoded 11 entries, 10/10 manifest hashes match. Underlying 551MB physical archive not read independently. No repeated acquisition or test.",
+      "r2_inventory_sha256": "3a2b40e67b49568eb8f3b81b1336f865d9d369300db15888368367a02e51684a",
+      "r2_inventory_equals_observed_member": true,
+      "dpkg_status_sha256": "ca3480ab143e9912f91404b0879e998b0c5eb4ed8023a4f3376b70d603f59a1d",
+      "package_count": 155,
+      "direct_copyright": 152,
+      "alias_hash_matches": 3,
+      "aliases": [
+        [
+          "libgcc-s1",
+          "gcc-12-base",
+          "12.2.0-14+deb12u1",
+          "da8191658b3452ce9caf31638ba61dab31a38c619fa39df119812e050f592fd3"
+        ],
+        [
+          "libstdc++6",
+          "gcc-12-base",
+          "12.2.0-14+deb12u1",
+          "da8191658b3452ce9caf31638ba61dab31a38c619fa39df119812e050f592fd3"
+        ],
+        [
+          "libncursesw6",
+          "libtinfo6",
+          "6.4-4",
+          "f0974fb41778e23c94111ff90da0546de8971f8270c58877283d372e6bd7f17e"
+        ]
+      ],
+      "path_diagnostic": {
+        "layer": "c367c796bb8284d4d7ede9a1563f394f0184648f9535a6c46c03ea8e186f8c06",
+        "name": "usr/lib/systemd/system/system-systemd\\x2dcryptsetup.slice",
+        "bytes": 454,
+        "type": "0"
+      },
+      "scope_limit": "R2 physical replay reported; identical output is corroborating, not independent execution or proof of member count. Full copyright/notice text, underlying binary bytes, runtime ABI and full advisory review not present."
+    },
+    "native": {
+      "archive_sha256": "74f3740a2e7844118857f297c2067d226f8f2b0652de96022ce54bb27cd60a79",
+      "sidecar_hash": "1fda29d8bdb93a209e6b6768e47290f848564aa63f018c206fc04ae2cd867d09",
+      "archive_and_sidecar_report_match": true,
+      "edb_rows": [
+        [
+          "libpq.dll",
+          "18.7",
+          "bf9eac3237b25dff24fce8b5c6065970f8659add26cb20e21dd89bb35d75d2d1"
+        ],
+        [
+          "libcrypto-3-x64.dll",
+          "3.5.9",
+          "61844dbb9fe284c9ad8681a1ee87727066613c88e25caf6adfa6872ce1b3f3ed"
+        ],
+        [
+          "libssl-3-x64.dll",
+          "3.5.9",
+          "dcbe4a4565003fb0ae46d4c746d4240227b1ae73d60d1e0959f686b92b77eec4"
+        ],
+        [
+          "libintl-9.dll",
+          "0.19.8",
+          "22785ac141a9376d0c5da93d95f91ec0469903c784281096fec9ec72909ecdbf"
+        ],
+        [
+          "libiconv-2.dll",
+          "1.19",
+          "ca13da3517ba14f04514853cb05e908f990ac6f3f448b9935e6936078c265e9c"
+        ]
+      ],
+      "reported_signature": "5/5 Valid EnterpriseDB; 5/5 x64; 5/5 archive row hash/length match; 118/118 reported required exports; host comparator rows 21; API-set/load/runtime ABI NOT_RUN",
+      "advisory": {
+        "source": "https://openssl-library.org/news/openssl-3.5-notes/",
+        "date": "2026-12-01",
+        "current": "3.5.9",
+        "fixed": "3.5.10",
+        "severity": "Low maximum per upstream",
+        "ids": [
+          "CVE-2026-35190",
+          "CVE-2026-84785",
+          "CVE-2026-84786",
+          "CVE-2026-88822",
+          "CVE-2026-88823",
+          "CVE-2026-95691",
+          "CVE-2026-95692",
+          "CVE-2026-107493",
+          "CVE-2026-107494",
+          "CVE-2026-107496",
+          "CVE-2026-120666",
+          "CVE-2026-121482",
+          "CVE-2026-124709"
+        ],
+        "decision": "HOLD_PENDING_BACKPORT_OR_PATCHED_VENDOR_AND_REACHABILITY; version range evidence is not proven exploitability or a critical severity claim. Evaluate supplier supported -3 candidate only after official link/checksum and actual DLL versions; not verified or approved.",
+        "candidate_hint": "https://gist.github.com/mkevenaar/675e3f672bda54270f8d7f5415f9374d",
+        "candidate_checksum": "NOT_VERIFIED",
+        "license": "libintl and libiconv LGPL upstream; exact vendor notices and applicable obligations pending; pgAdmin/StackBuilder not in runtime scope."
+      }
+    },
+    "image_triage": {
+      "pg": "16.16 server and 18.7 client current supported minor versions in official version policy; specific RLS CVE-2026-120154 and CVE-2026-116311 fixed at 16.16; not proof of actual RLS",
+      "pg_source": "https://www.postgresql.org/support/security/",
+      "libpq5": "19.0-2.pgdg12+1 separately inventoried; not Windows libpq18.7",
+      "openssl": "3.0.22-1~deb12u2 matches Debian security listed version in viewed snapshot, but upstream version comparison alone does not cover Debian backports or newer advisories",
+      "openssl_source": "https://security-tracker.debian.org/tracker/source-package/openssl",
+      "glibc": {
+        "version": "2.36-9+deb12u14",
+        "cve": "CVE-2026-5450",
+        "source": "https://security-tracker.debian.org/tracker/CVE-2026-5450",
+        "status": "Debian lists vulnerable, bookworm no-dsa minor issue; scope reachability pending"
+      },
+      "libxml2": {
+        "version": "2.9.14+dfsg-1.3~deb12u6",
+        "cve": "CVE-2026-11979",
+        "source": "https://security-tracker.debian.org/tracker/CVE-2026-11979",
+        "status": "xmlcatalog interactive utility issue marked unimportant/disputed upstream; installed utility and actual reachability not established, do not equate source match with active exposure"
+      },
+      "gosu": "Physical SHA256 matches publisher pin in report; Go toolchain/dependencies advisory and distribution notices pending; no binary execution",
+      "entrypoint": "2/2 source blob pins and enforce-initdb target match evidence",
+      "license": "155/155 copyright references (152 direct + 3 aliases) not full notice/license content acceptance",
+      "full_155_package_advisory": "HOLD_NOT_COMPLETE"
+    },
+    "gates": {
+      "zip_integrity": "PASS",
+      "physical_inventory": "REPORTED_PASS_EVIDENCE_RECONCILED",
+      "copyright_reference_coverage": "155/155",
+      "security_license": "HOLD",
+      "native": "HOLD",
+      "immutable_lock": "HOLD",
+      "db": "0/2",
+      "original_pg": "0/13 NOT_RUN",
+      "rls": "NOT_RUN",
+      "ai_brain": "BLOCKED unchanged"
+    },
+    "metrics": {
+      "checklist": "4/10 unchanged",
+      "source": "581/594 unchanged",
+      "plan": "55/170 unchanged",
+      "weighted": "HESAPLANAMADI",
+      "product_source_delta": 0,
+      "new_product_tests": 0,
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0
+    },
+    "next": "Central advisory triage on existing inventory and exact vendor notices; verify official EDB -3 metadata only first, avoid unnecessary archive acquisition. Resolve actual supported DLL chain and Go/OCI risks; then scoped immutable DEV lock, isolated ABI smoke, two disposable databases and original runner. No repeated R2/alias test or CL02 reopen. CL05 unaffected.",
+    "rollback": "Normal scoped revert of appended record; physical evidence branch, all historical review locks and product unchanged."
   }
 }
