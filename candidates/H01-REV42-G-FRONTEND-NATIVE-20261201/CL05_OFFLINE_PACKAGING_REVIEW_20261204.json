@@ -87,7 +87,7 @@
     "cl02": "UNCHANGED",
     "cl06": "UNCHANGED"
   },
-  "next": "Review URL 2.5.9 and rustix 1.1.6 candidate provenance, constraints and target reachability; resolve chrono maintenance. No lock change until review. Inspect retained archive and cargo-c lock bytes, full Cargo vendor and licenses, native advisories, exact target make graph. CL05 HOLD_NATIVE_ARTIFACT_AND_LOCK.",
+  "next": "Use approved isolated full source and pinned Cargo/cache; precise updates form_urlencoded@1.2.2 -> 1.2.3, url@2.5.8 -> 2.5.9, rustix@1.1.5 -> 1.1.6; capture actual Cargo-produced diff, compare to review patch; separately resolve host and target metadata; verify archives/licenses before build.",
   "metrics": {
     "source": "581/594 unchanged",
     "plan": "55/170 unchanged",
@@ -152,5 +152,375 @@
       "range_examples": 8
     },
     "scope": "No native build, no product transfer, no license clearance, no new independent acceptance. Exact target graph pending."
+  },
+  "lock_remediation_20261204": {
+    "classification": "THREE_RECORD_STATIC_LOCK_PATCH_CANDIDATE_NOT_CARGO_RESOLVER_OUTPUT",
+    "date": "2026-12-04",
+    "parent": "dd3d96188c0d7bf76a97fd064de116ca0f6c7a2f",
+    "original_lock_blob": "5de35fb53eebc6ce5b7e0299927cdad6fabc0be3",
+    "index_commit": "b004bd043d6a0a618739d73ba97b21af42e5335e",
+    "source": "GNOME/librsvg@0c074d0a25adefd65843067306f9bc1fb609f68f",
+    "changes": [
+      {
+        "name": "url",
+        "from": "2.5.8",
+        "to": "2.5.9",
+        "old_checksum": "ff67a8a4397373c3ef660812acab3268222035010ab8680ec4215f38ba3d0eed",
+        "expected_archive_sha256": "f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a",
+        "index_path": "3/u/url",
+        "index_blob": "d14bf8ce09bee5f69a2c78c37524176a18526284",
+        "yanked": false,
+        "rust_version": "1.63",
+        "archive": "https://static.crates.io/crates/url/url-2.5.9.crate",
+        "physical_archive": "NOT_VERIFIED",
+        "license": "HOLD_PHYSICAL_LICENSE_NOT_VERIFIED",
+        "non_dev_requirement_changes": [
+          {
+            "name": "form_urlencoded",
+            "req": "^1.2.3",
+            "target": null,
+            "optional": false
+          },
+          {
+            "name": "idna",
+            "req": "^1.1.0",
+            "target": null,
+            "optional": false
+          },
+          {
+            "name": "percent-encoding",
+            "req": "^2.3.2",
+            "target": null,
+            "optional": false
+          },
+          {
+            "name": "serde",
+            "req": "^1.0",
+            "target": null,
+            "optional": true
+          },
+          {
+            "name": "serde_derive",
+            "req": "^1.0",
+            "target": null,
+            "optional": true
+          }
+        ]
+      },
+      {
+        "name": "form_urlencoded",
+        "from": "1.2.2",
+        "to": "1.2.3",
+        "old_checksum": "cb4cb245038516f5f85277875cdaa4f7d2c9a0fa0468de06ed190163b1581fcf",
+        "expected_archive_sha256": "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e",
+        "index_path": "fo/rm/form_urlencoded",
+        "index_blob": "53e97cf6e7a1fd88ededfdd7f8cd09f5bd9bdb86",
+        "yanked": false,
+        "rust_version": "1.51",
+        "archive": "https://static.crates.io/crates/form_urlencoded/form_urlencoded-1.2.3.crate",
+        "physical_archive": "NOT_VERIFIED",
+        "license": "HOLD_PHYSICAL_LICENSE_NOT_VERIFIED",
+        "non_dev_requirement_changes": [
+          {
+            "name": "percent-encoding",
+            "req": "^2.3.2",
+            "target": null,
+            "optional": false
+          }
+        ]
+      },
+      {
+        "name": "rustix",
+        "from": "1.1.5",
+        "to": "1.1.6",
+        "old_checksum": "891efababe418670775f199f0d233d84843c227a0949a883ce15b37c78d6629d",
+        "expected_archive_sha256": "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa",
+        "index_path": "ru/st/rustix",
+        "index_blob": "57451ee990e1116c4065ae8e044c01b04432ed97",
+        "yanked": false,
+        "rust_version": "1.65",
+        "archive": "https://static.crates.io/crates/rustix/rustix-1.1.6.crate",
+        "physical_archive": "NOT_VERIFIED",
+        "license": "HOLD_PHYSICAL_LICENSE_NOT_VERIFIED",
+        "non_dev_requirement_changes": [
+          {
+            "name": "bitflags",
+            "req": "^2.9.2",
+            "target": null,
+            "optional": false
+          },
+          {
+            "name": "rustc-std-workspace-core",
+            "req": "^1.0.1",
+            "target": null,
+            "optional": true
+          },
+          {
+            "name": "libc",
+            "req": "^0.2.182",
+            "target": "cfg(all(not(windows), any(rustix_use_libc, miri, not(all(target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\")))))))",
+            "optional": false
+          },
+          {
+            "name": "libc",
+            "req": "^0.2.182",
+            "target": "cfg(all(not(rustix_use_libc), not(miri), target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\"))))",
+            "optional": true
+          },
+          {
+            "name": "errno",
+            "req": "^0.3.10",
+            "target": "cfg(all(not(windows), any(rustix_use_libc, miri, not(all(target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\")))))))",
+            "optional": false
+          },
+          {
+            "name": "errno",
+            "req": "^0.3.10",
+            "target": "cfg(windows)",
+            "optional": false
+          },
+          {
+            "name": "errno",
+            "req": "^0.3.10",
+            "target": "cfg(all(not(rustix_use_libc), not(miri), target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\"))))",
+            "optional": true
+          },
+          {
+            "name": "linux-raw-sys",
+            "req": "^0.12",
+            "target": "cfg(all(any(target_os = \"linux\", target_os = \"android\"), any(rustix_use_libc, miri, not(all(target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\")))))))",
+            "optional": false
+          },
+          {
+            "name": "linux-raw-sys",
+            "req": "^0.12",
+            "target": "cfg(all(not(rustix_use_libc), not(miri), target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\"))))",
+            "optional": false
+          },
+          {
+            "name": "rustc-std-workspace-alloc",
+            "req": "^1.0.1",
+            "target": null,
+            "optional": true
+          },
+          {
+            "name": "windows-sys",
+            "req": ">=0.52, <0.62",
+            "target": "cfg(windows)",
+            "optional": false
+          }
+        ]
+      }
+    ],
+    "incoming": [
+      {
+        "consumer": "tempfile 3.27.0",
+        "dependency": "rustix",
+        "requirement": "^1.1.4",
+        "target": "cfg(any(unix, target_os = \"wasi\"))",
+        "pass": true
+      },
+      {
+        "consumer": "librsvg workspace url = 2 (rsvg and librsvg-c; rsvg_convert dev)",
+        "dependency": "url",
+        "requirement": "^2",
+        "pass": true
+      },
+      {
+        "consumer": "url 2.5.9",
+        "dependency": "form_urlencoded",
+        "requirement": "^1.2.3",
+        "pass": true
+      }
+    ],
+    "static_dependency_checks": [
+      {
+        "consumer": "url",
+        "dependency": "form_urlencoded",
+        "req": "^1.2.3",
+        "locked": [
+          "1.2.3"
+        ],
+        "target": null,
+        "status": "PASS_STATIC"
+      },
+      {
+        "consumer": "url",
+        "dependency": "idna",
+        "req": "^1.1.0",
+        "locked": [
+          "1.1.0"
+        ],
+        "target": null,
+        "status": "PASS_STATIC"
+      },
+      {
+        "consumer": "url",
+        "dependency": "percent-encoding",
+        "req": "^2.3.2",
+        "locked": [
+          "2.3.2"
+        ],
+        "target": null,
+        "status": "PASS_STATIC"
+      },
+      {
+        "consumer": "url",
+        "dependency": "serde",
+        "req": "^1.0",
+        "locked": [
+          "1.0.229"
+        ],
+        "target": null,
+        "status": "PASS_STATIC"
+      },
+      {
+        "consumer": "url",
+        "dependency": "serde_derive",
+        "req": "^1.0",
+        "status": "OPTIONAL_NOT_IN_ORIGINAL_LOCK_EDGES",
+        "target": null
+      },
+      {
+        "consumer": "form_urlencoded",
+        "dependency": "percent-encoding",
+        "req": "^2.3.2",
+        "locked": [
+          "2.3.2"
+        ],
+        "target": null,
+        "status": "PASS_STATIC"
+      },
+      {
+        "consumer": "rustix",
+        "dependency": "bitflags",
+        "req": "^2.9.2",
+        "locked": [
+          "2.13.2"
+        ],
+        "target": null,
+        "status": "PASS_STATIC"
+      },
+      {
+        "consumer": "rustix",
+        "dependency": "rustc-std-workspace-core",
+        "req": "^1.0.1",
+        "status": "OPTIONAL_NOT_IN_ORIGINAL_LOCK_EDGES",
+        "target": null
+      },
+      {
+        "consumer": "rustix",
+        "dependency": "libc",
+        "req": "^0.2.182",
+        "locked": [
+          "0.2.191"
+        ],
+        "target": "cfg(all(not(windows), any(rustix_use_libc, miri, not(all(target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\")))))))",
+        "status": "PASS_STATIC"
+      },
+      {
+        "consumer": "rustix",
+        "dependency": "libc",
+        "req": "^0.2.182",
+        "locked": [
+          "0.2.191"
+        ],
+        "target": "cfg(all(not(rustix_use_libc), not(miri), target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\"))))",
+        "status": "PASS_STATIC"
+      },
+      {
+        "consumer": "rustix",
+        "dependency": "errno",
+        "req": "^0.3.10",
+        "locked": [
+          "0.3.14"
+        ],
+        "target": "cfg(all(not(windows), any(rustix_use_libc, miri, not(all(target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\")))))))",
+        "status": "PASS_STATIC"
+      },
+      {
+        "consumer": "rustix",
+        "dependency": "errno",
+        "req": "^0.3.10",
+        "locked": [
+          "0.3.14"
+        ],
+        "target": "cfg(windows)",
+        "status": "PASS_STATIC"
+      },
+      {
+        "consumer": "rustix",
+        "dependency": "errno",
+        "req": "^0.3.10",
+        "locked": [
+          "0.3.14"
+        ],
+        "target": "cfg(all(not(rustix_use_libc), not(miri), target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\"))))",
+        "status": "PASS_STATIC"
+      },
+      {
+        "consumer": "rustix",
+        "dependency": "linux-raw-sys",
+        "req": "^0.12",
+        "locked": [
+          "0.12.1"
+        ],
+        "target": "cfg(all(any(target_os = \"linux\", target_os = \"android\"), any(rustix_use_libc, miri, not(all(target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\")))))))",
+        "status": "PASS_STATIC"
+      },
+      {
+        "consumer": "rustix",
+        "dependency": "linux-raw-sys",
+        "req": "^0.12",
+        "locked": [
+          "0.12.1"
+        ],
+        "target": "cfg(all(not(rustix_use_libc), not(miri), target_os = \"linux\", any(target_endian = \"little\", any(target_arch = \"s390x\", target_arch = \"powerpc\")), any(target_arch = \"arm\", all(target_arch = \"aarch64\", target_pointer_width = \"64\"), target_arch = \"riscv64\", all(rustix_use_experimental_asm, target_arch = \"powerpc\"), all(rustix_use_experimental_asm, target_arch = \"powerpc64\"), all(rustix_use_experimental_asm, target_arch = \"s390x\"), all(rustix_use_experimental_asm, target_arch = \"mips\"), all(rustix_use_experimental_asm, target_arch = \"mips32r6\"), all(rustix_use_experimental_asm, target_arch = \"mips64\"), all(rustix_use_experimental_asm, target_arch = \"mips64r6\"), target_arch = \"x86\", all(target_arch = \"x86_64\", target_pointer_width = \"64\"))))",
+        "status": "PASS_STATIC"
+      },
+      {
+        "consumer": "rustix",
+        "dependency": "rustc-std-workspace-alloc",
+        "req": "^1.0.1",
+        "status": "OPTIONAL_NOT_IN_ORIGINAL_LOCK_EDGES",
+        "target": null
+      },
+      {
+        "consumer": "rustix",
+        "dependency": "windows-sys",
+        "req": ">=0.52, <0.62",
+        "locked": [
+          "0.61.2"
+        ],
+        "target": "cfg(windows)",
+        "status": "PASS_STATIC"
+      }
+    ],
+    "validation": {
+      "original_records": 361,
+      "candidate_records": 361,
+      "changed_records": 3,
+      "changed_dependency_edges": 0,
+      "exact_preimage": true,
+      "patch_replay": true,
+      "old_checksums_match_registry": true,
+      "non_yanked": true,
+      "cargo_resolver": "NOT_RUN_CARGO_AND_APPROVED_CACHE_UNAVAILABLE",
+      "actual_feature_target_graph": "NOT_RUN",
+      "native_build": "NOT_RUN"
+    },
+    "mxe_target": {
+      "rust_target": "x86_64-pc-windows-gnullvm",
+      "host": "Linux amd64",
+      "recipe_blob": "0517bde8195d28e33866dcda0bc77cfaeb9fae0d",
+      "rsvg_convert": "disabled",
+      "tests": false,
+      "rustix_incoming": "tempfile 3.27.0 ^1.1.4 cfg(any(unix, target_os = \"wasi\")); not proof of full Linux host graph; cargo-c separate lock not inspected",
+      "chrono": "rsvg dev and rsvg_convert normal; selected recipe disables tests and rsvg-convert; host/complete feature graph still open"
+    },
+    "scope": "Review patch only; not placed under auto-applied build/patches. No approved Cargo/cache or archive bytes in current environment; no download, install, build, product lock or CI. Static requirements checked for explicit range forms; optional features and complete resolver behavior not proven.",
+    "next": "Use approved isolated full source and pinned Cargo/cache; precise updates form_urlencoded@1.2.2 -> 1.2.3, url@2.5.8 -> 2.5.9, rustix@1.1.5 -> 1.1.6; capture actual Cargo-produced diff, compare to review patch; separately resolve host and target metadata; verify archives/licenses before build.",
+    "rollback": "Normal scoped revert of review patch and references; original upstream lock intact.",
+    "patch_path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/review/librsvg-Cargo.lock.cl05.patch"
   }
 }
