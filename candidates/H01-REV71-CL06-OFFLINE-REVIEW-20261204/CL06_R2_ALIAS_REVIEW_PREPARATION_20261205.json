@@ -1,0 +1,108 @@
+{
+  "date": "2026-12-05",
+  "parent": "1ac2e27952a3632e64c528ba2e6bf668a5912941",
+  "classification": "EXACT_R2_SOURCE_REPLAY_AND_SYNTHETIC_DOC_ALIAS_HELPER_NOT_PHYSICAL_REVIEW",
+  "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+  "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+  "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+  "authority": "Rev45 B/Rev57/Rev59; CL06 source/helper review only. Physical execution owner remains existing Codex local environment; no install, container start, DLL load, DB, CI, main, PROD or actual authority.",
+  "r2": {
+    "preimage_blob": "76f865b8ef76febd5cb15f4447dc4f953f963b57",
+    "preimage_sha256": "473278b81db490df2ed69df963e2f0fb793da58dcc403970650afebfad8a4ca1",
+    "patch_blob": "665dbb00e9f075cdb36984f6e5723e960e28283a",
+    "patch_sha256": "f89703133e1ae7b97a0ac9cbe3433e6ce8f7a8a713d9ac8ea60ca66221e24bcb",
+    "postimage_blob": "e293cfc37ee61a8bb849aa199f7611b6adf686aa",
+    "postimage_sha256": "b9ad16932db3978bdce4bfa1c3e657f648ec796923b8152b55c69f438808a03e",
+    "verification": "Actual git apply --check and git apply in separate local copy PASS; original preserved; not physical layer replay."
+  },
+  "alias": {
+    "postimage_sha256": "4f77a55c9ad26b36b822dcf9330860b80422af1cfb660dea8c4f3a0796131c4b",
+    "scope": "Separate optional instrumentation patch to exact R2; capture logical member counts, final symlink target and origin layer metadata, source package/version. Helper resolves only confined doc symlinks, checks installed target package and regular final copyright bytes; rejects cycles, path escape, internal parent traversal, hardlinks and ambiguous packages. Logical tar member count not raw PAX header count. No actual aliases observed; no package names/versions guessed. Keep R2 unchanged.",
+    "files": [
+      {
+        "path": "candidates/H01-REV71-CL06-OFFLINE-REVIEW-20261204/inventory_cl06_image.alias-observation.patch",
+        "blob": "25265cc1093f523b5b8d4ec782834eb3849a26e5",
+        "sha256": "3920041474bda93c02b46df01fef756fbb3bfb0caa56503f41cc2f851622e175"
+      },
+      {
+        "path": "candidates/H01-REV71-CL06-OFFLINE-REVIEW-20261204/review_cl06_copyright_aliases.py",
+        "blob": "b1fea23497a983f6165bb5dbb297cbd34a4252d0",
+        "sha256": "092baf70c75fabb16845e77cc21deaa92d00377bde38bb84b66ead17a493c268"
+      },
+      {
+        "path": "candidates/H01-REV71-CL06-OFFLINE-REVIEW-20261204/test_review_cl06_copyright_aliases.py",
+        "blob": "df426a15731893681c45acc1ec8ffb5dcc3a4f27",
+        "sha256": "1525e2bd742fc1de8902752e4fedc128e317bf3e593353ad882604cfccb6e371"
+      },
+      {
+        "path": "candidates/H01-REV71-CL06-OFFLINE-REVIEW-20261204/CL06-alias-helper-tests.log",
+        "blob": "887a3879b7dfc21f60b8f03846e583942dd543b3",
+        "sha256": "cfde42371458d619b6f683f8c6ce7aacd34c3d847f657b3525d1cc9bd0089ceb"
+      }
+    ],
+    "tests": {
+      "python": "3.13.5",
+      "command": "python -m unittest -v test_review_cl06_copyright_aliases",
+      "result": "10/10 PASS",
+      "classification": "new synthetic helper methods only",
+      "prior_r2": "13/13 prior synthetic PASS preserved, not rerun"
+    }
+  },
+  "physical": {
+    "mounted_zip_archives_checked": 7,
+    "expected_physical_bundle_bytes": 551662734,
+    "raw_available": false,
+    "downloaded": false,
+    "oci": "0/13 physical replay this turn; prior reported 16/16 blob identities preserved",
+    "aliases": "0/3 NOT_RUN",
+    "dll": "NOT_RUN",
+    "gosu_entrypoint": "NOT_RUN",
+    "raw_reports_missing": [
+      "verify.json",
+      "image-inventory.json",
+      "image-inventory-observed-member.json",
+      "image-path-diagnostics.json",
+      "native-inventory.json",
+      "image-inventory-r2.json",
+      "EDB official SHA-256 sidecar",
+      "native DLL report",
+      "copyright-alias-review.json",
+      "Gosu and entrypoint readback"
+    ]
+  },
+  "local_delivery": {
+    "classification": "review preparation ZIP, not physical evidence ZIP",
+    "name": "AIOS_CL06_R2_ALIAS_REVIEW_PREPARATION_20261205.zip",
+    "bytes": 22664,
+    "entries": 13,
+    "sha256": "ce052a283b505ea0019cc1cf8d6f31a46ad46ace45f5ee68f159352e9cf65d4b",
+    "integrity": "ZIP CRC PASS; SHA256SUMS included; local delivery only"
+  },
+  "gates": {
+    "physical": "REPORTED_PASS prior; central raw HOLD",
+    "r2_physical": "NOT_RUN",
+    "license": "HOLD",
+    "advisory": "HOLD",
+    "native": "HOLD",
+    "lock": "HOLD",
+    "db": "0/2 HOLD",
+    "pg": "0/13 NOT_RUN",
+    "rls": "NOT_RUN",
+    "ai_brain": "BLOCKED unchanged; no bypass"
+  },
+  "metrics": {
+    "checklist_previous": "4/10",
+    "checklist_current": "4/10",
+    "source_previous": "581/594",
+    "source_current": "581/594",
+    "plan_previous": "55/170",
+    "plan_current": "55/170",
+    "weighted": "HESAPLANAMADI",
+    "product_source_delta": 0,
+    "new_product_tests": 0,
+    "acceptance_delta_pp": 0,
+    "ordinal_delta": 0
+  },
+  "next": "Existing authorized workstation only: run exact R2 using existing Rev71 HOLD lock and existing OCI blobs, no acquisition; compare original and R2 inventory and actual member diagnostic, then separate alias observation candidate on same bytes. Collect requested small raw evidence ZIP plus official sidecar, native static Authenticode/PE/import-export/version inventory and Gosu/entrypoint readback; independent technical review before new lock. No CL02/CL05/AI-BRAIN change.",
+  "rollback": "Normal scoped revert of review helper files and appended central record; original R2, Rev73, Rev71 and all CL05/CL02 records remain untouched."
+}

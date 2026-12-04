@@ -1,0 +1,78 @@
+--- a/inventory_cl06_image.py
++++ b/inventory_cl06_image.py
+@@ -50,13 +50,16 @@
+     return name
+ 
+ 
+-def overlay(root, layers):
++def overlay(root, layers, *, observed=None):
+     state, kinds = {}, {}
++    origins, links, counts = {}, {}, []
+     for digest, size in layers:
+         blob = check_file(root, digest, digest, size)
+         changes, removals, opaque, seen = {}, [], [], set()
++        member_count = 0
+         with tarfile.open(blob, 'r|gz') as tf:
+             for member in tf:
++                member_count += 1
+                 name = member_path(member)
+                 if not name:
+                     continue
+@@ -82,19 +85,26 @@
+                     require(0 <= member.size <= MAX_METADATA, 'METADATA_SIZE_HOLD')
+                     data = tf.extractfile(member).read(MAX_METADATA + 1)
+                     require(len(data) == member.size, 'TRUNCATED_METADATA')
+-                changes[name] = (kind, data)
++                changes[name] = (kind, data, member.linkname if member.issym() else None)
++        counts.append({'digest': digest, 'logical_members': member_count})
+         # Whiteouts affect lower layers only, irrespective of tar member order.
+         for q in removals + opaque:
+             for name in list(kinds):
+                 if ancestor(name, q) and (q in removals or name != q):
+                     kinds.pop(name, None); state.pop(name, None)
+-        for name, (kind, data) in changes.items():
++                    links.pop(name, None); origins.pop(name, None)
++        for name, (kind, data, target) in changes.items():
+             if kind != 'dir':
+                 for child in list(kinds):
+                     if child != name and ancestor(child, name):
+                         kinds.pop(child, None); state.pop(child, None)
++                        links.pop(child, None); origins.pop(child, None)
+             kinds[name] = kind
+             state.pop(name, None)
++            links.pop(name, None)
++            origins[name] = digest
++            if target is not None:
++                links[name] = target
+             if data is not None:
+                 state[name] = data
+     # Do not resolve archive links or trust files hidden beneath them.
+@@ -102,10 +112,12 @@
+         parents = PurePosixPath(p).parents
+         require(all(kinds.get(str(a), 'dir') == 'dir' for a in parents), 'METADATA_ANCESTOR_NOT_DIRECTORY: ' + p)
+     require(STATUS in state and kinds.get(STATUS) == 'file', 'DPKG_STATUS_MISSING_OR_LINK')
++    if observed is not None:
++        observed.update(links=links, origins=origins, layers=counts)
+     return state, kinds
+ 
+ 
+-def packages(raw):
++def packages(raw, *, include_source=False):
+     result, seen = [], set()
+     for para in re.split(r'\n\s*\n', raw.decode('utf-8', 'strict').strip()):
+         fields = {}
+@@ -122,7 +134,13 @@
+         key = (name, arch)
+         require(key not in seen, 'DUPLICATE_PACKAGE_ID')
+         seen.add(key)
+-        result.append({'package': name, 'architecture': arch, 'version': ver})
++        row = {'package': name, 'architecture': arch, 'version': ver}
++        if include_source:
++            source = fields.get('Source', name)
++            match = re.fullmatch(r'([a-z0-9][a-z0-9+.-]*)(?: \(([^\s()]+)\))?', source)
++            require(match is not None, 'INVALID_SOURCE_FIELD')
++            row.update(source_package=match[1], source_version=match[2] or ver)
++        result.append(row)
+     require(result, 'EMPTY_DPKG_INVENTORY')
+     return sorted(result, key=lambda x: (x['package'], x['architecture']))
+ 
