@@ -87,7 +87,7 @@
     "cl02": "UNCHANGED",
     "cl06": "UNCHANGED"
   },
-  "next": "Before native build approval, inspect retained GLib archive and GVDB tree, complete physical OCI/base inventory, target effective graph, full Cargo vendor/lock/security/license and Sharp npm dev inputs. Apply only this reviewed replacement in isolated sharp-libvips source; verify exact ZIP->libvips TGZ->Sharp TGZ DLL SHA256, ABI and actual runtime path. No old prebuilt substitution.",
+  "next": "Review URL 2.5.9 and rustix 1.1.6 candidate provenance, constraints and target reachability; resolve chrono maintenance. No lock change until review. Inspect retained archive and cargo-c lock bytes, full Cargo vendor and licenses, native advisories, exact target make graph. CL05 HOLD_NATIVE_ARTIFACT_AND_LOCK.",
   "metrics": {
     "source": "581/594 unchanged",
     "plan": "55/170 unchanged",
@@ -96,5 +96,61 @@
     "acceptance_delta": 0,
     "ordinal_delta": 0
   },
-  "rollback": "Normal revert of these new candidate files only; previous six patches, evidence and lock intact."
+  "rollback": "Normal revert of these new candidate files only; previous six patches, evidence and lock intact.",
+  "cargo_inventory_20261204": {
+    "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/CL05_LIBRSVG_CARGO_INVENTORY_20261204.json",
+    "lock_blob": "5de35fb53eebc6ce5b7e0299927cdad6fabc0be3",
+    "rustsec_commit": "8dd68b7c17215d78c6e099d5b13e1443128276df",
+    "counts": {
+      "workspace": 361,
+      "registry": 352,
+      "local": 9,
+      "distinct_names": 348,
+      "lock_dependency_edges": 812
+    },
+    "assessments": {
+      "PATCHED_RANGE": 45,
+      "MAINTENANCE_REVIEW": 1,
+      "UNAFFECTED_RANGE": 1,
+      "AFFECTED_VERSION_RANGE_REVIEW": 2
+    },
+    "blockers": [
+      {
+        "id": "RUSTSEC-2026-0543",
+        "name": "chrono",
+        "version": "0.4.45",
+        "status": "MAINTENANCE_REVIEW"
+      },
+      {
+        "id": "RUSTSEC-2026-0486",
+        "name": "rustix",
+        "version": "1.1.5",
+        "status": "AFFECTED_VERSION_RANGE_REVIEW"
+      },
+      {
+        "id": "RUSTSEC-2026-0592",
+        "name": "url",
+        "version": "2.5.8",
+        "status": "AFFECTED_VERSION_RANGE_REVIEW"
+      }
+    ],
+    "cargo_c_lock": {
+      "version": "0.10.26",
+      "url": "https://github.com/lu-zero/cargo-c/releases/download/v0.10.26/Cargo.lock",
+      "publisher_reported_size": 104788,
+      "publisher_reported_sha256": "d3cb865d40625de197b71fa591f1f24c0593b5a24b46b7c126eae7fecf7be315",
+      "physical_status": "NOT_VERIFIED; tag tree Cargo.lock absent; release asset metadata only"
+    },
+    "validation": {
+      "workspace_count": true,
+      "registry_count": true,
+      "local_count": true,
+      "registry_checksum_format": true,
+      "unique_id": true,
+      "advisory_index_complete": true,
+      "dependency_edges_resolved": true,
+      "range_examples": 8
+    },
+    "scope": "No native build, no product transfer, no license clearance, no new independent acceptance. Exact target graph pending."
+  }
 }
