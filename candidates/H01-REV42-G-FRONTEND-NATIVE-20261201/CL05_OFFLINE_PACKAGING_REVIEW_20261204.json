@@ -1,0 +1,100 @@
+{
+  "classification": "CL05_PACKAGING_SOURCE_CANDIDATE_AND_SCOPED_SYNTHETIC_TESTS_NOT_NATIVE_BUILD_OR_APPROVAL",
+  "date": "2026-12-04",
+  "parent": "f2609273a862d8d11a5e49c39127e65fb1ccb671",
+  "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+  "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+  "authority": "Existing CL05 review and H01 continuation; no download/pull/install/native build/lock or promotion; no CI",
+  "input_inventory": {
+    "previous_sha256": "32c4b65994affbfe708a3d77f44eaf7bd75fab7060e320398197cf9684f9107c",
+    "entries": 28,
+    "scope": "Prior physical JSON hash verified; scanned mounted ZIP member names, no named native archives found; not Windows disk inventory; native physical archives not rehashed."
+  },
+  "upstream": {
+    "sharp_libvips": "2f980c03e4bdb18da89c4761bfd9828d6b4dd158",
+    "win_sh_blob": "b38d2e08925093b7107608286587a68b77306429",
+    "notices_blob": "e6e343ff638ba6d444e1b5b2d66098bf0e9df098",
+    "sharp": "7fc8ce09e7ec0f57555ab6dec4f47a0a85a4dea7",
+    "binding_gyp_blob": "55ea31306dbf30f8f7ae58feffe1b8e9f4ab9be5",
+    "from_local_build_blob": "107f23b6a9bbfbc26b4ed23e4caa893423521d56",
+    "mxe": "ed10e008aa5926ab4aa9fb1226aee9e889f1aa1f",
+    "mxe_recipe": "0b873b8e526fafc41840a4007c123213febf04ea"
+  },
+  "gvdb": {
+    "glib_commit": "2641aecc10f9686b0711465b1198e79d56317b18",
+    "wrap_blob": "8b74fd8d0c3d26d84939f8940de2f01bb4c71a5b",
+    "type": "wrap-git",
+    "commit": "93b9891602b0428e1303ba6e94b46de6a11314f8",
+    "release_listing": "https://fossies.org/linux/misc/glib-2.91.0.tar.xz/",
+    "status": "Public archive listing suggests bundled GVDB; exact local archive bytes and tree not verified. Do not redownload until inspected."
+  },
+  "rust": {
+    "librsvg_commit": "0c074d0a25adefd65843067306f9bc1fb609f68f",
+    "cargo_lock_blob": "5de35fb53eebc6ce5b7e0299927cdad6fabc0be3",
+    "workspace_records": 361,
+    "registry_with_checksum": 352,
+    "local_workspace": 9,
+    "git_sources": 0,
+    "scope": "Git tag lock, not verified release archive or selected target graph; not SBOM",
+    "rust_msr": "1.92.0",
+    "mxe_rust": "nightly dated 2026-11-05",
+    "mxe_rust_source_sha256": "182b285e883e24fa9c4f51affd9beb24fab42e187965b2b6dec72d2c44dd0584",
+    "cargo_c": "0.10.26",
+    "cargo_c_source_sha256": "57700786539a322a50f1848332e3465bf15efa5af2fd8b6113f36cbfce46c830",
+    "meson": "1.12.1",
+    "meson_sha256": "ab0a6ca09f8ef70c564c8241fb5a23957886a0b53fb58412b5e07eaf07dba743",
+    "nasm": "3.02",
+    "nasm_sha256": "87336eba53b4acfe917424ab5d500d2b0054d9f5148d35c2273ccf2cfb712f0d",
+    "gendef_mingw": "ee9bd87",
+    "gendef_mingw_sha256": "9ce5f6b13b1b6b35a8b576aeac7f58ca2625ba89e2312e09cc906049b166d9e5",
+    "open": "Base image physical inventory, bootstrap Rust and cargo-c lock/vendor, target graph, system packages, embedded libnsgif and other subprojects, effective MXE make graph."
+  },
+  "security": {
+    "scope": "Selected advisory version comparisons only, no SBOM closure",
+    "librsvg": "RUSTSEC-2026-0305 / CVE-2026-96889 fixed in 2.63.2; candidate 2.63.4 outside affected range; source-to-binary and new advisories open",
+    "sharp": "GHSA-f88m-g3jw-g9cj fixed sharp 0.35.3; GHSA-rgj7-g3m4-5g8c fixed sharp 0.35.4; target 0.35.6 version comparison only",
+    "sources": [
+      "https://rustsec.org/advisories/RUSTSEC-2026-0305.html",
+      "https://github.com/lovell/sharp/security/advisories/GHSA-f88m-g3jw-g9cj",
+      "https://github.com/advisories/GHSA-rgj7-g3m4-5g8c"
+    ],
+    "license": "HOLD: corresponding source/relinking, complete SBOM/license materials/advisories unresolved"
+  },
+  "candidate": {
+    "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/build/win.offline.sh",
+    "expected_blob": "a2d739febff22abac36eb00ec53f38967c2946b4",
+    "sha256": "07653bc9233fa28e9877858c8ece48d2411ab501a9fbdc35750e2e0129088305",
+    "scope": "Replacement candidate for exact upstream win.sh; only win32-x64 libvips 8.18.8; no network command/fallback; local ZIP and notices hashes, temporary copy and output, no overwrite. Only use approved archive and packaging image. Not general hostile ZIP sandbox; archive contents, reviewed digest trust, version properties and execution sandbox must be established externally. No code applied to upstream or canonical product."
+  },
+  "tests": {
+    "bash_syntax": "PASS",
+    "synthetic": "6/6 PASS",
+    "cases": [
+      "wrong_zip",
+      "wrong_notices",
+      "wrong_platform",
+      "missing_zip",
+      "valid_payload",
+      "no_overwrite"
+    ],
+    "scope": "Linux Bash with fake DLL bytes and synthetic ZIP; no PE/native build, actual npm, Windows or Chromium. Local result bound to exact candidate Git blob and SHA256."
+  },
+  "gates": {
+    "cl05": "HOLD_NATIVE_ARTIFACT_AND_LOCK",
+    "build": "NOT_RUN",
+    "actual_windows": "NOT_RUN",
+    "approval": "NOT_GRANTED_FOR_NATIVE_BUILD",
+    "cl02": "UNCHANGED",
+    "cl06": "UNCHANGED"
+  },
+  "next": "Before native build approval, inspect retained GLib archive and GVDB tree, complete physical OCI/base inventory, target effective graph, full Cargo vendor/lock/security/license and Sharp npm dev inputs. Apply only this reviewed replacement in isolated sharp-libvips source; verify exact ZIP->libvips TGZ->Sharp TGZ DLL SHA256, ABI and actual runtime path. No old prebuilt substitution.",
+  "metrics": {
+    "source": "581/594 unchanged",
+    "plan": "55/170 unchanged",
+    "weighted": "HESAPLANAMADI",
+    "product_delta": 0,
+    "acceptance_delta": 0,
+    "ordinal_delta": 0
+  },
+  "rollback": "Normal revert of these new candidate files only; previous six patches, evidence and lock intact."
+}
