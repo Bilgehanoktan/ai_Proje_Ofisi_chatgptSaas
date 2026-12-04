@@ -25426,5 +25426,134 @@
     },
     "next": "Acquire original Cargo-c lock under approved acquisition, reconcile secondary mismatches, obtain pinned source/vendor and stage0; offline resolver per workspace with precise package updates, inspect actual graph/diff including serde features. Approved build/original tests only after gates. No CL02 restart or CL06 change.",
     "rollback": "Normal scoped revert; original locks, previous librsvg patch, Rev42-H and CL06 preserved."
+  },
+  "h01_cl06_exact_entrypoint_license_and_execution_scope_20261204": {
+    "date": "2026-12-04",
+    "parent": "eb5a566372c4495d69ee21c91db81ed52400f2d1",
+    "classification": "EXACT_SOURCE_LICENSE_AND_EXECUTION_SCOPE_REVIEW_NOT_PHYSICAL_OR_PRODUCT_TEST",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "authority": "WORKING_STANDARD 0.10-0.12; CL05 parallel; CL02 disk HOLD unchanged",
+    "archive_search": {
+      "archives": 50,
+      "non_directory_entries": 10275,
+      "nested_bytes": 297031150,
+      "skipped": 0,
+      "matching_names": 0,
+      "scope": "Recursive ZIP/WHL filename search; not exhaustive byte signature search or non-ZIP nested TAR expansion.",
+      "registry": "curl exit6 DNS",
+      "pypi": "curl exit6 DNS; binary download failed"
+    },
+    "architecture": {
+      "blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+      "sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+      "sections": [
+        "R03 396-418",
+        "T1 03.2 21201-21237"
+      ],
+      "effect": "D0 diagnostic not protected T1 acceptance; no normative change."
+    },
+    "entrypoint": {
+      "repo": "docker-library/postgres",
+      "commit": "ac9627dcf544a8454f212a12ddeebfcdc0803d3e",
+      "blobs": {
+        "16/bookworm/docker-entrypoint.sh": "4f0c640ccba9957bfabdf729bc8233ce1cde5f3e",
+        "16/bookworm/docker-ensure-initdb.sh": "e9b15ef77de5c9afe0a12ddff922af2a76e461de",
+        "LICENSE": "f86b1322e63ac2344db4a6c0dfdf1338752c5ddf"
+      },
+      "license": "MIT",
+      "controls": [
+        "POSTGRES_INITDB_ARGS eval: trusted fixed local arguments only",
+        "No unreviewed initialization scripts or host mounts",
+        "Recursive chmod/chown: new disposable volume only, no existing PGDATA/WALDIR",
+        "Upstream trust supported but prohibited here; explicit SCRAM host auth and isolated network, loopback-only host mapping",
+        "Temporary server socket-only differs from final listener",
+        "Root drops to postgres via gosu; actual runtime user and mode pending"
+      ],
+      "physical": "Compare actual two scripts and enforce-initdb symlink against source; HOLD absent bytes."
+    },
+    "gosu": {
+      "source": "29b939aa5bd4dc588af765b8248f6e39150d2565",
+      "setup_user_blob": "87afcd1748da9efa4af5128452ac8fbec245a7ce",
+      "main_blob": "7eb3d47a9baaa8c51167fff34fe79e81999ccc6b",
+      "call_path": "GetExecUserPath -> Setgroups -> Setgid -> Setuid; exec.LookPath -> syscall.Exec",
+      "licenses": [
+        [
+          "gosu 1.20",
+          "Apache-2.0",
+          "d645695673349e3947e8e5ae42332d0ac3164cd7"
+        ],
+        [
+          "moby/sys/user 0.4.1",
+          "Apache-2.0 root license",
+          "d645695673349e3947e8e5ae42332d0ac3164cd7"
+        ],
+        [
+          "golang/x/sys 0.1.0",
+          "BSD-3-Clause",
+          "6a66aea5eafe0ca6a688840c47219556c552488e"
+        ],
+        [
+          "Go 1.24.6",
+          "BSD-3-Clause",
+          "2a7cf70da6e498df9c11ab6a5eaa2ddd7af34da4"
+        ]
+      ],
+      "moby_commit": "85a71bbe1faa36c552a960e6a5f3d0cfb632fbbe",
+      "license_scope": "Source declarations only; actual static component and distribution notices HOLD.",
+      "security": "Go1.24 outside current support (https://go.dev/doc/devel/release); source os/exec reachable, no specific exploit inferred; actual binary scan NOT_RUN; local Go1.23.2, govulncheck absent. Upstream wrapper 27eb74fc3e6aca25ca34f2ad3d6e4e214e3a51e4 may pull mutable golang:latest and install scanner. Do not execute as-is under offline gate. Reviewed scanner and fixed advisory snapshot needed."
+    },
+    "runner": {
+      "path": "scripts/run_pg_acceptance_0215.py",
+      "blob": "7cde2a62eee46ce4e682451f82a1c6b3245cf94a",
+      "sha256": "9268ae83ec13744ba51c15176fe1ee99fb605c09b84e7e929dc49c3d9f348827",
+      "verifier_blob": "dd414ebd0b65d8e9c3eec47fdeed03a00e5879e8",
+      "verifier_sha256": "d19ee8c54988a6d6f1d1c0f1d37138ee9e284877e276c64fe48090bc7a59a935",
+      "methods": {
+        "0194": {
+          "blob": "75f3fb01653b226830546e3600ef75b8dbcfd636",
+          "names": [
+            "test_commit_readback",
+            "test_rollback_all_roles",
+            "test_two_writers",
+            "test_row_lock_nowait",
+            "test_stale_lease_rollback"
+          ]
+        },
+        "0196L": {
+          "blob": "94545b8c89d7bc1f1cd6d9ecc9f141983ba7175b",
+          "names": [
+            "test_chain",
+            "test_rollback_all_terminal_roles",
+            "test_renewal_vs_terminal",
+            "test_renewal_rollback_expiry",
+            "test_shared_budget_claim_cas"
+          ]
+        },
+        "0200S": {
+          "blob": "261e2484f111ffd9c0f124cc47c6837425d801a2",
+          "names": [
+            "test_actual_admission_snapshot",
+            "test_actual_concurrent_commit_not_visible_until_fresh_snapshot",
+            "test_actual_transaction_rejects_write"
+          ]
+        }
+      },
+      "result": "5 exact source blobs; 13/13 static method roster; tests NOT_RUN",
+      "constraints": "Clean venv excluding user-site and binary/c wheels, pinned parent and child paths; PSYCOPG_IMPL not forwarded; actual DLL check after approval. Tests drop/truncate t1_candidate, therefore two new separate local DBs only. No runner edits."
+    },
+    "metrics": {
+      "checklist": "4/10 unchanged",
+      "source": "581/594 unchanged",
+      "plan": "55/170 unchanged",
+      "weighted": "HESAPLANAMADI",
+      "product_delta": 0,
+      "new_product_tests": 0,
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0
+    },
+    "next": "Physical acquisition and native evidence only to Codex; central license/advisory/lock review after exact bytes; CL05 parallel, CL02 HOLD. No install, DB, CI/main/PROD or real grant.",
+    "rollback": "Normal scoped revert of appended record; previous sources and locks preserved."
   }
 }
