@@ -24459,6 +24459,54 @@
         "acceptance_delta_pp": 0
       },
       "rollback": "Normal scoped revert of appended record only; no change to product, build scripts, guard, checkpoints, historical locks, main, CI or PROD"
+    },
+    "cargo_offline_packaging_and_rustsec_review_20261204": {
+      "classification": "CL05_CANDIDATE_SOURCE_AND_LOCK_WORKSPACE_RUSTSEC_VERSION_SCREEN_ONLY",
+      "source_owner": "ChatGPT central dependency review; Codex isolated native execution owner; Security/IV separate",
+      "evidence_commit": "87a63d89437d2621d3364053bd3e7d19a4b7f081",
+      "previous_packaging_commit": "324007c8bb5d90f2cd9854e7756132f1ac703b57",
+      "inventory_path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/CL05_LIBRSVG_CARGO_INVENTORY_20261204.json",
+      "inventory_blob": "72794f31682115cf26ca0706560099f1bfb6b5ba",
+      "review_blob": "10fa02405784381ca44a3659edfd99f21087e0d4",
+      "packaging_candidate_blob": "a2d739febff22abac36eb00ec53f38967c2946b4",
+      "cargo_lock_blob": "5de35fb53eebc6ce5b7e0299927cdad6fabc0be3",
+      "rustsec_commit": "8dd68b7c17215d78c6e099d5b13e1443128276df",
+      "inventory": {
+        "workspace_records": 361,
+        "registry_checksum_records": 352,
+        "local_workspace": 9,
+        "distinct_names": 348,
+        "lock_edges_resolved": 812,
+        "matched_advisories": 48,
+        "matched_names": 37,
+        "version_advisory_pairs": 49,
+        "patched_range": 45,
+        "unaffected_range": 1,
+        "affected_range_review": 2,
+        "maintenance_review": 1
+      },
+      "blockers": [
+        "url 2.5.8 RUSTSEC-2026-0592 (direct runtime dependency of librsvg and librsvg-c; patched range >=2.5.9); release artifact provenance, compatible lock regeneration and tests required",
+        "rustix 1.1.5 RUSTSEC-2026-0486 (informational unsound, patched range >=1.1.6; actual target reachability unresolved)",
+        "chrono 0.4.45 RUSTSEC-2026-0543 (unmaintained; rsvg dev dependency, complete effective graph pending)"
+      ],
+      "cargo_c_lock": {
+        "publisher_asset_sha256": "d3cb865d40625de197b71fa591f1f24c0593b5a24b46b7c126eae7fecf7be315",
+        "physical": "NOT_VERIFIED"
+      },
+      "scope": "48 pinned RustSec headers read, version ranges transcribed and screened with bounded comparator; 8 comparison examples and 7 data invariants passed. Not full cargo-audit or OSV, no target-feature resolution, no physical crate archives, no complete license or native SBOM clearance. Prior 6/6 packaging helper results retained, not rerun. No product, package lock, native build, install, pull, CI, main, PROD, CL02 or CL06 changes.",
+      "status": "HOLD_NATIVE_ARTIFACT_AND_LOCK",
+      "metrics": {
+        "source": "581/594 unchanged",
+        "plan": "55/170 unchanged",
+        "weighted": "HESAPLANAMADI",
+        "product_source_delta": 0,
+        "new_product_tests": 0,
+        "acceptance_delta_pp": 0,
+        "ordinal_delta": 0
+      },
+      "next": "Pin patched URL and rustix source/checksums and resolve target reachability; generate compatible lock only in approved isolated source with pinned Cargo/cache, inspect full effective target graph, verify material/license/advisory closure before native build. Do not repeat retained Expat standalone or CL02 work.",
+      "rollback": "Normal revert of this appended pointer only; evidence commit and previous records retained."
     }
   }
 }
