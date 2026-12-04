@@ -24770,5 +24770,45 @@
     "new_product_tests": 0,
     "product_source_delta": 0,
     "rollback": "Normal revert of this delivery commit; prior Rev71 record preserved."
+  },
+  "h01_rev72_cl06_supplier_revision_and_source_abi_20261204": {
+    "revision": 72,
+    "date": "2026-12-04",
+    "parent": "0dba2cf3aef6adda24b1302c304ffbb389f91f30",
+    "classification": "STATIC_SOURCE_EXPORT_MATCH_AND_SUPPLIER_REVISION_REVIEW_ONLY",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "architecture": {
+      "blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+      "read_sections": [
+        "R03",
+        "IBR-C",
+        "03.2 T1 atomic commit protocol"
+      ],
+      "effect": "No normative changes; D0 diagnostics remain separate from protected COMMIT and tenant isolation."
+    },
+    "evidence": {
+      "path": "candidates/H01-REV71-CL06-OFFLINE-REVIEW-20261204/CL06-libpq-source-abi-review.json",
+      "blob": "f53c595591fb61d276865466aacccf3c9536174e",
+      "source_export_match": "118/118 PASS_STATIC_ONLY",
+      "reported_supplier_hash": "74f3740a2e7844118857f297c2067d226f8f2b0652de96022ce54bb27cd60a79",
+      "official_checksum": "NOT_VERIFIED",
+      "new_candidate": "postgresql-18.7-2-windows-x64-binaries.zip"
+    },
+    "gates": "Physical image 0/13, actual native ABI/security/license HOLD, lock HOLD, DB 0/2, original PG 0/13 NOT_RUN. CL02 not reopened.",
+    "metrics": {
+      "source_previous": "581/594",
+      "source_current": "581/594",
+      "plan_previous": "55/170",
+      "plan_current": "55/170",
+      "weighted": "HESAPLANAMADI",
+      "new_product_tests": 0,
+      "product_source_delta": 0,
+      "acceptance_delta_pp": 0,
+      "ordinal_delta": 0
+    },
+    "next": "Codex local physical owner: exact -2 publisher sidecar and archive if available under existing authority, static and Authenticode/loaded module evidence, then immutable lock review; original runner unchanged. No repeated Rev71 helper checks or CL02 reopen.",
+    "rollback": "Normal scoped revert; retain Rev70/71 historical source/lock and all other work."
   }
 }
