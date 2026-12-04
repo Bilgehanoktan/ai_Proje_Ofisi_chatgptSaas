@@ -9,7 +9,7 @@ import tarfile
 import tomllib
 
 PINS = {
-    "url": ("2.5.9", "f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a", "MIT OR Apache-2.0", {"LICENSE-APACHE": "965b606f331b51d566b46025f9ff311a7aad0c12", "LICENSE-MIT": "76219eb72e8524f15c21ec93b9b2592da49b5460"}),
+    "url": ("2.5.9", "f00cd2407bb42c0ef17be88d4cf020f5cceffd121665bac9b8b9493a369b3b1a", "MIT OR Apache-2.0", {"LICENSE-APACHE": "16fe87b06e802f094b3fbb0894b137bca2b16ef1", "LICENSE-MIT": "b4ae4819c7bf02a83396df97fa56c820a3c05707"}),
     "form_urlencoded": ("1.2.3", "afa489199eaffb1211795df1c6236ce1ad0d41a6fa45250add73e3b02420f06e", "MIT OR Apache-2.0", {"LICENSE-APACHE": "16fe87b06e802f094b3fbb0894b137bca2b16ef1", "LICENSE-MIT": "24de6b418eaff2dd4483d3727fd11268eab2f9f7"}),
     "rustix": ("1.1.6", "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa", "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT", {"LICENSE-APACHE": "16fe87b06e802f094b3fbb0894b137bca2b16ef1", "LICENSE-MIT": "31aa79387f27e730e33d871925e152e35e428031", "LICENSE-Apache-2.0_WITH_LLVM-exception": "f9d81955f4bcb8f96a025e2ecc46f39ec536d465"}),
 }

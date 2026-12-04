@@ -87,7 +87,7 @@
     "cl02": "UNCHANGED",
     "cl06": "UNCHANGED"
   },
-  "next": "Supply three physical publisher .crate archives using existing approved acquisition route; run python verify_crates.py DIRECTORY (Python 3.11+); only after verified material and full dependency/license gate, perform pinned offline Cargo resolution and host/target graphs. cargo-c separate release lock and 352 workspace registry artifacts remain open.",
+  "next": "Import raw three-archive gate output bound to corrected verifier or physical bytes; inspect pinned Rust std and cargo-c locks; approved offline Cargo/cache and complete source required for actual resolver and host/target graph. Native build HOLD.",
   "metrics": {
     "source": "581/594 unchanged",
     "plan": "55/170 unchanged",
@@ -608,5 +608,116 @@
       "acceptance_delta": 0
     },
     "rollback": "Normal scoped revert of this gate candidate and its review references; prior lock patch, evidence and product preserved."
+  },
+  "crate_license_pin_correction_and_reported_pass_20261204": {
+    "classification": "CL05_URL_LICENSE_PIN_CORRECTION_H01_REPORTED_PHYSICAL_PASS_STATIC_REGISTRY_DELTA",
+    "date": "2026-12-04",
+    "parent": "93a2f884458dad93029cf603a5e6074d4065592e",
+    "source_owner": "ChatGPT CL05 source review; H01 reported archive execution; Codex only remaining Windows-specific tasks",
+    "publisher": "servo/rust-url@ad1c66cbff6e318393d872641e30589ff9687b9c",
+    "license_correction": [
+      {
+        "file": "LICENSE-APACHE",
+        "old_path": "url/LICENSE-APACHE",
+        "old_blob": "965b606f331b51d566b46025f9ff311a7aad0c12",
+        "new_path": "LICENSE-APACHE",
+        "new_blob": "16fe87b06e802f094b3fbb0894b137bca2b16ef1"
+      },
+      {
+        "file": "LICENSE-MIT",
+        "old_path": "url/LICENSE-MIT",
+        "old_blob": "76219eb72e8524f15c21ec93b9b2592da49b5460",
+        "new_path": "LICENSE-MIT",
+        "new_blob": "b4ae4819c7bf02a83396df97fa56c820a3c05707"
+      }
+    ],
+    "verifier": {
+      "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/review/verify_crates.py",
+      "old_blob": "161743b35bfd7992104ed47e54541ef3d16fc43e",
+      "new_blob": "41bf07062704e271769bdf184ec88c64ba77135d",
+      "sha256": "081ce3ef15cb4fb4357238a1c5a0fe0496f743fd55d53e3c7b5355b5466ec0db",
+      "delta": "two hash literals only; checks unchanged",
+      "regression": "8/8 PASS actually rerun in Python 3.13.5; same test blob ef949f086dbedec9ddaf91e45859e357a449bcfc"
+    },
+    "physical": {
+      "classification": "H01_REPORTED_OTHER_CHATGPT_SESSION_NOT_RAW_READBACK",
+      "reported_sha_identity": "3/3",
+      "reported_original_verifier": "2/3",
+      "reported_corrected_verifier": "3/3",
+      "raw_archives": "NOT_AVAILABLE_IN_THIS_RUNTIME",
+      "raw_report": "NOT_PROVIDED",
+      "current_rehash": "NOT_RUN",
+      "historical_report_blob": "0e3f75bafcf45868d1e79e7c56c97e093842beee retained"
+    },
+    "registry": {
+      "index": "b004bd043d6a0a618739d73ba97b21af42e5335e",
+      "lock_blob": "5de35fb53eebc6ce5b7e0299927cdad6fabc0be3",
+      "scope": "Exact old/new non-dev declaration shape comparison including cfg, optional, aliases and features; all three shapes/MSRV unchanged. Not Cargo resolver.",
+      "changes": [
+        {
+          "crate": "url",
+          "from": "2.5.8",
+          "to": "2.5.9",
+          "blob": "d14bf8ce09bee5f69a2c78c37524176a18526284",
+          "requirements": [
+            "form_urlencoded ^1.2.2 -> ^1.2.3"
+          ],
+          "features": "unchanged"
+        },
+        {
+          "crate": "form_urlencoded",
+          "from": "1.2.2",
+          "to": "1.2.3",
+          "blob": "53e97cf6e7a1fd88ededfdd7f8cd09f5bd9bdb86",
+          "requirements": [
+            "percent-encoding ^2.3.0 -> ^2.3.2; existing 2.3.2"
+          ],
+          "features": "unchanged"
+        },
+        {
+          "crate": "rustix",
+          "from": "1.1.5",
+          "to": "1.1.6",
+          "blob": "57451ee990e1116c4065ae8e044c01b04432ed97",
+          "requirements": [
+            "bitflags ^2.4.0 -> ^2.9.2; existing 2.13.2",
+            "optional rustc-std-workspace-core ^1.0.0 -> ^1.0.1 absent from lock",
+            "optional rustc-std-workspace-alloc ^1.0.0 -> ^1.0.1 absent from lock"
+          ],
+          "feature_delta": "rustc-dep-of-std removes bitflags/rustc-dep-of-std; other features unchanged",
+          "incoming": "tempfile@3.27.0 Unix/WASI only"
+        }
+      ],
+      "prior_candidate": "3 changed records, 358 unchanged, zero edge/count changes in static patch; actual resolver NOT_RUN",
+      "prior_count_clarification": "14 outgoing + 3 incoming checks PASS; 3 absent optional edges unresolved"
+    },
+    "toolchain": {
+      "cargo": "absent",
+      "cargo_c_lock": "release text fetch 404, raw bytes unverified",
+      "mxe_rust_recipe_blob": "7259145e0f848123d0c8762bf777d4898f9888f5",
+      "build_std": [
+        "std",
+        "panic_abort"
+      ],
+      "build_std_features": [
+        "optimize_for_size",
+        "compiler-builtins-c"
+      ],
+      "build_std_status": "HOLD: separate pinned Rust std workspace lock and host cargo-c lock; do not assume application rustix selected in std",
+      "target": "x86_64-pc-windows-gnullvm",
+      "host": "Linux amd64",
+      "native_build": "NOT_RUN"
+    },
+    "status": "HOLD_NATIVE_ARTIFACT_AND_LOCK",
+    "scope": "No raw physical verification in this runtime, no full license/security acceptance, download, install, product lock, native build, CI or main changes. Preserve previous report and CL06 Rev70-73.",
+    "metrics": {
+      "source": "581/594 unchanged",
+      "plan": "55/170 unchanged",
+      "weighted": "HESAPLANAMADI",
+      "product_delta": 0,
+      "acceptance_delta": 0
+    },
+    "next": "Import raw three-archive gate output bound to corrected verifier or physical bytes; inspect pinned Rust std and cargo-c locks; approved offline Cargo/cache and complete source required for actual resolver and host/target graph. Native build HOLD.",
+    "rollback": "Scoped revert; historical evidence and previous lock patch preserved."
   }
 }
