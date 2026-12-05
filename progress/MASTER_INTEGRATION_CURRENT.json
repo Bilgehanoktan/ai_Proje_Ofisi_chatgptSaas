@@ -27927,5 +27927,102 @@
     "blockers": "native container only exact InRelease and historical B archive; full new ZIP cannot be materialized via network, Docker/psql unavailable; no actual package control/notice/solver or build run",
     "next": "Codex or authorized exact local Linux runtime: stage existing ZIP with pinned keyrings, no downloads/install; return exact controls, notices, manifest and solver preflight. Central dependency/risk/license and Gosu/ABI review, then build/immutable lock and new C/D only after gates. Do not rerun B or alter CL05/CL02/AI-BRAIN.",
     "rollback": "Normal scoped revert of review and appended central record. No main/CI/PROD, canonical source, authority or acceptance changes."
+  },
+  "h01_cl05_cl06_archive_manifest_and_solver_preflight_20261206": {
+    "date": "2026-12-06",
+    "classification": "PARALLEL_TECHNICAL_CLOSURE_EVIDENCE_NOT_BUILD_OR_ACCEPTANCE",
+    "parent": "ba11974dc011ad8057697bd0edc7ba4597f3f3d7",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "authority": "Rev45 B / Rev59 existing technical review scope; no new CI, main, PROD, real grants, native install or independent acceptance.",
+    "CL05": {
+      "delivery_commit": "cb08e129168ec23e09fbd01e5173f08a1ccda4df",
+      "blob": "e978c80a27139206f5667daeb31ff2f2db680e4a",
+      "bytes": 34879257,
+      "sha256": "8fec72bb8d69738ef59756aa040b11ecf76e46d19e5aef7536e95754ebce214d",
+      "crc": "107/107 PASS",
+      "manifest": "106/106 PASS incl 39 .deb",
+      "indices": [
+        [
+          "trixie",
+          9679304,
+          "be3d7d96a040eda0505c1808cccc67f183bbc05dff0842c50f88e6c396557412"
+        ],
+        [
+          "trixie-security",
+          315892,
+          "bb9c0715a28d6e85ce607e1489b46f50e167185f10778f78a60a91a413ca97ca"
+        ],
+        [
+          "trixie-proposed-updates",
+          107380,
+          "010d28e74cf2b5652151d58a7c056e1c71b4d2748084db340266b756302ad93a"
+        ],
+        [
+          "openexr-historical",
+          301596,
+          "393192f8a6ca82969d08b7fd31e1b8c012396f0d787096525506bf528147717c"
+        ]
+      ],
+      "index_hash_entries": "4/4 matched respective InRelease SHA256+size entries, native signatures NOT_RUN this round",
+      "method": "Exact GitHub base64 bytes, connector JS DEFLATE, CRC32, SHA256 self-test and manifest comparisons; not native dpkg/index parse",
+      "openexr": {
+        "packages": [
+          "libopenexr-3-1-30",
+          "libopenexr-dev"
+        ],
+        "current": "3.2.12-1~deb13u1",
+        "target": "3.2.12-1~deb13u2",
+        "advisory": "https://security-tracker.debian.org/tracker/DSA-6618-2",
+        "native_dpkg_version_lt": "PASS",
+        "physical_successor": "NOT_ACQUIRED",
+        "disposition": "HOLD target exact signed replacement, dependency and applicability review; no wholesale acquisition"
+      },
+      "delivery_report": "Static dependency closure reported zero unresolved direct relationships/forward conflicts; actual solver NOT_RUN. Disk peak remains unverified; original Cargo 410 retained.",
+      "remaining": "native GPG/index row+control check, scoped risk/licenses, signed current OpenEXR, full offline APT/Cargo, capacity and native build/artifact/lock"
+    },
+    "CL06": {
+      "review_branch": "review/cl06-edb1873-static-preflight-20261205",
+      "review_commit": "f1506f42fe1c113c1aff016cdb61ab506f5f44a9",
+      "review_tree": "a8db2059cb88240a45e73ade81aaa00ffb7771b8",
+      "review_record": "6a5343c4ce47d283837b710906cbd4c17bef6edc",
+      "readback": "4/4 PASS",
+      "input_commit": "076651f7f6203b20f44890048baa3b48f04d9fab",
+      "archive_sha256": "18e5759fc812a5064b7e0368cd9acc5494dbc9d8d25256b5855d9639ea02c6fd",
+      "crc": "19/19",
+      "manifest": "18/18",
+      "debs": "7/7",
+      "index_sha256": "73cc972e0efecb7d7427f9913fcc5a02460ee53e8fc4e8509acbbe3cc593aed2",
+      "index_signed_entry_match": "PASS",
+      "native_signatures": "2/2 prior retained",
+      "solver_source": "Optional --preflight-only and exact old/new versions, readback and before/expected inventory evidence. Synthetic fixtures 11/11 PASS; actual native APT NOT_RUN; no install.",
+      "gates": {
+        "A3": "HOLD",
+        "A4": "HOLD partial archive/index hash PASS",
+        "A5": "HOLD",
+        "A6": "HOLD",
+        "A7": "HOLD_NOT_APPROVED",
+        "B": "13/13 prior retained",
+        "C": "0/10 NOT_RUN",
+        "D": "0/3 NOT_RUN"
+      }
+    },
+    "metrics": {
+      "source": "581/594 -> 581/594",
+      "plan": "55/170 -> 55/170",
+      "CL06": "4/10 -> 4/10",
+      "core": "12/16",
+      "ui": "21/40",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "weighted": "HESAPLANAMADI",
+      "ordinal_delta": 0,
+      "canonical_product_delta": 0,
+      "acceptance_delta": 0
+    },
+    "blockers": "No exact isolated Windows/WSL Docker base or Cargo/psql in local runtime; exact archive bytes in connector but not full native materialization; no package control/solver/license/build execution; full Design Master not re-audited; scope limited to existing review tooling and prior pins.",
+    "next": "Use existing physical archive(s) and immutable base in authorized isolated environment: signed index-to-package rows and control/notice review, read-only exact solver preflight, return raw logs; CL05 only two OpenEXR successor packages if exact signed provenance available and capacity/Cargo closure. Central applicability/notice/ABI/Gosu and lock review; no actual build or PG until gates permit. Do not rerun B, old acquisition, or unrelated CL02.",
+    "rollback": "Normal scoped revert of central entry and review commit; previous archives, product, lock and other tracks preserved."
   }
 }
