@@ -28024,5 +28024,39 @@
     "blockers": "No exact isolated Windows/WSL Docker base or Cargo/psql in local runtime; exact archive bytes in connector but not full native materialization; no package control/solver/license/build execution; full Design Master not re-audited; scope limited to existing review tooling and prior pins.",
     "next": "Use existing physical archive(s) and immutable base in authorized isolated environment: signed index-to-package rows and control/notice review, read-only exact solver preflight, return raw logs; CL05 only two OpenEXR successor packages if exact signed provenance available and capacity/Cargo closure. Central applicability/notice/ABI/Gosu and lock review; no actual build or PG until gates permit. Do not rerun B, old acquisition, or unrelated CL02.",
     "rollback": "Normal scoped revert of central entry and review commit; previous archives, product, lock and other tracks preserved."
+  },
+  "h01_cl06_exact_base_inventory_guard_20261206": {
+    "date": "2026-12-06",
+    "classification": "REVIEW_TOOL_HARDENING_NOT_PRODUCT_ACCEPTANCE",
+    "parent": "1a19490cdb20dbb214cb5da49aa57f31fc4d04c2",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "review_branch": "review/cl06-edb1873-static-preflight-20261205",
+    "review_commit": "2b2e0a16ca01d482d9d1c0d9a7486f9e614e52ea",
+    "review_record": "9ee2f7190e617f11880242a2f5a2fe0cf61a9a66",
+    "readback": "5/5 exact blobs PASS",
+    "CL06": {
+      "inventory": "155/155 raw dpkg-status vs JSON exact name/arch/version, CRC both PASS",
+      "base_sha256": "d1a7ac6bb4df8d6131c936381bd1a0512fa5c5a7c6baabe994a1c2f2a2d69088",
+      "change": "Pin exact full initial inventory before APT; reject same-count version/architecture/package substitution.",
+      "tests": "14/14 synthetic PASS including 3 new; actual APT NOT_RUN; no install or build.",
+      "status": "4/10 unchanged; A3-A7 HOLD; C 0/10 D 0/3 NOT_RUN; B historical 13/13 retained"
+    },
+    "CL05": "unchanged; two OpenEXR packages, signature/index/control/solver, license and native build remain open",
+    "metrics": {
+      "source": "581/594 unchanged",
+      "plan": "55/170 unchanged",
+      "core": "12/16",
+      "ui": "21/40",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "weighted": "HESAPLANAMADI",
+      "ordinal_delta": 0,
+      "canonical_product_delta": 0,
+      "acceptance_delta": 0
+    },
+    "limitations": "Historical inventory, no exact Docker/Cargo/PostgreSQL runtime. Initial local ucf transcription mismatch caught before publication and fixed, exact matching source retested. Full Design Master not re-audited. No new CEO decision required for read-only checks.",
+    "next": "CL06 signed staging and actual offline APT against pinned base; CL05 acquire exact two replacements then offline dependency/license checks; no build until gates. Independent tasks unaffected.",
+    "rollback": "Normal scoped revert of review and central entry; no main, CI, PROD or acceptance changes."
   }
 }
