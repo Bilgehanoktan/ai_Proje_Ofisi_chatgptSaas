@@ -27686,5 +27686,40 @@
       "ordinal_delta": 0
     },
     "rollback": "Normal scoped revert of new helper and appended evidence. Preserve raw inputs, previous records, CL06 and product."
+  },
+  "h01_cl06_exact_offline_overlay_remediation_20261205": {
+    "date": "2026-12-05",
+    "classification": "OFFLINE_SECURITY_OVERLAY_RECIPE_AND_SYNTHETIC_VERIFICATION_NOT_APPROVED_BUILD",
+    "parent": "8d4e052973d19989abbe4fc87d45fe0edc0d3fce",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "review_branch": "review/cl06-edb1873-static-preflight-20261205",
+    "review_commit": "c3684645bae2768ba5cc249f00ece4562fac73fe",
+    "review_tree": "8d1d41d7bf58774bd758e7fe688f98c44e848126",
+    "record_blob": "c0cbf3bc28208d27f33527a651ba5285526ac4f0",
+    "readback": "6/6 exact local Git blob pins and record, branch head verified",
+    "A4": {
+      "prior": "155/155 triaged",
+      "new": "Exact seven package versions pinned, Debian primary signing fingerprint confirmed; offline verification and bounded overlay candidate with dependency solver and complete before/after inventory",
+      "test": "10/10 synthetic helper PASS; native dpkg-deb and synthetic GPG; sh -n PASS; no actual signed Debian metadata, no real .deb, no build",
+      "acquisition": "BLOCKED DNS and direct downloader; 0/7 actual bytes; Codex read-only acquisition only if required. No broad apt upgrade, no unapproved install."
+    },
+    "A3": "HOLD runtime scope",
+    "A5": "HOLD Gosu",
+    "A6": "HOLD license terms and applicable risk",
+    "A7": "HOLD_NOT_APPROVED",
+    "B": "13/13 prior retained",
+    "C": "0/10 NOT_RUN",
+    "D": "0/3 NOT_RUN",
+    "metrics": {
+      "CL06": "4/10 -> 4/10",
+      "source": "581/594",
+      "plan": "55/170",
+      "weighted": "HESAPLANAMADI",
+      "product_delta": 0,
+      "acceptance_delta": 0
+    },
+    "next": "Obtain seven exact signed package artifacts with InRelease and Packages.xz; verify bytes, license/dependency and applicability; reviewed immutable overlay only when gates permit; scoped Windows/Gosu and C/D 13 physical tests. No repeat WIN10/B. No CL05/CL02/AI-BRAIN changes.",
+    "rollback": "Normal scoped revert; preserve old locks and product, no CI/main/PROD or real grant."
   }
 }
