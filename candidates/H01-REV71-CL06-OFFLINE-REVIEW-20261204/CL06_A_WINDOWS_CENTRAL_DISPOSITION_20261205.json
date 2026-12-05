@@ -1,0 +1,192 @@
+{
+  "schema": "AIOS.CL06.A.central-evidence-disposition.v1",
+  "date": "2026-12-05",
+  "classification": "TECHNICAL_EVIDENCE_RECONCILIATION_NOT_EXECUTION_APPROVAL",
+  "parent": "4fea3a5444c685ba4bf1ba999427c7461a859259",
+  "governance": "a4a8acc82727f63e52f73ed3cc7e03e5d4969839",
+  "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+  "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+  "candidate_manifest": "117b88ef661eabf30b3f731a1f28a7ff5d0911c6",
+  "manifest_readback": "PASS",
+  "prior_lock_blob": "361abff287e37305f792da5261618365bc267cc0",
+  "evidence": {
+    "commit": "b98f1f9d295c1d8e98fb8b032d72a84778fa87bf",
+    "zip_blob": "dffb4f75035d2226944bc69dab0911ba51a3e4c4",
+    "bytes": 1384835,
+    "entries": 174,
+    "sha256": "c3e097ccfca55c97ee8573c7ded4fa4d2dc135ab0e4f89413ad90bcf8a4060bd",
+    "sha256_recomputed": "PASS",
+    "crc_verified": [
+      "B-PG13-RESULT.json",
+      "dll-comparison.json",
+      "dpkg-packages.json",
+      "gosu-go-build.txt",
+      "gosu-hash.json"
+    ],
+    "remaining_members_not_individually_checked": 169,
+    "physical_DLL_bytes_not_available_centrally": true
+  },
+  "dll": {
+    "archive_sha256": "94467cc84fef454fd38706fe22596065bf3deab6e45e3514e8aeae5111db6523",
+    "rows": [
+      [
+        "libpq.dll",
+        "a166f463393398ad42ae328fde5438db22d92ca75e29fd31a18d8cdcbb411f98",
+        394872,
+        "18.7"
+      ],
+      [
+        "libintl-9.dll",
+        "96be6da6ce880b5c9647699f2fa4a35b46175d05f3d9f3fe18549a72a6593057",
+        457336,
+        "0.19.8"
+      ],
+      [
+        "libiconv-2.dll",
+        "883f248135e45ad82ec7cbd69ff298be0b60dc7694ab02b396b3cd2c638edfaf",
+        1451888,
+        "1.19"
+      ],
+      [
+        "libcrypto-3-x64.dll",
+        "0b1bf0b23e707603423b64cae878ab1cd857510c29a25962178d50238da556ae",
+        5501560,
+        "3.5.10"
+      ],
+      [
+        "libssl-3-x64.dll",
+        "e6c3f067007fc31b0737e6bbbf6d6b51082a4c2e7df49ecd648a63bff06d6dbe",
+        1306744,
+        "3.5.10"
+      ]
+    ],
+    "columns": [
+      "file",
+      "reported_sha256",
+      "bytes",
+      "version"
+    ],
+    "hash_row_completeness": "5/5 PASS evidence readback",
+    "authenticode": "10/10 Valid recorded across -2/-3; no central physical revalidation or trust chain replay",
+    "native": {
+      "required_exports": "118/118 reported",
+      "direct_imports": "1268/1268 reported",
+      "required_transitive": "8890/8890 reported static",
+      "delay": "21985/22191 reported static; 206 unresolved (159 API-set,47 target/export); conditional runtime path unknown",
+      "status": "HOLD",
+      "further_scope": "Resolve exact reachable dependencies under pinned client process and actual operation set; do not recursively count all OS delay imports as required or assume unreachable without evidence."
+    }
+  },
+  "debian": {
+    "prior": 90,
+    "new": 5,
+    "current": 95,
+    "total": 155,
+    "remaining": 60,
+    "families": 46,
+    "scope": "Targeted source page triage, not full advisory snapshot or clearance. Previous four groups plus 19 rows reviewed for duplicate names. Raw inventory extracted; complete notice/source obligation and source-version cross-check pending.",
+    "new_rows": [
+      {
+        "binary": "libidn2-0",
+        "version": "2.3.3-1+b1",
+        "source": "libidn2",
+        "tracker_bookworm": "2.3.3-1",
+        "finding": "CVE-2019-18224, CVE-2019-12290 resolved in observed older tracker; binNMU source mapping check pending",
+        "url": "https://security-tracker.debian.org/tracker/source-package/libidn2"
+      },
+      {
+        "binary": "libksba8",
+        "version": "1.6.3-2",
+        "source": "libksba",
+        "finding": "CVE-2022-47629 and CVE-2022-3515 resolved in older tracker",
+        "url": "https://security-tracker.debian.org/tracker/source-package/libksba"
+      },
+      {
+        "binary": "libp11-kit0",
+        "version": "0.24.1-2",
+        "source": "p11-kit",
+        "finding": "CVE-2026-13757 vulnerable at exact installed release; Debian postponed minor issue, local RPC socket prerequisite; actual module/server/socket exposure unproven",
+        "url": "https://security-tracker.debian.org/tracker/CVE-2026-13757"
+      },
+      {
+        "binary": "libjson-c5",
+        "version": "0.16-2",
+        "source": "json-c",
+        "finding": "CVE-2021-32292 and CVE-2020-12762 resolved in observed older tracker",
+        "url": "https://security-tracker.debian.org/tracker/source-package/json-c"
+      },
+      {
+        "binary": "libbsd0",
+        "version": "0.11.7-2",
+        "source": "libbsd",
+        "finding": "CVE-2019-20367 and CVE-2016-2090 resolved in older tracker",
+        "url": "https://security-tracker.debian.org/tracker/source-package/libbsd"
+      }
+    ],
+    "unavailable_source_pages": [
+      "libselinux",
+      "libsemanage",
+      "libunistring",
+      "libgpg-error",
+      "libassuan",
+      "npth",
+      "readline"
+    ],
+    "status": "HOLD"
+  },
+  "gosu": {
+    "sha256": "b1892636c281590f34bc63c1118f058cd9de66c4ea463772e3909672d8b302ac",
+    "version": "v1.20.0",
+    "go": "1.24.6",
+    "modules": {
+      "github.com/moby/sys/user": "v0.4.1",
+      "golang.org/x/sys": "v0.1.0"
+    },
+    "reported_scan": "59 advisories, 3 package matches, 0 function matches; 1946 named symbols no exact advisory function match",
+    "status": "HOLD",
+    "reason": "Binary named symbol and scanner results are not complete source call graph or proof against inlining; nonroot entrypoint path is static and not bootstrapped.",
+    "nonroot_candidate": {
+      "uid": 999,
+      "gid": 999,
+      "manifest": "sha256:d755a91aff87574a57060f86ecc0d55f83ccb51ceec6ec6f904c1210d018d998",
+      "entrypoint_blob": "4637d6f13d003e3710b72256e9efe941ab213039",
+      "storage_preflight_blob": "c4d407db6c7c85ace83cef6a98a882f4cef4265b",
+      "storage_preflight_manifest_as_read": "sha256:d755a91aff87574a57060f86ecc0d55f83ccb51ceec6f904c1210d018d998",
+      "storage_identity": "FAIL_PIN_FORMAT_61_HEX_NOT_64; historical evidence preserved; corrected source evidence requires exact local binding",
+      "bootstrap": "NOT_RUN",
+      "future_constraints": "Only if technical gates pass: exact immutable image/config, no pull, nonroot, temporary writable PGDATA/socket, no Docker socket, no host data or secrets, only isolated loopback test, no egress, no extra capabilities, no privileged flag; verify gosu never invoked and teardown."
+    }
+  },
+  "B": {
+    "raw_json_crc": "PASS",
+    "prior_actual": "13/13 PASS reported in raw JSON, 5+5+3, zero failures/errors/skips",
+    "raw_abi_and_signatures": "Prior separate raw not verified centrally; original-B-terminal ZIP exists, contents not assessed",
+    "rerun": false
+  },
+  "gates": {
+    "A1": "PASS hash record completeness only",
+    "A2": "PASS signature report readback only",
+    "A3": "HOLD runtime delay scope",
+    "A4": "HOLD advisory and reachability",
+    "A5": "HOLD Gosu final technical risk",
+    "A6": "HOLD exact notice/obligation disposition",
+    "A7": "HOLD_NOT_APPROVED",
+    "python_runtime": "Exact physical metadata still pending",
+    "install": false,
+    "build": false,
+    "db_create": false,
+    "execute_pg_tests": false,
+    "rls": "0/10 NOT_RUN",
+    "research": "0/3 NOT_RUN"
+  },
+  "metrics": {
+    "CL06": "4/10 last approved unchanged",
+    "source": "581/594 unchanged",
+    "plan": "55/170 unchanged",
+    "weighted": "HESAPLANAMADI",
+    "product_delta": 0,
+    "acceptance_delta": 0
+  },
+  "next": "Central: finish remaining 60 targeted rows and full frozen advisory snapshot, review exact licenses and applicable exposures. Codex only existing raw evidence: correct digest association with existing layers, capture exact nonroot preflight evidence and prior ABI records if present, no B rerun, no new DB until approved scoped lock. Existing H01 isolated DEV permission is not repeated. CL02/05 and AI-BRAIN untouched.",
+  "rollback": "Normal scoped revert of this new review record, preserve immutable prior lock and evidence. No architecture/product/main/CI/PROD changes."
+}
