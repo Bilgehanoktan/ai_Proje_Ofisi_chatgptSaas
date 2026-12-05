@@ -27878,5 +27878,54 @@
       "weighted": "HESAPLANAMADI"
     },
     "limitations": "No full native dpkg scan or raw layer reconstruction; no new product code/build; full Design Master not re-audited; snapshot is frozen, availability of candidate fixes not guaranteed."
+  },
+  "h01_cl06_native_dual_signature_and_overlay_stage_20261206": {
+    "date": "2026-12-06",
+    "classification": "ACTUAL_NATIVE_SIGNATURE_AND_HISTORICAL_MEMBER_RECONCILIATION_PLUS_OFFLINE_STAGE_ADAPTER_NOT_ACCEPTANCE",
+    "parent": "0d1a3fb8c10e26c21e088bdc7d5196ef6595ac0b",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "review_branch": "review/cl06-edb1873-static-preflight-20261205",
+    "stage_commit": "f0fc711a3757b66395bcf0f7dc44b1415fce4d33",
+    "stage_tree": "7d79d84d57d7add3d62df256c163d695f7b8ac53",
+    "stage_record": "34912065c0e3d5e3825f5fad650457d6a4e0a749",
+    "review_commit": "c3272329529b4727f79716435e7a6105379c8af0",
+    "review_tree": "9602284afe8541960714630b8639e9df1060bb76",
+    "review_record": "9d37c0dbc8856f2401b7a5d6d24ed9ea899f7768",
+    "readback": "7/7 exact file blobs across two review commits; branch head verified",
+    "A4": {
+      "acquisition": "7/7 previous hash evidence retained",
+      "signature": "PASS actual native gpgv exit 0, two VALIDSIG with pinned Bookworm and Bullseye trusted keyrings; exact InRelease SHA256 matched",
+      "freshness": "PASS at 2026-12-05T21:52:51Z; expires 2026-12-12T15:23:52Z",
+      "index": "signed SHA256 equals prior verified Packages.xz hash; native full index/package verification NOT_RUN",
+      "stage": "new adapter maps nested archive to seven-package flat input, seven synthetic fixture tests PASS; verifier.main and dpkg-deb mocked",
+      "remaining": "exact controls, dependency closure, license and applicable findings; no installation/build"
+    },
+    "B": {
+      "historical": "13/13 retained; no rerun",
+      "archive": "e73673910ae406297fc8b89d318f322b7ae70d23",
+      "member_sha256": "5bff33c7fefdf6503426bb35efa1526544a5acaf33468a935733bad3cf0d4cf3",
+      "reconciliation": "PASS archived member SHA256 matches original report; archive Git blob and CRC 5/5 match; not a direct tracked member"
+    },
+    "gates": {
+      "A3": "HOLD",
+      "A4": "HOLD signature subgate PASS",
+      "A5": "HOLD",
+      "A6": "HOLD",
+      "A7": "HOLD_NOT_APPROVED",
+      "C": "0/10 NOT_RUN",
+      "D": "0/3 NOT_RUN"
+    },
+    "metrics": {
+      "CL06": "4/10 unchanged",
+      "source": "581/594 unchanged",
+      "plan": "55/170 unchanged",
+      "weighted": "HESAPLANAMADI",
+      "canonical_product_delta": 0,
+      "acceptance_delta": 0
+    },
+    "blockers": "native container only exact InRelease and historical B archive; full new ZIP cannot be materialized via network, Docker/psql unavailable; no actual package control/notice/solver or build run",
+    "next": "Codex or authorized exact local Linux runtime: stage existing ZIP with pinned keyrings, no downloads/install; return exact controls, notices, manifest and solver preflight. Central dependency/risk/license and Gosu/ABI review, then build/immutable lock and new C/D only after gates. Do not rerun B or alter CL05/CL02/AI-BRAIN.",
+    "rollback": "Normal scoped revert of review and appended central record. No main/CI/PROD, canonical source, authority or acceptance changes."
   }
 }
