@@ -26851,5 +26851,103 @@
       "acceptance_delta": 0
     },
     "rollback": "Normal scoped revert of evidence record only; prior sources, ZIP and Docker data remain."
+  },
+  "cl05_cargo_c_release_parent_and_libz_patch_20261205": {
+    "classification": "CARGO_C_RELEASE_SPECIFIC_SOURCE_COMPARATORS_REAL_STATIC_PATCH_REPLAY_NOT_APPROVED_LOCK",
+    "date": "2026-12-05",
+    "parent": "c6aa4cc666d73962941b7333c6f0f54ba8e85b6d",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "authority": "Rev45 B/Rev59; central source review only; no build, new system changes, CI, main or acceptance; distinct from prior Rust root/host patches.",
+    "patches": [
+      {
+        "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/review/cargo-c-release-Cargo.lock.cl05-libz-only.patch",
+        "source_commit": "ac2c6fc0aabde4335109e3eff8e88a939cf03703",
+        "source_blob": "f423ae4e702ced479b309ff5f8022f5e6cf9b160",
+        "preimage_sha256": "d3cb865d40625de197b71fa591f1f24c0593b5a24b46b7c126eae7fecf7be315",
+        "postimage_sha256": "edf11d0efb826f25e4a583d4e2e9b1562ec52d21f50936167addb61bfd64331d",
+        "patch_sha256": "8b30408c3681b9411b66c9f428cfeecd8c1adc9cd256cd19c812125bfc70096f"
+      },
+      {
+        "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/review/cargo-c-cargo-0.100.0-Cargo.toml.cl05-rusqlite-parent.patch",
+        "source_repo": "rust-lang/cargo",
+        "source_commit": "5f94df4789f005f9a352888e8355ffc645b7ed0e",
+        "source_blob": "b2fc229f6d93dbceb1e76bcc45dc3c868be777da",
+        "preimage_sha256": "76a35d8346086b25a77e73ef80443c8dcd9f801b31ed427d7e1921f1188b9cd7",
+        "postimage_sha256": "3dc7cfab00278c70e5fb226f8439df07d0f5ad69a376358d1de53b5288be4f60",
+        "patch_sha256": "0eea8cb7396013730d451ba06459ca3bfa3a34c516c65853a38b7721b81c11fb"
+      }
+    ],
+    "findings": {
+      "libz": {
+        "old": "1.1.29",
+        "candidate": "1.1.33",
+        "index_commit": "b004bd043d6a0a618739d73ba97b21af42e5335e",
+        "index_blob": "76052f72ec29db692edec00ba42551e60f480cc2",
+        "dependencies_features_links_equal": true,
+        "not_yanked": true,
+        "actual_consumer_constraints": {
+          "curl-sys 0.4.91+curl-8.22.0": "^1.0.18",
+          "libgit2-sys 0.18.8+1.9.7": "^1.1.0",
+          "libssh2-sys 0.3.3": "^1.1.0"
+        },
+        "limit": "Only original release lock comparator; actual successor bytes and native zlib provenance/advisories/notice/resolver not verified."
+      },
+      "sqlite": {
+        "old": "0.40.0",
+        "candidate": "0.41.0",
+        "target_sys": "0.39.0",
+        "physical_crate_orig_git_blob_match": true,
+        "features_preserved": [
+          "bundled",
+          "fallible_uint"
+        ],
+        "limit": "Workspace source comparator, must use reviewed Cargo source override or repackaging strategy; cannot silently replace registry cargo 0.100.0 archive/checksum. Actual resolver/API tests pending."
+      },
+      "mxe": {
+        "candidate_tag": "sha-0b873b8",
+        "reported_result": "NOT_FOUND twice; do not repeat",
+        "source_commit_date": "2026-11-27T13:02:12Z",
+        "source_commit_message": "Update for 8.18.8",
+        "workflow_dispatch_runs_exact_commit": 0,
+        "workflow_dispatch_runs_parent": 0,
+        "limit": "No returned matching runs is not proof no image elsewhere. Registry package page cached older; current official tag manifest/config metadata only next; revision compatibility and security still required.",
+        "disk_free_gib_reported": {
+          "C": 9.91,
+          "E": 21.09
+        }
+      }
+    },
+    "validation": {
+      "git_apply_check": "2/2 PASS",
+      "git_apply_and_exact_postimage": "2/2 PASS",
+      "git_apply_reverse_exact_preimage": "2/2 PASS",
+      "lock_records_total": 411,
+      "changed": 1,
+      "unchanged": 410,
+      "manifest_changed_fields": 1,
+      "actual_resolver": "NOT_RUN",
+      "product_tests": "NOT_RUN"
+    },
+    "gates": {
+      "original_410": "PASS_REUSED",
+      "mxe": "HOLD",
+      "capacity": "HOLD",
+      "security_license": "HOLD",
+      "successor_physical": "HOLD",
+      "resolver": "NOT_RUN",
+      "native": "HOLD",
+      "frontend": "HOLD",
+      "promotion": "HOLD"
+    },
+    "next": "Identify official published MXE base immutable descriptor/config without layer pull; compare publication revision and prebuilt host security against target pins. Central remaining source and advisory review; Codex only approved native build and resolver after gates. Do not repeat 410 acquisition, standalone Expat test, absent tag query or system changes.",
+    "metrics": {
+      "source_previous": "581/594",
+      "source_current": "581/594",
+      "plan": "55/170",
+      "weighted": "HESAPLANAMADI",
+      "product_delta": 0,
+      "acceptance_delta": 0
+    },
+    "rollback": "Normal scoped revert of two review patches and new evidence; originals, product, CL02 and CL06 retained."
   }
 }
