@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-06",
+  "classification": "OFFLINE_STAGING_ADAPTER_AND_SIGNER_IDENTIFICATION_NOT_BUILD_OR_ACCEPTANCE",
+  "parent": "c6a95ce4dbe8fe5e6dcba519076d37abb1f9e45c",
+  "governance": "0d1a3fb8c10e26c21e088bdc7d5196ef6595ac0b",
+  "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+  "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+  "delivery": {
+    "commit": "076651f7f6203b20f44890048baa3b48f04d9fab",
+    "blob": "756db353a13a9cd6f9c75f049d0560b2dc0a85cb",
+    "sha256": "18e5759fc812a5064b7e0368cd9acc5494dbc9d8d25256b5855d9639ea02c6fd",
+    "archive_entries": 19,
+    "original_sums_entries": 18,
+    "deb_entries": 7,
+    "previous_hash_evidence": "retained, not independently rerun in native runtime"
+  },
+  "signer": {
+    "missing_subkey": "ED541312A33F1128F10B1C6C54404762BBB6E853",
+    "bullseye_primary": "AC530D520F2F3269F5E98313A48449044AAD5C5D",
+    "bookworm_primary": "05AB90340C0C5E797F44A8C8254CF3B5AEC0A8F0",
+    "official": "https://lists.debian.org/debian-devel-announce/2021/01/msg00003.html",
+    "keyring_source": "https://ftp-master.debian.org/keys.html",
+    "local_keyring_sha256": {
+      "bookworm": "8bdddebd345030721f22d0f6a7291a4791a2183621bd444cc6a683d7ade73a6e",
+      "bullseye": "e551f90fa954a65b3b6c54160f9d8485bee806318afe7a6998c4d9bece8e0df3"
+    },
+    "status": "IDENTITY_MATCH_ONLY; native full gpgv NOT_RUN; no trust relaxation"
+  },
+  "catalog": {
+    "stage": "stage_cl06_delivery.py: stage, sha, require; reuses verify_cl06_overlay.main; no product API, DB, event, manifest or architecture change",
+    "existing_verifier": "e3b2ae8bc6c6d800ff6710163c9d66cc3f582c2a",
+    "existing_apply": "5d93ac5cdbc42f15a5fcf71f30de2c0e5833e225",
+    "existing_recipe": "2830a120c542727483b2c0fd9d1b7c045d025cc8"
+  },
+  "files": [
+    {
+      "name": "stage_cl06_delivery.py",
+      "expected": "cac2094e47d5eea31d50aef36086fd8b5cdcc266",
+      "sha256": "7407c9ab6c397e94894962fead81f840aea6d119422f8edf287ab88c8ddb1370",
+      "actual": "cac2094e47d5eea31d50aef36086fd8b5cdcc266"
+    },
+    {
+      "name": "test_stage_cl06_delivery.py",
+      "expected": "843562caffb699517ec24b5febef9b8bef1c58a7",
+      "sha256": "09aa42505674228bf7566d327aaf35859f82dc041e9daecf6bb580b2bd71c2e7",
+      "actual": "843562caffb699517ec24b5febef9b8bef1c58a7"
+    },
+    {
+      "name": "CL06-stage-fixture-tests.log",
+      "expected": "ddd2bc14588cdd98148d049ead8ae551bd327b6b",
+      "sha256": "d18c1b2e8ba87fb14650c89299d2deda181616b9f4403c467b41c4d38f8a5221",
+      "actual": "ddd2bc14588cdd98148d049ead8ae551bd327b6b"
+    }
+  ],
+  "tests": {
+    "command": "PYTHONPATH=fixture_import python -m unittest -v test_stage_cl06_delivery",
+    "result": "7/7 PASS",
+    "scope": "synthetic adapter fixture, existing verifier import replaced by test-only stub locally and verifier.main + dpkg-deb mocked; no actual signed metadata verification, no package installation",
+    "fixture_stub": "PINS = {str(i): None for i in range(7)}; main raises RuntimeError unless mocked"
+  },
+  "gates": {
+    "A3": "HOLD 13 runtime symbols",
+    "A4": "HOLD full signature, dependency solver, remaining applicable findings",
+    "A5": "HOLD Gosu bootstrap/runtime",
+    "A6": "HOLD exact package notices and obligations",
+    "A7": "HOLD_NOT_APPROVED",
+    "B": "13/13 historical retained; nested blob reconciliation open",
+    "C": "0/10 NOT_RUN",
+    "D": "0/3 NOT_RUN"
+  },
+  "metrics": {
+    "CL06": "4/10 -> 4/10",
+    "source": "581/594 unchanged",
+    "plan": "55/170 unchanged",
+    "weighted": "HESAPLANAMADI",
+    "canonical_product_delta": 0,
+    "acceptance_delta": 0
+  },
+  "blockers": "GitHub connector can read base64 archive; native local container DNS and direct download failed, archive not materialized in native runtime. No Docker/psql. Actual gpgv, dpkg control, license and install not run.",
+  "next": "On existing local exact ZIP, use trusted pinned keyrings, execute stage helper only (no install); collect full gpgv status and seven control records, exact package notices and dependency solver/risk disposition before any build. No repeat acquisition or B. Do not use emitted sums as approval.",
+  "rollback": "Normal scoped revert of this review commit; no changes to prior lock, product, main, CI or PROD."
+}
