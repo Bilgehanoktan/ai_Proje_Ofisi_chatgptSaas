@@ -1,0 +1,30 @@
+--- a/build/overrides.mk
++++ b/build/overrides.mk
+@@ -555,10 +555,15 @@
+ define librsvg_BUILD
+     $(eval export CARGO_HOME := $(PREFIX)/$(TARGET)/.cargo)
+ 
+-    # Enable networking while we build librsvg
+-    $(eval export MXE_ENABLE_NETWORK := 1)
++    # CL05: consume only a separately approved target cache and lock.
++    test '$(TARGET)' = 'x86_64-w64-mingw32.static'
++    test -d '$(CARGO_HOME)'
++    test -f '$(CL05_APPROVED_LIBRSVG_LOCK)'
++    printf '%s  %s\n' '$(CL05_APPROVED_LIBRSVG_LOCK_SHA256)' '$(CL05_APPROVED_LIBRSVG_LOCK)' | sha256sum --check --strict -
++    cp -- '$(CL05_APPROVED_LIBRSVG_LOCK)' '$(SOURCE_DIR)/Cargo.lock'
++    printf '%s  %s\n' '$(CL05_APPROVED_LIBRSVG_LOCK_SHA256)' '$(SOURCE_DIR)/Cargo.lock' | sha256sum --check --strict -
+ 
+-    $(MXE_MESON_WRAPPER) \
++    env -u MXE_ENABLE_NETWORK CARGO_NET_OFFLINE=true $(MXE_MESON_WRAPPER) \
+         --buildtype=plain \
+         -Dintrospection=disabled \
+         -Dpixbuf=disabled \
+@@ -572,7 +577,7 @@
+         '$(SOURCE_DIR)' \
+         '$(BUILD_DIR)'
+ 
+-    $(MXE_NINJA) -C '$(BUILD_DIR)' -j '$(JOBS)' install
++    env -u MXE_ENABLE_NETWORK CARGO_NET_OFFLINE=true $(MXE_NINJA) -C '$(BUILD_DIR)' -j '$(JOBS)' install
+ 
+     # Add native libraries needed for static linking to .pc file.
+     # We cannot use rustc --print native-static-libs due to -Zbuild-std.
