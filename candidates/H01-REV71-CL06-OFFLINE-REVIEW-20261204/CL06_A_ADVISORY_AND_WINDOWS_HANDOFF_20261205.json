@@ -1,0 +1,209 @@
+{
+  "schema": "AIOS.CL06.A.delta-handoff.v1",
+  "date": "2026-12-05",
+  "classification": "TARGETED_ADVISORY_TRIAGE_AND_LOCAL_EVIDENCE_HANDOFF_NOT_SECURITY_CLEARANCE",
+  "base": "7283bf03a08145a8ecb13ba0e897ebf259b4edab",
+  "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+  "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+  "governance": "06344e0d65dace59ab60bcafcaef8a533514b88a",
+  "source_inventory": {
+    "commit": "d70c3f1089e4ed1c2714bf1133b4132f8dac9c8d",
+    "zip_blob": "128a8cba615ed892cee22b11cd4d5e6957dd0fd3",
+    "member": "image-inventory-r2.json",
+    "member_crc": "PASS on current readback",
+    "sha256": "3a2b40e67b49568eb8f3b81b1336f865d9d369300db15888368367a02e51684a",
+    "count": 155,
+    "limit": "Existing small evidence contains the dpkg status SHA256 only; not raw status text or actual Source fields. No need to re-acquire OCI; collect raw status and notices from existing local bytes."
+  },
+  "coverage": {
+    "prior_recorded": 70,
+    "prior_recount": 71,
+    "prior_groups": [
+      13,
+      15,
+      27,
+      16
+    ],
+    "reason": "Last group contains 16 not 15 binary package names. Existing historical records preserved; count reconciled across exact four records, no duplicates.",
+    "new": 19,
+    "cumulative": 90,
+    "total": 155,
+    "remaining": 65,
+    "families": 41,
+    "scope": "Targeted package rows only, provisional binary-to-source map, not full CVE review. Previous PGDG standalone triage not added twice."
+  },
+  "new_rows": [
+    {
+      "source": "ncurses",
+      "binaries": [
+        "libncursesw6",
+        "libtinfo6",
+        "ncurses-base",
+        "ncurses-bin"
+      ],
+      "version": "6.4-4",
+      "disposition": "CVE-2025-69720, CVE-2025-6141, CVE-2023-50495 listed vulnerable/no DSA; determine exact utility or library exposure.",
+      "url": "https://security-tracker.debian.org/tracker/source-package/ncurses"
+    },
+    {
+      "source": "pcre2",
+      "binaries": [
+        "libpcre2-8-0"
+      ],
+      "version": "10.42-1+deb12u2",
+      "disposition": "Newer individual tracker pages show CVE-2026-103111 fixed at this version and CVE-2026-89156/57/58/60/61 fixed at deb12u1. Old full page lacks these advisories; version-level fixes only.",
+      "url": "https://security-tracker.debian.org/tracker/source-package/pcre2"
+    },
+    {
+      "source": "nettle",
+      "binaries": [
+        "libnettle8",
+        "libhogweed6"
+      ],
+      "version": "3.8.1-2",
+      "disposition": "Older source page has resolved issues only; version matches bookworm. Fresh snapshot pending.",
+      "url": "https://security-tracker.debian.org/tracker/source-package/nettle"
+    },
+    {
+      "source": "shadow",
+      "binaries": [
+        "login",
+        "passwd"
+      ],
+      "version": "1:4.13+dfsg1-1+deb12u2",
+      "disposition": "CVE-2024-56433 open no DSA, unimportant issues also listed; user-management reachability pending. Current source search matches version; no blanket clearance.",
+      "url": "https://security-tracker.debian.org/tracker/source-package/shadow"
+    },
+    {
+      "source": "cryptsetup",
+      "binaries": [
+        "libcryptsetup12"
+      ],
+      "version": "2:2.6.1-4~deb12u2",
+      "disposition": "Older full page lists resolved issues only. Library presence is not evidence of initrd utility execution.",
+      "url": "https://security-tracker.debian.org/tracker/source-package/cryptsetup"
+    },
+    {
+      "source": "libxcrypt",
+      "binaries": [
+        "libcrypt1"
+      ],
+      "version": "1:4.4.33-2",
+      "disposition": "Older tracker resolved CVE-2011-2483 and CVE-2008-3188; version match, no blanket clearance.",
+      "url": "https://security-tracker.debian.org/tracker/source-package/libxcrypt"
+    },
+    {
+      "source": "libffi",
+      "binaries": [
+        "libffi8"
+      ],
+      "version": "3.4.4-1",
+      "disposition": "Older tracker resolved CVE-2017-1000376; version matches. Distinct from Windows CL02 libffi build.",
+      "url": "https://security-tracker.debian.org/tracker/source-package/libffi"
+    },
+    {
+      "source": "db5.3",
+      "binaries": [
+        "libdb5.3"
+      ],
+      "version": "5.3.28+dfsg2-1",
+      "disposition": "CVE-2019-8457 marked fixed in bookworm. Other issues and license scope pending.",
+      "url": "https://security-tracker.debian.org/tracker/source-package/db5.3"
+    },
+    {
+      "source": "gcc-12",
+      "binaries": [
+        "gcc-12-base",
+        "libgcc-s1",
+        "libstdc++6"
+      ],
+      "version": "12.2.0-14+deb12u1",
+      "disposition": "CVE-2022-27943 open unimportant (demangler); CVE-2023-4039 disputed AArch64 issue listed resolved; amd64 image not proof all GCC runtime issues closed.",
+      "url": "https://security-tracker.debian.org/tracker/source-package/gcc-12"
+    },
+    {
+      "source": "lz4",
+      "binaries": [
+        "liblz4-1"
+      ],
+      "version": "1.9.4-1",
+      "disposition": "CVE-2019-17543 fixed in bookworm; older tracker resolved issues only. No blanket clearance.",
+      "url": "https://security-tracker.debian.org/tracker/source-package/lz4"
+    },
+    {
+      "source": "libseccomp",
+      "binaries": [
+        "libseccomp2"
+      ],
+      "version": "2.5.4-1+deb12u1",
+      "disposition": "Newer individual tracker records TEMP-0000000-FCA4C0, AE2C66, ED49F3, 402D17 show vulnerable; old full page lists only resolved issues. Host/container-runtime seccomp separate from in-image libseccomp; exact reachability and remediation pending.",
+      "url": "https://security-tracker.debian.org/tracker/source-package/libseccomp"
+    },
+    {
+      "source": "libsepol",
+      "binaries": [
+        "libsepol2"
+      ],
+      "version": "3.4-2.1",
+      "disposition": "Older full page shows resolved CVE-2021-36084/85/86/87; source version matches. Fresh snapshot pending.",
+      "url": "https://security-tracker.debian.org/tracker/source-package/libsepol"
+    }
+  ],
+  "additional_sources": [
+    "https://security-tracker.debian.org/tracker/CVE-2026-103111",
+    "https://security-tracker.debian.org/tracker/CVE-2026-89157",
+    "https://security-tracker.debian.org/tracker/TEMP-0000000-FCA4C0",
+    "https://security-tracker.debian.org/tracker/TEMP-0000000-AE2C66",
+    "https://security-tracker.debian.org/tracker/TEMP-0000000-ED49F3",
+    "https://security-tracker.debian.org/tracker/TEMP-0000000-402D17"
+  ],
+  "not_reviewed": [
+    "libselinux source page unavailable",
+    "libsemanage source page unavailable"
+  ],
+  "freshness": "Full opened tracker pages 3–8 months old, individual/search index newer where recorded; not one frozen complete current advisory snapshot. No package exploitability conclusion.",
+  "publisher": {
+    "repo": "docker-library/repo-info",
+    "head": "d19d66a8c140a135316475e1a9ad0ba9015c7916",
+    "path": "repos/postgres/remote/16.16-bookworm.md",
+    "blob": "92c17fcc697dabb5b28cac4f9aef11ac32876e15",
+    "manifest": "sha256:d755a91aff87574a57060f86ecc0d55f83ccb51ceec6ec6f904c1210d018d998",
+    "finding": "Publisher metadata same blob and manifest as prior, amd64 build Nov 24. No new 16.16-bookworm successor evidenced; direct registry not independently checked. Do not repull identical image."
+  },
+  "windows_handoff": {
+    "owner": "Codex existing local DEV",
+    "tasks": [
+      "WIN-01 exact 5 DLL hash rows and old/new comparison",
+      "WIN-02 existing raw Authenticode rows, signer/time chain and trust evidence",
+      "WIN-03 existing static tool against actual archive and 118 required symbols; host import closure",
+      "WIN-04 extract raw dpkg status / Source versions from existing verified OCI, 155/155",
+      "WIN-05 actual copyright and vendor notices/source obligations evidence",
+      "WIN-06 exact gosu build metadata/binary hash and available reviewed scanner result",
+      "WIN-07 existing B raw 13/13/ABI/signature evidence, no rerun",
+      "WIN-08 new 0217 RLS fixture 10 tests",
+      "WIN-09 new RESEARCH company 3 tests"
+    ],
+    "source_pins": {
+      "static_review": "7283bf03a08145a8ecb13ba0e897ebf259b4edab",
+      "diagnostics": "e9cc9330c47f4b023971ff95ab2debb211e0913f",
+      "product": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+      "manifest": "117b88ef661eabf30b3f731a1f28a7ff5d0911c6",
+      "B": "3776e4e42a3feba73d0327ad0bc3785f4804481c"
+    },
+    "execution": "First seven offline/existing evidence tasks independent of new execution. Last two only after applicable technical dependency/security gates and reviewed runtime; standing H01 isolated DEV authorization already recorded. Separate fresh disposable loopback DBs, no B reuse or rerun, no actual product RLS/protected COMMIT/IV claim. No installation, mutable pulls, new CI, main, PROD, spend, secret upload or checkpoint bypass."
+  },
+  "central_remaining": "ChatGPT source/advisory reachability and license assessment; immutable approved lock only when requirements met; owner mapping and existing product integration; actual real authority/independent acceptance remain separate.",
+  "metrics": {
+    "A": "1/7 reported local PASS, final closure not claimed",
+    "B": "6/6 reported local PASS, 13/13 retained",
+    "C_D": "0 new physical test runs",
+    "overall": "7/27 reported",
+    "CL06": "4/10 last approved record",
+    "source": "581/594 unchanged",
+    "plan": "55/170 unchanged",
+    "weighted": "HESAPLANAMADI",
+    "product_delta": 0,
+    "acceptance_delta": 0
+  },
+  "rollback": "Scoped normal revert; no product code/manifest/main/CI/PROD or other workstream changes."
+}
