@@ -1,0 +1,134 @@
+{
+  "classification": "H01_REPORTED_WINDOWS_ENVIRONMENT_AND_PHYSICAL_CRATE_NOTICE_GAP_REVIEW_NOT_BUILD_APPROVAL",
+  "date": "2026-12-05",
+  "parent": "a4a8acc82727f63e52f73ed3cc7e03e5d4969839",
+  "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+  "authority": "Existing Rev45 B and Rev59; no installation, pull, daemon start, disk migration, cleanup, build, or product mutation.",
+  "windows": {
+    "docker_client": "29.7.2",
+    "docker_server": "29.7.2 linux/amd64 Docker Desktop 4.88.1",
+    "context": "desktop-linux",
+    "rustc": "1.100.1",
+    "cargo": "1.100.1",
+    "rustup": "1.29.3",
+    "node": "24.14.0",
+    "npm": "11.9.0",
+    "git": "2.54.0.windows.1",
+    "cmake_ninja": "not found on PATH; not proof absent",
+    "mxe": "not listed in reported local docker images; remote immutable identity and physical input HOLD",
+    "disk_free_gib_reported": {
+      "C": 9.93,
+      "E": 21.09
+    },
+    "storage": "physical VHD location and required peak capacity unverified",
+    "native_inputs": "NOT_RUN complete due PowerShell 5.1 line-leading -and parser/command error",
+    "status": "Docker server availability reported PASS; native build HOLD"
+  },
+  "notices": {
+    "scope": "23 previously unmatched license filenames only; original verified 410 crate cache retained; no repeat physical package verification",
+    "local_alternate_names": {
+      "packages": [
+        "bitmaps-2.1.0",
+        "im-rc-15.1.0",
+        "sized-chunks-0.6.5"
+      ],
+      "path": "LICENCE.md",
+      "bytes": 15550,
+      "sha256": "e6b6566f085df5746515c6d7e2edcaec0d2b77d527ac40d91409d783fb6c8508",
+      "license": "MPL 2.0 text; accompanying README copyright; source distribution obligations still review"
+    },
+    "r_efi": {
+      "package": "r-efi-6.0.0",
+      "path": "AUTHORS",
+      "sha256": "d027e91dbc9cdbb2f1190068e498bd6b61cff022b6a032b191021ba658d96111",
+      "finding": "MIT permission and copyright text present; alternate Apache/LGPL declarations; README references AUTHORS"
+    },
+    "upstream_exact_license": [
+      {
+        "packages": [
+          "defmt-0.3.100",
+          "defmt-parser-1.0.0"
+        ],
+        "repo": "knurling-rs/defmt",
+        "commits": [
+          "f6decae6e09d1216aff052aa0733a6b5e632a100",
+          "4a8cdb44891ed57b8ff5a023b6bec7137c48708f"
+        ],
+        "path": "LICENSE-MIT",
+        "blob": "e68a7ab37c8accca023db5f1505d48e4375d4324"
+      },
+      {
+        "packages": [
+          "valuable-0.1.1"
+        ],
+        "repo": "tokio-rs/valuable",
+        "commits": [
+          "9efc29b6e58cef28f6566a47aa7e142a55fead77"
+        ],
+        "path": "LICENSE",
+        "blob": "4ca822a5cb54142a14070f5be388e60497781615"
+      },
+      {
+        "packages": [
+          "rsqlite-vfs-0.1.1"
+        ],
+        "repo": "Spxg/sqlite-wasm-rs",
+        "commits": [
+          "1bb309784f25c401ddf95131dcde4c4cdad7aee7"
+        ],
+        "path": "LICENSE",
+        "blob": "8839511c01e91a5d4ac8c9b753c165b52d86f530",
+        "identity": "upstream crate Cargo.toml name/version and workspace license declaration match packaged orig; source file blob 9e4cb14139aa1f5e3e62a556565e83953e8ef4ac"
+      }
+    ],
+    "apple": {
+      "packages": 15,
+      "repo": "madsmtm/objc2",
+      "commits": [
+        "b4167b582b2f75f9a1be75495c41b765344fd03c",
+        "8852b424193ca41602281b3d7540d7c8ed51e49a",
+        "d7d2fa23ceaa5e6096c923b081040e5d81b3b9df",
+        "7b1abfd750a2cacaea71d6a56ecfb83cb7de560b",
+        "8d214f5477365ffcbcbb7de058c86ed9a518efb7"
+      ],
+      "path": "LICENSE.md",
+      "blob": "540ae4c81adb5f64a9f61e222b688880da24300e",
+      "finding": "first four refs exact license policy read; fifth root tree confirms same blob. Upstream explicitly describes uncertainty about Apple SDK-derived redistribution. Not full notice clearance; keep raw cache private, no product redistribution until applicability and obligations resolved."
+    },
+    "static_external_ingress": {
+      "apple": "Only os_info 3.15.0 declares direct external dependency into objc2/block2/dispatch2 family in original 410 registry manifests: ios objc2, objc2-foundation, objc2-ui-kit; macos objc2-foundation. Excludes local root and other workspaces; not actual resolver proof.",
+      "r_efi": "getrandom 0.4.3 target cfg(all(target_os = \"uefi\", getrandom_backend = \"efi_rng\"))",
+      "rsqlite": "sqlite-wasm-rs 0.5.5 unconditional rsqlite-vfs ^0.1.0; rusqlite 0.40.2 optional sqlite-wasm-rs only wasm unknown target. Actual graph pending."
+    },
+    "counts": {
+      "previous_filename_hits": 387,
+      "additional_local_notice": 4,
+      "local_notice_identified": 391,
+      "upstream_full_mit_text_references": 4,
+      "upstream_policy_only": 15,
+      "reviewed_missing_filename_rows": 23
+    },
+    "limits": "All 23 rows have targeted evidence, not 410 package license clearance. Native vendored notices, actual target graph, Apple SDK redistribution uncertainty, advisory and full SBOM remain HOLD."
+  },
+  "gates": {
+    "original_410_physical": "PASS_REUSED",
+    "docker_engine": "PASS_REPORTED",
+    "mxe": "HOLD",
+    "stage0_vendor": "HOLD",
+    "capacity": "HOLD",
+    "security_license": "HOLD",
+    "resolver": "NOT_RUN",
+    "native": "HOLD",
+    "frontend": "HOLD",
+    "promotion": "HOLD"
+  },
+  "next": "Windows read-only Docker storage/VHDX location and corrected native input list; no cache or Windows Expat rerun. Resolve immutable MXE and actual storage requirements before acquisition. Central technical review actual host/target graph and remaining security/license, then approved offline resolver and native build.",
+  "metrics": {
+    "source": "581/594",
+    "plan": "55/170",
+    "weighted": "HESAPLANAMADI",
+    "product_delta": 0,
+    "acceptance_delta": 0
+  },
+  "rollback": "Normal scoped revert of new records only. Preserve 410 cache, CL02, CL06 and prior source pins."
+}
