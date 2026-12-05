@@ -1,0 +1,30 @@
+{
+  "manifest": "sha256:d755a91aff87574a57060f86ecc0d55f83ccb51ceec6f904c1210d018d998",
+  "verified_layer_count": 13,
+  "scope": "Physical image tar metadata and entrypoint review only",
+  "entrypoint_user_candidate": {
+    "uid": 999,
+    "gid": 999
+  },
+  "directory_metadata": [
+    {
+      "path": "/run/postgresql",
+      "uid": 999,
+      "gid": 999,
+      "mode": "03777"
+    },
+    {
+      "path": "/var/lib/postgresql/data",
+      "uid": 999,
+      "gid": 999,
+      "mode": "01777"
+    }
+  ],
+  "runtime_prerequisites": [
+    "Any fresh mount replacing the image directories must be writable by UID/GID 999:999",
+    "PGDATA must allow the entrypoint to set mode 0700",
+    "Keep the init server socket in an isolated writable directory"
+  ],
+  "technical_gate": "HOLD",
+  "bootstrap": "NOT_RUN"
+}
