@@ -26732,5 +26732,53 @@
       "acceptance_delta": 0
     },
     "rollback": "Normal scoped revert of new records only. Preserve 410 cache, CL02, CL06 and prior source pins."
+  },
+  "h01_cl06_windows_physical_central_disposition_20261205": {
+    "date": "2026-12-05",
+    "classification": "CENTRAL_TECHNICAL_EVIDENCE_RECONCILIATION_NOT_EXECUTION_OR_ACCEPTANCE",
+    "parent": "ca0e1f14d0b09c37c448cc0f566ec4aa212f2e21",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "candidate_manifest": "117b88ef661eabf30b3f731a1f28a7ff5d0911c6",
+    "review_branch": "review/cl06-edb1873-static-preflight-20261205",
+    "review_commit": "33ed4cfa72e978f5dd5fad453cea9ed4cd7cd37a",
+    "review_tree": "79070fe8279d492b10f18f146ae3f1237da8919a",
+    "review_blob": "f8a5a3e4d6377d0c62d04202741003ca5437b380",
+    "readback": "PASS exact content and ref",
+    "A": {
+      "zip": "b98f1f9d295c1d8e98fb8b032d72a84778fa87bf",
+      "zip_sha256": "c3e097ccfca55c97ee8573c7ded4fa4d2dc135ab0e4f89413ad90bcf8a4060bd",
+      "central_zip_sha256": "PASS",
+      "entries": 174,
+      "selected_crc": "5/5 PASS",
+      "A1": "5/5 hash records received, physical bytes not independently rehashed",
+      "A2": "10/10 reported Valid across releases; raw rows read",
+      "A3": "HOLD conditional Windows transitive delay paths (206 unresolved reported)",
+      "A4": "95/155 targeted, 60 remaining; 46 source families. New p11-kit CVE-2026-13757 open at installed 0.24.1-2; reachability and current full snapshot HOLD",
+      "A5": "Gosu scan reported PASS, risk HOLD; nonroot path static, storage report digest 61 hex invalid; corrected source association required",
+      "A6": "HOLD full license/notice/source obligations",
+      "A7": "HOLD_NOT_APPROVED immutable prior lock unchanged",
+      "python": "Exact runtime inventory still pending"
+    },
+    "B": {
+      "raw": "13/13 prior actual D0 PG raw JSON readback and CRC PASS",
+      "additional_raw": "not verified centrally",
+      "rerun": false
+    },
+    "C_D": {
+      "rls": "0/10 NOT_RUN",
+      "research": "0/3 NOT_RUN",
+      "reason": "Technical lock HOLD; no new container/DB"
+    },
+    "metrics": {
+      "CL06": "4/10 last approved unchanged",
+      "source": "581/594",
+      "plan": "55/170",
+      "weighted": "HESAPLANAMADI",
+      "product_delta": 0,
+      "acceptance_delta": 0
+    },
+    "next": "Central remaining 60 targeted Debian rows, frozen advisory, exact applicable reachability and licensing, then scoped lock only if all prerequisites satisfied. Codex existing evidence digest rebind and prior ABI data if present. No repeated B test or downloads. CL02/05 and AI-BRAIN unchanged.",
+    "rollback": "Normal scoped revert of added review and governance record; no canonical source, main, CI or PROD changes."
   }
 }
