@@ -26280,5 +26280,33 @@
       "acceptance_delta": 0
     },
     "next": "Codex: inventory exact existing 410 crate archive identities and checksums against this list, no acquisition/install/build/resolver unless separately within approved scope. Technical review of remaining dependency gates before any resolver/build."
+  },
+  "h01_cl06_edb1873_static_preflight_20261205": {
+    "date": "2026-12-05",
+    "classification": "ISOLATED_STATIC_NATIVE_REVIEW_HELPER_SYNTHETIC_ONLY",
+    "parent": "dc5453030cc8b9b271a3f7425b1bdc8946a66ad1",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "review_branch": "review/cl06-edb1873-static-preflight-20261205",
+    "review_commit": "756953edfe33e2607d65306676985434db6f2fcd",
+    "review_tree": "2234e98fc1bc7dd299f95d5582ffed0bb4b9b6f5",
+    "codex_evidence": "9c80fb71743ff58ed20b545c790d354c6c829d7c",
+    "record_path": "candidates/H01-REV71-CL06-OFFLINE-REVIEW-20261204/CL06_EDB1873_STATIC_PREFLIGHT_20261205.json",
+    "record_blob": "392cbc0fd4cfdd99b6ad01d8378c5f4b10b3cadb",
+    "source_blob": "3b1eae9797d73a949d2b73856c862b10700ea5be",
+    "test_blob": "cd223b18f5513b6ac19dbdb9cc1d816b9291e4ee",
+    "log_blob": "5b5a2ff5c16366cfef13e21fb5024f70e355849d",
+    "tests": "9/9 synthetic only, Python 3.13.5; all three local blob hashes match GitHub",
+    "scope": "Static -3 ZIP, five DLL hash/PE metadata, prior 118-symbol roster; no physical replay, Authenticode or runtime ABI. OpenSSL upstream 13 CVE version-level fixes, not independent vendor byte verification. License/advisory HOLD.",
+    "metrics": {
+      "checklist": "4/10 unchanged",
+      "source": "581/594 unchanged",
+      "plan": "55/170 unchanged",
+      "weighted": "HESAPLANAMADI",
+      "product_delta": 0,
+      "acceptance_delta": 0
+    },
+    "next": "Reuse existing -3 bytes and exact Rev72 ABI-review blob; collect static imports/signature/notice evidence; no install/start/DB until approved successor lock. CL02/CL05/AI-BRAIN unchanged.",
+    "rollback": "Ordinary scoped revert of append; preserve all historical records and review branches."
   }
 }
