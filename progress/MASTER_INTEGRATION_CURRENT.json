@@ -26780,5 +26780,76 @@
     },
     "next": "Central remaining 60 targeted Debian rows, frozen advisory, exact applicable reachability and licensing, then scoped lock only if all prerequisites satisfied. Codex existing evidence digest rebind and prior ABI data if present. No repeated B test or downloads. CL02/05 and AI-BRAIN unchanged.",
     "rollback": "Normal scoped revert of added review and governance record; no canonical source, main, CI or PROD changes."
+  },
+  "cl05_docker_storage_and_pinned_mxe_metadata_20261205": {
+    "classification": "H01_REPORTED_STORAGE_AND_EXACT_UPSTREAM_MXE_PUBLISH_RECIPE_REVIEW_NOT_ACQUISITION_OR_BUILD_APPROVAL",
+    "date": "2026-12-05",
+    "parent": "6935d66fc5d22cd142271206947ead2434385dc0",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "previous_cl05": "ca0e1f14d0b09c37c448cc0f566ec4aa212f2e21",
+    "reported": {
+      "docker_root": "/var/lib/docker",
+      "driver": "overlayfs",
+      "host_vhdx": "C:/Users/BİLGEHAN/AppData/Local/Docker/wsl/disk/docker_data.vhdx",
+      "host_vhdx_gib": 47.49,
+      "images_total_gb": 20.72,
+      "images_reclaimable_mb": 641.7,
+      "build_cache_total_gb": 19.95,
+      "build_cache_reclaimable_gb": 8.899,
+      "volumes_gb": 0.7591,
+      "volumes_active": 5,
+      "installed_rust_targets": [
+        "x86_64-pc-windows-msvc"
+      ],
+      "native_filename_scan": "corrected command COMPLETE; only original verified 410-crate ZIP matched; scope two existing roots, not proof all physical inputs absent",
+      "archive_size": 61480285,
+      "prior_free_gib": {
+        "C": 9.93,
+        "E": 21.09
+      }
+    },
+    "upstream": {
+      "repo": "libvips/build-win64-mxe",
+      "commit": "0b873b8e526fafc41840a4007c123213febf04ea",
+      "publish_workflow_blob": "72e7878332fbc9f480052a34b06e67665ee3dd2b",
+      "base_dockerfile_blob": "107571ce7728cbada295360c8e336e0aff714842",
+      "build_dockerfile_blob": "f43bec7e043a04136195f29e3ab4bafc7c00a765",
+      "tag_candidate": "ghcr.io/libvips/build-win64-mxe:sha-0b873b8",
+      "tag_status": "NOT_VERIFIED; inferred from workflow type=sha default short form; no registry existence claim",
+      "bootstrap": [
+        "autotools",
+        "cargo-c",
+        "cc",
+        "meson",
+        "nasm",
+        "pe-util"
+      ],
+      "host": "x86_64-pc-linux-gnu",
+      "mxe_branch": "llvm-mingw-20261105",
+      "plugin": "plugins/llvm-mingw",
+      "base": "docker.io/library/buildpack-deps:trixie",
+      "risks": "Mutable FROM tag, apt-get update/install, branch clone and bootstrap downloads not proven immutable by recipe. A verified base image may reduce local build work, but source revision, platform config/layers, provenance, native/security/license dispositions and compatibility still required. Source pin does not identify OCI bytes."
+    },
+    "gates": {
+      "original_410": "PASS_REUSED",
+      "docker_engine": "PASS_REPORTED",
+      "storage_location": "IDENTIFIED_REPORTED",
+      "capacity": "HOLD",
+      "mxe_registry_identity": "HOLD",
+      "native": "HOLD",
+      "security_license": "HOLD",
+      "resolver": "NOT_RUN",
+      "frontend": "HOLD",
+      "promotion": "HOLD"
+    },
+    "next": "Codex/H01 query exact candidate tag OCI manifest only (no pull/run); current host free space; validate immutable descriptor/platform/config/provenance and peak storage budget before acquisition. Do not prune, migrate VHDX, delete volumes, install, or bypass guard. Independent CL02/06 unchanged.",
+    "metrics": {
+      "source": "581/594",
+      "plan": "55/170",
+      "weighted": "HESAPLANAMADI",
+      "product_delta": 0,
+      "acceptance_delta": 0
+    },
+    "rollback": "Normal scoped revert of evidence record only; prior sources, ZIP and Docker data remain."
   }
 }
