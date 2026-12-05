@@ -44,6 +44,14 @@ def check_profiles(profiles, validate_info):
     return roles, next(iter(endpoints))
 
 
+def diagnostic_connection_options(info):
+    """Apply only after the original disposable DSN allowlist validates input."""
+    return dict(info, hostaddr=info['host'], port=info.get('port', '5432'),
+                sslmode='disable', gssencmode='disable',
+                require_auth='scram-sha-256', channel_binding='disable',
+                connect_timeout='3')
+
+
 def sqlstate(exc):
     return getattr(exc, 'sqlstate', None)
 
@@ -270,7 +278,7 @@ def main():
     if sys.version_info[:3]!=(3,13,17) or psycopg.__version__!='3.3.9' or psycopg.pq.__impl__!='python' or psycopg.pq.version()!=180007:
         raise ValueError('RLS_RUNTIME_PIN_HOLD')
     profiles={k:conninfo_to_dict(v) for k,v in raw.items()}; roles,endpoint=check_profiles(profiles,validate_info)
-    dsns={k:make_conninfo(**dict(v,hostaddr=v['host'],port=str(endpoint[1]),sslmode='disable',connect_timeout='3')) for k,v in profiles.items()}
+    dsns={k:make_conninfo(**diagnostic_connection_options(v)) for k,v in profiles.items()}
     with open(os.devnull,'w') as stream: result=unittest.TextTestRunner(stream=stream,verbosity=0).run(suite(psycopg,dsns,roles,endpoint))
     report=result_summary(result); print(json.dumps(report));return 0 if report['status']=='D0_RLS_FIXTURE_PASS' else 1
 

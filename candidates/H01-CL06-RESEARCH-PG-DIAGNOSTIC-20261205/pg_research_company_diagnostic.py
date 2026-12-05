@@ -29,6 +29,14 @@ def check_scope(info, validate_info):
     return validate_info(info, 'aicos_d0_research_')
 
 
+def diagnostic_connection_options(info):
+    """Apply only after the original disposable DSN allowlist validates input."""
+    return dict(info, hostaddr=info['host'], port=info.get('port', '5432'),
+                sslmode='disable', gssencmode='disable',
+                require_auth='scram-sha-256', channel_binding='disable',
+                connect_timeout='3')
+
+
 def suite(root, pg, dsn, dbname, ddl):
     # Reuse original fixture's intent/event constructors and T1 engine.
     import test_research_t1_integration_0225 as base
@@ -185,8 +193,7 @@ def main():
     from psycopg.conninfo import conninfo_to_dict, make_conninfo
     if sys.version_info[:3]!=(3,13,17) or psycopg.__version__!='3.3.9' or psycopg.pq.__impl__!='python' or psycopg.pq.version()!=180007: raise ValueError('RESEARCH_RUNTIME_PIN_HOLD')
     info=conninfo_to_dict(raw_dsn); dbname,_=check_scope(info,validate_info)
-    info.update(hostaddr=info['host'],sslmode='disable',connect_timeout='3',port=info.get('port','5432'))
-    dsn=make_conninfo(**info)
+    dsn=make_conninfo(**diagnostic_connection_options(info))
     sys.path[:0]=[str(root/'product/ai-company-os-backend'),str(root/'product/ai-company-os-backend/tests')]
     with open(os.devnull,'w') as log:
         result=unittest.TextTestRunner(verbosity=0,stream=log).run(suite(root,psycopg,dsn,dbname,ddl))
