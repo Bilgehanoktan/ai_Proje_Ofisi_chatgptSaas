@@ -26308,5 +26308,50 @@
     },
     "next": "Reuse existing -3 bytes and exact Rev72 ABI-review blob; collect static imports/signature/notice evidence; no install/start/DB until approved successor lock. CL02/CL05/AI-BRAIN unchanged.",
     "rollback": "Ordinary scoped revert of append; preserve all historical records and review branches."
+  },
+  "h01_cl06_A_security_delta_and_B_readback_20261205": {
+    "date": "2026-12-05",
+    "classification": "A_TARGETED_SECURITY_REVIEW_AND_PARALLEL_B_D0_EVIDENCE_READBACK_NOT_FINAL_SECURITY_OR_PRODUCT_ACCEPTANCE",
+    "parent": "269839b377c5618c8e565ccab787afc4379fe769",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "review_branch": "review/cl06-edb1873-static-preflight-20261205",
+    "review_commit": "c336acc56b4fda8d9aa1ca442a91e56875fa1c0e",
+    "review_tree": "a745903c9644e235ed390829d050a407b1f66307",
+    "record_blob": "4bcade03b128eb050c969fc652e6d97355797624",
+    "successor_lock_blob": "361abff287e37305f792da5261618365bc267cc0",
+    "lock_status": "HOLD_NOT_APPROVED; all operations false",
+    "A_tasks": {
+      "1": "2/5 new DLL hashes compared, changed crypto and ssl; three pending",
+      "2": "5/5 Valid EDB reported by Codex; exact per-DLL rows pending",
+      "3": "static full import/export pending; runtime ABI reported PASS by B",
+      "4": "13 binary rows / six Debian source families targeted; complete 155-package source mapping/advisory closure HOLD",
+      "5": "CVE-2026-135844 affects moby/sys/user 0.4.1; source direct Gosu GetExecUserPath uses bounded reader; alternate unbounded wrappers fixed at 0.5.1; binary reachability and old Go review HOLD",
+      "6": "155/155 reference pins retained; exact notice content and source obligations HOLD",
+      "7": "successor candidate prepared with new archive and Python hash, not approved"
+    },
+    "B": {
+      "commit": "3776e4e42a3feba73d0327ad0bc3785f4804481c",
+      "blob": "917a4624b9003d4daf90782a4d0f5e9ded4c90dd",
+      "actual_pg": "13/13 REPORTED_PASS (5+5+3)",
+      "db": "2/2 REPORTED_PASS",
+      "runtime_abi": "REPORTED_PASS",
+      "source": "594/594 reported",
+      "raw_result_sha256": "5bff33c7fefdf6503426bb35efa1526544a5acaf33468a935733bad3cf0d4cf3",
+      "rls": "NOT_RUN",
+      "independent": "HOLD",
+      "limit": "Markdown and inline original runner result read back; raw local result not available. Codex reports explicit user approval limited to B; not generalized. Do not repeat passed diagnostics."
+    },
+    "metrics": {
+      "A": "1/7 reported local PASS (task2), no final central closure claimed; remaining six not closed",
+      "CL06": "4/10 last approved record pending criterion/evidence mapping",
+      "source": "581/594 unchanged",
+      "plan": "55/170 unchanged pending mapping",
+      "weighted": "HESAPLANAMADI",
+      "product_source_delta": 0,
+      "acceptance_delta": 0
+    },
+    "next": "Retrieve existing -3 hash/signature/import/export rows and B raw evidence; complete remaining exact Debian and Gosu reachability plus notice texts; only then approved successor lock. CL02/CL05/AI-BRAIN not reopened; RLS and protected product acceptance separate.",
+    "rollback": "Scoped normal revert of append and review-only additions; no main/product, CI, grants or PROD changes."
   }
 }
