@@ -1,0 +1,98 @@
+{
+  "classification": "STATIC_NATIVE_REVIEW_HELPER_SYNTHETIC_ONLY_NOT_APPROVED_LOCK",
+  "date": "2026-12-05",
+  "base": "9c80fb71743ff58ed20b545c790d354c6c829d7c",
+  "central": "dc5453030cc8b9b271a3f7425b1bdc8946a66ad1",
+  "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+  "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+  "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+  "authority": "Rev45 B/Rev57/Rev59: static review only, physical owner Codex, no DLL loading, install, DB, container, CI, main, PROD, actual grant or independent acceptance",
+  "reason": "Existing Rev71 verifier (blob 20fc5616838c7370ea8c4be15d2e487075a40399) verifies OCI/wheels only. Separate -3 static review of existing archive, no change to historical lock or source.",
+  "pins": {
+    "archive_bytes": 389502595,
+    "archive_sha256": "94467cc84fef454fd38706fe22596065bf3deab6e45e3514e8aeae5111db6523",
+    "reported_dll_hashes": {
+      "crypto": "0b1bf0b23e707603423b64cae878ab1cd857510c29a25962178d50238da556ae",
+      "ssl": "e6c3f067007fc31b0737e6bbbf6d6b51082a4c2e7df49ecd648a63bff06d6dbe"
+    },
+    "abi_review_blob": "f53c595591fb61d276865466aacccf3c9536174e"
+  },
+  "files": [
+    [
+      "review_cl06_edb1873.py",
+      "ef8491ecf50c1b964d6dfe6f821d94f06bebdd16f637a490b3c16f2736f62857"
+    ],
+    [
+      "test_review_cl06_edb1873.py",
+      "18d886e3fc131073077f2a12cc83cd73b63be99ef496cdc884cd830719c22ce3"
+    ],
+    [
+      "CL06-edb1873-helper-tests.log",
+      "02a6aa4f8cc9036681198b9a03fc7adafac4545450cfc8909cde5dadd05438b2"
+    ]
+  ],
+  "tests": "9/9 synthetic ZIP and PE parser fixtures; not actual archive or ABI runtime. Physical bytes absent in ChatGPT environment. Parser is conservative and may reject a valid file requiring specialist review; no fail-open.",
+  "advisory": {
+    "source": "https://github.com/openssl/openssl/releases/tag/openssl-3.5.10",
+    "published": "2026-12-01",
+    "fixed": 13,
+    "max_severity": "Low",
+    "disposition": "upstream version-level remediation supported; actual supplier patched bytes reported, not independently verified; do not reuse -2 PE/signature results",
+    "groups": {
+      "quic": [
+        "CVE-2026-84785",
+        "CVE-2026-88822",
+        "CVE-2026-95691",
+        "CVE-2026-107494",
+        "CVE-2026-124709"
+      ],
+      "tls": [
+        "CVE-2026-35190"
+      ],
+      "dane": [
+        "CVE-2026-84786"
+      ],
+      "aes": [
+        "CVE-2026-88823",
+        "CVE-2026-95692",
+        "CVE-2026-120666"
+      ],
+      "pem": [
+        "CVE-2026-107493"
+      ],
+      "cms": [
+        "CVE-2026-107496"
+      ],
+      "crl": [
+        "CVE-2026-121482"
+      ]
+    },
+    "reachability": "Do not infer vulnerability or non-reachability from API family alone. PostgreSQL libpq SSL/CRL documented; upstream CRL advisory distinguishes local TLS CRL store from message-controlled CMS/PKCS7."
+  },
+  "license": {
+    "libintl": "GNU gettext LGPL library; exact EDB notice and corresponding source/build material unresolved",
+    "libiconv": "GNU libiconv LGPL library; exact EDB notice and corresponding source/build material unresolved",
+    "sources": [
+      "https://www.gnu.org/software/gettext/manual/html_node/Licenses.html",
+      "https://www.gnu.org/software/libiconv/",
+      "https://github.com/EnterpriseDB/edb-installers/issues/743"
+    ],
+    "distribution": "No new redistribution approval. Existing vendor catalog and old source correspondence request not proof for -3."
+  },
+  "limits": [
+    "EDB official sidecar and changelog not directly accessible via current web connector; Codex evidence preserved.",
+    "No Authenticode trust chain, recursive import analysis or loaded runtime ABI from -3.",
+    "155 package advisory and actual notice obligations still HOLD."
+  ],
+  "metrics": {
+    "checklist": "4/10 unchanged",
+    "source": "581/594 unchanged",
+    "plan": "55/170 unchanged",
+    "weighted": "HESAPLANAMADI",
+    "new_product_tests": 0,
+    "product_delta": 0,
+    "acceptance_delta": 0
+  },
+  "next": "On existing local -3 ZIP, use original Rev72 ABI review raw file; run static helper once or reuse equivalent exact evidence if already available. Collect five DLL Authenticode signer and timestamp chain, recursive imports including OS API-set resolution, actual notices and exact source correspondences; then review lock; only afterwards isolated runtime ABI and original DB tests. Preserve CL02/CL05/AI-BRAIN.",
+  "rollback": "Normal scoped revert or leave review branch unmerged; original Codex branch, canonical and central source unchanged."
+}
