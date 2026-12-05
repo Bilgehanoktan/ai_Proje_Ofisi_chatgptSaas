@@ -27096,5 +27096,41 @@
       "acceptance_delta": 0
     },
     "rollback": "Normal scoped revert of new review and central entry; no image or source deletion."
+  },
+  "h01_cl06_bulk_advisory_helper_20261205": {
+    "date": "2026-12-05",
+    "classification": "OFFLINE_HELPER_PREPARATION_NOT_ACTUAL_ADVISORY_OR_EXECUTION_APPROVAL",
+    "parent": "43a29ced9ae52ef3d3169b94421d0c146c3cd7e4",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "review_branch": "review/cl06-edb1873-static-preflight-20261205",
+    "review_commit": "37c030c9b1d016b2c96b8c6ee4304b27fc4b72f1",
+    "review_tree": "190764f1238734d7c8287620b675e29d32edb1cb",
+    "record_blob": "68ee4318d17bcd12d9f32d120941c8ca7ce1b24e",
+    "source_blob": "e79d9806def589f7591ce88018a9eb898fbb8e5e",
+    "test_blob": "37a68a761a6b83c27b2d2af5ee659aff0b790d6a",
+    "log_blob": "8081311fd98c28759c1342aca1b37000d7b127d6",
+    "readback": "4/4 PASS exact helper/test/log local Git blobs and record readback",
+    "helper": "9/9 new synthetic offline fixture tests PASS; raw status and tracker inputs must be SHA256 pinned; exact source versions, dpkg bookworm comparison, PGDG and missing/unknown records HOLD. Actual full advisory scan NOT_RUN.",
+    "gates": {
+      "A3": "HOLD",
+      "A4": "130/155 historical targeted, 25 remaining; official JSON not acquired",
+      "A5": "HOLD",
+      "A6": "HOLD",
+      "A7": "HOLD_NOT_APPROVED",
+      "B": "13/13 prior retained",
+      "C": "0/10 NOT_RUN",
+      "D": "0/3 NOT_RUN"
+    },
+    "metrics": {
+      "CL06": "4/10 unchanged",
+      "source": "581/594 unchanged",
+      "plan": "55/170 unchanged",
+      "weighted": "HESAPLANAMADI",
+      "product_delta": 0,
+      "acceptance_delta": 0
+    },
+    "next": "Codex only official raw tracker JSON acquisition metadata/ZIP. Central batch comparison and risk/notice review. No DB/container launch, no B rerun or CL02/05/AI-BRAIN changes.",
+    "rollback": "Ordinary scoped revert of appended governance and review-only files; existing locks and product unchanged."
   }
 }
