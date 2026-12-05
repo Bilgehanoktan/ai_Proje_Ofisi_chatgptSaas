@@ -1,0 +1,62 @@
+{
+  "classification": "ACTUAL_410_ORIGINAL_RELEASE_CRATE_BYTES_VERIFIED_NOT_RESOLVER_OR_BUILD_APPROVAL",
+  "date": "2026-12-05",
+  "parent": "db9f93567142732f9105a46b9a0ef740bcad6b2f",
+  "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+  "archive": {
+    "filename": "CL05-CARGO-C-0.10.26-410-CRATES-20261205-160244.zip",
+    "bytes": 61480285,
+    "sha256": "4c47e7682a3d3d0b42118d68d5987caedbfa36ec7d84ea659c3569e9905c1f10",
+    "location": "H01 conversation attachment and local E:/AIOS-CL05 delivery; raw ZIP not uploaded to GitHub"
+  },
+  "lock": {
+    "sha256": "d3cb865d40625de197b71fa591f1f24c0593b5a24b46b7c126eae7fecf7be315",
+    "commit": "ac2c6fc0aabde4335109e3eff8e88a939cf03703"
+  },
+  "physical": {
+    "expected": 410,
+    "unique_entries": 410,
+    "pass": 410,
+    "missing": 0,
+    "hash_mismatch": 0,
+    "manifest_name_version_match": 410,
+    "crate_bytes": 61693867
+  },
+  "report": {
+    "filename": "CL05-410-PHYSICAL-VERIFICATION.json",
+    "bytes": 178893,
+    "sha256": "a977ffe457239a38d40abf4b398f533105cbc818b23da883e11955201d16b02e",
+    "location": "conversation generated artifact; exact per-package SHA and license metadata, not raw GitHub report"
+  },
+  "license": {
+    "declared_metadata": 410,
+    "notice_filename_matches": 387,
+    "no_notice_filename_match": 23,
+    "clearance": "HOLD; filename screen only; native vendored license obligations remain"
+  },
+  "findings": [
+    "Physical cargo 0.100.0 declares rust-version 1.97 and rusqlite ^0.40.0 bundled/fallible_uint; actual rusqlite 0.40.2 non-wasm libsqlite3-sys ^0.38.2, not compatible with 0.39.0 without parent/backport.",
+    "Original cargo-c lock already has git2 0.21.0 and libssh2-sys 0.3.3; do not apply unrelated host comparators to original release lock.",
+    "Physical gix-hash 0.25.1 and gix-packetline 0.21.5 require faster-hex ^0.10.0 std, default-features false; faster-hex 0.10.1 declares cfg(not(feature = alloc)) heapless ^0.8; actual resolver required.",
+    "Original libz-sys 1.1.29 and vendored openssl-src 300.6.1+3.6.3 present; not native security clearance."
+  ],
+  "gates": {
+    "original_release_physical_cache": "PASS",
+    "stage0_vendor_host_target": "HOLD",
+    "security_license": "HOLD",
+    "resolver": "NOT_RUN",
+    "native": "HOLD",
+    "frontend": "HOLD",
+    "promotion": "HOLD"
+  },
+  "next": "Reuse original 410 package bytes permanently; Codex inspect existing native MXE immutable image identity and exact toolchain/stage0/vendor input availability without starting daemon or installing. Central review of actual package source/remaining advisory and license gates, then scoped offline resolver/build only within approved authority. CL02 and CL06 unchanged.",
+  "metrics": {
+    "source_previous": "581/594",
+    "source_current": "581/594",
+    "plan": "55/170",
+    "weighted": "HESAPLANAMADI",
+    "product_delta": 0,
+    "acceptance_delta": 0
+  },
+  "rollback": "Normal scoped revert of added evidence record; retain previous records and ZIP."
+}
