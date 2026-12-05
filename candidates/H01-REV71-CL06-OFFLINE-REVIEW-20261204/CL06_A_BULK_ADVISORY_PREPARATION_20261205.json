@@ -1,0 +1,55 @@
+{
+  "schema": "AIOS.CL06.A.bulk-advisory-preparation.v1",
+  "date": "2026-12-05",
+  "classification": "OFFLINE_HELPER_ONLY_NOT_SECURITY_CLEARANCE_OR_PRODUCT_ACCEPTANCE",
+  "parent": "1ffffe7981d75bcc511dbe075e0b06b1cbe741c3",
+  "governance": "778ee9d7b037ab00e684e3434b6180a9a6bcbf01",
+  "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+  "source": {
+    "blob": "e79d9806def589f7591ce88018a9eb898fbb8e5e",
+    "sha256": "f0d42a26b8b98363755a03579ef170a2782dfd726f95efeaad0f687024ce072c",
+    "functions": [
+      "checked",
+      "installed",
+      "valid_version",
+      "issue_state",
+      "review",
+      "main"
+    ],
+    "scope": "Read-only pinned raw dpkg status and full tracker JSON; 155 installed rows; Debian bookworm source versions via native dpkg comparison; ambiguous source versions and PGDG remain HOLD. No approval or dependency installation. No product/API/DB/event changes."
+  },
+  "test": {
+    "blob": "37a68a761a6b83c27b2d2af5ee659aff0b790d6a",
+    "sha256": "e926551db2dbcdc7a0be3eed69054de6060e89d767de42302586666f4f72bf14",
+    "log_blob": "8081311fd98c28759c1342aca1b37000d7b127d6",
+    "log_sha256": "fbe41d5c1cf82c5e83db92ac65f6b392245b86fd7d331c9b17a7cfc5e0c7dba3",
+    "command": "python -m unittest -v",
+    "result": "9/9 synthetic helper PASS; no actual advisory dataset or PostgreSQL executed"
+  },
+  "inputs": {
+    "tracker_url": "https://security-tracker.debian.org/tracker/data/json",
+    "tracker": "BLOCKED: local curl DNS error, web endpoint inaccessible, direct download failed",
+    "raw_status": "Existing physical correction archive reference preserved; no new physical acquisition",
+    "provenance": "SHA256 pins must be derived from verified archive and official acquisition metadata, not the hardcoded URL or helper output; full 155 mapping NOT_RUN"
+  },
+  "docs": "https://alioth-lists.debian.net/pipermail/debian-security-tracker-commits/2025-July/131195.html",
+  "gates": {
+    "A3": "HOLD",
+    "A4": "130/155 targeted historical; complete snapshot NOT_RUN",
+    "A5": "HOLD",
+    "A6": "HOLD",
+    "A7": "HOLD_NOT_APPROVED",
+    "B": "13/13 previous PASS retained",
+    "C": "0/10 NOT_RUN",
+    "D": "0/3 NOT_RUN"
+  },
+  "metrics": {
+    "CL06": "4/10 unchanged",
+    "plan": "55/170 unchanged",
+    "source": "581/594 unchanged",
+    "weighted": "HESAPLANAMADI",
+    "product_delta": 0
+  },
+  "next": "Codex only acquire official raw tracker JSON, timestamp/source URL/size/SHA256, archive as data evidence. Then central batch review exact source versions, PGDG, reachable risks, Gosu and license obligations. No DB startup or B rerun. No CL02/05 or AI-BRAIN change.",
+  "rollback": "Ordinary scoped revert of four review-only files; previous evidence, lock and product unchanged."
+}
