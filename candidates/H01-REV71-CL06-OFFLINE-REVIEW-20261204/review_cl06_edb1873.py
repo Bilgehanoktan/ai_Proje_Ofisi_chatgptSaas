@@ -80,6 +80,85 @@ def pe_exports(data):
     return result
 
 
+
+# Both normal and delay import directories are needed; imported modules are
+# not loaded here. Windows API-set and host DLL resolution remain separate.
+def pe_imports(data):
+    def u(fmt, pos):
+        require(0 <= pos <= len(data)-struct.calcsize(fmt), 'IMPORT_BOUNDS')
+        return struct.unpack_from(fmt,data,pos)[0]
+    require(data[:2]==b'MZ','DOS_MAGIC')
+    p=u('<I',60)
+    require(data[p:p+4]==b'PE\0\0' and u('<H',p+4)==0x8664,'NOT_AMD64_PE')
+    opt=p+24; optlen=u('<H',p+20); n=u('<H',p+6)
+    require(0<n<=96 and optlen>=112 and u('<H',opt)==0x20b,'IMPORT_HEADER')
+    count=u('<I',opt+108)
+    require(count<=16 and optlen>=112+count*8,'IMPORT_DIRECTORY_COUNT')
+    sections=[]
+    for i in range(n):
+        s=opt+optlen+i*40
+        v,va,raw,ptr=(u('<I',s+j) for j in (8,12,16,20))
+        require(ptr+raw<=len(data),'IMPORT_SECTION_BOUNDS')
+        sections.append((va,max(v,raw),raw,ptr))
+    def loc(rva,size):
+        hits=[(va,raw,ptr) for va,span,raw,ptr in sections if va<=rva<va+span]
+        require(len(hits)==1,'IMPORT_RVA_AMBIGUOUS_OR_MISSING')
+        va,raw,ptr=hits[0]
+        require(rva-va+size<=raw,'IMPORT_RVA_RAW_BOUNDS')
+        return ptr+rva-va,ptr+raw
+    def cstr(rva):
+        a,b=loc(rva,1); end=data.find(b'\0',a,min(b,a+4096))
+        require(end>a,'IMPORT_STRING_BOUNDS')
+        return data[a:end].decode('ascii')
+    def thunks(rva):
+        require(rva!=0,'IMPORT_THUNK_MISSING')
+        a,b=loc(rva,8); symbols=[]
+        for i in range(min((b-a)//8,65536)):
+            x=u('<Q',a+i*8)
+            if not x:return symbols
+            if x>>63:
+                require(x & 0x7fffffffffff0000 == 0,'IMPORT_ORDINAL_RESERVED')
+                symbols.append({'ordinal':x&0xffff})
+            else:
+                require(x<=0xffffffff,'IMPORT_NAME_RVA')
+                loc(x,2); symbols.append({'name':cstr(x+2)})
+        raise ValueError('IMPORT_THUNK_UNTERMINATED')
+    rows=[]
+    for index,width,kind in ((1,20,'normal'),(13,32,'delay')):
+        if index>=count:continue
+        rva,size=u('<I',opt+112+8*index),u('<I',opt+116+8*index)
+        if not rva and not size:continue
+        require(rva and width<=size<=width*4096 and size%width==0,'IMPORT_DIRECTORY_SIZE')
+        a,_=loc(rva,size); terminated=False
+        for i in range(size//width):
+            v=struct.unpack_from('<'+'I'*(width//4),data,a+i*width)
+            if not any(v):terminated=True;break
+            if kind=='normal': name_rva,table=v[3],v[0] or v[4]
+            else:
+                require(v[0]==1,'DELAY_IMPORT_NOT_RVA')
+                name_rva,table=v[1],v[4]
+            name=cstr(name_rva)
+            require(name.lower().endswith('.dll') and all(c.isascii() and (c.isalnum() or c in '._-') for c in name) and '..' not in name,'IMPORT_MODULE_NAME')
+            rows.append({'kind':kind,'module':name.casefold(),'symbols':thunks(table)})
+        require(terminated,'IMPORT_DIRECTORY_UNTERMINATED')
+    return rows
+
+
+def static_closure(rows):
+    pending=[]; matched=0; host=set(); edges=[]
+    for source,row in rows.items():
+        for entry in row['imports']:
+            target=entry['module']; internal=target in rows
+            edges.append({'source':source,'target':target,'kind':entry['kind'],'internal':internal})
+            if not internal:
+                host.add(target);continue
+            for sym in entry['symbols']:
+                name=sym.get('name')
+                if name is not None and rows[target]['exports'].get(name)=='direct':matched+=1
+                else:pending.append({'source':source,'target':target,'symbol':sym,'reason':'ORDINAL_FORWARD_OR_MISSING'})
+    return {'internal_direct_matches':matched,'internal_unresolved':pending,'external_modules_unresolved':sorted(host),'edges':edges,'host_resolution':'NOT_RUN','status':'HOLD' if pending or host else 'PASS_INTERNAL_ONLY'}
+
+
 def inventory(z, pins=PINS):
     by_name = {}
     for info in z.infolist():
@@ -99,7 +178,7 @@ def inventory(z, pins=PINS):
         digest = hashlib.sha256(data).hexdigest()
         require(name not in pins or digest == pins[name], 'DLL_HASH_MISMATCH: '+member)
         exports = pe_exports(data)
-        rows[name] = {'bytes':len(data),'sha256':digest,'machine':'AMD64','exports':exports}
+        rows[name] = {'bytes':len(data),'sha256':digest,'machine':'AMD64','exports':exports,'imports':pe_imports(data)}
     return rows
 
 
@@ -141,6 +220,8 @@ def main():
         report['archive_sha256']=ARCHIVE_SHA
         report['dlls']={k:{**{a:b for a,b in v.items() if a!='exports'},'export_count':len(v['exports'])} for k,v in rows.items()}
         report['required_exports']=compare(rows,names)
+        report['static_import_closure']=static_closure(rows)
+        report['recursive_imports']='STATIC_FIVE_DLL_REVIEW_ONLY_HOST_UNRESOLVED'
         require(report['required_exports']['direct_match']==118,'REQUIRED_EXPORT_HOLD')
         report['status']='PASS_STATIC_BYTES_AND_NAMES_ONLY'
     except (OSError,ValueError,KeyError,TypeError,struct.error,zipfile.BadZipFile,RuntimeError) as exc:

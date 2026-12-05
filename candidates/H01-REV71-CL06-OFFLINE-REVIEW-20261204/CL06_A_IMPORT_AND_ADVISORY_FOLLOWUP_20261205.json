@@ -1,0 +1,205 @@
+{
+  "schema": "AIOS.CL06.A-review-followup.v1",
+  "date": "2026-12-05",
+  "base": "c336acc56b4fda8d9aa1ca442a91e56875fa1c0e",
+  "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+  "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+  "governance": "ac93f4dadfac24b59806b1bf50a6a67665371bf8",
+  "codex": "3776e4e42a3feba73d0327ad0bc3785f4804481c",
+  "classification": "STATIC_IMPORT_HELPER_DELTA_AND_TARGETED_PUBLISHER_ADVISORY_TRIAGE_NOT_PHYSICAL_OR_ACCEPTANCE",
+  "source": {
+    "file": "review_cl06_edb1873.py",
+    "old": "3b1eae9797d73a949d2b73856c862b10700ea5be",
+    "new": "d9132c3b1214c95012b5160bd9c0ad1b136d045e",
+    "sha256": "9f17d2fe3504f6932598cab2f495a15312fca2dbb705e1f417025ece2213a771",
+    "function": [
+      "pe_imports",
+      "static_closure"
+    ],
+    "scope": "PE32+ AMD64 import and delay-import descriptors, named/ordinal imports, internal direct name match, unresolved external modules and forwarders. No host/API-set resolution, dynamic imports, DLL loading or security approval. Conservative parser may reject valid PE layout; report top-level static byte/export status is not full dependency clearance."
+  },
+  "tests": {
+    "file": "test_review_cl06_edb1873.py",
+    "old": "cd223b18f5513b6ac19dbdb9cc1d816b9291e4ee",
+    "new": "8/8 PASS synthetic",
+    "sha256": "45f48cb6b0f6e43bf465bc03262815cce1a2679257b1e013bc5d80422a0e3203",
+    "python": "3.13.5",
+    "command": "python -m unittest -v test_review_cl06_edb1873",
+    "regression": "9/9 PASS affected helper",
+    "total": "17/17",
+    "log_blob": "e3f3b9bce9d33c5efbd74c1dd2a72078b8e9719f",
+    "log_sha256": "c75202c2e832fa7388181f52f0aafa76e82f7b22cfd17f82794b932d5ca5e502"
+  },
+  "debian": {
+    "prior": "CL06_SECURITY_DELTA_20261205.json 6 source families / 13 binary rows",
+    "additional": [
+      {
+        "source": "libxslt",
+        "binaries": [
+          "libxslt1.1"
+        ],
+        "version": "1.1.35-1+deb12u4",
+        "cves": [
+          "CVE-2025-11731",
+          "CVE-2025-10911",
+          "CVE-2015-9019"
+        ],
+        "note": "Open/no DSA or unimportant; PostgreSQL XML/XSLT extension exposure not established.",
+        "url": "https://security-tracker.debian.org/tracker/source-package/libxslt"
+      },
+      {
+        "source": "sqlite3",
+        "binaries": [
+          "libsqlite3-0"
+        ],
+        "version": "3.40.1-2+deb12u2",
+        "cves": [
+          "CVE-2026-50813",
+          "CVE-2026-50812",
+          "CVE-2026-11824",
+          "CVE-2026-11822",
+          "CVE-2025-7709",
+          "CVE-2025-7458",
+          "CVE-2025-70873",
+          "CVE-2025-29088"
+        ],
+        "note": "Open/no DSA, postponed or unimportant; source library presence not proof of reachable consumer.",
+        "url": "https://security-tracker.debian.org/tracker/source-package/sqlite3"
+      },
+      {
+        "source": "systemd",
+        "binaries": [
+          "libsystemd-shared",
+          "libsystemd0",
+          "libudev1",
+          "systemd"
+        ],
+        "version": "252.39-1~deb12u2",
+        "cves": [
+          "CVE-2026-40228",
+          "CVE-2023-31439",
+          "CVE-2023-31438",
+          "CVE-2023-31437",
+          "CVE-2013-4392"
+        ],
+        "note": "Open/no DSA or unimportant; journal and service exposure pending runtime inventory.",
+        "url": "https://security-tracker.debian.org/tracker/source-package/systemd"
+      },
+      {
+        "source": "pam",
+        "binaries": [
+          "libpam-modules",
+          "libpam-modules-bin",
+          "libpam-runtime",
+          "libpam0g"
+        ],
+        "version": "1.5.2-6+deb12u2",
+        "cves": [
+          "CVE-2026-54411",
+          "CVE-2025-8941",
+          "CVE-2024-10041"
+        ],
+        "note": "Postponed, undetermined or ignored. B local role restrictions not proof PAM disabled; configuration evidence pending.",
+        "url": "https://security-tracker.debian.org/tracker/source-package/pam"
+      },
+      {
+        "source": "cyrus-sasl2",
+        "binaries": [
+          "libsasl2-2",
+          "libsasl2-modules-db"
+        ],
+        "version": "2.1.28+dfsg-10+deb12u1",
+        "cves": [],
+        "note": "Observed older tracker had no open section; version snapshot stale, exact source mapping and current security status HOLD.",
+        "url": "https://security-tracker.debian.org/tracker/source-package/cyrus-sasl2"
+      },
+      {
+        "source": "icu",
+        "binaries": [
+          "libicu72"
+        ],
+        "version": "72.1-3+deb12u1",
+        "cves": [],
+        "note": "Observed version match and no open section; no blanket clearance.",
+        "url": "https://security-tracker.debian.org/tracker/source-package/icu"
+      },
+      {
+        "source": "llvm-toolchain-19",
+        "binaries": [
+          "libllvm19"
+        ],
+        "version": "1:19.1.7-3~deb12u1",
+        "cves": [
+          "CVE-2024-7883",
+          "CVE-2026-13574",
+          "CVE-2026-13573"
+        ],
+        "note": "ARM CMSE issue versus linux/amd64; other unimportant items need JIT/use scope.",
+        "url": "https://security-tracker.debian.org/tracker/source-package/llvm-toolchain-19"
+      },
+      {
+        "source": "libtasn1-6",
+        "binaries": [
+          "libtasn1-6"
+        ],
+        "version": "4.19.0-2+deb12u1",
+        "cves": [
+          "CVE-2025-13151"
+        ],
+        "note": "Open postponed; certificate path reachability pending.",
+        "url": "https://security-tracker.debian.org/tracker/source-package/libtasn1-6"
+      }
+    ],
+    "new_binary_rows": 15,
+    "cumulative_targeted_rows": 28,
+    "total_inventory": 155,
+    "status": "HOLD; tracker pages cached 3-4 months, not fresh complete snapshot; source mappings provisional, no assertion all vulnerabilities current or exploitable"
+  },
+  "go": {
+    "version": "1.24.6",
+    "source": "https://go.dev/doc/devel/release",
+    "supported_branches_observed": [
+      "1.26",
+      "1.27"
+    ],
+    "findings": [
+      {
+        "id": "GO-2025-3956",
+        "status": "FIXED_AT_GO1.24.6_VERSION_LEVEL",
+        "url": "https://pkg.go.dev/vuln/GO-2025-3956"
+      },
+      {
+        "id": "GO-2022-0493",
+        "status": "FIXED_VERSION_RANGE_FOR_GO_AND_X_SYS_0.1.0",
+        "url": "https://pkg.go.dev/vuln/GO-2022-0493"
+      },
+      {
+        "id": "GO-2026-5024",
+        "status": "WINDOWS_PACKAGE_SCOPE_NOT_LINUX_GOSU",
+        "url": "https://pkg.go.dev/vuln/GO-2026-5024"
+      }
+    ],
+    "limit": "Not full scan. Go 1.24.7-13 and newer branch security fixes include various packages; actual binary symbol scan, build info, dependency provenance and owner review still HOLD."
+  },
+  "gates": {
+    "new_raw_windows": "NOT_AVAILABLE",
+    "remaining_three_hashes": "HOLD",
+    "authenticode": "5/5 REPORTED_PASS_RAW_PENDING",
+    "actual_imports": "NOT_RUN",
+    "license": "HOLD",
+    "lock": "HOLD_NOT_APPROVED",
+    "B": "13/13 REPORTED_PASS preserved, no rerun",
+    "rls": "NOT_RUN",
+    "independent": "HOLD"
+  },
+  "metrics": {
+    "A": "1/7 reported, no central full closure",
+    "source": "581/594",
+    "plan": "55/170",
+    "CL06": "4/10 last approved",
+    "weighted": "HESAPLANAMADI",
+    "product_delta": 0,
+    "acceptance_delta": 0
+  },
+  "rollback": "Scoped normal revert of helper delta and record; historical static helper and lock preserved; no product/CI/main/PROD change."
+}
