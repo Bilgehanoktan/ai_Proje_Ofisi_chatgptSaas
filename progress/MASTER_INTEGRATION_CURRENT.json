@@ -27382,5 +27382,81 @@
       "ordinal_delta": 0
     },
     "rollback": "Normal scoped revert of new review paths and entry only; no old artifacts, CL06, canonical product or Docker data deleted."
+  },
+  "h01_cl06_frozen_advisory_snapshot_triage_20261205": {
+    "date": "2026-12-05",
+    "classification": "ACTUAL_PINNED_155_PACKAGE_ADVISORY_TRIAGE_NOT_SECURITY_CLEARANCE_OR_EXECUTION_APPROVAL",
+    "parent": "471a7df7cad1326169425242d087fd446c96175b",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "review_branch": "review/cl06-edb1873-static-preflight-20261205",
+    "review_commit": "e55feb5b05c732015081d50d3314adc533595a14",
+    "review_tree": "d4459b23ed31582d74a7af84c958348e097b608c",
+    "triage_blob": "0d2a40e64bf3a202dbf0b7b071409d1d69a2e0bc",
+    "disposition_blob": "934a64c9884c5d95e60d81fae889c9e248a16cff",
+    "readback": "2/2 PASS exact evidence",
+    "WIN10": {
+      "status": "PASS_DATA_ACQUISITION_AND_CENTRAL_INTEGRITY",
+      "commit": "6f4b6a3a32c9706f61451af80c0d566aa2826822",
+      "zip_bytes": 16447762,
+      "zip_sha256": "7815530c506ca9cd828c7da8136d0eb33113da291469973211b92924172a3d66",
+      "raw_bytes": 97574535,
+      "raw_sha256": "c5f8b32a89fa0fda6cba71f23ba248ebeb777a17c7634c2f54dcd6f49cb76d2a",
+      "source_count": 4262,
+      "crc": "3/3 PASS"
+    },
+    "A4": {
+      "coverage": "155/155 classified from pinned snapshot; 99 source-version groups",
+      "previous": "130/155 targeted",
+      "delta": 25,
+      "states": {
+        "tracker_rows_reviewed_only": 32,
+        "hold_findings": 85,
+        "hold_no_tracker_record": 33,
+        "hold_pgdg": 5
+      },
+      "findings": {
+        "open": 200,
+        "below_fix": 5,
+        "unknown": 2
+      },
+      "required_fixes": [
+        [
+          "pam",
+          "1.5.2-6+deb12u3",
+          2
+        ],
+        [
+          "libzstd",
+          "1.5.4+dfsg2-5+deb12u1",
+          1
+        ],
+        [
+          "zlib",
+          "1:1.2.13.dfsg-1+deb12u1",
+          2
+        ]
+      ],
+      "native_dpkg": "3/3 below-fix source-version comparisons confirmed",
+      "publisher": "repo-info 988b722f; unchanged 92c17fcc metadata; direct registry and successor not verified",
+      "status": "HOLD applicability/remediation, no blanket clearance"
+    },
+    "A3": "13 exact unresolved first-hop OS symbols read; 10 API-set and 3 exports; actual scoped runtime unproven",
+    "A5": "HOLD Gosu reachability/nonroot bootstrap",
+    "A6": "152/152 notices CRC; 135 declared-field /17 manual-text by current parser; obligations/vendor terms HOLD",
+    "A7": "HOLD_NOT_APPROVED; historical lock immutable",
+    "B": "13/13 prior retained, not rerun",
+    "C": "0/10 NOT_RUN",
+    "D": "0/3 NOT_RUN",
+    "metrics": {
+      "CL06": "4/10 unchanged",
+      "source": "581/594 unchanged",
+      "plan": "55/170 unchanged",
+      "weighted": "HESAPLANAMADI",
+      "canonical_product_delta": 0,
+      "acceptance_delta": 0
+    },
+    "next": "Technical remediation: reviewed patched immutable image or exact signed package overlay for at least seven binary packages, rescan, remaining applicable risk and licenses; scoped Windows runtime proof and Gosu; then only authorized fresh diagnostics. Do not repeat WIN10/B or start DB/container while HOLD. CL02/05 and AI-BRAIN unchanged.",
+    "rollback": "Scoped normal revert of new record and review evidence; preserve historical lock, sources, tests, main, PROD and CI."
   }
 }
