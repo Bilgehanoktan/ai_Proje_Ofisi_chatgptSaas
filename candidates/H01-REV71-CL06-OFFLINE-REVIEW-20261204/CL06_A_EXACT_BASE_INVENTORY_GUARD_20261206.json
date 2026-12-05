@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-06",
+  "classification": "EXACT_BASE_INVENTORY_GUARD_REVIEW_ONLY_NOT_ACCEPTANCE",
+  "parent": "f1506f42fe1c113c1aff016cdb61ab506f5f44a9",
+  "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+  "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+  "inventory": {
+    "source_blob": "dffb4f75035d2226944bc69dab0911ba51a3e4c4",
+    "member": "dpkg-status",
+    "member_bytes": 147801,
+    "member_crc": "PASS",
+    "json_member_crc": "PASS",
+    "raw_status_vs_json": "155/155 name/architecture/version equality",
+    "installed_records": 155,
+    "normalization": "Package Architecture Version, ASCII C sort, LF newline",
+    "sha256": "d1a7ac6bb4df8d6131c936381bd1a0512fa5c5a7c6baabe994a1c2f2a2d69088",
+    "base_image_manifest": "sha256:d755a91aff87574a57060f86ecc0d55f83ccb51ceec6ec6f904c1210d018d998",
+    "limitation": "Historical inventory, not a newly executed Docker inventory. First local transcription omitted ucf suffix; Git blob mismatch stopped publication; corrected and all tests rerun."
+  },
+  "change": "Existing apply script requires exact 155-row base inventory hash before APT simulation or apply; existing fixture now uses pinned inventory and adds three same-count drift cases.",
+  "tests": {
+    "command": "CL06_SYNTHETIC_TEST=1 python test_cl06_overlay_preflight.py",
+    "result": "14/14 PASS; 11 retained scenarios rerun due to source change, 3 new",
+    "shell_syntax": "PASS",
+    "scope": "Native dpkg-deb synthetic archives; dpkg and APT mocked; no install or build."
+  },
+  "files": {
+    "apply_cl06_overlay.sh": "f9545f692a895e7f5b22e7db43a00361cbab81b9",
+    "test_cl06_overlay_preflight.py": "f9ead91d5429e37714f7d2071b14a6875d1fcd57",
+    "base-inventory.txt": "c6d7fd997eb3028e0c91fcccaab16c3fcfe23a80",
+    "CL06-inventory-preflight-fixture.log": "606b3cea7829fe66116026dddd44e8b6eb68ff9f"
+  },
+  "gates": {
+    "A3": "HOLD",
+    "A4": "HOLD actual signed package control, solver and risk",
+    "A5": "HOLD",
+    "A6": "HOLD",
+    "A7": "HOLD_NOT_APPROVED",
+    "B": "13/13 historical",
+    "C": "0/10 NOT_RUN",
+    "D": "0/3 NOT_RUN"
+  },
+  "metrics": {
+    "CL06": "4/10 unchanged",
+    "source": "581/594 unchanged",
+    "plan": "55/170 unchanged",
+    "canonical_delta": 0,
+    "acceptance_delta": 0
+  },
+  "next": "Run existing signed staging and exact offline preflight on pinned isolated image; no install until risk/license and technical gates. CL05 unchanged.",
+  "rollback": "Normal scoped revert; no main, CI, PROD, product or architecture changes."
+}

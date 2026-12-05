@@ -23,7 +23,11 @@ with tempfile.TemporaryDirectory(prefix='cl06-fixture-') as tmp:
         subprocess.run(['/usr/bin/dpkg-deb','--build',str(pkg),str(overlay/f'{name}.deb')],check=True,stdout=subprocess.DEVNULL)
     sums = overlay/'SHA256SUMS'
     sums.write_text(''.join(f'{sha(p)}  {p.name}\n' for p in sorted(overlay.glob('*.deb'))))
-    inventory = root/'inventory'; inventory.write_text(''.join(f'{name}\t{arch}\t{old}\tii \n' for name,arch,old,new in PINS)+''.join(f'fixture-{i}\tamd64\t1\tii \n' for i in range(148)))
+    base = Path(__file__).with_name('base-inventory.txt')
+    assert sha(base) == 'd1a7ac6bb4df8d6131c936381bd1a0512fa5c5a7c6baabe994a1c2f2a2d69088'
+    inventory = root/'inventory'
+    original_inventory = ''.join('\t'.join(line.split())+'\tii \n' for line in base.read_text().splitlines())
+    inventory.write_text(original_inventory)
     solver = root/'solver'
     baseline = ''.join(f'Inst {name} [{old}] ({new} local-deb [{arch}])\n' for name,arch,old,new in PINS)
     marker = root/'unexpected-install'
@@ -58,7 +62,15 @@ with tempfile.TemporaryDirectory(prefix='cl06-fixture-') as tmp:
         run('wrong PostgreSQL base',extra={'FIXTURE_PG':'16.15-1'})
         run('unknown mode',args=[sha(sums),'--unknown'])
         run('wrong overlay hash',args=['0'*64,'--preflight-only'])
+        inventory.write_text(original_inventory.replace('apt\tamd64\t2.6.2\t', 'apt\tamd64\t2.6.3\t', 1))
+        run('unrelated installed version drift')
+        inventory.write_text(original_inventory.replace('apt\tamd64\t2.6.2\t', 'apt\tarm64\t2.6.2\t', 1))
+        run('unrelated installed architecture drift')
+        inventory.write_text(original_inventory.replace('apt\tamd64\t2.6.2\t', 'other-apt\tamd64\t2.6.2\t', 1))
+        run('same-count package substitution')
+        inventory.write_text(original_inventory)
+
     finally:
         assert MOUNT.is_symlink() and MOUNT.resolve()==overlay.resolve()
         MOUNT.unlink()
-print('11/11 synthetic checks PASS; real package manager/physical PG/native build NOT_RUN')
+print('14/14 synthetic checks PASS; real package manager/physical PG/native build NOT_RUN')

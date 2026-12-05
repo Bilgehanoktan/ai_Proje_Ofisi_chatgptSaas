@@ -31,6 +31,8 @@ dpkg --audit > "$work/before.audit"
 [ ! -s "$work/before.audit" ]
 inventory > "$work/before"
 [ "$(wc -l < "$work/before")" -eq 155 ]
+# Exact sorted installed package/architecture/version inventory from pinned Windows evidence.
+printf '%s  %s\n' 'd1a7ac6bb4df8d6131c936381bd1a0512fa5c5a7c6baabe994a1c2f2a2d69088' "$work/before" | sha256sum --strict -c -
 [ "$(dpkg-query -W -f='${Version}' postgresql-16)" = '16.16-1.pgdg12+1' ]
 set -- /overlay/*.deb
 [ "$#" -eq 7 ]
