@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-06",
+  "classification": "ACTUAL_NATIVE_GPGV_AND_ARCHIVED_B_MEMBER_INTEGRITY_NOT_BUILD_OR_PRODUCT_ACCEPTANCE",
+  "parent": "f0fc711a3757b66395bcf0f7dc44b1415fce4d33",
+  "governance_at_start": "0d1a3fb8c10e26c21e088bdc7d5196ef6595ac0b",
+  "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+  "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+  "A4": {
+    "input_commit": "076651f7f6203b20f44890048baa3b48f04d9fab",
+    "input_archive_blob": "756db353a13a9cd6f9c75f049d0560b2dc0a85cb",
+    "InRelease": {
+      "bytes": 34770,
+      "sha256": "2f50648e46fd324165644d5c93d2a07fb7bc5bc6fed9d60b05522cf25bfda455",
+      "recovered": "Original compressed archive member base64 slice, raw deflate locally; expected SHA256 matched",
+      "verified_release_sha256": "2f20f78d49181540413b7eeb30ca2b01f946a9a13cba35f0378721416eb64656",
+      "origin": "Debian",
+      "codename": "bookworm-security",
+      "date": "2026-12-05T15:23:52Z",
+      "valid_until": "2026-12-12T15:23:52Z",
+      "freshness_check_utc": "2026-12-05T21:52:51.506012Z",
+      "freshness": "PASS"
+    },
+    "gpgv": {
+      "command": "gpgv --homedir <private-temp-home> --keyring <combined pinned binary rings> --status-fd 1 --output Release InRelease",
+      "exit": 0,
+      "validsig": 2,
+      "bookworm_required_primary": "05AB90340C0C5E797F44A8C8254CF3B5AEC0A8F0",
+      "bullseye_primary": "AC530D520F2F3269F5E98313A48449044AAD5C5D",
+      "combined_keyring_sha256": "f22976ce4505152fcf5e8a096029347c6214e0925183abf6a7d54d550b409819",
+      "raw": [
+        {
+          "name": "CL06-InRelease-native-gpgv.status",
+          "expected": "31defaccac402999d1073c3f64c569b48cb8c66c",
+          "sha256": "258f86b02da610ec93b052a246c534a445da6a0c80c7e6d669835977ba540f65",
+          "actual": "31defaccac402999d1073c3f64c569b48cb8c66c"
+        },
+        {
+          "name": "CL06-InRelease-native-gpgv.stderr",
+          "expected": "6ebe5fe021047863a2cccd40373f245513804a2b",
+          "sha256": "c287b15318d25d8d571837a3b978be456469b0bb449797f2ced3d47a4e211790",
+          "actual": "6ebe5fe021047863a2cccd40373f245513804a2b"
+        }
+      ]
+    },
+    "signed_index_entry": {
+      "path": "main/binary-amd64/Packages.xz",
+      "bytes": 386356,
+      "sha256": "73cc972e0efecb7d7427f9913fcc5a02460ee53e8fc4e8509acbbe3cc593aed2",
+      "match": "PASS signed entry equals previous central verified index hash; index native rehash NOT_RUN"
+    },
+    "status": "SIGNATURE_SUBGATE_PASS; full package verifier, exact dependency/notice review, risk and build HOLD"
+  },
+  "B": {
+    "source_commit": "3776e4e42a3feba73d0327ad0bc3785f4804481c",
+    "archive_path": "evidence/CL06-Windows-Physical-Closure-20261205/original-B-terminal/CL06-original-B-terminal-evidence-20261205.zip",
+    "archive_blob": "e73673910ae406297fc8b89d318f322b7ae70d23",
+    "archive_sha256": "394ffb3f2e4a19c6795ba3c2d830c59cb3461fc0ad202d09e52b7a74de02e0e9",
+    "archive_bytes": 1660,
+    "archive_git_blob_recomputed": "PASS",
+    "archive_crc": "5/5 PASS",
+    "member": "B-PG13-RESULT.json",
+    "member_bytes": 937,
+    "member_sha256": "5bff33c7fefdf6503426bb35efa1526544a5acaf33468a935733bad3cf0d4cf3",
+    "expected_sha_match": "PASS original B report",
+    "member_git_blob_computed": "00ee8c90428bb3aae3de36e38751db8fe6955eb1",
+    "disposition": "Archive member identity reconciled, not represented as an independently stored Git blob; 13/13 historical retained (5+5+3); no B rerun"
+  },
+  "gates": {
+    "A3": "HOLD",
+    "A4": "HOLD partial signature subgate PASS",
+    "A5": "HOLD",
+    "A6": "HOLD",
+    "A7": "HOLD_NOT_APPROVED",
+    "B": "13/13 historical; archive member reconciled",
+    "C": "0/10 NOT_RUN",
+    "D": "0/3 NOT_RUN"
+  },
+  "metrics": {
+    "CL06": "4/10 unchanged",
+    "source": "581/594 unchanged",
+    "plan": "55/170 unchanged",
+    "weighted": "HESAPLANAMADI",
+    "canonical_product_delta": 0,
+    "acceptance_delta": 0
+  },
+  "limitations": "Native runtime has exact InRelease and historical B ZIP only, no complete new delivery archive; package index and all .deb native extraction/control/license/solver not run; no Docker or physical test.",
+  "next": "Run existing exact staging helper on full ZIP with the two pinned keyrings, examine actual controls and notices, resolve remaining applicable risks and scoped ABI/Gosu runtime, then immutable candidate build/lock and C/D only after required gates.",
+  "rollback": "Normal scoped revert; prior sources, lock, evidence and acceptance unchanged."
+}
