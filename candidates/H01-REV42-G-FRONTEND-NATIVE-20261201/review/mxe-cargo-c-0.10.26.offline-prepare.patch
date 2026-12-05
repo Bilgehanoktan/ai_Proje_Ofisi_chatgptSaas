@@ -1,0 +1,44 @@
+--- a/plugins/llvm-mingw/cargo-c.mk
++++ b/plugins/llvm-mingw/cargo-c.mk
+@@ -11,16 +11,19 @@
+ $(PKG)_DEPS_$(BUILD) := $(BUILD)~rust
+ 
+ define $(PKG)_PREPARE
+-    MXE_ENABLE_NETWORK=1 $(WGET) -P '$(SOURCE_DIR)' \
+-        'https://github.com/lu-zero/cargo-c/releases/download/v$($(PKG)_VERSION)/Cargo.lock'
+-
+-    # Ensure that the downloaded build dependencies of Cargo are
+-    # stored in the build directory.
++    # CL05: only a separately approved, pre-staged lock and writable cache.
++    # The caller must verify the entire cache and enforce external egress denial.
++    test '$(BUILD)' = 'x86_64-pc-linux-gnu'
++    test -f '$(CL05_APPROVED_CARGO_LOCK)'
++    test -d '$(BUILD_DIR)/.cargo'
++    printf '%s  %s\n' '$(CL05_APPROVED_CARGO_LOCK_SHA256)' '$(CL05_APPROVED_CARGO_LOCK)' | sha256sum --check --strict -
++    cp -- '$(CL05_APPROVED_CARGO_LOCK)' '$(SOURCE_DIR)/Cargo.lock'
++    printf '%s  %s\n' '$(CL05_APPROVED_CARGO_LOCK_SHA256)' '$(SOURCE_DIR)/Cargo.lock' | sha256sum --check --strict -
+     $(eval export CARGO_HOME := $(BUILD_DIR)/.cargo)
+ 
+-    cd '$(SOURCE_DIR)' && MXE_ENABLE_NETWORK=1 cargo fetch \
+-        --locked \
+-        --target '$(shell rustc --print host-tuple)'
++    cd '$(SOURCE_DIR)' && env -u MXE_ENABLE_NETWORK CARGO_NET_OFFLINE=true cargo fetch \
++        --locked --offline \
++        --target x86_64-unknown-linux-gnu
+ endef
+ 
+ define $(PKG)_BUILD_$(BUILD)
+@@ -32,11 +35,11 @@
+     $(eval unexport CARGO_PROFILE_RELEASE_OPT_LEVEL)
+     $(eval unexport CARGO_PROFILE_RELEASE_PANIC)
+ 
+-    cd '$(SOURCE_DIR)' && cargo build \
++    cd '$(SOURCE_DIR)' && env -u MXE_ENABLE_NETWORK CARGO_NET_OFFLINE=true cargo build \
+         --release \
+         --frozen
+ 
+-    cargo install \
++    env -u MXE_ENABLE_NETWORK CARGO_NET_OFFLINE=true cargo install \
+         --frozen \
+         --path='$(SOURCE_DIR)' \
+         --root='$(PREFIX)/$(BUILD)'
