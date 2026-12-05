@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-06",
+  "classification": "CENTRAL_READ_ONLY_EVIDENCE_REVIEW_NOT_SECURITY_OR_EXECUTION_APPROVAL",
+  "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+  "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+  "governance": "f7f79ff9f503cf6f06073f776e9e4a504fcbe2b7",
+  "security_parent": "c3684645bae2768ba5cc249f00ece4562fac73fe",
+  "delivery": {
+    "commit": "076651f7f6203b20f44890048baa3b48f04d9fab",
+    "zip_blob": "756db353a13a9cd6f9c75f049d0560b2dc0a85cb",
+    "bytes": 2113070,
+    "sha256": "18e5759fc812a5064b7e0368cd9acc5494dbc9d8d25256b5855d9639ea02c6fd",
+    "sha256_recomputed": "PASS",
+    "sha256_known_vector": "PASS abc",
+    "crc": [
+      19,
+      19
+    ],
+    "package_sha256": [
+      7,
+      7
+    ],
+    "metadata_sha256": [
+      2,
+      2
+    ],
+    "signature": "REPORTED_VALID_PINNED_BOOKWORM_PRIMARY; additional signature key not loaded; independent gpgv not run; existing verifier check=True requires successful full invocation",
+    "installation": "NOT_RUN"
+  },
+  "history": {
+    "D3": "230/230 historical fixture controls, 12 tables, 48 policies, 3/3 raw Git blob matches; no product RLS or independent acceptance",
+    "B": "13/13 historical retained; delivery mapping nested B-PG13-RESULT.json github_blob_matched=false requires archive-member reconciliation; no rerun"
+  },
+  "diagnostics": {
+    "ref": "be952e368304bc233924cfb63bc0eaac05fa7a8d",
+    "rls_blob": "8a5ea6b918bac8b69c7f9efee4fe355a30639811",
+    "research_blob": "848b05c861357ee124c7c80219e0754980460447",
+    "blob_readback": [
+      2,
+      2
+    ],
+    "rls": "0/10 NOT_RUN",
+    "research": "0/3 NOT_RUN"
+  },
+  "gates": {
+    "A3": "HOLD 13 unresolved scoped runtime symbols",
+    "A4": "HOLD acquisition verified, remaining applicability and exact overlay not installed",
+    "A5": "HOLD gosu bootstrap/runtime",
+    "A6": "HOLD obligations and risk",
+    "A7": "HOLD_NOT_APPROVED immutable DEV lock"
+  },
+  "metrics": {
+    "CL06": "4/10 unchanged last approved",
+    "source": "581/594 unchanged",
+    "plan": "55/170 unchanged",
+    "weighted": "HESAPLANAMADI",
+    "new_product_tests": 0,
+    "product_delta": 0,
+    "acceptance_delta": 0
+  },
+  "next": "Verify complete signer/keyring status and exact signed index/package control, review dependencies/license and remaining findings, prepare reviewed immutable overlay and post-image inventory; separate A3/A5 runtime gates and then scoped diagnostics. No repeat acquisition, WIN10 or B. No container/DB launch or installation in this round.",
+  "rollback": "Normal scoped revert of evidence record only; previous lock, product, main, CI, PROD and independent decisions unchanged."
+}
