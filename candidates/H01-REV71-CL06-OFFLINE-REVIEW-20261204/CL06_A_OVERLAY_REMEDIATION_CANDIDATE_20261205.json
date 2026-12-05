@@ -1,0 +1,106 @@
+{
+  "schema": "AIOS.CL06.A.overlay-remediation-candidate.v1",
+  "date": "2026-12-05",
+  "classification": "REVIEW_ONLY_EXACT_OFFLINE_REMEDIATION_RECIPE_NOT_APPROVED_BUILD",
+  "parent": "e55feb5b05c732015081d50d3314adc533595a14",
+  "governance": "8b3a86d1d8ede7273b7990e5566749982bd111a2",
+  "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+  "canonical_manifest": "f735d2f7cb75b9b4000c4d8d31214896dbec91b6",
+  "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+  "candidate_manifest": "117b88ef661eabf30b3f731a1f28a7ff5d0911c6",
+  "architecture": {
+    "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+    "sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+    "reviewed_lines": [
+      "95338",
+      "96380",
+      "100752",
+      "118661-118670"
+    ],
+    "effect": "No API/DB/event/schema/authority/architecture change; existing PostgreSQL 16.16 and isolation retained."
+  },
+  "frozen_triage": "0d2a40e64bf3a202dbf0b7b071409d1d69a2e0bc",
+  "prior_lock": "361abff287e37305f792da5261618365bc267cc0",
+  "base_manifest": "sha256:d755a91aff87574a57060f86ecc0d55f83ccb51ceec6ec6f904c1210d018d998",
+  "publisher_blob": "92c17fcc697dabb5b28cac4f9aef11ac32876e15",
+  "strategy": "7 exact Debian packages, offline solver simulation and inventory diff; do not change previous lock or approve runtime",
+  "key": {
+    "primary": "05AB90340C0C5E797F44A8C8254CF3B5AEC0A8F0",
+    "source": "https://ftp-master.debian.org/keys.html",
+    "local_keyring_sha256": "8bdddebd345030721f22d0f6a7291a4791a2183621bd444cc6a683d7ade73a6e"
+  },
+  "official_publication_pages": [
+    "https://packages.debian.org/search?arch=amd64&keywords=libpam&lang=en",
+    "https://packages.debian.org/search?arch=amd64&keywords=libzstd1",
+    "https://packages.debian.org/search?arch=amd64&keywords=zstd",
+    "https://packages.debian.org/search?keywords=zlib1g"
+  ],
+  "acquisition": {
+    "status": "BLOCKED",
+    "inrelease": "https://security.debian.org/debian-security/dists/bookworm-security/InRelease",
+    "index": "https://security.debian.org/debian-security/dists/bookworm-security/main/binary-amd64/Packages.xz",
+    "reason": "Local curl DNS failure (6), separate download also failed. No Docker, Podman, psql, pg_ctl, psycopg. Actual signed metadata and seven deb bytes 0/7.",
+    "next": "Read-only acquisition of exact InRelease/Packages.xz and seven .deb files using signed index Filename; verify signature/expiry/hash/size/control and archive before install. Stale/superseded version => HOLD, review new pin. No repeated WIN10 or B."
+  },
+  "catalog": {
+    "verify_cl06_overlay": [
+      "records",
+      "digest",
+      "verify_release",
+      "verify_packages",
+      "main"
+    ],
+    "apply_cl06_overlay": "Seven exact upgrades and full 155-package version set unchanged outside seven; no network/no remove; no execution now.",
+    "Dockerfile": "Immutable linux/amd64 base, readonly local bind inputs; no CI"
+  },
+  "files": {
+    "candidates/H01-REV71-CL06-OFFLINE-REVIEW-20261204/verify_cl06_overlay.py": {
+      "blob": "e3b2ae8bc6c6d800ff6710163c9d66cc3f582c2a",
+      "sha256": "a1b640645135986672793b48a69e0cabbe978409e6419b7b50d08a2a1ddf6043"
+    },
+    "candidates/H01-REV71-CL06-OFFLINE-REVIEW-20261204/test_verify_cl06_overlay.py": {
+      "blob": "c6cc92db489d1d95805528fe5a7e2f0552276bf0",
+      "sha256": "5a196476c4263619d28d0bb45170ca4973fab0b2c56aeb58a044df18d31fffd9"
+    },
+    "candidates/H01-REV71-CL06-OFFLINE-REVIEW-20261204/Dockerfile.cl06-overlay": {
+      "blob": "2830a120c542727483b2c0fd9d1b7c045d025cc8",
+      "sha256": "87755e6a0e3e57cad25db6345d419e5b96dd8cb6f3d9497ae4bc83946b56cd73"
+    },
+    "candidates/H01-REV71-CL06-OFFLINE-REVIEW-20261204/apply_cl06_overlay.sh": {
+      "blob": "5d93ac5cdbc42f15a5fcf71f30de2c0e5833e225",
+      "sha256": "b27b8e81e0051b9791d6ec1faaede4593b8be436cf3d107ed92c521fec130f17"
+    },
+    "candidates/H01-REV71-CL06-OFFLINE-REVIEW-20261204/CL06-overlay-fixture-tests.log": {
+      "blob": "3b06c4851d7b5def658784b331e741dce4071063",
+      "sha256": "f8903fb803d8b580242ffe901d4a0a486e1d98d8d12440e3f4fac342b3ba3096"
+    }
+  },
+  "validation": {
+    "helper": "10/10 synthetic tests PASS including positive GPG signature with ephemeral fixture key, wrong signer, tampering, unsigned release; real dpkg-deb fixture archives not vendor packages",
+    "shell": "sh -n PASS",
+    "build": "NOT_RUN",
+    "real_signature": "NOT_RUN",
+    "real_debs": "0/7 NOT_RUN",
+    "postgres": "NOT_RUN",
+    "new_source_tests": "0 product tests"
+  },
+  "gates": {
+    "A3": "HOLD",
+    "A4": "HOLD remediation and applicable risks; 155/155 prior scan retained",
+    "A5": "HOLD",
+    "A6": "HOLD",
+    "A7": "HOLD_NOT_APPROVED",
+    "B": "13/13 prior retained, no rerun",
+    "C": "0/10 NOT_RUN",
+    "D": "0/3 NOT_RUN"
+  },
+  "metrics": {
+    "CL06": "4/10 -> 4/10",
+    "source": "581/594 unchanged",
+    "plan": "55/170 unchanged",
+    "weighted": "HESAPLANAMADI",
+    "product_delta": 0,
+    "acceptance_delta": 0
+  },
+  "rollback": "Normal scoped revert of review-only additions; historical image/lock/product/CI/PROD unchanged. No destructive operations."
+}

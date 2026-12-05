@@ -1,0 +1,6 @@
+# CL-06 review candidate only. Do not build until signed package evidence and scoped gate review.
+FROM --platform=linux/amd64 postgres@sha256:d755a91aff87574a57060f86ecc0d55f83ccb51ceec6ec6f904c1210d018d998
+ARG CL06_REVIEWED_SUMS_SHA256
+RUN --network=none --mount=type=bind,source=overlay,target=/overlay,readonly \
+    --mount=type=bind,source=apply_cl06_overlay.sh,target=/tmp/apply_cl06_overlay.sh,readonly \
+    /bin/sh /tmp/apply_cl06_overlay.sh "$CL06_REVIEWED_SUMS_SHA256"
