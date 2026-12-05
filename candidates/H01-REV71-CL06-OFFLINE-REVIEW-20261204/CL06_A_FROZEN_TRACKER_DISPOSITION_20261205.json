@@ -1,0 +1,255 @@
+{
+  "schema": "AIOS.CL06.A.frozen-snapshot-disposition.v1",
+  "date": "2026-12-05",
+  "classification": "ACTUAL_PINNED_ADVISORY_COMPARISON_AND_REMEDIATION_REQUIREMENTS_NOT_RUNTIME_APPROVAL",
+  "parent": "37c030c9b1d016b2c96b8c6ee4304b27fc4b72f1",
+  "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+  "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+  "snapshot_commit": "6f4b6a3a32c9706f61451af80c0d566aa2826822",
+  "snapshot_zip_blob": "362b257fc7192ccbe997425dfb6176aa56619443",
+  "snapshot_zip_sha256": "7815530c506ca9cd828c7da8136d0eb33113da291469973211b92924172a3d66",
+  "snapshot_json_sha256": "c5f8b32a89fa0fda6cba71f23ba248ebeb777a17c7634c2f54dcd6f49cb76d2a",
+  "zip_crc": "3/3 PASS",
+  "source_packages": 4262,
+  "inventory_zip_hash": "PASS",
+  "correction_zip_hash": "PASS",
+  "comparison_blob": "0d2a40e64bf3a202dbf0b7b071409d1d69a2e0bc",
+  "counts": {
+    "binary": 155,
+    "source_version_groups": 99,
+    "states": {
+      "TRACKER_ROWS_REVIEWED_ONLY": 32,
+      "HOLD_FINDINGS": 85,
+      "HOLD_NO_TRACKER_RECORD": 33,
+      "HOLD_PGDG": 5
+    },
+    "findings_by_state": {
+      "OPEN": 200,
+      "BELOW_FIX": 5,
+      "UNKNOWN": 2
+    },
+    "findings_by_urgency": {
+      "unimportant": 61,
+      "not yet assigned": 145,
+      "low": 1
+    },
+    "source_mismatch": 0,
+    "license_notices": 152
+  },
+  "native_dpkg_confirmation": {
+    "command": "/usr/bin/dpkg --compare-versions <installed> lt <fixed>",
+    "results": [
+      [
+        "pam",
+        "1.5.2-6+deb12u2",
+        "1.5.2-6+deb12u3",
+        0
+      ],
+      [
+        "libzstd",
+        "1.5.4+dfsg2-5",
+        "1.5.4+dfsg2-5+deb12u1",
+        0
+      ],
+      [
+        "zlib",
+        "1:1.2.13.dfsg-1",
+        "1:1.2.13.dfsg-1+deb12u1",
+        0
+      ]
+    ],
+    "limit": "Three below-fix version pairs independently confirmed using native dpkg. Full scan performed in connector JS, not Python helper."
+  },
+  "remediation": [
+    {
+      "source": "pam",
+      "installed": "1.5.2-6+deb12u2",
+      "binaries": [
+        "libpam-modules",
+        "libpam-modules-bin",
+        "libpam-runtime",
+        "libpam0g"
+      ],
+      "fixes": [
+        {
+          "id": "CVE-2024-22365",
+          "state": "BELOW_FIX",
+          "urgency": "not yet assigned",
+          "fixed": "1.5.2-6+deb12u3",
+          "repositories": {
+            "bookworm": "1.5.2-6+deb12u2",
+            "bookworm-security": "1.5.2-6+deb12u3"
+          },
+          "nodsa": null,
+          "scope": "local"
+        },
+        {
+          "id": "CVE-2025-6020",
+          "state": "BELOW_FIX",
+          "urgency": "not yet assigned",
+          "fixed": "1.5.2-6+deb12u3",
+          "repositories": {
+            "bookworm": "1.5.2-6+deb12u2",
+            "bookworm-security": "1.5.2-6+deb12u3"
+          },
+          "nodsa": null,
+          "scope": "local"
+        }
+      ],
+      "action": "HOLD until reviewed patched immutable image or bounded exact package overlay with provenance, dependency closure, inventory/rescan and new lock; no install/pull now"
+    },
+    {
+      "source": "libzstd",
+      "installed": "1.5.4+dfsg2-5",
+      "binaries": [
+        "libzstd1",
+        "zstd"
+      ],
+      "fixes": [
+        {
+          "id": "CVE-2026-124851",
+          "state": "BELOW_FIX",
+          "urgency": "not yet assigned",
+          "fixed": "1.5.4+dfsg2-5+deb12u1",
+          "repositories": {
+            "bookworm": "1.5.4+dfsg2-5",
+            "bookworm-security": "1.5.4+dfsg2-5+deb12u1"
+          },
+          "nodsa": null,
+          "scope": "local"
+        }
+      ],
+      "action": "HOLD until reviewed patched immutable image or bounded exact package overlay with provenance, dependency closure, inventory/rescan and new lock; no install/pull now"
+    },
+    {
+      "source": "zlib",
+      "installed": "1:1.2.13.dfsg-1",
+      "binaries": [
+        "zlib1g"
+      ],
+      "fixes": [
+        {
+          "id": "CVE-2026-27171",
+          "state": "BELOW_FIX",
+          "urgency": "not yet assigned",
+          "fixed": "1:1.2.13.dfsg-1+deb12u1",
+          "repositories": {
+            "bookworm": "1:1.2.13.dfsg-1",
+            "bookworm-security": "1:1.2.13.dfsg-1+deb12u1"
+          },
+          "nodsa": null,
+          "scope": "local"
+        },
+        {
+          "id": "CVE-2026-85091",
+          "state": "BELOW_FIX",
+          "urgency": "not yet assigned",
+          "fixed": "1:1.2.13.dfsg-1+deb12u1",
+          "repositories": {
+            "bookworm": "1:1.2.13.dfsg-1",
+            "bookworm-security": "1:1.2.13.dfsg-1+deb12u1"
+          },
+          "nodsa": null,
+          "scope": "local"
+        }
+      ],
+      "action": "HOLD until reviewed patched immutable image or bounded exact package overlay with provenance, dependency closure, inventory/rescan and new lock; no install/pull now"
+    }
+  ],
+  "publisher": {
+    "repo": "docker-library/repo-info",
+    "head": "988b722f26c2c107139b99a9c6d406babe36b4bc",
+    "path": "repos/postgres/remote/16.16-bookworm.md",
+    "blob": "92c17fcc697dabb5b28cac4f9aef11ac32876e15",
+    "manifest": "sha256:d755a91aff87574a57060f86ecc0d55f83ccb51ceec6ec6f904c1210d018d998",
+    "status": "UNCHANGED_PUBLISHER_METADATA; no patched successor established; direct registry not verified"
+  },
+  "windows": {
+    "first_delay": "3209/3222 static; 13 unresolved",
+    "source": "windows-psycopg-delay-scope.json in verified correction archive; native CRC 3919655356 matched",
+    "unresolved": [
+      [
+        "kernel32.dll",
+        "QueryOOBESupport"
+      ],
+      [
+        "shell32.dll",
+        "IsFileTrustedEx"
+      ],
+      [
+        "shell32.dll",
+        "IsFileSupportedByWDAG"
+      ],
+      [
+        "shell32.dll",
+        "IsWDAGEnabledForEdge"
+      ],
+      [
+        "user32.dll",
+        "QueryWin32SubsystemHost"
+      ],
+      [
+        "rpcrt4.dll",
+        "GetLocalVmAliasName"
+      ],
+      [
+        "rpcrt4.dll",
+        "ValidateRemoteVmNamedPipeEndpoint"
+      ],
+      [
+        "rpcrt4.dll",
+        "GetLocalEndPointMapperCrossVmPipeName"
+      ],
+      [
+        "rpcrt4.dll",
+        "WaitRemotePipe"
+      ],
+      [
+        "rpcrt4.dll",
+        "GetEndPointMapperCrossVmPipeNamespace"
+      ],
+      [
+        "rpcrt4.dll",
+        "RemoteWinRTActivation"
+      ],
+      [
+        "sechost.dll",
+        "GetCapabilitySidsEx"
+      ],
+      [
+        "gdi32.dll",
+        "EdgeGdiInitialize"
+      ]
+    ],
+    "status": "HOLD actual runtime paths; 10 API-set/3 export, no direct EDB delay edge; names suggest conditional OS features, do not treat name-based inference as exclusion; SCRAM-only diagnostic source retained"
+  },
+  "licenses": {
+    "notices_crc": "152/152 PASS",
+    "declared_field_files": 135,
+    "manual_text_files": 17,
+    "limit": "Field enumeration differs from earlier 134/18 due to matching syntax; no full obligation clearance. Internal isolated DEV vs distribution obligations separate; exact EDB/NuGet/wheel terms, third-party notices and source obligations remain HOLD."
+  },
+  "gosu": "Prior reported Go scanner and nonroot profile retained; exact reachability and nonroot bootstrap NOT_RUN. Do not treat static symbol absence as proof.",
+  "gates": {
+    "A1": "PASS evidence completeness",
+    "A2": "PASS reported signature rows",
+    "A3": "HOLD",
+    "A4": "155/155 triaged, applicability and remediation HOLD",
+    "A5": "HOLD",
+    "A6": "HOLD",
+    "A7": "HOLD_NOT_APPROVED",
+    "B": "13/13 prior retained",
+    "C": "0/10 NOT_RUN",
+    "D": "0/3 NOT_RUN"
+  },
+  "metrics": {
+    "CL06": "4/10 last approved unchanged",
+    "source": "581/594",
+    "plan": "55/170",
+    "weighted": "HESAPLANAMADI",
+    "product_delta": 0,
+    "acceptance_delta": 0
+  },
+  "next": "Select patched immutable successor or exact scoped package overlay, verify official signed package metadata and hashes, inventory and rescan all applicable exposures; keep Gosu, license and Windows runtime review open. No new DB until gates satisfied; no B rerun. No CL02/05/AI-BRAIN changes.",
+  "rollback": "Ordinary scoped revert of review evidence only; previous locks and source preserved."
+}
