@@ -1,0 +1,136 @@
+{
+  "schema": "AIOS.CL06.parallel-review.v1",
+  "date": "2026-12-05",
+  "classification": "NATIVE_PG_TEST_CANDIDATE_AND_TARGETED_ADVISORY_REVIEW_NOT_EXECUTED_PRODUCT_ACCEPTANCE",
+  "base": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+  "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+  "governance": "8b86d76ea6c744ed52e63852291c14efba85fc92",
+  "A": {
+    "prior_review": "7283bf03a08145a8ecb13ba0e897ebf259b4edab",
+    "targeted_additional_source_families": [
+      {
+        "source": "util-linux",
+        "version": "2.38.1-5+deb12u3",
+        "binaries": [
+          "bsdutils",
+          "libblkid1",
+          "libfdisk1",
+          "libmount1",
+          "libsmartcols1",
+          "libuuid1",
+          "mount",
+          "util-linux",
+          "util-linux-extra"
+        ],
+        "findings": "CVE-2026-53615, 53613, 27456, 13595, 3184 recorded open on observed package page. Reachability, exact source mappings and complete updated snapshot pending.",
+        "urls": [
+          "https://security-tracker.debian.org/tracker/source-package/util-linux",
+          "https://security-tracker.debian.org/tracker/CVE-2026-3184"
+        ]
+      },
+      {
+        "source": "perl",
+        "version": "5.36.0-7+deb12u4",
+        "binaries": [
+          "libperl5.36",
+          "perl",
+          "perl-base",
+          "perl-modules-5.36"
+        ],
+        "findings": "Newer tracker search shows DLA-4821-1 fixes at installed version for CVE-2026-8376, 19487, 57432; CVE-2026-82560 still reported vulnerable. Individual newer page retrieval failed; no clearance.",
+        "urls": [
+          "https://security-tracker.debian.org/tracker/source-package/perl",
+          "https://security-tracker.debian.org/tracker/DLA-4821-1",
+          "https://security-tracker.debian.org/tracker/CVE-2026-82560"
+        ]
+      },
+      {
+        "source": "gnupg2",
+        "version": "2.2.40-1.1+deb12u2",
+        "binaries": [
+          "dirmngr",
+          "gnupg",
+          "gnupg-l10n",
+          "gnupg-utils",
+          "gpg",
+          "gpg-agent",
+          "gpg-wks-client",
+          "gpg-wks-server",
+          "gpgconf",
+          "gpgsm",
+          "gpgv"
+        ],
+        "findings": "CVE-2025-30258 minor/no-dsa and CVE-2026-57062 postponed observed. No actual application reachability established.",
+        "urls": [
+          "https://security-tracker.debian.org/tracker/source-package/gnupg2",
+          "https://security-tracker.debian.org/tracker/CVE-2025-30258"
+        ]
+      },
+      {
+        "source": "zlib",
+        "version": "1:1.2.13.dfsg-1",
+        "binaries": [
+          "zlib1g"
+        ],
+        "findings": "Newer tracker search reports fixed bookworm-security version 1:1.2.13.dfsg-1+deb12u1 for CVE-2026-27171 and 85091; older full page on 85091 conflicts on applicability range. Evaluate publisher-supported updated pinned image, not a manual upgrade. CVE-2023-45853 ignored for unbuilt contrib/minizip.",
+        "urls": [
+          "https://security-tracker.debian.org/tracker/source-package/zlib",
+          "https://security-tracker.debian.org/tracker/CVE-2026-27171",
+          "https://security-tracker.debian.org/tracker/CVE-2026-85091",
+          "https://security-tracker.debian.org/tracker/DLA-4951-1"
+        ]
+      },
+      {
+        "source": "libzstd",
+        "version": "1.5.4+dfsg2-5",
+        "binaries": [
+          "libzstd1",
+          "zstd"
+        ],
+        "findings": "Newer tracker search reports CVE-2026-124851 fixed at 1.5.4+dfsg2-5+deb12u1; full individual page inaccessible. Candidate version gap, applicability and vendor image refresh pending.",
+        "urls": [
+          "https://security-tracker.debian.org/tracker/source-package/libzstd",
+          "https://security-tracker.debian.org/tracker/CVE-2026-124851"
+        ]
+      }
+    ],
+    "coverage": "27 new binary rows / five source families targeted; cumulative 55/155 and 19 families using prior reported 28/155. Provisional source-family mapping, not CVE coverage or closure. Full tracker pages are older than search snapshots; new security version evidence is partial.",
+    "gates": "A1 missing three DLL hashes; A2 reported pass only; A3 physical import chain pending; A4/5/6 HOLD; A7 HOLD_NOT_APPROVED. No new physical artifacts acquired or execution."
+  },
+  "B": {
+    "commit": "3776e4e42a3feba73d0327ad0bc3785f4804481c",
+    "result": "13/13 REPORTED_PASS, no rerun",
+    "scope": "D0 diagnostic, 2 DBs, RLS/independent acceptance not run"
+  },
+  "C_D": {
+    "prior_review": [
+      "docs/0217/PG_RLS_ACCEPTANCE.md@1e7d7f9e773cffffb0cecfb0c9388ebe1da90f5a",
+      "docs/architecture/H01_MVP03_PROTECTED_WORKITEM_MAPPING_REVIEW_20261127.md@59fcaeea32aa96f9b0978457e606debdc6fcbeab",
+      "catalog/revisions/H01_REV54_CL06_WORKITEM_AUTHORITY_READBACK_20261202.json@71baae74ce6fcbecb82c27851544bf69ab984d59"
+    ],
+    "findings": "All eight existing SQL paths identical on canonical and PR56; 0192–0204C run-based D0 schema has no RLS policies; 0183 is separate design-only rollback with FORCE but no effective policy. Real HUMAN WorkItem physical mapping disposition C, typed non-run proposal not approved. Protected transport denies pre-connect. Existing 0224/0225 SQLite work and current CEO/Office historical replay preserved. No fake request IDs, new engine, grant or migration.",
+    "candidate": {
+      "path": "candidates/H01-CL06-RESEARCH-PG-DIAGNOSTIC-20261205/pg_research_company_diagnostic.py",
+      "blob": "544ee38385670de12212e2424901669311de1c52",
+      "sha256": "af8c21d1cfdcfda07cb2f02ea3fc29d5ed3956ac8b4353c2e138f9f8428b87c8",
+      "bytes": 12949,
+      "scope": "New native PG test harness using existing original RESEARCH fixture methods, pinned manifest 117b88ef661eabf30b3f731a1f28a7ff5d0911c6 and seven DDL pins, separate explicitly acknowledged local database prefix, existing T1 coordinator and company/plan readback. Tests: canonical pinned admission->running->verifying and fresh readback; unverified child rejected without write; two concurrent same-snapshot writers exactly one commit. No database creation, no product path modifications, RLS or protected WorkItem. Requires approved runtime lock and separate authorized isolated run; ACK itself is not authorization.",
+      "local_validation": "Python 3.13.5 compile PASS, no-opt-in exits 2, five helper checks PASS (scope valid, previous B DB rejected, remote rejected, hostaddr override rejected, three-test discovery). Discovery on historical locally available 4aad8af archive, not exact current product; current manifest not verified locally, native tests 0/3 NOT_RUN. Existing B 13/13 not rerun.",
+      "limitations": "Full exact source archive, psycopg and PostgreSQL unavailable here. No new actual product test or acceptance. On Codex use full verified PR56 source; no execution until gates; do not reuse B databases. Runtime diagnostic errors deliberately suppress credential-bearing output. No independent proof of PG race or fresh readback yet."
+    }
+  },
+  "metrics": {
+    "A": "1/7 local reported PASS retained",
+    "B": "6/6 local reported PASS",
+    "C_D": "source/test preparation only; no new completed operational task",
+    "overall": "7/27 reported operational tasks unchanged",
+    "cl06": "4/10 last approved",
+    "source": "581/594 unchanged",
+    "plan": "55/170 unchanged",
+    "weighted": "HESAPLANAMADI",
+    "product_delta": 0,
+    "acceptance_delta": 0
+  },
+  "rollback": "Ordinary scoped revert of review-only files and central append. No main, product, CI, PROD, CL02/CL05/AI-BRAIN, actual grant or independent approval change.",
+  "next": "Retrieve existing Windows and notice evidence, review updated Debian image candidate (do not pull or run automatically), finish A lock. In parallel source owners review actual typed HUMAN WorkItem mapping; candidate native RESEARCH diagnostic can run only in separate allowed local DEV scope with reviewed dependencies. No B repetition."
+}
