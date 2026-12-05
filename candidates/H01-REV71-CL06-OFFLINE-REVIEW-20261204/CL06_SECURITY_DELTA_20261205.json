@@ -1,0 +1,314 @@
+{
+  "schema": "AIOS.CL06.security-delta-review.v1",
+  "date": "2026-12-05",
+  "classification": "TARGETED_SOURCE_AND_EVIDENCE_REVIEW_NOT_FINAL_SECURITY_APPROVAL",
+  "base": "756953edfe33e2607d65306676985434db6f2fcd",
+  "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+  "product_candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+  "governance": "269839b377c5618c8e565ccab787afc4379fe769",
+  "prior_evidence": {
+    "old_commit": "d70c3f1089e4ed1c2714bf1133b4132f8dac9c8d",
+    "old_zip_blob": "128a8cba615ed892cee22b11cd4d5e6957dd0fd3",
+    "old_zip_sha256": "f2a68c307ee495f9f99a1893a9e66de42325e78f0820310646b13ee5d64d6237",
+    "new_commit": "9c80fb71743ff58ed20b545c790d354c6c829d7c",
+    "new_report_blob": "78e77ef4202f66413a8c0fa528f10ded71d1248d",
+    "inventory_sha256": "3a2b40e67b49568eb8f3b81b1336f865d9d369300db15888368367a02e51684a",
+    "scope": "Existing ZIP decoded; member CRCs checked; no re-acquisition or physical execution. Prior verified manifest and SHA256 reused."
+  },
+  "native": {
+    "rows": [
+      {
+        "dll": "libpq.dll",
+        "old_sha256": "bf9eac3237b25dff24fce8b5c6065970f8659add26cb20e21dd89bb35d75d2d1",
+        "new_sha256": null,
+        "comparison": "HOLD_MISSING_NEW_HASH",
+        "new_authenticode": "REPORTED_VALID_EDB_CORPORATION_RAW_ROW_PENDING",
+        "new_import_export": "NOT_RUN_CENTRALLY"
+      },
+      {
+        "dll": "libcrypto-3-x64.dll",
+        "old_sha256": "61844dbb9fe284c9ad8681a1ee87727066613c88e25caf6adfa6872ce1b3f3ed",
+        "new_sha256": "0b1bf0b23e707603423b64cae878ab1cd857510c29a25962178d50238da556ae",
+        "comparison": "CHANGED",
+        "new_authenticode": "REPORTED_VALID_EDB_CORPORATION_RAW_ROW_PENDING",
+        "new_import_export": "NOT_RUN_CENTRALLY"
+      },
+      {
+        "dll": "libssl-3-x64.dll",
+        "old_sha256": "dcbe4a4565003fb0ae46d4c746d4240227b1ae73d60d1e0959f686b92b77eec4",
+        "new_sha256": "e6c3f067007fc31b0737e6bbbf6d6b51082a4c2e7df49ecd648a63bff06d6dbe",
+        "comparison": "CHANGED",
+        "new_authenticode": "REPORTED_VALID_EDB_CORPORATION_RAW_ROW_PENDING",
+        "new_import_export": "NOT_RUN_CENTRALLY"
+      },
+      {
+        "dll": "libintl-9.dll",
+        "old_sha256": "22785ac141a9376d0c5da93d95f91ec0469903c784281096fec9ec72909ecdbf",
+        "new_sha256": null,
+        "comparison": "HOLD_MISSING_NEW_HASH",
+        "new_authenticode": "REPORTED_VALID_EDB_CORPORATION_RAW_ROW_PENDING",
+        "new_import_export": "NOT_RUN_CENTRALLY"
+      },
+      {
+        "dll": "libiconv-2.dll",
+        "old_sha256": "ca13da3517ba14f04514853cb05e908f990ac6f3f448b9935e6936078c265e9c",
+        "new_sha256": null,
+        "comparison": "HOLD_MISSING_NEW_HASH",
+        "new_authenticode": "REPORTED_VALID_EDB_CORPORATION_RAW_ROW_PENDING",
+        "new_import_export": "NOT_RUN_CENTRALLY"
+      }
+    ],
+    "changed_confirmed": 2,
+    "unresolved": 3,
+    "previous_exports": 118,
+    "previous_authenticode": "5/5 on -2 only",
+    "new_archive_sha256": "94467cc84fef454fd38706fe22596065bf3deab6e45e3514e8aeae5111db6523",
+    "new_archive_bytes": 389502595,
+    "new_archive_provenance": "Codex reported publisher sidecar and archive match; physical archive unavailable centrally",
+    "openssl": "3.5.10 vendor metadata; prior 13 CVEs version-level fixes; Codex reports runtime OpenSSL_version(0) 3.5.10",
+    "next": "Use already acquired -3 ZIP; retrieve remaining three SHA256 rows, full signature rows and static import/export results; if new imports appear expand closure. Do not repeat B diagnostics."
+  },
+  "debian": {
+    "image_manifest": "sha256:d755a91aff87574a57060f86ecc0d55f83ccb51ceec6ec6f904c1210d018d998",
+    "inventory_count": 155,
+    "source_mapping_limit": "Inventory lacks Debian Source fields; full source/version snapshot reconciliation HOLD. Six targeted families cover 13 binary rows, not full CVE closure.",
+    "targeted": [
+      {
+        "source": "openssl",
+        "binaries": [
+          "libssl3",
+          "openssl"
+        ],
+        "version": "3.0.22-1~deb12u2",
+        "result": "Matches observed bookworm-security version; no open issues section in observed tracker; not blanket clearance",
+        "url": "https://security-tracker.debian.org/tracker/source-package/openssl"
+      },
+      {
+        "source": "libxml2",
+        "binaries": [
+          "libxml2"
+        ],
+        "version": "2.9.14+dfsg-1.3~deb12u6",
+        "result": "HOLD: CVE-2026-6653 and 11979 listed; newer individual entries flag 86140, 137073, 137074, 137075; some pages incomplete or inaccessible, exact reachability/backport unresolved",
+        "url": "https://security-tracker.debian.org/tracker/source-package/libxml2",
+        "additional": [
+          "https://security-tracker.debian.org/tracker/CVE-2026-86140",
+          "https://security-tracker.debian.org/tracker/CVE-2026-137073",
+          "https://security-tracker.debian.org/tracker/CVE-2026-137074",
+          "https://security-tracker.debian.org/tracker/CVE-2026-137075"
+        ]
+      },
+      {
+        "source": "glibc",
+        "binaries": [
+          "libc-bin",
+          "libc-l10n",
+          "libc6",
+          "locales"
+        ],
+        "version": "2.36-9+deb12u14",
+        "result": "Observed tracker postponed CVE-2026-6238, 5928, 5450, 5435; reachability and current snapshot pending",
+        "url": "https://security-tracker.debian.org/tracker/source-package/glibc"
+      },
+      {
+        "source": "gnutls28",
+        "binaries": [
+          "libgnutls30"
+        ],
+        "version": "3.7.9-2+deb12u7",
+        "result": "Matches observed bookworm release; open unimportant CVE-2011-3389; older cached page, current snapshot required",
+        "url": "https://security-tracker.debian.org/tracker/source-package/gnutls28"
+      },
+      {
+        "source": "krb5",
+        "binaries": [
+          "libgssapi-krb5-2",
+          "libk5crypto3",
+          "libkrb5-3",
+          "libkrb5support0"
+        ],
+        "version": "1.20.1-2+deb12u5",
+        "result": "Observed open-unimportant CVE-2026-11850, 2024-26461, 2024-26458, 2018-5709; stale tracker snapshot, disposition pending",
+        "url": "https://security-tracker.debian.org/tracker/source-package/krb5"
+      },
+      {
+        "source": "openldap",
+        "binaries": [
+          "libldap-2.5-0"
+        ],
+        "version": "2.5.13+dfsg-5",
+        "result": "Observed source-level CVE-2023-2953 and unimportant entries; installed client library vs server functions needs mapping; stale page, HOLD",
+        "url": "https://security-tracker.debian.org/tracker/source-package/openldap"
+      }
+    ],
+    "pgdg": {
+      "server": "postgresql-16 16.16-1.pgdg12+1",
+      "client": "postgresql-client-16 16.16-1.pgdg12+1",
+      "libpq": "libpq5 19.0-2.pgdg12+1",
+      "result": "Existing upstream 16.16 server fixes for CVE-2026-120154 and 116311 retained; no separate RLS acceptance; version policy 16.16/18.7/19.0 current. Package-specific review open.",
+      "urls": [
+        "https://www.postgresql.org/support/versioning/",
+        "https://www.postgresql.org/support/security/",
+        "https://www.postgresql.org/docs/release/16.16/"
+      ]
+    },
+    "status": "HOLD_FULL_INVENTORY_ADVISORY_AND_REACHABILITY"
+  },
+  "gosu": {
+    "version": "1.20",
+    "binary_sha256": "b1892636c281590f34bc63c1118f058cd9de66c4ea463772e3909672d8b302ac",
+    "publisher_latest_observed": "1.20 2026-10-25",
+    "source_commit": "29b939aa5bd4dc588af765b8248f6e39150d2565",
+    "moby_current": "0.4.1",
+    "moby_commit": "85a71bbe1faa36c552a960e6a5f3d0cfb632fbbe",
+    "moby_fixed": "0.5.1",
+    "moby_fixed_commit": "a06183e97fd2e5da72c44b28d438ac7780ac98fc",
+    "advisories": [
+      {
+        "id": "CVE-2026-61801",
+        "status": "FIXED_AT_VERSION_LEVEL",
+        "url": "https://github.com/moby/sys/security/advisories/GHSA-mjcv-p78q-w5fw"
+      },
+      {
+        "id": "CVE-2026-135844",
+        "published": "2026-11-24 (GHSA)",
+        "status": "AFFECTED_DEPENDENCY_VERSION; GOSU_DIRECT_CALL_PATH_ALREADY_BOUNDED; FINAL_REACHABILITY_HOLD",
+        "url": "https://github.com/moby/sys/security/advisories/GHSA-ffh6-8jcg-cjmw",
+        "corroboration": "https://access.redhat.com/security/cve/cve-2026-135844"
+      }
+    ],
+    "source_review": {
+      "path": [
+        "main -> SetupUser",
+        "GetExecUserPath",
+        "openUserFile for both passwd/group",
+        "GetExecUser -> ParsePasswdFilter / ParseGroupFilter"
+      ],
+      "cap_bytes": 10485760,
+      "regular_file_check": "after os.Open; not proof against malicious mounts or FIFO open blocking",
+      "fix_paths": [
+        "ParsePasswdFileFilter",
+        "GetAdditionalGroupsPath",
+        "ParseSubIDFileFilter",
+        "lookup functions",
+        "ParseIDMapFileFilter"
+      ],
+      "fix_commits": [
+        "d7fd1109df06bce5bf1f472628a3ab921669e609",
+        "55401402f150c99d885ca5832cd117188fe5d48a",
+        "fec379531746748b4512ba6381828a7502168293",
+        "dc206325c5f297ddd2d3f6e082f3f9dbb060dd52",
+        "3b40b0f788b5693f4080c20cc8be3dbf32c96e9d"
+      ],
+      "finding": "Source direct path does not invoke alternate unbounded wrappers. Candidate not-reachable disposition, NOT final acceptance. Actual binary build info/symbol scan and file provenance required."
+    },
+    "go": {
+      "version": "1.24.6",
+      "status": "OUT_OF_SUPPORT; subsequent fixes; full reachable-symbol scan including x/sys v0.1.0 not run",
+      "url": "https://go.dev/doc/devel/release"
+    },
+    "required_controls": [
+      "Pinned official image only",
+      "No untrusted rootfs or passwd/group mounts",
+      "Verify regular files and ownership before use",
+      "No setuid/gid gosu or bypass environment",
+      "No runtime root access for tenants; verify actual postgres user and no privileged container"
+    ],
+    "status": "HOLD_BINARY_REACHABILITY_AND_OWNER_DISPOSITION"
+  },
+  "license": {
+    "references": "155/155 (152 direct + 3 aliases) retained",
+    "upstream": [
+      [
+        "gosu",
+        "Apache-2.0"
+      ],
+      [
+        "moby/sys/user",
+        "Apache-2.0"
+      ],
+      [
+        "Go and x/sys",
+        "BSD-3-Clause"
+      ],
+      [
+        "libintl and libiconv",
+        "LGPL upstream"
+      ],
+      [
+        "psycopg pure",
+        "LGPL-3.0-only"
+      ],
+      [
+        "tzdata wheel",
+        "Apache-2.0"
+      ]
+    ],
+    "sources": [
+      "https://www.gnu.org/software/gettext/manual/html_node/Licenses.html",
+      "https://www.gnu.org/software/libiconv/",
+      "https://github.com/tianon/gosu/blob/29b939aa5bd4dc588af765b8248f6e39150d2565/LICENSE"
+    ],
+    "status": "HOLD_EXACT_VENDOR_NOTICES_AND_CORRESPONDING_SOURCE",
+    "scope": "No redistribution of third-party binaries in GitHub. Internal DEV versus distribution distinct; no final license conclusion from copyright hashes. Compare exact -3 notices with -2; exclude pgAdmin/StackBuilder from runtime."
+  },
+  "parallel_B": {
+    "commit": "3776e4e42a3feba73d0327ad0bc3785f4804481c",
+    "blob": "917a4624b9003d4daf90782a4d0f5e9ded4c90dd",
+    "scope": "Codex reports user-authorized isolated B diagnostic; read back markdown and inline runner result, not raw local result or binary rows. B execution authority not generalized.",
+    "actual_pg": "13/13 REPORTED_PASS",
+    "suites": [
+      5,
+      5,
+      3
+    ],
+    "db": "2/2 REPORTED_PASS",
+    "authenticode": "5/5 REPORTED_VALID",
+    "runtime_abi": "REPORTED_PASS pure psycopg, PQlibVersion=180007, five EDB -3 loaded DLL paths, OpenSSL 3.5.10",
+    "python_nuget_sha256": "dce409744b088f94c6e37ba41f8100c384c27e029e843237364c602d30d475e5",
+    "raw_runner_sha256": "5bff33c7fefdf6503426bb35efa1526544a5acaf33468a935733bad3cf0d4cf3",
+    "rls": "NOT_RUN",
+    "independent": "HOLD",
+    "action": "Reuse B diagnostics; obtain small existing raw outputs as needed; no rerun or final security inference."
+  },
+  "tasks": [
+    [
+      "1",
+      "PARTIAL_2_OF_5"
+    ],
+    [
+      "2",
+      "REPORTED_PASS_5_OF_5_RAW_ROWS_PENDING"
+    ],
+    [
+      "3",
+      "HOLD_STATIC_IMPORT_EXPORT_RUNTIME_ABI_REPORTED_PASS"
+    ],
+    [
+      "4",
+      "PARTIAL_TARGETED_ADVISORY_REVIEW"
+    ],
+    [
+      "5",
+      "PARTIAL_NEW_CVE_SOURCE_CALL_PATH"
+    ],
+    [
+      "6",
+      "PARTIAL_EXACT_NOTICES_MISSING"
+    ],
+    [
+      "7",
+      "HOLD_REVIEW_LOCK_NOT_APPROVED"
+    ]
+  ],
+  "metrics": {
+    "A_operational_local_reported_pass": "1/7 (task2); central final closure not claimed",
+    "cl06": "4/10 last approved record; B diagnostic not automatically mapped",
+    "source": "581/594 unchanged",
+    "plan": "55/170 unchanged pending criteria mapping",
+    "weighted": "HESAPLANAMADI",
+    "product_delta": 0,
+    "acceptance_delta": 0
+  },
+  "rollback": "Normal scoped revert of review-only additions; prior lock, artifacts and branches preserved. No installation, container start, main/CI/PROD, grants or CL02/05 changes by this turn."
+}

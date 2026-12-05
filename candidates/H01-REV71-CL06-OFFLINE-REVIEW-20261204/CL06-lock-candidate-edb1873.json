@@ -1,0 +1,224 @@
+{
+  "schema": "AIOS.CL06.review-candidate.v2",
+  "status": "HOLD_NOT_APPROVED",
+  "operations": {
+    "install": false,
+    "build": false,
+    "db_create": false,
+    "execute_pg_tests": false
+  },
+  "source": {
+    "commit": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "manifest_blob": "117b88ef661eabf30b3f731a1f28a7ff5d0911c6",
+    "runner_blob": "7cde2a62eee46ce4e682451f82a1c6b3245cf94a",
+    "verifier_blob": "dd414ebd0b65d8e9c3eec47fdeed03a00e5879e8"
+  },
+  "provenance": {
+    "rev70": "dd3d96188c0d7bf76a97fd064de116ca0f6c7a2f",
+    "repo_info_commit": "417fe1c8b2e6ba3fc82c581480c15f1c53573e03",
+    "repo_info_blob": "92c17fcc697dabb5b28cac4f9aef11ac32876e15",
+    "rev64_report_blob": "9c3a29c30ff409f63212412541204879553d5dcd",
+    "design_master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+    "design_master_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01"
+  },
+  "image": {
+    "tag": "postgres:16.16-bookworm",
+    "platform": "linux/amd64",
+    "package": "16.16-1.pgdg12+1",
+    "index": "sha256:cd0e9518bda5f2ea667ff84d22795d089720c883f288e215d97ce57437e8ef37",
+    "manifest": "sha256:d755a91aff87574a57060f86ecc0d55f83ccb51ceec6ec6f904c1210d018d998",
+    "config": "sha256:76500a7555b1f245546af93974bb208366013cf537fa3038f0bdd493efe0c612",
+    "layers": [
+      [
+        "b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4",
+        28247960
+      ],
+      [
+        "eddbd751a288933f767b988103c7969b1eeabe790203f15b7c5eb5bfc8c0bd61",
+        1320
+      ],
+      [
+        "402d835448109b9c12422254a771cea814a488187b9a24cc11376e2c218283d1",
+        4534279
+      ],
+      [
+        "7e992f6b42b265a6987c6e13fab9a2560a3bab49bfcec20aaa009acf6a1e5da5",
+        1251443
+      ],
+      [
+        "3c1995ad838c49dc170a90e37f8297b5d9cf3b7b2564323d07feef4bed217ba1",
+        8066424
+      ],
+      [
+        "ecaff6200f058269b5b2015ce1d02b4d31b56904e9d53ae86daa6e9a59ffb38b",
+        1196482
+      ],
+      [
+        "9da20d1d0ec63f3ef6914893df6b6c8e41840b372f48b890b479cb683ecd0352",
+        116
+      ],
+      [
+        "e15825153a207d9243345bb0a48e0d56c5ffe9a7756ca8c43c207f5ea33a9212",
+        3140
+      ],
+      [
+        "c367c796bb8284d4d7ede9a1563f394f0184648f9535a6c46c03ea8e186f8c06",
+        118066742
+      ],
+      [
+        "4f8eee7d08eb8460cb9af7372706c2096d5dc78461e73f4f780994dae96a36d2",
+        10011
+      ],
+      [
+        "63eea362794944b459dbe8198cf1df3635e02369b96db603b9d548a37db976f5",
+        168
+      ],
+      [
+        "e07dac1b993663b6cac585677ef3aae718d24d8a27cf8558d6557e560be8afd6",
+        6101
+      ],
+      [
+        "7f73701e4cc25129953cc1f49a008bb0d07306e14f0bea1e79d6bde76443c046",
+        182
+      ]
+    ],
+    "physical_verification": "REPORTED_PASS_EVIDENCE_RECONCILED",
+    "package_inventory_advisory_license": "HOLD",
+    "inventory_sha256": "3a2b40e67b49568eb8f3b81b1336f865d9d369300db15888368367a02e51684a",
+    "evidence_commit": "d70c3f1089e4ed1c2714bf1133b4132f8dac9c8d"
+  },
+  "client": {
+    "python": "3.13.17",
+    "platform": "win_amd64",
+    "implementation": "python",
+    "wheels": [
+      {
+        "file": "psycopg-3.3.9-py3-none-any.whl",
+        "sha256": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6",
+        "bytes": 219041,
+        "record_verified_prior": 89,
+        "license": "LGPL-3.0-only"
+      },
+      {
+        "file": "tzdata-2026.6-py2.py3-none-any.whl",
+        "sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec",
+        "bytes": 348210,
+        "record_verified_prior": 632,
+        "license": "Apache-2.0"
+      }
+    ],
+    "excluded_packages": [
+      "psycopg-binary",
+      "psycopg-c"
+    ],
+    "libpq": {
+      "candidate": "18.7 x64",
+      "publisher_archive": "postgresql-18.7-3-windows-x64-binaries.zip",
+      "publisher_sha256": "94467cc84fef454fd38706fe22596065bf3deab6e45e3514e8aeae5111db6523",
+      "actual_sha256": "94467cc84fef454fd38706fe22596065bf3deab6e45e3514e8aeae5111db6523",
+      "archive_bytes": 389502595,
+      "archive_proof": "CODEX_REPORTED_MATCH_NOT_INDEPENDENT_BYTES",
+      "publisher_checksum_url": "https://get.enterprisedb.com/postgresql/postgresql-18.7-3-windows-x64-binaries.zip.sha256",
+      "dlls": [
+        {
+          "dll": "libpq.dll",
+          "old_sha256": "bf9eac3237b25dff24fce8b5c6065970f8659add26cb20e21dd89bb35d75d2d1",
+          "new_sha256": null,
+          "comparison": "HOLD_MISSING_NEW_HASH",
+          "new_authenticode": "REPORTED_VALID_EDB_CORPORATION_RAW_ROW_PENDING",
+          "new_import_export": "NOT_RUN_CENTRALLY"
+        },
+        {
+          "dll": "libcrypto-3-x64.dll",
+          "old_sha256": "61844dbb9fe284c9ad8681a1ee87727066613c88e25caf6adfa6872ce1b3f3ed",
+          "new_sha256": "0b1bf0b23e707603423b64cae878ab1cd857510c29a25962178d50238da556ae",
+          "comparison": "CHANGED",
+          "new_authenticode": "REPORTED_VALID_EDB_CORPORATION_RAW_ROW_PENDING",
+          "new_import_export": "NOT_RUN_CENTRALLY"
+        },
+        {
+          "dll": "libssl-3-x64.dll",
+          "old_sha256": "dcbe4a4565003fb0ae46d4c746d4240227b1ae73d60d1e0959f686b92b77eec4",
+          "new_sha256": "e6c3f067007fc31b0737e6bbbf6d6b51082a4c2e7df49ecd648a63bff06d6dbe",
+          "comparison": "CHANGED",
+          "new_authenticode": "REPORTED_VALID_EDB_CORPORATION_RAW_ROW_PENDING",
+          "new_import_export": "NOT_RUN_CENTRALLY"
+        },
+        {
+          "dll": "libintl-9.dll",
+          "old_sha256": "22785ac141a9376d0c5da93d95f91ec0469903c784281096fec9ec72909ecdbf",
+          "new_sha256": null,
+          "comparison": "HOLD_MISSING_NEW_HASH",
+          "new_authenticode": "REPORTED_VALID_EDB_CORPORATION_RAW_ROW_PENDING",
+          "new_import_export": "NOT_RUN_CENTRALLY"
+        },
+        {
+          "dll": "libiconv-2.dll",
+          "old_sha256": "ca13da3517ba14f04514853cb05e908f990ac6f3f448b9935e6936078c265e9c",
+          "new_sha256": null,
+          "comparison": "HOLD_MISSING_NEW_HASH",
+          "new_authenticode": "REPORTED_VALID_EDB_CORPORATION_RAW_ROW_PENDING",
+          "new_import_export": "NOT_RUN_CENTRALLY"
+        }
+      ],
+      "authenticode": "REPORTED_PASS_RAW_ROWS_PENDING",
+      "native_dependency_inventory": "HOLD",
+      "runtime_abi": "REPORTED_PASS_B_DIAGNOSTIC",
+      "license_advisory_disposition": "HOLD"
+    },
+    "python_runtime_pin": {
+      "version": "3.13.17 x64",
+      "nuget_sha256": "dce409744b088f94c6e37ba41f8100c384c27e029e843237364c602d30d475e5",
+      "proof": "CODEX_REPORTED; exact package metadata and file inventory pending"
+    }
+  },
+  "execution": {
+    "dbs": [
+      "aicos_d0_0194_<unique_suffix>",
+      "aicos_d0_0196l_<unique_suffix>"
+    ],
+    "loopback_only": true,
+    "existing_db_reuse": false,
+    "role": "non-superuser non-BYPASSRLS; permitted schema creation",
+    "ack": "0215_DISPOSABLE_LOCAL_ONLY",
+    "suites": {
+      "0194": 5,
+      "0196L": 5,
+      "0200S": 3
+    },
+    "actual_pg": "13/13 REPORTED_PASS D0 only",
+    "rls": "NOT_RUN",
+    "protected_commit": "HOLD",
+    "prior_diagnostic": {
+      "commit": "3776e4e42a3feba73d0327ad0bc3785f4804481c",
+      "blob": "917a4624b9003d4daf90782a4d0f5e9ded4c90dd",
+      "scope": "Codex reports user-authorized isolated B diagnostic; read back markdown and inline runner result, not raw local result or binary rows. B execution authority not generalized.",
+      "actual_pg": "13/13 REPORTED_PASS",
+      "suites": [
+        5,
+        5,
+        3
+      ],
+      "db": "2/2 REPORTED_PASS",
+      "authenticode": "5/5 REPORTED_VALID",
+      "runtime_abi": "REPORTED_PASS pure psycopg, PQlibVersion=180007, five EDB -3 loaded DLL paths, OpenSSL 3.5.10",
+      "python_nuget_sha256": "dce409744b088f94c6e37ba41f8100c384c27e029e843237364c602d30d475e5",
+      "raw_runner_sha256": "5bff33c7fefdf6503426bb35efa1526544a5acaf33468a935733bad3cf0d4cf3",
+      "rls": "NOT_RUN",
+      "independent": "HOLD",
+      "action": "Reuse B diagnostics; obtain small existing raw outputs as needed; no rerun or final security inference."
+    }
+  },
+  "prior_lock_blob": "ae0994b70d8a505352434bb449caa3d264ad156c",
+  "review_record": "candidates/H01-REV71-CL06-OFFLINE-REVIEW-20261204/CL06_SECURITY_DELTA_20261205.json",
+  "gates": {
+    "all_seven_tasks_closed": false,
+    "source_scope": "review only",
+    "native": "HOLD",
+    "debian": "HOLD",
+    "gosu": "HOLD",
+    "licenses": "HOLD",
+    "python_runtime_pin": "REPORTED_HASH_PIN_RAW_METADATA_PENDING",
+    "approved_lock": false
+  }
+}
