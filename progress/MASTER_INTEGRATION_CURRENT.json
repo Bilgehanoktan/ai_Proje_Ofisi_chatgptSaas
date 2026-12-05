@@ -26949,5 +26949,57 @@
       "acceptance_delta": 0
     },
     "rollback": "Normal scoped revert of two review patches and new evidence; originals, product, CL02 and CL06 retained."
+  },
+  "h01_cl06_final_physical_and_auth_scope_20261205": {
+    "date": "2026-12-05",
+    "classification": "D0_DIAGNOSTIC_SOURCE_HARDENING_AND_FINAL_PHYSICAL_RECONCILIATION_NOT_EXECUTION_APPROVAL",
+    "parent": "19c115c7bb754fce80c3e70b9daa5ce6403972c6",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "manifest": "117b88ef661eabf30b3f731a1f28a7ff5d0911c6",
+    "review_commit": "1ffffe7981d75bcc511dbe075e0b06b1cbe741c3",
+    "review_tree": "42d5cfdfe9e17aa0ea14cb8d8ec584d8e110b607",
+    "review_blob": "b388f767a9be07cafe5c0df381e53294cbbdda44",
+    "review_readback": "PASS",
+    "physical": {
+      "commit": "626663f3794072e06af4797fc4a73ff1035048ec",
+      "zip_sha256": "ced6ba473b16c9ddd3c44db468ea954dc246f6e012938460e20e41a1ca937b64",
+      "zip_hash": "PASS",
+      "crc": "4/4 PASS",
+      "oci_digest_correction": "PASS evidence reconciled",
+      "python": "2063 extracted file inventory read; original NuGet archive not rehashed",
+      "B": "13/13 prior retained; correction reference aggregate ABI 5/5 loaded and 5/5 Valid; no rerun",
+      "windows": "3209/3222 first delay symbols reported; 13 open and actual runtime scope HOLD"
+    },
+    "A": {
+      "inventory": "155/155 raw dpkg package/binary version/architecture/source name match",
+      "notices": "152/152 CRC, 134 declared license-field texts and 18 other; full obligation review HOLD",
+      "advisory": "95 -> 130/155 targeted; +35 incl three PGDG upstream rows counted once; 25 remain; official JSON unavailable and local DNS blocked; no fresh snapshot or security clearance",
+      "risk": "libacl CVE-2026-54369 affects library API; CVE-2026-54370 and attr/bzip2 findings require scope separation; no known-risk waiver",
+      "gosu": "nonroot evidence corrected, bootstrap and final risk HOLD",
+      "lock": "HOLD_NOT_APPROVED"
+    },
+    "diagnostic": {
+      "commit": "be952e368304bc233924cfb63bc0eaac05fa7a8d",
+      "tree": "1e7d38bf8cbfb1a3c6203969caa57418189a131c",
+      "changed": 2,
+      "new_tests": 1,
+      "readback": "3/3 PASS",
+      "profile": "numeric loopback, explicit SCRAM, TLS/GSS encryption disabled, channel binding disabled for local-only test, no service discovery or real IAM; original allowlist retained",
+      "test": "6/6 Python exact helper excerpt checks PASS; helper SHA matches both remote sources; full AST test NOT_RUN, native physical PG NOT_RUN",
+      "RLS": "0/10 NOT_RUN",
+      "RESEARCH": "0/3 NOT_RUN"
+    },
+    "metrics": {
+      "CL06": "4/10 unchanged",
+      "source": "581/594 unchanged",
+      "plan": "55/170 unchanged",
+      "weighted": "HESAPLANAMADI",
+      "canonical_product_delta": 0,
+      "diagnostic_sources_modified": 2,
+      "acceptance_delta": 0
+    },
+    "next": "One complete official Debian tracker JSON evidence snapshot with SHA/date; match 155 rows and applicable exposure, finish Gosu and license disposition and exact scoped DEV lock before any new PG run; do not repeat B or physical acquisition. CL02/05 and AI-BRAIN unchanged.",
+    "rollback": "Scoped normal reverts of diagnostic source and review/central records; preserve previous evidence and locks; no main/CI/PROD."
   }
 }
