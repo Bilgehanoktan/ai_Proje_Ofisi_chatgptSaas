@@ -1,0 +1,186 @@
+{
+  "schema": "AIOS.CL06.ACD.0217-fixture-review.v1",
+  "date": "2026-12-05",
+  "classification": "ISOLATED_RLS_FIXTURE_CANDIDATE_AND_ADVISORY_TRIAGE_NOT_PRODUCT_RLS_OR_ACCEPTANCE",
+  "base": "cb6c13a1a2b9e6d046d44d4997683b222b0f4116",
+  "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+  "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+  "governance": "a454cb697714a9afd70b0f5ab8acd91d8adfae30",
+  "user_direction": "H01: ben onaylari veriyorum surekli onay isteme ve siradaki islemi yap. Reuse standing controlled CODE/REPO and isolated DEV authorization; no repeated approval request within same scope. Separate mandatory technical/security/independent gates retained; no real IAM, PROD, main, CI or spend inferred.",
+  "architecture": {
+    "source": "docs/0217/PG_RLS_ACCEPTANCE.md",
+    "blob": "1e7d7f9e773cffffb0cecfb0c9388ebe1da90f5a",
+    "scope": "Implement separate synthetic fixture as prescribed; not canonical policy/DDL, not a second engine. Existing WorkItem mapping disposition C and strict protected transport HOLD unchanged."
+  },
+  "C14": {
+    "files": [
+      {
+        "path": "candidates/H01-CL06-RESEARCH-PG-DIAGNOSTIC-20261205/pg_rls_diagnostic_0217.py",
+        "blob": "a7d0f70acfdd54f0c7e8fabc8635b4d214a66db5",
+        "sha256": "e92103a0446a09ee233525a962031ca1b5c6c81ddf378e80e32e03e88da280ef",
+        "bytes": 16584
+      },
+      {
+        "path": "candidates/H01-CL06-RESEARCH-PG-DIAGNOSTIC-20261205/test_pg_rls_diagnostic_0217.py",
+        "blob": "050d5a7702a3ea4332722df88d545a1bb7759de9",
+        "sha256": "09dd5801a9a25f74510cc9b0980094ec95ab14542b7dbd72f84b570f134459a7",
+        "bytes": 2332
+      },
+      {
+        "path": "candidates/H01-CL06-RESEARCH-PG-DIAGNOSTIC-20261205/offline-tests.log",
+        "blob": "ad671cd8d0a5cdb6628733151df5998a3a9c8e75",
+        "sha256": "32f4cbbd52dd5c4f6269663b358d1a2eb2f03683942118aba5331abfd68270ed",
+        "bytes": 882
+      }
+    ],
+    "fixture": "Two tables with tenant-scoped composite PK/FK; separate preprovisioned DB owner and two unprivileged non-member login roles, session_user-bound policies ENABLE and FORCE RLS, explicit USING/WITH CHECK; grants limited to fixture tables/schema. Fresh disposable loopback DB prefix, same server/DB identity, exact current product manifest and three source pins before connection, role/profile checks, no DB or role creation. Cleanup drops only exact created tables/schema without CASCADE. No actual customer data, grant or production migration.",
+    "scenarios": [
+      "policy inventory",
+      "same-tenant CRUD",
+      "cross-tenant SELECT/join",
+      "cross-tenant insert/update/delete",
+      "forged custom GUC",
+      "role escalation and row_security off",
+      "owner FORCE and missing policy",
+      "tenant composite FK",
+      "rollback and fresh connection",
+      "two concurrent distinct tenant updates"
+    ],
+    "local": {
+      "python": "3.13.5",
+      "command": "AICOS_CL06_TEST_ROOT=/tmp/aios_cd python -B -m unittest -v test_pg_rls_diagnostic_0217",
+      "tests": "9/9 PASS (offline profile/guard and report tests only); compile PASS; original runner pin independently matched. Local root historical archive subset; current manifest not fully materialized here.",
+      "actual_pg": "0/10 NOT_RUN",
+      "reason": "No postgres, psql, Docker or psycopg in sandbox; GitHub direct DNS exit 6; no remote execution of user's Windows host available. Existing B diagnostics not repeated."
+    },
+    "limitations": "Separate fixture is not actual product RLS, no pooled identity, SECURITY DEFINER/owner DDL adversary guarantee or real IAM; actual runtime and exact candidate source need validation."
+  },
+  "D": {
+    "existing_review": "cb6c13a1a2b9e6d046d44d4997683b222b0f4116",
+    "candidate": "Three existing RESEARCH/T1/Company PG scenarios retained, no rerun, 0/3 NOT_RUN. No duplicated product motor or change to product."
+  },
+  "A": {
+    "prior": "7283bf03a08145a8ecb13ba0e897ebf259b4edab",
+    "prior_targeted": "55/155 (19 provisional families)",
+    "additional": [
+      {
+        "source": "apt",
+        "binaries": [
+          "apt",
+          "libapt-pkg6.0"
+        ],
+        "version": "2.6.2",
+        "disposition": "Current search reports same bookworm-security version; older full page lists CVE-2011-3374 unimportant; reachability and fresh snapshot pending.",
+        "url": "https://security-tracker.debian.org/tracker/source-package/apt"
+      },
+      {
+        "source": "bash",
+        "binaries": [
+          "bash"
+        ],
+        "version": "5.2.15-2+b13",
+        "disposition": "Older full tracker: CVE-2022-3715 fixed in bookworm; unimportant TEMP-0841856-B18BAF; actual use pending.",
+        "url": "https://security-tracker.debian.org/tracker/source-package/bash"
+      },
+      {
+        "source": "coreutils",
+        "binaries": [
+          "coreutils"
+        ],
+        "version": "9.1-1",
+        "disposition": "CVE-2016-2781 ignored/no DSA; 2026-56392, 2026-56391, 2025-5278, 2017-18018 unimportant; path-specific reachability pending.",
+        "url": "https://security-tracker.debian.org/tracker/source-package/coreutils"
+      },
+      {
+        "source": "dpkg",
+        "binaries": [
+          "dpkg"
+        ],
+        "version": "1.21.23",
+        "disposition": "Older tracker lists CVE-2026-2219 and CVE-2025-6297 resolved; no open section observed; not final clearance.",
+        "url": "https://security-tracker.debian.org/tracker/source-package/dpkg"
+      },
+      {
+        "source": "e2fsprogs",
+        "binaries": [
+          "e2fsprogs",
+          "libcom-err2",
+          "libext2fs2",
+          "libss2",
+          "logsave"
+        ],
+        "version": "1.47.0-2+b2",
+        "disposition": "Older source tracker lists no open section; exact source/binary rebuild mapping and fresh snapshot pending.",
+        "url": "https://security-tracker.debian.org/tracker/source-package/e2fsprogs"
+      },
+      {
+        "source": "gzip",
+        "binaries": [
+          "gzip"
+        ],
+        "version": "1.12-1",
+        "disposition": "CVE-2026-41991 and 2026-41992 bookworm vulnerable/postponed (minor); actual reachable use unresolved.",
+        "url": "https://security-tracker.debian.org/tracker/source-package/gzip"
+      },
+      {
+        "source": "libcap2",
+        "binaries": [
+          "libcap2"
+        ],
+        "version": "1:2.66-4+deb12u3+b1",
+        "disposition": "CVE-2026-4878 fixed in bookworm source 1:2.66-4+deb12u3; binNMU source relationship pending, no blanket clearance.",
+        "url": "https://security-tracker.debian.org/tracker/source-package/libcap2"
+      },
+      {
+        "source": "libgcrypt20",
+        "binaries": [
+          "libgcrypt20"
+        ],
+        "version": "1.10.1-3+deb12u1",
+        "disposition": "DSA-6294-1 exact version; older tracker CVE-2024-2236, 2018-6829 unimportant, reachability pending.",
+        "url": "https://security-tracker.debian.org/tracker/source-package/libgcrypt20"
+      },
+      {
+        "source": "tar",
+        "binaries": [
+          "tar"
+        ],
+        "version": "1.34+dfsg-1.2+deb12u1",
+        "disposition": "CVE-2026-18508, 18477 and 5704 observed open; avoid untrusted archive operations, exact current reachability and full tracker snapshot pending.",
+        "url": "https://security-tracker.debian.org/tracker/source-package/tar"
+      },
+      {
+        "source": "xz-utils",
+        "binaries": [
+          "xz-utils",
+          "liblzma5"
+        ],
+        "version": "5.4.1-1+deb12u2",
+        "disposition": "Recent tracker matches bookworm-security version, CVE-2026-34743 fixed at that version; no blanket clearance.",
+        "url": "https://security-tracker.debian.org/tracker/source-package/xz-utils"
+      }
+    ],
+    "coverage": "15 newly targeted binary rows / 10 provisional source families; cumulative 70/155 (29 families). Official individual pages cached at different dates; not complete snapshot or CVE closure.",
+    "gates": "A1/3/4/5/6/7 HOLD; A2 5/5 reported Valid raw pending. No new downloads, installs or security waiver."
+  },
+  "B": {
+    "commit": "3776e4e42a3feba73d0327ad0bc3785f4804481c",
+    "pg": "13/13 REPORTED_PASS retained",
+    "db": "2/2 reported",
+    "rls": "NOT_RUN"
+  },
+  "metrics": {
+    "A": "1/7 reported PASS",
+    "B": "6/6 reported PASS",
+    "C_D": "no new fully closed operational task",
+    "overall": "7/27 reported",
+    "CL06": "4/10 last approved",
+    "source": "581/594",
+    "plan": "55/170",
+    "weighted": "HESAPLANAMADI",
+    "acceptance_delta": 0,
+    "product_delta": 0
+  },
+  "next": "Codex existing local DEV: retain B evidence, collect missing A physical evidence, then execute exact C14/D diagnostic candidates with reviewed runtime in two NEW disposable DBs; fixture RLS distinct from actual product policies. Continue A remaining package/license/Go review and physical WorkItem mapping owner review. No repeat user authorization request for already-approved scope.",
+  "rollback": "Normal scoped revert of candidate files and record; no product, main, CI, PROD, CL02/05 or AI-BRAIN change."
+}
