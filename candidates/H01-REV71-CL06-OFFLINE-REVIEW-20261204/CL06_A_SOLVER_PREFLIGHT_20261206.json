@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-06",
+  "classification": "CL06_REVIEW_ONLY_INDEX_RECONCILIATION_AND_SYNTHETIC_SOLVER_PREFLIGHT",
+  "review_parent": "c3272329529b4727f79716435e7a6105379c8af0",
+  "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+  "input_commit": "076651f7f6203b20f44890048baa3b48f04d9fab",
+  "archive": {
+    "blob": "756db353a13a9cd6f9c75f049d0560b2dc0a85cb",
+    "bytes": 2113070,
+    "sha256": "18e5759fc812a5064b7e0368cd9acc5494dbc9d8d25256b5855d9639ea02c6fd",
+    "crc": "19/19 PASS",
+    "manifest": "18/18 PASS",
+    "debs": "7/7 PASS",
+    "index": {
+      "bytes": 386356,
+      "sha256": "73cc972e0efecb7d7427f9913fcc5a02460ee53e8fc4e8509acbbe3cc593aed2",
+      "inrelease_entry": "PASS",
+      "signature": "prior native gpgv 2/2 retained; not rerun"
+    },
+    "verification_method": "GitHub exact base64 bytes; DEFLATE + CRC32 and SHA256 computed in connector JS; SHA256 self-test abc matched; no native index xz parsing"
+  },
+  "packages": [
+    [
+      "libpam-modules-bin",
+      "085074025fc11242d320d0aea861f614e075cf80a273024666b950ffe0411f51"
+    ],
+    [
+      "libpam-modules",
+      "70df6c0f65623896680c3b1199b980fdac9f2274bdfcb24685eca1100644db1d"
+    ],
+    [
+      "libpam-runtime",
+      "7781327aaebee1fc215eeb280385385122a424b964169ca48763f26390aba509"
+    ],
+    [
+      "libpam0g",
+      "2cc3411d70739d7f09ee8f1dd145903320294e36bf6bda3cb56dd25eb9a8505f"
+    ],
+    [
+      "libzstd1",
+      "67dc1ee693e5c22b1a2be2bb70d8244b040836ce3f5dd79e006f7806bc3d9f1c"
+    ],
+    [
+      "zlib1g",
+      "ad9f1ea0537a32c9eaecc619563a9db596a5dee33afce8393b1083f22d301e1d"
+    ],
+    [
+      "zstd",
+      "59fd093988b4b7f17cb10329ce6dd080ace367cd3b7928d6145012cb7fc3a334"
+    ]
+  ],
+  "source": {
+    "before_blob": "5d93ac5cdbc42f15a5fcf71f30de2c0e5833e225",
+    "after_blob": "baccf23f9858eac288e6858fe561341bbfda5032",
+    "sha256": "1854fb675274be43ba820df3a7445713b8d1742ccf0018c3f7ae3eaf8b6a9868",
+    "scope": "Optional --preflight-only; exact old/new versions, early PostgreSQL version check, propagate inventory failure; existing default install path preserved and not executed"
+  },
+  "tests": {
+    "command": "CL06_SYNTHETIC_TEST=1 python test_cl06_overlay_preflight.py",
+    "result": "11/11 PASS",
+    "syntax": "sh -n PASS",
+    "test_blob": "deacaf7a0e9ba6c2c73a9472a4ea47b991aa5123",
+    "log_blob": "23ae65acdde9ee2b14f2053df6197e6609c9731a",
+    "scope": "real dpkg-deb on generated synthetic .deb; mocked dpkg/dpkg-query/APT; no actual package install"
+  },
+  "remaining": {
+    "signed_index_package_rows": "NOT_RUN",
+    "actual_deb_control_license": "NOT_RUN",
+    "native_solver": "NOT_RUN",
+    "gosu": "HOLD",
+    "windows_13_symbols": "HOLD",
+    "immutable_dev_lock": "HOLD",
+    "rls": "0/10 NOT_RUN",
+    "research_t1": "0/3 NOT_RUN",
+    "acceptance": "4/10 unchanged"
+  },
+  "rollback": "normal revert on review branch; no product/CI/main/PROD change"
+}
