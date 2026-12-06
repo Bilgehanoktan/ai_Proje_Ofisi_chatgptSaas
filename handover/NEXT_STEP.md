@@ -151,3 +151,7 @@ Existing D0 command binder, WorkItem/T1 draft and roster now reuse the same synt
 ## Rev54 — CL-06 WorkItem optional authority link readback (2026-12-02)
 - `inspect_workitem_readback()` now checks any supplied Project/WorkType/Binding authority pins using existing detailed link validation; absent optional pins retain D0-only match. `inspect_workitem_authority_readback()` still requires authority pins; no real identity, grant, persistence or COMMIT. Baseline 17/19 methods (2 new fail, 7 failing subcases); selected 28/28 PASS after, 30/30 manifest input pins each parent. See `catalog/revisions/H01_REV54_CL06_WORKITEM_AUTHORITY_READBACK_20261202.json`.
 - Actual PG, signed consumers, full build, browser and independent acceptance NOT_RUN/HOLD. CL01/02 Codex separate; signed A/B, native C, physical WorkItem/results/QA remain open. No new API/DB/event/schema or authority. Scoped normal revert; no main/CI/PROD changes.
+
+
+## INT-E07 — next after scoped historical Office source transfer (2026-12-06)
+Preserve existing 6/6 local fixture/static evidence; no routine rerun. Actual authorized Office event/agent identity and real Chromium only after relevant locks and acceptance gates. Prioritize CL02 signed environment, CL05 native security/license and CL06 immutable PostgreSQL image/authorized WorkItem chain; independent existing CEO/Runtime links proceed only with exact current owner pins. See CURRENT and INT-E07 catalog evidence. No new grant/COMMIT/main/CI/PROD.
