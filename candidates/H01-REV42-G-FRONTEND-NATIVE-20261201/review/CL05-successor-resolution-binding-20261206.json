@@ -1,0 +1,115 @@
+{
+  "schema": "AIOS.CL05.CARGO.SUCCESSOR.RESOLUTION.REVIEW.v1",
+  "classification": "PASS_OFFLINE_METADATA_ONLY",
+  "status": "HOLD_NOT_APPROVED_FOR_BUILD",
+  "operations": {
+    "install": false,
+    "build": false,
+    "runtime": false
+  },
+  "evidence": {
+    "commit": "3beffe3ac7acd3b75b1b2be102945c8348297789",
+    "blob": "36c5f845f1edd8aa7849efac8aaa1a29b7384b5a",
+    "sha256": "6fc934027a3c9a8e05ef08cb369952107168d5d69695216857bf68d882d7044c",
+    "manifest": "17/17",
+    "crc": "18/18"
+  },
+  "lock": {
+    "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/review/cargo-c-successor-resolved.Cargo.lock",
+    "blob": "d190652315e1bba4ecf195559903228875f47118",
+    "sha256": "b2904e26fb1636924994e6dcbfc8b97c6f005b52d8b72ac16ba66f4744489195",
+    "bytes": 104645,
+    "package_rows_including_root": 411,
+    "baseline_sha256": "edf11d0efb826f25e4a583d4e2e9b1562ec52d21f50936167addb61bfd64331d"
+  },
+  "parent_override": {
+    "package": "cargo",
+    "version": "0.100.0",
+    "registry_archive_sha256": "f4d8037642eef9a2744e1bbc775522cb20867ecc7ea35373f1769609d7386e60",
+    "before_manifest_sha256": "06e2346691a94edd404e9113f10c4f6c603b1f27971d083eba53aa847a22f642",
+    "after_manifest_sha256": "ba5b844b84bf78277ba540c9fe986b44db307f1b2490d276ae49031dd675a609",
+    "actual_change": "0.40.0 -> 0.41.0 (caret semantics); exact selected version enforced by --locked/--frozen, not by exact requirement",
+    "physical_config": "[patch.crates-io] cargo path = /candidate/cargo-parent",
+    "earlier_helper": "ea6b5f5db2d20c8e37b0a5ad07f6330156c73a75 uses =0.41.0 and sibling path, not same manifest; do not substitute its output for actual tested path without renewed review",
+    "full_tree_file_manifest": "HOLD; archive hash and manifest hash reported, complete staged tree pin not delivered in followup ZIP"
+  },
+  "registry": [
+    {
+      "name": "libz-sys",
+      "version": "1.1.33",
+      "sha256": "fee3f59f4321dab0c78d828942e7aa09d0bd8ad6e78a501977e6bf3d02938045",
+      "normalized_manifest_sha256": "73444b73ef59a62cdd205c8047f9e305782f737e0d68b1d0dfc324986527e40f",
+      "vendor_files": 238
+    },
+    {
+      "name": "rusqlite",
+      "version": "0.41.0",
+      "sha256": "9c026b4444579e8d754556c6c75d040d69c4a44283cdb648ab8a8d5965c2cfa8",
+      "normalized_manifest_sha256": "4b02eb3da6bb6e3614e58f8c414c88b88908ba19d061388f0dd9f43cd53ac9dc",
+      "vendor_files": 72
+    },
+    {
+      "name": "libsqlite3-sys",
+      "version": "0.39.0",
+      "sha256": "b0e7f1cd558a82cc3af091ed13f0f03846f89851c60a10713ce5cfd484195494",
+      "normalized_manifest_sha256": "7a53a310feb9dccdbb88c8ba80e12037a4228624a56fb14425e82b64913db0ea",
+      "vendor_files": 22
+    }
+  ],
+  "resolver": {
+    "script_sha256": "ad3d03d1d59aa6e9afa88fac34a2851afdcf82d383fdf73fdbfd7c9e22def661",
+    "cargo_sha256": "80a3ceb67b13b4622daa579a11b7cfaff5af68a13e12c29c26216b4b278fb59b",
+    "rustc_sha256": "5c6f0b584ce2500fc8b850ab1a25b971d7e7772738a3e6a7140343fca7849fd3",
+    "host": {
+      "target": "x86_64-unknown-linux-gnu",
+      "sha256": "aabe4c992c40682f1ac95fa1a5b3f490f940db43a8785c76701a3bc488aa8283",
+      "nodes": 359,
+      "edges": 1116,
+      "missing_lock_nodes": 0,
+      "dangling_edges": 0
+    },
+    "windows": {
+      "target": "x86_64-pc-windows-gnu",
+      "sha256": "055f0bb8e4e92154b28c92572367a9df67c3fa8d9c42db658b243a7ca566360e",
+      "nodes": 361,
+      "edges": 1104,
+      "missing_lock_nodes": 0,
+      "dangling_edges": 0
+    },
+    "metadata_only": true
+  },
+  "security": {
+    "snapshot": "8dd68b7c17215d78c6e099d5b13e1443128276df",
+    "selected_version_thresholds": [
+      {
+        "id": "RUSTSEC-2026-0418",
+        "blob": "41992569beb65441cd66dcfaaf414ed058ba43dc",
+        "min": "1.1.31",
+        "selected": "1.1.33",
+        "status": "PASS_SELECTED_VERSION"
+      },
+      {
+        "id": "RUSTSEC-2026-0544",
+        "blob": "cbe9e3d9474b0d4b60583006367ed97a257af4eb",
+        "min": "1.1.33",
+        "selected": "1.1.33",
+        "status": "PASS_SELECTED_VERSION"
+      },
+      {
+        "id": "RUSTSEC-2026-0459",
+        "blob": "6eb98d98f50780211f7cb6d5b252d13566b9c0c2",
+        "min": "0.39.0",
+        "selected": "0.39.0",
+        "status": "PASS_SELECTED_VERSION"
+      }
+    ],
+    "native": "bundled headers zlib 1.4 / SQLite 3.54.0 reported; libz-sys libc feature only, actual system/bundled link unknown; SQLCipher not selected; heapless 0.8.0 remains in both metadata graphs; no full security clearance"
+  },
+  "license": {
+    "status": "HOLD_FINAL_SCOPE",
+    "successor_notices": "8 notice files, libz-sys MIT OR Apache-2.0; zlib, zlib-ng, dotzlib, minizip separate; rusqlite/libsqlite3-sys MIT; SQLite amalgamation provenance and native component license scope remain; full vendor/linked output obligations separate",
+    "native_notices_sha256": "8441b57dffbbd11e17a58737cec6753286ad2e1cd6200f0d53d8f366d1aa02f2"
+  },
+  "build_binding": "Existing MXE offline recipe 74b8a43c73222b37450b3018b45cce44c5bf6fe0 not sufficient alone for tested parent override. Bind exact parent source tree and explicit offline Cargo config, preserve tested lock, vendor manifest and toolchain; no fresh resolution. No install/build until remaining technical review passes.",
+  "rollback": "Retain original lock, predecessor candidates and evidence; normal scoped revert only."
+}
