@@ -1,0 +1,54 @@
+{
+  "schema": "CL06_PROJECTED_OVERLAY_REVIEW_LOCK_V1",
+  "status": "HOLD_NOT_APPROVED",
+  "operations": {
+    "install": false,
+    "build": false,
+    "postgresql_runtime": false,
+    "product_acceptance": false
+  },
+  "historical_lock_blob": "361abff287e37305f792da5261618365bc267cc0",
+  "physical_evidence_commit": "e1f1308c7e90adc913bca3a1143c8cd601c7c2d9",
+  "physical_evidence_zip_sha256": "a826f6ad1d89e2efcb9fe0761781a686f9428bfde70913df0ccac1f1ce4c29d0",
+  "base_oci_manifest": "sha256:d755a91aff87574a57060f86ecc0d55f83ccb51ceec6ec6f904c1210d018d998",
+  "base_oci_config": "sha256:76500a7555b1f245546af93974bb208366013cf537fa3038f0bdd493efe0c612",
+  "base_inventory": {
+    "rows": 155,
+    "sha256": "d1a7ac6bb4df8d6131c936381bd1a0512fa5c5a7c6baabe994a1c2f2a2d69088"
+  },
+  "projected_inventory": {
+    "rows": 155,
+    "sha256": "81ebc11d2f4d793515f9e8be23cdb2a651aee5886093118572ade71602982015",
+    "installed": false
+  },
+  "overlay_manifest_sha256": "4e7b6ecc3f349cb09954aee026f6b45367c2a4aaf0f48e882b272327a5ddb939",
+  "server": "PostgreSQL 16.16",
+  "windows_client": {
+    "edb": "18.7-3",
+    "archive_sha256": "94467cc84fef454fd38706fe22596065bf3deab6e45e3514e8aeae5111db6523",
+    "python": "3.13.17",
+    "psycopg": "3.3.9",
+    "psycopg_wheel_sha256": "d2d7d04a1ce6dab4f5b27316bea3b52585cafa2f2d631e5b09dd69823f5c26f6",
+    "tzdata": "2026.6",
+    "tzdata_wheel_sha256": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec"
+  },
+  "gosu": {
+    "version": "1.20",
+    "reported_binary_sha256": "b1892636c281590f34bc63c1118f058cd9de66c4ea463772e3909672d8b302ac",
+    "security": "HOLD"
+  },
+  "new_image_manifest": null,
+  "actual_post_install_inventory_sha256": null,
+  "gates": {
+    "remaining_advisories": "HOLD",
+    "windows_delay_import_runtime": "HOLD",
+    "license_obligations": "HOLD",
+    "gosu_reachability": "HOLD",
+    "physical_install_and_runtime": "NOT_RUN",
+    "independent_security": "HOLD"
+  },
+  "historical_B": "13/13 retained",
+  "C": "0/10 NOT_RUN",
+  "D": "0/3 NOT_RUN",
+  "rollback": "Preserve original base and historical lock; normal scoped revert only. No main/CI/PROD changes."
+}
