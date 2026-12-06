@@ -3,6 +3,7 @@ import {useId,useState} from 'react';
 import {useSharedSnapshot} from '../data/SharedSnapshotProvider';
 import {readStatus} from '../data/projectionRead';
 import {parsePlanProjection} from '../core-review/planProjection';
+import {buildResearchRequestDraft} from './researchRequestDraft';
 
 /** H01-MVP03-01: select only the reviewed fixed D0 plan; no write or authorization. */
 export default function ResearchRequestPanel(){
@@ -21,6 +22,7 @@ export default function ResearchRequestPanel(){
    <button type="button" disabled={state.phase==='idle'} onClick={()=>{setSelectedObservation(null);planRead.reset();}}>RESEARCH planını temizle</button>
   </div>
   {plan?<FixedPlanSelection key={plan.revision} plan={plan} selected={selectedObservation===state} onSelect={checked=>setSelectedObservation(checked?state:null)}/>:<p className="sub">Plan seçimi için mevcut backend plan okuyucusundan geçerli referans alınmalı. Eski veya çevrimdışı veri seçilemez.</p>}
+  {plan&&selectedObservation===state?<LocalRequestDraft observation={state}/>:null}
   <div className="sectiongrid">
    <article className="item"><h3>Gönderim koşulları</h3><p>Yetkili HUMAN kimliği ve proje izni · HOLD</p><p>Project/WorkItem kalıcı eşlemesi ve idempotency · HOLD</p><p>Korumalı COMMIT ve bağımsız güvenlik · HOLD</p><button type="button" disabled>Görev talebini gönder</button><small>HTTP 201 yalnız doğrulanmış kalıcı kayıt sonrasında; HTTP 202 ayrı admission işlemidir.</small></article>
    <article className="item"><h3>Kalıcı kayıt geri okuması</h3><p role="status">Talep kaydı oluşturulmadı · request ID yok</p><button type="button" disabled>Talep kaydını oku</button><small>Yetkili request ID sorgusu henüz etkin değil. Plan veya geçmiş run kimliği talep kimliği değildir.</small></article>
@@ -38,5 +40,24 @@ function FixedPlanSelection({plan,selected,onSelect}:{plan:NonNullable<ReturnTyp
   <p className="sub" style={{overflowWrap:'anywhere'}}>Revizyon: <code>{plan.revision}</code></p>
   <p role="status">{selected?'Plan seçildi · yalnız yerel taslak · gönderim HOLD':'Plan henüz seçilmedi'}</p>
   <small>Plan yeniden okunduğunda (aynı revizyon dahil), temizlendiğinde, geçersizleştiğinde veya süresi dolduğunda yeniden seçim gerekir. Proje/tenant yetkisi doğrulanmadı.</small>
+ </fieldset>;
+}
+
+/** Unmount on deselect, refresh or expiry; never persist or transmit draft/key. */
+function LocalRequestDraft({observation}:{observation:unknown}){
+ const id=useId();
+ const [projectRef,setProjectRef]=useState('');
+ const [key,setKey]=useState('');
+ const draft=buildResearchRequestDraft(observation,observation,projectRef,key);
+ return <fieldset aria-label="Yerel RESEARCH talep taslağı">
+  <legend>Backend sözleşmesi · D0 taslak</legend>
+  <label htmlFor={`${id}-project`}>Sentetik proje referansı</label>
+  <input id={`${id}-project`} value={projectRef} maxLength={128} autoComplete="off" placeholder="demo-project" onChange={e=>{setProjectRef(e.target.value);setKey('');}}/>
+  <label htmlFor={`${id}-key`}>Sentetik Idempotency-Key</label>
+  <input id={`${id}-key`} type="password" value={key} maxLength={128} autoComplete="off" onChange={e=>setKey(e.target.value)}/>
+  <p role="status">{draft?'Dört alan ve anahtar biçimi uygun · yalnız yerel taslak · HOLD':'Taslak eksik veya geçersiz · HOLD'}</p>
+  {draft?<pre style={{whiteSpace:'pre-wrap',overflowWrap:'anywhere'}}>{JSON.stringify(draft.body,null,2)}</pre>:null}
+  <button type="button" onClick={()=>{setProjectRef('');setKey('');}}>Taslağı temizle</button>
+  <small>Anahtar gönderilmez, kaydedilmez ve önizlemede gösterilmez. Proje değişirse anahtar yeniden girilir. Sunucu yetkisi veya kalıcı kayıt doğrulanmadı.</small>
  </fieldset>;
 }

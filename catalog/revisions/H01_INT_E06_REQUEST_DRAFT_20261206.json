@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-06",
+  "id": "INT-E06",
+  "classification": "D0_LOCAL_REQUEST_DRAFT_SOURCE_ONLY_NOT_POST_OR_PERSISTENCE",
+  "base": {
+    "canonical": "d959e3443206f405cd8b2254b5b9a9afb2c24362",
+    "candidate": "4c5d6fa15a8a64974468a3cef0d18b5a2bbb7fc9",
+    "governance": "11c33da4724705cdd56be3dc9b59a3d9ada9d326"
+  },
+  "authority": "H01 B / WORKING_STANDARD §0.5,0.8,0.10,0.14; existing CEO panel source only",
+  "ownership": {
+    "writer": "ChatGPT central",
+    "checked_open_PRs": 45,
+    "exact_path_overlaps": 0,
+    "existing_INT_E07_scope": "closed; not changed"
+  },
+  "architecture": {
+    "master_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+    "existing_contract": "H01 MVP03 exact 4 fields + separate Idempotency-Key, current backend binder blob 99ab2fe6fb0e23edca5627cebd4b5e6702fb57fc",
+    "api_db_event_dependency_change": false,
+    "existing_reader": "only existing fixed GET; no new endpoint, storage, authority, request ID or COMMIT"
+  },
+  "paths": [
+    {
+      "path": "ai-company-os-frontend/features/ceo-dashboard/ResearchRequestPanel.tsx",
+      "sha": "9719c43a7193622651c6ccc1179a52587fc1e960",
+      "bytes": 5721,
+      "sha256": "6574d18ae4bcc49f6052e8f9e3fd022766c9c229ba53654d9ac73302cfe041d5",
+      "before": "660a756e345023151117cdd8f69382052dad2bc6"
+    },
+    {
+      "path": "ai-company-os-frontend/features/ceo-dashboard/researchRequestDraft.ts",
+      "sha": "07cd26c3cad8c10f4aeb8fc3a11a47670a095de1",
+      "bytes": 945,
+      "sha256": "7bc52614bb38fe7600378879dfd1ff57366363dbc1600a06b1bb3d9b72fd562f",
+      "before": null
+    },
+    {
+      "path": "ai-company-os-frontend/tests/research-request-draft.test.cjs",
+      "sha": "82bc488fa982d4e1247db3128050a5db084fc04e",
+      "bytes": 2021,
+      "sha256": "a5474af03f193f9c8da10df0763491618011e4dcd12e29195c0a70499503b084",
+      "before": null
+    }
+  ],
+  "read_pins": {
+    "plan_parser": "e337a8da904e31b027f02d5876ab451d8da1d699",
+    "shared_provider": "3b02873f6f645fe1d9f698ce966727d70e696220",
+    "projection_read": "79ee389c5c7e759fdd1149a93b6f1e196b4e3de6",
+    "lifecycle_token": "4c4ecbba9b2b1ec56dd8f73378b56b50f6578b49",
+    "workitem_project": "92ff17b24cac54357a54e808d14884d532f5e9ec",
+    "dag_id": "6e389fe77252eecb29e4f152760f1dd7ffe07bc1",
+    "plan_fixture_sha256": "e564bed4f4edfb5dd94488b08cbba3205b6f018491fadd8d200d884a85e1f4bb",
+    "core_fixture_sha256": "3f06282142ca685f21cce6a83ebb6341fe3b8c470027b912662c6d879f15256b"
+  },
+  "evidence": {
+    "typescript": "5.8.3 strict ES2022/commonjs helper and pinned fixture parser; actual local compile exit 0",
+    "node": "22.16.0; 7/7 new isolated source tests PASS",
+    "tsx": "syntax transpile PASS; full React typecheck/render NOT_RUN",
+    "test": "node tests/research-request-draft.test.cjs /tmp/e06ts/features/ceo-dashboard/researchRequestDraft.js",
+    "compile": "tsc --strict --target ES2022 --module commonjs --resolveJsonModule --esModuleInterop --outDir /tmp/e06ts features/ceo-dashboard/researchRequestDraft.ts",
+    "zip_sha256": "73867b4b590c53dcda19f8cd32c88ab6ab59e75eea39313a1b4b6a4cae62dcb2",
+    "zip_bytes": 5570,
+    "zip_crc": "6/6",
+    "raw_log_location": "local uploaded scoped ZIP, not GitHub binary",
+    "backend_runtime": "NOT_RUN; exact binder input rules read back, not physical HTTP",
+    "browser": "NOT_RUN"
+  },
+  "limits": "Synthetic demo project and ephemeral key only; project change clears key; same observation required; no raw key in displayed body; actual disabled POST/GET kept. No actual IAM, PG, signed tests, CI, provider, main or PROD. No full archive or acceptance.",
+  "rollback": "Normal scoped revert on each branch; no schema or lock changes."
+}
