@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-07",
+  "classification": "TESTED_D0_EXISTING_SOURCE_CANDIDATES_SIGNED_CONSUMER_HOLD",
+  "canonical": "3ee809241c8649c57c3e54939e35bb715cd4e092",
+  "candidate_parent": "531bea91d1113313a800680c141bed62663782c0",
+  "governance": "8dffff594e01af21fc1c64eea5b5d80d7096e78a",
+  "authority": "H01 B, WORKING_STANDARD §0.5/0.8/0.10/0.14; local isolated synthetic and review candidates only",
+  "architecture": {
+    "master_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+    "relevant_ranges": [
+      [
+        21114,
+        21145
+      ],
+      [
+        21201,
+        21237
+      ],
+      [
+        21319,
+        21330
+      ],
+      [
+        51114,
+        51127
+      ],
+      [
+        51322,
+        51335
+      ],
+      [
+        52077,
+        52095
+      ],
+      [
+        52298,
+        52315
+      ]
+    ],
+    "normative_change": false
+  },
+  "ownership": {
+    "open_pr_files_checked": 45,
+    "overlaps": {
+      "2": [
+        "manifest_review.py"
+      ],
+      "3": [
+        "manifest_review.py"
+      ],
+      "56": [
+        "research_slice.py",
+        "test_research_roster_0224.py"
+      ]
+    },
+    "disposition": "Do not overwrite historical PRs or current product paths. New exact postimages quarantined only; resolve current affected owner/signed test gates before any transfer."
+  },
+  "changes": [
+    {
+      "path": "app/core/development_review/research_slice.py",
+      "pre": "7f194fd4ecb39fd055acbef366580b83d131e4dd",
+      "pre_sha256": "456adccb04a88ac88f01cccc03a8a3cc5152e6d5cd6447d4f2a49892cc9742c8",
+      "post": "133014384a775c37a86b04d986822524f3ef7906",
+      "bytes": 13394,
+      "sha256": "10bfd183aca4edfc2563d8b880499b28cc972cabf0283606f952c006a61c33b6"
+    },
+    {
+      "path": "tests/test_research_roster_0224.py",
+      "pre": "1804f1bc2b1999f96cc8c17af7553c763ecd748c",
+      "pre_sha256": "5a885952bb85e77431fc5bfc2f627d69def14f8b82661e1bf0cd55e8993acfbb",
+      "post": "bdb48b4a0ec9b457bbe8d440a58be5cda3dccb3f",
+      "bytes": 5021,
+      "sha256": "55a598c077b89c058e997f086b9b59c8a4429b7e2aa90de9585c600b3cc91a21"
+    },
+    {
+      "path": "app/engines/skill_engine/manifest_review.py",
+      "pre": "26c4eea34bb938ae4e9a311d9331d3ccab77487d",
+      "pre_sha256": "cf283466d3c2966f11d1c21acbacc0ace6fd53e3dc8be157e1850d4fe2dd151e",
+      "post": "6594ff18628195c9e9fbde6826020934d6ae9301",
+      "bytes": 2369,
+      "sha256": "2840e69feae8e7f849f55db94125313ebdc9ddbff5ee9437e920e5ec044a574f"
+    },
+    {
+      "path": "tests/test_skill_exact_source_type_review.py",
+      "pre": "0bdfdf2ac6c68011f4e2074868017c10abd9b321",
+      "pre_sha256": "7cd8591c93db5281b856ad55e50676989dd2481298d775b5ee11f1efa1943aa7",
+      "post": "57e6016b2bbf03f155e6aa91cecaea6c728b874a",
+      "bytes": 4766,
+      "sha256": "30bf9b0aa2fa04c3a82eded3169e77cb52aa7a56ab22c67a826c93091d615fac"
+    }
+  ],
+  "defects": [
+    "Nonplain plan revision/project/runtime observation or scope identity can pass comparison in existing RESEARCH roster",
+    "Nonplain manifest/reference/field or scope/tool tuple can produce incorrect diagnostic capability match"
+  ],
+  "test": {
+    "command": "python -I -S -B /tmp/aios07_runner.py",
+    "python": "3.13.5",
+    "modules": [
+      "test_research_roster_0224",
+      "test_skill_exact_source_type_review",
+      "test_adapter_skill_integration",
+      "test_adapter_pin_boundary"
+    ],
+    "baseline": "44/51 PASS, 7 FAIL, 0 errors",
+    "after": "51/51 PASS, 43 existing + 8 new",
+    "exact_preimage_manifest_inputs": "32/32 each current branch",
+    "blocked_imports": [
+      "cryptography",
+      "psycopg",
+      "fastapi",
+      "httpx",
+      "requests"
+    ],
+    "forward_reverse": "git apply and reverse exact 4/4 PASS",
+    "raw_before_sha256": "38165a6b11667cbf7d28f4b30cd6af5e63bcc35b07e17c4bd96cfcbba9c4c131",
+    "raw_after_sha256": "26a25d975d6d992954e006c7eda5c29fccda6af1bcd730d76b144af73a27293e",
+    "runner_sha256": "314393952c601785b64b98bb2c32f9d15a8bd2d9483f24c22d5af72af964b816",
+    "patch_sha256": "5aaf4df07f266459cb20fb4e9609b1b98bfd221750833c83cd2714eda55ec6b3",
+    "zip_sha256": "cd9e7508ebbc9a79531791c0e9240c58aeefd0c42581955537e3e443ac530173",
+    "zip_bytes": 32138,
+    "zip_crc": "15/15 PASS",
+    "raw_logs_location": "conversation delivery ZIP; raw logs not uploaded into GitHub in this commit"
+  },
+  "gates": {
+    "signed_consumers": "NOT_RUN; HOLD source promotion; existing A10/B2/Rev50/Rev55-R1 and affected signed consumers remain mandatory",
+    "runtime": "No true WorkItem, PG, provider, memory retrieval, skill or dispatch; D0 only"
+  },
+  "limits": "No product manifest/source mutation; no actual grants/COMMIT, main/CI/PROD, no real external effects or independent approval.",
+  "rollback": "Normal revert of this review-only candidate commit; original product and previous patches retained."
+}
