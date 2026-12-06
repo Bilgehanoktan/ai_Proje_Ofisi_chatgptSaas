@@ -29173,5 +29173,129 @@
     "tests": "NOT_RUN governance only; no product code/manifest/acceptance change",
     "next": "CL05 physical tree and residual security/license, CL06 image/client prerequisites and independent product source gaps, CL02 checkpoint as permitted; exact A10/B2/C1 own gates",
     "rollback": "normal scoped governance revert"
+  },
+  "h01_eight_work_packages_exact_source_checkpoint_20261206": {
+    "date": "2026-12-06",
+    "classification": "EXACT_LOCAL_SOURCE_RECOVERY_AND_LIVE_GATE_REVIEW_NOT_PRODUCT_TRANSFER",
+    "parent": "37f4cc096963c45bf24830f0fb0c515af00b4a48",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "architecture": {
+      "archive": "f206374dd2cf463a4cea87aea9158f1647362a31",
+      "sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+      "ranges": [
+        [
+          21114,
+          21118
+        ],
+        [
+          21201,
+          21232
+        ],
+        [
+          21319,
+          21330
+        ],
+        [
+          51114,
+          51127
+        ],
+        [
+          51322,
+          51335
+        ],
+        [
+          52077,
+          52095
+        ],
+        [
+          52298,
+          52315
+        ]
+      ],
+      "normative_change": false
+    },
+    "scope": [
+      "Core/IAM/T1",
+      "Orchestrator/Scheduler",
+      "CEO/backend",
+      "CL05",
+      "CL06",
+      "A10/B2/C1",
+      "Runtime/Model/Skill/Memory",
+      "QA/Office"
+    ],
+    "source": {
+      "canonical_manifest": "f735d2f7cb75b9b4000c4d8d31214896dbec91b6",
+      "candidate_manifest": "117b88ef661eabf30b3f731a1f28a7ff5d0911c6",
+      "canonical_entries": 586,
+      "candidate_entries": 594,
+      "same": 581,
+      "missing": 8,
+      "changed": 5,
+      "canonical_extra": 0,
+      "old_archive": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+      "old_archive_sha256": "e007f31231aa727358006adcad747889780e597e1dd1f1ebe4cdb12406ee00ae",
+      "local_exact_before": 12,
+      "local_exact_after": 13,
+      "total": 13,
+      "delta_pp": 7.6923076923,
+      "restored": {
+        "path": "product/ai-company-os-backend/app/engines/model_gateway/sample_adapter.py",
+        "old_blob": "39b7b65eb55cb29530120d477a334543e0ba3dfe",
+        "current_blob": "87fa0d2028cd6fe4f804352ae23dcfb92f9667c6",
+        "sha256": "aac38ac6ec8a3c1505098b62c379b37bb4e3d9f8449283e39598173bbf152a21",
+        "change": "Recovered exact existing ProviderRequest type check from candidate, not new product patch"
+      },
+      "local_zip": {
+        "name": "AIOS_A10_B2_C1_exact_source_20261206.zip",
+        "sha256": "43ca79389e667026a024af33194daf7d0afe433faad3610833371da607b1d808",
+        "bytes": 44505,
+        "crc": "14/14",
+        "location": "conversation attachment; not uploaded to GitHub"
+      },
+      "validation": {
+        "git_blob": "13/13",
+        "sha256": "13/13",
+        "python_AST": "12/12",
+        "json_parse": "1/1",
+        "functional": "NOT_RUN",
+        "full_checkout": "NOT_CREATED"
+      }
+    },
+    "gates": {
+      "A10": "HOLD CL02 original signed consumers, exact approved environment",
+      "B2": "HOLD CL02 signed recovered-memory consumer",
+      "C1": "HOLD CL05 native artifact/SRI/security/license",
+      "scheduler": "Existing Rev55-R1 quarantine patch retained; original signed 6 and affected consumers NOT_RUN",
+      "CEO": "Current ResearchRequestPanel 660a756e345023151117cdd8f69382052dad2bc6 has plan selection, disabled POST/GET; actual HUMAN/WorkItem/PG authority HOLD",
+      "runtime": "B2 recovered, provider/grant/dispatch and protected persistence HOLD",
+      "QA_Office": "Historical D0 RESEARCH prefix/evidence and shared replay; current QA/IV/H01 HOLD; no actual live projection",
+      "CL05": "Codex head 3beffe3ac7acd3b75b1b2be102945c8348297789 unchanged; full 409+parent tree/recipe, remaining security/license/native artifact HOLD",
+      "CL06": "Codex head 1c0f2066637b35a9c4dad954910adaaed09dec41 unchanged; residual security/license, immutable image and supported client/bootstrap HOLD; B historical 13/13, C0/10,D0/3 NOT_RUN",
+      "CL02": "Codex head 107d11ff050d88a9c1d09f6bf83037b82ff385d0 unchanged; loader followup"
+    },
+    "metrics": {
+      "source_previous": "581/594",
+      "source_current": "581/594",
+      "plan_previous": "55/170",
+      "plan_current": "55/170",
+      "core": "12/16",
+      "ui": "21/40",
+      "cl06": "4/10",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7",
+      "windows": "5/7 scoped",
+      "weighted": "HESAPLANAMADI",
+      "integration": "HESAPLANAMADI",
+      "canonical_product_delta": 0,
+      "acceptance_delta": 0,
+      "ordinal_delta": 0
+    },
+    "limits": "No new product code or functional test, no native build, install, real PG, grants, provider, spend, CI, main, PROD or IV acceptance. Local exact source recovery percentage is not official development or acceptance. Prior owner work and current gates preserved.",
+    "next": "Use recovered exact A10/B2/C1 sources only after respective mandatory signed/native gates; retain existing Rev50/55 candidates; independent source/physical security closure first; no routine re-run.",
+    "rollback": "Normal scoped revert of this governance append only; no product rollback."
   }
 }
