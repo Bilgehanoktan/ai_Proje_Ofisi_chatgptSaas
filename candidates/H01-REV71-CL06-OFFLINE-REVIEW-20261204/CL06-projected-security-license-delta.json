@@ -1,0 +1,317 @@
+{
+  "schema": "AIOS.CL06.PROJECTED.SECURITY.LICENSE.DELTA.v1",
+  "date": "2026-12-06",
+  "status": "HOLD_NOT_APPROVED",
+  "source": {
+    "triage_blob": "0d2a40e64bf3a202dbf0b7b071409d1d69a2e0bc",
+    "tracker_sha256": "c5f8b32a89fa0fda6cba71f23ba248ebeb777a17c7634c2f54dcd6f49cb76d2a",
+    "base_package_inventory": "dffb4f75035d2226944bc69dab0911ba51a3e4c4",
+    "physical_preflight_commit": "e1f1308c7e90adc913bca3a1143c8cd601c7c2d9",
+    "projected_inventory_sha256": "81ebc11d2f4d793515f9e8be23cdb2a651aee5886093118572ade71602982015"
+  },
+  "security": {
+    "classification": "PROJECTED_SAME_FROZEN_SNAPSHOT_NOT_POST_INSTALL_SCAN",
+    "source_groups": 99,
+    "binaries": 155,
+    "before": {
+      "binary": 155,
+      "source_version_groups": 99,
+      "states": {
+        "TRACKER_ROWS_REVIEWED_ONLY": 32,
+        "HOLD_FINDINGS": 85,
+        "HOLD_NO_TRACKER_RECORD": 33,
+        "HOLD_PGDG": 5
+      },
+      "findings_by_state": {
+        "OPEN": 200,
+        "BELOW_FIX": 5,
+        "UNKNOWN": 2
+      },
+      "findings_by_urgency": {
+        "unimportant": 61,
+        "not yet assigned": 145,
+        "low": 1
+      },
+      "source_mismatch": 0,
+      "license_notices": 152
+    },
+    "after_projected": {
+      "states": {
+        "TRACKER_ROWS_REVIEWED_ONLY": 34,
+        "HOLD_FINDINGS": 83,
+        "HOLD_NO_TRACKER_RECORD": 33,
+        "HOLD_PGDG": 5
+      },
+      "findings_by_state": {
+        "OPEN": 200,
+        "BELOW_FIX": 0,
+        "UNKNOWN": 2
+      }
+    },
+    "fixes": [
+      {
+        "source": "pam",
+        "id": "CVE-2024-22365",
+        "previous": "1.5.2-6+deb12u2",
+        "projected": "1.5.2-6+deb12u3",
+        "fixed": "1.5.2-6+deb12u3",
+        "comparison": "PASS_NATIVE_DPKG_GE",
+        "binaries": [
+          "libpam-modules",
+          "libpam-modules-bin",
+          "libpam-runtime",
+          "libpam0g"
+        ]
+      },
+      {
+        "source": "pam",
+        "id": "CVE-2025-6020",
+        "previous": "1.5.2-6+deb12u2",
+        "projected": "1.5.2-6+deb12u3",
+        "fixed": "1.5.2-6+deb12u3",
+        "comparison": "PASS_NATIVE_DPKG_GE",
+        "binaries": [
+          "libpam-modules",
+          "libpam-modules-bin",
+          "libpam-runtime",
+          "libpam0g"
+        ]
+      },
+      {
+        "source": "libzstd",
+        "id": "CVE-2026-124851",
+        "previous": "1.5.4+dfsg2-5",
+        "projected": "1.5.4+dfsg2-5+deb12u1",
+        "fixed": "1.5.4+dfsg2-5+deb12u1",
+        "comparison": "PASS_NATIVE_DPKG_GE",
+        "binaries": [
+          "libzstd1",
+          "zstd"
+        ]
+      },
+      {
+        "source": "zlib",
+        "id": "CVE-2026-27171",
+        "previous": "1:1.2.13.dfsg-1",
+        "projected": "1:1.2.13.dfsg-1+deb12u1",
+        "fixed": "1:1.2.13.dfsg-1+deb12u1",
+        "comparison": "PASS_NATIVE_DPKG_GE",
+        "binaries": [
+          "zlib1g"
+        ]
+      },
+      {
+        "source": "zlib",
+        "id": "CVE-2026-85091",
+        "previous": "1:1.2.13.dfsg-1",
+        "projected": "1:1.2.13.dfsg-1+deb12u1",
+        "fixed": "1:1.2.13.dfsg-1+deb12u1",
+        "comparison": "PASS_NATIVE_DPKG_GE",
+        "binaries": [
+          "zlib1g"
+        ]
+      }
+    ],
+    "scope_notes": [
+      {
+        "id": "CVE-2023-45853",
+        "source": "zlib",
+        "status": "NOT_APPLICABLE_TO_DEBIAN_ZLIB_BUILD_PER_VENDOR_NOTE",
+        "evidence": "Debian tracker explicitly notes contrib/minizip not built; no minizip binary in selected 155 package inventory. Retain tracker OPEN in counts, separate vendored/native products.",
+        "url": "https://security-tracker.debian.org/tracker/CVE-2023-45853"
+      },
+      {
+        "id": "CVE-2026-54370",
+        "source": "acl",
+        "status": "UTILITY_SCOPE_ONLY_IN_SELECTED_PACKAGE_INVENTORY",
+        "evidence": "getfacl/setfacl/chacl utilities are not listed as installed acl package; actual file/privileged path reachability still not proven; libacl API CVE-2026-54369 separate HOLD",
+        "url": "https://security-tracker.debian.org/tracker/CVE-2026-54370"
+      },
+      {
+        "id": "CVE-2026-42250",
+        "source": "bzip2",
+        "status": "UTILITY_SCOPE_ONLY_IN_SELECTED_PACKAGE_INVENTORY",
+        "evidence": "bzip2recover affected utility; libbz2-1.0 selected, bzip2 package absent. Actual file inventory and other native consumers separate.",
+        "url": "https://security-tracker.debian.org/tracker/CVE-2026-42250"
+      },
+      {
+        "id": "CVE-2025-8941",
+        "source": "pam",
+        "status": "HOLD_UNDETERMINED",
+        "evidence": "Debian tracker still undetermined; cannot infer full fix from CVE-2025-6020.",
+        "url": "https://security-tracker.debian.org/tracker/CVE-2025-8941"
+      }
+    ]
+  },
+  "gosu": {
+    "source_commit": "29b939aa5bd4dc588af765b8248f6e39150d2565",
+    "go_mod_blob": "6abe2ddfa1e3de4ab334463463c7c7c14cb1668f",
+    "setup_user_blob": "87afcd1748da9efa4af5128452ac8fbec245a7ce",
+    "advisory_blob": "741a03bbbd7f371bcd4f405de505286cff256336",
+    "GO_2026_6686": {
+      "status": "PASS_SOURCE_VERSION_THRESHOLD",
+      "fixed": "0.4.1",
+      "declared": "0.4.1",
+      "path": "GetExecUserPath",
+      "url": "https://pkg.go.dev/vuln/GO-2026-6686"
+    },
+    "elf_report": {
+      "archive_blob": "df438abc4e09983339d4164f3c52268ee5a4b199",
+      "binary_sha256": "b1892636c281590f34bc63c1118f058cd9de66c4ea463772e3909672d8b302ac",
+      "text_symbols": 1946,
+      "advisories": 59,
+      "exact_named_text_matches": 0,
+      "limit": "inlining/assembly/dynamic paths not covered; no actual govulncheck execution in current environment"
+    },
+    "status": "HOLD actual supported toolchain and nonroot bootstrap; CVE-2026-135844 source reachability and full scan remain separate"
+  },
+  "licenses": {
+    "declared_fields": 135,
+    "manual_text_classifications": 17,
+    "total_direct_notice_classification": 152,
+    "aliases_retained": 3,
+    "manual_rows": [
+      {
+        "package": "base-files",
+        "notice_sha256": "fd7e4aae7e7b05f217bcf2d02322825c360e66c52c4c2f1b28d784d6297a1c23",
+        "classification": "GPL-2-or-later; common license texts separate",
+        "status": "CLASSIFIED_NOT_FULL_REDISTRIBUTION_REVIEW"
+      },
+      {
+        "package": "debian-archive-keyring",
+        "notice_sha256": "b32aecaae84643700a33bc9ee83fa9b36938d35aa7b61b5042092eca77ddb732",
+        "classification": "keys not copyright; packaging GPL-2-or-later",
+        "status": "CLASSIFIED_NOT_FULL_REDISTRIBUTION_REVIEW"
+      },
+      {
+        "package": "gcc-12-base",
+        "notice_sha256": "da8191658b3452ce9caf31638ba61dab31a38c619fa39df119812e050f592fd3",
+        "classification": "GCC mixed compiler/runtime/doc licenses; identify GCC runtime exception for selected binaries; no blanket GPL claim",
+        "status": "CLASSIFIED_NOT_FULL_REDISTRIBUTION_REVIEW"
+      },
+      {
+        "package": "libc-bin",
+        "notice_sha256": "40c7e1f2118531f038ca22999bd976901254e1bc5cd1b0f0211bdd064c599987",
+        "classification": "glibc mixed LGPL-2.1-or-later/library and utility GPL/other terms",
+        "status": "CLASSIFIED_NOT_FULL_REDISTRIBUTION_REVIEW"
+      },
+      {
+        "package": "libc-l10n",
+        "notice_sha256": "40c7e1f2118531f038ca22999bd976901254e1bc5cd1b0f0211bdd064c599987",
+        "classification": "glibc mixed LGPL-2.1-or-later/library and utility GPL/other terms",
+        "status": "CLASSIFIED_NOT_FULL_REDISTRIBUTION_REVIEW"
+      },
+      {
+        "package": "libc6",
+        "notice_sha256": "40c7e1f2118531f038ca22999bd976901254e1bc5cd1b0f0211bdd064c599987",
+        "classification": "glibc mixed LGPL-2.1-or-later/library and utility GPL/other terms",
+        "status": "CLASSIFIED_NOT_FULL_REDISTRIBUTION_REVIEW"
+      },
+      {
+        "package": "libcrypt1",
+        "notice_sha256": "5a5e7ca0e9f3f9679977e3a3e9ede45ad92885a3297ea78e766979f9866c5a16",
+        "classification": "libxcrypt overall LGPL-2.1-or-later, file-specific BSD/public domain/other terms",
+        "status": "CLASSIFIED_NOT_FULL_REDISTRIBUTION_REVIEW"
+      },
+      {
+        "package": "libgssapi-krb5-2",
+        "notice_sha256": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816",
+        "classification": "MIT Kerberos BSD-style top-level; retain additional component terms",
+        "status": "CLASSIFIED_NOT_FULL_REDISTRIBUTION_REVIEW"
+      },
+      {
+        "package": "libk5crypto3",
+        "notice_sha256": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816",
+        "classification": "MIT Kerberos BSD-style top-level; retain additional component terms",
+        "status": "CLASSIFIED_NOT_FULL_REDISTRIBUTION_REVIEW"
+      },
+      {
+        "package": "libkrb5-3",
+        "notice_sha256": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816",
+        "classification": "MIT Kerberos BSD-style top-level; retain additional component terms",
+        "status": "CLASSIFIED_NOT_FULL_REDISTRIBUTION_REVIEW"
+      },
+      {
+        "package": "libkrb5support0",
+        "notice_sha256": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816",
+        "classification": "MIT Kerberos BSD-style top-level; retain additional component terms",
+        "status": "CLASSIFIED_NOT_FULL_REDISTRIBUTION_REVIEW"
+      },
+      {
+        "package": "libselinux1",
+        "notice_sha256": "641806738b0c6a3d03168c2649e6b94205198bb66cd557e6bae3a20b71c9bb0b",
+        "classification": "public-domain library statement, retain disclaimers and file-specific notices",
+        "status": "CLASSIFIED_NOT_FULL_REDISTRIBUTION_REVIEW"
+      },
+      {
+        "package": "libsemanage-common",
+        "notice_sha256": "e00e6a86c598f9e24ced0180a70a5f2f2e45e133d93adf2b17ce8a06ce4b1b51",
+        "classification": "LGPL-2.1-or-later library; Debian changes separate",
+        "status": "CLASSIFIED_NOT_FULL_REDISTRIBUTION_REVIEW"
+      },
+      {
+        "package": "libsemanage2",
+        "notice_sha256": "e00e6a86c598f9e24ced0180a70a5f2f2e45e133d93adf2b17ce8a06ce4b1b51",
+        "classification": "LGPL-2.1-or-later library; Debian changes separate",
+        "status": "CLASSIFIED_NOT_FULL_REDISTRIBUTION_REVIEW"
+      },
+      {
+        "package": "libtasn1-6",
+        "notice_sha256": "572ad60ad184d8f52c6dc66d83a61a68f137db560b3452ce00588c9ecf128a65",
+        "classification": "LGPL-2.1-or-later library; GPL-3-or-later tools/build/test separate",
+        "status": "CLASSIFIED_NOT_FULL_REDISTRIBUTION_REVIEW"
+      },
+      {
+        "package": "libxslt1.1",
+        "notice_sha256": "4b82c8dd6e55001a5921bea1d6db20be5c51e5976d892e870324026c23f37b6f",
+        "classification": "MIT-style libxslt and separate libexslt terms",
+        "status": "CLASSIFIED_NOT_FULL_REDISTRIBUTION_REVIEW"
+      },
+      {
+        "package": "locales",
+        "notice_sha256": "40c7e1f2118531f038ca22999bd976901254e1bc5cd1b0f0211bdd064c599987",
+        "classification": "glibc mixed LGPL-2.1-or-later/library and utility GPL/other terms",
+        "status": "CLASSIFIED_NOT_FULL_REDISTRIBUTION_REVIEW"
+      }
+    ],
+    "edb": {
+      "archive_sha256": "94467cc84fef454fd38706fe22596065bf3deab6e45e3514e8aeae5111db6523",
+      "notice_archive_blob": "88799627fb881aea362c36fb8d54e6d761f83748",
+      "server_notice_sha256": "a9e738e2ed17a6aaf889f6bade7b636a034c0a939c55d45a27def3b9baaee7be",
+      "third_party_notice_sha256": "0a064add9d0ef9a58cac9c3322155b71c71071264e8f896cae83abbf5bfa1de0",
+      "sections": [
+        "gettext, zstd",
+        "gettext, libiconv",
+        "openssl",
+        "curl",
+        "liblz4",
+        "libpq",
+        "wxwidget",
+        "libxml2, libxslt",
+        "zlib"
+      ],
+      "selected_dlls": "libpq/libssl/libcrypto/libintl/libiconv only",
+      "obligations": "PostgreSQL copyright/terms; OpenSSL Apache license/NOTICE where applicable; libiconv/gettext LGPL terms including applicable source and replaceability; no blanket BSD classification for all gettext components; exact component-to-DLL license/source mapping and vendor-specific terms remain HOLD"
+    },
+    "scope": "No redistribution approval; retain all exact notices and corresponding-source/relink requirements where applicable. Local isolated DEV not distribution clearance."
+  },
+  "windows": {
+    "status": "HOLD_RUNTIME",
+    "prior_13_delay_symbols": "retained; no B rerun",
+    "limit": "No undocumented export invocation, system DLL substitution, or disabled security controls"
+  },
+  "operations": {
+    "install": false,
+    "build": false,
+    "runtime": false
+  },
+  "gates": {
+    "A3": "HOLD",
+    "A4": "HOLD",
+    "A5": "HOLD",
+    "A6": "HOLD",
+    "A7": "HOLD_NOT_APPROVED",
+    "C": "0/10 NOT_RUN",
+    "D": "0/3 NOT_RUN"
+  }
+}

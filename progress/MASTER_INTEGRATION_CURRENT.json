@@ -28184,5 +28184,123 @@
     "limitations": "Archive evidence re-read, not physical install/build. Full master not re-audited. No independent acceptance. 2 bounded technical subdeliveries; no final full closure inferred.",
     "next": "Resolve residual advisory/license terms and immutable offline build scope, then physical Expat staging/native build; PostgreSQL Windows trace and Gosu review, signed overlay on exact base only after technical gates. Keep B historical; C/D NOT_RUN.",
     "rollback": "Scoped normal revert of added source, projected lock and central append; preserve original locks, product, review branches, main/CI/PROD."
+  },
+  "h01_cl05_cl06_graph_and_projected_scope_closure_20261206": {
+    "date": "2026-12-06",
+    "classification": "EXACT_GRAPH_RISK_AND_PROJECTED_OVERLAY_REVIEW_WITH_REAL_BASE_PREFLIGHT_SOURCE_NOT_BUILD_APPROVAL",
+    "parent": "10582d99f9625c8f99d286f7daa2477714fc77ef",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "authority": "Rev45 B/Rev59; review and read-only isolated helper verification, no new execution or approval",
+    "architecture": {
+      "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+      "sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+      "actual_local_archive": "f206374dd2cf463a4cea87aea9158f1647362a31",
+      "reread_sections": [
+        "1300-1316",
+        "20545-20560",
+        "21201-21237",
+        "32502-32522",
+        "51866-51887",
+        "52965-52985"
+      ],
+      "effect": "none; C11/CG04, T1 and tenant boundaries unchanged"
+    },
+    "CL05": {
+      "T02": {
+        "status": "HOLD",
+        "actual_graph_evidence": {
+          "commit": "fdf4cd0fb6d18d74c438d292002804ab1515f721",
+          "zip_blob": "5c54dae66afa3d0c7b8c353a63d3873f223769ec",
+          "graph_sha256": "07ce4c7f534bacd48955974e5d11776ee6e7fba05c21e325da6d1e3a7dc74ef3",
+          "libz_sys": {
+            "version": "1.1.29",
+            "features": [
+              "libc"
+            ],
+            "incoming": [
+              "curl-sys@0.4.91+curl-8.22.0",
+              "libgit2-sys@0.18.8+1.9.7",
+              "libssh2-sys@0.3.3"
+            ],
+            "successor": "1.1.33",
+            "existing_patch_blob": "d736270e4b1fb330b73355ddec14240cfbbf8aa3",
+            "successor_lock_sha256": "edf11d0efb826f25e4a583d4e2e9b1562ec52d21f50936167addb61bfd64331d",
+            "status": "successor bytes/resolver not verified"
+          },
+          "sqlite": {
+            "version": "0.38.2",
+            "features": [
+              "bundled",
+              "bundled_bindings"
+            ],
+            "parent": "rusqlite 0.40.2; cargo 0.100.0",
+            "candidate": "rusqlite 0.41.0 / libsqlite3-sys 0.39.0",
+            "existing_parent_patch_blob": "a6559c941b50ac1e3478162a185ab2ba64f9965e",
+            "status": "HOLD parent source override and successor native evidence"
+          },
+          "heapless": {
+            "version": "0.8.0",
+            "sole_incoming": "faster-hex 0.10.1 cfg(not(feature = alloc))",
+            "parent_features": [
+              "alloc",
+              "std"
+            ],
+            "status": "conditional graph edge not proof of active host compile; target-filtered build graph needed"
+          },
+          "openssl": {
+            "openssl_sys": "0.9.117 selected",
+            "openssl_src": "not in resolved graph",
+            "status": "actual host linking evidence needed; do not infer full absence"
+          }
+        }
+      },
+      "T03": {
+        "status": "HOLD",
+        "reason": "512 notice paths and 410 crate prior metadata preserved; 23 missing filename notices, new packages and native linked artifact terms not cleared"
+      },
+      "T05": {
+        "status": "HOLD",
+        "source": {
+          "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/review/verify_mxe_overlay.py",
+          "blob": "83148a0a78266e5f5330b62c2f8145e242a239a8",
+          "sha256": "7e00e8a879e90ceef30cdef651340732795f685518992c1afa45dde1db19a2b2"
+        },
+        "lock": {
+          "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/review/CL05-mxe-overlay-preflight-lock.json",
+          "blob": "2e08fe365ce71168c176f813a208b0bbc4c6358f"
+        },
+        "checks": "11/11 actual Python fixture checks (solver, removal, unexpected install, architecture, old version, duplicate, projection, initial substitution, manifest traversal, duplicate manifest, inventory); original real WSL log 39/39 old/new/arch exact comparison via equivalent JS regex; exact base native APT NOT_RUN. New tool uses pinned base status and 39 exact files; simulation only, no install/build."
+      }
+    },
+    "CL06": {
+      "T01": "HOLD; 5/5 native dpkg projected threshold comparison; 200 OPEN/2 UNKNOWN source advisory rows remain; source coverage not runtime",
+      "T02": "HOLD runtime; old physical 13 delay rows retained",
+      "T03": "HOLD; GO-2026-6686 source version threshold PASS; 59 exact named ELF advisory scan rows no text matches, inlining/dynamic not covered",
+      "T04": "HOLD; 17/17 manual notice classification, 152 direct + 3 aliases; exact EDB server/third party notice text read, selected DLL source/licensing and full obligations open",
+      "T05": "HOLD_NOT_APPROVED; existing projected lock preserved, no actual installed image",
+      "scope_record": {
+        "path": "candidates/H01-REV71-CL06-OFFLINE-REVIEW-20261204/CL06-projected-security-license-delta.json",
+        "blob": "55705b0b79d836b0166d34f57e0b63d1ffa4ae0d"
+      }
+    },
+    "metrics": {
+      "technical_task_full_closures_this_round": 0,
+      "source": "581/594",
+      "plan": "55/170",
+      "core": "12/16",
+      "ui": "21/40",
+      "cl06": "4/10",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "weighted": "HESAPLANAMADI",
+      "product_delta": 0,
+      "acceptance_delta": 0,
+      "ordinal_delta": 0
+    },
+    "limits": "Docker, Cargo, PostgreSQL and exact Windows workstation unavailable locally; Go 1.23.2 present but no govulncheck; no new physical or product tests. Source and recorded evidence only. Do not treat subset PASS as full task closure.",
+    "next": "CL05: existing exact Rust libz successor and reviewed sqlite parent resolution, exact license notices and actual base preflight; no repeated 410 acquisition. CL06: use original 155 inventory and exact existing notice archive; remaining applicability (notably PAM unknown and libacl), scoped Windows trace and supported Gosu risk/non-root proof; then actual overlay and runtime only when technical gates pass. No repeat B or CL02.",
+    "rollback": "Normal scoped revert of 3 new review paths and central append; historical locks and product unchanged."
   }
 }
