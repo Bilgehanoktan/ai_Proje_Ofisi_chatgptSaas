@@ -29639,5 +29639,104 @@
     },
     "limits": "No installation, new build, signed regression, raw wheel verification, product/manifest mutation, CI/main/PROD, actual grants/COMMIT or independent acceptance.",
     "rollback": "Normal scoped revert of this governance-only append; preserve all existing history and source refs."
+  },
+  "h01_cl02_physical_evidence_runtime_candidate_20261206": {
+    "date": "2026-12-06",
+    "classification": "PHYSICAL_ARTIFACT_INTEGRITY_PASS_SCOPED_RUNTIME_CANDIDATE_NOT_APPROVED_SIGNED_ENVIRONMENT",
+    "parent": "1676c595fed480769d13350b998e83597ad1ab50",
+    "canonical": "d959e3443206f405cd8b2254b5b9a9afb2c24362",
+    "candidate": "4c5d6fa15a8a64974468a3cef0d18b5a2bbb7fc9",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "codex": {
+      "head": "db9bdb5f855a829a6cb73ba4bb2d953987466917",
+      "report_blob": "fcac5b4c518108e7cce6ea193fc634df4124704f"
+    },
+    "review_candidate": {
+      "path": "docs/master-integration/CL02_SIGNED_RUNTIME_REVIEW_CANDIDATE_20261206.json",
+      "blob": "ed0705563604403dd35335b89fe76ad4454e149e",
+      "scope": "Actual artifact integrity and pinned three-wheel subtree, no approval"
+    },
+    "physical": {
+      "zip_sha256": "5703e9b6da47f7142e925f5fa83675af136d89fc4155b4a81bf918896734d9ac",
+      "zip_bytes": 10127933,
+      "observed_lock_sha256": "6fa3ee6a2d1460bc15c996f030ac9c8472c447453b0597d821fff71ce37e5eaa",
+      "native_manifest_sha256": "2e83562b33e83d46f97085d23b12eced257d11adae14f60435c9e75b130e9186"
+    },
+    "verification": {
+      "archive_crc": "48/48 PASS",
+      "outer_sha256": "47/47 PASS",
+      "native_manifest": "20/20 PASS",
+      "wheel_record": "160/160 across three physical wheels",
+      "duplicate_crypto_wheel": "byte-identical",
+      "upstream": "raw final OpenSSL log Result: PASS; Files=371 Tests=4143; first failure preserved",
+      "wheel_build": "raw runner exit 0; Ed25519=PASS in raw local log; no central runtime execution",
+      "perl": "build recovery log PERL 1954/1954 PASS; TEXT TEMPLATE 42 PASS; host loader raw value=42, two expected DLL pin rows; missing independent Sandbox module-path/exits trace remains",
+      "roster": "88/88 method IDs and line numbers AST compared with exact historical archive 4aad8af7 and expected SHA256 for all 6 files; 12/12 target manifest pins current; 71 original methods not recovered; no invented original selection",
+      "security": "Public OpenSSL release index confirms 4.0.4 release 2026-12-01; not full SCA. Prior technical rows retained. New wheel license inventory shows CFFI root LICENSE only and crypto root/APACHE/BSD only; linked component notices require disposition, do not assume licensing cleared."
+    },
+    "runtime_wheels": [
+      {
+        "name": "cryptography",
+        "version": "50.0.2",
+        "filename": "cryptography-50.0.2-cp313-abi3-win_amd64.whl",
+        "sha256": "4c2136373de10dfa707535fa694b107f12fa6f477bc37cc8df2fe15894ab5d97",
+        "bytes": 3738738,
+        "record": 118,
+        "requires": [
+          "cffi>=2.0.0 on CPython"
+        ],
+        "native_pe": "AMD64",
+        "license_metadata": "Apache-2.0 OR BSD-3-Clause",
+        "evidence": "CL02 ZIP physical bytes"
+      },
+      {
+        "name": "cffi",
+        "version": "2.1.0",
+        "filename": "cffi-2.1.0-cp313-cp313-win_amd64.whl",
+        "sha256": "e102b029690e850ebba3e75d5df278c50f4bd0414ab010ea1db7d42dba203409",
+        "bytes": 184436,
+        "record": 30,
+        "requires": [
+          "pycparser on CPython"
+        ],
+        "native_pe": "AMD64",
+        "license_metadata": "MIT-0; vendored libffi separate",
+        "evidence": "CL02 ZIP physical bytes; publisher same-name alternative prohibited"
+      },
+      {
+        "name": "pycparser",
+        "version": "3.0",
+        "filename": "pycparser-3.0-py3-none-any.whl",
+        "sha256": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992",
+        "bytes": 48172,
+        "record": 12,
+        "requires": [],
+        "license_metadata": "BSD-3-Clause",
+        "evidence": "Existing review-inputs.zip SHA256 4e07c344349c0014bce14a4e550632d051d3525ab0eab91c3574b7d01df01a45; actual bytes equal final candidate-lock pin"
+      }
+    ],
+    "gates": {
+      "CL02": "HOLD technical security/license/full runtime and signed lock",
+      "CL03_CL04": "0/159 NOT_RUN; A10/B2 transfer HOLD",
+      "roster": "88/159 verified source-only; 71 original methods not recovered",
+      "CL05_CL06": "independent existing lanes remain active"
+    },
+    "metrics": {
+      "source": "581/594 unchanged",
+      "plan": "55/170 unchanged",
+      "core": "12/16",
+      "ui": "21/40",
+      "cl06": "4/10",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7",
+      "weighted": "HESAPLANAMADI",
+      "product_source_delta": 0,
+      "acceptance_delta": 0,
+      "ordinal_delta": 0
+    },
+    "next": "Complete existing technical runtime review and original affected suite selection. No re-download or build of verified wheels. Preserve exact evidence, independent acceptance and all real authority gates. Independent INT-E06 continues only with separate current ownership review.",
+    "limits": "Uploaded ZIP verified in chat container; binary ZIP not transferred to GitHub, no Windows executable imported/executed, no fresh product tests, full archive/build/CI/main/PROD unchanged.",
+    "rollback": "No product or existing lock mutation; ordinary scoped revert of review candidate and central append."
   }
 }

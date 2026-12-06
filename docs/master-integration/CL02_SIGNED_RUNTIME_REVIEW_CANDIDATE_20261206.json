@@ -1,0 +1,96 @@
+{
+  "classification": "CL02_RUNTIME_ARTIFACT_REVIEW_CANDIDATE_HOLD_NOT_EXECUTION_LOCK",
+  "date": "2026-12-06",
+  "technical_signed_environment_approval": "HOLD",
+  "signed_tests_authorized": false,
+  "installation_authorized": false,
+  "release_authorized": false,
+  "refs": {
+    "canonical": "d959e3443206f405cd8b2254b5b9a9afb2c24362",
+    "candidate": "4c5d6fa15a8a64974468a3cef0d18b5a2bbb7fc9",
+    "governance": "1676c595fed480769d13350b998e83597ad1ab50",
+    "codex": "db9bdb5f855a829a6cb73ba4bb2d953987466917"
+  },
+  "input": {
+    "zip_sha256": "5703e9b6da47f7142e925f5fa83675af136d89fc4155b4a81bf918896734d9ac",
+    "zip_bytes": 10127933,
+    "observed_lock_sha256": "6fa3ee6a2d1460bc15c996f030ac9c8472c447453b0597d821fff71ce37e5eaa",
+    "native_manifest_sha256": "2e83562b33e83d46f97085d23b12eced257d11adae14f60435c9e75b130e9186"
+  },
+  "runtime": {
+    "target": "CPython 3.13.17 Windows AMD64, normal non-free-threaded ABI",
+    "python_nupkg_sha256": "dce409744b088f94c6e37ba41f8100c384c27e029e843237364c602d30d475e5",
+    "python_exe_sha256": "7c2fc2b303a4ee3cc14cc17b47bc6e8bca98c78792edd123b846a560da44b203",
+    "python_status": "RECORDED_PIN_ONLY; physical runtime package, complete loaded DLL/stdlib and environment readback not received",
+    "wheel_inventory": [
+      {
+        "name": "cryptography",
+        "version": "50.0.2",
+        "filename": "cryptography-50.0.2-cp313-abi3-win_amd64.whl",
+        "sha256": "4c2136373de10dfa707535fa694b107f12fa6f477bc37cc8df2fe15894ab5d97",
+        "bytes": 3738738,
+        "record": 118,
+        "requires": [
+          "cffi>=2.0.0 on CPython"
+        ],
+        "native_pe": "AMD64",
+        "license_metadata": "Apache-2.0 OR BSD-3-Clause",
+        "evidence": "CL02 ZIP physical bytes"
+      },
+      {
+        "name": "cffi",
+        "version": "2.1.0",
+        "filename": "cffi-2.1.0-cp313-cp313-win_amd64.whl",
+        "sha256": "e102b029690e850ebba3e75d5df278c50f4bd0414ab010ea1db7d42dba203409",
+        "bytes": 184436,
+        "record": 30,
+        "requires": [
+          "pycparser on CPython"
+        ],
+        "native_pe": "AMD64",
+        "license_metadata": "MIT-0; vendored libffi separate",
+        "evidence": "CL02 ZIP physical bytes; publisher same-name alternative prohibited"
+      },
+      {
+        "name": "pycparser",
+        "version": "3.0",
+        "filename": "pycparser-3.0-py3-none-any.whl",
+        "sha256": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992",
+        "bytes": 48172,
+        "record": 12,
+        "requires": [],
+        "license_metadata": "BSD-3-Clause",
+        "evidence": "Existing review-inputs.zip SHA256 4e07c344349c0014bce14a4e550632d051d3525ab0eab91c3574b7d01df01a45; actual bytes equal final candidate-lock pin"
+      }
+    ],
+    "scope": "Three-wheel cryptography dependency subtree only; not complete product/test environment; no API20, PostgreSQL, provider or broader C50 lock approval",
+    "legacy": "Default Blowfish unsupported (exit 1); explicit OPENSSL_MODULES diagnostic PASS; preserve default, do not enable legacy globally",
+    "build_only_excluded": [
+      "Maturin",
+      "setuptools",
+      "Perl",
+      "NASM",
+      "MSVC",
+      "Rust/Cargo"
+    ]
+  },
+  "verification": {
+    "archive_crc": "48/48 PASS",
+    "outer_sha256": "47/47 PASS",
+    "native_manifest": "20/20 PASS",
+    "wheel_record": "160/160 across three physical wheels",
+    "duplicate_crypto_wheel": "byte-identical",
+    "upstream": "raw final OpenSSL log Result: PASS; Files=371 Tests=4143; first failure preserved",
+    "wheel_build": "raw runner exit 0; Ed25519=PASS in raw local log; no central runtime execution",
+    "perl": "build recovery log PERL 1954/1954 PASS; TEXT TEMPLATE 42 PASS; host loader raw value=42, two expected DLL pin rows; missing independent Sandbox module-path/exits trace remains",
+    "roster": "88/88 method IDs and line numbers AST compared with exact historical archive 4aad8af7 and expected SHA256 for all 6 files; 12/12 target manifest pins current; 71 original methods not recovered; no invented original selection",
+    "security": "Public OpenSSL release index confirms 4.0.4 release 2026-12-01; not full SCA. Prior technical rows retained. New wheel license inventory shows CFFI root LICENSE only and crypto root/APACHE/BSD only; linked component notices require disposition, do not assume licensing cleared."
+  },
+  "hold": [
+    "Physical exact Python runtime and complete signed-test environment closure, including required test dependencies and loaded runtime provenance",
+    "Residual native component/advisory/license review including compiled libffi and linked OpenSSL/Rust notices; existing review inputs/records to be reused",
+    "Original independent Sandbox Text::Template trace or technically justified existing gate disposition; no invented evidence",
+    "Recover original 6 additional module/71 method roster or explicit reviewed successor selection preserving all affected original required suites; not a count-fitting exercise"
+  ],
+  "rollback": "No product or existing lock mutation; ordinary scoped revert of review candidate and central append."
+}
