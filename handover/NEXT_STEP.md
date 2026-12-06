@@ -155,3 +155,7 @@ Existing D0 command binder, WorkItem/T1 draft and roster now reuse the same synt
 
 ## INT-E07 — next after scoped historical Office source transfer (2026-12-06)
 Preserve existing 6/6 local fixture/static evidence; no routine rerun. Actual authorized Office event/agent identity and real Chromium only after relevant locks and acceptance gates. Prioritize CL02 signed environment, CL05 native security/license and CL06 immutable PostgreSQL image/authorized WorkItem chain; independent existing CEO/Runtime links proceed only with exact current owner pins. See CURRENT and INT-E07 catalog evidence. No new grant/COMMIT/main/CI/PROD.
+
+
+## INT-E06 — next after D0 request draft source integration (2026-12-06)
+Preserve 7/7 local helper tests. Do not treat the D0 local draft as a real authorized POST or receipt. Complete CL02 signed runtime review and original roster; CL05 native security/license and CL06 immutable PG image. Continue existing Orchestrator/Runtime/Memory seams with exact ownership; physical full UI and authorized same-ID request readback after their own gates. No repeated builds, main, CI, PROD or actual grants/COMMIT.
