@@ -1,0 +1,31 @@
+{
+  "status": "HOLD_NO_APPROVED_BUILD_PEAK",
+  "governance": "d7e3d0b1d040f2d039b11be01e3df31bee8ed560",
+  "evidence_parent": "3d3e05396ed2f23b17f1c60df309e69210aff3a4",
+  "engine_storage": {
+    "driver": "overlayfs",
+    "docker_root": "/var/lib/docker",
+    "verified_backing_volume": "C",
+    "backing_vhdx_bytes": 50988056576,
+    "host_backing_free_bytes": 10898079744,
+    "other_volume_E_free_bytes": 20534067200
+  },
+  "already_present_input_footprints": {
+    "debian_overlay_file_count": 39,
+    "debian_overlay_logical_bytes": 24076744,
+    "cargo_vendor_file_count": 24234,
+    "cargo_vendor_logical_bytes": 316469299,
+    "cargo_source_file_count": 14,
+    "cargo_source_logical_bytes": 226203,
+    "compressed_unique_oci_objects_bytes": 1863323806
+  },
+  "interpretation": "Docker incremental temporary and output use is constrained by the C host backing volume. E is a separate host volume; its free bytes do not add to Docker C headroom. The input file totals already present are logical sizes, not additional build allocations or a peak.",
+  "closure_evidence_needed": "Existing approved upper bounds for exact MXE scratch, Cargo/LLVM outputs and packaging, attributed per backing volume; or a permitted later capacity measurement after technical review.",
+  "checks_not_performed": [
+    "package install",
+    "container creation for CL-05",
+    "native build",
+    "volume migration",
+    "cache prune"
+  ]
+}
