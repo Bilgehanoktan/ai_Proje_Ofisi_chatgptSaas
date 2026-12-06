@@ -28302,5 +28302,235 @@
     "limits": "Docker, Cargo, PostgreSQL and exact Windows workstation unavailable locally; Go 1.23.2 present but no govulncheck; no new physical or product tests. Source and recorded evidence only. Do not treat subset PASS as full task closure.",
     "next": "CL05: existing exact Rust libz successor and reviewed sqlite parent resolution, exact license notices and actual base preflight; no repeated 410 acquisition. CL06: use original 155 inventory and exact existing notice archive; remaining applicability (notably PAM unknown and libacl), scoped Windows trace and supported Gosu risk/non-root proof; then actual overlay and runtime only when technical gates pass. No repeat B or CL02.",
     "rollback": "Normal scoped revert of 3 new review paths and central append; historical locks and product unchanged."
+  },
+  "h01_cl05_cl06_windows_physical_handover_and_sqlite_override_20261206": {
+    "date": "2026-12-06",
+    "classification": "WINDOWS_HANDOVER_VERIFIED_AND_SQLITE_PARENT_OVERRIDE_STAGED_SOURCE_NOT_BUILD_APPROVAL",
+    "parent": "cd0ea78778df42e8308f7fcc7ecd3dfbd4b9b40e",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "authority": "WORKING_STANDARD Rev45 B, Rev59; same existing source review and isolated DEV scope; no new acquisition or execution grant",
+    "architecture": {
+      "master_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+      "archive_ref": "f206374dd2cf463a4cea87aea9158f1647362a31",
+      "sections": [
+        "1300-1316",
+        "20545-20560",
+        "21201-21237",
+        "32502-32522",
+        "51866-51887",
+        "52965-52985"
+      ],
+      "effect": "no architecture/API/DB/event/authority changes"
+    },
+    "evidence": {
+      "CL05": {
+        "branch": "review/cl05-cargo-c-0.10.26-lock-20261205",
+        "commit": "ec1e3d1b85f6e5a718e8b94455cc4762662bfc05",
+        "zip_blob": "1afd560c73002e1b22da842191c33d9876dfcf6b",
+        "zip_sha256": "2ac52d954aec7cf6c5b8dab3fc906d06c031e4157d189b6571bde6449c4720f6",
+        "crc": "56/56",
+        "manifest": "55/55"
+      },
+      "CL06": {
+        "branch": "review/cl06-windows-physical-closure-20261205",
+        "commit": "7d2052c499978257183a49d41b434fc19736caea",
+        "zip_blob": "23cd12947c6da7fd59df61566d6fedb4c8e42ec4",
+        "zip_sha256": "77c48401cc9355fe163d8e4433d632117e1a1c285d5118ceea82904da0132e84",
+        "crc": "25/25",
+        "manifest": "24/24"
+      }
+    },
+    "windows_tasks": {
+      "WIN-01": "HOLD; successor libz lock resolver FAIL exit 101, missing physical vendor input; no version incompatibility proved",
+      "WIN-02": "PASS evidence extraction only; final obligations HOLD",
+      "WIN-03": "PASS exact base read-only solver only",
+      "WIN-04": "PASS exact physical source staging/replay only",
+      "WIN-05": "HOLD physical 13 rows, runtime unresolved",
+      "WIN-06": "HOLD exact build info and scanner identity, supported runtime/nonroot proof unresolved",
+      "WIN-07": "PASS exact base preflight and notice extraction only"
+    },
+    "CL05": {
+      "T01": "PASS_PIN_SELECTION_ONLY retained; actual install NOT_RUN",
+      "T02": {
+        "status": "HOLD",
+        "original_graphs": [
+          {
+            "platform": "x86_64-unknown-linux-gnu",
+            "nodes": 359,
+            "edges": 1116
+          },
+          {
+            "platform": "x86_64-pc-windows-gnu",
+            "nodes": 361,
+            "edges": 1104
+          }
+        ],
+        "root_manifest_patch": {
+          "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/review/stage_cargo_sqlite_override.py",
+          "blob": "ea6b5f5db2d20c8e37b0a5ad07f6330156c73a75",
+          "sha256": "776fc135a99803edb67cdfbd0b3831063e04896e19057569da5fa67dc35f7d15",
+          "tests": {
+            "status": "10/10 PASS synthetic Python fixtures",
+            "scope": [
+              "parent normalized manifest and exact version",
+              "root path override",
+              "feature mismatch",
+              "wrong parent version",
+              "existing root patch",
+              "staging valid synthetic archives",
+              "existing output",
+              "archive pin mismatch",
+              "tar traversal",
+              "multiple roots"
+            ],
+            "physical_archives": "NOT_RUN"
+          },
+          "method": "separate exact registry source copy, patch normalized Cargo.toml only to =0.41.0 retaining bundled/fallible_uint, root [patch.crates-io] cargo sibling path; no original archive or cache edits; candidate lock and source IDs must be resolved and reviewed before use"
+        },
+        "missing_successors": [
+          {
+            "name": "libz-sys",
+            "version": "1.1.33",
+            "sha256": "fee3f59f4321dab0c78d828942e7aa09d0bd8ad6e78a501977e6bf3d02938045",
+            "index_blob": "76052f72ec29db692edec00ba42551e60f480cc2"
+          },
+          {
+            "name": "rusqlite",
+            "version": "0.41.0",
+            "sha256": "9c026b4444579e8d754556c6c75d040d69c4a44283cdb648ab8a8d5965c2cfa8",
+            "index_blob": "8d48243aa0472f8aace1017a2a6cf55e7e73435c"
+          },
+          {
+            "name": "libsqlite3-sys",
+            "version": "0.39.0",
+            "sha256": "b0e7f1cd558a82cc3af091ed13f0f03846f89851c60a10713ce5cfd484195494",
+            "index_blob": "3380e8880ceb7c05ea84a0e6994e1ff716c5f23e"
+          }
+        ],
+        "optional": "sqlcipher-src, bindgen ^0.73, prettyplease ^0.3, syn ^3 only if selected/required by offline resolver; do not assume acquisition needed",
+        "acquisition": "HOLD until narrow permission consistent with existing no-new-download boundary; do not repeat 410 crate acquisition",
+        "heapless": {
+          "source": "nervosnetwork/faster-hex",
+          "commit": "c817979830ea5be2eafe0b0c99cb83b017ae2b8f",
+          "manifest_blob": "20a7055e16dbd14bbf9ea34fc9ecc5c0f9535e0b",
+          "encode_blob": "0c58a307324567160d7a290e536c32a20a5fc55f",
+          "rustsec_snapshot": "8dd68b7c17215d78c6e099d5b13e1443128276df",
+          "status": "cfg edge retained in both target graphs despite alloc/std features. Source calls gated not alloc, but actual compile units and link map needed. No major upgrade assumed."
+        }
+      },
+      "T03": {
+        "status": "HOLD release/remaining exact obligations",
+        "missing_notice_filename": 23,
+        "evidence": "23/23 collected, compared with both graphs; 5 selected, 18 absent in both (not blanket excluded from other scopes)",
+        "selected": [
+          {
+            "p": "bitmaps@2.1.0",
+            "license": "MPL-2.0+",
+            "notice": "LICENCE.md; file-level covered source/notice on distribution"
+          },
+          {
+            "p": "im-rc@15.1.0",
+            "license": "MPL-2.0+",
+            "notice": "LICENCE.md; file-level covered source/notice on distribution"
+          },
+          {
+            "p": "sized-chunks@0.6.5",
+            "license": "MPL-2.0+",
+            "notice": "LICENCE.md; file-level covered source/notice on distribution"
+          },
+          {
+            "p": "defmt@0.3.100",
+            "license": "MIT OR Apache-2.0",
+            "notice": "exact upstream MIT notice available; retain notice if MIT option used"
+          },
+          {
+            "p": "defmt-parser@1.0.0",
+            "license": "MIT OR Apache-2.0",
+            "notice": "exact upstream MIT notice available; retain notice if MIT option used"
+          }
+        ],
+        "not_selected": "block2/dispatch2/objc2 family, r-efi, rsqlite-vfs, valuable; Apple-derived SDK policy uncertain, no redistribution clearance",
+        "new_deb_terms": {
+          "python3-cffi-backend": "Expat",
+          "python3-zstandard": "BSD-3-Clause, CC0-1.0, Expat, GPL-2.0-only OR BSD-3-Clause; file-level scopes retained",
+          "zstd": "BSD-3-clause OR GPL-2; zlib, Expat and file-specific terms"
+        },
+        "limit": "No entire 512/410 or final native output licensing clearance; successor source notices and final link SBOM remain"
+      },
+      "T04": {
+        "status": "PASS_PHYSICAL_SOURCE_STAGING_REPLAY_ONLY",
+        "patches": 6,
+        "hunks": 17,
+        "postimages": 5,
+        "rev68_files": "188/188",
+        "native_build": "NOT_RUN"
+      },
+      "T05": {
+        "status": "HOLD final immutable build",
+        "physical_preflight": "PASS 39 exact changes; 36 upgrades, 3 adds, 0 removals",
+        "before_rows": 512,
+        "projected_rows": 515,
+        "before_sha256": "df0a2d745560e1cd14e9d1d6907d94a095110022744f3d5ea21e92567e9a6e58",
+        "projected_sha256": "5a60924593c77efad463b89134757cab0f9d7789d08aa54b9e829fa64d44ec9b",
+        "apt_config": "read-only root + isolated tmpfs and no remote list/sources; first two attempts failed then exact plan pass",
+        "installed": false,
+        "reason": "remaining Rust and host security/license gates; no actual image/output digest"
+      }
+    },
+    "CL06": {
+      "T01": "HOLD residual applicability; exact real base 7 upgrade simulation PASS, no install; prior 5 below-fix comparisons retained",
+      "T02": {
+        "status": "HOLD",
+        "os": "Windows 26H2 26300.9818",
+        "api_set_no_mapping": 10,
+        "system32_target_missing": 3,
+        "limit": "All transitive OS delay imports; no normal-load failure inferred; need supported narrow client trace with paths and loader results. No undocumented export calls or DLL substitution."
+      },
+      "T03": {
+        "status": "HOLD",
+        "gosu": "1.20",
+        "go": "1.24.6",
+        "binary_sha256": "b1892636c281590f34bc63c1118f058cd9de66c4ea463772e3909672d8b302ac",
+        "prior_scan": "64 module, 3 package, 0 symbol finding rows; 59 distinct IDs; not clean scan",
+        "scanner_sha256": "771585e593dd13852831f44736aa0d5cca3b2ece417d7d930448f70990f39f46",
+        "snapshot_sha256": "2852263518bdd713669e9933f20b63e6574d361ef7849c77df4038d806bdbe80",
+        "static_entrypoint": "Gosu root branch only; explicit 999:999 candidate bypasses root branch by normal upstream design, not approval. Fresh writable PGDATA/socket permissions and actual uid/gid/init proof required. No entrypoint replacement.",
+        "new_run": "NOT_RUN"
+      },
+      "T04": {
+        "status": "HOLD final obligations",
+        "new_scope": "five DLL component mappings; libpq PostgreSQL notice, libssl/libcrypto OpenSSL 3.5.10 Apache-2.0 upstream, libiconv/libintl GNU notices; exact supplier conditions and corresponding source/replaceability on distribution unresolved; psycopg LGPL-3.0-only and tzdata Apache-2.0 plus actual license files verified; all seven overlay and wheel notice hashes match"
+      },
+      "T05": {
+        "status": "HOLD_NOT_APPROVED",
+        "physical_preflight": "PASS exact base 155 -> 155, 7 changes, zero add/remove",
+        "before_sha256": "d1a7ac6bb4df8d6131c936381bd1a0512fa5c5a7c6baabe994a1c2f2a2d69088",
+        "projected_sha256": "81ebc11d2f4d793515f9e8be23cdb2a651aee5886093118572ade71602982015",
+        "installed": false,
+        "lock": "59d7ac5e511454590d76a285b85f349f5b93bba7 unchanged",
+        "B": "13/13 historical retained",
+        "C": "0/10 NOT_RUN",
+        "D": "0/3 NOT_RUN"
+      }
+    },
+    "metrics": {
+      "windows_physical_tasks": "4/7 PASS, 3 HOLD; not product acceptance",
+      "source": "581/594",
+      "plan": "55/170",
+      "core": "12/16",
+      "ui": "21/40",
+      "cl06": "4/10",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "weighted": "HESAPLANAMADI",
+      "canonical_product_delta": 0,
+      "acceptance_delta": 0,
+      "ordinal_delta": 0
+    },
+    "limits": "No Cargo/Docker/PostgreSQL in current container; local Python synthetic checks only, no physical archives replay here. No new package acquisition, no actual build/installation/runtime, no independent review. Codex Memory WORKSPACE_OUT_OF_SCOPE reported, guard unchanged.",
+    "next": "Narrow H01 acquisition disposition for three exact Rust archives only; offline vendor/lock/parent path resolution with pinned dependencies, no build until technical gates. Independently finish CL06 residual advisory, scoped Windows loader and non-root bootstrap prerequisites. Do not repeat WIN02/03/04/07 or B.",
+    "rollback": "Normal scoped revert of new review helper and central append; original locks and all product/physical review branches preserved."
   }
 }
