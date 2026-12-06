@@ -29003,5 +29003,175 @@
     "tests": "NOT_RUN governance-only",
     "next": "Select highest actionable existing INT-E connection with live ownership and gate check; parallel CL05 full physical tree report/review, CL06 residual security/license/nonroot/client prerequisites and CL02 preserved checkpoint as capacity permits. No new prototype or unapproved runtime.",
     "rollback": "Ordinary scoped revert of this governance-only commit; prior records, product and main preserved."
+  },
+  "h01_expanded_chatgpt_codex_integration_delivery_20261206": {
+    "date": "2026-12-06",
+    "classification": "H01_EXPANDED_WORK_DIVISION_GOVERNANCE_ONLY",
+    "parent": "e8bb0e6075e3dc31367d8102817286ed55352fb0",
+    "user_direction": "planı genişlet ve codex ve chatgpt görevini ayır",
+    "references": [
+      "docs/master-integration/WORKING_STANDARD.md §0.14",
+      "docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md §0C"
+    ],
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "main": "3e69d436af10abe5207f02df33309985c839ba16",
+    "effort": {
+      "product_engine_integration": 50,
+      "missing_product_functions": 25,
+      "security_mandatory_technical_blockers": 15,
+      "test_validation": 7,
+      "reporting_documentation": 3,
+      "unit": "percent of approximate work effort; not progress, acceptance or a mandatory control cap",
+      "mandatory_controls_override": true
+    },
+    "product_integration": [
+      {
+        "id": "INT-E01",
+        "priority": "P0",
+        "existing": "T02–T05 / CL03,06",
+        "chatgpt": "Mevcut iam_session, intent_authority, identity_fence, ORG üyelik ve Project/WorkType/plan sözleşmelerini uzlaştır; HUMAN/AGENT ayrımı, typed WORKITEM_REQUEST ve POST/GET/readback bağlantılarını tamamla.",
+        "codex": "Tahsisli path'te fiziksel API/DB uyarlaması ve hata giderme; izinli özgün signed yöntemler, revocation/expiry/negative IAM, authorized readback ve restart koşumu.",
+        "gate": "A10 signed transfer için CL02; gerçek issuer/Project/WorkType yayını ve T1 yetkisi ayrı. Aynı-ID, dört alan ve idempotency; gerçek COMMIT yoksa HOLD."
+      },
+      {
+        "id": "INT-E02",
+        "priority": "P0",
+        "existing": "T03–T05,T09 / CL06",
+        "chatgpt": "Mevcut A1 Project/WorkItem/WorkType eşdeğerleri, T1 write set, Event/Outbox/immutable anchor, RLS/least privilege, CAS/rollback/UNKNOWN sözleşmesini uzlaştır; yeni DDL gerekiyorsa owner incelemesi.",
+        "codex": "Onaylı izole PG imajı, nonroot profil, fiziksel şema/transaction ve client adaptasyonu; özgün RLS/concurrency/recovery, restart ve outbox testleri, izinli kapsamda.",
+        "gate": "Residual güvenlik/lisans ve exact lock; gerçek PG/COMMIT/grant ayrı yetki. Kalıcı scoped kayıt, altı rol atomik, tenant izolasyonu."
+      },
+      {
+        "id": "INT-E03",
+        "priority": "P0",
+        "existing": "T06–T07 / CL06",
+        "chatgpt": "Mevcut engine/research_command_review, PR54 DAG ve scheduler_review ile aynı WorkItem/plan digest/revision, ready-task, predecessor HOLD ve dedup bağlarını tamamla.",
+        "codex": "Tahsisli scheduler/runtime entegrasyon kodu, yerel hata giderme; mevcut sentetik 7 task/6 wave referansı ve özgün bağımlılık/cancel/retry testleri.",
+        "gate": "Kaynak/DEV hazırlığı paralel; gerçek dispatch T05 + ayrı AGENT admission/budget/lease/fence ve signed kapılara bağlı."
+      },
+      {
+        "id": "INT-E04",
+        "priority": "P0",
+        "existing": "T07–T08 / CL04,06",
+        "chatgpt": "AgentDefinition/Instance, assignment, admission/lease/fence ile Runtime → mevcut Model Gateway registry/router/profile/fallback/standard output ve cost/evidence sözleşmesini bağla; sample adapter B2 exact incele.",
+        "codex": "Tahsisli runtime/model adapter kodu, izinli yerel synthetic adapter, timeout/cancel/lease/revoke ve signed tüketici testleri; runtime hatalarını gider.",
+        "gate": "B2 için CL02/signed kapı. Gerçek provider/harcama/agent yetkisi ayrı. Aynı WorkItem/Task/AgentRun ve provenance."
+      },
+      {
+        "id": "INT-E05",
+        "priority": "P0",
+        "existing": "T08–T09 / CL06",
+        "chatgpt": "PR55 resolver, Skill/ToolGateway policy ve MEM05E Memory/Model bağlarını mevcut kaynakla uzlaştır; version/provenance/license, scope, retrieval permission, result persistence.",
+        "codex": "Tahsisli adapter/resolver/retrieval kodu; izinli sentetik girişlerle tenant leakage, denied tool, memory snapshot/recovery, kalıcı sonuç ve mevcut regresyonlar.",
+        "gate": "T07 gerçek yetkisi; gerçek dış etki/grant ayrı. Firecrawl/Paperclip zorunlu değil; yeni motor yok."
+      },
+      {
+        "id": "INT-E06",
+        "priority": "P0",
+        "existing": "T02–T05,T11 / CL06",
+        "chatgpt": "Mevcut Dashboard/ResearchRequestPanel, dört alan + Idempotency-Key, API contract, HOLD/UNKNOWN/conflict state, yetkili same-ID readback ve stale/revision UI bağlarını tamamla.",
+        "codex": "Tahsisli frontend/backend bağlantı kodu; onaylı local Next/FastAPI çalıştırma, build/typecheck, browser reload, duplicate submit ve negatif durum kanıtı.",
+        "gate": "Gerçek POST yetkisi ve protected COMMIT olmadan buton etkinleştirme/201 yok. C1 native lock ayrı. Sözleşme/salt okunur UI paralel."
+      },
+      {
+        "id": "INT-E07",
+        "priority": "P0",
+        "existing": "T11 / CL06",
+        "chatgpt": "Mevcut shared replay/event projection, agent-workstation assignment, gerçek task/agent state, offline freshness, CEO/Office/Studio tek veri kaynağı.",
+        "codex": "Tahsisli 2.5D UI/animation/projection kodu, local SSE/Chromium ve replay/reconnect/out-of-order kontrolleri; UI hatalarını gider.",
+        "gate": "Read model yetki değil; sentetik görünüm ayrı etiketlenir. Gerçek running yalnız gerçek admission/runtime kanıtıyla."
+      },
+      {
+        "id": "INT-E08",
+        "priority": "P0",
+        "existing": "T09–T10,T12 / CL06,07",
+        "chatgpt": "Mevcut QA completion/claim/evidence, result binding, fail→no release, karar kalıcılığı, H01/IV ayrı state ve audit/read model bağlantısını tamamla; teknik preflight.",
+        "codex": "Tahsisli QA/evidence adapter ve fixture kodu, izinli özgün testler; exact raw logs/results, negative tamper/deny kanıtları; bağımsız review paketi hazırla.",
+        "gate": "QA != IV; MI10 bağımsız Security/IV kararını ChatGPT/Codex vermez; H01 nihai karar. W8 C07/C08/C05 ayrı."
+      },
+      {
+        "id": "INT-E09",
+        "priority": "P1; MVP minimum P0",
+        "existing": "T07–T09 / CL06",
+        "chatgpt": "Mevcut company/project/task/agent/model limit, reservation, admission, actual cost/settlement/release, dedup ve CEO cost görünümü sözleşmesini bağla.",
+        "codex": "Tahsisli budget/runtime kodu; sentetik quota, concurrent reservation, insufficient budget, settlement/release/idempotency testleri.",
+        "gate": "Gerçek harcama yok; MVP minimum budget fail-closed P0, ticari genişleme P1."
+      },
+      {
+        "id": "INT-E10",
+        "priority": "P1; MVP minimum P0",
+        "existing": "T02–T05, §38 / CL06",
+        "chatgpt": "Mevcut tenant/company/environment, üyelik/role, Project/WorkType entitlement, scope ve SaaS/IAM ortak sözleşmeleri; ticari genişleme planı MVP sonrası.",
+        "codex": "Tahsisli tenant/ORG adapter ve izinli izole multi-tenant fixture, cross-tenant deny/read/write/RLS testleri; sonrasında mevcut SaaS ekranları.",
+        "gate": "MVP izolasyonu P0; gerçek müşteri, billing, provider ve PROD ayrı. Yeni normatif şema/onay varsayılmaz."
+      }
+    ],
+    "closure": [
+      {
+        "id": "CL-01",
+        "chatgpt": "Önceki exact PASS kapsamı ve pinleri yeniden kullan; residual provenance/lock farklarını incele.",
+        "codex": "Mevcut MSVC/CFFI/Perl/NASM/maturin kanıtlarını koru; yalnız değişen/eksik özgün fiziksel kontrolü koş.",
+        "gate": "Tarihsel/izole PASS tam environment approval değildir."
+      },
+      {
+        "id": "CL-02",
+        "chatgpt": "OpenSSL/Cryptography source/patch/lock/advisory/license teknik incelemesi; Rev58 checkpoint ve signed test bağını koru.",
+        "codex": "Mevcut alan yeterliyse korunan exact checkpoint'ten devam; tam upstream test, physical wheel, ABI/runtime/RECORD, input/output hash ve raw logs. Yetersiz kapasitede yalnız bu iş BLOCKED; sistem ayarı değiştirme.",
+        "gate": "Approved lock ve zorunlu teknik kapılar olmadan yeni install/build yok; kapasiteyi varsayma."
+      },
+      {
+        "id": "CL-03",
+        "chatgpt": "A10 exact 10 path/symbol/API/DB/signed owner review, uygun durumda tek atomik transfer/manifest/readback.",
+        "codex": "CL02 sonrası tahsisli eksik kaynak/hata düzeltmesi ve özgün signed/etkilenen yöntemler (CL03/04 toplam 159 /12 modül) koşumu.",
+        "gate": "Mevcut Rev50/Rev55-R1 şartları; signed gate HOLD."
+      },
+      {
+        "id": "CL-04",
+        "chatgpt": "B2 sample adapter ve özgün tüketici testinin exact source review, A10'dan bağımsız mümkünse kendi kapısı sonrası atomik aktarım.",
+        "codex": "Tahsisli adapter onarımı ve signed tüketici test kanıtı; Rev50/Rev55-R1 koşulları.",
+        "gate": "CL02/signed bağımlılığı; mevcut güvenlik koşullarını koru."
+      },
+      {
+        "id": "CL-05",
+        "chatgpt": "Mevcut successor lock/verifier/offline MXE patch ve physical tree kanıtını incele; residual host Rust/librsvg/heapless/native link, advisory/license, provenance/SRI; C1 lock transfer.",
+        "codex": "409 registry + 1 path parent + root fiziksel exact ağaç, archive/checksum/mount raporu; onay sonrası mevcut dört yama, native artifact, özgün upstream/native ve frontend build/typecheck/regression.",
+        "gate": "WIN01 offline resolver PASS yeniden çalışma yok; physical tree/recipe build NOT_RUN; final security/license HOLD. No download/bypass; build on approved lock only."
+      },
+      {
+        "id": "CL-06",
+        "chatgpt": "7 package projected overlay/residual security/license, immutable updated image/entrypoint/nonroot plan; mevcut A1/T1/WorkItem ve INT-E bağlantıları, teknik review.",
+        "codex": "Mevcut 7 package fiziksel evidence; izin sonrası exact updated image/nonroot socket-only bootstrap, supported libpq/Psycopg trace (WIN05), WIN06 Go/bootstrap, yeni C10/D3 testleri yalnız izinli ortamda; yerel ürün kodu.",
+        "gate": "No forced undocumented calls; Go 1.24.6 unsupported; 13/13 B historical, C 0/10 D 0/3 NOT_RUN; actual runtime/COMMIT HOLD."
+      },
+      {
+        "id": "CL-07",
+        "chatgpt": "Tam C07 öncesi source owner ve zorunlu security/dependency/license preflight; exact source evidence, bağımsız review teslimi.",
+        "codex": "Onaylı exact ortamda tam resmî C07, sonra gerçek Chromium C08, raw evidence/full archive.",
+        "gate": "Bağımsız MI10 C05, H01 kabul; no CI/main/PROD expansion."
+      }
+    ],
+    "handoff": "live owner+base/head+path/symbol/API/DB/event/lock, one writer; Codex scoped source and physical evidence, ChatGPT review and controlled exact transfer; raw commands/exit/hash/manifest/rollback and next; no automatic communication; independent MI10/H01 separate",
+    "preserved": "40 original sections, T01–T12, 170 plan criteria, 11 MVP, existing E01–E10, 21 domains/63 submodules/24 areas/3 WorkTypes/8 phases/8 tracks/A–G/MI01–10, §0.5/0.13, Rev45/57/59, H01 B and all security/authority gates. No new execution permission or owner transfer.",
+    "metrics": {
+      "source": "581/594",
+      "plan": "55/170",
+      "core": "12/16",
+      "ui": "21/40",
+      "cl06": "4/10",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7",
+      "windows": "5/7 scoped",
+      "weighted": "HESAPLANAMADI",
+      "integration": "HESAPLANAMADI",
+      "canonical_product_delta": 0,
+      "acceptance_delta": 0,
+      "ordinal_delta": 0
+    },
+    "tests": "NOT_RUN governance only; no product code/manifest/acceptance change",
+    "next": "CL05 physical tree and residual security/license, CL06 image/client prerequisites and independent product source gaps, CL02 checkpoint as permitted; exact A10/B2/C1 own gates",
+    "rollback": "normal scoped governance revert"
   }
 }
