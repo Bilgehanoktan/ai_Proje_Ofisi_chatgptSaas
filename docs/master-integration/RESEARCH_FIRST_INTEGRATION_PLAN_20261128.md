@@ -1,6 +1,27 @@
 # AI COMPANY OS — Detaylı ana entegrasyon ve geliştirme planı | 28.11.2026
 Durum: H01'in planı kaydetme talebiyle sürümlenen uygulama planı. Yeni normatif mimari, yürütme izni, kabul, atama veya CI izni değildir. 21 alan, 63 alt modül, 24 teknik alan, 3 WorkType, 8 faz, özgün 8 hat, A–G ve MI-01–MI-10 korunur. Aşağıdaki 40 başlık ve T01–T12 yalnız plan içi takip etiketleridir; kanonik görev/kapı ID'lerini değiştirmez. Mevcut CEO/ADR/security kuralları üstündür.
  
+## 0B. H01 — entegrasyon öncelikli çalışma görünümü | 06.12.2026
+
+[WORKING_STANDARD §0.13](WORKING_STANDARD.md) uyarınca mevcut RESEARCH-first planı, bağımsız ürün bağlantılarının daha hızlı kontrollü entegrasyonu için yeniden önceliklendirilir. %50 entegrasyon / %25 eksik ürün fonksiyonu / %15 güvenlik ve teknik engel / %7 test-doğrulama / %3 raporlama hedefi çalışma eforudur; ölçüm veya zorunlu kontrol kotası değildir. Güvenlik ve zorunlu doğrulama gerekleri üstündür. Rev57/59 ve sonraki teknik kapılar/checkpoint'ler korunur; CL-02/05/06 engeli yalnız bağımlı kapsamı tutar.
+
+| Görünüm | Bağlantı | Öncelik | İlgili MI kapsamı (owner devri değil) | Mevcut plan/CL referansı | Somut hedef / sınır |
+|---|---|---|---|---|---|
+| INT-E01 | Core – IAM – ORG – T1 | P0 | MI-02, MI-03, MI-04, MI-06 | T02–T05 / CL-03,06 | Mevcut kimlik/üyelik/işlem sözleşmesi ve aynı-ID yetkili readback; gerçek grant/COMMIT ayrı HOLD. |
+| INT-E02 | PostgreSQL – Event Store – Outbox | P0 | MI-02, MI-04 | T03–T05,T09 / CL-06 | Mevcut şema, kalıcı kayıt/olay ve izolasyon; izinli DEV hazırlığı, fiziksel PG ve korumalı COMMIT kendi kapısına bağlı. |
+| INT-E03 | Orchestrator – DAG – Scheduler | P0 | MI-02, MI-04 | T06–T07 / CL-06 | Aynı WorkItem/plan ile bağımlılık sırası ve görev atama; signed tüketici şartları korunur. |
+| INT-E04 | Agent Runtime – Model Gateway | P0 | MI-03, MI-04, MI-07 | T07–T08 / CL-04,06 | Mevcut admission/lease/fence ve gateway tüketicisi; gerçek model/harcama izni ayrı. |
+| INT-E05 | Skill – Tool – Memory – Knowledge | P0 | MI-08, MI-09, MI-07 | T08–T09 / CL-06 | Mevcut resolver, ToolGateway, bağlam/sonuç ve hafıza bağları; dış etkiler ve grant ayrı. |
+| INT-E06 | CEO paneli – Backend – API | P0 | MI-05, MI-06, MI-02, MI-03 | T02–T05,T11 / CL-06 | Mevcut komut/readback ve UI projection sözleşmeleri; gerçek yetkili mutasyon kendi kapısına bağlı. |
+| INT-E07 | Sanal ofis – Ajanlar – Görevler | P0 | MI-05, MI-06, MI-02 | T11 / CL-06 | Aynı kapsamlı event/read model ile dürüst Office projection; gerçek ajan durumunu simüle ederek kabul yok. |
+| INT-E08 | QA – IV – Evidence | P0 | MI-02, MI-08, MI-10 | T09–T10,T12 / CL-06,07 | Kalıcı kanıt ve QA bağlantısı; MI-10 bağımsız karar/IV/H01 ayrı, otomatik kabul yok. |
+| INT-E09 | Finans – Budget – Runtime | P1 | MI-02, MI-04, MI-07, MI-05 | T08–T09 / CL-06 | Mevcut bütçe/rezervasyon/settlement bağları; MVP bütçe sınırı P0 bağımlılığı olarak korunur, gerçek harcama yok. |
+| INT-E10 | Tenant – SaaS – Organizasyon | P1 | MI-02, MI-03, MI-06 | T02–T05 ve §38 / CL-06 | Mevcut tenant/ORG scope ve izolasyon; zorunlu MVP izolasyonu P0, ticari genişleme MVP sonrası. |
+
+**Uygulama:** Her tur güncel HEAD ve merkezi owner/çakışma kontrolü ile mevcut en kritik uygulanabilir bağlantıyı seç; aynı path için tek yazıcı. CL-05 mevcut 409 registry + parent fiziksel ağaç/reçete, residual güvenlik/lisans ve native artifact; CL-06 residual güvenlik/lisans, onaylı izole PG ve desteklenen client/nonroot kanıtları; CL-02 korunan checkpoint bağımsız ilerler. A10/B2/C1 kendi şartları geçtiğinde kontrollü exact transfer. İzinli salt okunur/izole DEV bağlantıları için bütün CL kapanışını bekleme; gerçek grant/COMMIT/provider/IV kapısını atlama. Öncelikli ürün hedefi aynı WorkItem ile CEO → IAM/ORG → T1/PG → Orchestrator/DAG → Runtime → Model/Skill/Memory → kalıcı sonuç/QA/IV → Office. MVP zorunlu bütçe ve tenant güvenliği P1 ticari genişleme olarak ertelenmez.
+
+**İzleme:** INT-E etiketleri yeni görev, yeni kabul kriteri veya mevcut MVP-03 E01–E10'un yerine geçen ID değildir. 40 özgün başlık, T01–T12, 170 plan kriteri, MI-01–MI-10 ve diğer kanonik sınıflandırmalar korunur. Kaynak/kod, runtime entegrasyon, kabul ve ordinal olgunluk ayrı; mevcut paydalar ve kanıtlar korunur. Yeni karar nedeniyle ilerleme artışı yok.
+
 ## 0A. Rev59 — aktif çalışma sırası | 03.12.2026
 
 H01'in yeni çalışma önceliği, aşağıdaki Rev57 tablosunun yürütme sırasını yalnız ilgili kapsamda günceller. [Çalışma standardı §0.12](WORKING_STANDARD.md) ve merkezi Rev59 kaydı uygulanır. Rev58 checkpoint/kanıt ve Rev56 dört yama aynen korunur.
