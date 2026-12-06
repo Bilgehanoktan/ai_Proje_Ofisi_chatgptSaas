@@ -1,0 +1,8 @@
+[source.crates-io]
+replace-with = "physical-vendor"
+[source.physical-vendor]
+directory = "/candidate/vendor-selected"
+[patch.crates-io]
+cargo = { path = "/candidate/cargo-parent" }
+[net]
+offline = true

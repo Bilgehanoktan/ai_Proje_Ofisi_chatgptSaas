@@ -28653,5 +28653,184 @@
     "limits": "No package install/native build/PG startup in this round. Raw physical archives themselves are not in followup ZIP; physical hash checks reported, archive evidence bytes and actual lock verified centrally. No new acquisition or permission; Codex followup reports user approval. Memory guard WORKSPACE_OUT_OF_SCOPE retained. No independent acceptance.",
     "next": "Bind verified full parent/vendor source tree to existing MXE offline recipe using same tested config; complete residual CVE/license applicability; then authorized exact native build. Independently scope nonroot PG storage/socket and supported client trace, do not repeat normal load/id/advisory run. CL02 checkpoint unchanged.",
     "rollback": "Scoped normal revert of two new candidate paths and central append; historical locks/physical branches unchanged."
+  },
+  "h01_cl05_cl06_successor_mxe_recipe_and_nonroot_profile_20261206": {
+    "date": "2026-12-06",
+    "classification": "CL05_EXISTING_MXE_SUCCESSOR_RECIPE_BOUND_REVIEW_ONLY_AND_CL06_NONROOT_PROFILE_SCOPED",
+    "parent": "71b7eb60ecbb8a4169167de3848b207d042c2670",
+    "canonical": "c5e904d568a03b592575645158b3f452731a0b1a",
+    "candidate": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "prior_saved": {
+      "commit": "71b7eb60ecbb8a4169167de3848b207d042c2670",
+      "lock_blob": "d190652315e1bba4ecf195559903228875f47118",
+      "binding_blob": "7635feb25d14aef67c3a5d6aff071519e869e14d",
+      "CL05_physical": "3beffe3ac7acd3b75b1b2be102945c8348297789",
+      "CL06_physical": "1c0f2066637b35a9c4dad954910adaaed09dec41",
+      "windows": "5/7"
+    },
+    "authority": "Rev45 B / Rev57 / Rev59; review source and synthetic checks only, no approval of install/build/runtime",
+    "architecture": {
+      "master_archive": "f206374dd2cf463a4cea87aea9158f1647362a31",
+      "master_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+      "bytes": 12198871,
+      "reread": [
+        [
+          1300,
+          1316
+        ],
+        [
+          20545,
+          20560
+        ],
+        [
+          21201,
+          21237
+        ],
+        [
+          32502,
+          32522
+        ],
+        [
+          51866,
+          51887
+        ],
+        [
+          52965,
+          52985
+        ]
+      ],
+      "effect": "none; C11/CG04, egress, synthetic data, tenant/authority/T1 protected COMMIT boundaries retained"
+    },
+    "CL05": {
+      "T02": "HOLD residual security; WIN01 physical offline resolver PASS retained, no rerun",
+      "T03": "HOLD final license; prior evidence retained",
+      "T05": {
+        "status": "RECIPE_BINDING_SOURCE_PREPARED_HOLD_BUILD",
+        "sources": [
+          {
+            "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/review/verify_cargo_successor_tree.py",
+            "sha": "76e04c2aa37c3db7c388e7c0408180b840b07fd7",
+            "sha256": "701532bf71cb9a2dc57ee7bb526d13e98387b260cf15959b9d433f3c4cc35bbf"
+          },
+          {
+            "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/review/cargo-c-successor.offline.toml",
+            "sha": "9a9e436833c546f9fc7ee97cf5cb919f922c95d3",
+            "sha256": "da0900e6b8c4a3fc953c6d4248f3570f8d87dfbdd999e09e6d3a870f484e7fea"
+          },
+          {
+            "path": "candidates/H01-REV42-G-FRONTEND-NATIVE-20261201/review/mxe-cargo-c-0.10.26.successor-offline.patch",
+            "sha": "423ae013263e683e4cf67006ab92c6f5e71fa866",
+            "sha256": "abd61e10a1c786ff597dd7d6715649a0eaa636f05aa8cf335e34921290aa18b6"
+          }
+        ],
+        "upstream": {
+          "repo": "kleisauke/mxe",
+          "commit": "ed10e008aa5926ab4aa9fb1226aee9e889f1aa1f",
+          "path": "plugins/llvm-mingw/cargo-c.mk",
+          "preimage_blob": "6011ad2012c4264dfdb02804d5d49eb78cdd819e",
+          "preimage_sha256": "eee38e60e5af9ab110bb237230eff8eb99990edc64636990745d15c2d87e7e1f",
+          "postimage_sha256": "3433639ff358c683f6aa91e665f09cb5b5324f19813fe40e1798dfabf6ed9a43",
+          "previous_recipe_blob": "74b8a43c73222b37450b3018b45cce44c5bf6fe0",
+          "root_archive_pin_from_MXE": "57700786539a322a50f1848332e3465bf15efa5af2fd8b6113f36cbfce46c830"
+        },
+        "lock_sha256": "b2904e26fb1636924994e6dcbfc8b97c6f005b52d8b72ac16ba66f4744489195",
+        "expected_registry": 409,
+        "path_parent": 1,
+        "root": 1,
+        "verification": "Python archive-to-tree content checks; exact original cargo parent archive and normalized manifest pre/post hashes; selected vendor identity set and checksum files; no source acquisition, no execution. Exact read-only mount and approved report SHA required in future recipe; no approved report yet.",
+        "test_evidence": {
+          "source_fixture": "10/10 PASS local Python synthetic fixtures",
+          "cases": [
+            "valid registry package",
+            "changed source",
+            "extra source",
+            "wrong vendor checksum metadata",
+            "wrong archive pin",
+            "symlink",
+            "missing checksum metadata",
+            "valid parent postimage",
+            "unchanged parent rejection",
+            "archive traversal"
+          ],
+          "patch": "git apply --check, apply, cmp postimage, reverse, cmp original PASS",
+          "physical_full_tree": "NOT_RUN",
+          "actual_MXE_recipe": "NOT_RUN",
+          "actual_cargo_build": "NOT_RUN"
+        },
+        "layout_delta": "tested resolver used /tmp/vendor symlink union; new recipe uses /candidate/vendor-selected regular read-only exact 409 package directory. No reuse of previous metadata as proof of new layout. Use existing archives, no re-download.",
+        "remaining": [
+          "Exact full parent and vendor tree report SHA and physical source layout; strict archive comparison may reject vendor exclusions or generated metadata; investigate, never relax silently",
+          "Verify immutable mount, modes/permissions, exact root/source correspondence and clean CARGO_HOME/config/env; code checks content only",
+          "Actual recipe invocation and pinned environment review; host Rust and librsvg native scope, remaining CVEs/heapless/link paths, licensing",
+          "No approved build lock until gates PASS; no actual build/installation"
+        ]
+      }
+    },
+    "CL06": {
+      "status": "HOLD_RUNTIME_AND_SECURITY",
+      "nonroot_profile": {
+        "classification": "PROPOSED_ISOLATED_SOCKET_ONLY_BOOTSTRAP_NOT_EXECUTION_APPROVAL",
+        "source_commit": "ac9627dcf544a8454f212a12ddeebfcdc0803d3e",
+        "entrypoint_blob": "4f0c640ccba9957bfabdf729bc8233ce1cde5f3e",
+        "source_lines": [
+          [
+            36,
+            62
+          ],
+          [
+            67,
+            94
+          ],
+          [
+            290,
+            308
+          ],
+          [
+            330,
+            371
+          ]
+        ],
+        "base_manifest": "sha256:d755a91aff87574a57060f86ecc0d55f83ccb51ceec6ec6f904c1210d018d998",
+        "actual_updated_image": null,
+        "required_user": "999:999",
+        "supplementary_groups": "none beyond 999; no ssl-cert group 101",
+        "entrypoint": "retain original; root branch not taken for nonzero UID; no replacement",
+        "filesystem": "fresh empty ephemeral PGDATA uid/gid 999/999 mode 0700; /run/postgresql writable owner 999/999 mode 03775; /tmp private ephemeral; actual mount/ownership checks required; no existing volume, no host sensitive mounts",
+        "network": "none; local unix socket only, listen_addresses empty; Windows client/TLS later separate supported scope",
+        "security": "no added capability, no-new-privileges, read-only root candidate, fixed initdb args --auth-local=scram-sha-256 --auth-host=scram-sha-256, password_encryption=scram-sha-256; disposable synthetic password supplied only via approved local file, never log, no trust or arbitrary init script",
+        "preconditions": "review actual updated image and full advisory/license scope; Gosu remains present, nonexecuted does not equal removed or secure. Confirm uid/gid/no extra group, passwd entry, mount paths and empty init directory, no untrusted POSTGRES_INITDB_ARGS because upstream uses eval; inspect runtime pg_hba no trust, effective settings, fresh init/start/stop evidence only after technical permission.",
+        "gates": {
+          "install": false,
+          "bootstrap": false,
+          "connection": false,
+          "real_T1_COMMIT": false,
+          "product_acceptance": false
+        }
+      },
+      "T01_T04_T05": "existing 7 package projected preflight and notice hashes retained; no actual overlay installed; residual advisory and licenses HOLD",
+      "WIN05": "HOLD supported client trace; no forced calls",
+      "WIN06": "HOLD unsupported Go and bootstrap; identity smoke retained",
+      "B": "13/13 historical",
+      "C": "0/10 NOT_RUN",
+      "D": "0/3 NOT_RUN"
+    },
+    "metrics": {
+      "windows": "5/7 unchanged",
+      "source": "581/594",
+      "plan": "55/170",
+      "core": "12/16",
+      "ui": "21/40",
+      "cl06": "4/10",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "weighted": "HESAPLANAMADI",
+      "canonical_product_delta": 0,
+      "acceptance_delta": 0,
+      "ordinal_delta": 0
+    },
+    "limits": "Current container has no cargo/docker/psql; no physical tree available. No new download, no main/CI/PROD, no actual runtime, no independent acceptance. New code is review-only and prior physical proof not substituted. Original MXE source and old lock unchanged. No memory guard change.",
+    "next": "Use existing 409 selected registry archives and one original parent archive to generate exact physical read-only tree report once, with no repeated downloads, then reconcile strict differences and remaining host/security/license scope; no native build before new approved lock. CL06 exact updated image and nonroot physical bootstrap prerequisites separate; CL02 checkpoint unchanged.",
+    "rollback": "Scoped normal revert of 3 new review files and central append; prior locks and product remain unchanged."
   }
 }

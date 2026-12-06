@@ -1,0 +1,47 @@
+--- a/plugins/llvm-mingw/cargo-c.mk
++++ b/plugins/llvm-mingw/cargo-c.mk
+@@ -11,16 +11,21 @@
+ $(PKG)_DEPS_$(BUILD) := $(BUILD)~rust
+ 
+ define $(PKG)_PREPARE
+-    MXE_ENABLE_NETWORK=1 $(WGET) -P '$(SOURCE_DIR)' \
+-        'https://github.com/lu-zero/cargo-c/releases/download/v$($(PKG)_VERSION)/Cargo.lock'
+-
+-    # Ensure that the downloaded build dependencies of Cargo are
+-    # stored in the build directory.
++    # CL05 review successor: no build authority in this patch. Require a separately
++    # reviewed tree report, immutable read-only inputs and external egress denial.
++    test '$(BUILD)' = 'x86_64-pc-linux-gnu'
++    test '$(PREFIX)' = '/usr/local/mxe/usr'
++    test -n '$(CL05_APPROVED_TREE_REPORT_SHA256)'
++    test -d '$(BUILD_DIR)/.cargo'
++    printf '%s  %s\n' '701532bf71cb9a2dc57ee7bb526d13e98387b260cf15959b9d433f3c4cc35bbf' '/candidate/verify_cargo_successor_tree.py' | sha256sum --check --strict -
++    printf '%s  %s\n' 'da0900e6b8c4a3fc953c6d4248f3570f8d87dfbdd999e09e6d3a870f484e7fea' '/candidate/cargo-c-successor.offline.toml' | sha256sum --check --strict -
++    printf '%s  %s\n' '80a3ceb67b13b4622daa579a11b7cfaff5af68a13e12c29c26216b4b278fb59b' '$(PREFIX)/$(BUILD)/bin/cargo' | sha256sum --check --strict -
++    printf '%s  %s\n' '5c6f0b584ce2500fc8b850ab1a25b971d7e7772738a3e6a7140343fca7849fd3' '$(PREFIX)/$(BUILD)/bin/rustc' | sha256sum --check --strict -
++    python3 -I /candidate/verify_cargo_successor_tree.py /candidate/cargo-c-successor-resolved.Cargo.lock /candidate/archives /candidate/vendor-selected /candidate/cargo-parent > '$(BUILD_DIR)/cl05-tree-report.json'
++    printf '%s  %s\n' '$(CL05_APPROVED_TREE_REPORT_SHA256)' '$(BUILD_DIR)/cl05-tree-report.json' | sha256sum --check --strict -
++    cp -- /candidate/cargo-c-successor-resolved.Cargo.lock '$(SOURCE_DIR)/Cargo.lock'
++    printf '%s  %s\n' 'b2904e26fb1636924994e6dcbfc8b97c6f005b52d8b72ac16ba66f4744489195' '$(SOURCE_DIR)/Cargo.lock' | sha256sum --check --strict -
+     $(eval export CARGO_HOME := $(BUILD_DIR)/.cargo)
+-
+-    cd '$(SOURCE_DIR)' && MXE_ENABLE_NETWORK=1 cargo fetch \
+-        --locked \
+-        --target '$(shell rustc --print host-tuple)'
+ endef
+ 
+ define $(PKG)_BUILD_$(BUILD)
+@@ -32,11 +37,11 @@
+     $(eval unexport CARGO_PROFILE_RELEASE_OPT_LEVEL)
+     $(eval unexport CARGO_PROFILE_RELEASE_PANIC)
+ 
+-    cd '$(SOURCE_DIR)' && cargo build \
++    cd '$(SOURCE_DIR)' && env -u MXE_ENABLE_NETWORK CARGO_NET_OFFLINE=true RUSTC='$(PREFIX)/$(BUILD)/bin/rustc' '$(PREFIX)/$(BUILD)/bin/cargo' --config /candidate/cargo-c-successor.offline.toml build \
+         --release \
+         --frozen
+ 
+-    cargo install \
++    cd '$(SOURCE_DIR)' && env -u MXE_ENABLE_NETWORK CARGO_NET_OFFLINE=true RUSTC='$(PREFIX)/$(BUILD)/bin/rustc' '$(PREFIX)/$(BUILD)/bin/cargo' --config /candidate/cargo-c-successor.offline.toml install \
+         --frozen \
+         --path='$(SOURCE_DIR)' \
+         --root='$(PREFIX)/$(BUILD)'
