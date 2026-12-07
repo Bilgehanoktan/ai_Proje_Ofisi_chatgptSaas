@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-08",
+  "classification": "LOCAL_D0_PRODUCT_FIX_OWNER_TRANSFER_HOLD",
+  "canonical": "92dd463c54cc6a900cf54f115c3d49bb9ec600e8",
+  "candidate": "0fa8c056822cd77ded16ef8a11b31442073dd79c",
+  "governance_parent": "82a1da50912a909d3cb06f1a157c86933dac8a17",
+  "task": "E09-01",
+  "related": [
+    "E09-03"
+  ],
+  "owners": "MI-02/04/05/07",
+  "source_path": "product/ai-company-os-backend/app/engines/budget_engine/reservation_review.py",
+  "test_path": "product/ai-company-os-backend/tests/test_budget_exact_value_boundary.py",
+  "preimage": "b1d7ee6a08604b7726e1b0ec98d00723e7d75961",
+  "postimage": "3622486a5f7e40b644f83715d42efa26e5c922fe",
+  "test_blob": "20bee2c0bec2ada31d9964e3fe551df3ad545f2d",
+  "source_sha256": "76e6ac26a04dc22098147d665db63b422c1516987d8c06f9950fed15ac306808",
+  "test_sha256": "33516e00d6c84cab6cdf37b7d8e7eaa0a8e2434cdf21ae1747fe8b91712a90a2",
+  "symbols": [
+    "_exact_scope",
+    "valid_budget",
+    "inspect_reservation"
+  ],
+  "root_cause": "Nonexact string/scope/request/snapshot subclasses accepted before equality; diagnostic match could be incorrect.",
+  "fix": "Validate exact classes and primitive field types before comparisons; no arithmetic, authority, grant, database, API, event or dependency change.",
+  "tests": {
+    "baseline": "2/6 methods pass; 8 failing assertions",
+    "fixed": "6/6 PASS",
+    "environment": "Python 3.13.5 Linux stdlib",
+    "historical": "17/17 PASS on recovered archive; readback_review.py dependency differs from current canonical, not current full regression"
+  },
+  "pr_review": {
+    "checked": 45,
+    "overlaps": [
+      2,
+      3
+    ],
+    "original_same": true
+  },
+  "architecture": {
+    "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+    "sections": "DEC-30 §§9.6/10; no normative changes"
+  },
+  "rollback": "Discard candidate or scoped normal revert after authorized transfer; no persistence touched.",
+  "scope": "No real reservation or spend; T07 blocked. No new live gate credit.",
+  "local_zip_sha256": "b1b7aa75ffc671687d529f1c64476c26e90878adf3a756dc1eae5bbf9bd4b113",
+  "raw_logs": "Local scoped ZIP; not uploaded to GitHub",
+  "source_transfer": "OWNER_HOLD",
+  "task_status_delta": 0,
+  "acceptance_delta": 0,
+  "full_build_browser": "NOT_RUN",
+  "next": "MI-02/04/05/07 exact owner disposition and current regression closure; CL06/T03/T02 unchanged."
+}
