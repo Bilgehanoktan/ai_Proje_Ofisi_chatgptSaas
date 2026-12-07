@@ -1,0 +1,59 @@
+{
+  "classification": "LOCAL_EXACT_D0_ORIGINAL_TEST_RECOVERY_NOT_PHYSICAL_ACCEPTANCE",
+  "governance_parent": "249a693231be93906a234813a48e3c82fce4a930",
+  "canonical": "f2e029a6da83bc11327dc970a8c2e1af8533679a",
+  "candidate": "889bab154924d00587682bbafd43ad31e6d8f24b",
+  "tests": {
+    "previous": "NOT_RUN",
+    "current": "PASS",
+    "command": "PYTHONDONTWRITEBYTECODE=1 python -B -m unittest discover -s tests -p 'test_*mvp03.py' -v",
+    "environment": "Python 3.13.5 Linux x86_64 isolated exact source; no install",
+    "research_command": 20,
+    "workitem_readback": 19,
+    "total": 39,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "exit_code": 0,
+    "seconds": 0.042,
+    "source_sha256_matches": 24
+  },
+  "evidence": {
+    "local_zip_sha256": "bf6ea667d26c6f6f43bf48a99c13b80e0a5d8f5d26810a4364f1135c0433bdef",
+    "original_tests_log_sha256": "dfe41e8735223c08541ea88cda146643ba7540ad34eb39fe022232881128aabf",
+    "location": "Local delivery; archive not uploaded."
+  },
+  "related_functions": [
+    "E01-07",
+    "E01-08",
+    "E01-09",
+    "E01-10",
+    "E01-11"
+  ],
+  "counts_before": {
+    "READY": 0,
+    "IN_PROGRESS": 0,
+    "PARTIAL": 0,
+    "BLOCKED": 104,
+    "HOLD": 13,
+    "DONE": 18,
+    "NOT_RUN": 0,
+    "PLANNED": 26
+  },
+  "counts_after": {
+    "READY": 0,
+    "IN_PROGRESS": 0,
+    "PARTIAL": 0,
+    "BLOCKED": 104,
+    "HOLD": 13,
+    "DONE": 18,
+    "NOT_RUN": 0,
+    "PLANNED": 26
+  },
+  "product_source_delta": 0,
+  "root_gate_delta": 0,
+  "acceptance_delta": 0,
+  "limits": "T03 HOLD physical A1 mapping/current immutable publication/QA/IV/H01; T02 actual issuer/ORG and T04 protected PostgreSQL separate. CL06 Docker/psql unavailable locally. PR54 overlap: no DAG edit.",
+  "next": "CL06 physical OCI/security/license; T03 physical schema/current publication provenance; T02 issuer/ORG.",
+  "rollback": "Scoped governance revert; product unchanged."
+}
