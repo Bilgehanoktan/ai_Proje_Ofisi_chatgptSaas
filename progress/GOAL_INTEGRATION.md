@@ -518,3 +518,19 @@ Source: GOAL_INTEGRATION.json (141 stable IDs + 11 technical subactions; no new 
 ## 07.12.2026 — Beş teknik inceleme kapanışı
 
 CL02:REVIEW, CL05:REVIEW, CL06:REVIEW, E05-10:REVIEW, E07-10:REVIEW DONE (salt okunur). Gerçek CL02/05/06 kapıları HOLD; E05-10 ve E07-10 live bağlantıları BLOCKED. 154 iş adımı, 141 fonksiyon, 9 READY, 10 DONE (5 önceki D0 + 5 inceleme). Ürün/test/kabul delta 0. Ayrıntılı proof refs, source gaps ve kalan adımlar JSON five_reviews_20261207 alanında. Normal governance revert.
+
+## 07.12.2026 — READY ve bağımlılık incelemesi
+8 salt okunur inceleme DONE; özgün roster 88/159, 71 eksik, 0/159 NOT_RUN. 7 Studio review alt adımı ayrı; 141 fonksiyon korunur. 154 → 161 operasyonel adım; yeni ürün kapsamı değil. Canlı ürün bağlantıları BLOCKED; zorunlu gate kapanmadı.
+
+| Durum | Önceki | Güncel | Delta |
+|---|---:|---:|---:|
+| READY | 9 | 0 | -9 |
+| IN_PROGRESS | 0 | 0 | 0 |
+| PARTIAL | 0 | 0 | 0 |
+| BLOCKED | 97 | 104 | 7 |
+| HOLD | 12 | 13 | 1 |
+| DONE | 10 | 18 | 8 |
+| NOT_RUN | 0 | 0 | 0 |
+| PLANNED | 26 | 26 | 0 |
+
+En yüksek etki (örtüşen transitive reach; unlock değildir): CL06 77, T03 70, T02 65, T04 58, T05 48. Ayrıntı: `GOAL_INTEGRATION.json#ready_and_dependency_review_20261207`.

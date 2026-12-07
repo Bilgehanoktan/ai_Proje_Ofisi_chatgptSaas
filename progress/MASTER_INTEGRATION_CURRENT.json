@@ -30940,5 +30940,428 @@
       "integration": "HESAPLANAMADI",
       "weighted": "HESAPLANAMADI"
     }
+  },
+  "h01_ready_dependency_review_20261207": {
+    "date": "2026-12-07",
+    "classification": "BOUNDED_READY_REVIEWS_AND_DEPENDENCY_TRIAGE_NOT_PRODUCT_ACCEPTANCE",
+    "governance_parent": "e3d030acb09b69e267aa47e19c112bba59c72f5c",
+    "canonical": "3ee809241c8649c57c3e54939e35bb715cd4e092",
+    "candidate": "3bc3737f237c3d32f2eaff2de56fb1a6a8880a56",
+    "previous_counts": {
+      "READY": 9,
+      "IN_PROGRESS": 0,
+      "PARTIAL": 0,
+      "BLOCKED": 97,
+      "HOLD": 12,
+      "DONE": 10,
+      "NOT_RUN": 0,
+      "PLANNED": 26
+    },
+    "limits": "No product writes, execution, gate closure, independent approval or new acceptance denominator. Seven review steps separated from existing live functions. 141 stable IDs unchanged. Prior source readback reused at unchanged pins.",
+    "rollback": "Normal governance-only revert; retain source evidence.",
+    "E07-11": {
+      "review": "DONE",
+      "product": "BLOCKED",
+      "finding": "WorkflowDraft/reviewDraft: local edge/wave draft, historical pinned plan, endpoint/duplicate/cycle checks; no Orchestrator plan mutation.",
+      "residual": "T06/T11: authorized approved-plan revision/digest and DAG status readback; draft separate; stale/tenant/graph negative tests.",
+      "dependencies": [
+        "T06",
+        "T11"
+      ],
+      "evidence": [
+        {
+          "path": "product/ai-company-os-frontend/features/workflow/WorkflowDraft.tsx",
+          "blob": "fa720e2e7f022fd8053cdc0e4ae5434ef384f1ef",
+          "commit": "3ee809241c8649c57c3e54939e35bb715cd4e092"
+        },
+        {
+          "path": "product/ai-company-os-frontend/features/workflow/draftGraph.ts",
+          "blob": "1ed12b2c77cd4f50264bfd2ddaec14c85c129954",
+          "commit": "3ee809241c8649c57c3e54939e35bb715cd4e092"
+        },
+        {
+          "path": "product/ai-company-os-frontend/features/data/projectionRegistry.ts",
+          "blob": "b8d4419253c201741a6f2f5aac31906a9a528110",
+          "commit": "3ee809241c8649c57c3e54939e35bb715cd4e092"
+        }
+      ],
+      "candidate_primary_blob_match": true
+    },
+    "E07-12": {
+      "review": "DONE",
+      "product": "BLOCKED",
+      "finding": "OrganizationReadback/parseOrganization: revision, sequence, hierarchy; synthetic scope only, authoritative=false, runtime_binding=null, dispatch=false.",
+      "residual": "T02/T11 and E10-03: authorized current ORG hierarchy/revision; stale/revoked/cross-tenant negatives.",
+      "dependencies": [
+        "T02",
+        "T11",
+        "E10-03"
+      ],
+      "evidence": [
+        {
+          "path": "product/ai-company-os-frontend/features/organization/OrganizationReadback.tsx",
+          "blob": "ba5c811246dac69677f618c0d5568f2ca0701006",
+          "commit": "3ee809241c8649c57c3e54939e35bb715cd4e092"
+        },
+        {
+          "path": "product/ai-company-os-frontend/features/organization/organizationProjection.ts",
+          "blob": "cb824d03aa76b45aae3f7f11237f4f6fa82fd96f",
+          "commit": "3ee809241c8649c57c3e54939e35bb715cd4e092"
+        },
+        {
+          "path": "product/ai-company-os-frontend/features/data/projectionRegistry.ts",
+          "blob": "b8d4419253c201741a6f2f5aac31906a9a528110",
+          "commit": "3ee809241c8649c57c3e54939e35bb715cd4e092"
+        }
+      ],
+      "candidate_primary_blob_match": true
+    },
+    "E07-13": {
+      "review": "DONE",
+      "product": "BLOCKED",
+      "finding": "AgentDirectory/organizationTemplate: static roles, departments and historical plan; actualEmployees=null, assignmentAllowed=false; no real instance/grant.",
+      "residual": "T07/T11, E10-03: authorized role/position/instance/capability and assignment scope; revoked/stale/tenant negatives.",
+      "dependencies": [
+        "T07",
+        "T11",
+        "E10-03"
+      ],
+      "evidence": [
+        {
+          "path": "product/ai-company-os-frontend/features/evidence/AgentDirectory.tsx",
+          "blob": "c99262af504d8e7b16362e6a023e10d8b02d69f7",
+          "commit": "3ee809241c8649c57c3e54939e35bb715cd4e092"
+        },
+        {
+          "path": "product/ai-company-os-frontend/features/evidence/studioGovernance.ts",
+          "blob": "dfb4e7e8fb4c409f8bdfa0f021a3c7f3542ca62a",
+          "commit": "3ee809241c8649c57c3e54939e35bb715cd4e092"
+        },
+        {
+          "path": "product/ai-company-os-frontend/features/data/projectionRegistry.ts",
+          "blob": "b8d4419253c201741a6f2f5aac31906a9a528110",
+          "commit": "3ee809241c8649c57c3e54939e35bb715cd4e092"
+        }
+      ],
+      "candidate_primary_blob_match": true
+    },
+    "E07-14": {
+      "review": "DONE",
+      "product": "BLOCKED",
+      "finding": "Catalog path contains skill/memory/knowledge, not exact Model Studio UI entry. Backend immutable D0 ModelProfile/catalog_digest and D0_ESTIMATE_ONLY estimate_cost; no model parser in registry.",
+      "residual": "Resolve exact Model UI entry with owner; T08/T11 authorized profile/catalog/cost metadata, estimate vs actual, revision/scope negatives.",
+      "dependencies": [
+        "T08",
+        "T11"
+      ],
+      "evidence": [
+        {
+          "path": "product/ai-company-os-frontend/features/capabilities/studioCatalog.ts",
+          "blob": "2aa7bc04ede511f624f64bcc1cc87a8bd99a5ac4",
+          "commit": "3ee809241c8649c57c3e54939e35bb715cd4e092"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/engines/model_gateway/profile_registry.py",
+          "blob": "ec16d064a0ac12fe46c72230399e41c2c56e2a83",
+          "commit": "3ee809241c8649c57c3e54939e35bb715cd4e092"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/engines/model_gateway/cost_estimator.py",
+          "blob": "b244e311574fd2fb31b7e30a7f4026095cbca8f2",
+          "commit": "3ee809241c8649c57c3e54939e35bb715cd4e092"
+        },
+        {
+          "path": "product/ai-company-os-frontend/features/data/projectionRegistry.ts",
+          "blob": "b8d4419253c201741a6f2f5aac31906a9a528110",
+          "commit": "3ee809241c8649c57c3e54939e35bb715cd4e092"
+        }
+      ],
+      "candidate_primary_blob_match": true
+    },
+    "E07-15": {
+      "review": "DONE",
+      "product": "BLOCKED",
+      "finding": "ExternalSkillCatalog/readSkillCatalog: historical EXT05 fixture, 3 QUARANTINED skills; actual counts null, install NOT_RUN, G7/G8 absent, grant/dispatch false.",
+      "residual": "T08/T11: authorized version/permission/catalog metadata, F0/G7/G8 provenance, revoked/stale/tenant negatives; no activation.",
+      "dependencies": [
+        "T08",
+        "T11"
+      ],
+      "evidence": [
+        {
+          "path": "product/ai-company-os-frontend/features/capabilities/ext06/ExternalSkillCatalog.tsx",
+          "blob": "9c46949b0b9777ad0695b2df52d73c9198123cfb",
+          "commit": "3ee809241c8649c57c3e54939e35bb715cd4e092"
+        },
+        {
+          "path": "product/ai-company-os-frontend/features/capabilities/ext06/skillStudioModel.ts",
+          "blob": "98ddc8551be46ddd19372ade6ac4fab6fbbfcd66",
+          "commit": "3ee809241c8649c57c3e54939e35bb715cd4e092"
+        },
+        {
+          "path": "product/ai-company-os-frontend/features/data/projectionRegistry.ts",
+          "blob": "b8d4419253c201741a6f2f5aac31906a9a528110",
+          "commit": "3ee809241c8649c57c3e54939e35bb715cd4e092"
+        }
+      ],
+      "candidate_primary_blob_match": true
+    },
+    "E07-16": {
+      "review": "DONE",
+      "product": "BLOCKED",
+      "finding": "FinanceStudio/readFinanceView: D0 fixtures, null actual cost/revenue; TaskBudgetPanel historical paired read, not atomic T1 or actual charge.",
+      "residual": "T04/T11, E09-05/06: authorized same-scope limits/reservation/settlement readback, estimate/actual separation, duplicate/UNKNOWN negatives.",
+      "dependencies": [
+        "T04",
+        "T11",
+        "E09-05",
+        "E09-06"
+      ],
+      "evidence": [
+        {
+          "path": "product/ai-company-os-frontend/features/finance/FinanceStudio.tsx",
+          "blob": "f80bd6cbbd1a8adb55da482b793be493fe28c0a3",
+          "commit": "3ee809241c8649c57c3e54939e35bb715cd4e092"
+        },
+        {
+          "path": "product/ai-company-os-frontend/features/finance/financeModel.ts",
+          "blob": "c9526fc5be3330b043c05c9a45ff2755eb66794e",
+          "commit": "3ee809241c8649c57c3e54939e35bb715cd4e092"
+        },
+        {
+          "path": "product/ai-company-os-frontend/features/mvp/TaskBudgetPanel.tsx",
+          "blob": "5547bc2168cc483f5328915afdd4e0be30d9f6bd",
+          "commit": "3ee809241c8649c57c3e54939e35bb715cd4e092"
+        },
+        {
+          "path": "product/ai-company-os-frontend/features/data/projectionRegistry.ts",
+          "blob": "b8d4419253c201741a6f2f5aac31906a9a528110",
+          "commit": "3ee809241c8649c57c3e54939e35bb715cd4e092"
+        }
+      ],
+      "candidate_primary_blob_match": true
+    },
+    "E07-17": {
+      "review": "DONE",
+      "product": "BLOCKED",
+      "finding": "SecurityStudio/readSecurityView: D0 fixtures and synthetic deny reasons; QA/IV/H01 separate, no actual audit/receipt.",
+      "residual": "T09/T10/T11: authorized audit/evidence and separate QA/IV/H01 decisions, scope/freshness/provenance negatives; independent roots unchanged.",
+      "dependencies": [
+        "T09",
+        "T10",
+        "T11"
+      ],
+      "evidence": [
+        {
+          "path": "product/ai-company-os-frontend/features/security/SecurityStudio.tsx",
+          "blob": "7984cd8560269bde141dc5048ada0cb7d942274e",
+          "commit": "3ee809241c8649c57c3e54939e35bb715cd4e092"
+        },
+        {
+          "path": "product/ai-company-os-frontend/features/security/securityModel.ts",
+          "blob": "e4b2e2cd9894c2f0d28bf576645c4dd6a1f4029e",
+          "commit": "3ee809241c8649c57c3e54939e35bb715cd4e092"
+        },
+        {
+          "path": "product/ai-company-os-frontend/features/data/projectionRegistry.ts",
+          "blob": "b8d4419253c201741a6f2f5aac31906a9a528110",
+          "commit": "3ee809241c8649c57c3e54939e35bb715cd4e092"
+        }
+      ],
+      "candidate_primary_blob_match": true
+    },
+    "CL01": {
+      "review": "DONE",
+      "gate": "HOLD",
+      "finding": "MSVC/MASM smoke and CFFI win64.obj match retained at 53cfb2df. Newer runtime candidate records Perl 1954/1954 and Text::Template 42 PASS at host/build scope, not Sandbox. Rev42-H review lock not execution-enabled; CL02 only three-wheel candidate subtree. Residual: NASM publisher provenance or scoped technical disposition, Maturin static inventory/attestation, libffi/native advisory and notice scope, exact Perl load trace, full immutable test lock.",
+      "evidence": [
+        {
+          "path": "evidence/Rev43/native-build-security-license-review.md",
+          "blob": "8035132574e3d1f3abb9dfb6596dd35cb35b4d46",
+          "commit": "53cfb2df6bf2d62a05c0bc9d75d554680f05d05d"
+        },
+        {
+          "path": "docs/master-integration/CL02_SIGNED_RUNTIME_REVIEW_CANDIDATE_20261206.json",
+          "blob": "ed0705563604403dd35335b89fe76ad4454e149e",
+          "commit": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9"
+        }
+      ]
+    },
+    "roster": {
+      "status": "HOLD",
+      "known": "88/159",
+      "missing": 71,
+      "executed": "0/159 NOT_RUN",
+      "original_commit": "7a568b0b48f52601aa90f565e75783c3acef77d9",
+      "lookup": "HTTP 422",
+      "archive_search": "7 mounted ZIPs: text entries <=3 MB checked for original SHA and exact 159 roster/run count markers; no match. Nested binary archives not exhaustively searched.",
+      "evidence": [
+        {
+          "path": "evidence/Rev43/cl02-signed-environment-delivery-closeout-20261206.md",
+          "blob": "fcac5b4c518108e7cce6ea193fc634df4124704f",
+          "commit": "db9bdb5f855a829a6cb73ba4bb2d953987466917"
+        }
+      ]
+    },
+    "dependency_impact": [
+      {
+        "id": "CL06",
+        "status": "HOLD",
+        "reachable_tasks": 77
+      },
+      {
+        "id": "T03",
+        "status": "HOLD",
+        "reachable_tasks": 70
+      },
+      {
+        "id": "T02",
+        "status": "HOLD",
+        "reachable_tasks": 65
+      },
+      {
+        "id": "T04",
+        "status": "HOLD",
+        "reachable_tasks": 58
+      },
+      {
+        "id": "T05",
+        "status": "HOLD",
+        "reachable_tasks": 48
+      },
+      {
+        "id": "T06",
+        "status": "HOLD",
+        "reachable_tasks": 41
+      },
+      {
+        "id": "T07",
+        "status": "HOLD",
+        "reachable_tasks": 40
+      },
+      {
+        "id": "CL01",
+        "status": "HOLD",
+        "reachable_tasks": 27
+      },
+      {
+        "id": "CL02",
+        "status": "HOLD",
+        "reachable_tasks": 26
+      },
+      {
+        "id": "T08",
+        "status": "HOLD",
+        "reachable_tasks": 15
+      },
+      {
+        "id": "CL03",
+        "status": "HOLD",
+        "reachable_tasks": 14
+      },
+      {
+        "id": "A10",
+        "status": "HOLD",
+        "reachable_tasks": 14
+      },
+      {
+        "id": "T09",
+        "status": "HOLD",
+        "reachable_tasks": 9
+      },
+      {
+        "id": "CL04",
+        "status": "HOLD",
+        "reachable_tasks": 8
+      },
+      {
+        "id": "B2",
+        "status": "HOLD",
+        "reachable_tasks": 8
+      },
+      {
+        "id": "CL05",
+        "status": "HOLD",
+        "reachable_tasks": 7
+      },
+      {
+        "id": "T11",
+        "status": "HOLD",
+        "reachable_tasks": 7
+      },
+      {
+        "id": "C1",
+        "status": "HOLD",
+        "reachable_tasks": 6
+      },
+      {
+        "id": "T01",
+        "status": "PARTIAL",
+        "reachable_tasks": 6
+      },
+      {
+        "id": "W8-PREFLIGHT",
+        "status": "HOLD",
+        "reachable_tasks": 5
+      },
+      {
+        "id": "T10",
+        "status": "HOLD",
+        "reachable_tasks": 4
+      },
+      {
+        "id": "W8-C07",
+        "status": "NOT_RUN",
+        "reachable_tasks": 3
+      },
+      {
+        "id": "CL07",
+        "status": "HOLD",
+        "reachable_tasks": 1
+      },
+      {
+        "id": "W8-C08",
+        "status": "NOT_RUN",
+        "reachable_tasks": 1
+      },
+      {
+        "id": "T12",
+        "status": "HOLD",
+        "reachable_tasks": 0
+      },
+      {
+        "id": "W8-C05",
+        "status": "HOLD",
+        "reachable_tasks": 0
+      }
+    ],
+    "priority_root_actions": [
+      [
+        "CL06",
+        "Actual updated OCI digest and inventory; residual security/license/Go-gosu; nonroot socket-only bootstrap; original C10 + D3; ChatGPT technical / Codex physical."
+      ],
+      [
+        "T03",
+        "Existing WorkType release and physical Project/WorkItem mapping; exact schema and owner; real authority remains separate."
+      ],
+      [
+        "T02",
+        "Real HUMAN IAM issuer/provenance, current ORG membership/revoke, negative and protected chain."
+      ]
+    ],
+    "current_counts": {
+      "READY": 0,
+      "IN_PROGRESS": 0,
+      "PARTIAL": 0,
+      "BLOCKED": 104,
+      "HOLD": 13,
+      "DONE": 18,
+      "NOT_RUN": 0,
+      "PLANNED": 26
+    },
+    "review_count": 8,
+    "new_product_tests": 0,
+    "acceptance_delta": 0,
+    "source": "progress/GOAL_INTEGRATION.json#ready_and_dependency_review_20261207"
   }
 }
