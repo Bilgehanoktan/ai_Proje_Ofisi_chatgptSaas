@@ -514,3 +514,7 @@ Source: GOAL_INTEGRATION.json (141 stable IDs + 11 technical subactions; no new 
 - `node scripts/governance/derive_next_tasks.cjs progress/GOAL_INTEGRATION.json` recalculates queue order from task/gate data. No background work; source/authority proof remains external to this helper.
 - Excel/CSV views are snapshots generated from the same master JSON; source changes require refresh. Existing free-text dependencies remain authoritative until exact edges are reviewed. Partial dependency mappings never allow gated product execution.
 - 11/11 queue checks passed; product tests 0; no product code/metrics changed. Normal governance revert restores previous catalog.
+
+## 07.12.2026 — Beş teknik inceleme kapanışı
+
+CL02:REVIEW, CL05:REVIEW, CL06:REVIEW, E05-10:REVIEW, E07-10:REVIEW DONE (salt okunur). Gerçek CL02/05/06 kapıları HOLD; E05-10 ve E07-10 live bağlantıları BLOCKED. 154 iş adımı, 141 fonksiyon, 9 READY, 10 DONE (5 önceki D0 + 5 inceleme). Ürün/test/kabul delta 0. Ayrıntılı proof refs, source gaps ve kalan adımlar JSON five_reviews_20261207 alanında. Normal governance revert.
