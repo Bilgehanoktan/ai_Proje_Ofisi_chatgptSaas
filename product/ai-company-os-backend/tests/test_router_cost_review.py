@@ -55,6 +55,34 @@ class RouteTests(unittest.TestCase):
         p=replace(self.cost,input_minor=2**63-1,token_unit=1)
         self.assertEqual(estimate_cost(p,cost_digest(p),self.keys[0],"cost-a","USD",2,1).reason,"COST_OVERFLOW_HOLD")
 
+    def test_cost_binding_rejects_non_plain_text(self):
+        class Alias(str):
+            def __eq__(self, other): return True
+            __hash__ = str.__hash__
+        for name, value in (("reference", Alias("wrong-ref")),
+                            ("profile_pin", Alias("f"*64)),
+                            ("currency", Alias("EUR")),
+                            ("expected_digest", Alias("f"*64))):
+            with self.subTest(name=name):
+                args=dict(p=self.cost,expected_digest=cost_digest(self.cost),profile_pin=self.keys[0],reference="cost-a",currency="USD",input_tokens=40,output_tokens=10)
+                args[name]=value
+                self.assertIsNone(estimate_cost(**args).estimated_minor)
+
+    def test_cost_profile_rejects_non_plain_text(self):
+        class Alias(str): pass
+        for field in ("profile_digest", "reference", "currency"):
+            with self.subTest(field=field):
+                with self.assertRaises(ValueError):
+                    cost_digest(replace(self.cost, **{field:Alias(getattr(self.cost,field))}))
+
+    def test_model_profile_rejects_non_plain_text(self):
+        class Alias(str): pass
+        p=self.profiles[0]
+        for field in ("model_id", "model_revision", "cost_profile_ref", "latency_profile_ref"):
+            with self.subTest(field=field):
+                with self.assertRaises(ValueError):
+                    profile_digest(replace(p, **{field:Alias(getattr(p,field))}),self.registry)
+
     def test_candidates_no_ranking(self):
         r=self.route()
         self.assertEqual(r.reason,"D0_SCREENED_CANDIDATES_ONLY")

@@ -543,8 +543,8 @@
       "sha256": "a336a1348f70b6ec7602af6b5dac2d5e4fe59ea7cc65c9ab139eb5c8af10be17"
     },
     "ai-company-os-backend/app/engines/model_gateway/cost_estimator.py": {
-      "bytes": 2475,
-      "sha256": "efbeaae7e981d50225f9bfc7457335e5075dce6765a41c58fd278abb721f1f2d"
+      "bytes": 2701,
+      "sha256": "3faa827478c1af5ba925881a7e7e4d73776aa5e218b5c70f3e7575793f038574"
     },
     "ai-company-os-backend/app/engines/model_gateway/durable_receipt_adapter.py": {
       "bytes": 4718,
@@ -567,8 +567,8 @@
       "sha256": "c4cf140935f89cf7d5e0b8b065bf15ab35ef52a07073e97d936991166e70bf14"
     },
     "ai-company-os-backend/app/engines/model_gateway/profile_registry.py": {
-      "bytes": 2589,
-      "sha256": "29c108efc0c63035492caaa41672a8be973fae7d317bab2142191ec5a0184e15"
+      "bytes": 2608,
+      "sha256": "ba707e82bae8a6e52d44f212549300dc5da3403872f9655a7254904e46993b81"
     },
     "ai-company-os-backend/app/engines/model_gateway/provider_contract.py": {
       "bytes": 2986,
@@ -1115,8 +1115,8 @@
       "sha256": "fb4f1944f0d83dd48970298364f639244d15a6c93b1e59d466112b9c20c1aa7c"
     },
     "ai-company-os-backend/tests/test_router_cost_review.py": {
-      "bytes": 7169,
-      "sha256": "dc979a87eb60a32a3055002dea6baf49013ce9d5b1c5a7718dd49b3b5c32eed0"
+      "bytes": 8648,
+      "sha256": "125a05932446deaae74e3f22a819e3b2c5b0007bdd0c2d434a0c8d8280f52928"
     },
     "ai-company-os-backend/tests/test_router_metric_catalog_boundary.py": {
       "bytes": 3698,
@@ -2697,6 +2697,37 @@
       "ai-company-os-frontend/tests/workflow-draft.test.cjs"
     ],
     "source_tests": "16/16 DAG + 16/16 inspector PASS; baseline 11/16, five negative methods",
+    "full_runtime": "NOT_RUN"
+  },
+  "h01_int_e04_model_cost_exact_value_20261208": {
+    "parent_git_commit": "f2e029a6da83bc11327dc970a8c2e1af8533679a",
+    "previous_manifest_blob": "f77acebf6e1b075856f68600c952e5312b0d74aa",
+    "classification": "SCOPED_EXISTING_D0_MODEL_VALUE_BOUNDARY_FIX_NOT_LIVE_ACCEPTANCE",
+    "changes": [
+      {
+        "path": "ai-company-os-backend/app/engines/model_gateway/cost_estimator.py",
+        "previous_blob": "b244e311574fd2fb31b7e30a7f4026095cbca8f2",
+        "blob": "7a56eaba9770a8ec65fa53a67b8c8ae30d3e00d2",
+        "bytes": 2701,
+        "sha256": "3faa827478c1af5ba925881a7e7e4d73776aa5e218b5c70f3e7575793f038574"
+      },
+      {
+        "path": "ai-company-os-backend/app/engines/model_gateway/profile_registry.py",
+        "previous_blob": "ec16d064a0ac12fe46c72230399e41c2c56e2a83",
+        "blob": "918116851c3b9f8bcfd92c8c2e6ebdfe899ebb53",
+        "bytes": 2608,
+        "sha256": "ba707e82bae8a6e52d44f212549300dc5da3403872f9655a7254904e46993b81"
+      },
+      {
+        "path": "ai-company-os-backend/tests/test_router_cost_review.py",
+        "previous_blob": "82d0760ce5f4fc17deb5e16350428c67b1acc3f2",
+        "blob": "d500bba5b5a2392898c3fcf0735de453e138b2d4",
+        "bytes": 8648,
+        "sha256": "125a05932446deaae74e3f22a819e3b2c5b0007bdd0c2d434a0c8d8280f52928"
+      }
+    ],
+    "source_tests": "18/18 PASS (15 regression + 3 new)",
+    "catalog": "catalog/revisions/H01_INT_E04_MODEL_COST_EXACT_VALUE_20261208.json",
     "full_runtime": "NOT_RUN"
   }
 }

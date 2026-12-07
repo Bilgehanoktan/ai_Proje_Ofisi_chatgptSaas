@@ -25,7 +25,7 @@ def valid_profile(p, registry):
     return (type(p) is ModelProfile and type(p.adapter) is AdapterPin
             and exact_pin(p.adapter, registry) and not p.adapter.effect_ceiling
             and type(p.provider) is ProviderKind
-            and all(token(v) for v in (p.model_id, p.model_revision,
+            and all(type(v) is str and token(v) for v in (p.model_id, p.model_revision,
                     p.cost_profile_ref, p.latency_profile_ref))
             and uint(p.context_limit) and uint(p.output_limit)
             and 0 < p.output_limit <= p.context_limit

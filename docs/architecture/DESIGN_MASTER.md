@@ -321,3 +321,6 @@ See docs/UI-P10J/P10J09_REAL_UI_REVIEW.md, tests/evidence/TEST_EVIDENCE_UI_P10J0
 
 ## INT-E07 — D0 DAG input boundary (2026-12-07)
 [Scoped implementation and maintenance record](../../catalog/revisions/H01_INT_E07_DAG_INPUT_BOUNDARY_20261207.json). Existing local Workflow draft validator only; authoritative approved plan and live projection unchanged. No normative architecture or acceptance change.
+
+## INT-E04 — D0 model exact-value boundary (2026-12-08)
+[Scoped catalog and maintenance](../../catalog/revisions/H01_INT_E04_MODEL_COST_EXACT_VALUE_20261208.json). Existing model/cost validation only, no new authority or normative change.
