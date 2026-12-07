@@ -31538,5 +31538,71 @@
     "limits": "No product source changes, runtime tests, grant, release, gate closure or independent acceptance. Current mounted historical archives do not match all four changed current files; no full current source ZIP available here. Queue counts unchanged.",
     "rollback": "Normal scoped governance revert.",
     "source": "progress/GOAL_INTEGRATION.json#t02_t03_cl06_root_preflight_20261207"
+  },
+  "h01_t03_changed_contract_review_20261207": {
+    "date": "2026-12-07",
+    "classification": "T03_STATIC_CHANGED_CONTRACT_REVIEW_NOT_PUBLICATION_OR_PRODUCT_ACCEPTANCE",
+    "governance_parent": "5e8f0f2b1507838853ddefa72a51423afc17446e",
+    "canonical": "3ee809241c8649c57c3e54939e35bb715cd4e092",
+    "candidate": "3bc3737f237c3d32f2eaff2de56fb1a6a8880a56",
+    "historical_source": "325ee3009b80f1d1651013e3261c9a03dd7fe4bb",
+    "worktype_fixture_blob": "f443a28be483118d4e54d8494a122126e551198d",
+    "review": [
+      {
+        "path": "product/ai-company-os-backend/app/core/orchestrator/research_command_review.py",
+        "old": "93f6fa1d3d14a8781f6d2fcd227790879e48ec63",
+        "current": "99ab2fe6fb0e23edca5627cebd4b5e6702fb57fc",
+        "finding": "Exact immutable 4107-byte historical package binder introduced; synthetic demo project restriction; returns publication candidate with published/activation/admission false, paired digests only; not live provenance or release."
+      },
+      {
+        "path": "product/ai-company-os-backend/app/core/transaction/review.py",
+        "old": "aba67f84484d1723e913f4ec2b2b5d0afd0afdad",
+        "current": "92ff17b24cac54357a54e808d14884d532f5e9ec",
+        "finding": "D0 project namespace and plan ID tightened; optional publication digests must both be absent or both valid; structural review only."
+      },
+      {
+        "path": "product/ai-company-os-backend/app/core/transaction/port.py",
+        "old": "7f2e93273d3e9543fb7c1676703632c39876db47",
+        "current": "fe7e471405f49fd3e118b44df72e472e7ef02315",
+        "finding": "Explicit for_protected_postgres route added, not a D0 fallback; physical strict expiry/COMMIT not demonstrated."
+      },
+      {
+        "path": "product/ai-company-os-backend/app/core/transaction/readback_review.py",
+        "old": "f1e3049b40ee3c22117fb5ab7b8958d661157152",
+        "current": "8be6bc4f7ca2e7989e6809b8c2d16a5b69e3497b",
+        "finding": "Publication content checked even when all six observations agree; supplied optional authority links verified including provenance; absent authority permitted for base D0 structural review only; exact match remains HOLD."
+      }
+    ],
+    "test_inventory": [
+      {
+        "path": "product/ai-company-os-backend/tests/test_research_command_review_mvp03.py",
+        "blob": "3630e347fb6bd11b7b475055f73fab749c5d847c",
+        "methods": 20
+      },
+      {
+        "path": "product/ai-company-os-backend/tests/test_workitem_readback_mvp03.py",
+        "blob": "4d0bd150c25117556a9e7d91f268dfe203d88bc7",
+        "methods": 19
+      }
+    ],
+    "tests": "NOT_RUN: exact current test/dependency checkout not available in mounted archives; 39 existing methods identified, not a recovered signed roster or new tests.",
+    "status": "T03 HOLD; preserve immutable historical package, do not change exact digest to simulate release. Review physical A1 schema and current publication provenance separately. CL06 physical OCI/digest/inventory and T02 actual HUMAN IAM/ORG remain separate gates.",
+    "counts": {
+      "DONE": 18,
+      "READY": 0,
+      "IN_PROGRESS": 0,
+      "BLOCKED": 104,
+      "HOLD": 13,
+      "PLANNED": 26,
+      "PARTIAL": 0,
+      "NOT_RUN": 0,
+      "total": 161,
+      "functions": 141
+    },
+    "product_delta": 0,
+    "test_delta": 0,
+    "acceptance_delta": 0,
+    "next": "CL06 obtain exact updated physical OCI digest/inventory and remaining security/license evidence; T03 recover current exact source/test dependencies, run bounded original 39 methods only when required, map existing A1 schema and oracle E01-E10; T02 actual issuer/provenance and membership chain. Do not claim automatic unlock or active workers.",
+    "rollback": "Normal scoped governance revert; no product modification."
   }
 }
