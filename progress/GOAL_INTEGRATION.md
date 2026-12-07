@@ -370,3 +370,97 @@ Sonuçlar toplanamaz. Aynı test tekrarları ve kaynak dosyası eşleşmesi kabu
 | HPG | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3a011bd143d8a0e581c5ccb0e3ba7263ba6fe455/progress/MASTER_INTEGRATION_CURRENT.json | 3a011bd143d8a0e581c5ccb0e3ba7263ba6fe455 | historical B 13/13 | Recorded historical PG evidence, C RLS 0/10 and D RESEARCH 0/3 NOT_RUN; updated PG image HOLD | Merkezi kayıt referansı |
 | HA | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3a011bd143d8a0e581c5ccb0e3ba7263ba6fe455/progress/MASTER_INTEGRATION_CURRENT.json | 3a011bd143d8a0e581c5ccb0e3ba7263ba6fe455 | 88/159 original test IDs recovered; 0/159 executed on approved signed successor | 71 original identities missing; 105 indirect static methods are not original roster | Merkezi kayıt referansı |
 
+
+## v1.3 — 21 alan / 63 alt modül ve yöntem envanteri (07.12.2026)
+
+Mevcut MI-PROGRESS-02-R2 taslak kaydı (87531622930b2a5dd6d4e7355407410a18d1ec45) yeniden kullanıldı. 63 alt modülün 61 tanesine öneri düzeyinde fonksiyon ID bağlantısı, 2 tanesine açık doğrudan satır boşluğu kaydedildi. 119/141 takip satırı öneri bağlantısı aldı. 315 aşama kriteri taslaktır; dondurulmuş payda değildir. Ürün ve kabul değişmedi.
+
+| Alt modül | İşlev | Öneri ID | Önceki kaynak yolu ortaklığı |
+| --- | --- | --- | --- |
+| D01-M1 | p0portfolio | E01-09, E10-11 | — |
+| D01-M2 | kpiregistry | E07-09, E09-06, E10-17 | E07-09 |
+| D01-M3 | roadmapintent | E07-10, E07-11, E03-01 | — |
+| D02-M1 | releasecatalog | E01-09, WT-XW1-09, WT-OBL-05 | — |
+| D02-M2 | featuregate | E01-10, E10-05 | — |
+| D02-M3 | freezeguard | E08-06, E08-09 | E01-07, E02-03, E06-09 |
+| D03-M1 | guidedonboarding | E10-02, E10-09 | — |
+| D03-M2 | consentcapture | NOT_MAPPED | — |
+| D03-M3 | provisioningintent | E10-02, E10-16 | — |
+| D04-M1 | orggraph | E01-06, E10-03, E10-16 | E10-02 |
+| D04-M2 | aifunctioncatalog | E04-01, E10-04 | — |
+| D04-M3 | orgprojection | E07-12, E07-06 | — |
+| D05-M1 | agentcatalog | E04-01, E07-13 | E07-13 |
+| D05-M2 | agentinstance | E04-01, E04-05, E10-04 | E04-05, E04-01, E10-01, E10-04 |
+| D05-M3 | agentrunbinding | E04-02, E02-08 | E04-02, E04-01, E10-01, E10-04, E02-08 |
+| D06-M1 | decisionintake | E06-02, E06-05, E08-09 | — |
+| D06-M2 | sodreview | E08-05, E08-08, E01-02 | — |
+| D06-M3 | escalation | E08-04, E07-17, WT-OBL-04 | E07-17 |
+| D07-M1 | admissionvalidator | E03-09, E04-03, E09-03 | E03-09, E04-03, E03-04, E03-06, E03-07, E03-08 |
+| D07-M2 | t1runcoordinator | E02-07, E02-09, E01-12 | E02-09, E04-04, E01-02, E01-04, E01-10, E10-05, E02-01, E02-02, E02-05, E10-07, E02-04 |
+| D07-M3 | runlifecycle | E04-05, E04-06, E04-07 | E04-05 |
+| D08-M1 | skillmanifestregistry | E05-01, E07-15 | E05-01 |
+| D08-M2 | capabilityresolver | E05-02, E05-03, E03-06 | E05-02, E05-03 |
+| D08-M3 | modeladaptercatalog | E04-08, E04-09, E04-12, E07-14 | E04-08, E04-12 |
+| D09-M1 | knowledgeintake | E05-05, E05-06, WT-XW1-01 | E05-05 |
+| D09-M2 | evidenceindex | E08-02, E05-08, E06-12 | E05-09 |
+| D09-M3 | memoryretention | E05-07, E05-09, E05-10 | E05-09, E05-07 |
+| D10-M1 | worktyperegistry | E01-09, E10-11, WT-XW1-02, WT-OBL-01 | E08-01, E08-02, E08-04, E08-08, E08-09 |
+| D10-M2 | worktypeexecutor | E03-02, E03-03, E03-04, E08-01, WT-XW1-03, WT-XW1-04, WT-XW1-05, WT-XW1-06, WT-XW1-07, WT-OBL-03 | E03-02, E03-03, E08-01, E08-02, E08-04, E08-08, E08-09, E03-04, E03-06, E03-07, E03-08 |
+| D10-M3 | releasereadiness | E08-01, E08-09, WT-XW1-08, WT-XW1-09, WT-XW1-10, WT-OBL-05 | E01-07, E02-03, E06-09 |
+| D11-M1 | qaobservations | E08-02, E08-03, E08-04 | — |
+| D11-M2 | independentiv | E08-05, E08-08, WT-XW1-08, WT-OBL-05 | — |
+| D11-M3 | releaseintegrity | E08-06, E08-09, WT-XW1-09 | — |
+| D12-M1 | tenantdirectory | E10-01, E10-02, E10-08 | — |
+| D12-M2 | membership | E01-01, E01-06, E10-04 | E10-02, E04-01, E10-01, E10-04 |
+| D12-M3 | entitlementregistry | E01-10, E10-05, E10-09 | — |
+| D13-M1 | dashboardprojection | E07-04, E07-05, E07-09, E07-10, E07-11, E07-12, E07-13, E07-14, E07-15, E07-16, E07-17 | E07-04 |
+| D13-M2 | officeengine | E07-01, E07-02, E07-03, E07-06, E07-07, E07-08, E07-18 | — |
+| D13-M3 | assetlicenseregistry | E08-07, E07-18 | — |
+| D14-M1 | policyauthority | E01-01, E01-02, E01-03, E01-04, E01-12 | E01-02, E01-04, E01-10, E10-05, E04-01, E10-01, E10-04 |
+| D14-M2 | witnessr1 | E02-11, E05-07, E08-06 | E01-02, E01-04, E01-10, E10-05, E05-07 |
+| D14-M3 | peptoolgateway | E05-03, E05-04, E04-13, WT-OBL-04 | E04-13 |
+| D15-M1 | eventledger | E02-12, E03-10, E07-02 | E02-12, E10-02 |
+| D15-M2 | transactionaloutbox | E02-13, E07-03 | E02-10, E04-07 |
+| D15-M3 | artifactstore | E02-14, E05-08, E06-09, E06-12 | E01-07, E02-03, E06-09, E02-14, E08-03 |
+| D16-M1 | isolationplan | E02-05, E10-06, E10-07 | E04-01, E10-01, E10-04, E02-01, E02-02, E02-05, E10-07 |
+| D16-M2 | restorefencer | E02-10, E02-11, E10-14, WT-OBL-06 | — |
+| D16-M3 | incidentflow | E04-07, E10-13, E10-14 | E02-10, E04-07 |
+| D17-M1 | budgetcontrol | E09-01, E09-02, E09-03, E09-04, E09-05 | E09-01, E09-03, E09-05, E09-04, E09-06 |
+| D17-M2 | revenueledger | E09-06, E10-10 | E09-06, E07-16 |
+| D17-M3 | commercialgate | E10-05, E10-10, WT-OBL-04 | — |
+| D18-M1 | adrledger | NOT_MAPPED | — |
+| D18-M2 | normativeledger | E08-09, E08-06 | — |
+| D18-M3 | evidencedebt | E08-02, E08-10, E08-11, E08-12, E08-13 | — |
+| D19-M1 | goalplanner | E03-01, E03-02, E03-03, E03-05, E07-10, E10-17 | E03-02, E03-03 |
+| D19-M2 | promotioncandidate | E08-10, E08-11, E10-15 | — |
+| D19-M3 | promotiongate | E08-09, E08-13 | — |
+| D20-M1 | legalbasisregistry | WT-OBL-02, WT-OBL-05 | — |
+| D20-M2 | r27applicability | WT-OBL-02, WT-OBL-05 | — |
+| D20-M3 | licenseanddeletion | E08-07, E05-09, WT-XW1-01 | E05-09 |
+| D21-M1 | provideradapter | E04-12, E04-13, E10-12 | E04-12, E05-04 |
+| D21-M2 | effectgatewayadapter | E05-03, E05-04, E04-13, E10-12 | E04-13 |
+| D21-M3 | outcomereconciler | E02-10, E04-07, WT-OBL-06 | E02-10, E04-07 |
+
+### Dar kapsam kaynak bağlantıları
+- E02-13: [product/ai-company-os-backend/app/core/event_store/outbox_review.py](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/product/ai-company-os-backend/app/core/event_store/outbox_review.py) — inspect_outbox(sample, expected, ...) ; OutboxObservation, OutboxReview. R02/D15/D21 salt okunur classification; kalıcı consumer/ordering veya dispatch uygulanmış değil.
+- E10-13: [product/ai-company-os-backend/app/observability/finance_projection.py](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/product/ai-company-os-backend/app/observability/finance_projection.py) — project_finance(review: BudgetReview) -> FinanceProjection. Yalnız finans projection; sistem geneli telemetry/alerting değil.
+- E10-14: [product/ai-company-os-backend/app/core/event_store/company_recovery.py](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/product/ai-company-os-backend/app/core/event_store/company_recovery.py) — review_recovery(cursor,members,pool,events,reader,expected_witness_sha); D0WitnessStore.append; checkpoint. D0 restore-external inceleme ve karantina; üretim backup/DR veya bağımsız custody değil.
+
+### H210 özgün yöntem envanteri
+154 kayıtlı test kimliği, 11 test modülü; 10 aynı test dosyası. 20 takip satırı ile modül düzeyinde öneri bağlantısı. Geçişli kaynak/lock ve exact oracle/receipt kapanışı yapılmadı, yeni koşum 0.
+
+| Test modülü | Tarihsel vaka | Blob ilişkisi | İlgili takip ID |
+| --- | ---: | --- | --- |
+| test_d0_snapshot_p04 | 13 | EXACT | E07-01, E07-08, E06-09 |
+| test_fenced_transition_0210 | 16 | EXACT | E02-07, E02-08, E02-09, E02-10, E04-04, E08-06 |
+| test_joint_context_0208 | 26 | EXACT | E04-10, E05-05, E05-06, E05-07 |
+| test_lifecycle_snapshot_merge_p05 | 11 | EXACT | E03-10, E07-02, E07-08 |
+| test_memory_access_0194 | 17 | EXACT | E05-05, E05-06 |
+| test_memory_store_0196 | 15 | CHANGED_OR_ABSENT | E05-05, E05-09 |
+| test_memory_witness_0209 | 23 | EXACT | E05-07, E08-06 |
+| test_model_invocation_0196 | 9 | EXACT | E04-08, E04-09, E04-12 |
+| test_runtime_memory_model_0207 | 7 | EXACT | E04-10, E05-05, E04-12 |
+| test_witnessed_sql_0209 | 7 | EXACT | E02-07, E02-11, E08-06 |
+| test_witnessed_t1_0209 | 10 | EXACT | E02-07, E02-11, E08-06 |
+
+125 eski + 16 WorkType ID ve durumları korunur. CSV 34 sütun; JSON tek ana kayıt. 13 eski kaynak yolu ve 16 WorkType kesin yol eşlemesi açık; 65 aday ve ADR hüküm denetimi sonraki tur. Rollback: yalnız bu katalog commit'inin normal revert'i.
