@@ -30556,5 +30556,33 @@
     "acceptance_delta": 0,
     "limits": "Dependency mapping partial, no actual running workers, READY read-only only; Excel exporter still to be materialized. No owner/security approval inferred.",
     "rollback": "Normal scoped revert."
+  },
+  "h01_smart_next_tasks_views_export_20261207": {
+    "classification": "DERIVED_VIEWS_NOT_NEW_MASTER_OR_PRODUCT_TEST",
+    "parent": "7c077c63d9acb6cf916f2c38ac634257b6e11521",
+    "files": {
+      "progress/GOAL_INTEGRATION.json": "e2f91abd048e700941133414aad018320eb7afdb",
+      "progress/GOAL_INTEGRATION.csv": "e64fe7d01a8eb4889b8b67aaed2cd968365484c8",
+      "progress/NEXT_TASKS.csv": "02311122b99247dd27bef7df096aa4da6e1d8e36",
+      "progress/NEXT_TASKS.md": "34e5bd1cce49b2d8a1fed3571a80e6b3844fb9ad",
+      "scripts/governance/derive_next_tasks.cjs": "5d9d30ec2d9ef52d794cf61f243889587f3c6ec1",
+      "scripts/governance/export_next_tasks.py": "88b8a6bfd0c1cdcb2eabb2639f962683f33c2e5b"
+    },
+    "views": 12,
+    "functions": 141,
+    "actions": 152,
+    "checks": [
+      "12 views and 141 master rows",
+      "snapshot stats retained",
+      "review is not an unlock",
+      "scoped D0 DONE cannot release product dependency",
+      "unverified gate cannot unlock",
+      "review completion regenerates ready and done",
+      "authority changes regenerate blocked view"
+    ],
+    "product_delta": 0,
+    "acceptance_delta": 0,
+    "full_xlsx_export": "NOT_RUN_REAL_MASTER_IN_LOCAL_ENV",
+    "rollback": "Normal scoped revert"
   }
 }

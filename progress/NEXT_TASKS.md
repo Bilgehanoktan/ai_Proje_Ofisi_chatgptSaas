@@ -45,3 +45,11 @@ Source: GOAL_INTEGRATION.json (141 stable IDs + 11 technical subactions; no new 
 - `node scripts/governance/derive_next_tasks.cjs progress/GOAL_INTEGRATION.json` recalculates queue order from task/gate data. No background work; source/authority proof remains external to this helper.
 - Excel/CSV views are snapshots generated from the same master JSON; source changes require refresh. Existing free-text dependencies remain authoritative until exact edges are reviewed. Partial dependency mappings never allow gated product execution.
 - 11/11 queue checks passed; product tests 0; no product code/metrics changed. Normal governance revert restores previous catalog.
+
+## Export ve yenileme
+
+- `node scripts/governance/derive_next_tasks.cjs progress/GOAL_INTEGRATION.json --views` 12 görünümü yeniden hesaplar.
+- `python scripts/governance/export_next_tasks.py progress/GOAL_INTEGRATION.json --csv-dir export` (Node + Python standard library).
+- `python scripts/governance/export_next_tasks.py progress/GOAL_INTEGRATION.json --xlsx AIOS_NEXT_TASKS.xlsx` (Node + artifact_tool authoring environment; no product dependency).
+- Gate-review ilişkileri yalnız bilgi; review DONE ilgili gate'i açmaz. Scoped D0 DONE gerçek ürün bağımlılığını karşılamaz. Gerçek ürün yazma READY yok.
+- Tam XLSX gerçek master ile yerel koşum NOT_RUN; 12 view structures and derivation validated in connector context. No product acceptance credit.
