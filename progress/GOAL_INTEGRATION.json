@@ -24566,4 +24566,124 @@
     "next": "CL06 physical OCI/security/license; T03 physical schema/current publication provenance; T02 issuer/ORG.",
     "rollback": "Scoped governance revert; product unchanged."
   }
+,
+  "h01_t03_exact_sql_inventory_20261207": {
+    "date": "2026-12-07",
+    "classification": "EXACT_SQL_INVENTORY_AND_DISPOSABLE_D0_SCHEMA_DIAGNOSTIC_NOT_PRODUCT_ACCEPTANCE",
+    "governance_parent": "37dbe2e78f9cc4cfe5c8233b254c19f1a7594e19",
+    "canonical": "f2e029a6da83bc11327dc970a8c2e1af8533679a",
+    "candidate": "889bab154924d00587682bbafd43ad31e6d8f24b",
+    "source_archive": "0f131276e28de4a3651b13d2881ceb40483a5b15.zip",
+    "sql_paths": [
+      {
+        "path": "database/0192/candidate_event_outbox_fence.sql",
+        "blob": "6e4780bf9f267c0926b40d582d5afdbd6faa543c"
+      },
+      {
+        "path": "database/0193/candidate_run_head.sql",
+        "blob": "180924e97ee1f31fa27332941a41e37fdf73017e"
+      },
+      {
+        "path": "database/0194/candidate_transition_roles.sql",
+        "blob": "7b5d374bb7973b283e4fcfa0d796ed6128ef9d27"
+      },
+      {
+        "path": "database/0195/candidate_admission_budget.sql",
+        "blob": "d5dc6abc045da14ef42e88b4e85e50e9062a1b27"
+      },
+      {
+        "path": "database/0196L/candidate_lease_settlement.sql",
+        "blob": "e4c9a84ff705c39486579c393b1f3aaef9e34da9"
+      },
+      {
+        "path": "database/0203T/terminal_command_anchors.sql",
+        "blob": "0b5f9725f4020e4f41ec1a0090efa9cddc8a050f"
+      },
+      {
+        "path": "database/0204C/company_event_order.sql",
+        "blob": "edb2ef263204b89f88f172000ecb031428a027e4"
+      },
+      {
+        "path": "database/migrations/0183_D0_PHYSICAL_CANDIDATE.sql",
+        "blob": "8e6b4a4e886459be74ae575becd5917c5f070fab"
+      },
+      {
+        "path": "product/ai-company-os-backend/assignment_review.sql",
+        "blob": "3e887b10263f44b601f6a811a89687b2ee4d864e"
+      },
+      {
+        "path": "product/ai-company-os-backend/operations.sql",
+        "blob": "3443f6581eb3a8d3894aea0b620f2b8d6dba9b2a"
+      },
+      {
+        "path": "product/ai-company-os-backend/schema.sql",
+        "blob": "32b7609b18e8a53420f17d23f4b53544e7f6f6ad"
+      },
+      {
+        "path": "tests/integration/postgres_0183_probe.sql",
+        "blob": "8af932344413025d7bf6e3e7995df1ae3aac6ec0"
+      }
+    ],
+    "source_checks": "12/12 local Git blob matches to both complete remote trees; neither tree truncated",
+    "sqlite": {
+      "version": "3.46.1",
+      "execution": "Fresh :memory: schema.sql + operations.sql + assignment_review.sql executed successfully",
+      "tables": [
+        "op_assignment_review",
+        "op_entry",
+        "op_member",
+        "op_notice",
+        "op_team",
+        "org_binding",
+        "org_definition_ref",
+        "org_instance_ref",
+        "org_notice",
+        "org_position",
+        "org_revision",
+        "org_unit"
+      ],
+      "foreign_key_check": "0 violations on empty schema only"
+    },
+    "a1_exact_table_names_absent": [
+      "project_heads",
+      "project_revisions",
+      "worktype_versions",
+      "worktype_scope_bindings",
+      "workitem_heads"
+    ],
+    "scope": "Static standalone .sql name inventory plus empty SQLite schema diagnostic. Not exhaustive of dynamic SQL or authoritative equivalents. Does not establish actual Project/WorkType/WorkItem custody, publication, IAM or PostgreSQL COMMIT. No repeated original T03 tests, no product source modification, no migration or new authorization.",
+    "local_report": {
+      "name": "AIOS_T03_SQL_INVENTORY_20261207.json",
+      "bytes": 5642,
+      "sha256": "19c94b7ebabd76bd77644b8d1b36bcb03201f82b4c57cd4c08864ac87bb3d2ae",
+      "uploaded": false
+    },
+    "counts_before": {
+      "READY": 0,
+      "IN_PROGRESS": 0,
+      "PARTIAL": 0,
+      "BLOCKED": 104,
+      "HOLD": 13,
+      "DONE": 18,
+      "NOT_RUN": 0,
+      "PLANNED": 26
+    },
+    "counts_after": {
+      "READY": 0,
+      "IN_PROGRESS": 0,
+      "PARTIAL": 0,
+      "BLOCKED": 104,
+      "HOLD": 13,
+      "DONE": 18,
+      "NOT_RUN": 0,
+      "PLANNED": 26
+    },
+    "product_source_delta": 0,
+    "new_product_tests": 0,
+    "root_gate_delta": 0,
+    "acceptance_delta": 0,
+    "cl06_physical_branch": "54ed4663893125fc81dcd5c19e9b9caa8805bfd3; no newer commit on review/cl06-windows-physical-closure-20261205",
+    "next": "T03 Data/Runtime and MI10 exact approved physical mapping/authority; existing immutable WorkType package remains unpublished. CL06 actual updated OCI evidence and residual security/license; T02 real issuer/ORG. Do not count this diagnostic as task completion.",
+    "rollback": "Normal scoped governance revert; product unchanged."
+  }
 }
