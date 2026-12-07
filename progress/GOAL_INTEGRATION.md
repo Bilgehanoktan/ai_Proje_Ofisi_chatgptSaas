@@ -534,3 +534,7 @@ CL02:REVIEW, CL05:REVIEW, CL06:REVIEW, E05-10:REVIEW, E07-10:REVIEW DONE (salt o
 | PLANNED | 26 | 26 | 0 |
 
 En yüksek etki (örtüşen transitive reach; unlock değildir): CL06 77, T03 70, T02 65, T04 58, T05 48. Ayrıntı: `GOAL_INTEGRATION.json#ready_and_dependency_review_20261207`.
+
+
+## 07.12.2026 — INT-E07 / E07-11 scoped DAG source integration (latest)
+Canonical `f2e029a6da83bc11327dc970a8c2e1af8533679a`, candidate `889bab154924d00587682bbafd43ad31e6d8f24b`. Existing reviewDraft fixed: baseline 11/16, fixed 16/16 + inspector 16/16 PASS, strict TS PASS; five new negative methods. Two product paths replaced; 588/596 manifest entries retained; 13 A10/B2/C1 differences unchanged. E07-11 live T06/T11 BLOCKED; 141 functions, 161 operational steps: DONE 18, READY 0, IN_PROGRESS 0, BLOCKED 104, HOLD 13, PLANNED 26; all deltas 0. Full build/browser NOT_RUN and full current binary ZIP HOLD; scoped ZIP 12/12 CRC. Next CL06 physical OCI/security/license, T03 physical A1/current release, T02 real issuer/ORG, independent source connections. [Catalog](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f2e029a6da83bc11327dc970a8c2e1af8533679a/catalog/revisions/H01_INT_E07_DAG_INPUT_BOUNDARY_20261207.json). No acceptance change.

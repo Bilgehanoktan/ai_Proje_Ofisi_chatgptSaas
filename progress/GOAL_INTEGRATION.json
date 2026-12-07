@@ -11,9 +11,9 @@
     "extraction": "All nine sheets, 319 parsed lines; cell display values only. Original workbook formulas, styles and binary not represented."
   },
   "pins": {
-    "governance": "6b6ccc45cadc927f0dd2be5bb87f88ed2927e455",
-    "canonical": "3ee809241c8649c57c3e54939e35bb715cd4e092",
-    "candidate": "3bc3737f237c3d32f2eaff2de56fb1a6a8880a56",
+    "governance": "b31684bd7d2328630e16a87e8cb7e5f0bf1d3b12",
+    "canonical": "f2e029a6da83bc11327dc970a8c2e1af8533679a",
+    "candidate": "889bab154924d00587682bbafd43ad31e6d8f24b",
     "reporting": "b6983047430cecde80a02c6384a22fe80301ad93"
   },
   "update_rule": "JSON is the operational tracking source; MD and CSV are derived views. Update exact task ID, completed evidence, residual work, gate, owner, source pin and exit condition in the same version. No duplicate tasks or test credit. A changed source or authority requires scoped re-review. Integration denominator remains unapproved. Bakım/teşhis alanları da aynı stable ID altında tutulur. Bir arıza ayrı incident ID ile fonksiyona bağlanır; gerçek semptom, evidence SHA, root cause, fix commit, regression, rollback ve outcome doğrulanmadan kapatılmaz. Öneri alanları çalıştırılabilir runbook değildir. Design Master/ADR→stable ID→oracle→exact original test method and raw receipt; historical proof retained with source pin; no duplicate count. EXCEL/OBLIGATION separate non-denominator child scope of E10-11. RESEARCH-first unchanged.",
@@ -4203,7 +4203,7 @@
           "Bağlantı": "DAG → UI",
           "Öncelik": "P1",
           "Durum": "İNCELEME",
-          "Mevcut kanıt / tekrar etme": "Plan §26 | 07.12 static review: WorkflowDraft/reviewDraft: local edge/wave draft, historical pinned plan, endpoint/duplicate/cycle checks; no Orchestrator plan mutation.",
+          "Mevcut kanıt / tekrar etme": "Plan §26 | 07.12 static review: WorkflowDraft/reviewDraft: local edge/wave draft, historical pinned plan, endpoint/duplicate/cycle checks; no Orchestrator plan mutation. | 07.12 D0 DAG input fix: two branches integrated; 16/16 draft + 16/16 inspector PASS; five new negative tests. Live T06/T11 BLOCKED. https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f2e029a6da83bc11327dc970a8c2e1af8533679a/catalog/revisions/H01_INT_E07_DAG_INPUT_BOUNDARY_20261207.json",
           "Sadece kalan iş": "T06/T11: authorized approved-plan revision/digest and DAG status readback; draft separate; stale/tenant/graph negative tests.",
           "Bağımlılık / engel": "T06; T11; exact owner/schema/security scope remains",
           "Ölçülebilir çıkış": "Doğru DAG ve durum",
@@ -4212,16 +4212,16 @@
           "Plan §": "23–26",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
           "Türkçe işlev açıklaması": "İş akışı taslağı ve DAG durumunu yönetim ekranına taşır.",
-          "Olası arıza belirtisi": "Workflow grafiği gerçek planla uyuşmaz. (Olası belirti; gözlenmiş incident iddiası değil.)",
+          "Olası arıza belirtisi": "Yerel sentetik doğrulamada geçersiz görev kimliği kabulü veya hatalı koleksiyonda istisna yeniden üretildi; gerçek üretim incident değil.",
           "İlk teşhis (öneri)": "Draft/approved plan ve DAG projection karşılaştır. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
           "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: Gerçek DAG/plan read model farkı. Güvenlik veya otorite kapısını bypass etme.",
           "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-frontend/features/workflow/WorkflowDraft.tsx",
-          "Kaynak blob / doğrulama": "fa720e2e7f022fd8053cdc0e4ae5434ef384f1ef @ 3ee809241c8649c57c3e54939e35bb715cd4e092; Git tree path/blob doğrulandı; sembol/çağrı ilişkisi doğrulanmadı.",
+          "Kaynak blob / doğrulama": "68bbacc4570bc7eeee3b03d8dab31d1a1042e537 @ f2e029a6da83bc11327dc970a8c2e1af8533679a; exact SHA-256 and Git blob readback. Previous WorkflowDraft.tsx pin retained.",
           "Kesin sınıf/metot/API/DB/event": "WorkflowDraft; reviewDraft; live API/DB/event/owner open.",
           "Girdi/çıktı sözleşmesi": "Bağlantı düzeyi: DAG → UI. Kesin şema, tip, örnek ve hata kodu henüz doğrulanmadı; plan §23–26 esas.",
-          "Onarım doğrulaması": "Doğru DAG ve durum. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor.",
+          "Onarım doğrulaması": "Baseline 11/16; fixed 16/16 + inspector 16/16, strict TS PASS; 5 yeni negatif test. Full build/browser NOT_RUN.",
           "Rollback / onarım sınırı": "Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
-          "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı",
+          "Bakım olayı durumu": "YEREL SENTETİK KUSUR — düzeltildi, iki dala aktarıldı; gerçek kabul değil.",
           "Design Master / ADR bağlantısı": "DEC-30 §§13–14; related ADR-11 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/docs/0158/AI_Company_OS_DESIGN_MASTER_DOC_REV_0158_RECOVERY_ADAY.md#L93992-L94035",
           "Kabul testi / oracle eşlemesi": "RT-006/008; studio-specific oracle pending | Çıkış: Doğru DAG ve durum",
           "Geçmiş test kanıtı referansı": "HE07;HW1;HW8;HU3;H226 — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil",
@@ -4240,7 +4240,7 @@
           "Sorumlu": "ChatGPT — kaynak; ilgili MI owner; Codex — fiziksel doğrulama",
           "Çalışma ortamı": "Yetkili izole DEV / gerçek readback ve browser ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yeni gerçek bağlantı ve gerekli test",
-          "Son işlem": "WorkflowDraft/reviewDraft: local edge/wave draft, historical pinned plan, endpoint/duplicate/cycle checks; no Orchestrator plan mutation."
+          "Son işlem": "07.12 D0 DAG input fix: two branches integrated; 16/16 draft + 16/16 inspector PASS; five new negative tests. Live T06/T11 BLOCKED."
         },
         {
           "Takip ID": "E07-12",
@@ -10236,7 +10236,7 @@
           "Sorumlu": "ChatGPT — kaynak; ilgili MI owner; Codex — fiziksel doğrulama",
           "Çalışma ortamı": "Yetkili izole DEV / gerçek readback ve browser ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yeni gerçek bağlantı ve gerekli test",
-          "Son işlem": "WorkflowDraft/reviewDraft: local edge/wave draft, historical pinned plan, endpoint/duplicate/cycle checks; no Orchestrator plan mutation.",
+          "Son işlem": "07.12 D0 DAG input fix: two branches integrated; 16/16 draft + 16/16 inspector PASS; five new negative tests. Live T06/T11 BLOCKED.",
           "Açık ön koşul": "T06; T11",
           "Kapsam sınırı": "Ürün bağlantısı; statik inceleme ayrı; gerçek kabul yok | Yetki/onay HOLD | Diğer ön koşullar: T06; T11; exact owner/schema/security scope remains",
           "MI": "MI-02/05/06",
@@ -12537,14 +12537,14 @@
         {
           "Takip ID": "E07-11",
           "Fonksiyon": "Workflow Studio",
-          "Olası arıza belirtisi": "Workflow grafiği gerçek planla uyuşmaz. (Olası belirti; gözlenmiş incident iddiası değil.)",
+          "Olası arıza belirtisi": "Yerel sentetik doğrulamada geçersiz görev kimliği kabulü veya hatalı koleksiyonda istisna yeniden üretildi; gerçek üretim incident değil.",
           "İlk teşhis (öneri)": "Draft/approved plan ve DAG projection karşılaştır. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
           "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: Gerçek DAG/plan read model farkı. Güvenlik veya otorite kapısını bypass etme.",
           "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-frontend/features/workflow/WorkflowDraft.tsx",
           "Kesin sınıf/metot/API/DB/event": "WorkflowDraft; reviewDraft; live API/DB/event/owner open.",
-          "Onarım doğrulaması": "Doğru DAG ve durum. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor.",
+          "Onarım doğrulaması": "Baseline 11/16; fixed 16/16 + inspector 16/16, strict TS PASS; 5 yeni negatif test. Full build/browser NOT_RUN.",
           "Rollback / onarım sınırı": "Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
-          "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı"
+          "Bakım olayı durumu": "YEREL SENTETİK KUSUR — düzeltildi, iki dala aktarıldı; gerçek kabul değil."
         },
         {
           "Takip ID": "E07-12",
@@ -18809,8 +18809,8 @@
   "next_tasks": {
     "schema": "1.0",
     "snapshot_id": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
-    "canonical": "3ee809241c8649c57c3e54939e35bb715cd4e092",
-    "candidate": "3bc3737f237c3d32f2eaff2de56fb1a6a8880a56",
+    "canonical": "f2e029a6da83bc11327dc970a8c2e1af8533679a",
+    "candidate": "889bab154924d00587682bbafd43ad31e6d8f24b",
     "classification": "OPERATIONAL_QUEUE_NOT_AUTHORITY_OR_ACCEPTANCE",
     "policy": {
       "ready": "Only verified bounded action; read-only review does not clear gate.",
@@ -21378,7 +21378,7 @@
         "critical_path": "",
         "action": "T06/T11: authorized approved-plan revision/digest and DAG status readback; draft separate; stale/tenant/graph negative tests.",
         "repeat": "KOŞULLU — yeni gerçek bağlantı ve gerekli test",
-        "last_action": "WorkflowDraft/reviewDraft: local edge/wave draft, historical pinned plan, endpoint/duplicate/cycle checks; no Orchestrator plan mutation.",
+        "last_action": "07.12 D0 DAG input fix: two branches integrated; 16/16 draft + 16/16 inspector PASS; five new negative tests. Live T06/T11 BLOCKED.",
         "scope": "Ürün bağlantısı; statik inceleme ayrı; gerçek kabul yok",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
@@ -24466,5 +24466,45 @@
     },
     "limits": "No product source changes, runtime tests, grant, release, gate closure or independent acceptance. Current mounted historical archives do not match all four changed current files; no full current source ZIP available here. Queue counts unchanged.",
     "rollback": "Normal scoped governance revert."
+  },
+  "h01_int_e07_dag_input_boundary_integration_20261207": {
+    "classification": "ACTUAL_SCOPED_PRODUCT_SOURCE_INTEGRATION_NOT_LIVE_GATE_CLOSURE",
+    "canonical": "f2e029a6da83bc11327dc970a8c2e1af8533679a",
+    "candidate": "889bab154924d00587682bbafd43ad31e6d8f24b",
+    "governance_parent": "b31684bd7d2328630e16a87e8cb7e5f0bf1d3b12",
+    "catalog_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f2e029a6da83bc11327dc970a8c2e1af8533679a/catalog/revisions/H01_INT_E07_DAG_INPUT_BOUNDARY_20261207.json",
+    "task": "E07-11",
+    "module_delta": 1,
+    "new_tests": 5,
+    "source_paths": 2,
+    "tests": "baseline 11/16; fixed 16/16 + inspector 16/16; strict PASS",
+    "counts_before": {
+      "READY": 0,
+      "IN_PROGRESS": 0,
+      "PARTIAL": 0,
+      "BLOCKED": 104,
+      "HOLD": 13,
+      "DONE": 18,
+      "NOT_RUN": 0,
+      "PLANNED": 26
+    },
+    "counts_after": {
+      "READY": 0,
+      "IN_PROGRESS": 0,
+      "PARTIAL": 0,
+      "BLOCKED": 104,
+      "HOLD": 13,
+      "DONE": 18,
+      "NOT_RUN": 0,
+      "PLANNED": 26
+    },
+    "stable_functions": 141,
+    "operational_steps": 161,
+    "source_divergences": 13,
+    "root_gate_delta": 0,
+    "acceptance_delta": 0,
+    "scope": "D0; original proof snapshot preserved; full build/browser and full ZIP not run/available",
+    "next": "CL06 physical OCI/security/license; T03 A1/current release; T02 HUMAN issuer/ORG; independent existing motor connections",
+    "rollback": "Normal scoped revert on both branches"
   }
 }
