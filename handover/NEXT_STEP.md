@@ -169,3 +169,7 @@ Existing D0 command binder, WorkItem/T1 draft and roster now reuse the same synt
 ## Rev54 — CL-06 WorkItem optional authority link readback (2026-12-02)
 - `inspect_workitem_readback()` now checks any supplied Project/WorkType/Binding authority pins using existing detailed link validation; absent optional pins retain D0-only match. `inspect_workitem_authority_readback()` still requires authority pins; no real identity, grant, persistence or COMMIT. Baseline 17/19 methods (2 new fail, 7 failing subcases); selected 28/28 PASS after, 30/30 manifest input pins each parent. See `catalog/revisions/H01_REV54_CL06_WORKITEM_AUTHORITY_READBACK_20261202.json`.
 - Actual PG, signed consumers, full build, browser and independent acceptance NOT_RUN/HOLD. CL01/02 Codex separate; signed A/B, native C, physical WorkItem/results/QA remain open. No new API/DB/event/schema or authority. Scoped normal revert; no main/CI/PROD changes.
+
+
+## INT-E07 — next after D0 DAG input boundary (2026-12-07)
+Preserve 32 scoped tests and exact hashes; do not rerun without affected change. E07-11 live authorized plan revision/digest and DAG projection remain T06/T11 BLOCKED. Prioritize CL06 physical OCI/security/license, T03 physical A1/current provenance, T02 real issuer/ORG; continue independent existing motor connections under exact owner/manifest. Full binary archive delivery remains open. No real grants/COMMIT, main/CI/PROD or independent acceptance.
