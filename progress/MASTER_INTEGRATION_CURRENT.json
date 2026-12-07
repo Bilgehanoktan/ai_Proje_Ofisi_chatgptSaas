@@ -30490,5 +30490,71 @@
     "acceptance_delta": 0,
     "remaining": "Exact ADR status/owner; 13 legacy + 16 WorkType paths; 65 candidate dedup; method-level oracle and raw log/transitive closure; denominator approval. RESEARCH-first unchanged.",
     "rollback": "Normal revert of this catalog-only commit."
+  },
+  "h01_smart_next_tasks_v1_4_20261207": {
+    "date": "2026-12-07",
+    "classification": "OPERATIONAL_ACTION_QUEUE_NOT_PRODUCT_AUTHORITY",
+    "parent": "37325e90cf509b9583cd270b63836ab596037c62",
+    "canonical": "3ee809241c8649c57c3e54939e35bb715cd4e092",
+    "candidate": "3bc3737f237c3d32f2eaff2de56fb1a6a8880a56",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "files": {
+      "progress/GOAL_INTEGRATION.json": "aa48132781e1d34f1123225ee03d452bf052cab0",
+      "progress/GOAL_INTEGRATION.csv": "e64fe7d01a8eb4889b8b67aaed2cd968365484c8",
+      "progress/GOAL_INTEGRATION.md": "688de9f8025e3e7aed1a15d433931a3b26287c31",
+      "progress/NEXT_TASKS.md": "9bac60bc26bd5d27bcbd348a4d57feb1f091582f",
+      "progress/NEXT_TASKS.csv": "df426de32f4d830eaff51c4e341fff308b8dc485",
+      "scripts/governance/derive_next_tasks.cjs": "81c4be8906a2d46ce39d2bf047b774598391328f",
+      "docs/master-integration/WORKING_STANDARD.md": "4e8fe94435ae6479d465577fd951a2f1bd55616c"
+    },
+    "counts": {
+      "functions": 141,
+      "columns": 45,
+      "technical_actions": 11,
+      "states": {
+        "READY": 14,
+        "IN_PROGRESS": 0,
+        "PARTIAL": 0,
+        "BLOCKED": 95,
+        "HOLD": 12,
+        "DONE": 5,
+        "NOT_RUN": 0,
+        "PLANNED": 26
+      },
+      "checks": 11
+    },
+    "ready_ids": [
+      "CL02:REVIEW",
+      "CL06:REVIEW",
+      "CL05:REVIEW",
+      "E05-10",
+      "CL03/04:ROSTER",
+      "CL01:REVIEW",
+      "E07-10",
+      "E07-11",
+      "E07-12",
+      "E07-13",
+      "E07-14",
+      "E07-15",
+      "E07-16",
+      "E07-17"
+    ],
+    "metrics": {
+      "source": "583/596",
+      "plan": "55/170",
+      "core": "12/16",
+      "ui": "21/40",
+      "cl06": "4/10",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7",
+      "integration": "HESAPLANAMADI",
+      "weighted": "HESAPLANAMADI"
+    },
+    "product_delta": 0,
+    "new_product_tests": 0,
+    "acceptance_delta": 0,
+    "limits": "Dependency mapping partial, no actual running workers, READY read-only only; Excel exporter still to be materialized. No owner/security approval inferred.",
+    "rollback": "Normal scoped revert."
   }
 }
