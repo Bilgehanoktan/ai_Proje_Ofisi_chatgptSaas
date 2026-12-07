@@ -28,8 +28,9 @@ def valid_currency(value):
     return type(value) is str and len(value)==3 and value.isascii() and value.isalpha() and value.isupper()
 
 def cost_digest(p):
-    if (type(p) is not CostProfile or not digest_ok(p.profile_digest)
-            or not token(p.reference) or not valid_currency(p.currency)
+    if (type(p) is not CostProfile or type(p.profile_digest) is not str
+            or not digest_ok(p.profile_digest)
+            or type(p.reference) is not str or not token(p.reference) or not valid_currency(p.currency)
             or not all(uint(v) for v in (p.token_unit,p.input_minor,p.output_minor,p.fixed_minor))
             or p.token_unit==0):
         raise ValueError("COST_PROFILE_INVALID")
@@ -38,9 +39,10 @@ def cost_digest(p):
 
 def estimate_cost(p, expected_digest, profile_pin, reference, currency, input_tokens, output_tokens):
     try:
-        if not digest_ok(expected_digest) or cost_digest(p)!=expected_digest:
+        if type(expected_digest) is not str or not digest_ok(expected_digest) or cost_digest(p)!=expected_digest:
             return CostEstimate("COST_PIN_HOLD")
-        if (p.profile_digest,p.reference,p.currency)!=(profile_pin,reference,currency):
+        if (type(profile_pin) is not str or type(reference) is not str or type(currency) is not str
+                or (p.profile_digest,p.reference,p.currency)!=(profile_pin,reference,currency)):
             return CostEstimate("COST_BINDING_HOLD")
         if not uint(input_tokens) or not uint(output_tokens) or output_tokens==0:
             return CostEstimate("COST_TOKEN_HOLD")
