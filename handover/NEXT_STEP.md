@@ -159,3 +159,7 @@ Preserve existing 6/6 local fixture/static evidence; no routine rerun. Actual au
 
 ## INT-E06 — next after D0 request draft source integration (2026-12-06)
 Preserve 7/7 local helper tests. Do not treat the D0 local draft as a real authorized POST or receipt. Complete CL02 signed runtime review and original roster; CL05 native security/license and CL06 immutable PG image. Continue existing Orchestrator/Runtime/Memory seams with exact ownership; physical full UI and authorized same-ID request readback after their own gates. No repeated builds, main, CI, PROD or actual grants/COMMIT.
+
+
+## INT-E07 — next after D0 DAG input boundary (2026-12-07)
+Preserve 32 scoped tests and exact hashes; do not rerun without affected change. E07-11 live authorized plan revision/digest and DAG projection remain T06/T11 BLOCKED. Prioritize CL06 physical OCI/security/license, T03 physical A1/current provenance, T02 real issuer/ORG; continue independent existing motor connections under exact owner/manifest. Full binary archive delivery remains open. No real grants/COMMIT, main/CI/PROD or independent acceptance.
