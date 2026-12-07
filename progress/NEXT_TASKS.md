@@ -25,3 +25,8 @@ En yüksek etki (örtüşen transitive reach; unlock değildir): CL06 77, T03 70
 - CL03/04 roster: Özgün kalan 6 modül/71 metot listesini yerel runner/ham log veya exact Git kaydından kurtar; bulunamazsa yetkili mevcut kapsam için açık successor seçimi. 105 statik yöntem ikame değil.
 
 READY 0; mevcut gate/owner şartları korunur. `node scripts/governance/derive_next_tasks.cjs progress/GOAL_INTEGRATION.json --views` ile türetilir.
+
+## Current root-gate preflight — 07.12.2026
+- T03: historical RESEARCH candidate pins 4/8 match current canonical; both live manifest sets 8/8 match. Historical package stays unchanged; exact changed-source and physical A1 review plus actual publication decision remain. No automatic release.
+- T02: D0SessionResolver is not real issuer/ORG provenance; signed A10 and authorized chain remain.
+- CL06: Docker/psql and physical updated OCI unavailable in current environment; exact image/inventory, nonroot and C/D remain. Counts unchanged. Details: `GOAL_INTEGRATION.json#t02_t03_cl06_root_preflight_20261207`.
