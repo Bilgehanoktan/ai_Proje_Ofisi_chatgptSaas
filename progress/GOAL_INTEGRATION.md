@@ -1,3 +1,9 @@
+# 08.12.2026 — Güncel rapor ve 24 alan uzlaştırması
+
+Kanonik `d37166e5339aa7f2b3b7ec9d86d8f831fea8ac32`, aday `9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a`; yönetişim ebeveyni `bcc960124d87018314640b5109b66c3b7fd31ff4`. T01 ve kaynak referansları düzeltildi: 593/601 manifest girişleri, 588/601 eşleşme, 13 fark (8 eksik + 5 farklı); path/size 593/593 + 601/601, tam byte rehash NOT_RUN. 24 alan TRACK-0227 ordinal puanları korunarak güncel kapsam/kanıt/kalan iş eklendi. Kritik yol açık ve DONE ayrıldı. 141 fonksiyon + 38 teknik kayıt = 179; DONE 36 (5 fonksiyon, 31 teknik); BLOCKED 104, HOLD 13, PLANNED 26; kalan 143. Kaynak/test/ürün kabulü ve görev sayıları değişmedi. Yeni çalışma zamanı testi yok; genel geliştirme/entegrasyon HESAPLANAMADI. [24 alan](DEVELOPMENT_TRACKER_24.md) · [Ana kayıt](GOAL_INTEGRATION.json).
+
+---
+
 # 08.12.2026 — Kanıtlı alt kapsam kapanışı (H01)
 
 141 sabit fonksiyon ve önceki 161 operasyonel kayıt korunur. Daha önce tamamlanan **18 alt işlem** ayrı DONE olarak kaydedildi (9 D0 kaynak düzeltmesi + 9 teknik/tarihsel kapsam); DONE 18 → 36, toplam takip kaydı 161 → 179; açık 104 BLOCKED + 13 HOLD + 26 PLANNED = 143, değişmedi. Tamamlanan alt kapsamı tekrar geliştirme/test etme. Açık satırlar yalnız gerçek kalan ürün kapısını temsil eder. Metrik/kabul ve 13 kaynak farkı değişmedi. Kaynak postimage karşılaştırması: 20/20 iki ürün dalında eşleşti; tarihsel kanıt yeni koşum değildir. [Tek ana kayıt](GOAL_INTEGRATION.json). Canonical d37166e5339aa7f2b3b7ec9d86d8f831fea8ac32; candidate 9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a. Yeni ürün kodu/test/CI/PROD/acceptance yok.

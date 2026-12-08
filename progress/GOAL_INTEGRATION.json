@@ -11,10 +11,11 @@
     "extraction": "All nine sheets, 319 parsed lines; cell display values only. Original workbook formulas, styles and binary not represented."
   },
   "pins": {
-    "governance": "4270f5eefcc5232dbeda26741ca565094731d17f",
+    "governance": "bcc960124d87018314640b5109b66c3b7fd31ff4",
     "canonical": "d37166e5339aa7f2b3b7ec9d86d8f831fea8ac32",
     "candidate": "9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a",
-    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93"
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "governance_note": "Previous verified governance HEAD, not self-referential current commit."
   },
   "update_rule": "JSON is the operational tracking source; MD and CSV are derived views. Update exact task ID, completed evidence, residual work, gate, owner, source pin and exit condition in the same version. No duplicate tasks or test credit. A changed source or authority requires scoped re-review. Integration denominator remains unapproved. Bakım/teşhis alanları da aynı stable ID altında tutulur. Bir arıza ayrı incident ID ile fonksiyona bağlanır; gerçek semptom, evidence SHA, root cause, fix commit, regression, rollback ve outcome doğrulanmadan kapatılmaz. Öneri alanları çalıştırılabilir runbook değildir. Design Master/ADR→stable ID→oracle→exact original test method and raw receipt; historical proof retained with source pin; no duplicate count. EXCEL/OBLIGATION separate non-denominator child scope of E10-11. RESEARCH-first unchanged.",
   "metrics": {
@@ -56,7 +57,7 @@
       "representation": "cached display values, not XLSX formulas",
       "rows": [
         [
-          "07.12.2026  •  RESEARCH-first  •  Fonksiyon bazlı çalışma envanteri; resmî entegrasyon oranı HESAPLANAMADI",
+          "08.12.2026 • RESEARCH-first • Güncel snapshot; 125 özgün + 16 ayrı WorkType fonksiyonu; 38 teknik işlem; oranlar kabul ayrı",
           "",
           "",
           "",
@@ -81,7 +82,7 @@
           "Toplam",
           "Oran",
           "",
-          "Takip envanteri",
+          "Özgün 125 fonksiyon sınıflaması",
           "Satır",
           "Not"
         ],
@@ -173,7 +174,7 @@
           "",
           "TOPLAM",
           "125",
-          "İş satırı; kabul paydası değil"
+          "125 özgün satır; 16 WorkType ve 38 teknik işlem ayrı"
         ],
         [
           "Paket bazında iş satırı dağılımı — kanonik ilerleme yüzdesi değildir",
@@ -334,6 +335,16 @@
           "",
           "",
           ""
+        ],
+        [
+          "Güncel kuyruk",
+          "179 takip",
+          "36 DONE",
+          "104 BLOCKED",
+          "13 HOLD",
+          "26 PLANNED",
+          "143 kalan",
+          "141 fonksiyon + 38 teknik işlem; 5 fonksiyon / 31 teknik DONE"
         ]
       ]
     },
@@ -6519,7 +6530,7 @@
     },
     "13 Kaynak Farkı": {
       "title": "Kalan 13 kaynak farkı | Canlı Git blob karşılaştırması",
-      "note": "Kanonik 3ee80924 / aday 3bc3737f. 8 eksik + 5 farklı; 583/596 eşleşme. A/B/C atomik grup kapıları korunur.",
+      "note": "Kanonik d37166e5339aa7f2b3b7ec9d86d8f831fea8ac32 / aday 9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a. 8 eksik + 5 farklı; 588/601 eşleşme; path/size 593/593 ve 601/601. Tam byte rehash NOT_RUN. A/B/C atomik grup kapıları korunur.",
       "columns": [
         "No",
         "Grup",
@@ -6543,7 +6554,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/ai-company-os-backend/app/core/iam_session.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/ai-company-os-backend/app/core/iam_session.py"
         },
         {
           "No": "2",
@@ -6555,7 +6566,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/ai-company-os-backend/app/core/transaction/core_org_session_review.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/ai-company-os-backend/app/core/transaction/core_org_session_review.py"
         },
         {
           "No": "3",
@@ -6567,7 +6578,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/ai-company-os-backend/app/core/transaction/identity_fence_review.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/ai-company-os-backend/app/core/transaction/identity_fence_review.py"
         },
         {
           "No": "4",
@@ -6579,7 +6590,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/ai-company-os-backend/app/core/transaction/intent_authority.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/ai-company-os-backend/app/core/transaction/intent_authority.py"
         },
         {
           "No": "5",
@@ -6591,7 +6602,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/ai-company-os-backend/app/core/transaction/org_membership_review.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/ai-company-os-backend/app/core/transaction/org_membership_review.py"
         },
         {
           "No": "6",
@@ -6603,7 +6614,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL04 + CL02 / recovered signed",
           "MI": "MI-07/08",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/ai-company-os-backend/app/engines/model_gateway/sample_adapter.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/ai-company-os-backend/app/engines/model_gateway/sample_adapter.py"
         },
         {
           "No": "7",
@@ -6615,7 +6626,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/ai-company-os-backend/tests/test_authority_wrapper_0213.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/ai-company-os-backend/tests/test_authority_wrapper_0213.py"
         },
         {
           "No": "8",
@@ -6627,7 +6638,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/ai-company-os-backend/tests/test_core_org_session_sqlite_d5g7.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/ai-company-os-backend/tests/test_core_org_session_sqlite_d5g7.py"
         },
         {
           "No": "9",
@@ -6639,7 +6650,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/ai-company-os-backend/tests/test_iam_authority_d5g2.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/ai-company-os-backend/tests/test_iam_authority_d5g2.py"
         },
         {
           "No": "10",
@@ -6651,7 +6662,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/ai-company-os-backend/tests/test_iam_identity_d5g4.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/ai-company-os-backend/tests/test_iam_identity_d5g4.py"
         },
         {
           "No": "11",
@@ -6663,7 +6674,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/ai-company-os-backend/tests/test_iam_org_d5g5.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/ai-company-os-backend/tests/test_iam_org_d5g5.py"
         },
         {
           "No": "12",
@@ -6675,7 +6686,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL04 + CL02 / recovered signed",
           "MI": "MI-07/08",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/ai-company-os-backend/tests/test_recovered_sample_consumer.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/ai-company-os-backend/tests/test_recovered_sample_consumer.py"
         },
         {
           "No": "13",
@@ -6687,7 +6698,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL05 / hedef native lock",
           "MI": "MI-01/05/10",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/ai-company-os-frontend/package-lock.json"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/ai-company-os-frontend/package-lock.json"
         }
       ]
     },
@@ -7191,7 +7202,7 @@
           "ID": "T01",
           "Teslimat": "Tek ürün ağacı",
           "Bağımlılık": "CL02/03/04/05",
-          "Mevcut durum": "584/597",
+          "Mevcut durum": "588/601 eşleşme; 593 kanonik / 601 aday; 13 fark; PARTIAL",
           "Bağlı paket": "A10/B2/C1",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md"
         },
@@ -7474,152 +7485,302 @@
         "ID",
         "Kanonik teknik alan",
         "İlgili entegrasyon / CL",
-        "Kaynak URL"
+        "Kaynak URL",
+        "Tasarım ordinal (korunan)",
+        "Kaynak ordinal (korunan)",
+        "Puan baz tarihi",
+        "Güncel kanıt kapsamı",
+        "Sadece kalan iş",
+        "Güncel kanıt referansı"
       ],
       "rows": [
         {
           "ID": "1",
           "Kanonik teknik alan": "Frontend",
           "İlgili entegrasyon / CL": "E06/E07",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/progress/DEVELOPMENT_TRACKER_24.md"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/planning/master-integration-governance/progress/DEVELOPMENT_TRACKER_24.json",
+          "Tasarım ordinal (korunan)": 75,
+          "Kaynak ordinal (korunan)": 50,
+          "Puan baz tarihi": "2026-11-17",
+          "Güncel kanıt kapsamı": "D0 ORG proxy 10/10; projection reader 26/26; CEO draft Windows 7/7, source integrated.",
+          "Sadece kalan iş": "Full pinned frontend build and real browser; C1 lock and T11.",
+          "Güncel kanıt referansı": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_int_e07_org_proxy_deadline_20261208 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_int_e07_projection_abort_20261208"
         },
         {
           "ID": "2",
           "Kanonik teknik alan": "UI/UX Design System",
           "İlgili entegrasyon / CL": "E07",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/progress/DEVELOPMENT_TRACKER_24.md"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/planning/master-integration-governance/progress/DEVELOPMENT_TRACKER_24.json",
+          "Tasarım ordinal (korunan)": 50,
+          "Kaynak ordinal (korunan)": 50,
+          "Puan baz tarihi": "2026-11-17",
+          "Güncel kanıt kapsamı": "Existing D0 UI controls preserved; no new area-specific EDS acceptance evidence.",
+          "Sadece kalan iş": "Current EDS full browser and approved source/lock.",
+          "Güncel kanıt referansı": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_scoped_closure_reconciliation_20261208"
         },
         {
           "ID": "3",
           "Kanonik teknik alan": "Office Engine",
           "İlgili entegrasyon / CL": "E07",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/progress/DEVELOPMENT_TRACKER_24.md"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/planning/master-integration-governance/progress/DEVELOPMENT_TRACKER_24.json",
+          "Tasarım ordinal (korunan)": 75,
+          "Kaynak ordinal (korunan)": 50,
+          "Puan baz tarihi": "2026-11-17",
+          "Güncel kanıt kapsamı": "D0 projection abort 26/26; existing office source retained.",
+          "Sadece kalan iş": "Authorized live Office projection/reconnect/handoff and C08.",
+          "Güncel kanıt referansı": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_int_e07_projection_abort_20261208"
         },
         {
           "ID": "4",
           "Kanonik teknik alan": "API & Contracts",
           "İlgili entegrasyon / CL": "E01/E06",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/progress/DEVELOPMENT_TRACKER_24.md"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/planning/master-integration-governance/progress/DEVELOPMENT_TRACKER_24.json",
+          "Tasarım ordinal (korunan)": 75,
+          "Kaynak ordinal (korunan)": 50,
+          "Puan baz tarihi": "2026-11-17",
+          "Güncel kanıt kapsamı": "D0 typed command and readback boundaries 45/45 and A1 35/35; no real POST grant.",
+          "Sadece kalan iş": "Real authorized endpoint, same-ID readback T02–T05.",
+          "Güncel kanıt referansı": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_t034_exact_boundary_transfer_20261208 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_t03_a1_readback_20261208"
         },
         {
           "ID": "5",
           "Kanonik teknik alan": "Backend",
           "İlgili entegrasyon / CL": "E01/E02/E06",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/progress/DEVELOPMENT_TRACKER_24.md"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/planning/master-integration-governance/progress/DEVELOPMENT_TRACKER_24.json",
+          "Tasarım ordinal (korunan)": 75,
+          "Kaynak ordinal (korunan)": 50,
+          "Puan baz tarihi": "2026-11-17",
+          "Güncel kanıt kapsamı": "D0 source transfers and selected regression recorded; current whole backend build NOT_RUN.",
+          "Sadece kalan iş": "Complete signed lock, original consumers and protected PG runtime.",
+          "Güncel kanıt referansı": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_t034_exact_boundary_transfer_20261208 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_cl02_existing_c50_runtime_binding_20261208"
         },
         {
           "ID": "6",
           "Kanonik teknik alan": "Orchestrator",
           "İlgili entegrasyon / CL": "E03",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/progress/DEVELOPMENT_TRACKER_24.md"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/planning/master-integration-governance/progress/DEVELOPMENT_TRACKER_24.json",
+          "Tasarım ordinal (korunan)": 75,
+          "Kaynak ordinal (korunan)": 50,
+          "Puan baz tarihi": "2026-11-17",
+          "Güncel kanıt kapsamı": "D0 readiness 36/36, plan history 34/34.",
+          "Sadece kalan iş": "Live approved plan and real T05/T07 scheduling/dispatch.",
+          "Güncel kanıt referansı": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_int_e03_05_readiness_state_20261208 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_int_e03_10_plan_history_scope_20261208"
         },
         {
           "ID": "7",
           "Kanonik teknik alan": "Task Engine & DAG",
           "İlgili entegrasyon / CL": "E03",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/progress/DEVELOPMENT_TRACKER_24.md"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/planning/master-integration-governance/progress/DEVELOPMENT_TRACKER_24.json",
+          "Tasarım ordinal (korunan)": 75,
+          "Kaynak ordinal (korunan)": 50,
+          "Puan baz tarihi": "2026-11-17",
+          "Güncel kanıt kapsamı": "D0 workflow draft 16/16 and inspector 16/16, readiness 36/36.",
+          "Sadece kalan iş": "Real predecessor/event state, approved plan, signed SQL6.",
+          "Güncel kanıt referansı": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_int_e07_dag_input_boundary_integration_20261207 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_int_e03_05_readiness_state_20261208"
         },
         {
           "ID": "8",
           "Kanonik teknik alan": "Agent Runtime",
           "İlgili entegrasyon / CL": "E04",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/progress/DEVELOPMENT_TRACKER_24.md"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/planning/master-integration-governance/progress/DEVELOPMENT_TRACKER_24.json",
+          "Tasarım ordinal (korunan)": 75,
+          "Kaynak ordinal (korunan)": 25,
+          "Puan baz tarihi": "2026-11-17",
+          "Güncel kanıt kapsamı": "Scoped D0 readiness/budget boundaries; no real admission or dispatch.",
+          "Sadece kalan iş": "T07 live grant, lease/fence and atomic reservation.",
+          "Güncel kanıt referansı": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_int_e03_05_readiness_state_20261208 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_int_e09_budget_exact_value_transfer_20261208_r2"
         },
         {
           "ID": "9",
           "Kanonik teknik alan": "AI Model Gateway",
           "İlgili entegrasyon / CL": "E04",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/progress/DEVELOPMENT_TRACKER_24.md"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/planning/master-integration-governance/progress/DEVELOPMENT_TRACKER_24.json",
+          "Tasarım ordinal (korunan)": 50,
+          "Kaynak ordinal (korunan)": 25,
+          "Puan baz tarihi": "2026-11-17",
+          "Güncel kanıt kapsamı": "D0 model profile/cost exact value 18/18 integrated.",
+          "Sadece kalan iş": "B2 signed adapter and approved live profile/routing.",
+          "Güncel kanıt referansı": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_int_e04_model_cost_exact_value_20261208"
         },
         {
           "ID": "10",
           "Kanonik teknik alan": "Skill & Tool Engine",
           "İlgili entegrasyon / CL": "E05",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/progress/DEVELOPMENT_TRACKER_24.md"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/planning/master-integration-governance/progress/DEVELOPMENT_TRACKER_24.json",
+          "Tasarım ordinal (korunan)": 75,
+          "Kaynak ordinal (korunan)": 25,
+          "Puan baz tarihi": "2026-11-17",
+          "Güncel kanıt kapsamı": "Existing quarantined Skill candidate revalidated 47/47; no promotion.",
+          "Sadece kalan iş": "PR2/3 owner, CL02 signed affected consumers and T08.",
+          "Güncel kanıt referansı": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_e05_existing_candidate_revalidation_20261208"
         },
         {
           "ID": "11",
           "Kanonik teknik alan": "Database",
           "İlgili entegrasyon / CL": "E02",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/progress/DEVELOPMENT_TRACKER_24.md"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/planning/master-integration-governance/progress/DEVELOPMENT_TRACKER_24.json",
+          "Tasarım ordinal (korunan)": 75,
+          "Kaynak ordinal (korunan)": 25,
+          "Puan baz tarihi": "2026-11-17",
+          "Güncel kanıt kapsamı": "CL06 package acquisition/nonroot preflight DONE; historical B13/13 retained.",
+          "Sadece kalan iş": "Actual OCI digest/installed inventory, approved bootstrap, C10/D3, protected COMMIT.",
+          "Güncel kanıt referansı": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_scoped_closure_reconciliation_20261208"
         },
         {
           "ID": "12",
           "Kanonik teknik alan": "Event Store & Messaging",
           "İlgili entegrasyon / CL": "E02/E07",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/progress/DEVELOPMENT_TRACKER_24.md"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/planning/master-integration-governance/progress/DEVELOPMENT_TRACKER_24.json",
+          "Tasarım ordinal (korunan)": 75,
+          "Kaynak ordinal (korunan)": 50,
+          "Puan baz tarihi": "2026-11-17",
+          "Güncel kanıt kapsamı": "D0 plan history exact scope 34/34 integrated.",
+          "Sadece kalan iş": "Actual PG event/outbox and durable same-ID state.",
+          "Güncel kanıt referansı": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_int_e03_10_plan_history_scope_20261208"
         },
         {
           "ID": "13",
           "Kanonik teknik alan": "Memory & Knowledge",
           "İlgili entegrasyon / CL": "E05",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/progress/DEVELOPMENT_TRACKER_24.md"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/planning/master-integration-governance/progress/DEVELOPMENT_TRACKER_24.json",
+          "Tasarım ordinal (korunan)": 75,
+          "Kaynak ordinal (korunan)": 25,
+          "Puan baz tarihi": "2026-11-17",
+          "Güncel kanıt kapsamı": "Existing Skill/Memory related candidate revalidation scoped; no live retrieval proof.",
+          "Sadece kalan iş": "Approved tenant memory access and durable result, T07/T08.",
+          "Güncel kanıt referansı": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_e05_existing_candidate_revalidation_20261208"
         },
         {
           "ID": "14",
           "Kanonik teknik alan": "Security & IAM",
           "İlgili entegrasyon / CL": "E01/E08/E10",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/progress/DEVELOPMENT_TRACKER_24.md"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/planning/master-integration-governance/progress/DEVELOPMENT_TRACKER_24.json",
+          "Tasarım ordinal (korunan)": 75,
+          "Kaynak ordinal (korunan)": 25,
+          "Puan baz tarihi": "2026-11-17",
+          "Güncel kanıt kapsamı": "D0 authority/readback boundaries 45/45 and 35/35; A10 candidate present.",
+          "Sadece kalan iş": "Real issuer/custody and revocation, signed A10, T02.",
+          "Güncel kanıt referansı": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_t034_exact_boundary_transfer_20261208 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_t03_a1_readback_20261208"
         },
         {
           "ID": "15",
           "Kanonik teknik alan": "Independent Verifier",
           "İlgili entegrasyon / CL": "E08",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/progress/DEVELOPMENT_TRACKER_24.md"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/planning/master-integration-governance/progress/DEVELOPMENT_TRACKER_24.json",
+          "Tasarım ordinal (korunan)": 75,
+          "Kaynak ordinal (korunan)": 25,
+          "Puan baz tarihi": "2026-11-17",
+          "Güncel kanıt kapsamı": "No new independent acceptance; IV 0/7.",
+          "Sadece kalan iş": "Independent C05 and authorized IV/H01 receipt.",
+          "Güncel kanıt referansı": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_scoped_closure_reconciliation_20261208"
         },
         {
           "ID": "16",
           "Kanonik teknik alan": "SaaS & Multi-Tenant",
           "İlgili entegrasyon / CL": "E10",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/progress/DEVELOPMENT_TRACKER_24.md"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/planning/master-integration-governance/progress/DEVELOPMENT_TRACKER_24.json",
+          "Tasarım ordinal (korunan)": 75,
+          "Kaynak ordinal (korunan)": 25,
+          "Puan baz tarihi": "2026-11-17",
+          "Güncel kanıt kapsamı": "Existing source/tenant controls retained; no new real multi-tenant proof.",
+          "Sadece kalan iş": "Actual tenant isolation/authorization, later SaaS phase.",
+          "Güncel kanıt referansı": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_scoped_closure_reconciliation_20261208"
         },
         {
           "ID": "17",
           "Kanonik teknik alan": "Ürün ve iş modülleri",
           "İlgili entegrasyon / CL": "E01/E03/E10",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/progress/DEVELOPMENT_TRACKER_24.md"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/planning/master-integration-governance/progress/DEVELOPMENT_TRACKER_24.json",
+          "Tasarım ordinal (korunan)": 75,
+          "Kaynak ordinal (korunan)": 25,
+          "Puan baz tarihi": "2026-11-17",
+          "Güncel kanıt kapsamı": "D0 Project/WorkItem readback 35/35 and typed request boundaries.",
+          "Sadece kalan iş": "A1 physical mapping and current WorkType QA/IV/H01 publication.",
+          "Güncel kanıt referansı": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_t03_a1_readback_20261208"
         },
         {
           "ID": "18",
           "Kanonik teknik alan": "Dış sistem entegrasyonları",
           "İlgili entegrasyon / CL": "E05/E10",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/progress/DEVELOPMENT_TRACKER_24.md"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/planning/master-integration-governance/progress/DEVELOPMENT_TRACKER_24.json",
+          "Tasarım ordinal (korunan)": 75,
+          "Kaynak ordinal (korunan)": 0,
+          "Puan baz tarihi": "2026-11-17",
+          "Güncel kanıt kapsamı": "No new approved external integration or provider execution.",
+          "Sadece kalan iş": "Later approved integration with security/licensing and effect authority.",
+          "Güncel kanıt referansı": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_scoped_closure_reconciliation_20261208"
         },
         {
           "ID": "19",
           "Kanonik teknik alan": "Finans & Billing",
           "İlgili entegrasyon / CL": "E09/E10",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/progress/DEVELOPMENT_TRACKER_24.md"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/planning/master-integration-governance/progress/DEVELOPMENT_TRACKER_24.json",
+          "Tasarım ordinal (korunan)": 75,
+          "Kaynak ordinal (korunan)": 25,
+          "Puan baz tarihi": "2026-11-17",
+          "Güncel kanıt kapsamı": "D0 budget exact value/reservation review 34/34 integrated.",
+          "Sadece kalan iş": "Real atomik ledger and reservation T07; no spend.",
+          "Güncel kanıt referansı": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_int_e09_budget_exact_value_transfer_20261208_r2"
         },
         {
           "ID": "20",
           "Kanonik teknik alan": "Test & QA",
           "İlgili entegrasyon / CL": "E08",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/progress/DEVELOPMENT_TRACKER_24.md"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/planning/master-integration-governance/progress/DEVELOPMENT_TRACKER_24.json",
+          "Tasarım ordinal (korunan)": 75,
+          "Kaynak ordinal (korunan)": 25,
+          "Puan baz tarihi": "2026-11-17",
+          "Güncel kanıt kapsamı": "Selected scoped tests retained, 18 completed scopes reconciled; no new full suite.",
+          "Sadece kalan iş": "71 missing original IDs, signed 0/159, formal C07/C08/C05.",
+          "Güncel kanıt referansı": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_scoped_closure_reconciliation_20261208 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_cl02_existing_c50_runtime_binding_20261208"
         },
         {
           "ID": "21",
           "Kanonik teknik alan": "DevOps & Infrastructure",
           "İlgili entegrasyon / CL": "CL01–07",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/progress/DEVELOPMENT_TRACKER_24.md"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/planning/master-integration-governance/progress/DEVELOPMENT_TRACKER_24.json",
+          "Tasarım ordinal (korunan)": 75,
+          "Kaynak ordinal (korunan)": 25,
+          "Puan baz tarihi": "2026-11-17",
+          "Güncel kanıt kapsamı": "CL01/02 native deliveries, CL05 archive/metadata and CL06 preflight recorded DONE by scope.",
+          "Sadece kalan iş": "CL01 residual provenance; signed runtime, target native lock and actual PG image.",
+          "Güncel kanıt referansı": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_scoped_closure_reconciliation_20261208 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_cl02_existing_c50_runtime_binding_20261208"
         },
         {
           "ID": "22",
           "Kanonik teknik alan": "Monitoring & Observability",
           "İlgili entegrasyon / CL": "E07/E10",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/progress/DEVELOPMENT_TRACKER_24.md"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/planning/master-integration-governance/progress/DEVELOPMENT_TRACKER_24.json",
+          "Tasarım ordinal (korunan)": 50,
+          "Kaynak ordinal (korunan)": 25,
+          "Puan baz tarihi": "2026-11-17",
+          "Güncel kanıt kapsamı": "D0 plan history 34/34 and projection abort 26/26; no live monitoring acceptance.",
+          "Sadece kalan iş": "Live event/project state and observability.",
+          "Güncel kanıt referansı": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_int_e03_10_plan_history_scope_20261208 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_int_e07_projection_abort_20261208"
         },
         {
           "ID": "23",
           "Kanonik teknik alan": "Backup & Disaster Recovery",
           "İlgili entegrasyon / CL": "E02/E05/E10",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/progress/DEVELOPMENT_TRACKER_24.md"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/planning/master-integration-governance/progress/DEVELOPMENT_TRACKER_24.json",
+          "Tasarım ordinal (korunan)": 75,
+          "Kaynak ordinal (korunan)": 25,
+          "Puan baz tarihi": "2026-11-17",
+          "Güncel kanıt kapsamı": "No new backup/restore evidence; historical baseline retained.",
+          "Sadece kalan iş": "Authorized durable PG restart/restore and recovery proof.",
+          "Güncel kanıt referansı": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_scoped_closure_reconciliation_20261208"
         },
         {
           "ID": "24",
           "Kanonik teknik alan": "Teknik katalog & dokümantasyon",
           "İlgili entegrasyon / CL": "T01/CL07",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/progress/DEVELOPMENT_TRACKER_24.md"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/planning/master-integration-governance/progress/DEVELOPMENT_TRACKER_24.json",
+          "Tasarım ordinal (korunan)": 75,
+          "Kaynak ordinal (korunan)": 75,
+          "Puan baz tarihi": "2026-11-17",
+          "Güncel kanıt kapsamı": "Central function, closure and maintenance records synchronized; 141 stable IDs.",
+          "Sadece kalan iş": "Keep source/owner/evidence and reporting views aligned.",
+          "Güncel kanıt referansı": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_scoped_closure_reconciliation_20261208"
         }
       ]
     },
@@ -7636,8 +7797,8 @@
         {
           "Konu": "Merkezi çalışma standardı",
           "Referans / kural": "§0.13–0.15; mevcut efor %50/25/15/7/3; zorunlu kapılar üstün",
-          "Pin": "6b6ccc45cadc927f0dd2be5bb87f88ed2927e455",
-          "URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/WORKING_STANDARD.md"
+          "Pin": "bcc960124d87018314640b5109b66c3b7fd31ff4",
+          "URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/docs/master-integration/WORKING_STANDARD.md"
         },
         {
           "Konu": "Ana entegrasyon planı",
@@ -7647,21 +7808,21 @@
         },
         {
           "Konu": "Merkezi güncel kayıt",
-          "Referans / kural": "CL, kanıt, metrik ve açık kapılar",
-          "Pin": "6b6ccc45cadc927f0dd2be5bb87f88ed2927e455",
-          "URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/progress/MASTER_INTEGRATION_CURRENT.json"
+          "Referans / kural": "Son doğrulanan ebeveyn yönetişim kaydı; bu snapshot ayrı commit ile yayınlanır",
+          "Pin": "bcc960124d87018314640b5109b66c3b7fd31ff4",
+          "URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/MASTER_INTEGRATION_CURRENT.json"
         },
         {
           "Konu": "Kanonik ürün",
-          "Referans / kural": "Canlı product-dev; 589 manifest girdisi",
-          "Pin": "ac013a82276c8240c0a7475dcd48b9ce05e452e2",
-          "URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ac013a82276c8240c0a7475dcd48b9ce05e452e2/product/SOURCE_MANIFEST.json"
+          "Referans / kural": "Canlı product-dev; 593 manifest girdisi",
+          "Pin": "d37166e5339aa7f2b3b7ec9d86d8f831fea8ac32",
+          "URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/d37166e5339aa7f2b3b7ec9d86d8f831fea8ac32/product/SOURCE_MANIFEST.json"
         },
         {
           "Konu": "Birleşik aday",
-          "Referans / kural": "597 manifest girdisi; 13 fark; karantina ayrı",
-          "Pin": "32ff8de83324ec56d1324f3d6155903ee0e5777c",
-          "URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/SOURCE_MANIFEST.json"
+          "Referans / kural": "601 manifest girdisi; 588 eşleşme, 13 fark; karantina ayrı",
+          "Pin": "9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a",
+          "URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/SOURCE_MANIFEST.json"
         },
         {
           "Konu": "Raporlama",
@@ -7684,8 +7845,8 @@
         {
           "Konu": "Durum sözlüğü",
           "Referans / kural": "KAYNAK TAMAM=D0 adım kapalı; ADAY TESTLİ=karantina veya scoped kanıt, signed/owner açık; KISMİ=mevcut bileşen; HOLD=zorunlu eksik; NOT_RUN=koşulmadı; İNCELEME=kanıt yetersiz; SONRAKİ FAZ=MVP sonrası; ENTEGRE PASS=yetkili gerçek entegrasyon kanıtı gerekir.",
-          "Pin": "6b6ccc45cadc927f0dd2be5bb87f88ed2927e455",
-          "URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/WORKING_STANDARD.md"
+          "Pin": "bcc960124d87018314640b5109b66c3b7fd31ff4",
+          "URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/docs/master-integration/WORKING_STANDARD.md"
         },
         {
           "Konu": "Çift sayım",
@@ -7695,15 +7856,15 @@
         },
         {
           "Konu": "Yetki",
-          "Referans / kural": "H01 nihai karar; gerçek grant/COMMIT/provider/harcama/CI/main/PROD ve bağımsız kabul ayrı. Bu tur ürün kodu/test veya GitHub yazımı yok.",
-          "Pin": "6b6ccc45cadc927f0dd2be5bb87f88ed2927e455",
-          "URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/WORKING_STANDARD.md"
+          "Referans / kural": "H01 nihai karar; gerçek grant/COMMIT/provider/harcama/CI/main/PROD ve bağımsız kabul ayrı. Yalnız yönetişim rapor güncellemesi.",
+          "Pin": "bcc960124d87018314640b5109b66c3b7fd31ff4",
+          "URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/docs/master-integration/WORKING_STANDARD.md"
         },
         {
           "Konu": "Güncelleme",
           "Referans / kural": "Önce yeni SHA/owner ve etkilenen scope; kanıt URL/pin ve eksik çıkış koşulunu güncelle. Mevcut kanıtı gereksiz tekrar etme.",
-          "Pin": "6b6ccc45cadc927f0dd2be5bb87f88ed2927e455",
-          "URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/WORKING_STANDARD.md"
+          "Pin": "bcc960124d87018314640b5109b66c3b7fd31ff4",
+          "URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/docs/master-integration/WORKING_STANDARD.md"
         }
       ]
     },
@@ -7755,7 +7916,9 @@
         "Sorumlu",
         "Çalışma ortamı",
         "Tekrar gerekli mi?",
-        "Son işlem"
+        "Son işlem",
+        "Kapanan alt kapsam",
+        "Kalan ürün durumu"
       ],
       "rows": [
         {
@@ -8823,7 +8986,8 @@
         "Kapsam",
         "Kapı",
         "Çıkış",
-        "İlgili iş ID"
+        "İlgili iş ID",
+        "Tamamlanan iş ID"
       ],
       "rows": [
         {
@@ -8831,70 +8995,80 @@
           "Kapsam": "Zorunlu teknik engeller",
           "Kapı": "CL02 / CL05 / CL06",
           "Çıkış": "A10/B2/C1 ve PG/W8 kapıları",
-          "İlgili iş ID": "CL02:REVIEW; CL06:REVIEW; CL05:REVIEW; CL03/04:ROSTER; CL01:REVIEW; CL02:SIGNED-LOCK; CL03:SIGNED; CL04:SIGNED; CL05:NATIVE; CL06:PG; CL07:FULL"
+          "İlgili iş ID": "CL03/04:ROSTER; CL02:SIGNED-LOCK; CL03:SIGNED; CL04:SIGNED; CL05:NATIVE; CL06:PG; CL07:FULL",
+          "Tamamlanan iş ID": "CL02:REVIEW; CL06:REVIEW; CL05:REVIEW; CL01:REVIEW; CL01:SMOKE-DONE; CL02:NATIVE-DELIVERY-DONE; CL02:CPYTHON-OBSERVED-DONE; CL05:ROOT-ACQUIRED-DONE; CL05:METADATA-DONE; CL06:PACKAGES-ACQUIRED-DONE; CL06:NONROOT-PREFLIGHT-DONE; CL06:HISTORICAL-B-DONE; CL02:SELECTED-LOCK-DONE"
         },
         {
           "Aşama": "1",
           "Kapsam": "IAM / ORG / WorkType",
           "Kapı": "T02 / T03",
           "Çıkış": "Gerçek yetki, issuer, Project/WorkType",
-          "İlgili iş ID": "E01-01; E01-02; E01-03; E01-04; E01-05; E01-06; E01-07; E01-08; E01-09; E01-10; E01-11; E01-12; E10-01; E10-02; E10-03; E10-04; E10-05; E10-06; E10-07"
+          "İlgili iş ID": "E01-01; E01-02; E01-03; E01-04; E01-05; E01-06; E01-07; E01-08; E01-09; E01-10; E01-11; E01-12; E10-01; E10-02; E10-03; E10-04; E10-05; E10-06; E10-07",
+          "Tamamlanan iş ID": "E01-11:D0-T034-DONE; E01-07:D0-A1-DONE"
         },
         {
           "Aşama": "2",
           "Kapsam": "T1 / PostgreSQL",
           "Kapı": "T04",
           "Çıkış": "Korumalı COMMIT / readback",
-          "İlgili iş ID": "E02-01; E02-02; E02-03; E02-04; E02-05; E02-06; E02-07; E02-08; E02-09; E02-10; E02-11; E02-12; E02-13"
+          "İlgili iş ID": "E02-01; E02-02; E02-03; E02-04; E02-05; E02-06; E02-07; E02-08; E02-09; E02-10; E02-11; E02-12; E02-13",
+          "Tamamlanan iş ID": ""
         },
         {
           "Aşama": "3",
           "Kapsam": "CEO görev gönderimi",
           "Kapı": "T05",
           "Çıkış": "POST + same-ID GET",
-          "İlgili iş ID": "E06-01; E06-02; E06-03; E06-04; E06-05; E06-06; E06-07; E06-08; E06-09; E06-10; E06-11; E06-12"
+          "İlgili iş ID": "E06-04; E06-05; E06-06; E06-07; E06-08; E06-09; E06-10; E06-11; E06-12",
+          "Tamamlanan iş ID": "E06-01; E06-02; E06-03"
         },
         {
           "Aşama": "4",
           "Kapsam": "Orchestrator / DAG",
           "Kapı": "T06",
           "Çıkış": "Plan ve task ordering",
-          "İlgili iş ID": "E03-01; E03-02; E03-03; E03-04; E03-05; E03-06; E03-07; E03-08; E03-09; E03-10"
+          "İlgili iş ID": "E03-02; E03-03; E03-04; E03-05; E03-06; E03-07; E03-08; E03-09; E03-10",
+          "Tamamlanan iş ID": "E03-01; E03-10:D0-HISTORY-DONE; E03-05:D0-READINESS-DONE"
         },
         {
           "Aşama": "5",
           "Kapsam": "Agent Runtime",
           "Kapı": "T07",
           "Çıkış": "Ayrı admission/grant/lease/budget",
-          "İlgili iş ID": "E04-01; E04-02; E04-03; E04-04; E04-05; E04-06; E04-07; E09-01; E09-02; E09-03; E09-04; E09-05; E09-06"
+          "İlgili iş ID": "E04-01; E04-02; E04-03; E04-04; E04-05; E04-06; E04-07; E09-01; E09-02; E09-03; E09-04; E09-05; E09-06",
+          "Tamamlanan iş ID": "E09-01:D0-BUDGET-DONE"
         },
         {
           "Aşama": "6",
           "Kapsam": "Model / Skill / Memory",
           "Kapı": "T08",
           "Çıkış": "Yetkili yürütme",
-          "İlgili iş ID": "E04-08; E04-09; E04-10; E04-11; E04-12; E04-13; E05-01; E05-02; E05-03; E05-04; E05-05; E05-06; E05-07; E05-08; E05-09; E05-10; E05-10:REVIEW"
+          "İlgili iş ID": "E04-08; E04-09; E04-10; E04-11; E04-12; E04-13; E05-01; E05-02; E05-03; E05-04; E05-05; E05-06; E05-07; E05-08; E05-09; E05-10",
+          "Tamamlanan iş ID": "E05-10:REVIEW; E04-08:D0-MODEL-DONE"
         },
         {
           "Aşama": "7",
           "Kapsam": "Sonuç / QA / IV",
           "Kapı": "T09 / T10",
           "Çıkış": "Kalıcı sonuç; bağımsız QA/IV/H01",
-          "İlgili iş ID": "E02-14; E08-01; E08-02; E08-03; E08-04; E08-05; E08-06; E08-07; E08-08; E08-09; E08-10"
+          "İlgili iş ID": "E02-14; E08-01; E08-02; E08-03; E08-04; E08-05; E08-06; E08-07; E08-08; E08-09; E08-10",
+          "Tamamlanan iş ID": ""
         },
         {
           "Aşama": "8",
           "Kapsam": "CEO / Office",
           "Kapı": "T11",
           "Çıkış": "Gerçek projection; kaynak paralel",
-          "İlgili iş ID": "E07-01; E07-02; E07-03; E07-04; E07-05; E07-06; E07-07; E07-08; E07-09"
+          "İlgili iş ID": "E07-02; E07-03; E07-04; E07-05; E07-06; E07-07; E07-08; E07-09",
+          "Tamamlanan iş ID": "E07-01; E07-08:D0-ABORT-DONE"
         },
         {
           "Aşama": "9",
           "Kapsam": "W8 / bütünleşik kabul",
           "Kapı": "T12 / CL07",
           "Çıkış": "Preflight → C07 → C08 → C05",
-          "İlgili iş ID": "E07-18; E08-11; E08-12; E08-13"
+          "İlgili iş ID": "E07-18; E08-11; E08-12; E08-13",
+          "Tamamlanan iş ID": ""
         }
       ]
     },
@@ -9099,7 +9273,7 @@
           "Tekrar gerekli mi?": "HAYIR — kapanan alt kapsam; EVET yalnız gerçek kalan kapı/değişen etki",
           "Son işlem": "A1 yönü onaylı; fiziksel otorite açık | 2026-12-07 T03: 39/39 original D0 tests PASS (20 command + 19 readback); 24/24 SHA256 exact both manifests. Physical release/authority/COMMIT HOLD. | 2026-12-08 T03/T04: exact D0 source transfer 2/2 product branches; 39 original + 6 split targeted tests PASS; physical/live gate unchanged. | 2026-12-08: A1 D0 readback exact Project/catalog/binding/role references verified; 35/35 selected tests, two source paths integrated both branches. Actual authority/physical mapping HOLD. | Kapanan alt kapsam: E01-11:D0-T034-DONE — D0 T03/T04 komut ve işlem sınırı düzeltmesi (45/45 seçili PASS (39 özgün + 6 hedefli); 3 exact postimage iki dalda mevcut.) | E01-07:D0-A1-DONE — A1 D0 Project/WorkItem readback (35/35 seçili PASS; 2 exact postimage iki dalda mevcut.)",
           "Açık ön koşul": "T03",
-          "Kapsam sınırı": "Yalnız kalan canlı ürün kapsamı; önceki alt işlemler ayrı DONE. | Açık: E02; T03",
+          "Kapsam sınırı": "Yalnız kalan ürün adımı; kapanan kapsam ayrı DONE kayıtlarında: E01-11:D0-T034-DONE — D0 T03/T04 komut ve işlem sınırı düzeltmesi (45/45 seçili PASS (39 özgün + 6 hedefli); 3 exact postimage iki dalda mevcut.) | E01-07:D0-A1-DONE — A1 D0 Project/WorkItem readback (35/35 seçili PASS; 2 exact postimage iki dalda mevcut.) | Yetki/onay HOLD | Diğer ön koşullar: E02; T03",
           "MI": "MI-02/03/04/06",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md"
         },
@@ -9121,7 +9295,7 @@
           "Tekrar gerekli mi?": "HAYIR — kapanan alt kapsam; EVET yalnız gerçek kalan kapı/değişen etki",
           "Son işlem": "D0 sabit plan binder mevcut | 2026-12-07 T03: 39/39 original D0 tests PASS (20 command + 19 readback); 24/24 SHA256 exact both manifests. Physical release/authority/COMMIT HOLD. | 2026-12-08 T03/T04: exact D0 source transfer 2/2 product branches; 39 original + 6 split targeted tests PASS; physical/live gate unchanged. | Kapanan alt kapsam: E01-11:D0-T034-DONE — D0 T03/T04 komut ve işlem sınırı düzeltmesi (45/45 seçili PASS (39 özgün + 6 hedefli); 3 exact postimage iki dalda mevcut.)",
           "Açık ön koşul": "T03",
-          "Kapsam sınırı": "Yalnız kalan canlı ürün kapsamı; önceki alt işlemler ayrı DONE. | Açık: T03; E03",
+          "Kapsam sınırı": "Yalnız kalan ürün adımı; kapanan kapsam ayrı DONE kayıtlarında: E01-11:D0-T034-DONE — D0 T03/T04 komut ve işlem sınırı düzeltmesi (45/45 seçili PASS (39 özgün + 6 hedefli); 3 exact postimage iki dalda mevcut.) | Yetki/onay HOLD | Diğer ön koşullar: T03; E03",
           "MI": "MI-02/03/04/06",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md"
         },
@@ -9143,7 +9317,7 @@
           "Tekrar gerekli mi?": "HAYIR — kapanan alt kapsam; EVET yalnız gerçek kalan kapı/değişen etki",
           "Son işlem": "RESEARCH@mvp03-request-1-rc1; dar yayın sahibi atanmış | 2026-12-07 T03: 39/39 original D0 tests PASS (20 command + 19 readback); 24/24 SHA256 exact both manifests. Physical release/authority/COMMIT HOLD. | 2026-12-08 T03/T04: exact D0 source transfer 2/2 product branches; 39 original + 6 split targeted tests PASS; physical/live gate unchanged. | 2026-12-08: A1 D0 readback exact Project/catalog/binding/role references verified; 35/35 selected tests, two source paths integrated both branches. Actual authority/physical mapping HOLD. | Kapanan alt kapsam: E01-11:D0-T034-DONE — D0 T03/T04 komut ve işlem sınırı düzeltmesi (45/45 seçili PASS (39 özgün + 6 hedefli); 3 exact postimage iki dalda mevcut.) | E01-07:D0-A1-DONE — A1 D0 Project/WorkItem readback (35/35 seçili PASS; 2 exact postimage iki dalda mevcut.)",
           "Açık ön koşul": "T03",
-          "Kapsam sınırı": "Yalnız kalan canlı ürün kapsamı; önceki alt işlemler ayrı DONE. | Açık: T03; E08",
+          "Kapsam sınırı": "Yalnız kalan ürün adımı; kapanan kapsam ayrı DONE kayıtlarında: E01-11:D0-T034-DONE — D0 T03/T04 komut ve işlem sınırı düzeltmesi (45/45 seçili PASS (39 özgün + 6 hedefli); 3 exact postimage iki dalda mevcut.) | E01-07:D0-A1-DONE — A1 D0 Project/WorkItem readback (35/35 seçili PASS; 2 exact postimage iki dalda mevcut.) | Yetki/onay HOLD | Diğer ön koşullar: T03; E08",
           "MI": "MI-02/03/04/06",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md"
         },
@@ -9165,7 +9339,7 @@
           "Tekrar gerekli mi?": "HAYIR — kapanan alt kapsam; EVET yalnız gerçek kalan kapı/değişen etki",
           "Son işlem": "Yayın ile G7/G8 ayrımı planda | 2026-12-07 T03: 39/39 original D0 tests PASS (20 command + 19 readback); 24/24 SHA256 exact both manifests. Physical release/authority/COMMIT HOLD. | 2026-12-08 T03/T04: exact D0 source transfer 2/2 product branches; 39 original + 6 split targeted tests PASS; physical/live gate unchanged. | 2026-12-08: A1 D0 readback exact Project/catalog/binding/role references verified; 35/35 selected tests, two source paths integrated both branches. Actual authority/physical mapping HOLD. | Kapanan alt kapsam: E01-11:D0-T034-DONE — D0 T03/T04 komut ve işlem sınırı düzeltmesi (45/45 seçili PASS (39 özgün + 6 hedefli); 3 exact postimage iki dalda mevcut.) | E01-07:D0-A1-DONE — A1 D0 Project/WorkItem readback (35/35 seçili PASS; 2 exact postimage iki dalda mevcut.)",
           "Açık ön koşul": "T03",
-          "Kapsam sınırı": "Yalnız kalan canlı ürün kapsamı; önceki alt işlemler ayrı DONE. | Açık: T03; E10",
+          "Kapsam sınırı": "Yalnız kalan ürün adımı; kapanan kapsam ayrı DONE kayıtlarında: E01-11:D0-T034-DONE — D0 T03/T04 komut ve işlem sınırı düzeltmesi (45/45 seçili PASS (39 özgün + 6 hedefli); 3 exact postimage iki dalda mevcut.) | E01-07:D0-A1-DONE — A1 D0 Project/WorkItem readback (35/35 seçili PASS; 2 exact postimage iki dalda mevcut.) | Yetki/onay HOLD | Diğer ön koşullar: T03; E10",
           "MI": "MI-02/03/04/06",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md"
         },
@@ -9187,7 +9361,7 @@
           "Tekrar gerekli mi?": "HAYIR — kapanan alt kapsam; EVET yalnız gerçek kalan kapı/değişen etki",
           "Son işlem": "D0 WorkItemRequestDraft ve review mevcut | 2026-12-07 T03: 39/39 original D0 tests PASS (20 command + 19 readback); 24/24 SHA256 exact both manifests. Physical release/authority/COMMIT HOLD. | 2026-12-08 T03/T04: exact D0 source transfer 2/2 product branches; 39 original + 6 split targeted tests PASS; physical/live gate unchanged. | 2026-12-08: A1 D0 readback exact Project/catalog/binding/role references verified; 35/35 selected tests, two source paths integrated both branches. Actual authority/physical mapping HOLD. | Kapanan alt kapsam: E01-11:D0-T034-DONE — D0 T03/T04 komut ve işlem sınırı düzeltmesi (45/45 seçili PASS (39 özgün + 6 hedefli); 3 exact postimage iki dalda mevcut.) | E01-07:D0-A1-DONE — A1 D0 Project/WorkItem readback (35/35 seçili PASS; 2 exact postimage iki dalda mevcut.)",
           "Açık ön koşul": "T02; T03",
-          "Kapsam sınırı": "Yalnız kalan canlı ürün kapsamı; önceki alt işlemler ayrı DONE. | Açık: T02/T03; E02",
+          "Kapsam sınırı": "Yalnız kalan ürün adımı; kapanan kapsam ayrı DONE kayıtlarında: E01-11:D0-T034-DONE — D0 T03/T04 komut ve işlem sınırı düzeltmesi (45/45 seçili PASS (39 özgün + 6 hedefli); 3 exact postimage iki dalda mevcut.) | E01-07:D0-A1-DONE — A1 D0 Project/WorkItem readback (35/35 seçili PASS; 2 exact postimage iki dalda mevcut.) | Yetki/onay HOLD | Diğer ön koşullar: T02/T03; E02",
           "MI": "MI-02/03/04/06",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md"
         },
@@ -9605,7 +9779,7 @@
           "Tekrar gerekli mi?": "HAYIR — kapanan alt kapsam; EVET yalnız gerçek kalan kapı/değişen etki",
           "Son işlem": "D0 readiness exact state map: 36/36 PASS (31 original + 5 new); both product branches verified; https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/d37166e5339aa7f2b3b7ec9d86d8f831fea8ac32/catalog/revisions/H01_INT_E03_05_READINESS_STATE_20261208.json | Kapanan alt kapsam: E03-05:D0-READINESS-DONE — D0 readiness state map düzeltmesi (36/36 PASS; 2 exact postimage iki dalda mevcut.)",
           "Açık ön koşul": "T05; T07",
-          "Kapsam sınırı": "Yalnız kalan canlı ürün kapsamı; önceki alt işlemler ayrı DONE. | Açık: T05; T07",
+          "Kapsam sınırı": "Yalnız kalan ürün adımı; kapanan kapsam ayrı DONE kayıtlarında: E03-05:D0-READINESS-DONE — D0 readiness state map düzeltmesi (36/36 PASS; 2 exact postimage iki dalda mevcut.) | Yetki/onay HOLD | Diğer ön koşullar: T05; T07",
           "MI": "MI-02/04",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md"
         },
@@ -9715,7 +9889,7 @@
           "Tekrar gerekli mi?": "HAYIR — kapanan alt kapsam; EVET yalnız gerçek kalan kapı/değişen etki",
           "Son işlem": "D0 roster/projection mevcut; E03-10 D0 scope fix integrated 8ad16063 / aaf2d87d; 7/7 new + 27/27 original PASS; live gates T06/T07 unchanged. | Kapanan alt kapsam: E03-10:D0-HISTORY-DONE — D0 plan geçmişi kapsam doğrulaması (34/34 PASS; 2 exact postimage iki dalda mevcut.)",
           "Açık ön koşul": "T06; T07",
-          "Kapsam sınırı": "Yalnız kalan canlı ürün kapsamı; önceki alt işlemler ayrı DONE. | Açık: E07; T06/T07",
+          "Kapsam sınırı": "Yalnız kalan ürün adımı; kapanan kapsam ayrı DONE kayıtlarında: E03-10:D0-HISTORY-DONE — D0 plan geçmişi kapsam doğrulaması (34/34 PASS; 2 exact postimage iki dalda mevcut.) | Yetki/onay HOLD | Diğer ön koşullar: E07; T06/T07",
           "MI": "MI-02/04",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md"
         },
@@ -9891,7 +10065,7 @@
           "Tekrar gerekli mi?": "HAYIR — kapanan alt kapsam; EVET yalnız gerçek kalan kapı/değişen etki",
           "Son işlem": "2026-12-08: exact-str profil/maliyet referansı düzeltmesi; 3 yeni test, 18/18 PASS; iki ürün dalına entegre. T07 canlı kabul BLOCKED. https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/92dd463c54cc6a900cf54f115c3d49bb9ec600e8/catalog/revisions/H01_INT_E04_MODEL_COST_EXACT_VALUE_20261208.json | Kapanan alt kapsam: E04-08:D0-MODEL-DONE — D0 model profil ve maliyet doğrulaması (18/18 PASS; 3 exact postimage iki dalda mevcut.)",
           "Açık ön koşul": "T07",
-          "Kapsam sınırı": "Yalnız kalan canlı ürün kapsamı; önceki alt işlemler ayrı DONE. | Açık: T07",
+          "Kapsam sınırı": "Yalnız kalan ürün adımı; kapanan kapsam ayrı DONE kayıtlarında: E04-08:D0-MODEL-DONE — D0 model profil ve maliyet doğrulaması (18/18 PASS; 3 exact postimage iki dalda mevcut.) | Yetki/onay HOLD | Diğer ön koşullar: T07",
           "MI": "MI-03/04/07",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md"
         },
@@ -9957,7 +10131,7 @@
           "Tekrar gerekli mi?": "HAYIR — kapanan alt kapsam; EVET yalnız gerçek kalan kapı/değişen etki",
           "Son işlem": "2026-12-08: exact-str profil/maliyet referansı düzeltmesi; 3 yeni test, 18/18 PASS; iki ürün dalına entegre. T07 canlı kabul BLOCKED. https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/92dd463c54cc6a900cf54f115c3d49bb9ec600e8/catalog/revisions/H01_INT_E04_MODEL_COST_EXACT_VALUE_20261208.json | Kapanan alt kapsam: E04-08:D0-MODEL-DONE — D0 model profil ve maliyet doğrulaması (18/18 PASS; 3 exact postimage iki dalda mevcut.)",
           "Açık ön koşul": "T07",
-          "Kapsam sınırı": "Yalnız kalan canlı ürün kapsamı; önceki alt işlemler ayrı DONE. | Açık: E09; T07",
+          "Kapsam sınırı": "Yalnız kalan ürün adımı; kapanan kapsam ayrı DONE kayıtlarında: E04-08:D0-MODEL-DONE — D0 model profil ve maliyet doğrulaması (18/18 PASS; 3 exact postimage iki dalda mevcut.) | Yetki/onay HOLD | Diğer ön koşullar: E09; T07",
           "MI": "MI-03/04/07",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md"
         },
@@ -10463,7 +10637,7 @@
           "Tekrar gerekli mi?": "HAYIR — kapanan alt kapsam; EVET yalnız gerçek kalan kapı/değişen etki",
           "Son işlem": "Mevcut SSE/replay; live proof yok | Kapanan alt kapsam: E07-08:D0-ABORT-DONE — D0 projection iptal mekanizması (26/26 PASS; 2 exact postimage iki dalda mevcut.)",
           "Açık ön koşul": "CL07",
-          "Kapsam sınırı": "Yalnız kalan canlı ürün kapsamı; önceki alt işlemler ayrı DONE. | Açık: E02; CL07",
+          "Kapsam sınırı": "Yalnız kalan ürün adımı; kapanan kapsam ayrı DONE kayıtlarında: E07-08:D0-ABORT-DONE — D0 projection iptal mekanizması (26/26 PASS; 2 exact postimage iki dalda mevcut.) | Yetki/onay HOLD | Diğer ön koşullar: E02; CL07",
           "MI": "MI-02/05/06",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md"
         },
@@ -10573,7 +10747,7 @@
           "Tekrar gerekli mi?": "HAYIR — kapanan alt kapsam; EVET yalnız gerçek kalan kapı/değişen etki",
           "Son işlem": "D0 independent reader abort generation repair: 26/26 PASS (22 original + 4 new); both product branches read back; https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/67f8ed7dbe2e24213dff8246c753939588e6cb50/catalog/revisions/H01_INT_E07_PROJECTION_ABORT_20261208.json | Kapanan alt kapsam: E07-08:D0-ABORT-DONE — D0 projection iptal mekanizması (26/26 PASS; 2 exact postimage iki dalda mevcut.)",
           "Açık ön koşul": "T07",
-          "Kapsam sınırı": "Yalnız kalan canlı ürün kapsamı; önceki alt işlemler ayrı DONE. | Açık: E02; T07",
+          "Kapsam sınırı": "Yalnız kalan ürün adımı; kapanan kapsam ayrı DONE kayıtlarında: E07-08:D0-ABORT-DONE — D0 projection iptal mekanizması (26/26 PASS; 2 exact postimage iki dalda mevcut.) | Yetki/onay HOLD | Diğer ön koşullar: E02; T07",
           "MI": "MI-02/05/06",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md"
         },
@@ -10639,7 +10813,7 @@
           "Tekrar gerekli mi?": "HAYIR — kapanan alt kapsam; EVET yalnız gerçek kalan kapı/değişen etki",
           "Son işlem": "Plan §26 | 07.12 static review: WorkflowDraft/reviewDraft: local edge/wave draft, historical pinned plan, endpoint/duplicate/cycle checks; no Orchestrator plan mutation. | 07.12 D0 DAG input fix: two branches integrated; 16/16 draft + 16/16 inspector PASS; five new negative tests. Live T06/T11 BLOCKED. https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f2e029a6da83bc11327dc970a8c2e1af8533679a/catalog/revisions/H01_INT_E07_DAG_INPUT_BOUNDARY_20261207.json | Kapanan alt kapsam: E07-11:D0-DAG-DONE — D0 DAG giriş doğrulaması (16/16 draft ve 16/16 inspector PASS; aynı 2 postimage iki dalda mevcut.)",
           "Açık ön koşul": "T06; T11",
-          "Kapsam sınırı": "Yalnız kalan canlı ürün kapsamı; önceki alt işlemler ayrı DONE. | Açık: T06; T11; exact owner/schema/security scope remains",
+          "Kapsam sınırı": "Yalnız kalan ürün adımı; kapanan kapsam ayrı DONE kayıtlarında: E07-11:D0-DAG-DONE — D0 DAG giriş doğrulaması (16/16 draft ve 16/16 inspector PASS; aynı 2 postimage iki dalda mevcut.) | Yetki/onay HOLD | Diğer ön koşullar: T06; T11; exact owner/schema/security scope remains",
           "MI": "MI-02/05/06",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md"
         },
@@ -10661,7 +10835,7 @@
           "Tekrar gerekli mi?": "HAYIR — kapanan alt kapsam; EVET yalnız gerçek kalan kapı/değişen etki",
           "Son işlem": "Plan §26 | 07.12 static review: OrganizationReadback/parseOrganization: revision, sequence, hierarchy; synthetic scope only, authoritative=false, runtime_binding=null, dispatch=false. | 08.12.2026: ORG proxy deadline/MIME fixed, both branches; 5/10 baseline → 10/10 D0 PASS, strict TS PASS, real timer 2501 ms. Route owner absent; T02/T11/E10-03 live BLOCKED. | Kapanan alt kapsam: E07-12:D0-DEADLINE-DONE — D0 ORG proxy süre sınırı (10/10 PASS; 2 exact postimage iki dalda mevcut.)",
           "Açık ön koşul": "T02; T11; E10-03",
-          "Kapsam sınırı": "Yalnız kalan canlı ürün kapsamı; önceki alt işlemler ayrı DONE. | Açık: T02; T11; E10-03; exact owner/schema/security scope remains",
+          "Kapsam sınırı": "Yalnız kalan ürün adımı; kapanan kapsam ayrı DONE kayıtlarında: E07-12:D0-DEADLINE-DONE — D0 ORG proxy süre sınırı (10/10 PASS; 2 exact postimage iki dalda mevcut.) | Yetki/onay HOLD | Diğer ön koşullar: T02; T11; E10-03; exact owner/schema/security scope remains",
           "MI": "MI-02/05/06",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md"
         },
@@ -11101,7 +11275,7 @@
           "Tekrar gerekli mi?": "HAYIR — kapanan alt kapsam; EVET yalnız gerçek kalan kapı/değişen etki",
           "Son işlem": "D0 Budget exact-value fix integrated both branches; 34/34 current selected PASS; live T07 BLOCKED; https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ac013a82276c8240c0a7475dcd48b9ce05e452e2/catalog/revisions/H01_INT_E09_BUDGET_EXACT_VALUE_20261208_R2.json | Kapanan alt kapsam: E09-01:D0-BUDGET-DONE — D0 bütçe kesin tür ve rezervasyon incelemesi (34/34 PASS; 2 exact postimage iki dalda mevcut.)",
           "Açık ön koşul": "T07",
-          "Kapsam sınırı": "Yalnız kalan canlı ürün kapsamı; önceki alt işlemler ayrı DONE. | Açık: T07; E03",
+          "Kapsam sınırı": "Yalnız kalan ürün adımı; kapanan kapsam ayrı DONE kayıtlarında: E09-01:D0-BUDGET-DONE — D0 bütçe kesin tür ve rezervasyon incelemesi (34/34 PASS; 2 exact postimage iki dalda mevcut.) | Yetki/onay HOLD | Diğer ön koşullar: T07; E03",
           "MI": "MI-02/04/05/07",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md"
         },
@@ -11145,7 +11319,7 @@
           "Tekrar gerekli mi?": "HAYIR — kapanan alt kapsam; EVET yalnız gerçek kalan kapı/değişen etki",
           "Son işlem": "D0 reservation/Admission Bundle current 11/11 PASS (part of 34); atomic live reservation HOLD; https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ac013a82276c8240c0a7475dcd48b9ce05e452e2/catalog/revisions/H01_INT_E09_BUDGET_EXACT_VALUE_20261208_R2.json | Kapanan alt kapsam: E09-01:D0-BUDGET-DONE — D0 bütçe kesin tür ve rezervasyon incelemesi (34/34 PASS; 2 exact postimage iki dalda mevcut.)",
           "Açık ön koşul": "T07",
-          "Kapsam sınırı": "Yalnız kalan canlı ürün kapsamı; önceki alt işlemler ayrı DONE. | Açık: E02; T07",
+          "Kapsam sınırı": "Yalnız kalan ürün adımı; kapanan kapsam ayrı DONE kayıtlarında: E09-01:D0-BUDGET-DONE — D0 bütçe kesin tür ve rezervasyon incelemesi (34/34 PASS; 2 exact postimage iki dalda mevcut.) | Yetki/onay HOLD | Diğer ön koşullar: E02; T07",
           "MI": "MI-02/04/05/07",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md"
         },
@@ -11277,7 +11451,7 @@
           "Tekrar gerekli mi?": "HAYIR — kapanan alt kapsam; EVET yalnız gerçek kalan kapı/değişen etki",
           "Son işlem": "Mevcut ORG ve UI kaynakları | Kapanan alt kapsam: E07-12:D0-DEADLINE-DONE — D0 ORG proxy süre sınırı (10/10 PASS; 2 exact postimage iki dalda mevcut.)",
           "Açık ön koşul": "—",
-          "Kapsam sınırı": "Yalnız kalan canlı ürün kapsamı; önceki alt işlemler ayrı DONE. | Açık: E01; E07",
+          "Kapsam sınırı": "Yalnız kalan ürün adımı; kapanan kapsam ayrı DONE kayıtlarında: E07-12:D0-DEADLINE-DONE — D0 ORG proxy süre sınırı (10/10 PASS; 2 exact postimage iki dalda mevcut.) | Yetki/onay HOLD | Diğer ön koşullar: E01; E07",
           "MI": "MI-02/03/06",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md"
         },
@@ -11409,7 +11583,7 @@
           "Tekrar gerekli mi?": "KOŞULLU — yalnız eksik zorunlu kanıt",
           "Son işlem": "Existing C50/R9 + CL02 physical wheel pin reconciliation completed, selected dependency constraints 26/26; install/signed tests not authorized.",
           "Açık ön koşul": "CL01",
-          "Kapsam sınırı": "Kapanış işlemi; mevcut güvenlik ve owner kapıları | Yetki/onay HOLD | Diğer ön koşullar: Original NuGet bytes/hash NOT_RUN; full loaded DLL/stdlib + exact test dependency lock; native linked OpenSSL/libffi/Rust advisory/license; Sandbox trace or justified disposition; 71 original test IDs / authorized successor selection; signed tests 0/159. No rebuild of verified wheels.",
+          "Kapsam sınırı": "Kapanış işlemi; mevcut güvenlik ve owner kapıları | Yetki/onay HOLD | Diğer ön koşullar: 25 selected rows bound to existing C50/R9 and physical CL02 wheels (22 retained, 3 substitutions); 26 selected metadata constraints PASS. Complete wheel byte/metadata/security/license and actual runtime provenance HOLD; two direct source-pin conflicts; 71 original methods missing; signed 0/159 NOT_RUN.",
           "MI": "Mevcut CL sahibi",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/37325e90cf509b9583cd270b63836ab596037c62/progress/GOAL_INTEGRATION.json"
         },
@@ -12954,8 +13128,8 @@
           "İlk teşhis (öneri)": "Exact source/type/version pin ve aday postimage kontrol et. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
           "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: PR2/3 owner ve signed recovered consumers. Güvenlik veya otorite kapısını bypass etme.",
           "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-backend/app/engines/skill_engine/manifest_review.py",
-          "Kesin sınıf/metot/API/DB/event": "EŞLEME BEKLİYOR — exact symbol/endpoint/table/event yalnız kaynak ve katalog incelemesiyle kaydedilecek.",
-          "Onarım doğrulaması": "Exact source/type/version pin. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor.",
+          "Kesin sınıf/metot/API/DB/event": "manifest_review.py: _plain_scope(), valid_manifest(), inspect_skill(); resolver.py: inspect_capabilities() (D0, gerçek yetki değil).",
+          "Onarım doğrulaması": "Mevcut aday 47/47 D0 PASS; gerçek signed consumer/owner kapısı açık. Log SHA256: 6ff32314b8e8dc43d29c7fe58a45e0ee96179230829eb5c3a7cc5bc4b5b59816",
           "Rollback / onarım sınırı": "Mevcut HOLD ve bağımsız kapıları korunur. Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
           "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı"
         },
@@ -25070,6 +25244,12 @@
         "161 baseline records retained + 18 completed scoped substeps; 141 stable function IDs",
         "No new dependency edges or gate changes; no product acceptance delta",
         "DONE records unique, original pending work retained only in its residual scope"
+      ],
+      "reporting_reconciliation_20261208": [
+        "Derived queue independently recomputed, 179 unique IDs, 141 functions, 36 DONE, 117 blocked/HOLD and 26 planned unchanged",
+        "Current manifests and all 13 diff rows matched live tree; full byte rehash not run",
+        "24 ordinal scores preserved, dated current scoped evidence added",
+        "Critical path open and DONE separated; derived CSV views synchronized"
       ]
     }
   },
@@ -27498,5 +27678,57 @@
       "weighted": "HESAPLANAMADI"
     },
     "rollback": "Scoped governance-only normal revert. Do not reopen completed evidence unless impact changes."
+  },
+  "h01_reporting_reconciliation_20261208": {
+    "date": "2026-12-08",
+    "classification": "REPORTING_RECONCILIATION_NO_PRODUCT_OR_ACCEPTANCE_DELTA",
+    "previous_governance": "bcc960124d87018314640b5109b66c3b7fd31ff4",
+    "canonical": "d37166e5339aa7f2b3b7ec9d86d8f831fea8ac32",
+    "candidate": "9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a",
+    "manifest": {
+      "canonical": 593,
+      "candidate": 601,
+      "matching": 588,
+      "differences": 13,
+      "missing": 8,
+      "different": 5,
+      "path_size": "593/593 + 601/601",
+      "full_byte_rehash": "NOT_RUN"
+    },
+    "tracker": {
+      "previous": "TRACK-0227",
+      "current": "TRACK-20261208-REPORTING",
+      "areas": 24,
+      "ordinal_scores_changed": 0
+    },
+    "queue": {
+      "READY": 0,
+      "IN_PROGRESS": 0,
+      "PARTIAL": 0,
+      "BLOCKED": 104,
+      "HOLD": 13,
+      "DONE": 36,
+      "NOT_RUN": 0,
+      "PLANNED": 26
+    },
+    "stable_functions": 141,
+    "technical_records": 38,
+    "done_functions": 5,
+    "done_technical": 31,
+    "remaining": 143,
+    "metrics": {
+      "source": "588/601",
+      "plan": "55/170",
+      "core": "12/16",
+      "ui": "21/40",
+      "cl06": "4/10",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7",
+      "integration": "HESAPLANAMADI",
+      "weighted": "HESAPLANAMADI"
+    },
+    "limits": "No product code/build/runtime/acceptance or fresh full byte hash. Existing exact scoped evidence reused; baseline rubric preserved.",
+    "rollback": "Normal governance-only revert."
   }
 }
