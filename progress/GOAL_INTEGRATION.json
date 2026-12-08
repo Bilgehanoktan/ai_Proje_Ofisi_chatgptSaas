@@ -11,14 +11,14 @@
     "extraction": "All nine sheets, 319 parsed lines; cell display values only. Original workbook formulas, styles and binary not represented."
   },
   "pins": {
-    "governance": "4a475df5d88218ddde5f035c0ce7c978d49c991e",
-    "canonical": "67f8ed7dbe2e24213dff8246c753939588e6cb50",
-    "candidate": "8ad4a04215684489b887db2678e5363e07c7f0f9",
+    "governance": "4270f5eefcc5232dbeda26741ca565094731d17f",
+    "canonical": "d37166e5339aa7f2b3b7ec9d86d8f831fea8ac32",
+    "candidate": "9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a",
     "reporting": "b6983047430cecde80a02c6384a22fe80301ad93"
   },
   "update_rule": "JSON is the operational tracking source; MD and CSV are derived views. Update exact task ID, completed evidence, residual work, gate, owner, source pin and exit condition in the same version. No duplicate tasks or test credit. A changed source or authority requires scoped re-review. Integration denominator remains unapproved. Bakım/teşhis alanları da aynı stable ID altında tutulur. Bir arıza ayrı incident ID ile fonksiyona bağlanır; gerçek semptom, evidence SHA, root cause, fix commit, regression, rollback ve outcome doğrulanmadan kapatılmaz. Öneri alanları çalıştırılabilir runbook değildir. Design Master/ADR→stable ID→oracle→exact original test method and raw receipt; historical proof retained with source pin; no duplicate count. EXCEL/OBLIGATION separate non-denominator child scope of E10-11. RESEARCH-first unchanged.",
   "metrics": {
-    "source": "587/600",
+    "source": "588/601",
     "plan": "55/170",
     "core": "12/16",
     "ui": "21/40",
@@ -87,9 +87,9 @@
         ],
         [
           "Kaynak uzlaştırması",
-          "587",
-          "600",
-          "0.9783333333333334",
+          "588",
+          "601",
+          "0.978369384359401",
           "",
           "KAYNAK TAMAM",
           "5",
@@ -1806,8 +1806,8 @@
           "Bağlantı": "DAG → Scheduler",
           "Öncelik": "P0",
           "Durum": "KISMİ",
-          "Mevcut kanıt / tekrar etme": "D0 7 görev/6 dalga",
-          "Sadece kalan iş": "Gerçek predecessor ve event state; paralel uygunluk",
+          "Mevcut kanıt / tekrar etme": "D0 readiness exact state map: 36/36 PASS (31 original + 5 new); both product branches verified; https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/d37166e5339aa7f2b3b7ec9d86d8f831fea8ac32/catalog/revisions/H01_INT_E03_05_READINESS_STATE_20261208.json",
+          "Sadece kalan iş": "Gerçek same-WorkItem predecessor/event state, paralel uygunluk, T05/T07 ve signed SQL6; D0 state-map fix completed, do not repeat unchanged proof.",
           "Bağımlılık / engel": "T05; T07",
           "Ölçülebilir çıkış": "Bağımlılık sırasına uygun yürütme",
           "MI sahipliği": "MI-02/04",
@@ -1815,20 +1815,20 @@
           "Plan §": "13–15",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
           "Türkçe işlev açıklaması": "Bağımsız görevleri uygun paralel dalgalarda sıralar.",
-          "Olası arıza belirtisi": "Görevler yanlış sırada veya gereksiz seri çalışır. (Olası belirti; gözlenmiş incident iddiası değil.)",
-          "İlk teşhis (öneri)": "Wave sırası ve predecessor olaylarını karşılaştır. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
-          "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: Gerçek predecessor ve event state; paralel uygunluk. Güvenlik veya otorite kapısını bypass etme.",
+          "Olası arıza belirtisi": "Sentetik testte hatalı state container veya yanıltıcı predecessor lookup nedeniyle incorrect ready set / exception; no live incident claim.",
+          "İlk teşhis (öneri)": "Exact state map container, task IDs, RunState enum, snapshot and dependency order; compare 18 pinned inputs.",
+          "Onarım yaklaşımı (öneri)": "Validate exact dict and detached snapshot once; preserve graph and authority boundaries.",
           "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-backend/app/core/orchestrator/readiness.py",
-          "Kaynak blob / doğrulama": "f7f70d1ae771d398f09d5abd92911f76c2add9a1 @ 3ee809241c8649c57c3e54939e35bb715cd4e092; Git tree path/blob doğrulandı; sembol/çağrı ilişkisi doğrulanmadı.",
-          "Kesin sınıf/metot/API/DB/event": "EŞLEME BEKLİYOR — exact symbol/endpoint/table/event yalnız kaynak ve katalog incelemesiyle kaydedilecek.",
-          "Girdi/çıktı sözleşmesi": "Bağlantı düzeyi: DAG → Scheduler. Kesin şema, tip, örnek ve hata kodu henüz doğrulanmadı; plan §13–15 esas.",
-          "Onarım doğrulaması": "Bağımlılık sırasına uygun yürütme. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor.",
+          "Kaynak blob / doğrulama": "776692c82f272335940bb3e7c3e2e23a3cd2dac2 @ d37166e5339aa7f2b3b7ec9d86d8f831fea8ac32; 18 exact inputs, both remote postimages verified.",
+          "Kesin sınıf/metot/API/DB/event": "readiness.py ready_tasks(plan, states) — D0 only; scheduler_review.inspect_schedule supplies plain dict. Real event/admission mapping remains open.",
+          "Girdi/çıktı sözleşmesi": "D0 parsed plan + exact dict[str,RunState]; output sorted ready task IDs or TASK_STATE_SET_MISMATCH. No dispatch/grant.",
+          "Onarım doğrulaması": "36/36 PASS; raw log SHA256 34b941a60b2c8fb843c196584ed54cb05f036461d15452d54d05ba560199c9f0; signed SQL6/real PG/W8 NOT_RUN.",
           "Rollback / onarım sınırı": "Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
-          "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı",
+          "Bakım olayı durumu": "D0 SYNTHETIC DEFECT FIXED / no live incident or acceptance",
           "Design Master / ADR bağlantısı": "DEC-30 §§5–7; related ADR-09/11 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/docs/0158/AI_Company_OS_DESIGN_MASTER_DOC_REV_0158_RECOVERY_ADAY.md#L93727-L93826",
           "Kabul testi / oracle eşlemesi": "RT-009 | Çıkış: Bağımlılık sırasına uygun yürütme",
           "Geçmiş test kanıtı referansı": "H225;H226;HE03 — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil",
-          "Eşleme doğrulama durumu": "İLK ÇAPRAZ EŞLEME / ilgili master bölümü ve oracle; exact requirement→method→receipt kapsamı owner doğrulaması bekliyor",
+          "Eşleme doğrulama durumu": "D0 symbol and test receipt exact; RT-009 real oracle closure open.",
           "Gerçek kabul durumu": "KABUL YOK / güncel gerçek kabul kanıtı eşlenmedi",
           "Takip kapsamı": "MEVCUT 125 — RESEARCH-first çalışma envanteri",
           "Mimari alt modül ID (öneri)": "D19-M1",
@@ -1838,12 +1838,12 @@
           "Kritik yol": "4 Orchestrator / DAG",
           "Ön koşul ID": "T05; T07",
           "Etkilenen ID'ler": "—",
-          "Sıradaki somut işlem": "Gerçek predecessor ve event state; paralel uygunluk",
+          "Sıradaki somut işlem": "Gerçek same-WorkItem predecessor/event state, paralel uygunluk, T05/T07 ve signed SQL6; D0 state-map fix completed, do not repeat unchanged proof.",
           "Paralel çalışma grubu": "E03",
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "D0 7 görev/6 dalga"
+          "Son işlem": "D0 readiness exact state map: 36/36 PASS (31 original + 5 new); both product branches verified; https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/d37166e5339aa7f2b3b7ec9d86d8f831fea8ac32/catalog/revisions/H01_INT_E03_05_READINESS_STATE_20261208.json"
         },
         {
           "Takip ID": "E03-06",
@@ -8281,7 +8281,7 @@
       "rows": [
         {
           "Ölçüm": "source",
-          "Değer": "587/600",
+          "Değer": "588/601",
           "Sınır": "Mevcut metrik — kabul ayrı"
         },
         {
@@ -9215,12 +9215,12 @@
           "Kritik yol": "4 Orchestrator / DAG",
           "Ön koşul ID": "T05; T07",
           "Etkilenen ID'ler": "—",
-          "Sıradaki somut işlem": "Gerçek predecessor ve event state; paralel uygunluk",
+          "Sıradaki somut işlem": "Gerçek same-WorkItem predecessor/event state, paralel uygunluk, T05/T07 ve signed SQL6; D0 state-map fix completed, do not repeat unchanged proof.",
           "Paralel çalışma grubu": "E03",
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "D0 7 görev/6 dalga",
+          "Son işlem": "D0 readiness exact state map: 36/36 PASS (31 original + 5 new); both product branches verified; https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/d37166e5339aa7f2b3b7ec9d86d8f831fea8ac32/catalog/revisions/H01_INT_E03_05_READINESS_STATE_20261208.json",
           "Açık ön koşul": "T05; T07",
           "Kapsam sınırı": "Ürün tamamlanma adımı; gerçek gate/owner açık | Yetki/onay HOLD | Diğer ön koşullar: T05; T07",
           "MI": "MI-02/04",
@@ -11943,14 +11943,14 @@
         {
           "Takip ID": "E03-05",
           "Fonksiyon": "Wave / paralel görevler",
-          "Olası arıza belirtisi": "Görevler yanlış sırada veya gereksiz seri çalışır. (Olası belirti; gözlenmiş incident iddiası değil.)",
-          "İlk teşhis (öneri)": "Wave sırası ve predecessor olaylarını karşılaştır. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
-          "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: Gerçek predecessor ve event state; paralel uygunluk. Güvenlik veya otorite kapısını bypass etme.",
+          "Olası arıza belirtisi": "Sentetik testte hatalı state container veya yanıltıcı predecessor lookup nedeniyle incorrect ready set / exception; no live incident claim.",
+          "İlk teşhis (öneri)": "Exact state map container, task IDs, RunState enum, snapshot and dependency order; compare 18 pinned inputs.",
+          "Onarım yaklaşımı (öneri)": "Validate exact dict and detached snapshot once; preserve graph and authority boundaries.",
           "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-backend/app/core/orchestrator/readiness.py",
-          "Kesin sınıf/metot/API/DB/event": "EŞLEME BEKLİYOR — exact symbol/endpoint/table/event yalnız kaynak ve katalog incelemesiyle kaydedilecek.",
-          "Onarım doğrulaması": "Bağımlılık sırasına uygun yürütme. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor.",
+          "Kesin sınıf/metot/API/DB/event": "readiness.py ready_tasks(plan, states) — D0 only; scheduler_review.inspect_schedule supplies plain dict. Real event/admission mapping remains open.",
+          "Onarım doğrulaması": "36/36 PASS; raw log SHA256 34b941a60b2c8fb843c196584ed54cb05f036461d15452d54d05ba560199c9f0; signed SQL6/real PG/W8 NOT_RUN.",
           "Rollback / onarım sınırı": "Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
-          "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı"
+          "Bakım olayı durumu": "D0 SYNTHETIC DEFECT FIXED / no live incident or acceptance"
         },
         {
           "Takip ID": "E03-06",
@@ -13594,7 +13594,7 @@
           "Design Master / ADR bağlantısı": "DEC-30 §§5–7; related ADR-09/11 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/docs/0158/AI_Company_OS_DESIGN_MASTER_DOC_REV_0158_RECOVERY_ADAY.md#L93727-L93826",
           "Kabul testi / oracle eşlemesi": "RT-009 | Çıkış: Bağımlılık sırasına uygun yürütme",
           "Geçmiş test kanıtı referansı": "H225;H226;HE03 — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil",
-          "Eşleme doğrulama durumu": "İLK ÇAPRAZ EŞLEME / ilgili master bölümü ve oracle; exact requirement→method→receipt kapsamı owner doğrulaması bekliyor",
+          "Eşleme doğrulama durumu": "D0 symbol and test receipt exact; RT-009 real oracle closure open.",
           "Gerçek kabul durumu": "KABUL YOK / güncel gerçek kabul kanıtı eşlenmedi"
         },
         {
@@ -18827,8 +18827,8 @@
   "next_tasks": {
     "schema": "1.0",
     "snapshot_id": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
-    "canonical": "67f8ed7dbe2e24213dff8246c753939588e6cb50",
-    "candidate": "8ad4a04215684489b887db2678e5363e07c7f0f9",
+    "canonical": "d37166e5339aa7f2b3b7ec9d86d8f831fea8ac32",
+    "candidate": "9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a",
     "classification": "OPERATIONAL_QUEUE_NOT_AUTHORITY_OR_ACCEPTANCE",
     "policy": {
       "ready": "Only verified bounded action; read-only review does not clear gate.",
@@ -20000,9 +20000,9 @@
         "mi": "MI-02/04",
         "group": "E03",
         "critical_path": "4 Orchestrator / DAG",
-        "action": "Gerçek predecessor ve event state; paralel uygunluk",
+        "action": "Gerçek same-WorkItem predecessor/event state, paralel uygunluk, T05/T07 ve signed SQL6; D0 state-map fix completed, do not repeat unchanged proof.",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "D0 7 görev/6 dalga",
+        "last_action": "D0 readiness exact state map: 36/36 PASS (31 original + 5 new); both product branches verified; https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/d37166e5339aa7f2b3b7ec9d86d8f831fea8ac32/catalog/revisions/H01_INT_E03_05_READINESS_STATE_20261208.json",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
@@ -25828,5 +25828,81 @@
     "new_tests": 4,
     "rollback": "Normal scoped revert of both development commits; no DB migration.",
     "scope": "No actual grant, COMMIT, CI, main, PROD, external effect or independent acceptance; full ZIP unavailable, local scoped proof."
+  },
+  "h01_int_e03_05_readiness_state_20261208": {
+    "date": "2026-12-08",
+    "classification": "COMMON_D0_READINESS_SOURCE_FIX_NOT_SIGNED_PROMOTION_OR_LIVE_ACCEPTANCE",
+    "task": "E03-05",
+    "canonical": "d37166e5339aa7f2b3b7ec9d86d8f831fea8ac32",
+    "candidate": "9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a",
+    "governance_parent": "4270f5eefcc5232dbeda26741ca565094731d17f",
+    "canonical_tree": "2c42519d5c6925f4361c40a6cf1fe906761b1749",
+    "candidate_tree": "9c73d83ed495d6d6c0cf2080f1c6db54f561e223",
+    "catalog": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/d37166e5339aa7f2b3b7ec9d86d8f831fea8ac32/catalog/revisions/H01_INT_E03_05_READINESS_STATE_20261208.json",
+    "source_blob": "776692c82f272335940bb3e7c3e2e23a3cd2dac2",
+    "test_blob": "217a17df6e26d017301418ab4413c68d019c0567",
+    "tests": {
+      "baseline": "33/36 methods PASS; two assertion failures and two error subchecks across three methods",
+      "fixed": "36/36 PASS (31 original + 5 new)",
+      "environment": "Python 3.13.5 -I -S -B",
+      "baseline_log_sha256": "ed62a7f7a9b30156c099746626548fd08dd4fe198ed91ddc9f4a8c106c810175",
+      "fixed_log_sha256": "34b941a60b2c8fb843c196584ed54cb05f036461d15452d54d05ba560199c9f0",
+      "archive_sha256": "e804d3f44a82f4d1abf1500f77ccad05e2d35a483673ccf3bcda3b5a36aa51de",
+      "archive_crc": "24/24 PASS local scoped evidence",
+      "signed_sql6": "NOT_RUN",
+      "full_build_browser": "NOT_RUN"
+    },
+    "manifest": {
+      "before": [
+        592,
+        600
+      ],
+      "after": [
+        593,
+        601
+      ],
+      "matching_before": 587,
+      "matching_after": 588,
+      "divergences": 13,
+      "canonical_blob": "25191b44bca98dcd571026446824bb28b1193571",
+      "candidate_blob": "2ea825df541f8511b4609d1ba387a7d5c35a12c3",
+      "readback": "Both live HEADs, 593/593 and 601/601 path+size match, two postimages exact Git blob; 18/18 local input bytes/SHA256/Git pins on both parents; full byte rehash NOT_RUN"
+    },
+    "owner_review": "45 open PR path lists, no target overlap; common D0 boundary per Rev43; Rev55-R1/A10/B2/C1 and signed history unchanged; local uncommitted work not observable",
+    "architecture": "DEC-30 §§5–7; no normative change",
+    "remaining": "T05/T07 actual same-WorkItem predecessor/event state, CL02/03/04 signed SQL6 and consumers, CL06 physical OCI, T03 physical A1/publication, T02 real IAM/ORG",
+    "queue": {
+      "previous": {
+        "READY": 0,
+        "IN_PROGRESS": 0,
+        "PARTIAL": 0,
+        "BLOCKED": 104,
+        "HOLD": 13,
+        "DONE": 18,
+        "NOT_RUN": 0,
+        "PLANNED": 26
+      },
+      "current": {
+        "READY": 0,
+        "IN_PROGRESS": 0,
+        "PARTIAL": 0,
+        "BLOCKED": 104,
+        "HOLD": 13,
+        "DONE": 18,
+        "NOT_RUN": 0,
+        "PLANNED": 26
+      },
+      "total": 161,
+      "remaining": 143,
+      "stable_functions": 141,
+      "task_status_delta": 0,
+      "acceptance_delta": 0,
+      "proof_snapshot_preserved": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9"
+    },
+    "source_delta": 1,
+    "test_file_delta": 1,
+    "new_tests": 5,
+    "rollback": "Normal scoped revert of both development commits, no migration",
+    "scope": "No new API/DB/event/dependency, grant/COMMIT/dispatch/CI/main/PROD; full current product ZIP not created."
   }
 }
