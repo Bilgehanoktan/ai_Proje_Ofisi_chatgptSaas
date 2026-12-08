@@ -79,3 +79,37 @@ test('elapsed deadline during loading publication prevents transport start',asyn
  const r=createProjectionReader('plan',parse,s=>{states.push(s);if(s.phase==='loading')now=4000;},async()=>{calls++;return good()});
  try{await r.read();assert.equal(calls,0);assert.deepEqual(states.map(x=>x.phase),['loading','hold']);assert.equal(states.at(-1).reason,'TIMEOUT');}finally{r.cancel();}
 });
+
+// Abort listeners execute synchronously and can start a replacement generation.
+test('superseding read does not start a second transport after reentrant abort',async()=>{
+ const states=[];let calls=0,nested,resolveOld;const r=createProjectionReader('plan',parse,s=>states.push(s),async(_url,{signal})=>{
+  const call=++calls;if(call===1){signal.addEventListener('abort',()=>{nested=r.read();},{once:true});return new Promise(res=>resolveOld=res);}
+  return Response.json({mode:'D0',allowed:false,call});
+ });
+ try{const first=r.read();await r.read();await nested;resolveOld(good());await first;assert.equal(calls,2);assert.equal(states.at(-1).data.call,2);assert.equal(states.filter(s=>s.phase==='historical').length,1);}finally{r.cancel();}
+});
+test('cancel retains ownership of a reentrant replacement until the next cancel',async()=>{
+ const states=[];let calls=0,nested,resolveOld,resolveNew,newSignal;const r=createProjectionReader('plan',parse,s=>states.push(s),async(_url,{signal})=>{
+  if(++calls===1){signal.addEventListener('abort',()=>{nested=r.read();},{once:true});return new Promise(res=>resolveOld=res);}
+  newSignal=signal;return new Promise(res=>resolveNew=res);
+ });
+ try{const first=r.read();r.cancel();r.cancel();const aborted=newSignal.aborted;resolveNew(good());resolveOld(good());await Promise.all([first,nested]);assert.equal(aborted,true);assert.equal(states.filter(s=>s.phase==='historical').length,0);}finally{r.cancel();}
+});
+test('stale invalidation cannot publish HOLD over reentrant replacement',async()=>{
+ const states=[];let calls=0,nested,resolveOld,resolveNew;const r=createProjectionReader('plan',parse,s=>states.push(s),async(_url,{signal})=>{
+  if(++calls===1){signal.addEventListener('abort',()=>{nested=r.read();},{once:true});return new Promise(res=>resolveOld=res);}
+  return new Promise(res=>resolveNew=res);
+ });
+ try{const first=r.read();r.invalidate();const intermediate=states.at(-1);resolveNew(good());resolveOld(good());await Promise.all([first,nested]);assert.equal(intermediate.phase,'loading');assert.equal(states.at(-1).phase,'historical');}finally{r.cancel();}
+});
+test('timeout cannot overwrite a replacement started by its abort listener',async t=>{
+ const pending=new Map();let next=0;
+ t.mock.method(global,'setTimeout',(fn,ms)=>{const id=++next;pending.set(id,{fn,ms});return id;});
+ t.mock.method(global,'clearTimeout',id=>pending.delete(id));
+ const states=[];let calls=0,nested,resolveOld,resolveNew;
+ const r=createProjectionReader('plan',parse,s=>states.push(s),async(_url,{signal})=>{
+  if(++calls===1){signal.addEventListener('abort',()=>{nested=r.read();},{once:true});return new Promise(res=>resolveOld=res);}
+  return new Promise(res=>resolveNew=res);
+ });
+ try{const first=r.read();const firstTimer=[...pending.values()][0];firstTimer.fn();const intermediate=states.at(-1);resolveNew(good());resolveOld(good());await Promise.all([first,nested]);assert.equal(intermediate.phase,'loading');assert.equal(states.at(-1).phase,'historical');assert.equal(pending.size,1);}finally{r.cancel();}
+});

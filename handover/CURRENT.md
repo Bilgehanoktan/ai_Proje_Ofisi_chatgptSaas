@@ -264,3 +264,7 @@ Existing readback_review validates plain identity/digest values and nested Proje
 
 ## INT-E07 / E07-12 — ORG read proxy deadline (2026-12-08)
 Existing organizationProxy now reuses shared beforeDeadline/cancelResponse/isD0JsonMediaType. 5/10 baseline → 10/10 fixed selected D0 PASS; real 2500 ms timer measured 2501 ms, strict scoped TS PASS. One product module changed, one regression file added; no API/schema/lock/grant change. Route still supplies no real owner. T02/T11/E10-03 and physical/independent acceptance HOLD. See `catalog/revisions/H01_INT_E07_ORG_PROXY_DEADLINE_20261208.json`; scoped normal revert. Full current binary ZIP unavailable; local scoped evidence only. Next CL06 physical OCI/security/license; T03 physical A1; T02 real issuer/ORG and independent eligible existing connections.
+
+
+## INT-E07 / E07-08 — independent historical projection abort ownership (2026-12-08)
+Existing `createProjectionReader` now detaches retired controller/timers before synchronous abort callbacks, preserving the newest generation and preventing stale/timeout publication over replacement. Baseline 22/25 + 0/1 targeted, fixed 26/26 PASS (22 original + 4 new), scoped strict TS PASS. Two existing product files replaced, no new dependency/API/DB/event or grant. PR48/49 history retained, current PR56 exact common preimage. See `catalog/revisions/H01_INT_E07_PROJECTION_ABORT_20261208.json`. T07/T11 actual readback, full build/Chromium and independent acceptance HOLD/NOT_RUN; full current ZIP unavailable. Normal scoped revert.

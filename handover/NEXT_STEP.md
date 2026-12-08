@@ -179,3 +179,7 @@ Existing readback_review validates plain identity/digest values and nested Proje
 
 ## INT-E07 / E07-12 — ORG read proxy deadline (2026-12-08)
 Existing organizationProxy now reuses shared beforeDeadline/cancelResponse/isD0JsonMediaType. 5/10 baseline → 10/10 fixed selected D0 PASS; real 2500 ms timer measured 2501 ms, strict scoped TS PASS. One product module changed, one regression file added; no API/schema/lock/grant change. Route still supplies no real owner. T02/T11/E10-03 and physical/independent acceptance HOLD. See `catalog/revisions/H01_INT_E07_ORG_PROXY_DEADLINE_20261208.json`; scoped normal revert. Full current binary ZIP unavailable; local scoped evidence only. Next CL06 physical OCI/security/license; T03 physical A1; T02 real issuer/ORG and independent eligible existing connections.
+
+
+## E07-08 next — 2026-12-08
+Preserve 26/26 scoped proof. Actual authorized projection and live freshness/reconnect/handoff remain T07/T11 BLOCKED. CL06 physical OCI/security/license, T03 approved physical A1/current release and T02 real issuer/ORG remain critical path. Do not repeat unchanged scoped tests. No new actual grants/COMMIT/CI/main/PROD.
