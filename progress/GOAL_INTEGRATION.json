@@ -11,9 +11,9 @@
     "extraction": "All nine sheets, 319 parsed lines; cell display values only. Original workbook formulas, styles and binary not represented."
   },
   "pins": {
-    "governance": "d4e89b9933b48016d477dea98faad68c1217e501",
-    "canonical": "8ad1606397fed62f2c2f45bb4c29da65ab8352dd",
-    "candidate": "aaf2d87d957882527928ffe01429b712f49ed464",
+    "governance": "4a475df5d88218ddde5f035c0ce7c978d49c991e",
+    "canonical": "67f8ed7dbe2e24213dff8246c753939588e6cb50",
+    "candidate": "8ad4a04215684489b887db2678e5363e07c7f0f9",
     "reporting": "b6983047430cecde80a02c6384a22fe80301ad93"
   },
   "update_rule": "JSON is the operational tracking source; MD and CSV are derived views. Update exact task ID, completed evidence, residual work, gate, owner, source pin and exit condition in the same version. No duplicate tasks or test credit. A changed source or authority requires scoped re-review. Integration denominator remains unapproved. Bakım/teşhis alanları da aynı stable ID altında tutulur. Bir arıza ayrı incident ID ile fonksiyona bağlanır; gerçek semptom, evidence SHA, root cause, fix commit, regression, rollback ve outcome doğrulanmadan kapatılmaz. Öneri alanları çalıştırılabilir runbook değildir. Design Master/ADR→stable ID→oracle→exact original test method and raw receipt; historical proof retained with source pin; no duplicate count. EXCEL/OBLIGATION separate non-denominator child scope of E10-11. RESEARCH-first unchanged.",
@@ -4062,8 +4062,8 @@
           "Bağlantı": "Runtime → Office",
           "Öncelik": "P0",
           "Durum": "HOLD",
-          "Mevcut kanıt / tekrar etme": "Plan §25",
-          "Sadece kalan iş": "Offline/stale/timeouts, handoff ve terminal",
+          "Mevcut kanıt / tekrar etme": "D0 independent reader abort generation repair: 26/26 PASS (22 original + 4 new); both product branches read back; https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/67f8ed7dbe2e24213dff8246c753939588e6cb50/catalog/revisions/H01_INT_E07_PROJECTION_ABORT_20261208.json",
+          "Sadece kalan iş": "T07/T11 authorized current projection, live stale/reconnect/handoff and terminal; scoped D0 abort repair completed, do not repeat unchanged proof.",
           "Bağımlılık / engel": "E02; T07",
           "Ölçülebilir çıkış": "Eski bilgi canlı gibi gösterilmez",
           "MI sahipliği": "MI-02/05/06",
@@ -4071,20 +4071,20 @@
           "Plan §": "23–26",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
           "Türkçe işlev açıklaması": "Ofis verisinin güncelliğini ve çevrimdışı durumunu gösterir.",
-          "Olası arıza belirtisi": "Kopuk veri canlı gibi sunulur. (Olası belirti; gözlenmiş incident iddiası değil.)",
-          "İlk teşhis (öneri)": "Snapshot zamanı, freshness ve timeout kararını incele. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
-          "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: Offline/stale/timeouts, handoff ve terminal. Güvenlik veya otorite kapısını bypass etme.",
-          "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-frontend/features/data/sharedSnapshot.ts",
-          "Kaynak blob / doğrulama": "d52dd8183d8dd8789f136c05a500a9d3740d43d5 @ 3ee809241c8649c57c3e54939e35bb715cd4e092; Git tree path/blob doğrulandı; sembol/çağrı ilişkisi doğrulanmadı.",
-          "Kesin sınıf/metot/API/DB/event": "EŞLEME BEKLİYOR — exact symbol/endpoint/table/event yalnız kaynak ve katalog incelemesiyle kaydedilecek.",
+          "Olası arıza belirtisi": "Sentetik testte yeniden üretildi: iptal sırasında mükerrer GET veya yeni oturumda eski STALE/TIMEOUT HOLD; gerçek üretim incident iddiası değil.",
+          "İlk teşhis (öneri)": "Generation, active AbortController, synchronous abort listener, timer/expiry owner and state publication; compare exact source and tests.",
+          "Onarım yaklaşımı (öneri)": "Retire old generation before synchronous abort; guard replacement and HOLD publication. Existing live projection gates retained.",
+          "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-frontend/features/data/sharedSnapshot.ts; product/ai-company-os-frontend/features/data/projectionRead.ts",
+          "Kaynak blob / doğrulama": "sharedSnapshot historical pin d52dd8183d8dd8789f136c05a500a9d3740d43d5 retained; projectionRead 051fac34977185fbd4379c15c7af995b4bce56e1 @ 67f8ed7dbe2e24213dff8246c753939588e6cb50; exact local and both remote blobs match.",
+          "Kesin sınıf/metot/API/DB/event": "D0 subset: projectionRead.ts createProjectionReader(), retire(), cancel(), invalidate(), read(), timeout(); GET-only existing reader. Actual authorized projection binding remains open.",
           "Girdi/çıktı sözleşmesi": "Bağlantı düzeyi: Runtime → Office. Kesin şema, tip, örnek ve hata kodu henüz doğrulanmadı; plan §23–26 esas.",
-          "Onarım doğrulaması": "Eski bilgi canlı gibi gösterilmez. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor.",
+          "Onarım doğrulaması": "26/26 PASS; exact test command and four regression names in catalog; raw TAP SHA256 d0cacd147418cb2dfd6d6cfb0474f01df0ade5dec9d17cf09443d728d63f74b9; full build/browser/actual projection NOT_RUN.",
           "Rollback / onarım sınırı": "Mevcut HOLD ve bağımsız kapıları korunur. Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
-          "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı",
+          "Bakım olayı durumu": "D0 SYNTHETIC DEFECT FIXED / no actual incident or live acceptance",
           "Design Master / ADR bağlantısı": "DEC-30 §§13–14; related ADR-11 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/docs/0158/AI_Company_OS_DESIGN_MASTER_DOC_REV_0158_RECOVERY_ADAY.md#L93992-L94035",
           "Kabul testi / oracle eşlemesi": "RT-044/059 | Çıkış: Eski bilgi canlı gibi gösterilmez",
           "Geçmiş test kanıtı referansı": "HE07;HW1;HW8;HU3;H226 — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil",
-          "Eşleme doğrulama durumu": "İLK ÇAPRAZ EŞLEME / ilgili master bölümü ve oracle; exact requirement→method→receipt kapsamı owner doğrulaması bekliyor",
+          "Eşleme doğrulama durumu": "Scoped D0 symbol/test/receipt exact; RT-044/059 real oracle closure remains open.",
           "Gerçek kabul durumu": "KABUL YOK / güncel gerçek kabul kanıtı eşlenmedi",
           "Takip kapsamı": "MEVCUT 125 — RESEARCH-first çalışma envanteri",
           "Mimari alt modül ID (öneri)": "D13-M2",
@@ -4094,12 +4094,12 @@
           "Kritik yol": "8 CEO / Office",
           "Ön koşul ID": "T07",
           "Etkilenen ID'ler": "—",
-          "Sıradaki somut işlem": "Offline/stale/timeouts, handoff ve terminal",
+          "Sıradaki somut işlem": "T07/T11 authorized current projection, live stale/reconnect/handoff and terminal; scoped D0 abort repair completed, do not repeat unchanged proof.",
           "Paralel çalışma grubu": "E07",
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "Plan §25"
+          "Son işlem": "D0 independent reader abort generation repair: 26/26 PASS (22 original + 4 new); both product branches read back; https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/67f8ed7dbe2e24213dff8246c753939588e6cb50/catalog/revisions/H01_INT_E07_PROJECTION_ABORT_20261208.json"
         },
         {
           "Takip ID": "E07-09",
@@ -10183,12 +10183,12 @@
           "Kritik yol": "8 CEO / Office",
           "Ön koşul ID": "T07",
           "Etkilenen ID'ler": "—",
-          "Sıradaki somut işlem": "Offline/stale/timeouts, handoff ve terminal",
+          "Sıradaki somut işlem": "T07/T11 authorized current projection, live stale/reconnect/handoff and terminal; scoped D0 abort repair completed, do not repeat unchanged proof.",
           "Paralel çalışma grubu": "E07",
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "Plan §25",
+          "Son işlem": "D0 independent reader abort generation repair: 26/26 PASS (22 original + 4 new); both product branches read back; https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/67f8ed7dbe2e24213dff8246c753939588e6cb50/catalog/revisions/H01_INT_E07_PROJECTION_ABORT_20261208.json",
           "Açık ön koşul": "T07",
           "Kapsam sınırı": "Ürün tamamlanma adımı; gerçek gate/owner açık | Yetki/onay HOLD | Diğer ön koşullar: E02; T07",
           "MI": "MI-02/05/06",
@@ -12519,14 +12519,14 @@
         {
           "Takip ID": "E07-08",
           "Fonksiyon": "Office offline freshness",
-          "Olası arıza belirtisi": "Kopuk veri canlı gibi sunulur. (Olası belirti; gözlenmiş incident iddiası değil.)",
-          "İlk teşhis (öneri)": "Snapshot zamanı, freshness ve timeout kararını incele. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
-          "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: Offline/stale/timeouts, handoff ve terminal. Güvenlik veya otorite kapısını bypass etme.",
-          "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-frontend/features/data/sharedSnapshot.ts",
-          "Kesin sınıf/metot/API/DB/event": "EŞLEME BEKLİYOR — exact symbol/endpoint/table/event yalnız kaynak ve katalog incelemesiyle kaydedilecek.",
-          "Onarım doğrulaması": "Eski bilgi canlı gibi gösterilmez. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor.",
+          "Olası arıza belirtisi": "Sentetik testte yeniden üretildi: iptal sırasında mükerrer GET veya yeni oturumda eski STALE/TIMEOUT HOLD; gerçek üretim incident iddiası değil.",
+          "İlk teşhis (öneri)": "Generation, active AbortController, synchronous abort listener, timer/expiry owner and state publication; compare exact source and tests.",
+          "Onarım yaklaşımı (öneri)": "Retire old generation before synchronous abort; guard replacement and HOLD publication. Existing live projection gates retained.",
+          "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-frontend/features/data/sharedSnapshot.ts; product/ai-company-os-frontend/features/data/projectionRead.ts",
+          "Kesin sınıf/metot/API/DB/event": "D0 subset: projectionRead.ts createProjectionReader(), retire(), cancel(), invalidate(), read(), timeout(); GET-only existing reader. Actual authorized projection binding remains open.",
+          "Onarım doğrulaması": "26/26 PASS; exact test command and four regression names in catalog; raw TAP SHA256 d0cacd147418cb2dfd6d6cfb0474f01df0ade5dec9d17cf09443d728d63f74b9; full build/browser/actual projection NOT_RUN.",
           "Rollback / onarım sınırı": "Mevcut HOLD ve bağımsız kapıları korunur. Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
-          "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı"
+          "Bakım olayı durumu": "D0 SYNTHETIC DEFECT FIXED / no actual incident or live acceptance"
         },
         {
           "Takip ID": "E07-09",
@@ -14074,7 +14074,7 @@
           "Design Master / ADR bağlantısı": "DEC-30 §§13–14; related ADR-11 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/docs/0158/AI_Company_OS_DESIGN_MASTER_DOC_REV_0158_RECOVERY_ADAY.md#L93992-L94035",
           "Kabul testi / oracle eşlemesi": "RT-044/059 | Çıkış: Eski bilgi canlı gibi gösterilmez",
           "Geçmiş test kanıtı referansı": "HE07;HW1;HW8;HU3;H226 — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil",
-          "Eşleme doğrulama durumu": "İLK ÇAPRAZ EŞLEME / ilgili master bölümü ve oracle; exact requirement→method→receipt kapsamı owner doğrulaması bekliyor",
+          "Eşleme doğrulama durumu": "Scoped D0 symbol/test/receipt exact; RT-044/059 real oracle closure remains open.",
           "Gerçek kabul durumu": "KABUL YOK / güncel gerçek kabul kanıtı eşlenmedi"
         },
         {
@@ -18827,8 +18827,8 @@
   "next_tasks": {
     "schema": "1.0",
     "snapshot_id": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
-    "canonical": "8ad1606397fed62f2c2f45bb4c29da65ab8352dd",
-    "candidate": "aaf2d87d957882527928ffe01429b712f49ed464",
+    "canonical": "67f8ed7dbe2e24213dff8246c753939588e6cb50",
+    "candidate": "8ad4a04215684489b887db2678e5363e07c7f0f9",
     "classification": "OPERATIONAL_QUEUE_NOT_AUTHORITY_OR_ACCEPTANCE",
     "policy": {
       "ready": "Only verified bounded action; read-only review does not clear gate.",
@@ -21346,9 +21346,9 @@
         "mi": "MI-02/05/06",
         "group": "E07",
         "critical_path": "8 CEO / Office",
-        "action": "Offline/stale/timeouts, handoff ve terminal",
+        "action": "T07/T11 authorized current projection, live stale/reconnect/handoff and terminal; scoped D0 abort repair completed, do not repeat unchanged proof.",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "Plan §25",
+        "last_action": "D0 independent reader abort generation repair: 26/26 PASS (22 original + 4 new); both product branches read back; https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/67f8ed7dbe2e24213dff8246c753939588e6cb50/catalog/revisions/H01_INT_E07_PROJECTION_ABORT_20261208.json",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
@@ -25754,5 +25754,79 @@
     },
     "source_delta": 1,
     "test_file_delta": 1
+  },
+  "h01_int_e07_projection_abort_20261208": {
+    "date": "2026-12-08",
+    "classification": "CONTROLLED_D0_PRODUCT_SOURCE_FIX_NOT_LIVE_ACCEPTANCE",
+    "task": "E07-08",
+    "related": "E07-03",
+    "canonical": "67f8ed7dbe2e24213dff8246c753939588e6cb50",
+    "candidate": "8ad4a04215684489b887db2678e5363e07c7f0f9",
+    "governance_parent": "4a475df5d88218ddde5f035c0ce7c978d49c991e",
+    "canonical_tree": "028964556914c44b41bfb58357081ff31be62ffb",
+    "candidate_tree": "ad784df44ce8f4d0931b6a7be8dcee0143fa9e8f",
+    "catalog": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/67f8ed7dbe2e24213dff8246c753939588e6cb50/catalog/revisions/H01_INT_E07_PROJECTION_ABORT_20261208.json",
+    "source_blob": "051fac34977185fbd4379c15c7af995b4bce56e1",
+    "test_blob": "73f65310b94710475083bfbc355f449a4380c5ee",
+    "tests": {
+      "baseline": "22/25 + fourth targeted 0/1; four failures",
+      "fixed": "26/26 PASS (22 original + 4 new)",
+      "strict_ts": "PASS",
+      "environment": "Node 22.16.0 / TypeScript 5.8.3",
+      "full_build_browser": "NOT_RUN",
+      "raw_log_sha256": "d0cacd147418cb2dfd6d6cfb0474f01df0ade5dec9d17cf09443d728d63f74b9"
+    },
+    "manifest": {
+      "before": [
+        592,
+        600
+      ],
+      "after": [
+        592,
+        600
+      ],
+      "matching_before": 587,
+      "matching_after": 587,
+      "divergences": 13,
+      "canonical_blob": "0782769abfc554d04f548ddb7e20ad2a28e7b6b8",
+      "candidate_blob": "a9ad892ef5e2764d88de2c8d9381aeb2b3825814",
+      "readback": "Both HEADs, complete tree path counts, changed blob and size match; four exact input SHA pins both manifests; full byte rehash NOT_RUN"
+    },
+    "owner_review": "45 open PR files; PR48/49 historical reader variants same old defect, PR56 current shared candidate; no historical branch edited; central technical writer §0.5; uncommitted work not observable.",
+    "architecture": "DEC-30 §§13–14; no normative change",
+    "remaining": "T07/T11 real authorized projection, CL06 physical OCI/PG, T03 A1 and real publication, T02 real IAM/ORG, CL02 signed consumers (existing E05 candidate stays HOLD).",
+    "queue": {
+      "previous": {
+        "READY": 0,
+        "IN_PROGRESS": 0,
+        "PARTIAL": 0,
+        "BLOCKED": 104,
+        "HOLD": 13,
+        "DONE": 18,
+        "NOT_RUN": 0,
+        "PLANNED": 26
+      },
+      "current": {
+        "READY": 0,
+        "IN_PROGRESS": 0,
+        "PARTIAL": 0,
+        "BLOCKED": 104,
+        "HOLD": 13,
+        "DONE": 18,
+        "NOT_RUN": 0,
+        "PLANNED": 26
+      },
+      "total": 161,
+      "remaining": 143,
+      "stable_functions": 141,
+      "task_status_delta": 0,
+      "acceptance_delta": 0,
+      "proof_snapshot_preserved": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9"
+    },
+    "source_delta": 1,
+    "test_file_delta": 1,
+    "new_tests": 4,
+    "rollback": "Normal scoped revert of both development commits; no DB migration.",
+    "scope": "No actual grant, COMMIT, CI, main, PROD, external effect or independent acceptance; full ZIP unavailable, local scoped proof."
   }
 }
