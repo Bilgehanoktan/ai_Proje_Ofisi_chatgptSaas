@@ -11,14 +11,14 @@
     "extraction": "All nine sheets, 319 parsed lines; cell display values only. Original workbook formulas, styles and binary not represented."
   },
   "pins": {
-    "governance": "612e30fce0c52ba7f2fd924a530f3857231de11d",
-    "canonical": "92dd463c54cc6a900cf54f115c3d49bb9ec600e8",
-    "candidate": "0fa8c056822cd77ded16ef8a11b31442073dd79c",
+    "governance": "5c93512d2f287305a015953696d634d9c86c90f8",
+    "canonical": "ac013a82276c8240c0a7475dcd48b9ce05e452e2",
+    "candidate": "32ff8de83324ec56d1324f3d6155903ee0e5777c",
     "reporting": "b6983047430cecde80a02c6384a22fe80301ad93"
   },
   "update_rule": "JSON is the operational tracking source; MD and CSV are derived views. Update exact task ID, completed evidence, residual work, gate, owner, source pin and exit condition in the same version. No duplicate tasks or test credit. A changed source or authority requires scoped re-review. Integration denominator remains unapproved. Bakım/teşhis alanları da aynı stable ID altında tutulur. Bir arıza ayrı incident ID ile fonksiyona bağlanır; gerçek semptom, evidence SHA, root cause, fix commit, regression, rollback ve outcome doğrulanmadan kapatılmaz. Öneri alanları çalıştırılabilir runbook değildir. Design Master/ADR→stable ID→oracle→exact original test method and raw receipt; historical proof retained with source pin; no duplicate count. EXCEL/OBLIGATION separate non-denominator child scope of E10-11. RESEARCH-first unchanged.",
   "metrics": {
-    "source": "583/596",
+    "source": "584/597",
     "plan": "55/170",
     "core": "12/16",
     "ui": "21/40",
@@ -87,9 +87,9 @@
         ],
         [
           "Kaynak uzlaştırması",
-          "583",
-          "596",
-          "0.9781879194630873",
+          "584",
+          "597",
+          "0.9782244556113903",
           "",
           "KAYNAK TAMAM",
           "5",
@@ -5190,8 +5190,8 @@
           "Bağlantı": "Finance → Scheduler",
           "Öncelik": "P0",
           "Durum": "HOLD",
-          "Mevcut kanıt / tekrar etme": "Mevcut budget sözleşmeleri",
-          "Sadece kalan iş": "Company/project limit ve capacity",
+          "Mevcut kanıt / tekrar etme": "D0 Budget exact-value fix integrated both branches; 34/34 current selected PASS; live T07 BLOCKED; https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ac013a82276c8240c0a7475dcd48b9ce05e452e2/catalog/revisions/H01_INT_E09_BUDGET_EXACT_VALUE_20261208_R2.json",
+          "Sadece kalan iş": "Gerçek company/project limit, capacity ve ledger otoritesi; T07",
           "Bağımlılık / engel": "T07; E03",
           "Ölçülebilir çıkış": "Limit aşımı reddedilir",
           "MI sahipliği": "MI-02/04/05/07",
@@ -5199,20 +5199,20 @@
           "Plan §": "20",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
           "Türkçe işlev açıklaması": "Şirket ve proje limitini Scheduler kararına uygular.",
-          "Olası arıza belirtisi": "Görev bütçenin üzerinde planlanır. (Olası belirti; gözlenmiş incident iddiası değil.)",
-          "İlk teşhis (öneri)": "Company/project limit, capacity ve reservation kontrol et. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
-          "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: Company/project limit ve capacity. Güvenlik veya otorite kapısını bypass etme.",
+          "Olası arıza belirtisi": "Sentetik yeniden üretim: non-plain reference/scope alt türü hatalı diagnostic eşleşme; gerçek incident değil.",
+          "İlk teşhis (öneri)": "Exact scope/request/snapshot tipi, plain ref, CAS, currency ve epoch kontrolü; pin doğrula.",
+          "Onarım yaklaşımı (öneri)": "reservation_review.py exact tip kontrolü; aritmetik ve false authority flags korundu.",
           "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-backend/app/engines/budget_engine/reservation_review.py",
-          "Kaynak blob / doğrulama": "b1d7ee6a08604b7726e1b0ec98d00723e7d75961 @ 3ee809241c8649c57c3e54939e35bb715cd4e092; Git tree path/blob doğrulandı; sembol/çağrı ilişkisi doğrulanmadı.",
-          "Kesin sınıf/metot/API/DB/event": "EŞLEME BEKLİYOR — exact symbol/endpoint/table/event yalnız kaynak ve katalog incelemesiyle kaydedilecek.",
-          "Girdi/çıktı sözleşmesi": "Bağlantı düzeyi: Finance → Scheduler. Kesin şema, tip, örnek ve hata kodu henüz doğrulanmadı; plan §20 esas.",
-          "Onarım doğrulaması": "Limit aşımı reddedilir. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor.",
-          "Rollback / onarım sınırı": "Mevcut HOLD ve bağımsız kapıları korunur. Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
-          "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı",
+          "Kaynak blob / doğrulama": "3622486a5f7e40b644f83715d42efa26e5c922fe @ ac013a82276c8240c0a7475dcd48b9ce05e452e2; exact postimage and remote readback",
+          "Kesin sınıf/metot/API/DB/event": "BudgetSnapshot; ReservationRequest; BudgetReview; _exact_scope; valid_budget; inspect_reservation (D0 only)",
+          "Girdi/çıktı sözleşmesi": "ReservationRequest + BudgetSnapshot + expected snapshot → BudgetReview; integer minor units; diagnostic structural_match, spend_allowed/reservation_created false.",
+          "Onarım doğrulaması": "34/34 current exact D0: 17 original + 6 target + 11 admission; raw log ve komutlar: https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ac013a82276c8240c0a7475dcd48b9ce05e452e2/catalog/revisions/H01_INT_E09_BUDGET_EXACT_VALUE_20261208_R2.json; gerçek kabul yok.",
+          "Rollback / onarım sınırı": "İki ürün dalında normal scoped revert; manifest/test birlikte; DB/grant/COMMIT/harcama değişmedi.",
+          "Bakım olayı durumu": "SENTETİK KUSUR / SOURCE FIX ENTEGRE; gerçek incident değil",
           "Design Master / ADR bağlantısı": "DEC-30 §§9.6/10; T1/R1 §§1–2; related ADR-09 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/docs/0158/AI_Company_OS_DESIGN_MASTER_DOC_REV_0158_RECOVERY_ADAY.md#L93904-L93939",
           "Kabul testi / oracle eşlemesi": "RT-021 | Çıkış: Limit aşımı reddedilir",
-          "Geçmiş test kanıtı referansı": "H210;H225;H226 — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil",
-          "Eşleme doğrulama durumu": "İLK ÇAPRAZ EŞLEME / ilgili master bölümü ve oracle; exact requirement→method→receipt kapsamı owner doğrulaması bekliyor",
+          "Geçmiş test kanıtı referansı": "H210;H225;H226 — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil; https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ac013a82276c8240c0a7475dcd48b9ce05e452e2/catalog/revisions/H01_INT_E09_BUDGET_EXACT_VALUE_20261208_R2.json (D0 scoped; not RT-021 closure)",
+          "Eşleme doğrulama durumu": "KISMİ — D0 exact symbol/method/log; gerçek authority/RT-021 HOLD",
           "Gerçek kabul durumu": "KABUL YOK / güncel gerçek kabul kanıtı eşlenmedi",
           "Takip kapsamı": "MEVCUT 125 — RESEARCH-first çalışma envanteri",
           "Mimari alt modül ID (öneri)": "D17-M1",
@@ -5222,12 +5222,12 @@
           "Kritik yol": "5 Agent Runtime",
           "Ön koşul ID": "T07",
           "Etkilenen ID'ler": "—",
-          "Sıradaki somut işlem": "Company/project limit ve capacity",
+          "Sıradaki somut işlem": "Gerçek company/project limit, capacity ve ledger otoritesi; T07",
           "Paralel çalışma grubu": "E09",
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "Mevcut budget sözleşmeleri"
+          "Son işlem": "D0 Budget exact-value fix integrated both branches; 34/34 current selected PASS; live T07 BLOCKED"
         },
         {
           "Takip ID": "E09-02",
@@ -5284,8 +5284,8 @@
           "Bağlantı": "Budget → T1/Runtime",
           "Öncelik": "P0",
           "Durum": "HOLD",
-          "Mevcut kanıt / tekrar etme": "Tarihsel pool/settlement; gerçek harcama yok",
-          "Sadece kalan iş": "Atomik reserve + admission, concurrency",
+          "Mevcut kanıt / tekrar etme": "D0 reservation/Admission Bundle current 11/11 PASS (part of 34); atomic live reservation HOLD; https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ac013a82276c8240c0a7475dcd48b9ce05e452e2/catalog/revisions/H01_INT_E09_BUDGET_EXACT_VALUE_20261208_R2.json",
+          "Sadece kalan iş": "Atomik reserve + admission, concurrency, gerçek T1/PG",
           "Bağımlılık / engel": "E02; T07",
           "Ölçülebilir çıkış": "Çift reservation yok",
           "MI sahipliği": "MI-02/04/05/07",
@@ -5293,20 +5293,20 @@
           "Plan §": "20",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
           "Türkçe işlev açıklaması": "Ajan admission sırasında bütçeyi atomik ayırır.",
-          "Olası arıza belirtisi": "İki ajan aynı bütçeyi tüketir. (Olası belirti; gözlenmiş incident iddiası değil.)",
-          "İlk teşhis (öneri)": "Reservation ID, admission receipt ve yarış koşulunu incele. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
-          "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: Atomik reserve + admission, concurrency. Güvenlik veya otorite kapısını bypass etme.",
+          "Olası arıza belirtisi": "Sentetik yeniden üretim: non-plain reference/scope alt türü hatalı diagnostic eşleşme; gerçek incident değil.",
+          "İlk teşhis (öneri)": "Exact scope/request/snapshot tipi, plain ref, CAS, currency ve epoch kontrolü; pin doğrula.",
+          "Onarım yaklaşımı (öneri)": "reservation_review.py exact tip kontrolü; aritmetik ve false authority flags korundu.",
           "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-backend/app/engines/budget_engine/reservation_review.py",
-          "Kaynak blob / doğrulama": "b1d7ee6a08604b7726e1b0ec98d00723e7d75961 @ 3ee809241c8649c57c3e54939e35bb715cd4e092; Git tree path/blob doğrulandı; sembol/çağrı ilişkisi doğrulanmadı.",
-          "Kesin sınıf/metot/API/DB/event": "EŞLEME BEKLİYOR — exact symbol/endpoint/table/event yalnız kaynak ve katalog incelemesiyle kaydedilecek.",
-          "Girdi/çıktı sözleşmesi": "Bağlantı düzeyi: Budget → T1/Runtime. Kesin şema, tip, örnek ve hata kodu henüz doğrulanmadı; plan §20 esas.",
-          "Onarım doğrulaması": "Çift reservation yok. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor.",
-          "Rollback / onarım sınırı": "Mevcut HOLD ve bağımsız kapıları korunur. Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
-          "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı",
+          "Kaynak blob / doğrulama": "3622486a5f7e40b644f83715d42efa26e5c922fe @ ac013a82276c8240c0a7475dcd48b9ce05e452e2; exact postimage and remote readback",
+          "Kesin sınıf/metot/API/DB/event": "inspect_reservation → inspect_admission → inspect_admission_bundle (D0 only)",
+          "Girdi/çıktı sözleşmesi": "ReservationRequest + BudgetSnapshot + expected snapshot → BudgetReview; integer minor units; diagnostic structural_match, spend_allowed/reservation_created false.",
+          "Onarım doğrulaması": "34/34 current exact D0: 17 original + 6 target + 11 admission; raw log ve komutlar: https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ac013a82276c8240c0a7475dcd48b9ce05e452e2/catalog/revisions/H01_INT_E09_BUDGET_EXACT_VALUE_20261208_R2.json; gerçek kabul yok.",
+          "Rollback / onarım sınırı": "İki ürün dalında normal scoped revert; manifest/test birlikte; DB/grant/COMMIT/harcama değişmedi.",
+          "Bakım olayı durumu": "SENTETİK KUSUR / SOURCE FIX ENTEGRE; gerçek incident değil",
           "Design Master / ADR bağlantısı": "DEC-30 §§9.6/10; T1/R1 §§1–2; related ADR-09 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/docs/0158/AI_Company_OS_DESIGN_MASTER_DOC_REV_0158_RECOVERY_ADAY.md#L93904-L93939",
           "Kabul testi / oracle eşlemesi": "RT-021 | Çıkış: Çift reservation yok",
-          "Geçmiş test kanıtı referansı": "H210;H225;H226 — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil",
-          "Eşleme doğrulama durumu": "İLK ÇAPRAZ EŞLEME / ilgili master bölümü ve oracle; exact requirement→method→receipt kapsamı owner doğrulaması bekliyor",
+          "Geçmiş test kanıtı referansı": "H210;H225;H226 — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil; https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ac013a82276c8240c0a7475dcd48b9ce05e452e2/catalog/revisions/H01_INT_E09_BUDGET_EXACT_VALUE_20261208_R2.json (D0 scoped; not RT-021 closure)",
+          "Eşleme doğrulama durumu": "KISMİ — D0 exact symbol/method/log; gerçek authority/RT-021 HOLD",
           "Gerçek kabul durumu": "KABUL YOK / güncel gerçek kabul kanıtı eşlenmedi",
           "Takip kapsamı": "MEVCUT 125 — RESEARCH-first çalışma envanteri",
           "Mimari alt modül ID (öneri)": "D07-M1; D17-M1",
@@ -5316,12 +5316,12 @@
           "Kritik yol": "5 Agent Runtime",
           "Ön koşul ID": "T07",
           "Etkilenen ID'ler": "—",
-          "Sıradaki somut işlem": "Atomik reserve + admission, concurrency",
+          "Sıradaki somut işlem": "Atomik reserve + admission, concurrency, gerçek T1/PG",
           "Paralel çalışma grubu": "E09",
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "Tarihsel pool/settlement; gerçek harcama yok"
+          "Son işlem": "D0 reservation/Admission Bundle current 11/11 PASS (part of 34); atomic live reservation HOLD"
         },
         {
           "Takip ID": "E09-04",
@@ -5391,7 +5391,7 @@
           "İlk teşhis (öneri)": "Idempotency, release ve settlement kayıtlarını incele. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
           "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: Idempotency, cancel/release ve recovery. Güvenlik veya otorite kapısını bypass etme.",
           "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-backend/app/engines/budget_engine/reservation_review.py",
-          "Kaynak blob / doğrulama": "b1d7ee6a08604b7726e1b0ec98d00723e7d75961 @ 3ee809241c8649c57c3e54939e35bb715cd4e092; Git tree path/blob doğrulandı; sembol/çağrı ilişkisi doğrulanmadı.",
+          "Kaynak blob / doğrulama": "3622486a5f7e40b644f83715d42efa26e5c922fe @ ac013a82276c8240c0a7475dcd48b9ce05e452e2; exact postimage and remote readback",
           "Kesin sınıf/metot/API/DB/event": "EŞLEME BEKLİYOR — exact symbol/endpoint/table/event yalnız kaynak ve katalog incelemesiyle kaydedilecek.",
           "Girdi/çıktı sözleşmesi": "Bağlantı düzeyi: Budget → T1. Kesin şema, tip, örnek ve hata kodu henüz doğrulanmadı; plan §20 esas.",
           "Onarım doğrulaması": "Double charge yok. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor.",
@@ -5415,7 +5415,7 @@
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "Tarihsel yerel kanıt korunur"
+          "Son işlem": "Current source pointer only; actual dedup/refund mapping and acceptance HOLD"
         },
         {
           "Takip ID": "E09-06",
@@ -6291,7 +6291,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3bc3737f237c3d32f2eaff2de56fb1a6a8880a56/product/ai-company-os-backend/app/core/iam_session.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/ai-company-os-backend/app/core/iam_session.py"
         },
         {
           "No": "2",
@@ -6303,7 +6303,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3bc3737f237c3d32f2eaff2de56fb1a6a8880a56/product/ai-company-os-backend/app/core/transaction/core_org_session_review.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/ai-company-os-backend/app/core/transaction/core_org_session_review.py"
         },
         {
           "No": "3",
@@ -6315,7 +6315,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3bc3737f237c3d32f2eaff2de56fb1a6a8880a56/product/ai-company-os-backend/app/core/transaction/identity_fence_review.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/ai-company-os-backend/app/core/transaction/identity_fence_review.py"
         },
         {
           "No": "4",
@@ -6327,7 +6327,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3bc3737f237c3d32f2eaff2de56fb1a6a8880a56/product/ai-company-os-backend/app/core/transaction/intent_authority.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/ai-company-os-backend/app/core/transaction/intent_authority.py"
         },
         {
           "No": "5",
@@ -6339,7 +6339,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3bc3737f237c3d32f2eaff2de56fb1a6a8880a56/product/ai-company-os-backend/app/core/transaction/org_membership_review.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/ai-company-os-backend/app/core/transaction/org_membership_review.py"
         },
         {
           "No": "6",
@@ -6351,7 +6351,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL04 + CL02 / recovered signed",
           "MI": "MI-07/08",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3bc3737f237c3d32f2eaff2de56fb1a6a8880a56/product/ai-company-os-backend/app/engines/model_gateway/sample_adapter.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/ai-company-os-backend/app/engines/model_gateway/sample_adapter.py"
         },
         {
           "No": "7",
@@ -6363,7 +6363,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3bc3737f237c3d32f2eaff2de56fb1a6a8880a56/product/ai-company-os-backend/tests/test_authority_wrapper_0213.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/ai-company-os-backend/tests/test_authority_wrapper_0213.py"
         },
         {
           "No": "8",
@@ -6375,7 +6375,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3bc3737f237c3d32f2eaff2de56fb1a6a8880a56/product/ai-company-os-backend/tests/test_core_org_session_sqlite_d5g7.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/ai-company-os-backend/tests/test_core_org_session_sqlite_d5g7.py"
         },
         {
           "No": "9",
@@ -6387,7 +6387,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3bc3737f237c3d32f2eaff2de56fb1a6a8880a56/product/ai-company-os-backend/tests/test_iam_authority_d5g2.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/ai-company-os-backend/tests/test_iam_authority_d5g2.py"
         },
         {
           "No": "10",
@@ -6399,7 +6399,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3bc3737f237c3d32f2eaff2de56fb1a6a8880a56/product/ai-company-os-backend/tests/test_iam_identity_d5g4.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/ai-company-os-backend/tests/test_iam_identity_d5g4.py"
         },
         {
           "No": "11",
@@ -6411,7 +6411,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3bc3737f237c3d32f2eaff2de56fb1a6a8880a56/product/ai-company-os-backend/tests/test_iam_org_d5g5.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/ai-company-os-backend/tests/test_iam_org_d5g5.py"
         },
         {
           "No": "12",
@@ -6423,7 +6423,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL04 + CL02 / recovered signed",
           "MI": "MI-07/08",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3bc3737f237c3d32f2eaff2de56fb1a6a8880a56/product/ai-company-os-backend/tests/test_recovered_sample_consumer.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/ai-company-os-backend/tests/test_recovered_sample_consumer.py"
         },
         {
           "No": "13",
@@ -6435,7 +6435,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL05 / hedef native lock",
           "MI": "MI-01/05/10",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3bc3737f237c3d32f2eaff2de56fb1a6a8880a56/product/ai-company-os-frontend/package-lock.json"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/ai-company-os-frontend/package-lock.json"
         }
       ]
     },
@@ -6803,6 +6803,15 @@
           "Pin": "CL03/04",
           "Sınır / tekrar etmeme": "71 eksik; 105 statik ek özgün roster değil",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/progress/MASTER_INTEGRATION_CURRENT.json"
+        },
+        {
+          "ID": "K15",
+          "Kanıt": "INT-E09 exact budget/Admission regression",
+          "Sonuç": "34/34 PASS",
+          "Kanıt türü": "İzole D0 stdlib; 23 exact parent SHA256",
+          "Pin": "ac013a82276c8240c0a7475dcd48b9ce05e452e2",
+          "Sınır / tekrar etmeme": "17 original + 6 existing target + 11 admission; no actual T07; preserve",
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ac013a82276c8240c0a7475dcd48b9ce05e452e2/catalog/revisions/H01_INT_E09_BUDGET_EXACT_VALUE_20261208_R2.json"
         }
       ]
     },
@@ -6822,7 +6831,7 @@
           "ID": "T01",
           "Teslimat": "Tek ürün ağacı",
           "Bağımlılık": "CL02/03/04/05",
-          "Mevcut durum": "583/596",
+          "Mevcut durum": "584/597",
           "Bağlı paket": "A10/B2/C1",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md"
         },
@@ -7284,15 +7293,15 @@
         },
         {
           "Konu": "Kanonik ürün",
-          "Referans / kural": "Canlı product-dev; 588 kaynak",
-          "Pin": "3ee809241c8649c57c3e54939e35bb715cd4e092",
-          "URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/product/SOURCE_MANIFEST.json"
+          "Referans / kural": "Canlı product-dev; 589 manifest girdisi",
+          "Pin": "ac013a82276c8240c0a7475dcd48b9ce05e452e2",
+          "URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ac013a82276c8240c0a7475dcd48b9ce05e452e2/product/SOURCE_MANIFEST.json"
         },
         {
           "Konu": "Birleşik aday",
-          "Referans / kural": "596 kaynak; 13 fark; karantina ayrıdır",
-          "Pin": "3bc3737f237c3d32f2eaff2de56fb1a6a8880a56",
-          "URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3bc3737f237c3d32f2eaff2de56fb1a6a8880a56/product/SOURCE_MANIFEST.json"
+          "Referans / kural": "597 manifest girdisi; 13 fark; karantina ayrı",
+          "Pin": "32ff8de83324ec56d1324f3d6155903ee0e5777c",
+          "URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/32ff8de83324ec56d1324f3d6155903ee0e5777c/product/SOURCE_MANIFEST.json"
         },
         {
           "Konu": "Raporlama",
@@ -8263,7 +8272,7 @@
       "rows": [
         {
           "Ölçüm": "source",
-          "Değer": "583/596",
+          "Değer": "584/597",
           "Sınır": "Mevcut metrik — kabul ayrı"
         },
         {
@@ -10693,12 +10702,12 @@
           "Kritik yol": "5 Agent Runtime",
           "Ön koşul ID": "T07",
           "Etkilenen ID'ler": "—",
-          "Sıradaki somut işlem": "Company/project limit ve capacity",
+          "Sıradaki somut işlem": "Gerçek company/project limit, capacity ve ledger otoritesi; T07",
           "Paralel çalışma grubu": "E09",
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "Mevcut budget sözleşmeleri",
+          "Son işlem": "D0 Budget exact-value fix integrated both branches; 34/34 current selected PASS; live T07 BLOCKED",
           "Açık ön koşul": "T07",
           "Kapsam sınırı": "Ürün tamamlanma adımı; gerçek gate/owner açık | Yetki/onay HOLD | Diğer ön koşullar: T07; E03",
           "MI": "MI-02/04/05/07",
@@ -10737,12 +10746,12 @@
           "Kritik yol": "5 Agent Runtime",
           "Ön koşul ID": "T07",
           "Etkilenen ID'ler": "—",
-          "Sıradaki somut işlem": "Atomik reserve + admission, concurrency",
+          "Sıradaki somut işlem": "Atomik reserve + admission, concurrency, gerçek T1/PG",
           "Paralel çalışma grubu": "E09",
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "Tarihsel pool/settlement; gerçek harcama yok",
+          "Son işlem": "D0 reservation/Admission Bundle current 11/11 PASS (part of 34); atomic live reservation HOLD",
           "Açık ön koşul": "T07",
           "Kapsam sınırı": "Ürün tamamlanma adımı; gerçek gate/owner açık | Yetki/onay HOLD | Diğer ön koşullar: E02; T07",
           "MI": "MI-02/04/05/07",
@@ -10786,7 +10795,7 @@
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "Tarihsel yerel kanıt korunur",
+          "Son işlem": "Current source pointer only; actual dedup/refund mapping and acceptance HOLD",
           "Açık ön koşul": "—",
           "Kapsam sınırı": "Ürün tamamlanma adımı; gerçek gate/owner açık | Yetki/onay HOLD | Diğer ön koşullar: E02; E04",
           "MI": "MI-02/04/05/07",
@@ -12789,14 +12798,14 @@
         {
           "Takip ID": "E09-01",
           "Fonksiyon": "Company/project budget limit",
-          "Olası arıza belirtisi": "Görev bütçenin üzerinde planlanır. (Olası belirti; gözlenmiş incident iddiası değil.)",
-          "İlk teşhis (öneri)": "Company/project limit, capacity ve reservation kontrol et. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
-          "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: Company/project limit ve capacity. Güvenlik veya otorite kapısını bypass etme.",
+          "Olası arıza belirtisi": "Sentetik yeniden üretim: non-plain reference/scope alt türü hatalı diagnostic eşleşme; gerçek incident değil.",
+          "İlk teşhis (öneri)": "Exact scope/request/snapshot tipi, plain ref, CAS, currency ve epoch kontrolü; pin doğrula.",
+          "Onarım yaklaşımı (öneri)": "reservation_review.py exact tip kontrolü; aritmetik ve false authority flags korundu.",
           "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-backend/app/engines/budget_engine/reservation_review.py",
-          "Kesin sınıf/metot/API/DB/event": "EŞLEME BEKLİYOR — exact symbol/endpoint/table/event yalnız kaynak ve katalog incelemesiyle kaydedilecek.",
-          "Onarım doğrulaması": "Limit aşımı reddedilir. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor.",
-          "Rollback / onarım sınırı": "Mevcut HOLD ve bağımsız kapıları korunur. Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
-          "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı"
+          "Kesin sınıf/metot/API/DB/event": "BudgetSnapshot; ReservationRequest; BudgetReview; _exact_scope; valid_budget; inspect_reservation (D0 only)",
+          "Onarım doğrulaması": "34/34 current exact D0: 17 original + 6 target + 11 admission; raw log ve komutlar: https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ac013a82276c8240c0a7475dcd48b9ce05e452e2/catalog/revisions/H01_INT_E09_BUDGET_EXACT_VALUE_20261208_R2.json; gerçek kabul yok.",
+          "Rollback / onarım sınırı": "İki ürün dalında normal scoped revert; manifest/test birlikte; DB/grant/COMMIT/harcama değişmedi.",
+          "Bakım olayı durumu": "SENTETİK KUSUR / SOURCE FIX ENTEGRE; gerçek incident değil"
         },
         {
           "Takip ID": "E09-02",
@@ -12813,14 +12822,14 @@
         {
           "Takip ID": "E09-03",
           "Fonksiyon": "Admission reservation",
-          "Olası arıza belirtisi": "İki ajan aynı bütçeyi tüketir. (Olası belirti; gözlenmiş incident iddiası değil.)",
-          "İlk teşhis (öneri)": "Reservation ID, admission receipt ve yarış koşulunu incele. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
-          "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: Atomik reserve + admission, concurrency. Güvenlik veya otorite kapısını bypass etme.",
+          "Olası arıza belirtisi": "Sentetik yeniden üretim: non-plain reference/scope alt türü hatalı diagnostic eşleşme; gerçek incident değil.",
+          "İlk teşhis (öneri)": "Exact scope/request/snapshot tipi, plain ref, CAS, currency ve epoch kontrolü; pin doğrula.",
+          "Onarım yaklaşımı (öneri)": "reservation_review.py exact tip kontrolü; aritmetik ve false authority flags korundu.",
           "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-backend/app/engines/budget_engine/reservation_review.py",
-          "Kesin sınıf/metot/API/DB/event": "EŞLEME BEKLİYOR — exact symbol/endpoint/table/event yalnız kaynak ve katalog incelemesiyle kaydedilecek.",
-          "Onarım doğrulaması": "Çift reservation yok. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor.",
-          "Rollback / onarım sınırı": "Mevcut HOLD ve bağımsız kapıları korunur. Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
-          "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı"
+          "Kesin sınıf/metot/API/DB/event": "inspect_reservation → inspect_admission → inspect_admission_bundle (D0 only)",
+          "Onarım doğrulaması": "34/34 current exact D0: 17 original + 6 target + 11 admission; raw log ve komutlar: https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ac013a82276c8240c0a7475dcd48b9ce05e452e2/catalog/revisions/H01_INT_E09_BUDGET_EXACT_VALUE_20261208_R2.json; gerçek kabul yok.",
+          "Rollback / onarım sınırı": "İki ürün dalında normal scoped revert; manifest/test birlikte; DB/grant/COMMIT/harcama değişmedi.",
+          "Bakım olayı durumu": "SENTETİK KUSUR / SOURCE FIX ENTEGRE; gerçek incident değil"
         },
         {
           "Takip ID": "E09-04",
@@ -14295,8 +14304,8 @@
           "Mimari alt modül ID (öneri)": "D17-M1",
           "Design Master / ADR bağlantısı": "DEC-30 §§9.6/10; T1/R1 §§1–2; related ADR-09 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/docs/0158/AI_Company_OS_DESIGN_MASTER_DOC_REV_0158_RECOVERY_ADAY.md#L93904-L93939",
           "Kabul testi / oracle eşlemesi": "RT-021 | Çıkış: Limit aşımı reddedilir",
-          "Geçmiş test kanıtı referansı": "H210;H225;H226 — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil",
-          "Eşleme doğrulama durumu": "İLK ÇAPRAZ EŞLEME / ilgili master bölümü ve oracle; exact requirement→method→receipt kapsamı owner doğrulaması bekliyor",
+          "Geçmiş test kanıtı referansı": "H210;H225;H226 — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil; https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ac013a82276c8240c0a7475dcd48b9ce05e452e2/catalog/revisions/H01_INT_E09_BUDGET_EXACT_VALUE_20261208_R2.json (D0 scoped; not RT-021 closure)",
+          "Eşleme doğrulama durumu": "KISMİ — D0 exact symbol/method/log; gerçek authority/RT-021 HOLD",
           "Gerçek kabul durumu": "KABUL YOK / güncel gerçek kabul kanıtı eşlenmedi"
         },
         {
@@ -14315,8 +14324,8 @@
           "Mimari alt modül ID (öneri)": "D07-M1; D17-M1",
           "Design Master / ADR bağlantısı": "DEC-30 §§9.6/10; T1/R1 §§1–2; related ADR-09 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/docs/0158/AI_Company_OS_DESIGN_MASTER_DOC_REV_0158_RECOVERY_ADAY.md#L93904-L93939",
           "Kabul testi / oracle eşlemesi": "RT-021 | Çıkış: Çift reservation yok",
-          "Geçmiş test kanıtı referansı": "H210;H225;H226 — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil",
-          "Eşleme doğrulama durumu": "İLK ÇAPRAZ EŞLEME / ilgili master bölümü ve oracle; exact requirement→method→receipt kapsamı owner doğrulaması bekliyor",
+          "Geçmiş test kanıtı referansı": "H210;H225;H226 — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil; https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ac013a82276c8240c0a7475dcd48b9ce05e452e2/catalog/revisions/H01_INT_E09_BUDGET_EXACT_VALUE_20261208_R2.json (D0 scoped; not RT-021 closure)",
+          "Eşleme doğrulama durumu": "KISMİ — D0 exact symbol/method/log; gerçek authority/RT-021 HOLD",
           "Gerçek kabul durumu": "KABUL YOK / güncel gerçek kabul kanıtı eşlenmedi"
         },
         {
@@ -14704,7 +14713,7 @@
       "Rollback / onarım sınırı",
       "Bakım olayı durumu"
     ],
-    "partial_symbol_verified_rows": 3
+    "partial_symbol_verified_rows": 5
   },
   "historical_evidence": {
     "classification": "Selected deep evidence review, no new tests; whole evidence index not full audit",
@@ -18809,8 +18818,8 @@
   "next_tasks": {
     "schema": "1.0",
     "snapshot_id": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
-    "canonical": "92dd463c54cc6a900cf54f115c3d49bb9ec600e8",
-    "candidate": "0fa8c056822cd77ded16ef8a11b31442073dd79c",
+    "canonical": "ac013a82276c8240c0a7475dcd48b9ce05e452e2",
+    "candidate": "32ff8de83324ec56d1324f3d6155903ee0e5777c",
     "classification": "OPERATIONAL_QUEUE_NOT_AUTHORITY_OR_ACCEPTANCE",
     "policy": {
       "ready": "Only verified bounded action; read-only review does not clear gate.",
@@ -21982,14 +21991,15 @@
         "mi": "MI-02/04/05/07",
         "group": "E09",
         "critical_path": "5 Agent Runtime",
-        "action": "Company/project limit ve capacity",
+        "action": "Gerçek company/project limit, capacity ve ledger otoritesi; T07",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "Mevcut budget sözleşmeleri",
+        "last_action": "D0 Budget exact-value fix integrated both branches; 34/34 current selected PASS; live T07 BLOCKED",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "scoped_source_evidence": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ac013a82276c8240c0a7475dcd48b9ce05e452e2/catalog/revisions/H01_INT_E09_BUDGET_EXACT_VALUE_20261208_R2.json"
       },
       {
         "id": "E09-02",
@@ -22038,14 +22048,15 @@
         "mi": "MI-02/04/05/07",
         "group": "E09",
         "critical_path": "5 Agent Runtime",
-        "action": "Atomik reserve + admission, concurrency",
+        "action": "Atomik reserve + admission, concurrency, gerçek T1/PG",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "Tarihsel pool/settlement; gerçek harcama yok",
+        "last_action": "D0 reservation/Admission Bundle current 11/11 PASS (part of 34); atomic live reservation HOLD",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "scoped_source_evidence": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ac013a82276c8240c0a7475dcd48b9ce05e452e2/catalog/revisions/H01_INT_E09_BUDGET_EXACT_VALUE_20261208_R2.json"
       },
       {
         "id": "E09-04",
@@ -22094,7 +22105,7 @@
         "critical_path": "5 Agent Runtime",
         "action": "Idempotency, cancel/release ve recovery",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "Tarihsel yerel kanıt korunur",
+        "last_action": "Current source pointer only; actual dedup/refund mapping and acceptance HOLD",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
@@ -24756,5 +24767,136 @@
     "evidence_path": "candidates/H01-INT-E09-BUDGET-EXACT-20261208/EVIDENCE.json",
     "candidate_source": "candidates/H01-INT-E09-BUDGET-EXACT-20261208/reservation_review.py",
     "candidate_test": "candidates/H01-INT-E09-BUDGET-EXACT-20261208/test_budget_exact_value_boundary.py"
+  },
+  "h01_int_e09_budget_exact_value_transfer_20261208_r2": {
+    "date": "2026-12-08",
+    "classification": "CONTROLLED_D0_SOURCE_TRANSFER_NOT_RUNTIME_OR_ACCEPTANCE",
+    "canonical": "ac013a82276c8240c0a7475dcd48b9ce05e452e2",
+    "candidate": "32ff8de83324ec56d1324f3d6155903ee0e5777c",
+    "previous_governance": "5c93512d2f287305a015953696d634d9c86c90f8",
+    "parents": {
+      "canonical": "92dd463c54cc6a900cf54f115c3d49bb9ec600e8",
+      "candidate": "0fa8c056822cd77ded16ef8a11b31442073dd79c"
+    },
+    "catalog": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ac013a82276c8240c0a7475dcd48b9ce05e452e2/catalog/revisions/H01_INT_E09_BUDGET_EXACT_VALUE_20261208_R2.json",
+    "catalog_blob": "c5f54bba1250e3b72017f35e7cbe6946996c7c14",
+    "scope": [
+      "E09-01",
+      "E09-03"
+    ],
+    "related_source_pointer": [
+      "E09-05"
+    ],
+    "source_transfer": "PASS_2_OF_2_BRANCHES_READBACK",
+    "manifest": {
+      "canonical": 589,
+      "candidate": 597,
+      "matching_candidate_payloads": 584,
+      "divergences": 13,
+      "verification": "Complete tree path/size and changed blobs; not full local rehash"
+    },
+    "tests": {
+      "environment": "Python 3.13.5 Linux stdlib; isolated local checkout reconstructed from pinned archive and two exact current files, no install or network",
+      "commands": [
+        "PYTHONDONTWRITEBYTECODE=1 python -B -m unittest discover -s tests -p 'test_review_0161.py' -v",
+        "PYTHONDONTWRITEBYTECODE=1 python -B -m unittest discover -s tests -p 'test_budget_exact_value_boundary.py' -v",
+        "PYTHONDONTWRITEBYTECODE=1 python -B -m unittest discover -s tests -p 'test_admission_bundle.py' -v"
+      ],
+      "original": 17,
+      "target": 6,
+      "admission": 11,
+      "unique_selected": 34,
+      "failed": 0,
+      "skipped": 0,
+      "exit_codes": [
+        0,
+        0,
+        0
+      ],
+      "new_test_methods_previous_delivery": 6,
+      "new_test_methods_this_round": 0,
+      "logs": [
+        {
+          "path": "tests/evidence/h01-int-e09-budget-20261208/original_current.log",
+          "blob": "a56c28015ab0e52a792853870a84b1a3cc82117f",
+          "sha256": "1e694ce1987fcc557e2116cc53a7aaf8d38da4549d08c449d4491cad527b93f6"
+        },
+        {
+          "path": "tests/evidence/h01-int-e09-budget-20261208/target_current.log",
+          "blob": "14a3adfc2008f2233c0638a38b4d85fcac2463a9",
+          "sha256": "44dc8be7a09223031dfa22c1802c56c2e4e49af7f32226403323271d9d64d3ae"
+        },
+        {
+          "path": "tests/evidence/h01-int-e09-budget-20261208/admission_current.log",
+          "blob": "cde09b4508ca99febc67804da46a74f19f5a5c25",
+          "sha256": "011c08f1bebf126d9c0306ce1cb4499d2377a1b189d18d2faaed1a7610c65009"
+        }
+      ]
+    },
+    "owner_disposition": "WORKING_STANDARD §0.5 H01 designated ChatGPT as central technical source owner/writer; §0.8/0.15/0.18 and CEO-0174/0179=B. Prior generic owner HOLD resolved for this exact D0 source transfer only; no independent approval.",
+    "maintenance": {
+      "symptom": "Non-plain fields or subclass equality can create incorrect diagnostic match",
+      "root_cause": "Nonexact string/scope/request/snapshot subclasses accepted before comparisons",
+      "repair": "Exact types before comparison in existing module; preserve arithmetic and all false authority flags",
+      "symbols": [
+        "_exact_scope",
+        "valid_budget",
+        "inspect_reservation"
+      ],
+      "verification": "Six targeted tests + original 17 + admission 11",
+      "rollback": "Scoped normal revert including manifest/test; no persisted data touched"
+    },
+    "task_counts_before": {
+      "READY": 0,
+      "IN_PROGRESS": 0,
+      "PARTIAL": 0,
+      "BLOCKED": 104,
+      "HOLD": 13,
+      "DONE": 18,
+      "NOT_RUN": 0,
+      "PLANNED": 26
+    },
+    "task_counts_after": {
+      "READY": 0,
+      "IN_PROGRESS": 0,
+      "PARTIAL": 0,
+      "BLOCKED": 104,
+      "HOLD": 13,
+      "DONE": 18,
+      "NOT_RUN": 0,
+      "PLANNED": 26
+    },
+    "stable_functions": 141,
+    "operational_steps": 161,
+    "metrics_before": {
+      "source": "583/596",
+      "plan": "55/170",
+      "core": "12/16",
+      "ui": "21/40",
+      "cl06": "4/10",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7",
+      "integration": "HESAPLANAMADI",
+      "weighted": "HESAPLANAMADI"
+    },
+    "metrics_after": {
+      "source": "584/597",
+      "plan": "55/170",
+      "core": "12/16",
+      "ui": "21/40",
+      "cl06": "4/10",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7",
+      "integration": "HESAPLANAMADI",
+      "weighted": "HESAPLANAMADI"
+    },
+    "root_gate_delta": 0,
+    "acceptance_delta": 0,
+    "limits": "PASS exact D0 source transfer; no new dependency/API/DB/event; signed consumers, actual reservation/ledger, T07, protected COMMIT, PG, build/browser and independent acceptance NOT_RUN/HOLD. 13 source divergences remain",
+    "full_current_archive": "HOLD_NOT_AVAILABLE",
+    "next": "CL06 physical OCI/security/license; T03 physical A1/current publication; T02 real issuer/ORG; independent existing source work",
+    "rollback": "Scoped normal revert including manifest/test; no persisted data touched"
   }
 }

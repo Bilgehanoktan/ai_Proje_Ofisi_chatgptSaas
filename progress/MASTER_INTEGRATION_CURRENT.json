@@ -31875,5 +31875,77 @@
     "tests": "6/6 new; 17/17 historical only",
     "source_transfer": "HOLD",
     "acceptance_delta": 0
+  },
+  "h01_int_e09_budget_exact_value_transfer_20261208_r2": {
+    "date": "2026-12-08",
+    "classification": "CONTROLLED_D0_SOURCE_TRANSFER_NOT_RUNTIME_OR_ACCEPTANCE",
+    "canonical": "ac013a82276c8240c0a7475dcd48b9ce05e452e2",
+    "candidate": "32ff8de83324ec56d1324f3d6155903ee0e5777c",
+    "previous_governance": "5c93512d2f287305a015953696d634d9c86c90f8",
+    "previous_parents": {
+      "canonical": "92dd463c54cc6a900cf54f115c3d49bb9ec600e8",
+      "candidate": "0fa8c056822cd77ded16ef8a11b31442073dd79c"
+    },
+    "scope": [
+      "E09-01",
+      "E09-03"
+    ],
+    "related_source_pointer": "E09-05",
+    "status": "EXACT_D0_SOURCE_TRANSFER_PASS_2_BRANCHES",
+    "catalog": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ac013a82276c8240c0a7475dcd48b9ce05e452e2/catalog/revisions/H01_INT_E09_BUDGET_EXACT_VALUE_20261208_R2.json",
+    "catalog_blob": "c5f54bba1250e3b72017f35e7cbe6946996c7c14",
+    "goal_record": "progress/GOAL_INTEGRATION.json#h01_int_e09_budget_exact_value_transfer_20261208_r2",
+    "goal_blob": "d86e4a64e82400647b70cf7a9f6605a3fa8645cf",
+    "manifest": {
+      "canonical": 589,
+      "candidate": 597,
+      "matching": 584,
+      "source_differences": 13
+    },
+    "tests": {
+      "total": 34,
+      "original": 17,
+      "target": 6,
+      "admission": 11,
+      "source_pins": 23,
+      "logs": [
+        {
+          "path": "tests/evidence/h01-int-e09-budget-20261208/original_current.log",
+          "blob": "a56c28015ab0e52a792853870a84b1a3cc82117f",
+          "sha256": "1e694ce1987fcc557e2116cc53a7aaf8d38da4549d08c449d4491cad527b93f6"
+        },
+        {
+          "path": "tests/evidence/h01-int-e09-budget-20261208/target_current.log",
+          "blob": "14a3adfc2008f2233c0638a38b4d85fcac2463a9",
+          "sha256": "44dc8be7a09223031dfa22c1802c56c2e4e49af7f32226403323271d9d64d3ae"
+        },
+        {
+          "path": "tests/evidence/h01-int-e09-budget-20261208/admission_current.log",
+          "blob": "cde09b4508ca99febc67804da46a74f19f5a5c25",
+          "sha256": "011c08f1bebf126d9c0306ce1cb4499d2377a1b189d18d2faaed1a7610c65009"
+        }
+      ]
+    },
+    "owner_disposition": "WORKING_STANDARD §0.5 H01 designated ChatGPT as central technical source owner/writer; §0.8/0.15/0.18 and CEO-0174/0179=B. Prior generic owner HOLD resolved for this exact D0 source transfer only; no independent approval.",
+    "task_counts": {
+      "DONE": 18,
+      "READY": 0,
+      "IN_PROGRESS": 0,
+      "BLOCKED": 104,
+      "HOLD": 13,
+      "PLANNED": 26,
+      "total": 161
+    },
+    "metrics": {
+      "source": "584/597",
+      "plan": "55/170",
+      "mvp": "0/11",
+      "weighted": "HESAPLANAMADI"
+    },
+    "acceptance_delta": 0,
+    "root_gate_delta": 0,
+    "limits": "PASS exact D0 source transfer; no new dependency/API/DB/event; signed consumers, actual reservation/ledger, T07, protected COMMIT, PG, build/browser and independent acceptance NOT_RUN/HOLD. 13 source divergences remain",
+    "rollback": "Scoped normal revert including manifest/test; no persisted data touched",
+    "next": "CL06 physical OCI/security/license; T03 physical A1/current publication; T02 real issuer/ORG; independent existing product connections"
   }
 }
