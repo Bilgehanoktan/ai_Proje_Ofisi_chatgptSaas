@@ -193,3 +193,7 @@ Existing organizationProxy now reuses shared beforeDeadline/cancelResponse/isD0J
 
 ## E07-08 next — 2026-12-08
 Preserve 26/26 scoped proof. Actual authorized projection and live freshness/reconnect/handoff remain T07/T11 BLOCKED. CL06 physical OCI/security/license, T03 approved physical A1/current release and T02 real issuer/ORG remain critical path. Do not repeat unchanged scoped tests. No new actual grants/COMMIT/CI/main/PROD.
+
+
+## E03-05 next — 2026-12-08
+Preserve 36/36 scoped proof. Actual same-WorkItem predecessor/event state, authorized assignment and signed SQL6 remain T05/T07/CL02–04 HOLD. Do not promote Rev55-R1 or signed candidates without required tests. CL06 physical OCI, T03 physical A1/current publication, T02 actual IAM/ORG remain critical. No new grants/COMMIT/main/CI/PROD.

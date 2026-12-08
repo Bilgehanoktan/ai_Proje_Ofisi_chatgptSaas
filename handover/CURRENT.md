@@ -270,3 +270,7 @@ Existing organizationProxy now reuses shared beforeDeadline/cancelResponse/isD0J
 
 ## INT-E07 / E07-08 — independent historical projection abort ownership (2026-12-08)
 Existing `createProjectionReader` now detaches retired controller/timers before synchronous abort callbacks, preserving the newest generation and preventing stale/timeout publication over replacement. Baseline 22/25 + 0/1 targeted, fixed 26/26 PASS (22 original + 4 new), scoped strict TS PASS. Two existing product files replaced, no new dependency/API/DB/event or grant. PR48/49 history retained, current PR56 exact common preimage. See `catalog/revisions/H01_INT_E07_PROJECTION_ABORT_20261208.json`. T07/T11 actual readback, full build/Chromium and independent acceptance HOLD/NOT_RUN; full current ZIP unavailable. Normal scoped revert.
+
+
+## INT-E03 / E03-05 — exact D0 readiness state map (2026-12-08)
+Existing `ready_tasks` validates a detached plain state map with exact string keys and RunState enum identity before dependency selection. 33/36 baseline → 36/36 PASS (31 original + 5 new), Python 3.13.5 isolated stdlib. 18/18 exact input pins on both parents. One source replacement, one regression addition. See `catalog/revisions/H01_INT_E03_05_READINESS_STATE_20261208.json`. Rev55-R1 signed candidate and A10/B2/C1 unchanged; SQL6/actual T05/T07/PG/W8/IV HOLD. No API/DB/event/dependency or authority change. Normal scoped revert; full current ZIP not created.
