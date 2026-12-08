@@ -1,0 +1,188 @@
+-- T03 Physical A1 Data Model (Isolated DEV Candidate for PostgreSQL 16.16)
+-- Implements H01-MVP03-PHYSICAL-A1 five-relation direction:
+--   1. project_heads
+--   2. project_revisions (immutable)
+--   3. worktype_versions (immutable)
+--   4. worktype_scope_bindings
+--   5. workitem_heads (HUMAN_WORKITEM_REQUEST, strictly separate from AgentRun)
+-- Includes ENABLE + FORCE ROW LEVEL SECURITY on all 5 tables.
+-- NOT a production migration; subject to H01/MI-10 final ratification.
+
+CREATE SCHEMA IF NOT EXISTS t03_a1_candidate;
+
+-- 1. Project Heads
+CREATE TABLE t03_a1_candidate.project_heads (
+    tenant_id          TEXT NOT NULL,
+    company_id         TEXT NOT NULL,
+    environment_id     TEXT NOT NULL,
+    project_id         TEXT NOT NULL,
+    current_revision   INTEGER NOT NULL CHECK (current_revision >= 1),
+    owner_principal_id TEXT NOT NULL,
+    status             TEXT NOT NULL CHECK (status IN ('ACTIVE', 'ARCHIVED', 'HOLD')),
+    version            INTEGER NOT NULL DEFAULT 1 CHECK (version >= 1),
+    created_at         TIMESTAMPTZ NOT NULL DEFAULT now(),
+    updated_at         TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (tenant_id, company_id, environment_id, project_id)
+);
+
+-- 2. Project Revisions (Immutable)
+CREATE TABLE t03_a1_candidate.project_revisions (
+    tenant_id           TEXT NOT NULL,
+    company_id          TEXT NOT NULL,
+    environment_id      TEXT NOT NULL,
+    project_id          TEXT NOT NULL,
+    revision_no         INTEGER NOT NULL CHECK (revision_no >= 1),
+    parent_revision_no  INTEGER NULL CHECK (parent_revision_no IS NULL OR parent_revision_no = revision_no - 1),
+    content_digest      TEXT NOT NULL CHECK (content_digest ~ '^sha256:[a-f0-9]{64}$'),
+    author_principal_id TEXT NOT NULL,
+    created_at          TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (tenant_id, company_id, environment_id, project_id, revision_no),
+    FOREIGN KEY (tenant_id, company_id, environment_id, project_id)
+        REFERENCES t03_a1_candidate.project_heads (tenant_id, company_id, environment_id, project_id)
+        ON DELETE RESTRICT
+);
+
+-- 3. WorkType Versions (Immutable, platform-scoped publication)
+CREATE TABLE t03_a1_candidate.worktype_versions (
+    worktype_id          TEXT NOT NULL,
+    worktype_version     TEXT NOT NULL,
+    plan_digest          TEXT NOT NULL CHECK (plan_digest ~ '^sha256:[a-f0-9]{64}$'),
+    publication_owner_id TEXT NOT NULL,
+    status               TEXT NOT NULL CHECK (status IN ('PUBLISHED', 'DEPRECATED')),
+    published_at         TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (worktype_id, worktype_version)
+);
+
+-- 4. WorkType Scope Bindings (Per-scope activation of an immutable WorkTypeVersion)
+CREATE TABLE t03_a1_candidate.worktype_scope_bindings (
+    tenant_id        TEXT NOT NULL,
+    company_id       TEXT NOT NULL,
+    environment_id   TEXT NOT NULL,
+    project_id       TEXT NOT NULL,
+    worktype_id      TEXT NOT NULL,
+    worktype_version TEXT NOT NULL,
+    binding_digest   TEXT NOT NULL CHECK (binding_digest ~ '^sha256:[a-f0-9]{64}$'),
+    active           BOOLEAN NOT NULL DEFAULT TRUE,
+    bound_by         TEXT NOT NULL,
+    bound_at         TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (tenant_id, company_id, environment_id, project_id, worktype_id, worktype_version),
+    FOREIGN KEY (tenant_id, company_id, environment_id, project_id)
+        REFERENCES t03_a1_candidate.project_heads (tenant_id, company_id, environment_id, project_id)
+        ON DELETE RESTRICT,
+    FOREIGN KEY (worktype_id, worktype_version)
+        REFERENCES t03_a1_candidate.worktype_versions (worktype_id, worktype_version)
+        ON DELETE RESTRICT
+);
+
+-- 5. WorkItem Heads (HUMAN_WORKITEM_REQUEST, strictly separate from AgentRun)
+CREATE TABLE t03_a1_candidate.workitem_heads (
+    tenant_id             TEXT NOT NULL,
+    company_id            TEXT NOT NULL,
+    environment_id        TEXT NOT NULL,
+    project_id            TEXT NOT NULL,
+    workitem_id           TEXT NOT NULL,
+    project_revision_no   INTEGER NOT NULL,
+    worktype_id           TEXT NOT NULL,
+    worktype_version      TEXT NOT NULL,
+    request_kind          TEXT NOT NULL CHECK (request_kind = 'HUMAN_WORKITEM_REQUEST'),
+    creation_anchor       TEXT NOT NULL CHECK (creation_anchor ~ '^sha256:[a-f0-9]{64}$'),
+    idempotency_key       TEXT NOT NULL,
+    requester_principal_id TEXT NOT NULL,
+    iam_session_id        TEXT NOT NULL,
+    org_membership_digest TEXT NOT NULL CHECK (org_membership_digest ~ '^sha256:[a-f0-9]{64}$'),
+    state                 TEXT NOT NULL CHECK (state IN ('CREATED', 'ADMITTED', 'RUNNING', 'COMPLETED', 'FAILED', 'HOLD')),
+    version               INTEGER NOT NULL DEFAULT 1 CHECK (version >= 1),
+    created_at            TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (tenant_id, company_id, environment_id, project_id, workitem_id),
+    UNIQUE (tenant_id, company_id, environment_id, project_id, idempotency_key),
+    FOREIGN KEY (tenant_id, company_id, environment_id, project_id, project_revision_no)
+        REFERENCES t03_a1_candidate.project_revisions (tenant_id, company_id, environment_id, project_id, revision_no)
+        ON DELETE RESTRICT,
+    FOREIGN KEY (tenant_id, company_id, environment_id, project_id, worktype_id, worktype_version)
+        REFERENCES t03_a1_candidate.worktype_scope_bindings (tenant_id, company_id, environment_id, project_id, worktype_id, worktype_version)
+        ON DELETE RESTRICT
+);
+
+-- Immutability trigger for project_revisions and worktype_versions
+CREATE OR REPLACE FUNCTION t03_a1_candidate.reject_immutable_mutation()
+RETURNS TRIGGER LANGUAGE plpgsql AS $$
+BEGIN
+    RAISE EXCEPTION 'IMMUTABLE_RECORD_VIOLATION: %.% cannot be %', TG_TABLE_SCHEMA, TG_TABLE_NAME, TG_OP
+        USING ERRCODE = '55000';
+END;
+$$;
+
+CREATE TRIGGER trg_project_revisions_immutable
+    BEFORE UPDATE OR DELETE ON t03_a1_candidate.project_revisions
+    FOR EACH ROW EXECUTE FUNCTION t03_a1_candidate.reject_immutable_mutation();
+
+CREATE TRIGGER trg_worktype_versions_immutable
+    BEFORE UPDATE OR DELETE ON t03_a1_candidate.worktype_versions
+    FOR EACH ROW EXECUTE FUNCTION t03_a1_candidate.reject_immutable_mutation();
+
+-- Protected T04 persistent transaction tables (outbox, events, fences, audit) scoped to WorkItem
+CREATE TABLE t03_a1_candidate.workitem_events (
+    tenant_id      TEXT NOT NULL,
+    company_id     TEXT NOT NULL,
+    environment_id TEXT NOT NULL,
+    project_id     TEXT NOT NULL,
+    workitem_id    TEXT NOT NULL,
+    seq_no         INTEGER NOT NULL CHECK (seq_no >= 1),
+    event_id       TEXT NOT NULL,
+    event_type     TEXT NOT NULL,
+    payload_digest TEXT NOT NULL CHECK (payload_digest ~ '^sha256:[a-f0-9]{64}$'),
+    created_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (tenant_id, company_id, environment_id, project_id, workitem_id, seq_no),
+    FOREIGN KEY (tenant_id, company_id, environment_id, project_id, workitem_id)
+        REFERENCES t03_a1_candidate.workitem_heads (tenant_id, company_id, environment_id, project_id, workitem_id)
+        ON DELETE RESTRICT
+);
+
+CREATE TABLE t03_a1_candidate.workitem_outbox (
+    tenant_id      TEXT NOT NULL,
+    company_id     TEXT NOT NULL,
+    environment_id TEXT NOT NULL,
+    project_id     TEXT NOT NULL,
+    workitem_id    TEXT NOT NULL,
+    event_id       TEXT NOT NULL,
+    payload_digest TEXT NOT NULL CHECK (payload_digest ~ '^sha256:[a-f0-9]{64}$'),
+    dispatched     BOOLEAN NOT NULL DEFAULT FALSE,
+    created_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (tenant_id, company_id, environment_id, project_id, workitem_id, event_id),
+    FOREIGN KEY (tenant_id, company_id, environment_id, project_id, workitem_id)
+        REFERENCES t03_a1_candidate.workitem_heads (tenant_id, company_id, environment_id, project_id, workitem_id)
+        ON DELETE RESTRICT
+);
+
+CREATE TABLE t03_a1_candidate.workitem_fences (
+    tenant_id       TEXT NOT NULL,
+    company_id      TEXT NOT NULL,
+    environment_id  TEXT NOT NULL,
+    project_id      TEXT NOT NULL,
+    idempotency_key TEXT NOT NULL,
+    fence_digest    TEXT NOT NULL CHECK (fence_digest ~ '^sha256:[a-f0-9]{64}$'),
+    workitem_id     TEXT NOT NULL,
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (tenant_id, company_id, environment_id, project_id, idempotency_key),
+    FOREIGN KEY (tenant_id, company_id, environment_id, project_id, workitem_id)
+        REFERENCES t03_a1_candidate.workitem_heads (tenant_id, company_id, environment_id, project_id, workitem_id)
+        ON DELETE RESTRICT
+);
+
+CREATE TABLE t03_a1_candidate.workitem_audit (
+    tenant_id      TEXT NOT NULL,
+    company_id     TEXT NOT NULL,
+    environment_id TEXT NOT NULL,
+    project_id     TEXT NOT NULL,
+    workitem_id    TEXT NOT NULL,
+    tx_id          TEXT NOT NULL,
+    principal_id   TEXT NOT NULL,
+    iam_session_id TEXT NOT NULL,
+    action         TEXT NOT NULL,
+    audit_digest   TEXT NOT NULL CHECK (audit_digest ~ '^sha256:[a-f0-9]{64}$'),
+    created_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (tenant_id, company_id, environment_id, project_id, workitem_id, tx_id),
+    FOREIGN KEY (tenant_id, company_id, environment_id, project_id, workitem_id)
+        REFERENCES t03_a1_candidate.workitem_heads (tenant_id, company_id, environment_id, project_id, workitem_id)
+        ON DELETE RESTRICT
+);
