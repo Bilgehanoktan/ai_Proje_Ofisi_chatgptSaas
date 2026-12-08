@@ -11,14 +11,14 @@
     "extraction": "All nine sheets, 319 parsed lines; cell display values only. Original workbook formulas, styles and binary not represented."
   },
   "pins": {
-    "governance": "3f754de9e5fb24ad781ecd8c02d7d37cc353c02a",
-    "canonical": "0cee1f67d56db44848dcf80e2f8a84ee4e2aa706",
-    "candidate": "5f2f5827b1d1777cf74e0c6b9895be404d8cab1d",
+    "governance": "3b18619f2fd5cf924ad7d3affb81062a06e84168",
+    "canonical": "4b3a20f50f5436a02a98a5c3cde4dd8add454e17",
+    "candidate": "3ae1fedfd978ac177b81f9561d59062711397b4e",
     "reporting": "b6983047430cecde80a02c6384a22fe80301ad93"
   },
   "update_rule": "JSON is the operational tracking source; MD and CSV are derived views. Update exact task ID, completed evidence, residual work, gate, owner, source pin and exit condition in the same version. No duplicate tasks or test credit. A changed source or authority requires scoped re-review. Integration denominator remains unapproved. Bakım/teşhis alanları da aynı stable ID altında tutulur. Bir arıza ayrı incident ID ile fonksiyona bağlanır; gerçek semptom, evidence SHA, root cause, fix commit, regression, rollback ve outcome doğrulanmadan kapatılmaz. Öneri alanları çalıştırılabilir runbook değildir. Design Master/ADR→stable ID→oracle→exact original test method and raw receipt; historical proof retained with source pin; no duplicate count. EXCEL/OBLIGATION separate non-denominator child scope of E10-11. RESEARCH-first unchanged.",
   "metrics": {
-    "source": "585/598",
+    "source": "586/599",
     "plan": "55/170",
     "core": "12/16",
     "ui": "21/40",
@@ -87,9 +87,9 @@
         ],
         [
           "Kaynak uzlaştırması",
-          "585",
-          "598",
-          "0.9782608695652174",
+          "586",
+          "599",
+          "0.9782971619365609",
           "",
           "KAYNAK TAMAM",
           "5",
@@ -4250,7 +4250,7 @@
           "Bağlantı": "ORG → UI",
           "Öncelik": "P1",
           "Durum": "İNCELEME",
-          "Mevcut kanıt / tekrar etme": "Plan §26 | 07.12 static review: OrganizationReadback/parseOrganization: revision, sequence, hierarchy; synthetic scope only, authoritative=false, runtime_binding=null, dispatch=false.",
+          "Mevcut kanıt / tekrar etme": "Plan §26 | 07.12 static review: OrganizationReadback/parseOrganization: revision, sequence, hierarchy; synthetic scope only, authoritative=false, runtime_binding=null, dispatch=false. | 08.12.2026: ORG proxy deadline/MIME fixed, both branches; 5/10 baseline → 10/10 D0 PASS, strict TS PASS, real timer 2501 ms. Route owner absent; T02/T11/E10-03 live BLOCKED.",
           "Sadece kalan iş": "T02/T11 and E10-03: authorized current ORG hierarchy/revision; stale/revoked/cross-tenant negatives.",
           "Bağımlılık / engel": "T02; T11; E10-03; exact owner/schema/security scope remains",
           "Ölçülebilir çıkış": "Doğru hiyerarşi",
@@ -4262,17 +4262,17 @@
           "Olası arıza belirtisi": "Eski departman veya yanlış bağlılık görünür. (Olası belirti; gözlenmiş incident iddiası değil.)",
           "İlk teşhis (öneri)": "ORG revision, owner binding ve scope incele. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
           "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: Yetkili hiyerarşi ve revision bağlantısı. Güvenlik veya otorite kapısını bypass etme.",
-          "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-frontend/features/organization/OrganizationReadback.tsx",
-          "Kaynak blob / doğrulama": "ba5c811246dac69677f618c0d5568f2ca0701006 @ 3ee809241c8649c57c3e54939e35bb715cd4e092; Git tree path/blob doğrulandı; sembol/çağrı ilişkisi doğrulanmadı.",
-          "Kesin sınıf/metot/API/DB/event": "OrganizationReadback; parseOrganization; live API/DB/event/owner open.",
-          "Girdi/çıktı sözleşmesi": "Bağlantı düzeyi: ORG → UI. Kesin şema, tip, örnek ve hata kodu henüz doğrulanmadı; plan §23–26 esas.",
-          "Onarım doğrulaması": "Doğru hiyerarşi. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor.",
+          "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-frontend/features/organization/OrganizationReadback.tsx; product/ai-company-os-frontend/features/organization/organizationProxy.ts",
+          "Kaynak blob / doğrulama": "ba5c811246dac69677f618c0d5568f2ca0701006 @ 3ee809241c8649c57c3e54939e35bb715cd4e092; Git tree path/blob doğrulandı; sembol/çağrı ilişkisi doğrulanmadı. | organizationProxy.ts 3bb2aa328e378386ec8901349689c33e8a039c0b @ 4b3a20f50f5436a02a98a5c3cde4dd8add454e17; exact both tree readback.",
+          "Kesin sınıf/metot/API/DB/event": "OrganizationReadback; parseOrganization; readOrganizationProxy; readOwnerBoundOrganization; GET /api/demo/organization ownerless HOLD; live API/DB/event/owner open.",
+          "Girdi/çıktı sözleşmesi": "Historical synthetic owner scope+revision and bounded local JSON only; expired, malformed MIME, oversized/stalled/cross-tenant -> 503 HOLD; no real auth.",
+          "Onarım doğrulaması": "organization-proxy-deadline.test.cjs: 5/10 baseline → 10/10 PASS, strict TS, 2501 ms; https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/4b3a20f50f5436a02a98a5c3cde4dd8add454e17/catalog/revisions/H01_INT_E07_ORG_PROXY_DEADLINE_20261208.json; full browser and actual owner NOT_RUN.",
           "Rollback / onarım sınırı": "Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
-          "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı",
+          "Bakım olayı durumu": "İZOLE D0 KUSURU GİDERİLDİ — üretim incident iddiası yok; canlı owner ve gerçek kabul açık.",
           "Design Master / ADR bağlantısı": "DEC-30 §§13–14; related ADR-11 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/docs/0158/AI_Company_OS_DESIGN_MASTER_DOC_REV_0158_RECOVERY_ADAY.md#L93992-L94035",
           "Kabul testi / oracle eşlemesi": "RT-048; studio-specific oracle pending | Çıkış: Doğru hiyerarşi",
-          "Geçmiş test kanıtı referansı": "HE07;HW1;HW8;HU3;H226 — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil",
-          "Eşleme doğrulama durumu": "İLK ÇAPRAZ EŞLEME / ilgili master bölümü ve oracle; exact requirement→method→receipt kapsamı owner doğrulaması bekliyor",
+          "Geçmiş test kanıtı referansı": "HE07;HW1;HW8;HU3;H226 — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil | K16: https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/4b3a20f50f5436a02a98a5c3cde4dd8add454e17/catalog/revisions/H01_INT_E07_ORG_PROXY_DEADLINE_20261208.json",
+          "Eşleme doğrulama durumu": "Exact scoped proxy symbols/test verified; live owner/API/DB/actual acceptance mapping remains HOLD.",
           "Gerçek kabul durumu": "KABUL YOK / güncel gerçek kabul kanıtı eşlenmedi",
           "Takip kapsamı": "MEVCUT 125 — RESEARCH-first çalışma envanteri",
           "Mimari alt modül ID (öneri)": "D04-M3; D13-M1",
@@ -4287,7 +4287,7 @@
           "Sorumlu": "ChatGPT — kaynak; ilgili MI owner; Codex — fiziksel doğrulama",
           "Çalışma ortamı": "Yetkili izole DEV / gerçek readback ve browser ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yeni gerçek bağlantı ve gerekli test",
-          "Son işlem": "OrganizationReadback/parseOrganization: revision, sequence, hierarchy; synthetic scope only, authoritative=false, runtime_binding=null, dispatch=false."
+          "Son işlem": "08.12.2026: ORG proxy deadline/MIME fixed, both branches; 5/10 baseline → 10/10 D0 PASS, strict TS PASS, real timer 2501 ms. Route owner absent; T02/T11/E10-03 live BLOCKED."
         },
         {
           "Takip ID": "E07-13",
@@ -6812,6 +6812,15 @@
           "Pin": "ac013a82276c8240c0a7475dcd48b9ce05e452e2",
           "Sınır / tekrar etmeme": "17 original + 6 existing target + 11 admission; no actual T07; preserve",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ac013a82276c8240c0a7475dcd48b9ce05e452e2/catalog/revisions/H01_INT_E09_BUDGET_EXACT_VALUE_20261208_R2.json"
+        },
+        {
+          "ID": "K16",
+          "Kanıt": "INT-E07 E07-12 ORG deadline/MIME",
+          "Sonuç": "5/10 baseline → 10/10 PASS; TS PASS",
+          "Kanıt türü": "Exact scoped local D0",
+          "Pin": "4b3a20f50f5436a02a98a5c3cde4dd8add454e17",
+          "Sınır / tekrar etmeme": "Both product branches; actual owner and browser HOLD/NOT_RUN; preserve 10 tests",
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/4b3a20f50f5436a02a98a5c3cde4dd8add454e17/catalog/revisions/H01_INT_E07_ORG_PROXY_DEADLINE_20261208.json"
         }
       ]
     },
@@ -8272,7 +8281,7 @@
       "rows": [
         {
           "Ölçüm": "source",
-          "Değer": "585/598",
+          "Değer": "586/599",
           "Sınır": "Mevcut metrik — kabul ayrı"
         },
         {
@@ -10267,7 +10276,7 @@
           "Sorumlu": "ChatGPT — kaynak; ilgili MI owner; Codex — fiziksel doğrulama",
           "Çalışma ortamı": "Yetkili izole DEV / gerçek readback ve browser ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yeni gerçek bağlantı ve gerekli test",
-          "Son işlem": "OrganizationReadback/parseOrganization: revision, sequence, hierarchy; synthetic scope only, authoritative=false, runtime_binding=null, dispatch=false.",
+          "Son işlem": "08.12.2026: ORG proxy deadline/MIME fixed, both branches; 5/10 baseline → 10/10 D0 PASS, strict TS PASS, real timer 2501 ms. Route owner absent; T02/T11/E10-03 live BLOCKED.",
           "Açık ön koşul": "T02; T11; E10-03",
           "Kapsam sınırı": "Ürün bağlantısı; statik inceleme ayrı; gerçek kabul yok | Yetki/onay HOLD | Diğer ön koşullar: T02; T11; E10-03; exact owner/schema/security scope remains",
           "MI": "MI-02/05/06",
@@ -12561,11 +12570,11 @@
           "Olası arıza belirtisi": "Eski departman veya yanlış bağlılık görünür. (Olası belirti; gözlenmiş incident iddiası değil.)",
           "İlk teşhis (öneri)": "ORG revision, owner binding ve scope incele. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
           "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: Yetkili hiyerarşi ve revision bağlantısı. Güvenlik veya otorite kapısını bypass etme.",
-          "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-frontend/features/organization/OrganizationReadback.tsx",
-          "Kesin sınıf/metot/API/DB/event": "OrganizationReadback; parseOrganization; live API/DB/event/owner open.",
-          "Onarım doğrulaması": "Doğru hiyerarşi. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor.",
+          "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-frontend/features/organization/OrganizationReadback.tsx; product/ai-company-os-frontend/features/organization/organizationProxy.ts",
+          "Kesin sınıf/metot/API/DB/event": "OrganizationReadback; parseOrganization; readOrganizationProxy; readOwnerBoundOrganization; GET /api/demo/organization ownerless HOLD; live API/DB/event/owner open.",
+          "Onarım doğrulaması": "organization-proxy-deadline.test.cjs: 5/10 baseline → 10/10 PASS, strict TS, 2501 ms; https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/4b3a20f50f5436a02a98a5c3cde4dd8add454e17/catalog/revisions/H01_INT_E07_ORG_PROXY_DEADLINE_20261208.json; full browser and actual owner NOT_RUN.",
           "Rollback / onarım sınırı": "Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
-          "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı"
+          "Bakım olayı durumu": "İZOLE D0 KUSURU GİDERİLDİ — üretim incident iddiası yok; canlı owner ve gerçek kabul açık."
         },
         {
           "Takip ID": "E07-13",
@@ -14104,8 +14113,8 @@
           "Mimari alt modül ID (öneri)": "D04-M3; D13-M1",
           "Design Master / ADR bağlantısı": "DEC-30 §§13–14; related ADR-11 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/docs/0158/AI_Company_OS_DESIGN_MASTER_DOC_REV_0158_RECOVERY_ADAY.md#L93992-L94035",
           "Kabul testi / oracle eşlemesi": "RT-048; studio-specific oracle pending | Çıkış: Doğru hiyerarşi",
-          "Geçmiş test kanıtı referansı": "HE07;HW1;HW8;HU3;H226 — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil",
-          "Eşleme doğrulama durumu": "İLK ÇAPRAZ EŞLEME / ilgili master bölümü ve oracle; exact requirement→method→receipt kapsamı owner doğrulaması bekliyor",
+          "Geçmiş test kanıtı referansı": "HE07;HW1;HW8;HU3;H226 — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil | K16: https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/4b3a20f50f5436a02a98a5c3cde4dd8add454e17/catalog/revisions/H01_INT_E07_ORG_PROXY_DEADLINE_20261208.json",
+          "Eşleme doğrulama durumu": "Exact scoped proxy symbols/test verified; live owner/API/DB/actual acceptance mapping remains HOLD.",
           "Gerçek kabul durumu": "KABUL YOK / güncel gerçek kabul kanıtı eşlenmedi"
         },
         {
@@ -18818,8 +18827,8 @@
   "next_tasks": {
     "schema": "1.0",
     "snapshot_id": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
-    "canonical": "0cee1f67d56db44848dcf80e2f8a84ee4e2aa706",
-    "candidate": "5f2f5827b1d1777cf74e0c6b9895be404d8cab1d",
+    "canonical": "4b3a20f50f5436a02a98a5c3cde4dd8add454e17",
+    "candidate": "3ae1fedfd978ac177b81f9561d59062711397b4e",
     "classification": "OPERATIONAL_QUEUE_NOT_AUTHORITY_OR_ACCEPTANCE",
     "policy": {
       "ready": "Only verified bounded action; read-only review does not clear gate.",
@@ -21458,12 +21467,19 @@
         "critical_path": "",
         "action": "T02/T11 and E10-03: authorized current ORG hierarchy/revision; stale/revoked/cross-tenant negatives.",
         "repeat": "KOŞULLU — yeni gerçek bağlantı ve gerekli test",
-        "last_action": "OrganizationReadback/parseOrganization: revision, sequence, hierarchy; synthetic scope only, authoritative=false, runtime_binding=null, dispatch=false.",
+        "last_action": "08.12.2026: ORG proxy deadline/MIME fixed, both branches; 5/10 baseline → 10/10 D0 PASS, strict TS PASS, real timer 2501 ms. Route owner absent; T02/T11/E10-03 live BLOCKED.",
         "scope": "Ürün bağlantısı; statik inceleme ayrı; gerçek kabul yok",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "scoped_source_evidence": {
+          "ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/4b3a20f50f5436a02a98a5c3cde4dd8add454e17/catalog/revisions/H01_INT_E07_ORG_PROXY_DEADLINE_20261208.json",
+          "canonical": "4b3a20f50f5436a02a98a5c3cde4dd8add454e17",
+          "candidate": "3ae1fedfd978ac177b81f9561d59062711397b4e",
+          "classification": "CONTROLLED_D0_SOURCE_FIX_NOT_LIVE_ORG_ACCEPTANCE",
+          "remaining": "T02/T11 and E10-03: authorized current ORG hierarchy/revision; stale/revoked/cross-tenant negatives."
+        }
       },
       {
         "id": "E07-13",
@@ -25503,5 +25519,170 @@
     "rollback": "Scoped normal revert; preserve prior C50/R9 review and 2026-12-06 exact artifact evidence.",
     "review_path": "docs/master-integration/CL02_SIGNED_RUNTIME_REVIEW_CANDIDATE_20261206.json",
     "task": "CL02:SIGNED-LOCK"
+  },
+  "h01_int_e07_org_proxy_deadline_20261208": {
+    "date": "2026-12-08",
+    "classification": "CONTROLLED_D0_SOURCE_FIX_NOT_LIVE_ORG_ACCEPTANCE",
+    "task": "E07-12",
+    "related": "E10-03",
+    "parents": {
+      "canonical": "0cee1f67d56db44848dcf80e2f8a84ee4e2aa706",
+      "candidate": "5f2f5827b1d1777cf74e0c6b9895be404d8cab1d",
+      "governance": "3b18619f2fd5cf924ad7d3affb81062a06e84168",
+      "merge_base": "9dafc274633a611f931660ef25fd0692f5f9aac4"
+    },
+    "authority": "H01 §0.5/0.20; CEO-0174/0179=B; scoped D0 read only; MI-02/05/06; no real session owner or independent acceptance",
+    "owner_review": {
+      "open_prs_listed": true,
+      "related_prs_checked": [
+        26,
+        45,
+        48,
+        49,
+        50,
+        51,
+        56
+      ],
+      "pr56_complete_product_trees": true,
+      "disposition": "Related PR first-page files show no competing change to exact organization proxy paths; complete canonical and PR56 trees have same preimage and dependency pins. Uncommitted local work not observable."
+    },
+    "architecture": {
+      "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+      "master_lines": "93992–94035",
+      "requirement": "DEC-30 §§13–14: no fake fresh projection, tenant/environment access re-evaluated on reconnect; existing historical D0 HOLD only. RESEARCH-first §20 projection stale/offline/timeout.",
+      "normative_change": false
+    },
+    "changes": [
+      {
+        "path": "product/ai-company-os-frontend/features/organization/organizationProxy.ts",
+        "old": "f257f77ca5887b2477bdf3fc3f68e2b37c735eff",
+        "blob": "3bb2aa328e378386ec8901349689c33e8a039c0b",
+        "bytes": 2344,
+        "sha256": "e07fd4bafbadf48d77a453767637c31aa3a67ffd3220f749f9f3d499b47a1d26"
+      },
+      {
+        "path": "product/ai-company-os-frontend/tests/organization-proxy-deadline.test.cjs",
+        "old": null,
+        "blob": "30725506efad6038e88a66ce0ea6d8e9298ce772",
+        "bytes": 4205,
+        "sha256": "c08a465fb6281eefbe774ff588405d896e136b9c6ef8f34bda522a7db1ba9bc0"
+      }
+    ],
+    "closure": [
+      {
+        "path": "product/ai-company-os-frontend/features/organization/organizationProjection.ts",
+        "blob": "cb824d03aa76b45aae3f7f11237f4f6fa82fd96f",
+        "sha256": "254a188851fa2f0e63661f2dd6977d7446a7f5ae7d4dd0622ea4a40f578dd461"
+      },
+      {
+        "path": "product/ai-company-os-frontend/features/organization/organizationOwnerBinding.ts",
+        "blob": "9441f5ead5e9b420ee99b0884578e96e5f4b7f51",
+        "sha256": "19c5163ad19c53118ed51e43844efc3d84a319c58a3ff311f0727aea2753a6cc"
+      },
+      {
+        "path": "product/ai-company-os-frontend/features/mvp/readBoundedD0Json.ts",
+        "blob": "acb56f2219e637e8ebc3b17216caf53016f83d31",
+        "sha256": "0b6b98f95fde46b24bbf92ee876535f526411035d40cda9bf6b8aef95b509788"
+      },
+      {
+        "path": "product/ai-company-os-frontend/app/api/demo/organization/route.ts",
+        "blob": "fe445fa4b8fff74eae3def2d9f12d8c93c8e154b",
+        "sha256": "68586ac79f5111bcbe2b30cb09f3f6b35ef8fbee38ec59881d88bf00ea0a6f22"
+      }
+    ],
+    "root_cause": "Existing bounded credential stage did not bound fetch/body read or cancellation; permissive split MIME accepted unexpected parameter. Reused existing beforeDeadline/cancelResponse/isD0JsonMediaType and single monotonic deadline.",
+    "tests": {
+      "environment": "Local Linux Node 22.16.0, tsc 5.8.3, strict ES2022 CommonJS DOM; mock transport/owner only; no network or actual authority",
+      "command": "tsc --strict --target ES2022 --module commonjs --lib ES2022,DOM --outDir after features/organization/organizationProxy.ts features/organization/organizationOwnerBinding.ts features/mvp/readBoundedD0Json.ts && node tests/organization-proxy-deadline.test.cjs after",
+      "baseline": {
+        "pass": 5,
+        "fail": 5,
+        "raw_log_sha256": "79cf36315e080609db95ee0f10fbb5f08957dec0f9242f5a385e7b297e5fd8c5"
+      },
+      "current": {
+        "pass": 10,
+        "fail": 0,
+        "wallclock_ms": 2501,
+        "raw_log_sha256": "65e815718093d4826eabcd7646f9c6fcec2ae249ab562fa4b181e643fd0c1bcc"
+      },
+      "raw_evidence_archive_sha256": "c0e5bab6ca5491392c3e3d3f7d7d05370806f1a97dd2c099fe04a09fa7971ef5",
+      "raw_evidence_location": "local scoped ZIP; not full product archive, not uploaded to GitHub",
+      "full_build_browser": "NOT_RUN"
+    },
+    "manifest": {
+      "before": [
+        590,
+        598
+      ],
+      "after": [
+        591,
+        599
+      ],
+      "matching_before": 585,
+      "matching_expected": 586,
+      "divergences": 13,
+      "verification": "Complete parent tree path/size; exact changed bytes and 4 closure pins. Full current byte rehash/ZIP not available."
+    },
+    "remaining": "T02/T11/E10-03 live owner and authorized ORG remains BLOCKED; CL06/T03/T02 unchanged",
+    "rollback": "Normal scoped revert on each branch; no persistent data change.",
+    "task_gate_delta": 0,
+    "acceptance_delta": 0,
+    "canonical": "4b3a20f50f5436a02a98a5c3cde4dd8add454e17",
+    "candidate": "3ae1fedfd978ac177b81f9561d59062711397b4e",
+    "governance_parent": "3b18619f2fd5cf924ad7d3affb81062a06e84168",
+    "catalog": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/4b3a20f50f5436a02a98a5c3cde4dd8add454e17/catalog/revisions/H01_INT_E07_ORG_PROXY_DEADLINE_20261208.json",
+    "catalog_blob": "ded0e2047190991f244cc220a08802caf89f3a76",
+    "product_source_delta": 1,
+    "added_test_files": 1,
+    "task_status_delta": 0,
+    "root_gate_delta": 0,
+    "manifest_readback": "Both complete trees, 591/599 records, all path/size and changed blobs exact; full byte rehash NOT_RUN",
+    "queue": {
+      "previous": {
+        "READY": 0,
+        "IN_PROGRESS": 0,
+        "PARTIAL": 0,
+        "BLOCKED": 104,
+        "HOLD": 13,
+        "DONE": 18,
+        "NOT_RUN": 0,
+        "PLANNED": 26
+      },
+      "current": {
+        "READY": 0,
+        "IN_PROGRESS": 0,
+        "PARTIAL": 0,
+        "BLOCKED": 104,
+        "HOLD": 13,
+        "DONE": 18,
+        "NOT_RUN": 0,
+        "PLANNED": 26
+      },
+      "delta": {
+        "READY": 0,
+        "IN_PROGRESS": 0,
+        "PARTIAL": 0,
+        "BLOCKED": 0,
+        "HOLD": 0,
+        "DONE": 0,
+        "NOT_RUN": 0,
+        "PLANNED": 0
+      },
+      "ratios": {
+        "READY": 0,
+        "IN_PROGRESS": 0,
+        "PARTIAL": 0,
+        "BLOCKED": 64.6,
+        "HOLD": 8.07,
+        "DONE": 11.18,
+        "NOT_RUN": 0,
+        "PLANNED": 16.15
+      },
+      "total": 161,
+      "stable_functions": 141,
+      "remaining": 143,
+      "main_task_acceptance": "HESAPLANAMADI",
+      "proof_snapshot_preserved": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9"
+    }
   }
 }

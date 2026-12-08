@@ -1,3 +1,29 @@
+# AI Company OS — GOAL INTEGRATION | 08.12.2026 — current snapshot
+
+[JSON ana kayıt](GOAL_INTEGRATION.json) · [Excel uyumlu CSV](GOAL_INTEGRATION.csv) · [NEXT_TASKS](NEXT_TASKS.md). 141 stable function IDs / 161 operational steps; not acceptance denominator.
+
+## 08.12.2026 — E07-12 ORG deadline/MIME — current delivery
+Canonical `4b3a20f50f5436a02a98a5c3cde4dd8add454e17`; candidate `3ae1fedfd978ac177b81f9561d59062711397b4e`; previous governance `3b18619f2fd5cf924ad7d3affb81062a06e84168`. 1 existing source module replaced, 1 regression file added in both branches; 5/10 baseline → 10/10 PASS; strict TypeScript PASS; real deadline 2501 ms. Source 585/598 → 586/599, 13 differences unchanged; full current byte rehash/ZIP and browser NOT_RUN/HOLD. Actual owner T02/T11/E10-03 remains BLOCKED. [Catalog](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/4b3a20f50f5436a02a98a5c3cde4dd8add454e17/catalog/revisions/H01_INT_E07_ORG_PROXY_DEADLINE_20261208.json). 141 stable functions, 161 operational steps, no new main-task or product acceptance closure.
+
+| Durum | Önceki | Güncel | Değişim | Oran |
+|---|---:|---:|---:|---:|
+| DONE | 18 | 18 | 0 | %11.18 |
+| READY | 0 | 0 | 0 | %0.00 |
+| IN_PROGRESS | 0 | 0 | 0 | %0.00 |
+| PARTIAL | 0 | 0 | 0 | %0.00 |
+| BLOCKED | 104 | 104 | 0 | %64.60 |
+| HOLD | 13 | 13 | 0 | %8.07 |
+| NOT_RUN | 0 | 0 | 0 | %0.00 |
+| PLANNED | 26 | 26 | 0 | %16.15 |
+| Kalan toplam | 143 | 143 | 0 | %88.82 |
+| Toplam | 161 | 161 | 0 | %100 |
+
+Next: CL06 physical OCI + license/security and C/D; T03 exact physical A1/current release; T02 genuine issuer/ORG; independent existing connections as applicable. No new CEO decision needed for this bounded source fix; no main/CI/PROD/grant or independent acceptance. Source rollback normal scoped revert. Previous proof snapshot retained, not counted again. General weighted/INTEGRATION HESAPLANAMADI; MVP 0/11; CORE 12/16; UI 21/40.
+
+---
+
+## Historical generated view (07.12.2026; older metrics and READY rows are not current)
+
 # AI Company OS — GOAL INTEGRATION / bakım ve izlenebilirlik v1.2 | 07.12.2026
 
 [JSON ana kayıt](GOAL_INTEGRATION.json) · [Excel uyumlu CSV](GOAL_INTEGRATION.csv) · [Bakım standardı](../docs/master-integration/FUNCTION_MAINTENANCE_STANDARD.md). 125 eski ID ve değerleri korunmuştur; 16 ayrı WorkType alt satırı eklenmiştir. 141 satır bir kabul paydası değildir. RESEARCH-first değişmedi. GOAL INTEGRATION HESAPLANAMADI. Master/oracle eşlemesi ilk kapsam eşlemesidir; exact test/receipt ve owner onayı tamamlanmamıştır. Geçmiş PASS sayıları toplanmaz.

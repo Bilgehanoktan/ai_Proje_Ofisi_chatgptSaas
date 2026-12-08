@@ -56,3 +56,22 @@ Canonical `ac013a82276c8240c0a7475dcd48b9ce05e452e2`, candidate `32ff8de83324ec5
 
 ## 08.12.2026 — CL02 mevcut kilit birleştirmesi
 Mevcut C50/R9 25 satırdan 22 değişmedi; 3 CL02 fiziksel wheel hash/sürüm satırı bağlandı. Seçili 26 metadata bağımlılık koşulu karşılanıyor. Bu seçim kurulabilir/onaylı lock değildir; kalan 22 gerçek artefakt, full graph ve iki direct source pin farkı HOLD. Signed 0/159 NOT_RUN. 161 adım ve kabul deltası 0. Ana kayıt: `GOAL_INTEGRATION.json#h01_cl02_existing_c50_runtime_binding_20261208`.
+
+
+## 08.12.2026 — E07-12 ORG deadline/MIME — current delivery
+Canonical `4b3a20f50f5436a02a98a5c3cde4dd8add454e17`; candidate `3ae1fedfd978ac177b81f9561d59062711397b4e`; previous governance `3b18619f2fd5cf924ad7d3affb81062a06e84168`. 1 existing source module replaced, 1 regression file added in both branches; 5/10 baseline → 10/10 PASS; strict TypeScript PASS; real deadline 2501 ms. Source 585/598 → 586/599, 13 differences unchanged; full current byte rehash/ZIP and browser NOT_RUN/HOLD. Actual owner T02/T11/E10-03 remains BLOCKED. [Catalog](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/4b3a20f50f5436a02a98a5c3cde4dd8add454e17/catalog/revisions/H01_INT_E07_ORG_PROXY_DEADLINE_20261208.json). 141 stable functions, 161 operational steps, no new main-task or product acceptance closure.
+
+| Durum | Önceki | Güncel | Değişim | Oran |
+|---|---:|---:|---:|---:|
+| DONE | 18 | 18 | 0 | %11.18 |
+| READY | 0 | 0 | 0 | %0.00 |
+| IN_PROGRESS | 0 | 0 | 0 | %0.00 |
+| PARTIAL | 0 | 0 | 0 | %0.00 |
+| BLOCKED | 104 | 104 | 0 | %64.60 |
+| HOLD | 13 | 13 | 0 | %8.07 |
+| NOT_RUN | 0 | 0 | 0 | %0.00 |
+| PLANNED | 26 | 26 | 0 | %16.15 |
+| Kalan toplam | 143 | 143 | 0 | %88.82 |
+| Toplam | 161 | 161 | 0 | %100 |
+
+Next: CL06 physical OCI + license/security and C/D; T03 exact physical A1/current release; T02 genuine issuer/ORG; independent existing connections as applicable. No new CEO decision needed for this bounded source fix; no main/CI/PROD/grant or independent acceptance. Source rollback normal scoped revert. Previous proof snapshot retained, not counted again. General weighted/INTEGRATION HESAPLANAMADI; MVP 0/11; CORE 12/16; UI 21/40.

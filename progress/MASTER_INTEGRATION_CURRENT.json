@@ -32149,5 +32149,171 @@
     "acceptance_delta": 0,
     "new_product_tests": 0,
     "rollback": "Normal scoped revert of this governance-only commit."
+  },
+  "h01_int_e07_org_proxy_deadline_20261208": {
+    "date": "2026-12-08",
+    "classification": "CONTROLLED_D0_SOURCE_FIX_NOT_LIVE_ORG_ACCEPTANCE",
+    "task": "E07-12",
+    "related": "E10-03",
+    "parents": {
+      "canonical": "0cee1f67d56db44848dcf80e2f8a84ee4e2aa706",
+      "candidate": "5f2f5827b1d1777cf74e0c6b9895be404d8cab1d",
+      "governance": "3b18619f2fd5cf924ad7d3affb81062a06e84168",
+      "merge_base": "9dafc274633a611f931660ef25fd0692f5f9aac4"
+    },
+    "authority": "H01 §0.5/0.20; CEO-0174/0179=B; scoped D0 read only; MI-02/05/06; no real session owner or independent acceptance",
+    "owner_review": {
+      "open_prs_listed": true,
+      "related_prs_checked": [
+        26,
+        45,
+        48,
+        49,
+        50,
+        51,
+        56
+      ],
+      "pr56_complete_product_trees": true,
+      "disposition": "Related PR first-page files show no competing change to exact organization proxy paths; complete canonical and PR56 trees have same preimage and dependency pins. Uncommitted local work not observable."
+    },
+    "architecture": {
+      "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+      "master_lines": "93992–94035",
+      "requirement": "DEC-30 §§13–14: no fake fresh projection, tenant/environment access re-evaluated on reconnect; existing historical D0 HOLD only. RESEARCH-first §20 projection stale/offline/timeout.",
+      "normative_change": false
+    },
+    "changes": [
+      {
+        "path": "product/ai-company-os-frontend/features/organization/organizationProxy.ts",
+        "old": "f257f77ca5887b2477bdf3fc3f68e2b37c735eff",
+        "blob": "3bb2aa328e378386ec8901349689c33e8a039c0b",
+        "bytes": 2344,
+        "sha256": "e07fd4bafbadf48d77a453767637c31aa3a67ffd3220f749f9f3d499b47a1d26"
+      },
+      {
+        "path": "product/ai-company-os-frontend/tests/organization-proxy-deadline.test.cjs",
+        "old": null,
+        "blob": "30725506efad6038e88a66ce0ea6d8e9298ce772",
+        "bytes": 4205,
+        "sha256": "c08a465fb6281eefbe774ff588405d896e136b9c6ef8f34bda522a7db1ba9bc0"
+      }
+    ],
+    "closure": [
+      {
+        "path": "product/ai-company-os-frontend/features/organization/organizationProjection.ts",
+        "blob": "cb824d03aa76b45aae3f7f11237f4f6fa82fd96f",
+        "sha256": "254a188851fa2f0e63661f2dd6977d7446a7f5ae7d4dd0622ea4a40f578dd461"
+      },
+      {
+        "path": "product/ai-company-os-frontend/features/organization/organizationOwnerBinding.ts",
+        "blob": "9441f5ead5e9b420ee99b0884578e96e5f4b7f51",
+        "sha256": "19c5163ad19c53118ed51e43844efc3d84a319c58a3ff311f0727aea2753a6cc"
+      },
+      {
+        "path": "product/ai-company-os-frontend/features/mvp/readBoundedD0Json.ts",
+        "blob": "acb56f2219e637e8ebc3b17216caf53016f83d31",
+        "sha256": "0b6b98f95fde46b24bbf92ee876535f526411035d40cda9bf6b8aef95b509788"
+      },
+      {
+        "path": "product/ai-company-os-frontend/app/api/demo/organization/route.ts",
+        "blob": "fe445fa4b8fff74eae3def2d9f12d8c93c8e154b",
+        "sha256": "68586ac79f5111bcbe2b30cb09f3f6b35ef8fbee38ec59881d88bf00ea0a6f22"
+      }
+    ],
+    "root_cause": "Existing bounded credential stage did not bound fetch/body read or cancellation; permissive split MIME accepted unexpected parameter. Reused existing beforeDeadline/cancelResponse/isD0JsonMediaType and single monotonic deadline.",
+    "tests": {
+      "environment": "Local Linux Node 22.16.0, tsc 5.8.3, strict ES2022 CommonJS DOM; mock transport/owner only; no network or actual authority",
+      "command": "tsc --strict --target ES2022 --module commonjs --lib ES2022,DOM --outDir after features/organization/organizationProxy.ts features/organization/organizationOwnerBinding.ts features/mvp/readBoundedD0Json.ts && node tests/organization-proxy-deadline.test.cjs after",
+      "baseline": {
+        "pass": 5,
+        "fail": 5,
+        "raw_log_sha256": "79cf36315e080609db95ee0f10fbb5f08957dec0f9242f5a385e7b297e5fd8c5"
+      },
+      "current": {
+        "pass": 10,
+        "fail": 0,
+        "wallclock_ms": 2501,
+        "raw_log_sha256": "65e815718093d4826eabcd7646f9c6fcec2ae249ab562fa4b181e643fd0c1bcc"
+      },
+      "raw_evidence_archive_sha256": "c0e5bab6ca5491392c3e3d3f7d7d05370806f1a97dd2c099fe04a09fa7971ef5",
+      "raw_evidence_location": "local scoped ZIP; not full product archive, not uploaded to GitHub",
+      "full_build_browser": "NOT_RUN"
+    },
+    "manifest": {
+      "before": [
+        590,
+        598
+      ],
+      "after": [
+        591,
+        599
+      ],
+      "matching_before": 585,
+      "matching_expected": 586,
+      "divergences": 13,
+      "verification": "Complete parent tree path/size; exact changed bytes and 4 closure pins. Full current byte rehash/ZIP not available."
+    },
+    "remaining": "T02/T11/E10-03 live owner and authorized ORG remains BLOCKED; CL06/T03/T02 unchanged",
+    "rollback": "Normal scoped revert on each branch; no persistent data change.",
+    "task_gate_delta": 0,
+    "acceptance_delta": 0,
+    "canonical": "4b3a20f50f5436a02a98a5c3cde4dd8add454e17",
+    "candidate": "3ae1fedfd978ac177b81f9561d59062711397b4e",
+    "governance_parent": "3b18619f2fd5cf924ad7d3affb81062a06e84168",
+    "catalog": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/4b3a20f50f5436a02a98a5c3cde4dd8add454e17/catalog/revisions/H01_INT_E07_ORG_PROXY_DEADLINE_20261208.json",
+    "catalog_blob": "ded0e2047190991f244cc220a08802caf89f3a76",
+    "product_source_delta": 1,
+    "added_test_files": 1,
+    "task_status_delta": 0,
+    "root_gate_delta": 0,
+    "manifest_readback": "Both complete trees, 591/599 records, all path/size and changed blobs exact; full byte rehash NOT_RUN",
+    "queue": {
+      "previous": {
+        "READY": 0,
+        "IN_PROGRESS": 0,
+        "PARTIAL": 0,
+        "BLOCKED": 104,
+        "HOLD": 13,
+        "DONE": 18,
+        "NOT_RUN": 0,
+        "PLANNED": 26
+      },
+      "current": {
+        "READY": 0,
+        "IN_PROGRESS": 0,
+        "PARTIAL": 0,
+        "BLOCKED": 104,
+        "HOLD": 13,
+        "DONE": 18,
+        "NOT_RUN": 0,
+        "PLANNED": 26
+      },
+      "delta": {
+        "READY": 0,
+        "IN_PROGRESS": 0,
+        "PARTIAL": 0,
+        "BLOCKED": 0,
+        "HOLD": 0,
+        "DONE": 0,
+        "NOT_RUN": 0,
+        "PLANNED": 0
+      },
+      "ratios": {
+        "READY": 0,
+        "IN_PROGRESS": 0,
+        "PARTIAL": 0,
+        "BLOCKED": 64.6,
+        "HOLD": 8.07,
+        "DONE": 11.18,
+        "NOT_RUN": 0,
+        "PLANNED": 16.15
+      },
+      "total": 161,
+      "stable_functions": 141,
+      "remaining": 143,
+      "main_task_acceptance": "HESAPLANAMADI",
+      "proof_snapshot_preserved": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9"
+    },
+    "goal_record": "progress/GOAL_INTEGRATION.json#h01_int_e07_org_proxy_deadline_20261208"
   }
 }
