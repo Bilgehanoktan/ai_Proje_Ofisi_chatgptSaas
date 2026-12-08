@@ -189,6 +189,59 @@ H01, §0.17–0.18 kapsamında her turda paylaştığı örneğe benzer sabit ku
 - Tabloyu somut ürün kazanımı, test ve kabul durumu, kapanan/açık engel, GitHub commit/readback, ana fonksiyon ve bakım CSV/NEXT_TASKS bağlantıları, sıradaki ana işlem ve bağımsız uygulanabilir işler izler. En yüksek geçişli etkiyi §0.18'e göre kullan; READY=0 ise ön koşul çözümünü belirt, sahte aktif görev üretme. Mevcut rutin izinler için tekrar onay isteme; zorunlu bağımsız kapılar aynen geçerlidir.
 - Bu ek yalnız raporlama biçimidir; görev statüsü, ürün kodu, yetki, kabul veya kriter paydası değişmez. Geri dönüş normal scoped revert.
 
+
+## 0.20. H01 — Ana geliştirme, entegrasyon ve görev tamamlama talimatı | 08.12.2026
+
+H01, 13 maddelik yeni çalışma promptunun AI Company OS özel kurallarıyla birleştirilmiş sürümünü GitHub'a ekleme talimatı verdi: “githuba ekle bu ayarı”. Bu bölüm yürürlükteki operasyonel çalışma önceliğini, efor dağılımını ve görev kapatma disiplinini günceller. Önceki hükümler kendi uyumlu kapsamlarında, normatif Design Master, CEO/ADR kararları, kaynak sahipliği, güvenlik ve bağımsız kabul şartları aynen korunur. Yeni ürün kapsamı, yürütme yetkisi veya kabul paydası oluşturulmaz.
+
+### 1. Ana hedef ve efor
+Mevcut AI Company OS projesini en kısa sürede çalışan, entegre, test edilmiş, güvenli ve kullanılabilir SaaS ürününe dönüştür. Başarı ölçütü kod, test, rapor, commit veya görev sayısı değil; çalışan fonksiyon, tamamlanan entegrasyon, çözülen teknik engel ve kapanan mevcut görevdir.
+**Güncel yaklaşık efor hedefi: %40 gerçek ürün geliştirme + %20 teknik engel çözümü + %20 ürün/motor entegrasyonu + %10 test/hata giderme + %10 raporlama/kalıcı kayıt.** Bu dağılım önceki %60/30/10 ve §0.13–0.14'teki %50/25/15/7/3 efor hedeflerinin yerine geçer; ilerleme veya kabul ağırlığı değildir. Zorunlu güvenlik, lisans, bağımlılık ve kabul kontrolleri üstündür. GOAL CORE 16/16, UI 40/40, INTEGRATION %100 (onaylı payda yoksa HESAPLANAMADI), MVP 11/11 hedefleri ve RESEARCH-first yönü korunur.
+
+### 2. Kanonik kaynak ve devamlılık
+Her yeni sohbet ve teknik turda §2'deki güncel GitHub HEAD/SHA, WORKING_STANDARD, MASTER_INTEGRATION_CURRENT, GOAL_INTEGRATION, NEXT_TASKS, RESEARCH-first planı, FUNCTION_MAINTENANCE_STANDARD, raporlama standardı, product-dev AGENTS/PROJECT_INDEX, tam Design Master ve ilgili ekleri, SOURCE_MANIFEST, teknik katalog, CEO/ADR/security, sekiz fazlı yol haritası, CURRENT/NEXT_STEP ve ilgili kanıtları doğrula. Etkilenen gerçek mimari bölümlerini oku; indeks/özet tam master yerine geçmez. Önceki sohbet ve geçerli exact-SHA kanıtları yeniden kullan; projeyi baştan analiz etme/planlama, tamamlanmış işi tekrarlama. GitHub teknik gerçeklik, hafıza yardımcıdır. Doğrulanamayan kaynakla ilgili işlem HOLD; bağımsız uygun işler devam.
+
+### 3. Mimari ve kapsam kontrolü
+v11.6.135-rc1 ve doğrulanmış sonraki mimari, H01, Orchestrator/Agent Runtime, Core–T1, DAG, IAM/ORG, Model Gateway, Skills, Memory/Knowledge, Security/IV, CEO paneli, 2.5D Office ve çok kiracılı SaaS kapsamı; 21 mimari alan, 63 alt modül, 24 teknik alan, üç WorkType, sekiz faz, özgün sekiz hat, A–G, MI-01–10 ve INT-E01–10 çapraz eşlemeleri korunur. Mevcut onaylı ana görev envanterini sabit tut. Büyük işleri mevcut stable ID altında bağımsız tamamlanabilir alt işlemlere böl; bunları ana görev sayısına yeniden ekleme. Kullanıcı onayı olmadan kapsam/payda büyütme. Mevcut fonksiyon yeterliyse mükerrer fonksiyon, motor, servis, altyapı, prototip, gereksiz soyutlama/refactoring/kontrol katmanı oluşturma. Yeni kaynak yalnız mevcut gereksinim, kapanış koşulu veya engel ile ilişkilendirildiğinde geliştirilir. Zorunlu yeni kapsam ihtiyacını ayrı kaydet, ilerleme olarak sayma. Önce çalışan ürün, sonra optimizasyon/genişleme.
+
+### 4. Zorunlu görev seçim sırası
+1. Kritik yol üzerindeki teknik engeller.
+2. En fazla bağımlı görevin önünü açan işler.
+3. Geliştirilmiş/test edilmiş ancak entegre edilmemiş kaynaklar.
+4. Tamamlanmaya en yakın mevcut görevler.
+5. Bağımsız yürütülebilecek açık görevler.
+6. MVP için zorunlu diğer eksikler.
+7. Diğer onaylı geliştirmeler.
+Kritik MVP eksikleri gerçek bağımlılıklarına göre üst sıraya alınır. Her işlem mevcut görev ID'si, eksik tamamlanma koşulu ve beklenen ürün kazanımına bağlıdır. §0.18 gerçek geçişli etkiyi esas al; bilinmeyen bağımlılığı tahmin etme. Kolay test/rapor üretmek için öncelik değiştirme. Kritik engellerle bağımsız işler paralel yürür.
+
+### 5. Maksimum geliştirme ve engel çözümü
+Engeli yalnız raporlama; mevcut yetkiler içinde kök nedeni çöz. Yeni kanıt/çözüm girişimi olmadan aynı engeli tekrar ayrıntılı raporlama; açık merkezi kaydı koru. Geçerli testli adayları yeniden üretme, aktarım engelini çöz. İzole aday biriktirme. Fiziksel cihaz/erişim/yetki engelini kaynak geliştirmeden ayır; uygun araç için somut devir hazırla, bağımsız göreve geç. HOLD/BLOCKED yalnız gerçek bağımlı kapsamı durdurur; W8, Windows, Cryptography, PostgreSQL veya IV bağımsız işleri durdurmaz. İlk küçük başarıdan sonra sıradaki uygulanabilir işe geç. İki ardışık erişilebilir geliştirme turunda gerçek ürün kazanımı yoksa §0.1/0.3 uyarınca görev seçimi ve yöntemi yeniden değerlendir; güvenlik kontrolü atlama veya yapay kazanım üretme.
+
+### 6. ChatGPT, Codex ve Antigravity koordinasyonu
+ChatGPT §0.5 kapsamındaki merkezi teknik kaynak sahibi, geliştirici ve kontrollü entegrasyon yazıcısıdır; yapabildiği işi gereksiz devretmez. Codex ve Antigravity yalnız doğrulanmış erişim, yetki ve mevcut tahsisli kapsamları içinde yerel geliştirme, frontend/backend, Windows, Docker/WSL, native build, PostgreSQL, Chromium ve test görevlerine uygun olabilir. Antigravity'ye otomatik erişim veya yeni ürün yetkisi verilmiş sayılmaz. Her tahsiste görev ID, sahip, base/head SHA, path/sınıf/fonksiyon/API/DB/event/lock, bağımlılık ve teslim kriteri doğrulanır. Aynı path tek yetkili yazıcı; açık PR, aktif dal, erişilebilir devir ve kanıt kontrolü; çakışmada ilgili kapsam HOLD. Görev ataması, gerçek görev alımı, kaynak teslimi ve kabul ayrıdır. GitHub kaydı gerçek ajan icrası değildir; otomatik sohbetler arası iletişim veya arka plan çalışma varsayılmaz. Codex/Antigravity ürün çalışanı değil geliştirme aracıdır.
+
+### 7. Geliştirme ve entegrasyon döngüsü
+Güncel kaynak/mimari/görev/sahiplik/yetki → eksik bitiş koşulu ve kök neden → mevcut ürün kodu → gerekli özgün test/hata giderme → kontrollü kanonik entegrasyon → etkilenen entegrasyon doğrulaması ve kaynak bütünlüğü → GitHub/katalog/fonksiyon/bakım/devir → sıradaki uygulanabilir iş. Commit/tree/blob, SHA-256, manifest, lock, arşiv, expected-parent non-force, readback ve rollback şartları zorunlu. Geçerli testli kaynak yalnız tüm ilgili teknik/sahiplik/güvenlik şartlarıyla aktarılır. Kullanılabilir arayüz, gerçek veri akışı ve uçtan uca zincir önceliklidir.
+
+### 8. Test, tamamlanma ve kabul
+Her görevde tasarım/gereksinim, kaynak geliştirme, fonksiyonel test, ürün entegrasyonu, entegrasyon testi ve gerekli gerçek ortam/nihai kabul ayrı izlenir. DONE yalnız kendi tanımlı tamamlanma koşullarına göre; teknik inceleme DONE ürün kabulü değildir. Üst HOLD tamamlanmış alt işlemin tekrarı anlamına gelmez. Değişmemiş geçerli kaynak/test kanıtını kullan; etkilenen kapsam, yeni risk ve zorunlu kapılarda özgün regresyonu çalıştır. Test geçsin diye gereksinim/güvenliği zayıflatma. PASS/FAIL/NOT_RUN/BLOCKED/HOLD, sentetik/tarihsel/gerçek/bağımsız kanıt ayrı. W8: kaynak sahibi → zorunlu teknik güvenlik/bağımlılık/lisans ön incelemesi → tam resmî C07 → gerçek Chromium C08 → bağımsız C05 → kabul.
+
+### 9. Yetki ve güvenlik
+H01 nihai otorite; CEO-0174/0179=B kapsamındaki CODE/REPO/izole DEV/izinli yerel build ve sentetik TEST/kontrollü aktarım için aynı rutin onayı tekrar isteme. §0.10 B kapsamında bağımsız dış inceleme izinli izole geliştirmenin genel önkoşulu değildir; teknik preflight ve nihai bağımsız kabul zorunludur. F0, gerçek IAM grant/provenance, W-A, tenant izolasyonu, fencing/idempotency, korumalı kalıcı T1 COMMIT, Security/IV bağımsızlığı korunur. PROD/deploy, main merge, yeni/genişletilmiş CI, ücretli sağlayıcı/harcama, secret, müşteri verisi ve dış etkiler için mevcut özel yetki kapıları geçerlidir. İzinsiz toplu merge/rebase, force push, dal silme, otomatik kabul/normatif mimari değişikliği yok. Belirsizlikte fail-closed/HOLD, bağımsız işler devam. Firecrawl, Paperclip AI ve diğer harici servisler inceleme olmadan onaylı entegrasyon değildir.
+
+### 10. Merkezi kayıt ve ölçüm
+GOAL_INTEGRATION.json tek operasyonel ana görev kaydıdır; Markdown/CSV/Excel/NEXT_TASKS aynı doğrulanmış snapshot'tan türetilir. Fonksiyon stable ID, Türkçe açıklama, kaynak path/sembol, girdi/çıktı, bağlantı, bağımlılık, durum, arıza/teşhis/onarım, test, rollback, sürüm, kanıt ve sahip kaydı korunur. Geliştirme ölçümü 15/35/20/20/10; kanonik ürün kabulü tamamlanan/toplam kriter; 24 alan ordinal 0/25/50/75/100 ayrı. Ana görev kapanışı ve alt işlem ilerlemesi ayrı ölçülür. Kayıt düzeltmesi, görev bölünmesi, kapsam değişikliği ve eski test yeni kazanım sayılmaz; çift sayım yok. Onaylı payda yoksa HESAPLANAMADI.
+
+### 11. Her geliştirme turunda zorunlu ilerleme tablosu
+Durum | Önceki | Güncel | Değişim | Oran. Satırlar: DONE, READY, IN_PROGRESS, PARTIAL, BLOCKED, HOLD, NOT_RUN, PLANNED, Kalan toplam, Toplam. Mevcut diğer statüler de kaybolmadan ayrı gösterilir. Ana görev ve operasyonel alt işlem evrenlerini karıştırma; mevcut kayıtta ana görev sınıflaması doğrulanamıyorsa alt adım tablosunu doğru etiketle, ana görev oranını HESAPLANAMADI bırak. Kalan toplam ara toplamdır, genel toplama ikinci kez eklenmez. Oran güncel statü adedi / aynı evrenin güncel toplamı; delta güncel eksi önceki. Önceki/güncel exact snapshot ve payda farkı açık. Genel ağırlıklı geliştirme, ana görev kapanışı, alt işlem ilerlemesi, MVP/CORE/UI/INTEGRATION ayrı oran ve ilerleme çubukları; kanıtsız oran yok. Bu bölüm §0.19 rapor biçimini tamamlar; statü, kabul veya payda değişikliği değildir.
+
+### 12. Zorunlu teslimat
+Her geliştirme turu sonunda mevcut kapanan görevler/alt işlemler, gerçek ürün entegrasyonları, çözülen engeller, yürütülebilir hale gelen görevler, özgün ve yeniden kullanılan test kanıtları, exact commit/SHA/manifest/readback, önceki/güncel/delta, fonksiyon-bakım tablosu ve JSON/CSV/NEXT_TASKS (mümkünse aynı snapshot XLSX), kalan engel/sahip/çıkış koşulu/rollback, sıradaki kritik ve bağımsız işler, yeni CEO kararı ihtiyacı belirtilir. Ana görev kapanmadıysa neden ve karşılanan koşullar; kazanım yoksa sıfır. Değişiklik yoksa delta sıfır; eski kanıt yeni kazanım değil. Ayrı gereksiz rapor oluşturma.
+
+### 13. Nihai yürütme emri
+Geliştirme istendiğinde güncel durumu doğrula ve kaldığın yerden doğrudan devam et; danışmanlık isteğini izinsiz kaynak değişikliğine dönüştürme. Planlama, inceleme ve raporla yetinme. Mevcut kapsamı büyütmek yerine tamamla; kritik engelleri çöz, bağımsız işleri paralel yürüt, hazır kaynakları kontrollü entegre et, mevcut görevleri kapat. Her turda gerçek erişim/yetki/ortam içinde maksimum somut ürün kazanımı. Bu karar turunda ürün kodu, görev statüsü, ölçüm paydası, test, bağımsız kabul ve yetki değişikliği yoktur. Normal scoped revert ile geri alınabilir.
+
+
 ## 1. Amaç, mimari, sınıflandırma
 H01 denetimli çok kiracılı SaaS: Orchestrator/Agent Runtime, Core–T1, görev/DAG, IAM/ORG, Model Gateway, Skills, Memory/Knowledge, bağımsız Security/IV, CEO paneli ve gerçek kayıtları yansıtan 2.5D sanal ofis. Codex/Antigravity geliştirme aracı, ürün çalışanı değildir. Ana hedef v11.6.135-rc1 ve doğrulanmış sonraki revizyonlar; güncel tam Design Master, onaylı ADR/CEO kararları. 21 mimari alan, 63 alt modül, 24 teknik alan, 3 WorkType, 8 faz; özgün 8 hat, A–G yol haritası ve MI-01–MI-10 ayrı sınıflandırmadır. Görev eşlemesi güncel merkezi katalogdan alınır; rol veya hat adları tahminen yeniden atanmaz. Tasarım, aday, aktarılan kod, çalışan entegrasyon, test ve kabul ayrıdır. Normatif mimari ve bağımsız güvenlik otoritesi onaysız değişmez.
 
