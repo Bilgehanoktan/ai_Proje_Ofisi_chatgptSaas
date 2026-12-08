@@ -1,80 +1,73 @@
 {
   "status": "PASS",
-  "classification": "ISOLATED_DEV_REAL_ENGINE_INTEGRATION_NOT_PROD_ACCEPTANCE",
+  "classification": "ISOLATED_DEV_CONNECTED_PRODUCT_PIPELINE_NOT_PROD_ACCEPTANCE",
   "runtime": "Patched PostgreSQL 16.16, uid=999/gid=999, listen_addresses='', gosu chmod 0000",
-  "stages": {
-    "T02_iam_session": {
-      "engine": "app.core.iam_session.D0SessionResolver",
+  "bind_research_command_bug_fixed": true,
+  "shared_workitem_id": "wi-f73eaad1ae41",
+  "creation_anchor": "sha256:f73eaad1ae415d64210eb8a5b4ca9edee3acc37462e77f6a17a38c3d2517326a",
+  "plan_revision": "sha256:6ad8b07933c43b06dffe7de9cb0e582d924449b3823c17f5425ce39086edbeb9",
+  "root_task_id": "plan",
+  "run_id": "demo-wi-f73eaad1ae41",
+  "evidence_digest": "sha256:f44c04a450839a7daff94d01284798b8ea5173b71f93f4335e38b9378498c324",
+  "pipeline_stages": {
+    "E06_iam_ceo_command": {
       "principal_id": "demo-person",
-      "kind": "HUMAN",
-      "decision": "HOLD",
-      "grant_allowed": false,
-      "wrong_secret_rejected": true,
+      "session_kind": "HUMAN",
+      "workitem_id": "wi-f73eaad1ae41",
+      "plan_revision": "sha256:6ad8b07933c43b06dffe7de9cb0e582d924449b3823c17f5425ce39086edbeb9",
+      "root_task_id": "plan",
+      "command_decision": "HOLD",
+      "request_review_decision": "HOLD",
+      "structural_match": true,
       "status": "PASS"
     },
-    "T05_T06_orchestrator_readiness_scheduler": {
-      "engines": [
-        "app.core.orchestrator.engine.canonical_plan",
-        "app.core.orchestrator.readiness.ready_tasks",
-        "app.core.agent_runtime.scheduler_review.inspect_schedule"
-      ],
-      "plan_revision": "sha256:c75ec1070786538f38bdccdcf6a75de62a9e02e9bcb7e4a4bb9df5f7e96638a0",
-      "ready_tasks_initial": [
-        "a"
-      ],
-      "scheduler_review_decision": "HOLD",
-      "research_command_review": "FAIL_CLOSED_VERIFIED (TypeError: bind_research_command() missing 4 required keyword-only arguments: 'max_body_bytes', 'project_ref', 'approved_revision', and 'retained_plan')",
+    "E02_physical_workitem": {
+      "workitem_id": "wi-f73eaad1ae41",
+      "pg_committed": true,
+      "fresh_readback_state": "CREATED",
+      "tenant_b_rls_visible": 0,
       "status": "PASS"
     },
-    "T03_T04_T07_pg16_t1_admission_snapshot": {
-      "engines": [
-        "app.core.transaction.postgres_admission_mapping.D0PostgresAdmissionMapping",
-        "app.core.transaction.port.LogicalT1Coordinator",
-        "app.core.event_store.postgres_snapshot.read_plan_snapshot"
+    "E03_plan_dag_scheduler": {
+      "workitem_id": "wi-f73eaad1ae41",
+      "plan_revision": "sha256:6ad8b07933c43b06dffe7de9cb0e582d924449b3823c17f5425ce39086edbeb9",
+      "ready_tasks": [
+        "plan"
       ],
-      "committed_version": 1,
-      "snapshot_structural_match": true,
-      "snapshot_budget_reconciled": true,
-      "snapshot_event_count": 1,
+      "scheduler_decision": "HOLD",
       "status": "PASS"
     },
-    "T08_model_gateway": {
-      "engines": [
-        "app.engines.model_gateway.router.inspect_route",
-        "app.engines.model_gateway.cost_estimator.estimate_cost",
-        "app.engines.model_gateway.gateway.DisabledModelGateway"
-      ],
+    "E04_agentrun_model_gateway": {
+      "workitem_id": "wi-f73eaad1ae41",
+      "run_id": "demo-wi-f73eaad1ae41",
+      "task_id": "plan",
+      "plan_revision": "sha256:6ad8b07933c43b06dffe7de9cb0e582d924449b3823c17f5425ce39086edbeb9",
       "route_decision": "HOLD",
-      "provider_call_allowed": false,
-      "spend_allowed": false,
       "estimated_cost_minor": 7,
       "gateway_class": "DisabledModelGateway",
+      "provider_call_allowed": false,
+      "spend_allowed": false,
       "status": "PASS"
     },
-    "T08_skill_engine": {
-      "engines": [
-        "app.engines.skill_engine.resolver.inspect_capabilities",
-        "app.engines.skill_engine.manifest_review.SkillManifestSample"
-      ],
-      "status_returned": "QUARANTINED",
-      "reason": "INDEPENDENT_RECEIPTS_ABSENT",
-      "diagnostic_overlap": [
+    "E05_skill_memory": {
+      "workitem_id": "wi-f73eaad1ae41",
+      "run_id": "demo-wi-f73eaad1ae41",
+      "skill_status": "QUARANTINED",
+      "skill_diagnostic_overlap": [
         "demo-tool"
       ],
-      "enabled": false,
-      "status": "PASS"
-    },
-    "T08_memory_engine": {
-      "engines": [
-        "app.engines.memory_engine.snapshot_store.create_store",
-        "app.engines.memory_engine.snapshot_store.publish_snapshot",
-        "app.engines.memory_engine.snapshot_store.inspect_stored_memory"
-      ],
-      "snapshot_pin_digest": "8bcbc9e88356907052a280c05a93142cef61954ae86fd08c35f068a2eefe4a9f",
-      "retrieval_allowed": false,
-      "release_allowed": false,
-      "raw_leaked": false,
+      "skill_enabled": false,
+      "memory_pin_digest": "8bcbc9e88356907052a280c05a93142cef61954ae86fd08c35f068a2eefe4a9f",
+      "memory_retrieval_allowed": false,
+      "memory_release_allowed": false,
       "status": "PASS"
     }
+  },
+  "pg16_t1_admission_snapshot": {
+    "committed_version": 1,
+    "structural_match": true,
+    "budget_reconciled": true,
+    "event_count": 1,
+    "status": "PASS"
   }
 }
