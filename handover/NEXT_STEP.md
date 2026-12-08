@@ -167,3 +167,7 @@ Preserve 32 scoped tests and exact hashes; do not rerun without affected change.
 
 ## INT-E09 — next after exact D0 budget transfer (2026-12-08)
 Preserve 34/34 selected proof; no routine rerun. Actual budget ledger/reservation, T07, signed consumers remain gated. Prioritize CL06 immutable PostgreSQL, T03 approved current WorkType/physical mapping, T02 real issuer and ORG; continue independent existing product connections. No new real grant, spend, COMMIT, main, CI or PROD.
+
+
+## T03/T04 — 2026-12-08 — controlled exact D0 WorkItem source transfer
+Two previously tested module postimages and six split regression methods transferred; 23/23 exact common parent source pins, 39 original command/readback + 6 targeted methods PASS. Both branches retain existing IAM variants, 13 A10/B2/C1 differences, immutable RESEARCH package and strict T1 HOLD. No schema/API/event/dependency, actual publication, grant, protected COMMIT or acceptance change. See `catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json`; scoped normal revert. Full current ZIP unavailable.

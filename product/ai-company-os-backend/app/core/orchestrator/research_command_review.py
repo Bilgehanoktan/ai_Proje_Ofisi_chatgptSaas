@@ -40,7 +40,11 @@ class ResearchPlanBinding:
     def to_workitem_draft(self, scope: WorkItemScopeDraft, *, project_revision: str,
                           worktype_version: str, workowner_ref: str) -> WorkItemRequestDraft:
         """Transfer D0 pins to T1 review, not authenticated scope or write authority."""
-        if (type(scope) is not WorkItemScopeDraft or not valid_d0_research_project_ref(self.project_ref)
+        if (type(self) is not ResearchPlanBinding or type(scope) is not WorkItemScopeDraft
+                or any(type(v) is not str for v in (self.project_ref, self.plan_ref, self.plan_revision,
+                                                    self.plan_digest, self.root_task_id, self.idempotency_key,
+                                                    scope.project_ref))
+                or not valid_d0_research_project_ref(self.project_ref)
                 or scope.project_ref != self.project_ref
                 or self.plan_ref != _D0_PLAN_REF or self.plan_revision != _D0_PLAN_REVISION
                 or self.root_task_id != 'plan'):
@@ -85,7 +89,7 @@ def bind_research_command(
         raise ResearchCommandError("COMMAND_LIMIT_INVALID")
     if type(body) is not bytes or not 1 <= len(body) <= max_body_bytes:
         raise ResearchCommandError("COMMAND_BODY_SIZE_INVALID")
-    if not token(idempotency_key):
+    if type(idempotency_key) is not str or not token(idempotency_key):
         raise ResearchCommandError("COMMAND_KEY_INVALID")
     try:
         request = json.loads(body.decode("utf-8"), object_pairs_hook=_unique_object,
@@ -103,7 +107,8 @@ def bind_research_command(
     revision = request["expected_plan_revision"]
     if not isinstance(revision, str) or not revision.startswith("sha256:") or not digest_ok(revision[7:]):
         raise ResearchCommandError("COMMAND_REVISION_INVALID")
-    if (not valid_d0_research_project_ref(project_ref) or revision != approved_revision
+    if (not valid_d0_research_project_ref(project_ref) or type(approved_revision) is not str
+            or revision != approved_revision
             or request["project_ref"] != project_ref
             or request["plan_ref"] != _D0_PLAN_REF or revision != _D0_PLAN_REVISION):
         raise ResearchCommandError("COMMAND_PIN_MISMATCH")
@@ -161,7 +166,9 @@ def bind_research_publication_draft(binding: ResearchPlanBinding, package: bytes
     if (type(package) is not bytes or len(package) != 4107
             or hashlib.sha256(package).hexdigest() != _RESEARCH_PUBLICATION_PACKAGE_SHA256):
         raise ResearchCommandError("PUBLICATION_PACKAGE_PIN_MISMATCH")
-    if type(binding) is not ResearchPlanBinding:
+    if (type(binding) is not ResearchPlanBinding
+            or any(type(v) is not str for v in (binding.project_ref, binding.plan_ref, binding.plan_revision,
+                                                binding.plan_digest, binding.root_task_id, binding.idempotency_key))):
         raise ResearchCommandError("PUBLICATION_BINDING_INVALID")
     value = json.loads(package.decode("utf-8"), object_pairs_hook=_unique_object,
                        parse_constant=_reject_constant)

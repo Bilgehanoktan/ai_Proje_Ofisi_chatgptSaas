@@ -252,3 +252,7 @@ Existing `valid_profile`, `cost_digest`, `estimate_cost` reject non-plain text b
 
 ## INT-E09 — 2026-12-08 — exact budget boundary controlled transfer
 Existing `reservation_review.py` strict type guards and six previously tested regression methods transferred. Current exact 23 parent pins; 17 original + 6 targeted + 11 Admission Bundle methods = 34/34 PASS (isolated D0 stdlib). H01 §0.5 technical writer disposition; 4/4 owner preimages identical. No live reservation, spend, grant, T1 COMMIT, schema, API or dependency change. T07, signed consumers and actual MVP/IV acceptance HOLD; full build/browser NOT_RUN. [Catalog and maintenance](../catalog/revisions/H01_INT_E09_BUDGET_EXACT_VALUE_20261208_R2.json). Scoped normal revert; full current binary archive not available.
+
+
+## T03/T04 — 2026-12-08 — controlled exact D0 WorkItem source transfer
+Two previously tested module postimages and six split regression methods transferred; 23/23 exact common parent source pins, 39 original command/readback + 6 targeted methods PASS. Both branches retain existing IAM variants, 13 A10/B2/C1 differences, immutable RESEARCH package and strict T1 HOLD. No schema/API/event/dependency, actual publication, grant, protected COMMIT or acceptance change. See `catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json`; scoped normal revert. Full current ZIP unavailable.

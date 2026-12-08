@@ -97,7 +97,7 @@ class WorkItemRequestDraft:
 
 def valid_d0_research_project_ref(value: object) -> bool:
     """Use the existing RESEARCH roster's synthetic project namespace only."""
-    return valid_id(value) and value.startswith('demo-')
+    return type(value) is str and valid_id(value) and value.startswith('demo-')
 
 
 def inspect_workitem_request(draft: object) -> T1Review:
@@ -105,11 +105,16 @@ def inspect_workitem_request(draft: object) -> T1Review:
     if type(draft) is not WorkItemRequestDraft or type(draft.scope) is not WorkItemScopeDraft:
         return T1Review('WORKITEM_DRAFT_INVALID', decision='DENY')
     s = draft.scope
-    if (s.tenant_id != 'synthetic-tenant' or s.company_id != 'synthetic-company'
+    if (any(type(v) is not str for v in (s.tenant_id, s.company_id, s.environment_id,
+                                         s.project_ref, s.principal_id))
+            or s.tenant_id != 'synthetic-tenant' or s.company_id != 'synthetic-company'
             or s.environment_id != 'A0_SAMPLE_ONLY' or not valid_d0_research_project_ref(s.project_ref)
             or not token(s.principal_id) or not s.principal_id.startswith('demo-')):
         return T1Review('WORKITEM_D0_SCOPE_HOLD', decision='DENY')
-    if (draft.operation != 'WORKITEM_REQUEST' or draft.worktype != 'RESEARCH'
+    if (any(type(v) is not str for v in (draft.operation, draft.worktype, draft.project_revision,
+                                         draft.worktype_version, draft.workowner_ref, draft.plan_ref,
+                                         draft.plan_revision, draft.plan_digest, draft.idempotency_key))
+            or draft.operation != 'WORKITEM_REQUEST' or draft.worktype != 'RESEARCH'
             or type(draft.expected_version) is not int or draft.expected_version != 0
             or not all(token(v) for v in (draft.project_revision, draft.worktype_version,
                                           draft.workowner_ref, draft.idempotency_key))
@@ -118,7 +123,8 @@ def inspect_workitem_request(draft: object) -> T1Review:
             or draft.plan_revision != 'sha256:' + draft.plan_digest):
         return T1Review('WORKITEM_DRAFT_REFERENCES_INVALID', decision='DENY')
     publication_digests = (draft.worktype_content_digest, draft.worktype_provenance_digest)
-    if publication_digests != (None, None) and not all(digest_ok(digest) for digest in publication_digests):
+    if (not all(digest is None for digest in publication_digests)
+            and not all(type(digest) is str and digest_ok(digest) for digest in publication_digests)):
         return T1Review('WORKITEM_PUBLICATION_DIGESTS_INVALID', decision='DENY')
     # No physical observations supplied: all candidate base roles remain missing.
     # Do not allocate a request_id, fake a lease, or enter the generic commit path.
