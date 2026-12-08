@@ -173,3 +173,7 @@ Existing D0 command binder, WorkItem/T1 draft and roster now reuse the same synt
 
 ## INT-E07 — next after D0 DAG input boundary (2026-12-07)
 Preserve 32 scoped tests and exact hashes; do not rerun without affected change. E07-11 live authorized plan revision/digest and DAG projection remain T06/T11 BLOCKED. Prioritize CL06 physical OCI/security/license, T03 physical A1/current provenance, T02 real issuer/ORG; continue independent existing motor connections under exact owner/manifest. Full binary archive delivery remains open. No real grants/COMMIT, main/CI/PROD or independent acceptance.
+
+
+## INT-E09 — next after exact D0 budget transfer (2026-12-08)
+Preserve 34/34 selected proof; no routine rerun. Actual budget ledger/reservation, T07, signed consumers remain gated. Prioritize CL06 immutable PostgreSQL, T03 approved current WorkType/physical mapping, T02 real issuer and ORG; continue independent existing product connections. No new real grant, spend, COMMIT, main, CI or PROD.
