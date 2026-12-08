@@ -272,3 +272,7 @@ Existing `createProjectionReader` now detaches retired controller/timers before 
 
 ## INT-E03 / E03-05 — exact D0 readiness state map (2026-12-08)
 Existing `ready_tasks` validates a detached plain state map with exact string keys and RunState enum identity before dependency selection. 33/36 baseline → 36/36 PASS (31 original + 5 new), Python 3.13.5 isolated stdlib. 18/18 exact input pins on both parents. One source replacement, one regression addition. See `catalog/revisions/H01_INT_E03_05_READINESS_STATE_20261208.json`. Rev55-R1 signed candidate and A10/B2/C1 unchanged; SQL6/actual T05/T07/PG/W8/IV HOLD. No API/DB/event/dependency or authority change. Normal scoped revert; full current ZIP not created.
+
+
+## INT-E02 / E02-13 — D0 Outbox exact reference boundary (2026-12-08)
+Existing `valid_outbox`/`inspect_outbox` now require exact observation/scope/lease/reference/clock types before equality. Baseline 12/17 methods PASS (11 failed subchecks), fixed 17/17 PASS (11 original + 6 new); all effect/retry/reconcile permissions remain false. 18/18 input pins on both parents; historical PR2/3 old blob unchanged. One source replacement and one test addition, no API/DB/event/dependency/authority changes. See `catalog/revisions/H01_INT_E02_13_OUTBOX_EXACT_20261208.json`. T04/T09/T11 actual durable consumer, order/dedup, protected PG, signed lock, W8 and IV HOLD/NOT_RUN. No repeat of unchanged scoped proof. Normal scoped revert; local scoped evidence archive only.
