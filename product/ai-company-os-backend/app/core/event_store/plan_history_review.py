@@ -2,7 +2,7 @@
 Caller must supply independently retained pins and one consistent read-only snapshot.
 """
 from dataclasses import dataclass, field, replace
-from app.core.agent_runtime.lifecycle import RunObservation, RunState, valid_scope, uint
+from app.core.agent_runtime.lifecycle import Scope, RunObservation, RunState, valid_scope, uint
 from app.core.orchestrator.engine import canonical_plan
 from app.core.agent_runtime.scheduler_review import inspect_schedule
 from app.core.transaction.postgres_lifecycle_mapping import AdmissionBinding
@@ -116,17 +116,23 @@ def inspect_plan_history(cursor, plan, expected_revision, pins, *, exclusive_bud
     """
     try:
         projection=canonical_plan(plan)
-        if projection['revision']!=expected_revision or not isinstance(pins,tuple) or len(pins)>100:
+        if type(expected_revision) is not str or projection['revision']!=expected_revision or type(pins) is not tuple or len(pins)>100:
             raise ValueError('D0_PLAN_PIN_HOLD')
         tasks={t['id']:t for t in projection['tasks']}; ids={k for k,t in tasks.items() if t['role'] in _AGENT_ROLES}
         by_id={}; run_ids=set(); total=0
         for pin in pins:
-            if not isinstance(pin,RunHistoryPin): raise ValueError('D0_PLAN_PIN_TYPE_HOLD')
+            if type(pin) is not RunHistoryPin: raise ValueError('D0_PLAN_PIN_TYPE_HOLD')
             r=pin.initial
-            if (not isinstance(r,RunObservation) or not valid_scope(r.scope) or r.scope.plan_revision!=expected_revision
+            # Compare only exact identity values to the fixed D0 SQL scope.
+            if type(r) is not RunObservation or type(r.scope) is not Scope:
+                raise ValueError('D0_PLAN_RUN_PIN_HOLD')
+            s=r.scope
+            if (any(type(v) is not str for v in (s.tenant_id,s.company_id,s.environment_id,
+                    s.plan_revision,s.task_id,s.run_id,s.agent_instance_id,s.principal_id))
+                or not valid_scope(s) or s.plan_revision!=expected_revision
                 or r.scope.task_id not in ids or r.scope.task_id in by_id or r.scope.run_id in run_ids
-                or r.state!=RunState.QUEUED or not uint(r.version) or not uint(r.attempt)
-                or not isinstance(pin.commands,tuple) or len(pin.commands)>=MAX_COMMANDS):
+                or r.state is not RunState.QUEUED or not uint(r.version) or not uint(r.attempt)
+                or type(pin.commands) is not tuple or len(pin.commands)>=MAX_COMMANDS):
                 raise ValueError('D0_PLAN_RUN_PIN_HOLD')
             by_id[r.scope.task_id]=pin;run_ids.add(r.scope.run_id)
             total+=len(pin.commands)+int(pin.admission is not None)
