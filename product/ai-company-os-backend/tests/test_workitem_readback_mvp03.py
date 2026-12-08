@@ -337,5 +337,78 @@ class WorkItemReadbackTests(unittest.TestCase):
                          'WORKITEM_PUBLICATION_DIGEST_MISMATCH_HOLD')
 
 
+class _EqualityText(str):
+    def __eq__(self, other):
+        raise AssertionError('Untrusted equality invoked')
+    def __ne__(self, other):
+        raise AssertionError('Untrusted equality invoked')
+    __hash__ = str.__hash__
+
+
+class WorkItemExactAuthorityTests(unittest.TestCase):
+    setUp = WorkItemReadbackTests.setUp
+    check = WorkItemReadbackTests.check
+    change_role = WorkItemReadbackTests.change_role
+    authority_pin = WorkItemReadbackTests.authority_pin
+    authority_check = WorkItemReadbackTests.authority_check
+    def test_readback_plain_identity_and_digest_values(self):
+        for field in ('request_id', 'transaction_ref', 'request_digest', 'worktype_digest',
+                      'publish_ref', 'entitlement_ref', 'issuer_ref', 'session_ref', 'authz_revision'):
+            with self.subTest(field=field):
+                bad = replace(self.pin, **{field: _EqualityText(getattr(self.pin, field))})
+                self.assertFalse(self.check(observed=bad).structural_match)
+
+    def test_readback_role_record_event_values(self):
+        for role, field, value in (('HEAD', 'record_id', self.pin.request_id),
+                                   ('AUDIT', 'record_id', 'row-AUDIT'),
+                                   ('EVENT', 'event_ref', 'demo-event'),
+                                   ('OUTBOX', 'event_ref', 'demo-event')):
+            with self.subTest(role=role, field=field):
+                self.assertFalse(self.check(rows=self.change_role(role, **{field: _EqualityText(value)})).structural_match)
+
+    def test_project_authority_exact_shape_before_comparison(self):
+        pin = self.authority_pin()
+        refs = pin.authorities
+        for changes in ({'scope': (_EqualityText(refs.project.scope[0]), *refs.project.scope[1:])},
+                        *({field: _EqualityText(getattr(refs.project, field))} for field in
+                          ('project_ref', 'revision', 'revision_digest', 'workowner_ref'))):
+            with self.subTest(changes=changes):
+                bad = replace(pin, authorities=replace(refs, project=replace(refs.project, **changes)))
+                self.assertFalse(self.authority_check(bad).structural_match)
+
+    def test_catalog_binding_authority_exact_shape_before_comparison(self):
+        pin = self.authority_pin()
+        refs = pin.authorities
+        for name, fields in (('worktype', ('worktype_id', 'version', 'content_digest', 'provenance_digest', 'publish_ref')),
+                             ('binding', ('worktype_id', 'version', 'content_digest', 'revision', 'binding_digest', 'publish_ref', 'entitlement_ref'))):
+            obj = getattr(refs, name)
+            for field in fields:
+                with self.subTest(name=name, field=field):
+                    bad = replace(pin, authorities=replace(refs, **{name: replace(obj, **{field: _EqualityText(getattr(obj, field))})}))
+                    self.assertFalse(self.authority_check(bad).structural_match)
+        for changes in ({'scope': (_EqualityText(refs.binding.scope[0]), *refs.binding.scope[1:])},
+                        {'activation_ref': _EqualityText('demo-activation')}):
+            with self.subTest(changes=changes):
+                bad = replace(pin, authorities=replace(refs, binding=replace(refs.binding, **changes)))
+                self.assertFalse(self.authority_check(bad).structural_match)
+
+    def test_nested_authorities_checked_on_observed_and_every_role(self):
+        pin = self.authority_pin()
+        refs = pin.authorities
+        class ForeignAuthority:
+            def __eq__(self, other):
+                raise AssertionError('Untrusted authority compared')
+            def __ne__(self, other):
+                raise AssertionError('Untrusted authority compared')
+        for bad_ref in (ForeignAuthority(), replace(refs, project=ForeignAuthority()),
+                        replace(refs, worktype=replace(refs.worktype, version=_EqualityText(refs.worktype.version)))):
+            with self.subTest(bad_ref=type(bad_ref).__name__):
+                bad = replace(pin, authorities=bad_ref)
+                self.assertFalse(self.authority_check(pin, observed=bad).structural_match)
+                for target in BASE_ROLES:
+                    rows = tuple(replace(r, pin=bad if r.role == target else pin) for r in self.rows)
+                    self.assertFalse(self.authority_check(pin, rows=rows).structural_match)
+
+
 if __name__ == '__main__':
     unittest.main()

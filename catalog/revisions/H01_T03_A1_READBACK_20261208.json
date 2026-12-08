@@ -1,0 +1,214 @@
+{
+  "date": "2026-12-08",
+  "classification": "CONTROLLED_A1_D0_READBACK_SOURCE_NOT_PHYSICAL_OR_ACCEPTANCE",
+  "parents": {
+    "canonical": "afae7ee55f385604001036c987155ac5a61a5569",
+    "candidate": "4843c4114e52e28d67cf60d9457c1bbf32157ee7",
+    "governance": "3f754de9e5fb24ad781ecd8c02d7d37cc353c02a"
+  },
+  "scope": [
+    "E01-07",
+    "E01-09",
+    "E01-10",
+    "E01-11"
+  ],
+  "authority": "H01 §0.5 centralized technical source owner; CEO-0174/0179=B. Exact D0 source only.",
+  "owner_review": {
+    "open_prs_checked": 45,
+    "path_matches": [
+      2,
+      3,
+      56
+    ],
+    "pr2_3_pre_workitem_blob": "bba032b058a8c9406e58fa90091b1894cd795190",
+    "pr56": "4843c4114e52e28d67cf60d9457c1bbf32157ee7",
+    "disposition": "No competing current WorkItem writer observed; PR2/3 lack WorkItem; no assertion about uncommitted work. IAM/signed and independent gates unchanged."
+  },
+  "architecture": {
+    "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+    "master_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+    "master_lines": "93700–93729",
+    "a1_review": "4245b569797a2742579e4619a0e546d25281c0ca:docs/architecture/H01_MVP03_PROTECTED_WORKITEM_MAPPING_REVIEW_20261127.md",
+    "a1_review_blob": "dccf1b8c297efc22efb9f9e97666346348a580e4",
+    "normative_change": false,
+    "physical_mapping": "HOLD: no exact ratified DDL, no physical schema/authority proof; no new DDL or ledger."
+  },
+  "changes": [
+    {
+      "path": "product/ai-company-os-backend/app/core/transaction/readback_review.py",
+      "old": "8be6bc4f7ca2e7989e6809b8c2d16a5b69e3497b",
+      "blob": "48fc307df14fa14c9d73c5e124af24f68f1b1df3",
+      "bytes": 14966,
+      "sha256": "91d99f5b68fc1fcd11123d18a66f8a0d15860ff95d7337fe93924f707c9bed65"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_workitem_readback_mvp03.py",
+      "old": "4d0bd150c25117556a9e7d91f268dfe203d88bc7",
+      "blob": "2e03fc9afef1c35f409c834209a6d51ec4daafa7",
+      "bytes": 25985,
+      "sha256": "222dfa9823b625bb4eaf2dd6fd610b82c5bf94822f562c93106f3c1a24d86aa6"
+    }
+  ],
+  "tests": {
+    "environment": "Python 3.13.5 Linux stdlib -B -S; actual isolated local source closure 24/24 exact parent blobs and SHA256; only these two files changed",
+    "baseline": {
+      "methods": 5,
+      "failed_subchecks": 35,
+      "exit": 1,
+      "raw_log_sha256": "745e5998efca1fa237b1f85e3112c811dea3e69d728b56ddf52a970c34675aee",
+      "local_only": true
+    },
+    "current": {
+      "original": 19,
+      "new": 5,
+      "admission": 11,
+      "unique_selected": 35,
+      "failed": 0,
+      "skipped": 0,
+      "exit_codes": [
+        0,
+        0
+      ]
+    },
+    "commands": [
+      "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=tests python -B -S -m unittest test_workitem_readback_mvp03 -v",
+      "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=tests python -B -S -m unittest test_admission_bundle -v"
+    ],
+    "evidence": [
+      {
+        "path": "tests/evidence/h01-t03-a1-readback-20261208/current.log",
+        "blob": "649dd027b36d6a7863f3c0656d922456b8e31ddf",
+        "sha256": "71be419c2259f3c90f9dede0eec2165b5eab0939ca88e511c2d0f4055ce60e7d"
+      },
+      {
+        "path": "tests/evidence/h01-t03-a1-readback-20261208/admission.log",
+        "blob": "3d5b6945c9348003a2246ed829403f41748086a4",
+        "sha256": "deae64552efeac354d4805b0b56849b8a79a78daf355ed3b26e95e01638f86c9"
+      },
+      {
+        "path": "tests/evidence/h01-t03-a1-readback-20261208/closure.json",
+        "blob": "43a7ece8437b57270f85f757617afd9762c12be8",
+        "sha256": "20d1390e9b5bce78d4875b2c6c96f3f381d60bfcfa9e3f198b4de386f790b79b"
+      }
+    ]
+  },
+  "publication_review": {
+    "fixture_blob": "f443a28be483118d4e54d8494a122126e551198d",
+    "fixture_sha256": "4c5f0b8ab9efa7e0525f1b5e3d2da1072fab8e6f219df2fe4f565605dfd2ce4e",
+    "version": "mvp03-request-1-rc1",
+    "status": "REVIEW_CANDIDATE_NOT_PUBLISHED",
+    "content_digest": "10f87e6cdb8a6b1db7be79db92ff1fef40d79a999b6be7080ca2382c5b57fd3f",
+    "provenance_digest": "e0697962fcee9fe9e51cbb47063fc8c3e5422a5c9c86728d56d92ec9828c6969",
+    "original_provenance_retained": true,
+    "reviewed_current_pins": [
+      {
+        "path": "product/ai-company-os-backend/fixtures/core.preview.json",
+        "old_blob": "1e36d523d5fb326b1bc9a4acc5197ef6b29a5dc7",
+        "old_sha256": "3f06282142ca685f21cce6a83ebb6341fe3b8c470027b912662c6d879f15256b",
+        "reviewed_blob": "1e36d523d5fb326b1bc9a4acc5197ef6b29a5dc7",
+        "reviewed_sha256": "3f06282142ca685f21cce6a83ebb6341fe3b8c470027b912662c6d879f15256b",
+        "reviewed_bytes": 8418,
+        "unchanged": true
+      },
+      {
+        "path": "product/ai-company-os-backend/app/core/orchestrator/engine.py",
+        "old_blob": "f327ab8a69336cd1ba4d61f56035f540c66d700e",
+        "old_sha256": "354e3b173c50f3c9de55209f33bd6045e53feb48c09808d97e705c0671c91ca3",
+        "reviewed_blob": "f327ab8a69336cd1ba4d61f56035f540c66d700e",
+        "reviewed_sha256": "354e3b173c50f3c9de55209f33bd6045e53feb48c09808d97e705c0671c91ca3",
+        "reviewed_bytes": 3082,
+        "unchanged": true
+      },
+      {
+        "path": "product/ai-company-os-backend/app/core/task_engine/dag.py",
+        "old_blob": "6e389fe77252eecb29e4f152760f1dd7ffe07bc1",
+        "old_sha256": "23e86ebf365d48889a1cf64b4a2a410728164542abfe8fb7dc6ed7765783d051",
+        "reviewed_blob": "6e389fe77252eecb29e4f152760f1dd7ffe07bc1",
+        "reviewed_sha256": "23e86ebf365d48889a1cf64b4a2a410728164542abfe8fb7dc6ed7765783d051",
+        "reviewed_bytes": 3542,
+        "unchanged": true
+      },
+      {
+        "path": "product/ai-company-os-backend/app/core/policy/denial.py",
+        "old_blob": "9768b34e447c08136440c891b1974fae131f3ebd",
+        "old_sha256": "5f5d63e4a4a37e909b2f09c3e9216387d9cddd2ec2c19eb6ca7a815d1e1bc0d4",
+        "reviewed_blob": "9768b34e447c08136440c891b1974fae131f3ebd",
+        "reviewed_sha256": "5f5d63e4a4a37e909b2f09c3e9216387d9cddd2ec2c19eb6ca7a815d1e1bc0d4",
+        "reviewed_bytes": 1335,
+        "unchanged": true
+      },
+      {
+        "path": "product/ai-company-os-backend/app/core/orchestrator/research_command_review.py",
+        "old_blob": "93f6fa1d3d14a8781f6d2fcd227790879e48ec63",
+        "old_sha256": "1b5a9b7fc8f154af739c9aad38db43d436183b3f9a5d6d62c384a62217ce8f02",
+        "reviewed_blob": "ebdf3311914f208ae59c3355ee197e14ab1d020f",
+        "reviewed_sha256": "e6c4851a19422242e232336a7cf7d187ca5517c543d3812b7090949d557d6c35",
+        "reviewed_bytes": 10319,
+        "unchanged": false
+      },
+      {
+        "path": "product/ai-company-os-backend/app/core/transaction/review.py",
+        "old_blob": "aba67f84484d1723e913f4ec2b2b5d0afd0afdad",
+        "old_sha256": "c164b3e0455d24b7d3f0844f1591346bb0007a41259879e80695c60cdf49c4b0",
+        "reviewed_blob": "0c544319b12d3780d8a59e3df60cddbf620be882",
+        "reviewed_sha256": "5e0c8ef00907a7d96996d8e3267ea3e0ef68f652bdfdf935c482b22102ec2b67",
+        "reviewed_bytes": 8563,
+        "unchanged": false
+      },
+      {
+        "path": "product/ai-company-os-backend/app/core/transaction/port.py",
+        "old_blob": "7f2e93273d3e9543fb7c1676703632c39876db47",
+        "old_sha256": "68e198d1c448b62ce5d2fb421538acc517c855ea7bc62657196942a5b36adf0f",
+        "reviewed_blob": "fe7e471405f49fd3e118b44df72e472e7ef02315",
+        "reviewed_sha256": "7710c6e917ef6a01dc3c078d621f41db47bdfb2141bc2f9c7eca26ee795a2b97",
+        "reviewed_bytes": 4924,
+        "unchanged": false
+      },
+      {
+        "path": "product/ai-company-os-backend/app/core/transaction/readback_review.py",
+        "old_blob": "f1e3049b40ee3c22117fb5ab7b8958d661157152",
+        "old_sha256": "f1659491190777fe1763ca8119bdd7aa9168b7f83d526131952bb02df75cda4b",
+        "reviewed_blob": "48fc307df14fa14c9d73c5e124af24f68f1b1df3",
+        "reviewed_sha256": "91d99f5b68fc1fcd11123d18a66f8a0d15860ff95d7337fe93924f707c9bed65",
+        "reviewed_bytes": 14966,
+        "unchanged": false
+      }
+    ],
+    "matching_historical": 4,
+    "classification": "Technical source provenance cross-reference for independent review only; not a new candidate publication, approval, or replacement of immutable historical provenance. QA/IV/H01 release still HOLD."
+  },
+  "independent_blockers": {
+    "pr_reviews": {
+      "10": 0,
+      "46": 0,
+      "52": 0
+    },
+    "cl06": "54ed4663893125fc81dcd5c19e9b9caa8805bfd3 unchanged nonroot mount evidence; actual updated OCI/C10/D3 not available",
+    "t02": "Real issuer/ORG and signed A10 remain HOLD",
+    "pr55": "Current resolver 0c6829a006f28f283e39d7aca62a8de1c3683949 retains independent expected source validation and exact value guards; no historical overwrite."
+  },
+  "maintenance": {
+    "symptom": "Malformed nested Project/catalog/binding/role observations could be compared before type validation; D0 false structural match or exception",
+    "root_cause": "Generic token/digest checks accepted subclasses and dataclass equality traversed authority references before validating shape",
+    "symbols": [
+      "_valid_workitem_pin",
+      "_authority_shape_reason",
+      "inspect_workitem_readback",
+      "inspect_workitem_authority_readback"
+    ],
+    "repair": "Exact plain identities/digests and all nested authority shapes checked before equality on expected, observed and each of six role pins; existing reason codes and no-commit flags retained.",
+    "verification": "19 original + 5 targeted + 11 admission; exact source/log blobs",
+    "rollback": "Scoped normal revert both branch commits and manifest. No persisted data, actual DB, API, event, dependency, IAM grant, release, COMMIT, CI/main/PROD or independent acceptance change."
+  },
+  "metrics": {
+    "manifest": [
+      590,
+      598
+    ],
+    "matching": 585,
+    "divergences": 13,
+    "task_delta": 0,
+    "acceptance_delta": 0
+  },
+  "full_archive": "NOT_AVAILABLE; scoped local ZIP only"
+}
