@@ -1,3 +1,9 @@
+# 08.12.2026 — E02-13 Outbox exact D0 kaynak aktarımı
+
+Kanonik `8f06e3980b1474f5ec10367a23c0584edab42e35`, aday `2829314038e8dd9ac2ddcda670c1a86cec86c7bc`; yönetişim ebeveyni `0e9715ac3c131c9f7c921769d7ff85116b0f09f4`. Mevcut Outbox doğrulama kusuru giderildi: 12/17 → 17/17 PASS (11 özgün + 6 yeni, 11 başarısız alt kontrol giderildi). 18/18 exact input pin, iki dalda 594/594 ve 602/602 path/size, değişen iki blob eşleşti. Kaynak uyumu 588/601 → 589/602; 13 fark değişmedi. E02-13 tamamlanan D0 alt kapsamı mevcut fonksiyon kaydına işlendi; gerçek consumer/order/dedup ve T04/T09/T11 HOLD. Ana görev ve teknik kayıt paydaları sabit: 179, DONE 36, BLOCKED 104, HOLD 13, PLANNED 26, kalan 143, READY 0. Kabul metrikleri ve 24 alan ordinal puanları değişmedi. [Katalog](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/8f06e3980b1474f5ec10367a23c0584edab42e35/catalog/revisions/H01_INT_E02_13_OUTBOX_EXACT_20261208.json). Yerel kapsam kanıtı; tam byte rehash, gerçek PG/W8/IV NOT_RUN/HOLD. Yeni görev, yetki, API/DB/CI/main/PROD yok.
+
+---
+
 # 08.12.2026 — Güncel rapor ve 24 alan uzlaştırması
 
 Kanonik `d37166e5339aa7f2b3b7ec9d86d8f831fea8ac32`, aday `9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a`; yönetişim ebeveyni `bcc960124d87018314640b5109b66c3b7fd31ff4`. T01 ve kaynak referansları düzeltildi: 593/601 manifest girişleri, 588/601 eşleşme, 13 fark (8 eksik + 5 farklı); path/size 593/593 + 601/601, tam byte rehash NOT_RUN. 24 alan TRACK-0227 ordinal puanları korunarak güncel kapsam/kanıt/kalan iş eklendi. Kritik yol açık ve DONE ayrıldı. 141 fonksiyon + 38 teknik kayıt = 179; DONE 36 (5 fonksiyon, 31 teknik); BLOCKED 104, HOLD 13, PLANNED 26; kalan 143. Kaynak/test/ürün kabulü ve görev sayıları değişmedi. Yeni çalışma zamanı testi yok; genel geliştirme/entegrasyon HESAPLANAMADI. [24 alan](DEVELOPMENT_TRACKER_24.md) · [Ana kayıt](GOAL_INTEGRATION.json).

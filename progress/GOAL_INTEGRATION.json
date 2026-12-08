@@ -11,15 +11,15 @@
     "extraction": "All nine sheets, 319 parsed lines; cell display values only. Original workbook formulas, styles and binary not represented."
   },
   "pins": {
-    "governance": "bcc960124d87018314640b5109b66c3b7fd31ff4",
-    "canonical": "d37166e5339aa7f2b3b7ec9d86d8f831fea8ac32",
-    "candidate": "9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a",
+    "governance": "0e9715ac3c131c9f7c921769d7ff85116b0f09f4",
+    "canonical": "8f06e3980b1474f5ec10367a23c0584edab42e35",
+    "candidate": "2829314038e8dd9ac2ddcda670c1a86cec86c7bc",
     "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
     "governance_note": "Previous verified governance HEAD, not self-referential current commit."
   },
   "update_rule": "JSON is the operational tracking source; MD and CSV are derived views. Update exact task ID, completed evidence, residual work, gate, owner, source pin and exit condition in the same version. No duplicate tasks or test credit. A changed source or authority requires scoped re-review. Integration denominator remains unapproved. Bakım/teşhis alanları da aynı stable ID altında tutulur. Bir arıza ayrı incident ID ile fonksiyona bağlanır; gerçek semptom, evidence SHA, root cause, fix commit, regression, rollback ve outcome doğrulanmadan kapatılmaz. Öneri alanları çalıştırılabilir runbook değildir. Design Master/ADR→stable ID→oracle→exact original test method and raw receipt; historical proof retained with source pin; no duplicate count. EXCEL/OBLIGATION separate non-denominator child scope of E10-11. RESEARCH-first unchanged.",
   "metrics": {
-    "source": "588/601",
+    "source": "589/602",
     "plan": "55/170",
     "core": "12/16",
     "ui": "21/40",
@@ -88,9 +88,9 @@
         ],
         [
           "Kaynak uzlaştırması",
-          "588",
-          "601",
-          "0.978369384359401",
+          "589",
+          "602",
+          "0.978405315614618",
           "",
           "KAYNAK TAMAM",
           "5",
@@ -1585,8 +1585,8 @@
           "Bağlantı": "Outbox → Projection",
           "Öncelik": "P0",
           "Durum": "HOLD",
-          "Mevcut kanıt / tekrar etme": "Mevcut read-only projection",
-          "Sadece kalan iş": "Kalıcı consumer, revision/order/dedup",
+          "Mevcut kanıt / tekrar etme": "D0 Outbox exact scope/reference/lease/clock 17/17 PASS; both branches integrated. Actual consumer HOLD.",
+          "Sadece kalan iş": "Kalıcı consumer, revision/order/dedup ve T04/T09/T11 gerçek yetkili işlem/geri okuma",
           "Bağımlılık / engel": "T04; E07",
           "Ölçülebilir çıkış": "Tek doğru state; tekrar event etkisiz",
           "MI sahipliği": "MI-02/04",
@@ -1595,19 +1595,19 @@
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
           "Türkçe işlev açıklaması": "Outbox olaylarını sırayla ve tekrar etkisi olmadan tüketir.",
           "Olası arıza belirtisi": "UI eski duruma döner veya olay iki kez işlenir. (Olası belirti; gözlenmiş incident iddiası değil.)",
-          "İlk teşhis (öneri)": "Sequence/revision/dedup ve consumer offset kayıtlarını karşılaştır. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
-          "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: Kalıcı consumer, revision/order/dedup. Güvenlik veya otorite kapısını bypass etme.",
+          "İlk teşhis (öneri)": "D0 exact type, scope, lease/reference/clock before equality; live consumer sequence/revision/dedup/offsets after T04.",
+          "Onarım yaklaşımı (öneri)": "D0 malformed reference defect fixed; remaining authorized durable consumer/order/dedup, no bypass.",
           "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-backend/app/core/event_store/outbox_review.py",
-          "Kaynak blob / doğrulama": "40bb09dfd9023739c4d0ed730f745d6e8688140e | 3ee809241c8649c57c3e54939e35bb715cd4e092 | CURRENT_SOURCE_READBACK_PARTIAL",
-          "Kesin sınıf/metot/API/DB/event": "Mevcut dar kapsam sembolü: inspect_outbox(sample, expected, ...) ; OutboxObservation, OutboxReview. R02/D15/D21 salt okunur classification; kalıcı consumer/ordering veya dispatch uygulanmış değil. Tam API/DB/event zinciri HOLD.",
+          "Kaynak blob / doğrulama": "ff98cbf9c844192482b97f4b6dafe57574ab9476 | 8f06e3980b1474f5ec10367a23c0584edab42e35 | exact source/test postimages both branches",
+          "Kesin sınıf/metot/API/DB/event": "valid_outbox, inspect_outbox, OutboxObservation, OutboxReview, _exact_scope/_exact_lease; D0 read-only, no durable consumer or dispatch.",
           "Girdi/çıktı sözleşmesi": "Bağlantı düzeyi: Outbox → Projection. Kesin şema, tip, örnek ve hata kodu henüz doğrulanmadı; plan §8–10,23 esas.",
-          "Onarım doğrulaması": "Tek doğru state; tekrar event etkisiz. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor.",
+          "Onarım doğrulaması": "test_runtime_preview_0156 + test_outbox_exact_boundary 17/17 PASS; actual durable consumer and physical PG NOT_RUN. https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/8f06e3980b1474f5ec10367a23c0584edab42e35/catalog/revisions/H01_INT_E02_13_OUTBOX_EXACT_20261208.json",
           "Rollback / onarım sınırı": "Mevcut HOLD ve bağımsız kapıları korunur. Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
-          "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı",
+          "Bakım olayı durumu": "D0 doğrulama kusuru yeniden üretildi ve giderildi; gerçek incident yok.",
           "Design Master / ADR bağlantısı": "T1/R1 §§1–6; related ADR-09/11/12 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/docs/0158/AI_Company_OS_DESIGN_MASTER_DOC_REV_0158_RECOVERY_ADAY.md#L74740-L74790",
           "Kabul testi / oracle eşlemesi": "RT-043/044/058 | Çıkış: Tek doğru state; tekrar event etkisiz",
           "Geçmiş test kanıtı referansı": "H210;H225;H226;HPG — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil",
-          "Eşleme doğrulama durumu": "İLK ÇAPRAZ EŞLEME / ilgili master bölümü ve oracle; exact requirement→method→receipt kapsamı owner doğrulaması bekliyor | Kanonik kaynak ve dar kapsam sembolü doğrudan okundu; tam fonksiyon eşlemesi değil.",
+          "Eşleme doğrulama durumu": "T1/R1 §§4–6 exact master read; scoped source/test mapped, full live oracle/receipt HOLD.",
           "Gerçek kabul durumu": "KABUL YOK / güncel gerçek kabul kanıtı eşlenmedi",
           "Takip kapsamı": "MEVCUT 125 — RESEARCH-first çalışma envanteri",
           "Mimari alt modül ID (öneri)": "D15-M2",
@@ -1617,14 +1617,14 @@
           "Kritik yol": "2 T1 / PostgreSQL",
           "Ön koşul ID": "T04",
           "Etkilenen ID'ler": "—",
-          "Sıradaki somut işlem": "Kalıcı consumer, revision/order/dedup",
+          "Sıradaki somut işlem": "Kalıcı consumer, revision/order/dedup ve T04/T09/T11 gerçek yetkili işlem/geri okuma",
           "Paralel çalışma grubu": "E02",
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
-          "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "Mevcut read-only projection",
-          "Kapanan alt kapsam": "—",
-          "Kalan ürün durumu": "HOLD — Kalıcı consumer, revision/order/dedup"
+          "Tekrar gerekli mi?": "HAYIR — tamamlanan D0 alt kapsam; yalnız değişen etki ve açık gerçek kabul",
+          "Son işlem": "D0 Outbox exact scope/reference/lease/clock 17/17 PASS; both branches integrated. Actual consumer HOLD.",
+          "Kapanan alt kapsam": "D0 Outbox exact-value boundary; 17/17 PASS (11 özgün + 6 yeni); aynı kapsamı tekrar etme.",
+          "Kalan ürün durumu": "HOLD — Kalıcı consumer, revision/order/dedup ve T04/T09/T11 gerçek yetkili işlem/geri okuma"
         },
         {
           "Takip ID": "E02-14",
@@ -6554,7 +6554,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/ai-company-os-backend/app/core/iam_session.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/2829314038e8dd9ac2ddcda670c1a86cec86c7bc/product/ai-company-os-backend/app/core/iam_session.py"
         },
         {
           "No": "2",
@@ -6566,7 +6566,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/ai-company-os-backend/app/core/transaction/core_org_session_review.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/2829314038e8dd9ac2ddcda670c1a86cec86c7bc/product/ai-company-os-backend/app/core/transaction/core_org_session_review.py"
         },
         {
           "No": "3",
@@ -6578,7 +6578,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/ai-company-os-backend/app/core/transaction/identity_fence_review.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/2829314038e8dd9ac2ddcda670c1a86cec86c7bc/product/ai-company-os-backend/app/core/transaction/identity_fence_review.py"
         },
         {
           "No": "4",
@@ -6590,7 +6590,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/ai-company-os-backend/app/core/transaction/intent_authority.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/2829314038e8dd9ac2ddcda670c1a86cec86c7bc/product/ai-company-os-backend/app/core/transaction/intent_authority.py"
         },
         {
           "No": "5",
@@ -6602,7 +6602,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/ai-company-os-backend/app/core/transaction/org_membership_review.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/2829314038e8dd9ac2ddcda670c1a86cec86c7bc/product/ai-company-os-backend/app/core/transaction/org_membership_review.py"
         },
         {
           "No": "6",
@@ -6614,7 +6614,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL04 + CL02 / recovered signed",
           "MI": "MI-07/08",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/ai-company-os-backend/app/engines/model_gateway/sample_adapter.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/2829314038e8dd9ac2ddcda670c1a86cec86c7bc/product/ai-company-os-backend/app/engines/model_gateway/sample_adapter.py"
         },
         {
           "No": "7",
@@ -6626,7 +6626,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/ai-company-os-backend/tests/test_authority_wrapper_0213.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/2829314038e8dd9ac2ddcda670c1a86cec86c7bc/product/ai-company-os-backend/tests/test_authority_wrapper_0213.py"
         },
         {
           "No": "8",
@@ -6638,7 +6638,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/ai-company-os-backend/tests/test_core_org_session_sqlite_d5g7.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/2829314038e8dd9ac2ddcda670c1a86cec86c7bc/product/ai-company-os-backend/tests/test_core_org_session_sqlite_d5g7.py"
         },
         {
           "No": "9",
@@ -6650,7 +6650,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/ai-company-os-backend/tests/test_iam_authority_d5g2.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/2829314038e8dd9ac2ddcda670c1a86cec86c7bc/product/ai-company-os-backend/tests/test_iam_authority_d5g2.py"
         },
         {
           "No": "10",
@@ -6662,7 +6662,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/ai-company-os-backend/tests/test_iam_identity_d5g4.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/2829314038e8dd9ac2ddcda670c1a86cec86c7bc/product/ai-company-os-backend/tests/test_iam_identity_d5g4.py"
         },
         {
           "No": "11",
@@ -6674,7 +6674,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL03 + CL02 / özgün signed",
           "MI": "MI-03/04",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/ai-company-os-backend/tests/test_iam_org_d5g5.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/2829314038e8dd9ac2ddcda670c1a86cec86c7bc/product/ai-company-os-backend/tests/test_iam_org_d5g5.py"
         },
         {
           "No": "12",
@@ -6686,7 +6686,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL04 + CL02 / recovered signed",
           "MI": "MI-07/08",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/ai-company-os-backend/tests/test_recovered_sample_consumer.py"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/2829314038e8dd9ac2ddcda670c1a86cec86c7bc/product/ai-company-os-backend/tests/test_recovered_sample_consumer.py"
         },
         {
           "No": "13",
@@ -6698,7 +6698,7 @@
           "Durum": "HOLD",
           "Aktarım kapısı": "CL05 / hedef native lock",
           "MI": "MI-01/05/10",
-          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/ai-company-os-frontend/package-lock.json"
+          "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/2829314038e8dd9ac2ddcda670c1a86cec86c7bc/product/ai-company-os-frontend/package-lock.json"
         }
       ]
     },
@@ -7183,6 +7183,15 @@
           "Pin": "4b3a20f50f5436a02a98a5c3cde4dd8add454e17",
           "Sınır / tekrar etmeme": "Both product branches; actual owner and browser HOLD/NOT_RUN; preserve 10 tests",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/4b3a20f50f5436a02a98a5c3cde4dd8add454e17/catalog/revisions/H01_INT_E07_ORG_PROXY_DEADLINE_20261208.json"
+        },
+        {
+          "ID": "K17",
+          "Kanıt": "INT-E02 E02-13 Outbox exact reference boundary",
+          "Sonuç": "12/17 baseline → 17/17 PASS",
+          "Kanıt türü": "Isolated D0 stdlib; 18 exact input pins",
+          "Pin": "8f06e3980b1474f5ec10367a23c0584edab42e35",
+          "Sınır / tekrar etmeme": "11 original + 6 new; both branches; no actual consumer/COMMIT/dispatch; preserve",
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/8f06e3980b1474f5ec10367a23c0584edab42e35/catalog/revisions/H01_INT_E02_13_OUTBOX_EXACT_20261208.json"
         }
       ]
     },
@@ -7202,7 +7211,7 @@
           "ID": "T01",
           "Teslimat": "Tek ürün ağacı",
           "Bağımlılık": "CL02/03/04/05",
-          "Mevcut durum": "588/601 eşleşme; 593 kanonik / 601 aday; 13 fark; PARTIAL",
+          "Mevcut durum": "589/602 eşleşme; 594 kanonik / 602 aday; 13 fark; PARTIAL",
           "Bağlı paket": "A10/B2/C1",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md"
         },
@@ -7634,9 +7643,9 @@
           "Tasarım ordinal (korunan)": 75,
           "Kaynak ordinal (korunan)": 50,
           "Puan baz tarihi": "2026-11-17",
-          "Güncel kanıt kapsamı": "D0 plan history exact scope 34/34 integrated.",
+          "Güncel kanıt kapsamı": "D0 plan history exact scope 34/34 integrated. D0 Outbox exact reference boundary 17/17 integrated.",
           "Sadece kalan iş": "Actual PG event/outbox and durable same-ID state.",
-          "Güncel kanıt referansı": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_int_e03_10_plan_history_scope_20261208"
+          "Güncel kanıt referansı": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/GOAL_INTEGRATION.json#h01_int_e03_10_plan_history_scope_20261208 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/8f06e3980b1474f5ec10367a23c0584edab42e35/catalog/revisions/H01_INT_E02_13_OUTBOX_EXACT_20261208.json"
         },
         {
           "ID": "13",
@@ -7796,9 +7805,9 @@
       "rows": [
         {
           "Konu": "Merkezi çalışma standardı",
-          "Referans / kural": "§0.13–0.15; mevcut efor %50/25/15/7/3; zorunlu kapılar üstün",
-          "Pin": "bcc960124d87018314640b5109b66c3b7fd31ff4",
-          "URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/docs/master-integration/WORKING_STANDARD.md"
+          "Referans / kural": "§0.20; efor %40/20/20/10/10; güvenlik kapıları üstün",
+          "Pin": "0e9715ac3c131c9f7c921769d7ff85116b0f09f4",
+          "URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/0e9715ac3c131c9f7c921769d7ff85116b0f09f4/docs/master-integration/WORKING_STANDARD.md"
         },
         {
           "Konu": "Ana entegrasyon planı",
@@ -7808,21 +7817,21 @@
         },
         {
           "Konu": "Merkezi güncel kayıt",
-          "Referans / kural": "Son doğrulanan ebeveyn yönetişim kaydı; bu snapshot ayrı commit ile yayınlanır",
-          "Pin": "bcc960124d87018314640b5109b66c3b7fd31ff4",
-          "URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/bcc960124d87018314640b5109b66c3b7fd31ff4/progress/MASTER_INTEGRATION_CURRENT.json"
+          "Referans / kural": "Son doğrulanan ebeveyn yönetişim kaydı",
+          "Pin": "0e9715ac3c131c9f7c921769d7ff85116b0f09f4",
+          "URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/0e9715ac3c131c9f7c921769d7ff85116b0f09f4/progress/MASTER_INTEGRATION_CURRENT.json"
         },
         {
           "Konu": "Kanonik ürün",
-          "Referans / kural": "Canlı product-dev; 593 manifest girdisi",
-          "Pin": "d37166e5339aa7f2b3b7ec9d86d8f831fea8ac32",
-          "URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/d37166e5339aa7f2b3b7ec9d86d8f831fea8ac32/product/SOURCE_MANIFEST.json"
+          "Referans / kural": "Canlı product-dev; 594 manifest girdisi",
+          "Pin": "8f06e3980b1474f5ec10367a23c0584edab42e35",
+          "URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/8f06e3980b1474f5ec10367a23c0584edab42e35/product/SOURCE_MANIFEST.json"
         },
         {
           "Konu": "Birleşik aday",
-          "Referans / kural": "601 manifest girdisi; 588 eşleşme, 13 fark; karantina ayrı",
-          "Pin": "9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a",
-          "URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a/product/SOURCE_MANIFEST.json"
+          "Referans / kural": "602 manifest girdisi; 589 eşleşme, 13 fark; karantina ayrı",
+          "Pin": "2829314038e8dd9ac2ddcda670c1a86cec86c7bc",
+          "URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/2829314038e8dd9ac2ddcda670c1a86cec86c7bc/product/SOURCE_MANIFEST.json"
         },
         {
           "Konu": "Raporlama",
@@ -8827,7 +8836,7 @@
       "rows": [
         {
           "Ölçüm": "source",
-          "Değer": "588/601",
+          "Değer": "589/602",
           "Sınır": "Mevcut metrik — kabul ayrı"
         },
         {
@@ -9662,12 +9671,12 @@
           "Kritik yol": "2 T1 / PostgreSQL",
           "Ön koşul ID": "T04",
           "Etkilenen ID'ler": "—",
-          "Sıradaki somut işlem": "Kalıcı consumer, revision/order/dedup",
+          "Sıradaki somut işlem": "Kalıcı consumer, revision/order/dedup ve T04/T09/T11 gerçek yetkili işlem/geri okuma",
           "Paralel çalışma grubu": "E02",
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
-          "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "Mevcut read-only projection",
+          "Tekrar gerekli mi?": "HAYIR — tamamlanan D0 alt kapsam; yalnız değişen etki ve açık gerçek kabul",
+          "Son işlem": "D0 Outbox exact scope/reference/lease/clock 17/17 PASS; both branches integrated. Actual consumer HOLD.",
           "Açık ön koşul": "T04",
           "Kapsam sınırı": "Ürün tamamlanma adımı; gerçek gate/owner açık | Yetki/onay HOLD | Diğer ön koşullar: T04; E07",
           "MI": "MI-02/04",
@@ -12825,13 +12834,13 @@
           "Takip ID": "E02-13",
           "Fonksiyon": "Outbox consumer / ordering",
           "Olası arıza belirtisi": "UI eski duruma döner veya olay iki kez işlenir. (Olası belirti; gözlenmiş incident iddiası değil.)",
-          "İlk teşhis (öneri)": "Sequence/revision/dedup ve consumer offset kayıtlarını karşılaştır. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
-          "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: Kalıcı consumer, revision/order/dedup. Güvenlik veya otorite kapısını bypass etme.",
+          "İlk teşhis (öneri)": "D0 exact type, scope, lease/reference/clock before equality; live consumer sequence/revision/dedup/offsets after T04.",
+          "Onarım yaklaşımı (öneri)": "D0 malformed reference defect fixed; remaining authorized durable consumer/order/dedup, no bypass.",
           "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-backend/app/core/event_store/outbox_review.py",
-          "Kesin sınıf/metot/API/DB/event": "Mevcut dar kapsam sembolü: inspect_outbox(sample, expected, ...) ; OutboxObservation, OutboxReview. R02/D15/D21 salt okunur classification; kalıcı consumer/ordering veya dispatch uygulanmış değil. Tam API/DB/event zinciri HOLD.",
-          "Onarım doğrulaması": "Tek doğru state; tekrar event etkisiz. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor.",
+          "Kesin sınıf/metot/API/DB/event": "valid_outbox, inspect_outbox, OutboxObservation, OutboxReview, _exact_scope/_exact_lease; D0 read-only, no durable consumer or dispatch.",
+          "Onarım doğrulaması": "test_runtime_preview_0156 + test_outbox_exact_boundary 17/17 PASS; actual durable consumer and physical PG NOT_RUN. https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/8f06e3980b1474f5ec10367a23c0584edab42e35/catalog/revisions/H01_INT_E02_13_OUTBOX_EXACT_20261208.json",
           "Rollback / onarım sınırı": "Mevcut HOLD ve bağımsız kapıları korunur. Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
-          "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı"
+          "Bakım olayı durumu": "D0 doğrulama kusuru yeniden üretildi ve giderildi; gerçek incident yok."
         },
         {
           "Takip ID": "E02-14",
@@ -14487,7 +14496,7 @@
           "Design Master / ADR bağlantısı": "T1/R1 §§1–6; related ADR-09/11/12 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/docs/0158/AI_Company_OS_DESIGN_MASTER_DOC_REV_0158_RECOVERY_ADAY.md#L74740-L74790",
           "Kabul testi / oracle eşlemesi": "RT-043/044/058 | Çıkış: Tek doğru state; tekrar event etkisiz",
           "Geçmiş test kanıtı referansı": "H210;H225;H226;HPG — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil",
-          "Eşleme doğrulama durumu": "İLK ÇAPRAZ EŞLEME / ilgili master bölümü ve oracle; exact requirement→method→receipt kapsamı owner doğrulaması bekliyor | Kanonik kaynak ve dar kapsam sembolü doğrudan okundu; tam fonksiyon eşlemesi değil.",
+          "Eşleme doğrulama durumu": "T1/R1 §§4–6 exact master read; scoped source/test mapped, full live oracle/receipt HOLD.",
           "Gerçek kabul durumu": "KABUL YOK / güncel gerçek kabul kanıtı eşlenmedi"
         },
         {
@@ -19780,8 +19789,8 @@
   "next_tasks": {
     "schema": "1.0",
     "snapshot_id": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
-    "canonical": "d37166e5339aa7f2b3b7ec9d86d8f831fea8ac32",
-    "candidate": "9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a",
+    "canonical": "8f06e3980b1474f5ec10367a23c0584edab42e35",
+    "candidate": "2829314038e8dd9ac2ddcda670c1a86cec86c7bc",
     "classification": "OPERATIONAL_QUEUE_NOT_AUTHORITY_OR_ACCEPTANCE",
     "policy": {
       "ready": "Only verified bounded action; read-only review does not clear gate.",
@@ -20786,9 +20795,9 @@
         "mi": "MI-02/04",
         "group": "E02",
         "critical_path": "2 T1 / PostgreSQL",
-        "action": "Kalıcı consumer, revision/order/dedup",
-        "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "Mevcut read-only projection",
+        "action": "Kalıcı consumer, revision/order/dedup ve T04/T09/T11 gerçek yetkili işlem/geri okuma",
+        "repeat": "HAYIR — tamamlanan D0 alt kapsam; yalnız değişen etki ve açık gerçek kabul",
+        "last_action": "D0 Outbox exact scope/reference/lease/clock 17/17 PASS; both branches integrated. Actual consumer HOLD.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
@@ -25250,6 +25259,9 @@
         "Current manifests and all 13 diff rows matched live tree; full byte rehash not run",
         "24 ordinal scores preserved, dated current scoped evidence added",
         "Critical path open and DONE separated; derived CSV views synchronized"
+      ],
+      "outbox_exact_20261208": [
+        "E02-13 stable ID retained; 179 records unchanged; scoped proof only; no acceptance unlock"
       ]
     }
   },
@@ -27730,5 +27742,101 @@
     },
     "limits": "No product code/build/runtime/acceptance or fresh full byte hash. Existing exact scoped evidence reused; baseline rubric preserved.",
     "rollback": "Normal governance-only revert."
+  },
+  "h01_int_e02_13_outbox_exact_20261208": {
+    "date": "2026-12-08",
+    "classification": "SCOPED_D0_SOURCE_FIX_NOT_PRODUCT_ACCEPTANCE",
+    "task": "E02-13",
+    "previous_governance": "0e9715ac3c131c9f7c921769d7ff85116b0f09f4",
+    "canonical": "8f06e3980b1474f5ec10367a23c0584edab42e35",
+    "candidate": "2829314038e8dd9ac2ddcda670c1a86cec86c7bc",
+    "canonical_parent": "d37166e5339aa7f2b3b7ec9d86d8f831fea8ac32",
+    "candidate_parent": "9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a",
+    "canonical_tree": "676c2e9bb2d334d68305d0641dda03e5202554b7",
+    "candidate_tree": "43faa0712f730b6625f1b35d566fb3d05cb79c69",
+    "canonical_manifest_blob": "7fd55b37bb627fdfd60e1ae6d170d949c3fc4dca",
+    "candidate_manifest_blob": "84ca28fd8e01f66bc4381a47652aec9f51df00e3",
+    "catalog": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/8f06e3980b1474f5ec10367a23c0584edab42e35/catalog/revisions/H01_INT_E02_13_OUTBOX_EXACT_20261208.json",
+    "manifest": {
+      "before": [
+        593,
+        601
+      ],
+      "after": [
+        594,
+        602
+      ],
+      "matching_before": 588,
+      "matching_after": 589,
+      "differences": 13,
+      "missing": 8,
+      "different": 5,
+      "path_size": "594/594 + 602/602 PASS; two exact changed blob pins",
+      "full_byte_rehash": "NOT_RUN"
+    },
+    "tests": {
+      "baseline": "12/17 methods PASS; 11 failures across 5 methods",
+      "fixed": "17/17 PASS; 11 original + 6 new",
+      "environment": "Python 3.13.5 -I -S -B",
+      "inputs": "18/18 exact local byte/SHA256/Git blob on both parents",
+      "archive_sha256": "b78c956c114eba8d6cc8091b475fd402d882bc5eed42db6b7af891a58a781012",
+      "archive_crc": "23/23 PASS; local scoped archive"
+    },
+    "source_delta": 1,
+    "test_file_delta": 1,
+    "root_gate_delta": 0,
+    "task_status_delta": 0,
+    "acceptance_delta": 0,
+    "metrics_before": {
+      "source": "588/601",
+      "plan": "55/170",
+      "core": "12/16",
+      "ui": "21/40",
+      "cl06": "4/10",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7",
+      "integration": "HESAPLANAMADI",
+      "weighted": "HESAPLANAMADI"
+    },
+    "metrics_after": {
+      "source": "589/602",
+      "plan": "55/170",
+      "core": "12/16",
+      "ui": "21/40",
+      "cl06": "4/10",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7",
+      "integration": "HESAPLANAMADI",
+      "weighted": "HESAPLANAMADI"
+    },
+    "queue": {
+      "previous": {
+        "READY": 0,
+        "IN_PROGRESS": 0,
+        "PARTIAL": 0,
+        "BLOCKED": 104,
+        "HOLD": 13,
+        "DONE": 36,
+        "NOT_RUN": 0,
+        "PLANNED": 26
+      },
+      "current": {
+        "READY": 0,
+        "IN_PROGRESS": 0,
+        "PARTIAL": 0,
+        "BLOCKED": 104,
+        "HOLD": 13,
+        "DONE": 36,
+        "NOT_RUN": 0,
+        "PLANNED": 26
+      },
+      "total": 179,
+      "remaining": 143,
+      "stable_functions": 141
+    },
+    "scope": "D0 Outbox exact boundary fixed. Actual T04/T09/T11 durable consumer/order/dedup and authority HOLD. No new task or acceptance denominator.",
+    "rollback": "Normal scoped revert on both product branches and governance; no migration."
   }
 }

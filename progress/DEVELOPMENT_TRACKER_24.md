@@ -1,6 +1,6 @@
 # 24 Teknik Alan — TRACK-20261208-REPORTING
 
-8 Aralık 2026 · Kanonik `d37166e5339aa7f2b3b7ec9d86d8f831fea8ac32` · Aday `9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a`. 17.11.2026 TRACK-0227 ordinal puanları aynen korunmuştur; bunlar ilerleme yüzdesi değildir. Güncel kapsam ve kalan işler aşağıda; yeni ürün kabulü yok.
+8 Aralık 2026 · Kanonik `8f06e3980b1474f5ec10367a23c0584edab42e35` · Aday `2829314038e8dd9ac2ddcda670c1a86cec86c7bc`. 17.11.2026 TRACK-0227 ordinal puanları aynen korunmuştur; bunlar ilerleme yüzdesi değildir. Güncel kapsam ve kalan işler aşağıda; yeni ürün kabulü yok.
 
 | ID | Alan | Tasarım ordinal | Kaynak ordinal | Güncel kanıt kapsamı | Kalan |
 |---:|---|---:|---:|---|---|
@@ -15,7 +15,7 @@
 | 9 | AI Model Gateway | 50 | 25 | D0 model profile/cost exact value 18/18 integrated. | B2 signed adapter and approved live profile/routing. |
 | 10 | Skill & Tool Engine | 75 | 25 | Existing quarantined Skill candidate revalidated 47/47; no promotion. | PR2/3 owner, CL02 signed affected consumers and T08. |
 | 11 | Database | 75 | 25 | CL06 package acquisition/nonroot preflight DONE; historical B13/13 retained. | Actual OCI digest/installed inventory, approved bootstrap, C10/D3, protected COMMIT. |
-| 12 | Event Store & Messaging | 75 | 50 | D0 plan history exact scope 34/34 integrated. | Actual PG event/outbox and durable same-ID state. |
+| 12 | Event Store & Messaging | 75 | 50 | D0 plan history exact scope 34/34 integrated. D0 Outbox exact reference boundary 17/17 integrated. | Actual PG event/outbox and durable same-ID state. |
 | 13 | Memory & Knowledge | 75 | 25 | Existing Skill/Memory related candidate revalidation scoped; no live retrieval proof. | Approved tenant memory access and durable result, T07/T08. |
 | 14 | Security & IAM | 75 | 25 | D0 authority/readback boundaries 45/45 and 35/35; A10 candidate present. | Real issuer/custody and revocation, signed A10, T02. |
 | 15 | Independent Verifier | 75 | 25 | No new independent acceptance; IV 0/7. | Independent C05 and authorized IV/H01 receipt. |
