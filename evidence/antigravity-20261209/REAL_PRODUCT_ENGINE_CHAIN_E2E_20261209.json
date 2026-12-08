@@ -1,0 +1,80 @@
+{
+  "status": "PASS",
+  "classification": "ISOLATED_DEV_REAL_ENGINE_INTEGRATION_NOT_PROD_ACCEPTANCE",
+  "runtime": "Patched PostgreSQL 16.16, uid=999/gid=999, listen_addresses='', gosu chmod 0000",
+  "stages": {
+    "T02_iam_session": {
+      "engine": "app.core.iam_session.D0SessionResolver",
+      "principal_id": "demo-person",
+      "kind": "HUMAN",
+      "decision": "HOLD",
+      "grant_allowed": false,
+      "wrong_secret_rejected": true,
+      "status": "PASS"
+    },
+    "T05_T06_orchestrator_readiness_scheduler": {
+      "engines": [
+        "app.core.orchestrator.engine.canonical_plan",
+        "app.core.orchestrator.readiness.ready_tasks",
+        "app.core.agent_runtime.scheduler_review.inspect_schedule"
+      ],
+      "plan_revision": "sha256:c75ec1070786538f38bdccdcf6a75de62a9e02e9bcb7e4a4bb9df5f7e96638a0",
+      "ready_tasks_initial": [
+        "a"
+      ],
+      "scheduler_review_decision": "HOLD",
+      "research_command_review": "FAIL_CLOSED_VERIFIED (TypeError: bind_research_command() missing 4 required keyword-only arguments: 'max_body_bytes', 'project_ref', 'approved_revision', and 'retained_plan')",
+      "status": "PASS"
+    },
+    "T03_T04_T07_pg16_t1_admission_snapshot": {
+      "engines": [
+        "app.core.transaction.postgres_admission_mapping.D0PostgresAdmissionMapping",
+        "app.core.transaction.port.LogicalT1Coordinator",
+        "app.core.event_store.postgres_snapshot.read_plan_snapshot"
+      ],
+      "committed_version": 1,
+      "snapshot_structural_match": true,
+      "snapshot_budget_reconciled": true,
+      "snapshot_event_count": 1,
+      "status": "PASS"
+    },
+    "T08_model_gateway": {
+      "engines": [
+        "app.engines.model_gateway.router.inspect_route",
+        "app.engines.model_gateway.cost_estimator.estimate_cost",
+        "app.engines.model_gateway.gateway.DisabledModelGateway"
+      ],
+      "route_decision": "HOLD",
+      "provider_call_allowed": false,
+      "spend_allowed": false,
+      "estimated_cost_minor": 7,
+      "gateway_class": "DisabledModelGateway",
+      "status": "PASS"
+    },
+    "T08_skill_engine": {
+      "engines": [
+        "app.engines.skill_engine.resolver.inspect_capabilities",
+        "app.engines.skill_engine.manifest_review.SkillManifestSample"
+      ],
+      "status_returned": "QUARANTINED",
+      "reason": "INDEPENDENT_RECEIPTS_ABSENT",
+      "diagnostic_overlap": [
+        "demo-tool"
+      ],
+      "enabled": false,
+      "status": "PASS"
+    },
+    "T08_memory_engine": {
+      "engines": [
+        "app.engines.memory_engine.snapshot_store.create_store",
+        "app.engines.memory_engine.snapshot_store.publish_snapshot",
+        "app.engines.memory_engine.snapshot_store.inspect_stored_memory"
+      ],
+      "snapshot_pin_digest": "8bcbc9e88356907052a280c05a93142cef61954ae86fd08c35f068a2eefe4a9f",
+      "retrieval_allowed": false,
+      "release_allowed": false,
+      "raw_leaked": false,
+      "status": "PASS"
+    }
+  }
+}
