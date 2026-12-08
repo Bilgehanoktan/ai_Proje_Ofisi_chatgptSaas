@@ -181,3 +181,7 @@ Preserve 34/34 selected proof; no routine rerun. Actual budget ledger/reservatio
 
 ## T03/T04 — 2026-12-08 — controlled exact D0 WorkItem source transfer
 Two previously tested module postimages and six split regression methods transferred; 23/23 exact common parent source pins, 39 original command/readback + 6 targeted methods PASS. Both branches retain existing IAM variants, 13 A10/B2/C1 differences, immutable RESEARCH package and strict T1 HOLD. No schema/API/event/dependency, actual publication, grant, protected COMMIT or acceptance change. See `catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json`; scoped normal revert. Full current ZIP unavailable.
+
+
+## T03 — 2026-12-08 — exact A1 WorkItem readback source
+Existing readback_review validates plain identity/digest values and nested Project/WorkType/binding reference shapes on expected, observed and each role pin before equality; no physical schema, grant, publication, protected COMMIT, dispatch or independent acceptance. Five new methods reproduced 35 baseline subcheck failures; fixed 19 original + 5 new + 11 admission = 35/35 PASS. Current 24/24 closure exact on both parents. Immutable historical publication retained; current eight source pins cross-referenced in `catalog/revisions/H01_T03_A1_READBACK_20261208.json`. PR10/46/52 no reviews; A1 final mapping, T02 signed A10, CL06 physical and T04 strict commit HOLD. Scoped normal revert. Full current ZIP unavailable.

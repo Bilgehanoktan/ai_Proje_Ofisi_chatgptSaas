@@ -158,12 +158,38 @@ class WorkItemRoleReadback:
 def _valid_workitem_pin(pin: object) -> bool:
     return (type(pin) is WorkItemReadbackPin
             and inspect_workitem_request(pin.draft).structural_match
-            and all(token(v) for v in (pin.request_id, pin.transaction_ref,
+            and all(type(v) is str and token(v) for v in (pin.request_id, pin.transaction_ref,
                                        pin.publish_ref, pin.entitlement_ref, pin.issuer_ref,
                                        pin.session_ref, pin.authz_revision))
             and uint(pin.version) and pin.version == 1
-            and digest_ok(pin.request_digest) and digest_ok(pin.worktype_digest)
+            and type(pin.request_digest) is str and digest_ok(pin.request_digest)
+            and type(pin.worktype_digest) is str and digest_ok(pin.worktype_digest)
             and uint(pin.policy_epoch) and uint(pin.witness_epoch))
+
+
+def _authority_shape_reason(refs: object) -> str | None:
+    """Check every nested observation before dataclass equality or key joins."""
+    if refs is None:
+        return None
+    if (type(refs) is not WorkItemAuthorityPins
+            or type(refs.project) is not ProjectRevisionPin
+            or type(refs.worktype) is not WorkTypeVersionPin
+            or type(refs.binding) is not WorkTypeScopeBindingPin):
+        return 'WORKITEM_AUTHORITY_REFERENCE_HOLD'
+    p, v, b = refs.project, refs.worktype, refs.binding
+    if (type(p.scope) is not tuple or len(p.scope) != 3
+            or any(type(x) is not str for x in (*p.scope, p.project_ref, p.revision,
+                                                p.revision_digest, p.workowner_ref))):
+        return 'WORKITEM_PROJECT_REVISION_LINK_HOLD'
+    if any(type(x) is not str for x in (v.worktype_id, v.version, v.content_digest,
+                                         v.provenance_digest, v.publish_ref)):
+        return 'WORKITEM_CATALOG_VERSION_LINK_HOLD'
+    if (type(b.scope) is not tuple or len(b.scope) != 3
+            or any(type(x) is not str for x in (*b.scope, b.worktype_id, b.version,
+                b.content_digest, b.revision, b.binding_digest, b.publish_ref, b.entitlement_ref))
+            or (b.activation_ref is not None and type(b.activation_ref) is not str)):
+        return 'WORKITEM_SCOPE_BINDING_LINK_HOLD'
+    return None
 
 
 def inspect_workitem_readback(draft: WorkItemRequestDraft,
@@ -184,7 +210,11 @@ def inspect_workitem_readback(draft: WorkItemRequestDraft,
         return ReadbackReview('WORKITEM_DRAFT_HOLD')
     if not _valid_workitem_pin(expected) or not _valid_workitem_pin(observed):
         return ReadbackReview('WORKITEM_READBACK_REFERENCE_HOLD')
-    if expected.draft != draft or observed != expected:
+    shape = _authority_shape_reason(expected.authorities)
+    if shape is not None:
+        return ReadbackReview(shape)
+    if (_authority_shape_reason(observed.authorities) is not None
+            or expected.draft != draft or observed != expected):
         return ReadbackReview('WORKITEM_READBACK_PIN_MISMATCH_HOLD')
     # A publication-bound draft must carry the same content pin through every
     # readback entry point, even when all six caller observations agree.
@@ -196,17 +226,19 @@ def inspect_workitem_readback(draft: WorkItemRequestDraft,
     seen, record_ids, event_refs = set(), set(), {}
     for row in rows:
         if (type(row) is not WorkItemRoleReadback or type(row.role) is not str
-                or row.role not in BASE_ROLES or not token(row.record_id)
+                or row.role not in BASE_ROLES or type(row.record_id) is not str or not token(row.record_id)
                 or row.dispatchable is not False):
             return ReadbackReview('WORKITEM_ROLE_ENVELOPE_HOLD')
         if row.role in seen or row.record_id in record_ids:
             return ReadbackReview('WORKITEM_DUPLICATE_ROLE_HOLD')
-        if not _valid_workitem_pin(row.pin) or row.pin != expected:
+        if (not _valid_workitem_pin(row.pin)
+                or _authority_shape_reason(row.pin.authorities) is not None
+                or row.pin != expected):
             return ReadbackReview('WORKITEM_ROLE_PIN_MISMATCH_HOLD')
         if row.role == 'HEAD' and row.record_id != expected.request_id:
             return ReadbackReview('WORKITEM_HEAD_REFERENCE_HOLD')
         if row.role in ('EVENT', 'OUTBOX'):
-            if not token(row.event_ref):
+            if type(row.event_ref) is not str or not token(row.event_ref):
                 return ReadbackReview('WORKITEM_EVENT_REFERENCE_HOLD')
             event_refs[row.role] = row.event_ref
         elif row.event_ref is not None:
