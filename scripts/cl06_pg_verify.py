@@ -34,8 +34,10 @@ PG_PORT = 55434
 
 
 def run_in_chroot_as_postgres(cmd: str, check: bool = True):
+    # Use setpriv inside chroot so host /etc/passwd (uid 999 -> gid 986) never overrides container gid 999.
     full = [
-        "chroot", "--userspec=999:999", str(ROOTFS),
+        "chroot", str(ROOTFS),
+        "/usr/bin/setpriv", "--reuid=999", "--regid=999", "--clear-groups",
         "/usr/bin/env", "-i",
         f"PATH={PG_BIN}:/usr/bin:/bin",
         f"PGDATA={PGDATA_IN_ROOTFS}",

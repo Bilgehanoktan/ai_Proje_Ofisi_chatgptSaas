@@ -1,0 +1,99 @@
+{
+  "date": "2026-12-09",
+  "agent": "Antigravity",
+  "base_commit": "3f225970191b259ce7db8195ce5694d1e767321b",
+  "canonical_product_dev": "8f06e3980b1474f5ec10367a23c0584edab42e35",
+  "candidate_research": "2829314038e8dd9ac2ddcda670c1a86cec86c7bc",
+  "governance": "625abab644fb8113ed5dacfe2de3435ef80186b4",
+  "items": {
+    "1_pg_uid_gid_999_999": {
+      "status": "PASS",
+      "root_cause": "Host WSL /etc/passwd mapped uid 999 -> aipof-dbtest (gid 986); GNU chroot --userspec=999:999 resolved host passwd before chroot, and ps also listed an unrelated host postgres process (pid 505).",
+      "fix": "In-chroot /usr/bin/setpriv --reuid=999 --regid=999 --clear-groups + postmaster.pid master/child process verification.",
+      "evidence": "evidence/antigravity-20261209/CL06_REVERIFY_UID999_OCI_AUDIT_20261209.json",
+      "observed": "6/6 postgres processes exact ruid=999 euid=999 rgid=999 egid=999; /proc/11118/status Uid=999/999/999/999 Gid=999/999/999/999 Groups=''"
+    },
+    "2_oci_byte_verify_and_clean_reextract": {
+      "status": "PASS",
+      "manifest_digest": "sha256:a83b371c10ea6aafaf247344cac7f404c5cf3bb6d0a46b4e53ac34c2f8ab1f7a",
+      "config_digest": "sha256:fca7e0f88c1af50893d1428872a8999cade368da1b6645bdd9ff7dcd62aa350f",
+      "layers_verified": "14/14 compressed blob SHA-256 + sizes + 14/14 uncompressed tar diff_ids verified byte-for-byte",
+      "clean_reextract_inventory": "155/155 packages, exact SHA-256 81ebc11d2f4d793515f9e8be23cdb2a651aee5886093118572ade71602982015, dpkg --audit clean, apt-get check clean, postgresql-16=16.16-1.pgdg12+1",
+      "evidence": "evidence/antigravity-20261209/CL06_REVERIFY_UID999_OCI_AUDIT_20261209.json"
+    },
+    "3_cd_acceptance_mapping_and_exact_sql_diffs": {
+      "status": "PASS",
+      "adapted_sql_files": ["00_roles.sql", "01_schema.sql", "02_policies.sql", "seed_a.sql", "seed_b.sql"],
+      "exact_changes": "Only guard headers adapted from PG 17.12 loopback (170012 / 127.0.0.1) to PG 16.16 strict socket-only (160016 / inet_server_addr() IS NOT NULL); zero DDL/role/grant/policy/seed mutations.",
+      "evidence": "evidence/antigravity-20261209/CL06_REVERIFY_UID999_OCI_AUDIT_20261209.json"
+    },
+    "4_pg_security_license_gosu_runtime_closure": {
+      "status": "PASS_ISOLATED_DEV_SECURITY_GATE_HOLD",
+      "gosu_sha256": "b1892636c281590f34bc63c1118f058cd9de66c4ea463772e3909672d8b302ac",
+      "gosu_chmod_0000_boot": true,
+      "postgres_ldd_runtime_libs_mapped": 40,
+      "note": "All 40 linked shared libraries mapped to Debian package, version, and /usr/share/doc/<pkg>/copyright SHA-256. Independent Security/IV sign-off remains HOLD."
+    },
+    "5_backend_1_error_and_18_skips": {
+      "status": "PASS",
+      "error_resolved": {
+        "test": "test_lifecycle_proxy_0225.LifecycleProxyTests",
+        "root_cause": "On Windows, CreateProcess cannot execute 'tsc' without '.cmd' when FRONTEND/node_modules is absent.",
+        "resolution": "Setting AICOS_TSC to tsc.cmd ran all 7 tests: 7/7 PASS in 2.913s (0 errors)."
+      },
+      "skips_18_breakdown": {
+        "pg_opt_in_13": "13 tests in test_pg_transition_mapping_0194 (5), test_pg_lifecycle_mapping_0196 (5), test_pg_snapshot_0200 (3) — all 13/13 VERIFIED PASS on patched PG 16.16.",
+        "posix_and_symlink_4_verified_in_wsl": [
+          "test_authority_boundary_p10g.AuthorityBoundaryP10G.test_residual_root_path_replacement_while_fenced (WSL PASS)",
+          "test_authority_wrapper_p10h.AuthorityWrapperP10H.test_residual_authority_path_replaced_during_wrapper_commit (WSL PASS)",
+          "test_d0_snapshot_p04.SnapshotTests.test_symlink (WSL PASS)",
+          "test_memory_store_0196.SnapshotStoreTests.test_bad_path_and_pin (WSL PASS)"
+        ],
+        "posix_symlink_plus_fastapi_1": "test_office_workbench.OfficeWorkbenchTests.test_symlink (skipped on Windows due to symlink privilege; WSL host Python lacks fastapi wheel)"
+      }
+    },
+    "6_cl03_04_missing_71_tests": {
+      "status": "HOLD_NO_FABRICATION",
+      "checked_sources": [
+        "CL02-SIGNED-ENVIRONMENT-EVIDENCE-20261206.zip (CL03-CL04-original-test-roster.partial.json)",
+        "git blob 7a568b0b48f52601aa90f565e75783c3acef77d9 (Dec 3 Windows native build report)",
+        "261 local ZIP archive hits across C:\\AIOS\\*.zip",
+        "All 21 signed/cryptography test modules on 28293140 (285 test methods total)"
+      ],
+      "finding": "The historical 6-module / 71-method exact name list is absent from 7a568b0b and local archives; remains HOLD without fabrication. Meanwhile, all 21 signed/crypto test modules (285 methods, including the 6 verified A10+B2 modules = 88 methods) passed on CPython 3.13.17 + Cryptography 50.0.2 + OpenSSL 4.0.4."
+    },
+    "7_fastapi_cryptography_pin_reconciliation": {
+      "status": "PASS_ISOLATED_DEV_REVIEW_PENDING",
+      "fastapi_wheel": {
+        "file": "fastapi-0.163.2-py3-none-any.whl",
+        "bytes": 154717,
+        "sha256": "825a8fdd18d7bfcb1b86735e9805c59b7400d55c4060d3df5331b62ae452f004",
+        "replaces_product_pin": "0.163.0 (GHSA-f56c-v883-vx8r R9 successor)"
+      },
+      "cryptography_wheel": {
+        "file": "cryptography-50.0.2-cp313-abi3-win_amd64.whl",
+        "sha256": "4c2136373de10dfa707535fa694b107f12fa6f477bc37cc8df2fe15894ab5d97",
+        "openssl": "OpenSSL 4.0.4 1 Dec 2026",
+        "replaces_product_pin": "46.0.4"
+      },
+      "verification": "23/23 FastAPI integration/proxy/snapshot tests PASS on fastapi==0.163.2 + starlette==1.10.0 + cryptography==50.0.2 + cffi==2.1.0 (pip check notes only pycparser missing from 2-wheel venv)."
+    },
+    "8_cl05_sharp_libvips_and_frontend_verification": {
+      "sharp_0356_libvips_8188_status": "HOLD (native MXE cross-build and target artifact still gated on central technical review, remaining license obligations, and host build capacity per CL05-P0-20261206/P0-RESULT.json; not bypassed or fabricated).",
+      "frontend_diagnostics_8f06e398": "PASS (16 pass, 0 fail, 1 skipped real-backend; 2936ms; exit 0)",
+      "frontend_full_typecheck_8f06e398": "0 TS code errors; only missing *.module.css ambient declarations when next-env.d.ts is absent."
+    },
+    "9_t03_physical_workitem_mapping": {
+      "status": "D0_CONTRACTS_VERIFIED_FINAL_SCHEMA_HOLD",
+      "tests_verified": "test_research_command_review_mvp03 + test_canonical_research_0224 + test_pinned_research_t1_0225 = 38/38 PASS; test_workitem_readback_mvp03 + test_history_readback_0198 + test_identity_fence_readback_d5b = 54/54 PASS.",
+      "remaining_gate": "H01/MI-10 final A1 physical schema ratification and real HUMAN IAM/COMMIT authority remain HOLD; no unauthorized DDL added."
+    },
+    "10_ai_brain_workspace_gate": {
+      "status": "PASS",
+      "workspace": "C:\\AIOS\\AI_Company_OS",
+      "outbox_record": "C:\\AIOS\\AI_Company_OS\\.ai-brain-outbox\\20261209_010400_ag_cl06_cl02_closure.md",
+      "record_sha256": "6821d4598c2b76605370a861608b1cc5fe56fa86fc9e4831dd67371f9fe33f0b",
+      "guard_gate": "PASS (memory=UPDATED, readback=PASS, transfer=NOT_VERIFIED)"
+    }
+  }
+}
