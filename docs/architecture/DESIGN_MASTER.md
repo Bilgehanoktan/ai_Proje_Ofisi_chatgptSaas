@@ -335,3 +335,7 @@ See docs/UI-P10J/P10J09_REAL_UI_REVIEW.md, tests/evidence/TEST_EVIDENCE_UI_P10J0
 
 ## INT-E07 — independent historical projection abort ownership (2026-12-08)
 [Scoped implementation and maintenance](../../catalog/revisions/H01_INT_E07_PROJECTION_ABORT_20261208.json). Existing D0 client session only; no normative architecture or authority change.
+
+
+## INT-E03 — D0 readiness state map (2026-12-08)
+[Scoped implementation and maintenance](../../catalog/revisions/H01_INT_E03_05_READINESS_STATE_20261208.json). Existing diagnostic scheduler only; no normative or authority change.
