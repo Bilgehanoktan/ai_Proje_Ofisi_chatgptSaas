@@ -324,3 +324,7 @@ See docs/UI-P10J/P10J09_REAL_UI_REVIEW.md, tests/evidence/TEST_EVIDENCE_UI_P10J0
 
 ## INT-E04 — D0 model exact-value boundary (2026-12-08)
 [Scoped catalog and maintenance](../../catalog/revisions/H01_INT_E04_MODEL_COST_EXACT_VALUE_20261208.json). Existing model/cost validation only, no new authority or normative change.
+
+
+## INT-E09 — D0 budget exact-value boundary (2026-12-08)
+[Scoped implementation and maintenance](../../catalog/revisions/H01_INT_E09_BUDGET_EXACT_VALUE_20261208_R2.json). Existing reservation diagnostics only, no normative architecture or authority change.

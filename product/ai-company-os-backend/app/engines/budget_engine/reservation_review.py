@@ -1,5 +1,5 @@
 """R11: integer minor-unit reservation arithmetic, no ledger or spend."""
-from dataclasses import dataclass
+from dataclasses import dataclass, fields
 from app.core.agent_runtime.lifecycle import Scope, valid_scope, token, uint
 from app.core.transaction.review import digest_ok
 
@@ -43,19 +43,27 @@ class BudgetReview:
     collection_minor: None = None
 
 
+def _exact_scope(scope: object) -> bool:
+    return (type(scope) is Scope
+            and all(type(getattr(scope, f.name)) is str for f in fields(Scope))
+            and valid_scope(scope))
+
+
 def valid_budget(b: object) -> bool:
-    return (isinstance(b, BudgetSnapshot) and valid_scope(b.scope) and token(b.budget_id)
-            and isinstance(b.currency, str) and len(b.currency) == 3 and b.currency.isascii()
+    return (type(b) is BudgetSnapshot and _exact_scope(b.scope)
+            and type(b.budget_id) is str and token(b.budget_id)
+            and type(b.currency) is str and len(b.currency) == 3 and b.currency.isascii()
             and b.currency.isalpha() and b.currency.isupper()
             and all(uint(x) for x in (b.revision, b.limit_minor, b.outstanding_minor,
                                      b.recognized_cost_minor, b.policy_epoch, b.witness_epoch))
-            and type(b.unknown_cost) is bool and digest_ok(b.source_digest))
+            and type(b.unknown_cost) is bool and type(b.source_digest) is str
+            and digest_ok(b.source_digest))
 
 
 def inspect_reservation(q: ReservationRequest, snapshot: BudgetSnapshot | None,
                         reference: BudgetSnapshot | None) -> BudgetReview:
-    if (not isinstance(q, ReservationRequest) or not valid_scope(q.scope)
-            or not all(token(x) for x in (q.budget_id, q.idempotency_key, q.currency))
+    if (type(q) is not ReservationRequest or not _exact_scope(q.scope)
+            or not all(type(x) is str and token(x) for x in (q.budget_id, q.idempotency_key, q.currency))
             or not all(uint(x) for x in (q.expected_revision, q.amount_minor, q.policy_epoch, q.witness_epoch))
             or q.amount_minor == 0):
         return BudgetReview('BUDGET_REQUEST_INVALID')

@@ -507,8 +507,8 @@
       "sha256": "8fe2b04756e71c23a436bcd26e82ddf6259959509153127d903c4b8ab9d22b01"
     },
     "ai-company-os-backend/app/engines/budget_engine/reservation_review.py": {
-      "bytes": 2965,
-      "sha256": "92a7ea399f2b18b463397911631206e7c09ac775e94f809fe736aa3e5494e1a1"
+      "bytes": 3260,
+      "sha256": "76e6ac26a04dc22098147d665db63b422c1516987d8c06f9950fed15ac306808"
     },
     "ai-company-os-backend/app/engines/knowledge_engine/__init__.py": {
       "bytes": 52,
@@ -837,6 +837,10 @@
     "ai-company-os-backend/tests/test_authority_wrapper_p10h.py": {
       "bytes": 7897,
       "sha256": "8d09543e811f8ab8c79cffa712f2bfc0995dfafaf017d0d67ccc421276ff2d01"
+    },
+    "ai-company-os-backend/tests/test_budget_exact_value_boundary.py": {
+      "bytes": 3317,
+      "sha256": "33516e00d6c84cab6cdf37b7d8e7eaa0a8e2434cdf21ae1747fe8b91712a90a2"
     },
     "ai-company-os-backend/tests/test_canonical_research_0224.py": {
       "bytes": 12222,
@@ -1497,6 +1501,10 @@
     "ai-company-os-frontend/features/ceo-dashboard/SectionSwitcher.tsx": {
       "bytes": 808,
       "sha256": "e94c376fe6f9cc116cbb84ae64399cd928c1ecbfc5d1acd201a00a11a716d5bb"
+    },
+    "ai-company-os-frontend/features/ceo-dashboard/researchRequestDraft.ts": {
+      "bytes": 945,
+      "sha256": "7bc52614bb38fe7600378879dfd1ff57366363dbc1600a06b1bb3d9b72fd562f"
     },
     "ai-company-os-frontend/features/ceo-dashboard/sectionModel.ts": {
       "bytes": 1133,
@@ -2194,6 +2202,10 @@
       "bytes": 1909,
       "sha256": "2945e4a2b50e552cbb52c286a5f81a07dd12e8306c13edf5051e2c3f8aa22102"
     },
+    "ai-company-os-frontend/tests/research-request-draft.test.cjs": {
+      "bytes": 2021,
+      "sha256": "a5474af03f193f9c8da10df0763491618011e4dcd12e29195c0a70499503b084"
+    },
     "ai-company-os-frontend/tests/role-visuals.test.cjs": {
       "bytes": 2221,
       "sha256": "5119f888dca414f47a399f0e2b575c13734266b71cae109f5fa02aa89322e37f"
@@ -2349,14 +2361,6 @@
     "ai-company-os-frontend/tsconfig.json": {
       "bytes": 608,
       "sha256": "299053a646112831337334bf467678a4ce01ee365e06d68b6654af111d975e1e"
-    },
-    "ai-company-os-frontend/features/ceo-dashboard/researchRequestDraft.ts": {
-      "bytes": 945,
-      "sha256": "7bc52614bb38fe7600378879dfd1ff57366363dbc1600a06b1bb3d9b72fd562f"
-    },
-    "ai-company-os-frontend/tests/research-request-draft.test.cjs": {
-      "bytes": 2021,
-      "sha256": "a5474af03f193f9c8da10df0763491618011e4dcd12e29195c0a70499503b084"
     }
   },
   "parent_source_manifest_blob": "ca790b2764136692eb4ac1c7e09264fb22d41ea4",
@@ -2728,6 +2732,31 @@
     ],
     "source_tests": "18/18 PASS (15 regression + 3 new)",
     "catalog": "catalog/revisions/H01_INT_E04_MODEL_COST_EXACT_VALUE_20261208.json",
+    "full_runtime": "NOT_RUN"
+  },
+  "h01_int_e09_budget_exact_value_20261208_r2": {
+    "parent_git_commit": "92dd463c54cc6a900cf54f115c3d49bb9ec600e8",
+    "previous_manifest_blob": "6485bf8ef2554c7ce4affaae9c4d9ad1f3d749fe",
+    "candidate_commit": "32ff8de83324ec56d1324f3d6155903ee0e5777c",
+    "classification": "CONTROLLED_D0_SOURCE_TRANSFER_NOT_RUNTIME_OR_ACCEPTANCE",
+    "changes": [
+      {
+        "path": "ai-company-os-backend/app/engines/budget_engine/reservation_review.py",
+        "previous_blob": "b1d7ee6a08604b7726e1b0ec98d00723e7d75961",
+        "blob": "3622486a5f7e40b644f83715d42efa26e5c922fe",
+        "bytes": 3260,
+        "sha256": "76e6ac26a04dc22098147d665db63b422c1516987d8c06f9950fed15ac306808"
+      },
+      {
+        "path": "ai-company-os-backend/tests/test_budget_exact_value_boundary.py",
+        "previous_blob": null,
+        "blob": "20bee2c0bec2ada31d9964e3fe551df3ad545f2d",
+        "bytes": 3317,
+        "sha256": "33516e00d6c84cab6cdf37b7d8e7eaa0a8e2434cdf21ae1747fe8b91712a90a2"
+      }
+    ],
+    "source_tests": "34/34 current exact D0 (17 original + 6 existing targeted + 11 admission)",
+    "catalog": "catalog/revisions/H01_INT_E09_BUDGET_EXACT_VALUE_20261208_R2.json",
     "full_runtime": "NOT_RUN"
   }
 }
