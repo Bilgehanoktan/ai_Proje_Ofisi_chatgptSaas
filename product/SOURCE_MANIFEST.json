@@ -343,8 +343,8 @@
       "sha256": "b945e08de12a3141c6a1185afffb389c457f67196b0710e856b0170dbb77c482"
     },
     "ai-company-os-backend/app/core/orchestrator/research_command_review.py": {
-      "bytes": 9659,
-      "sha256": "5787a1dfae15647168a78cce8be629ab5b72aa15c821387c6e1b5a2a2dee6783"
+      "bytes": 10319,
+      "sha256": "e6c4851a19422242e232336a7cf7d187ca5517c543d3812b7090949d557d6c35"
     },
     "ai-company-os-backend/app/core/outbox_review.py": {
       "bytes": 421,
@@ -483,8 +483,8 @@
       "sha256": "31ddea345abd1fc11c62476a281ea8528b4026766a4945ea1811d595b733b39f"
     },
     "ai-company-os-backend/app/core/transaction/review.py": {
-      "bytes": 8002,
-      "sha256": "36f1033abeb8dcfa81849f34a7f597309c90d078bddd1bb97e8b7884ba4f34bb"
+      "bytes": 8563,
+      "sha256": "5e0c8ef00907a7d96996d8e3267ea3e0ef68f652bdfdf935c482b22102ec2b67"
     },
     "ai-company-os-backend/app/core/transaction/signed_consume_reference.py": {
       "bytes": 4409,
@@ -2393,6 +2393,10 @@
     "ai-company-os-frontend/tsconfig.json": {
       "bytes": 608,
       "sha256": "299053a646112831337334bf467678a4ce01ee365e06d68b6654af111d975e1e"
+    },
+    "ai-company-os-backend/tests/test_t034_exact_boundary_20261208.py": {
+      "bytes": 4727,
+      "sha256": "e50ca87532eab18f1d280576f5033c0f107ffda1f21e840060b8a3b30743a55a"
     }
   },
   "parent_source_manifest_blob": "ca790b2764136692eb4ac1c7e09264fb22d41ea4",
@@ -3132,5 +3136,19 @@
     "source_tests": "34/34 current exact D0 (17 original + 6 existing targeted + 11 admission)",
     "catalog": "catalog/revisions/H01_INT_E09_BUDGET_EXACT_VALUE_20261208_R2.json",
     "full_runtime": "NOT_RUN"
+  },
+  "h01_t034_exact_boundary_transfer_20261208": {
+    "parent": "32ff8de83324ec56d1324f3d6155903ee0e5777c",
+    "other_parent": "ac013a82276c8240c0a7475dcd48b9ce05e452e2",
+    "catalog": "catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json",
+    "catalog_blob": "2694caa862c8a16c88cce9e8cbfe9fb6ac3c2c34",
+    "previous_governance": "a17dae538dddd802877a607765b983d608433c91",
+    "source_changes": [
+      "ai-company-os-backend/app/core/transaction/review.py",
+      "ai-company-os-backend/app/core/orchestrator/research_command_review.py",
+      "ai-company-os-backend/tests/test_t034_exact_boundary_20261208.py"
+    ],
+    "tests": "45/45 selected D0 PASS",
+    "scope": "T03/T04 isolated D0; IAM/A10 and physical/acceptance gates HOLD"
   }
 }

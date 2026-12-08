@@ -1,0 +1,124 @@
+{
+  "classification": "CONTROLLED_D0_SOURCE_TRANSFER_NOT_RUNTIME_OR_ACCEPTANCE",
+  "date": "2026-12-08",
+  "scope": [
+    "T03",
+    "T04"
+  ],
+  "related_function_ids": [
+    "E01-07",
+    "E01-08",
+    "E01-09",
+    "E01-10",
+    "E01-11"
+  ],
+  "parents": {
+    "canonical": "ac013a82276c8240c0a7475dcd48b9ce05e452e2",
+    "candidate": "32ff8de83324ec56d1324f3d6155903ee0e5777c",
+    "governance": "a17dae538dddd802877a607765b983d608433c91"
+  },
+  "previous_candidate": "candidates/H01-T0234-EXACT-BOUNDARY-20261208/EVIDENCE.json",
+  "authority": "WORKING_STANDARD §0.5 H01 central technical writer and CEO-0174/0179=B; no actual grant or independent approval",
+  "owner_review": {
+    "open_prs": 45,
+    "matching_prs": [
+      2,
+      3,
+      56
+    ],
+    "historical_prs_2_3": "79b2b442f51bb5ea7706a33a5f9f1e7aed258cd4 predates WorkItem; not promoted",
+    "pr56_head": "32ff8de83324ec56d1324f3d6155903ee0e5777c",
+    "iam_prs": [
+      19,
+      31,
+      56
+    ],
+    "iam": "A10 divergent; retain both original variants unchanged",
+    "disposition": "Exact isolated D0 T03 scope transfer, no active divergent writer for the two WorkItem paths observed in open PRs; no claim about uncommitted work."
+  },
+  "architecture": {
+    "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+    "scope": "Existing fixed RESEARCH draft/publication review and WorkItem logical readback only; no physical A1 mapping or normative change."
+  },
+  "changes": [
+    {
+      "path": "ai-company-os-backend/app/core/transaction/review.py",
+      "old": "92ff17b24cac54357a54e808d14884d532f5e9ec",
+      "blob": "0c544319b12d3780d8a59e3df60cddbf620be882",
+      "bytes": 8563,
+      "sha256": "5e0c8ef00907a7d96996d8e3267ea3e0ef68f652bdfdf935c482b22102ec2b67"
+    },
+    {
+      "path": "ai-company-os-backend/app/core/orchestrator/research_command_review.py",
+      "old": "99ab2fe6fb0e23edca5627cebd4b5e6702fb57fc",
+      "blob": "ebdf3311914f208ae59c3355ee197e14ab1d020f",
+      "bytes": 10319,
+      "sha256": "e6c4851a19422242e232336a7cf7d187ca5517c543d3812b7090949d557d6c35"
+    },
+    {
+      "path": "ai-company-os-backend/tests/test_t034_exact_boundary_20261208.py",
+      "old": null,
+      "blob": "489aaf7023f6defe3aa66900215a7845356d67b9",
+      "bytes": 4727,
+      "sha256": "e50ca87532eab18f1d280576f5033c0f107ffda1f21e840060b8a3b30743a55a"
+    }
+  ],
+  "tests": {
+    "environment": "Python 3.13.5 Linux stdlib only; isolated reconstructed closure verified against both parent trees",
+    "original": 39,
+    "target": 6,
+    "unique_selected": 45,
+    "failures": 0,
+    "skipped": 0,
+    "commands": [
+      "PYTHONDONTWRITEBYTECODE=1 python -B -m unittest discover -s tests -p 'test_*mvp03.py' -v",
+      "PYTHONDONTWRITEBYTECODE=1 python -B -m unittest discover -s tests -p 'test_t034_exact_boundary_20261208.py' -v"
+    ],
+    "parent_closure": 23,
+    "previous_iam": "14/14 earlier, not rerun or transferred",
+    "logs": [
+      {
+        "path": "tests/evidence/h01-t034-transfer-20261208/original_current.log",
+        "blob": "d494e6163708c04de7ea3ec4cb38af258e052908",
+        "sha256": "1d63ac913262657961d8af56e7a0a0610323347ba0ff98330e78673c86f92f89"
+      },
+      {
+        "path": "tests/evidence/h01-t034-transfer-20261208/target_current.log",
+        "blob": "15babbe6721869290b7617ba83bb5b96126b75cb",
+        "sha256": "08a2e2728be2b18cc411b061e0714027d59f124c1b6ac28f38805f6a90b5eb17"
+      }
+    ]
+  },
+  "maintenance": {
+    "symptom": "Incorrect synthetic match for non-plain project/scope/plan/version/digest references",
+    "root_cause": "Subclass equality before exact type checks",
+    "symbols": [
+      "valid_d0_research_project_ref",
+      "inspect_workitem_request",
+      "bind_research_command",
+      "ResearchPlanBinding.to_workitem_draft",
+      "bind_research_publication_draft"
+    ],
+    "repair": "Existing boundaries reject non-plain references before equality; original fixture and all authority flags preserved",
+    "verification": "39 original command/readback + 6 split target tests; no connection in protected T1",
+    "rollback": "Normal scoped revert of these two replacements, new regression file and associated manifest/catalog/handover; no persisted data touched"
+  },
+  "limits": "T03 physical A1/actual publication, T02 issuer/A10/ORG and T04 actual protected PG remain HOLD; no new schema, API, event, dependency, real data, grant, CI, main or PROD. No full build/browser or independent acceptance. Full current source ZIP unavailable.",
+  "metrics": {
+    "manifest_before": [
+      589,
+      597
+    ],
+    "manifest_after": [
+      590,
+      598
+    ],
+    "equal_payloads_before": 584,
+    "equal_payloads_after": 585,
+    "divergences": 13,
+    "plan": "55/170",
+    "mvp": "0/11",
+    "task_status_delta": 0,
+    "acceptance_delta": 0
+  }
+}
