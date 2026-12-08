@@ -6479,8 +6479,8 @@
         {
           "CL": "CL02",
           "Alt iş": "Signed ortam lock",
-          "Korunan kanıt / tamamlanan": "3 wheel, 160 RECORD; OpenSSL 4.0.4 aday",
-          "Eksik alt madde": "Tam test bağımlılık closure, immutable approved lock",
+          "Korunan kanıt / tamamlanan": "3 wheel, 160 RECORD; OpenSSL 4.0.4; C50/R9 + CL02 25 exact selection rows, 22 unchanged / 3 substituted, 26 metadata constraints PASS",
+          "Eksik alt madde": "25 selected rows bound to existing C50/R9 and physical CL02 wheels (22 retained, 3 substitutions); 26 selected metadata constraints PASS. Complete wheel byte/metadata/security/license and actual runtime provenance HOLD; two direct source-pin conflicts; 71 original methods missing; signed 0/159 NOT_RUN.",
           "Durum": "HOLD",
           "Etkilenen iş": "CL03/04",
           "MI / rol": "MI-01/10",
@@ -11010,12 +11010,12 @@
           "Kritik yol": "0 Zorunlu teknik engeller",
           "Ön koşul ID": "CL01",
           "Etkilenen ID'ler": "—",
-          "Sıradaki somut işlem": "Tam CPython NuGet ve loaded DLL/stdlib provenance + exact test lock; iki OpenSSL zinciri için residual advisory/notice ve Sandbox disposition. Signed roster/owner ayrı. Mevcut wheel'i tekrar derleme.",
+          "Sıradaki somut işlem": "Reuse 25-row selected lock. Obtain exact remaining 22 artifact bytes/METADATA and required advisory/license disposition; resolve current two direct pin conflicts and actual runtime provenance; no rebuild of 3 verified wheels.",
           "Paralel çalışma grubu": "CL02-EXEC",
           "Sorumlu": "ChatGPT teknik sahip / Codex fiziksel / Security bağımsız",
           "Çalışma ortamı": "Onaylı izole DEV / Windows / PostgreSQL (ilgili kapsam)",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız eksik zorunlu kanıt",
-          "Son işlem": "CPython 3.13.17 AMD64; 7 signature rows Valid; python.exe SHA256 matches lock candidate; raw runtime OpenSSL 3.5.9, SQLite 3.50.4, Expat 2.8.5, zlib 1.3.1. Prior 160/160 RECORD, 48/48 CRC, 47/47 outer, 20/20 native manifest, 4143 OpenSSL TAP retained.",
+          "Son işlem": "Existing C50/R9 + CL02 physical wheel pin reconciliation completed, selected dependency constraints 26/26; install/signed tests not authorized.",
           "Açık ön koşul": "CL01",
           "Kapsam sınırı": "Kapanış işlemi; mevcut güvenlik ve owner kapıları | Yetki/onay HOLD | Diğer ön koşullar: Original NuGet bytes/hash NOT_RUN; full loaded DLL/stdlib + exact test dependency lock; native linked OpenSSL/libffi/Rust advisory/license; Sandbox trace or justified disposition; 71 original test IDs / authorized successor selection; signed tests 0/159. No rebuild of verified wheels.",
           "MI": "Mevcut CL sahibi",
@@ -18848,7 +18848,9 @@
         "status": "HOLD",
         "scope": "Existing canonical gate; no new acceptance criterion.",
         "review_ref": "progress/GOAL_INTEGRATION.json#five_reviews_20261207.CL02",
-        "residual": "Original NuGet bytes/hash NOT_RUN; full loaded DLL/stdlib + exact test dependency lock; native linked OpenSSL/libffi/Rust advisory/license; Sandbox trace or justified disposition; 71 original test IDs / authorized successor selection; signed tests 0/159. No rebuild of verified wheels."
+        "residual": "25 selected rows bound to existing C50/R9 and physical CL02 wheels (22 retained, 3 substitutions); 26 selected metadata constraints PASS. Complete wheel byte/metadata/security/license and actual runtime provenance HOLD; two direct source-pin conflicts; 71 original methods missing; signed 0/159 NOT_RUN.",
+        "latest_preflight_ref": "progress/GOAL_INTEGRATION.json#h01_cl02_existing_c50_runtime_binding_20261208",
+        "latest_preflight": "25 selected rows bound to existing C50/R9 and physical CL02 wheels (22 retained, 3 substitutions); 26 selected metadata constraints PASS. Complete wheel byte/metadata/security/license and actual runtime provenance HOLD; two direct source-pin conflicts; 71 original methods missing; signed 0/159 NOT_RUN."
       },
       {
         "id": "CL03",
@@ -23222,7 +23224,7 @@
         "prerequisites": [
           "CL01"
         ],
-        "dependency_note": "Original NuGet bytes/hash NOT_RUN; full loaded DLL/stdlib + exact test dependency lock; native linked OpenSSL/libffi/Rust advisory/license; Sandbox trace or justified disposition; 71 original test IDs / authorized successor selection; signed tests 0/159. No rebuild of verified wheels.",
+        "dependency_note": "25 selected rows bound to existing C50/R9 and physical CL02 wheels (22 retained, 3 substitutions); 26 selected metadata constraints PASS. Complete wheel byte/metadata/security/license and actual runtime provenance HOLD; two direct source-pin conflicts; 71 original methods missing; signed 0/159 NOT_RUN.",
         "dependency_review": "PARTIAL_GATE_MAPPING_OTHER_CONDITIONS_REMAIN",
         "authority_hold": true,
         "execution_environment": "Onaylı izole DEV / Windows / PostgreSQL (ilgili kapsam)",
@@ -23230,9 +23232,9 @@
         "mi": "Mevcut CL sahibi",
         "group": "CL02-EXEC",
         "critical_path": "0 Zorunlu teknik engeller",
-        "action": "Tam CPython NuGet ve loaded DLL/stdlib provenance + exact test lock; iki OpenSSL zinciri için residual advisory/notice ve Sandbox disposition. Signed roster/owner ayrı. Mevcut wheel'i tekrar derleme.",
+        "action": "Reuse 25-row selected lock. Obtain exact remaining 22 artifact bytes/METADATA and required advisory/license disposition; resolve current two direct pin conflicts and actual runtime provenance; no rebuild of 3 verified wheels.",
         "repeat": "KOŞULLU — yalnız eksik zorunlu kanıt",
-        "last_action": "CPython 3.13.17 AMD64; 7 signature rows Valid; python.exe SHA256 matches lock candidate; raw runtime OpenSSL 3.5.9, SQLite 3.50.4, Expat 2.8.5, zlib 1.3.1. Prior 160/160 RECORD, 48/48 CRC, 47/47 outer, 20/20 native manifest, 4143 OpenSSL TAP retained.",
+        "last_action": "Existing C50/R9 + CL02 physical wheel pin reconciliation completed, selected dependency constraints 26/26; install/signed tests not authorized.",
         "scope": "Kapanış işlemi; mevcut güvenlik ve owner kapıları",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/37325e90cf509b9583cd270b63836ab596037c62/progress/GOAL_INTEGRATION.json",
@@ -25454,5 +25456,52 @@
     },
     "remaining": "PR2/3 owner review, CL02 signed recovered consumers; no source transfer, no grants, no independent acceptance.",
     "status_delta": 0
+  },
+  "h01_cl02_existing_c50_runtime_binding_20261208": {
+    "date": "2026-12-08",
+    "classification": "EXISTING_REVIEW_LOCK_RECONCILIATION_NOT_INSTALLABLE_OR_APPROVED",
+    "canonical": "0cee1f67d56db44848dcf80e2f8a84ee4e2aa706",
+    "candidate": "5f2f5827b1d1777cf74e0c6b9895be404d8cab1d",
+    "governance_parent": "1e6da0debdfa0c5c59d127a737c7818eabf8532a",
+    "existing_c50": {
+      "commit": "9818660fc71648841288f7bc59fc179eac3ee29c",
+      "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/C50_R9_FASTAPI_PIN_RECONCILIATION_20261125/python.lock.C50.F1632.REVIEW_ONLY.txt",
+      "blob": "fb50ae2d06594150887e849d61de027c61ae1492"
+    },
+    "runtime_review_previous_blob": "ed0705563604403dd35335b89fe76ad4454e149e",
+    "rows": 25,
+    "unchanged_review_rows": 22,
+    "physical_wheel_substitutions": 3,
+    "checked_metadata_constraints": 26,
+    "passed_metadata_constraints": 26,
+    "source_requirement_conflicts": [
+      {
+        "name": "fastapi",
+        "product": "0.163.0",
+        "review": "0.163.2",
+        "source_blob": "297b0a1ff6a125166f9f7eca94390062644bee7c",
+        "reason": "Existing R9 security successor; GHSA-f56c-v883-vx8r; product pin change remains subject to required technical review."
+      },
+      {
+        "name": "cryptography",
+        "product": "46.0.4",
+        "review": "50.0.2",
+        "source_blob": "b704e3dfd92b43d966dd4c023dab1ab576f57141",
+        "reason": "Existing local patched wheel; historical signed requirements unchanged."
+      }
+    ],
+    "remaining": [
+      "22 retained review rows need exact target artifact filenames/bytes, current metadata, applicable security and notice disposition; no claim of complete transitive closure.",
+      "Original NuGet byte pin and actual loaded DLL/stdlib closure; CL01 residual technical provenance; independent required gates remain.",
+      "Resolve existing FastAPI and cryptography source-pin conflict using the existing R9 and signed runtime successor reviews, not by rewriting historical requirements.",
+      "Recover original 71 signed test identities or approved successor; 0/159 NOT_RUN."
+    ],
+    "product_source_delta": 0,
+    "root_gate_delta": 0,
+    "acceptance_delta": 0,
+    "new_product_tests": 0,
+    "rollback": "Scoped normal revert; preserve prior C50/R9 review and 2026-12-06 exact artifact evidence.",
+    "review_path": "docs/master-integration/CL02_SIGNED_RUNTIME_REVIEW_CANDIDATE_20261206.json",
+    "task": "CL02:SIGNED-LOCK"
   }
 }

@@ -52,3 +52,7 @@ Canonical `ac013a82276c8240c0a7475dcd48b9ce05e452e2`, candidate `32ff8de83324ec5
 - 7 Aralık karantina adayı güncel D0 bağımlılıklarıyla 47/47 PASS; yeni aday üretilmedi, kanonik aktarım HOLD (CL02 signed consumer ve owner).
 - CL03/04: 20 nested arşiv, 631 metin, 1 boyut atlaması, 0 eşleşme; 71 özgün test hâlâ eksik. CL06 fiziksel kanıt değişmedi.
 - 161 görev: 18 DONE, 0 READY, 104 BLOCKED, 13 HOLD, 26 PLANNED. Kabul ve kaynak delta 0. Ana JSON kayıt: h01_e05_existing_candidate_revalidation_20261208.
+
+
+## 08.12.2026 — CL02 mevcut kilit birleştirmesi
+Mevcut C50/R9 25 satırdan 22 değişmedi; 3 CL02 fiziksel wheel hash/sürüm satırı bağlandı. Seçili 26 metadata bağımlılık koşulu karşılanıyor. Bu seçim kurulabilir/onaylı lock değildir; kalan 22 gerçek artefakt, full graph ve iki direct source pin farkı HOLD. Signed 0/159 NOT_RUN. 161 adım ve kabul deltası 0. Ana kayıt: `GOAL_INTEGRATION.json#h01_cl02_existing_c50_runtime_binding_20261208`.

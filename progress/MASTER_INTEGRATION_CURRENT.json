@@ -32058,5 +32058,52 @@
     },
     "remaining": "PR2/3 owner review, CL02 signed recovered consumers; no source transfer, no grants, no independent acceptance.",
     "status_delta": 0
+  },
+  "h01_cl02_existing_c50_runtime_binding_20261208": {
+    "date": "2026-12-08",
+    "classification": "EXISTING_REVIEW_LOCK_RECONCILIATION_NOT_INSTALLABLE_OR_APPROVED",
+    "canonical": "0cee1f67d56db44848dcf80e2f8a84ee4e2aa706",
+    "candidate": "5f2f5827b1d1777cf74e0c6b9895be404d8cab1d",
+    "governance_parent": "1e6da0debdfa0c5c59d127a737c7818eabf8532a",
+    "existing_c50": {
+      "commit": "9818660fc71648841288f7bc59fc179eac3ee29c",
+      "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/C50_R9_FASTAPI_PIN_RECONCILIATION_20261125/python.lock.C50.F1632.REVIEW_ONLY.txt",
+      "blob": "fb50ae2d06594150887e849d61de027c61ae1492"
+    },
+    "runtime_review_previous_blob": "ed0705563604403dd35335b89fe76ad4454e149e",
+    "rows": 25,
+    "unchanged_review_rows": 22,
+    "physical_wheel_substitutions": 3,
+    "checked_metadata_constraints": 26,
+    "passed_metadata_constraints": 26,
+    "source_requirement_conflicts": [
+      {
+        "name": "fastapi",
+        "product": "0.163.0",
+        "review": "0.163.2",
+        "source_blob": "297b0a1ff6a125166f9f7eca94390062644bee7c",
+        "reason": "Existing R9 security successor; GHSA-f56c-v883-vx8r; product pin change remains subject to required technical review."
+      },
+      {
+        "name": "cryptography",
+        "product": "46.0.4",
+        "review": "50.0.2",
+        "source_blob": "b704e3dfd92b43d966dd4c023dab1ab576f57141",
+        "reason": "Existing local patched wheel; historical signed requirements unchanged."
+      }
+    ],
+    "remaining": [
+      "22 retained review rows need exact target artifact filenames/bytes, current metadata, applicable security and notice disposition; no claim of complete transitive closure.",
+      "Original NuGet byte pin and actual loaded DLL/stdlib closure; CL01 residual technical provenance; independent required gates remain.",
+      "Resolve existing FastAPI and cryptography source-pin conflict using the existing R9 and signed runtime successor reviews, not by rewriting historical requirements.",
+      "Recover original 71 signed test identities or approved successor; 0/159 NOT_RUN."
+    ],
+    "product_source_delta": 0,
+    "root_gate_delta": 0,
+    "acceptance_delta": 0,
+    "new_product_tests": 0,
+    "rollback": "Scoped normal revert; preserve prior C50/R9 review and 2026-12-06 exact artifact evidence.",
+    "goal_record": "progress/GOAL_INTEGRATION.json#h01_cl02_existing_c50_runtime_binding_20261208",
+    "review_path": "docs/master-integration/CL02_SIGNED_RUNTIME_REVIEW_CANDIDATE_20261206.json"
   }
 }
