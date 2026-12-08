@@ -1,0 +1,98 @@
+{
+  "classification": "LOCAL_EXACT_CANONICAL_D0_BOUNDARY_FIX_OWNER_TRANSFER_HOLD",
+  "canonical": "ac013a82276c8240c0a7475dcd48b9ce05e452e2",
+  "candidate": "32ff8de83324ec56d1324f3d6155903ee0e5777c",
+  "governance_base": "567d44cb74ba38e5ae2194c3a3df918a2548a5f6",
+  "manifest": "478cd0a9d16e66278824143e4b36bb24d5434f33",
+  "source_pins": 19,
+  "original_command_test_blob": "3630e347fb6bd11b7b475055f73fab749c5d847c",
+  "source_delta": [
+    {
+      "path": "product/ai-company-os-backend/app/core/transaction/review.py",
+      "preimage_blob": "92ff17b24cac54357a54e808d14884d532f5e9ec",
+      "postimage_blob": "0c544319b12d3780d8a59e3df60cddbf620be882",
+      "preimage_sha256": "36f1033abeb8dcfa81849f34a7f597309c90d078bddd1bb97e8b7884ba4f34bb",
+      "postimage_sha256": "5e0c8ef00907a7d96996d8e3267ea3e0ef68f652bdfdf935c482b22102ec2b67"
+    },
+    {
+      "path": "product/ai-company-os-backend/app/core/orchestrator/research_command_review.py",
+      "preimage_blob": "99ab2fe6fb0e23edca5627cebd4b5e6702fb57fc",
+      "postimage_blob": "ebdf3311914f208ae59c3355ee197e14ab1d020f",
+      "preimage_sha256": "5787a1dfae15647168a78cce8be629ab5b72aa15c821387c6e1b5a2a2dee6783",
+      "postimage_sha256": "e6c4851a19422242e232336a7cf7d187ca5517c543d3812b7090949d557d6c35"
+    },
+    {
+      "path": "product/ai-company-os-backend/app/core/iam_session.py",
+      "preimage_blob": "864fe30c72ebcc6783575c62f98748fb2d9cfff6",
+      "postimage_blob": "6823dc1866115811556f69f231c1f2caa928ebce",
+      "preimage_sha256": "1f4f5709850c89ee893e71c60cf22fc3d7582f293e2e872de690f1e63f981c4a",
+      "postimage_sha256": "27d2fea77ba3b445e0a46179ba2dd2549d80ae0370159605d73482a3ff5d8f19"
+    }
+  ],
+  "new_test": {
+    "path": "product/ai-company-os-backend/tests/test_t0234_exact_boundary_20261208.py",
+    "git_blob": "63ade0637f3977ea7d3e73a4e653f4ed4a458f1c",
+    "sha256": "3dc82816ec1f7ce5ff74d9c0d9229e98d02f4a6555e702e9c0ce26f15bc652b0"
+  },
+  "tests": {
+    "baseline": "3/9 methods PASS; 26 failing subchecks",
+    "fixed": "9/9 PASS",
+    "iam_original": "14/14 PASS",
+    "command_original": "20/20 PASS",
+    "readback_current": "NOT_RUN",
+    "physical_postgresql": "NOT_RUN",
+    "signed_A10": "NOT_RUN"
+  },
+  "logs": {
+    "baseline.log": "e6d0f4b72ef8cde0e763192412de7b303647a40a2dca1dd6177818df880db47e",
+    "fixed.log": "dbe74cdbb1ef33411a8a11e157ebdf06f9ef79e2bb6e648fcf94215e684b6467",
+    "iam.log": "8c26e337b0e859bf8a5268072056facf4c3e9d111b8edb74753db5ed7e18cdc9",
+    "command.log": "77deb41b0b22cd4fb85fdcf6cad07d83e7288982c97cd3c9a7afa3c43895957e"
+  },
+  "tasks": {
+    "T02": {
+      "state": "HOLD",
+      "change": "Exact scope tuple and role type in D0SessionResolver; A10 candidate divergent; owner review required",
+      "remaining": "actual issuer, verified ORG provenance, signed A10/CL03"
+    },
+    "T03": {
+      "state": "HOLD",
+      "change": "Exact primitive types for project scope, draft and publication references; preserve immutable package and HOLD",
+      "remaining": "current immutable WorkType publication, approved physical A1 mapping, QA/IV/H01"
+    },
+    "T04": {
+      "state": "HOLD",
+      "change": "New test exercises current protected coordinator without acquiring connection or accessing mapping; no transport change",
+      "remaining": "T02/T03/CL06, strict durable COMMIT expiry and real PostgreSQL evidence"
+    }
+  },
+  "maintenance": {
+    "symptom": "Unexpected structural match on non-exact reference value",
+    "diagnosis": "Run new exact boundary tests against pinned sources",
+    "repair": "Reject non-exact types before comparisons; no authorization bypass",
+    "rollback": "Discard candidate or normal scoped revert after owner transfer"
+  },
+  "counts": {
+    "DONE": 18,
+    "READY": 0,
+    "BLOCKED": 104,
+    "HOLD": 13,
+    "PLANNED": 26,
+    "total": 161
+  },
+  "metrics": {
+    "source": "584/597",
+    "plan": "55/170",
+    "core": "12/16",
+    "ui": "21/40",
+    "cl06": "4/10",
+    "w8": "3/8",
+    "mvp": "0/11",
+    "iv": "0/7",
+    "weighted": "HESAPLANAMADI"
+  },
+  "product_transfer": "HOLD: source ownership and all open PR path checks incomplete; no canonical or candidate branch change",
+  "acceptance_delta": 0,
+  "task_delta": 0,
+  "environment": "Python 3.13.5 Linux; no package installation; scoped local tests only"
+}
