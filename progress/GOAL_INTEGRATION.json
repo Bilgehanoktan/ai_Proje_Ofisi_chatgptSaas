@@ -11,14 +11,14 @@
     "extraction": "All nine sheets, 319 parsed lines; cell display values only. Original workbook formulas, styles and binary not represented."
   },
   "pins": {
-    "governance": "3b18619f2fd5cf924ad7d3affb81062a06e84168",
-    "canonical": "4b3a20f50f5436a02a98a5c3cde4dd8add454e17",
-    "candidate": "3ae1fedfd978ac177b81f9561d59062711397b4e",
+    "governance": "d4e89b9933b48016d477dea98faad68c1217e501",
+    "canonical": "8ad1606397fed62f2c2f45bb4c29da65ab8352dd",
+    "candidate": "aaf2d87d957882527928ffe01429b712f49ed464",
     "reporting": "b6983047430cecde80a02c6384a22fe80301ad93"
   },
   "update_rule": "JSON is the operational tracking source; MD and CSV are derived views. Update exact task ID, completed evidence, residual work, gate, owner, source pin and exit condition in the same version. No duplicate tasks or test credit. A changed source or authority requires scoped re-review. Integration denominator remains unapproved. Bakım/teşhis alanları da aynı stable ID altında tutulur. Bir arıza ayrı incident ID ile fonksiyona bağlanır; gerçek semptom, evidence SHA, root cause, fix commit, regression, rollback ve outcome doğrulanmadan kapatılmaz. Öneri alanları çalıştırılabilir runbook değildir. Design Master/ADR→stable ID→oracle→exact original test method and raw receipt; historical proof retained with source pin; no duplicate count. EXCEL/OBLIGATION separate non-denominator child scope of E10-11. RESEARCH-first unchanged.",
   "metrics": {
-    "source": "586/599",
+    "source": "587/600",
     "plan": "55/170",
     "core": "12/16",
     "ui": "21/40",
@@ -87,9 +87,9 @@
         ],
         [
           "Kaynak uzlaştırması",
-          "586",
-          "599",
-          "0.9782971619365609",
+          "587",
+          "600",
+          "0.9783333333333334",
           "",
           "KAYNAK TAMAM",
           "5",
@@ -2041,7 +2041,7 @@
           "Bağlantı": "Orchestrator → CEO/Office",
           "Öncelik": "P0",
           "Durum": "HOLD",
-          "Mevcut kanıt / tekrar etme": "D0 roster/projection mevcut",
+          "Mevcut kanıt / tekrar etme": "D0 roster/projection mevcut; E03-10 D0 scope fix integrated 8ad16063 / aaf2d87d; 7/7 new + 27/27 original PASS; live gates T06/T07 unchanged.",
           "Sadece kalan iş": "Kalıcı state, hata ve gerçek progress",
           "Bağımlılık / engel": "E07; T06/T07",
           "Ölçülebilir çıkış": "Same ID, fake running yok",
@@ -2054,12 +2054,12 @@
           "İlk teşhis (öneri)": "Kalıcı task/event kimliği ile projection durumunu karşılaştır. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
           "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: Kalıcı state, hata ve gerçek progress. Güvenlik veya otorite kapısını bypass etme.",
           "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-backend/app/core/event_store/plan_history_review.py",
-          "Kaynak blob / doğrulama": "3a14f57e756617fb0b5c611b51a28d2f133de2ba @ 3ee809241c8649c57c3e54939e35bb715cd4e092; Git tree path/blob doğrulandı; sembol/çağrı ilişkisi doğrulanmadı.",
-          "Kesin sınıf/metot/API/DB/event": "EŞLEME BEKLİYOR — exact symbol/endpoint/table/event yalnız kaynak ve katalog incelemesiyle kaydedilecek.",
+          "Kaynak blob / doğrulama": "37ed92fa5a43a4ac9a8d75853612dc95e9fd49a5 @ 8ad1606397fed62f2c2f45bb4c29da65ab8352dd; exact local and both branch tree readback.",
+          "Kesin sınıf/metot/API/DB/event": "inspect_plan_history(); RunHistoryPin, RunObservation, Scope; D0 read-only history. Live API/DB/event closure not claimed.",
           "Girdi/çıktı sözleşmesi": "Bağlantı düzeyi: Orchestrator → CEO/Office. Kesin şema, tip, örnek ve hata kodu henüz doğrulanmadı; plan §13–15 esas.",
-          "Onarım doğrulaması": "Same ID, fake running yok. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor.",
+          "Onarım doğrulaması": "Same ID, fake running yok. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor. D0 targeted 7/7 + original 27/27 PASS; https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/8ad1606397fed62f2c2f45bb4c29da65ab8352dd/catalog/H01_INT_E03_10_PLAN_HISTORY_SCOPE_20261208.json",
           "Rollback / onarım sınırı": "Mevcut HOLD ve bağımsız kapıları korunur. Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
-          "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı",
+          "Bakım olayı durumu": "D0 TEST REPRODUCED / FIXED; live incident not claimed.",
           "Design Master / ADR bağlantısı": "DEC-30 §§5–7; related ADR-09/11 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/docs/0158/AI_Company_OS_DESIGN_MASTER_DOC_REV_0158_RECOVERY_ADAY.md#L93727-L93826",
           "Kabul testi / oracle eşlemesi": "RT-042/059 | Çıkış: Same ID, fake running yok",
           "Geçmiş test kanıtı referansı": "H225;H226;HE03 — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil",
@@ -2078,7 +2078,7 @@
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "D0 roster/projection mevcut"
+          "Son işlem": "E03-10 D0 scope fix integrated 8ad16063 / aaf2d87d; 7/7 new + 27/27 original PASS; live gates T06/T07 unchanged."
         },
         {
           "Takip ID": "E04-01",
@@ -8281,7 +8281,7 @@
       "rows": [
         {
           "Ölçüm": "source",
-          "Değer": "586/599",
+          "Değer": "587/600",
           "Sınır": "Mevcut metrik — kabul ayrı"
         },
         {
@@ -9330,7 +9330,7 @@
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "D0 roster/projection mevcut",
+          "Son işlem": "E03-10 D0 scope fix integrated 8ad16063 / aaf2d87d; 7/7 new + 27/27 original PASS; live gates T06/T07 unchanged.",
           "Açık ön koşul": "T06; T07",
           "Kapsam sınırı": "Ürün tamamlanma adımı; gerçek gate/owner açık | Yetki/onay HOLD | Diğer ön koşullar: E07; T06/T07",
           "MI": "MI-02/04",
@@ -12007,10 +12007,10 @@
           "İlk teşhis (öneri)": "Kalıcı task/event kimliği ile projection durumunu karşılaştır. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
           "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: Kalıcı state, hata ve gerçek progress. Güvenlik veya otorite kapısını bypass etme.",
           "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-backend/app/core/event_store/plan_history_review.py",
-          "Kesin sınıf/metot/API/DB/event": "EŞLEME BEKLİYOR — exact symbol/endpoint/table/event yalnız kaynak ve katalog incelemesiyle kaydedilecek.",
-          "Onarım doğrulaması": "Same ID, fake running yok. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor.",
+          "Kesin sınıf/metot/API/DB/event": "inspect_plan_history(); RunHistoryPin, RunObservation, Scope; D0 read-only history. Live API/DB/event closure not claimed.",
+          "Onarım doğrulaması": "Same ID, fake running yok. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor. D0 targeted 7/7 + original 27/27 PASS; https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/8ad1606397fed62f2c2f45bb4c29da65ab8352dd/catalog/H01_INT_E03_10_PLAN_HISTORY_SCOPE_20261208.json",
           "Rollback / onarım sınırı": "Mevcut HOLD ve bağımsız kapıları korunur. Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
-          "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı"
+          "Bakım olayı durumu": "D0 TEST REPRODUCED / FIXED; live incident not claimed."
         },
         {
           "Takip ID": "E04-01",
@@ -18827,8 +18827,8 @@
   "next_tasks": {
     "schema": "1.0",
     "snapshot_id": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
-    "canonical": "4b3a20f50f5436a02a98a5c3cde4dd8add454e17",
-    "candidate": "3ae1fedfd978ac177b81f9561d59062711397b4e",
+    "canonical": "8ad1606397fed62f2c2f45bb4c29da65ab8352dd",
+    "candidate": "aaf2d87d957882527928ffe01429b712f49ed464",
     "classification": "OPERATIONAL_QUEUE_NOT_AUTHORITY_OR_ACCEPTANCE",
     "policy": {
       "ready": "Only verified bounded action; read-only review does not clear gate.",
@@ -20141,12 +20141,13 @@
         "critical_path": "4 Orchestrator / DAG",
         "action": "Kalıcı state, hata ve gerçek progress",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "D0 roster/projection mevcut",
+        "last_action": "E03-10 D0 scope fix integrated 8ad16063 / aaf2d87d; 7/7 new + 27/27 original PASS; live gates T06/T07 unchanged.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "scoped_source_evidence": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/8ad1606397fed62f2c2f45bb4c29da65ab8352dd/catalog/H01_INT_E03_10_PLAN_HISTORY_SCOPE_20261208.json"
       },
       {
         "id": "E04-01",
@@ -25684,5 +25685,74 @@
       "main_task_acceptance": "HESAPLANAMADI",
       "proof_snapshot_preserved": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9"
     }
+  },
+  "h01_int_e03_10_plan_history_scope_20261208": {
+    "date": "2026-12-08",
+    "classification": "CONTROLLED_D0_SOURCE_FIX_NOT_LIVE_ACCEPTANCE",
+    "task": "E03-10",
+    "canonical": "8ad1606397fed62f2c2f45bb4c29da65ab8352dd",
+    "candidate": "aaf2d87d957882527928ffe01429b712f49ed464",
+    "governance_parent": "d4e89b9933b48016d477dea98faad68c1217e501",
+    "authority": "CEO-0174/0179=B; H01 WORKING_STANDARD §0.5/0.20; MI-02/04",
+    "catalog": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/8ad1606397fed62f2c2f45bb4c29da65ab8352dd/catalog/H01_INT_E03_10_PLAN_HISTORY_SCOPE_20261208.json",
+    "source_blob": "37ed92fa5a43a4ac9a8d75853612dc95e9fd49a5",
+    "test_blob": "5a7c95cb384a0ec1bed37ee62294ea822cc0dd0e",
+    "tests": {
+      "baseline": "2/7 PASS",
+      "fixed": "7/7 PASS",
+      "original": "27/27 PASS",
+      "total": "34/34 PASS",
+      "environment": "Python 3.13.5, SQLite disposable, SQL dialect adaptation",
+      "raw_logs": "local scoped evidence; log hashes in catalog"
+    },
+    "manifest": {
+      "before": [
+        591,
+        599
+      ],
+      "after": [
+        592,
+        600
+      ],
+      "matching_before": 586,
+      "matching_after": 587,
+      "divergences": 13,
+      "full_byte_rehash": "NOT_RUN",
+      "readback": "Both live HEADs read back; tested source/test blobs identical to local; 33 existing Python manifest pins + five SQL blobs match both base heads"
+    },
+    "owner_review": "45 open PR file lists checked; only shared candidate PR56 changes target; no competing observed path; uncommitted local work not observable",
+    "architecture": "DEC-30 §§5–7 lines 93727–93826; no normative change",
+    "remaining": "T06/T07 BLOCKED, actual PostgreSQL/IAM/worker/fresh projection/IV not run; root gates unchanged",
+    "rollback": "normal scoped revert in each development branch; no data migration",
+    "queue": {
+      "previous": {
+        "READY": 0,
+        "IN_PROGRESS": 0,
+        "PARTIAL": 0,
+        "BLOCKED": 104,
+        "HOLD": 13,
+        "DONE": 18,
+        "NOT_RUN": 0,
+        "PLANNED": 26
+      },
+      "current": {
+        "READY": 0,
+        "IN_PROGRESS": 0,
+        "PARTIAL": 0,
+        "BLOCKED": 104,
+        "HOLD": 13,
+        "DONE": 18,
+        "NOT_RUN": 0,
+        "PLANNED": 26
+      },
+      "total": 161,
+      "remaining": 143,
+      "stable_functions": 141,
+      "task_status_delta": 0,
+      "acceptance_delta": 0,
+      "proof_snapshot_preserved": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9"
+    },
+    "source_delta": 1,
+    "test_file_delta": 1
   }
 }

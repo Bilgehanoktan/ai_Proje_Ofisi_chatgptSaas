@@ -1,3 +1,11 @@
+# 08.12.2026 — E03-10 plan history source transfer — current snapshot
+
+Canonical `8ad1606397fed62f2c2f45bb4c29da65ab8352dd`; candidate `aaf2d87d957882527928ffe01429b712f49ed464`; previous governance `d4e89b9933b48016d477dea98faad68c1217e501`. Existing D0 plan history boundary fixed, 2/7 baseline → 7/7 new PASS + 27/27 original PASS. 33 Python source/test manifest pins + five SQL blobs match both parents. Source 586/599 → 587/600; 13 differences unchanged. [Catalog](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/8ad1606397fed62f2c2f45bb4c29da65ab8352dd/catalog/H01_INT_E03_10_PLAN_HISTORY_SCOPE_20261208.json). Full byte rehash/build and real execution/independent acceptance NOT_RUN. T06/T07 remain BLOCKED; 141 stable functions / 161 operational steps; 18 DONE, 104 BLOCKED, 13 HOLD, 26 PLANNED, 0 READY, 0 IN_PROGRESS, 0 PARTIAL, 0 NOT_RUN; remaining 143; task and acceptance delta 0. CORE 12/16, UI 21/40, W8 3/8, MVP 0/11, IV 0/7. No approved overall weighted denominator. Next: CL06 physical OCI and C/D, T03 physical A1 and real publication, T02 real IAM/ORG. Scoped normal revert. No new CEO decision needed for this source fix.
+
+---
+
+## Previous snapshots (historical)
+
 # AI Company OS — GOAL INTEGRATION | 08.12.2026 — current snapshot
 
 [JSON ana kayıt](GOAL_INTEGRATION.json) · [Excel uyumlu CSV](GOAL_INTEGRATION.csv) · [NEXT_TASKS](NEXT_TASKS.md). 141 stable function IDs / 161 operational steps; not acceptance denominator.
