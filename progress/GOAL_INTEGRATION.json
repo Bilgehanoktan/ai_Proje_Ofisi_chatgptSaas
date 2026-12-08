@@ -11,14 +11,14 @@
     "extraction": "All nine sheets, 319 parsed lines; cell display values only. Original workbook formulas, styles and binary not represented."
   },
   "pins": {
-    "governance": "5c93512d2f287305a015953696d634d9c86c90f8",
-    "canonical": "ac013a82276c8240c0a7475dcd48b9ce05e452e2",
-    "candidate": "32ff8de83324ec56d1324f3d6155903ee0e5777c",
+    "governance": "a17dae538dddd802877a607765b983d608433c91",
+    "canonical": "afae7ee55f385604001036c987155ac5a61a5569",
+    "candidate": "4843c4114e52e28d67cf60d9457c1bbf32157ee7",
     "reporting": "b6983047430cecde80a02c6384a22fe80301ad93"
   },
   "update_rule": "JSON is the operational tracking source; MD and CSV are derived views. Update exact task ID, completed evidence, residual work, gate, owner, source pin and exit condition in the same version. No duplicate tasks or test credit. A changed source or authority requires scoped re-review. Integration denominator remains unapproved. Bakım/teşhis alanları da aynı stable ID altında tutulur. Bir arıza ayrı incident ID ile fonksiyona bağlanır; gerçek semptom, evidence SHA, root cause, fix commit, regression, rollback ve outcome doğrulanmadan kapatılmaz. Öneri alanları çalıştırılabilir runbook değildir. Design Master/ADR→stable ID→oracle→exact original test method and raw receipt; historical proof retained with source pin; no duplicate count. EXCEL/OBLIGATION separate non-denominator child scope of E10-11. RESEARCH-first unchanged.",
   "metrics": {
-    "source": "584/597",
+    "source": "585/598",
     "plan": "55/170",
     "core": "12/16",
     "ui": "21/40",
@@ -87,9 +87,9 @@
         ],
         [
           "Kaynak uzlaştırması",
-          "584",
-          "597",
-          "0.9782244556113903",
+          "585",
+          "598",
+          "0.9782608695652174",
           "",
           "KAYNAK TAMAM",
           "5",
@@ -678,7 +678,7 @@
           "Bağlantı": "Project → WorkItem",
           "Öncelik": "P0",
           "Durum": "HOLD",
-          "Mevcut kanıt / tekrar etme": "A1 yönü onaylı; fiziksel otorite açık | 2026-12-07 T03: 39/39 original D0 tests PASS (20 command + 19 readback); 24/24 SHA256 exact both manifests. Physical release/authority/COMMIT HOLD.",
+          "Mevcut kanıt / tekrar etme": "A1 yönü onaylı; fiziksel otorite açık | 2026-12-07 T03: 39/39 original D0 tests PASS (20 command + 19 readback); 24/24 SHA256 exact both manifests. Physical release/authority/COMMIT HOLD. | 2026-12-08 T03/T04: exact D0 source transfer 2/2 product branches; 39 original + 6 split targeted tests PASS; physical/live gate unchanged.",
           "Sadece kalan iş": "Mevcut fiziksel eşdeğer ve onaylı proje politikası",
           "Bağımlılık / engel": "E02; T03",
           "Ölçülebilir çıkış": "Doğru revision, tek WorkOwner",
@@ -691,16 +691,16 @@
           "İlk teşhis (öneri)": "Project head, revision ve WorkOwner eşleşmesini incele. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
           "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: Mevcut fiziksel eşdeğer ve onaylı proje politikası. Güvenlik veya otorite kapısını bypass etme.",
           "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-backend/app/core/transaction/readback_review.py",
-          "Kaynak blob / doğrulama": "8be6bc4f7ca2e7989e6809b8c2d16a5b69e3497b @ 3ee809241c8649c57c3e54939e35bb715cd4e092; Git tree path/blob doğrulandı; sembol/çağrı ilişkisi doğrulanmadı.",
-          "Kesin sınıf/metot/API/DB/event": "EŞLEME BEKLİYOR — exact symbol/endpoint/table/event yalnız kaynak ve katalog incelemesiyle kaydedilecek.",
+          "Kaynak blob / doğrulama": "8be6bc4f7ca2e7989e6809b8c2d16a5b69e3497b @ afae7ee55f385604001036c987155ac5a61a5569; exact Git path/blob (D0 scope only).",
+          "Kesin sınıf/metot/API/DB/event": "ProjectRevisionPin; inspect_workitem_authority_readback (D0 readback only; unchanged module)",
           "Girdi/çıktı sözleşmesi": "Bağlantı düzeyi: Project → WorkItem. Kesin şema, tip, örnek ve hata kodu henüz doğrulanmadı; plan §5–7,9–11 esas.",
-          "Onarım doğrulaması": "Doğru revision, tek WorkOwner. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor. | D0 ilgili paket düzeyi 39/39 PASS; satır bazında fiziksel oracle/kabul açık.",
-          "Rollback / onarım sınırı": "Mevcut HOLD ve bağımsız kapıları korunur. Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
+          "Onarım doğrulaması": "39 original command/readback + 6 targeted D0; not physical FK/Project authority. Catalog: https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/afae7ee55f385604001036c987155ac5a61a5569/catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json",
+          "Rollback / onarım sınırı": "Normal scoped revert of afae7ee55f385604001036c987155ac5a61a5569; candidate 4843c4114e52e28d67cf60d9457c1bbf32157ee7 separately. No persisted data touched; actual authority/COMMIT/IV remains HOLD.",
           "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı",
           "Design Master / ADR bağlantısı": "DEC-30 §4; T1/R1 §3; related ADR-03/04 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/docs/0158/AI_Company_OS_DESIGN_MASTER_DOC_REV_0158_RECOVERY_ADAY.md#L93699-L93726",
           "Kabul testi / oracle eşlemesi": "MVP-03 E03/E05 | Çıkış: Doğru revision, tek WorkOwner",
-          "Geçmiş test kanıtı referansı": "H210;HA — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil",
-          "Eşleme doğrulama durumu": "İLK ÇAPRAZ EŞLEME / ilgili master bölümü ve oracle; exact requirement→method→receipt kapsamı owner doğrulaması bekliyor",
+          "Geçmiş test kanıtı referansı": "H210;HA — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/afae7ee55f385604001036c987155ac5a61a5569/catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json (current D0 regression, not independent acceptance)",
+          "Eşleme doğrulama durumu": "D0 source/method and regression verified; actual acceptance oracle/receipt remains open.",
           "Gerçek kabul durumu": "KABUL YOK / güncel gerçek kabul kanıtı eşlenmedi",
           "Takip kapsamı": "MEVCUT 125 — RESEARCH-first çalışma envanteri",
           "Mimari alt modül ID (öneri)": "NOT_MAPPED",
@@ -715,7 +715,7 @@
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "2026-12-07 T03: 39/39 original D0 tests PASS (20 command + 19 readback); 24/24 SHA256 exact both manifests. Physical release/authority/COMMIT HOLD."
+          "Son işlem": "2026-12-08 T03/T04: exact D0 source transfer 2/2 product branches; 39 original + 6 split targeted tests PASS; physical/live gate unchanged."
         },
         {
           "Takip ID": "E01-08",
@@ -725,7 +725,7 @@
           "Bağlantı": "Project → Orchestrator",
           "Öncelik": "P0",
           "Durum": "HOLD",
-          "Mevcut kanıt / tekrar etme": "D0 sabit plan binder mevcut | 2026-12-07 T03: 39/39 original D0 tests PASS (20 command + 19 readback); 24/24 SHA256 exact both manifests. Physical release/authority/COMMIT HOLD.",
+          "Mevcut kanıt / tekrar etme": "D0 sabit plan binder mevcut | 2026-12-07 T03: 39/39 original D0 tests PASS (20 command + 19 readback); 24/24 SHA256 exact both manifests. Physical release/authority/COMMIT HOLD. | 2026-12-08 T03/T04: exact D0 source transfer 2/2 product branches; 39 original + 6 split targeted tests PASS; physical/live gate unchanged.",
           "Sadece kalan iş": "Gerçek approved plan ve stale revision kontrolü",
           "Bağımlılık / engel": "T03; E03",
           "Ölçülebilir çıkış": "Plan gerçek proje ve onayla eşleşir",
@@ -738,16 +738,16 @@
           "İlk teşhis (öneri)": "Plan digest, project ref ve approval kaydını karşılaştır. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
           "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: Gerçek approved plan ve stale revision kontrolü. Güvenlik veya otorite kapısını bypass etme.",
           "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-backend/app/core/orchestrator/research_command_review.py",
-          "Kaynak blob / doğrulama": "99ab2fe6fb0e23edca5627cebd4b5e6702fb57fc @ 3ee809241c8649c57c3e54939e35bb715cd4e092; Git tree path/blob doğrulandı; sembol/çağrı ilişkisi doğrulanmadı.",
-          "Kesin sınıf/metot/API/DB/event": "EŞLEME BEKLİYOR — exact symbol/endpoint/table/event yalnız kaynak ve katalog incelemesiyle kaydedilecek.",
+          "Kaynak blob / doğrulama": "ebdf3311914f208ae59c3355ee197e14ab1d020f @ afae7ee55f385604001036c987155ac5a61a5569; exact Git path/blob (D0 scope only).",
+          "Kesin sınıf/metot/API/DB/event": "bind_research_command; ResearchPlanBinding.to_workitem_draft (D0 only)",
           "Girdi/çıktı sözleşmesi": "Bağlantı düzeyi: Project → Orchestrator. Kesin şema, tip, örnek ve hata kodu henüz doğrulanmadı; plan §5–7,9–11 esas.",
-          "Onarım doğrulaması": "Plan gerçek proje ve onayla eşleşir. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor. | D0 ilgili paket düzeyi 39/39 PASS; satır bazında fiziksel oracle/kabul açık.",
-          "Rollback / onarım sınırı": "Mevcut HOLD ve bağımsız kapıları korunur. Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
+          "Onarım doğrulaması": "20 original command + 5 target T03 methods; no approved live plan or authority. Catalog: https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/afae7ee55f385604001036c987155ac5a61a5569/catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json",
+          "Rollback / onarım sınırı": "Normal scoped revert of afae7ee55f385604001036c987155ac5a61a5569; candidate 4843c4114e52e28d67cf60d9457c1bbf32157ee7 separately. No persisted data touched; actual authority/COMMIT/IV remains HOLD.",
           "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı",
           "Design Master / ADR bağlantısı": "DEC-30 §4; T1/R1 §3; related ADR-03/04 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/docs/0158/AI_Company_OS_DESIGN_MASTER_DOC_REV_0158_RECOVERY_ADAY.md#L93699-L93726",
           "Kabul testi / oracle eşlemesi": "RT-008/018 | Çıkış: Plan gerçek proje ve onayla eşleşir",
-          "Geçmiş test kanıtı referansı": "H210;HA — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil",
-          "Eşleme doğrulama durumu": "İLK ÇAPRAZ EŞLEME / ilgili master bölümü ve oracle; exact requirement→method→receipt kapsamı owner doğrulaması bekliyor",
+          "Geçmiş test kanıtı referansı": "H210;HA — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/afae7ee55f385604001036c987155ac5a61a5569/catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json (current D0 regression, not independent acceptance)",
+          "Eşleme doğrulama durumu": "D0 source/method and regression verified; actual acceptance oracle/receipt remains open.",
           "Gerçek kabul durumu": "KABUL YOK / güncel gerçek kabul kanıtı eşlenmedi",
           "Takip kapsamı": "MEVCUT 125 — RESEARCH-first çalışma envanteri",
           "Mimari alt modül ID (öneri)": "NOT_MAPPED",
@@ -762,7 +762,7 @@
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "2026-12-07 T03: 39/39 original D0 tests PASS (20 command + 19 readback); 24/24 SHA256 exact both manifests. Physical release/authority/COMMIT HOLD."
+          "Son işlem": "2026-12-08 T03/T04: exact D0 source transfer 2/2 product branches; 39 original + 6 split targeted tests PASS; physical/live gate unchanged."
         },
         {
           "Takip ID": "E01-09",
@@ -772,7 +772,7 @@
           "Bağlantı": "WorkType → katalog",
           "Öncelik": "P0",
           "Durum": "KISMİ",
-          "Mevcut kanıt / tekrar etme": "RESEARCH@mvp03-request-1-rc1; dar yayın sahibi atanmış | 2026-12-07 T03: 39/39 original D0 tests PASS (20 command + 19 readback); 24/24 SHA256 exact both manifests. Physical release/authority/COMMIT HOLD.",
+          "Mevcut kanıt / tekrar etme": "RESEARCH@mvp03-request-1-rc1; dar yayın sahibi atanmış | 2026-12-07 T03: 39/39 original D0 tests PASS (20 command + 19 readback); 24/24 SHA256 exact both manifests. Physical release/authority/COMMIT HOLD. | 2026-12-08 T03/T04: exact D0 source transfer 2/2 product branches; 39 original + 6 split targeted tests PASS; physical/live gate unchanged.",
           "Sadece kalan iş": "Exact version QA/IV ve H01 release kaydı",
           "Bağımlılık / engel": "T03; E08",
           "Ölçülebilir çıkış": "Immutable yayın ve custody kaydı",
@@ -785,16 +785,16 @@
           "İlk teşhis (öneri)": "Version, content/provenance digest ve karar kaydını kontrol et. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
           "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: Exact version QA/IV ve H01 release kaydı. Güvenlik veya otorite kapısını bypass etme.",
           "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-backend/app/core/orchestrator/research_command_review.py",
-          "Kaynak blob / doğrulama": "99ab2fe6fb0e23edca5627cebd4b5e6702fb57fc @ 3ee809241c8649c57c3e54939e35bb715cd4e092; Git tree path/blob doğrulandı; sembol/çağrı ilişkisi doğrulanmadı.",
-          "Kesin sınıf/metot/API/DB/event": "EŞLEME BEKLİYOR — exact symbol/endpoint/table/event yalnız kaynak ve katalog incelemesiyle kaydedilecek.",
+          "Kaynak blob / doğrulama": "ebdf3311914f208ae59c3355ee197e14ab1d020f @ afae7ee55f385604001036c987155ac5a61a5569; exact Git path/blob (D0 scope only).",
+          "Kesin sınıf/metot/API/DB/event": "bind_research_publication_draft; ResearchPublicationCandidate (immutable unpublished D0 package)",
           "Girdi/çıktı sözleşmesi": "Bağlantı düzeyi: WorkType → katalog. Kesin şema, tip, örnek ve hata kodu henüz doğrulanmadı; plan §5–7,9–11 esas.",
-          "Onarım doğrulaması": "Immutable yayın ve custody kaydı. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor. | D0 ilgili paket düzeyi 39/39 PASS; satır bazında fiziksel oracle/kabul açık.",
-          "Rollback / onarım sınırı": "Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
+          "Onarım doğrulaması": "Current original command/readback and target publication binding PASS; no real publication. Catalog: https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/afae7ee55f385604001036c987155ac5a61a5569/catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json",
+          "Rollback / onarım sınırı": "Normal scoped revert of afae7ee55f385604001036c987155ac5a61a5569; candidate 4843c4114e52e28d67cf60d9457c1bbf32157ee7 separately. No persisted data touched; actual authority/COMMIT/IV remains HOLD.",
           "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı",
           "Design Master / ADR bağlantısı": "DEC-30 §4; T1/R1 §3; related ADR-03/04 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/docs/0158/AI_Company_OS_DESIGN_MASTER_DOC_REV_0158_RECOVERY_ADAY.md#L93699-L93726",
           "Kabul testi / oracle eşlemesi": "ADR-04 / WorkType publication oracle | Çıkış: Immutable yayın ve custody kaydı",
-          "Geçmiş test kanıtı referansı": "H210;HA — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil",
-          "Eşleme doğrulama durumu": "İLK ÇAPRAZ EŞLEME / ilgili master bölümü ve oracle; exact requirement→method→receipt kapsamı owner doğrulaması bekliyor",
+          "Geçmiş test kanıtı referansı": "H210;HA — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/afae7ee55f385604001036c987155ac5a61a5569/catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json (current D0 regression, not independent acceptance)",
+          "Eşleme doğrulama durumu": "D0 source/method and regression verified; actual acceptance oracle/receipt remains open.",
           "Gerçek kabul durumu": "KABUL YOK / güncel gerçek kabul kanıtı eşlenmedi",
           "Takip kapsamı": "MEVCUT 125 — RESEARCH-first çalışma envanteri",
           "Mimari alt modül ID (öneri)": "D01-M1; D02-M1; D10-M1",
@@ -809,7 +809,7 @@
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "2026-12-07 T03: 39/39 original D0 tests PASS (20 command + 19 readback); 24/24 SHA256 exact both manifests. Physical release/authority/COMMIT HOLD."
+          "Son işlem": "2026-12-08 T03/T04: exact D0 source transfer 2/2 product branches; 39 original + 6 split targeted tests PASS; physical/live gate unchanged."
         },
         {
           "Takip ID": "E01-10",
@@ -819,7 +819,7 @@
           "Bağlantı": "Katalog → Tenant/IAM",
           "Öncelik": "P0",
           "Durum": "HOLD",
-          "Mevcut kanıt / tekrar etme": "Yayın ile G7/G8 ayrımı planda | 2026-12-07 T03: 39/39 original D0 tests PASS (20 command + 19 readback); 24/24 SHA256 exact both manifests. Physical release/authority/COMMIT HOLD.",
+          "Mevcut kanıt / tekrar etme": "Yayın ile G7/G8 ayrımı planda | 2026-12-07 T03: 39/39 original D0 tests PASS (20 command + 19 readback); 24/24 SHA256 exact both manifests. Physical release/authority/COMMIT HOLD. | 2026-12-08 T03/T04: exact D0 source transfer 2/2 product branches; 39 original + 6 split targeted tests PASS; physical/live gate unchanged.",
           "Sadece kalan iş": "Ayrı binding revision/digest ve revoke",
           "Bağımlılık / engel": "T03; E10",
           "Ölçülebilir çıkış": "Sadece yetkili tenant kullanır",
@@ -832,16 +832,16 @@
           "İlk teşhis (öneri)": "Entitlement, binding revision ve revoke durumunu incele. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
           "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: Ayrı binding revision/digest ve revoke. Güvenlik veya otorite kapısını bypass etme.",
           "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-backend/app/core/transaction/intent_authority.py",
-          "Kaynak blob / doğrulama": "fa47acd32adb309896f762ec50e47bf26641adbb @ 3ee809241c8649c57c3e54939e35bb715cd4e092; Git tree path/blob doğrulandı; sembol/çağrı ilişkisi doğrulanmadı.",
-          "Kesin sınıf/metot/API/DB/event": "EŞLEME BEKLİYOR — exact symbol/endpoint/table/event yalnız kaynak ve katalog incelemesiyle kaydedilecek.",
+          "Kaynak blob / doğrulama": "fa47acd32adb309896f762ec50e47bf26641adbb @ afae7ee55f385604001036c987155ac5a61a5569; exact Git path/blob (D0 scope only).",
+          "Kesin sınıf/metot/API/DB/event": "D0 related readback only: WorkTypeScopeBindingPin; inspect_workitem_authority_readback (readback_review.py); real authority path unresolved",
           "Girdi/çıktı sözleşmesi": "Bağlantı düzeyi: Katalog → Tenant/IAM. Kesin şema, tip, örnek ve hata kodu henüz doğrulanmadı; plan §5–7,9–11 esas.",
-          "Onarım doğrulaması": "Sadece yetkili tenant kullanır. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor. | D0 ilgili paket düzeyi 39/39 PASS; satır bazında fiziksel oracle/kabul açık.",
-          "Rollback / onarım sınırı": "Mevcut HOLD ve bağımsız kapıları korunur. Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
+          "Onarım doğrulaması": "Original readback 19/19 PASS; signed A10 and actual entitlement/revoke NOT_RUN. Catalog: https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/afae7ee55f385604001036c987155ac5a61a5569/catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json",
+          "Rollback / onarım sınırı": "Normal scoped revert of afae7ee55f385604001036c987155ac5a61a5569; candidate 4843c4114e52e28d67cf60d9457c1bbf32157ee7 separately. No persisted data touched; actual authority/COMMIT/IV remains HOLD.",
           "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı",
           "Design Master / ADR bağlantısı": "DEC-30 §4; T1/R1 §3; related ADR-03/04 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/docs/0158/AI_Company_OS_DESIGN_MASTER_DOC_REV_0158_RECOVERY_ADAY.md#L93699-L93726",
           "Kabul testi / oracle eşlemesi": "ADR-04 / tenant binding oracle | Çıkış: Sadece yetkili tenant kullanır",
-          "Geçmiş test kanıtı referansı": "H210;HA — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil",
-          "Eşleme doğrulama durumu": "İLK ÇAPRAZ EŞLEME / ilgili master bölümü ve oracle; exact requirement→method→receipt kapsamı owner doğrulaması bekliyor",
+          "Geçmiş test kanıtı referansı": "H210;HA — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/afae7ee55f385604001036c987155ac5a61a5569/catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json (current D0 regression, not independent acceptance)",
+          "Eşleme doğrulama durumu": "D0 source/method and regression verified; actual acceptance oracle/receipt remains open.",
           "Gerçek kabul durumu": "KABUL YOK / güncel gerçek kabul kanıtı eşlenmedi",
           "Takip kapsamı": "MEVCUT 125 — RESEARCH-first çalışma envanteri",
           "Mimari alt modül ID (öneri)": "D02-M2; D12-M3",
@@ -856,7 +856,7 @@
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "2026-12-07 T03: 39/39 original D0 tests PASS (20 command + 19 readback); 24/24 SHA256 exact both manifests. Physical release/authority/COMMIT HOLD."
+          "Son işlem": "2026-12-08 T03/T04: exact D0 source transfer 2/2 product branches; 39 original + 6 split targeted tests PASS; physical/live gate unchanged."
         },
         {
           "Takip ID": "E01-11",
@@ -866,7 +866,7 @@
           "Bağlantı": "API → T1 Coordinator",
           "Öncelik": "P0",
           "Durum": "HOLD",
-          "Mevcut kanıt / tekrar etme": "D0 WorkItemRequestDraft ve review mevcut | 2026-12-07 T03: 39/39 original D0 tests PASS (20 command + 19 readback); 24/24 SHA256 exact both manifests. Physical release/authority/COMMIT HOLD.",
+          "Mevcut kanıt / tekrar etme": "D0 WorkItemRequestDraft ve review mevcut | 2026-12-07 T03: 39/39 original D0 tests PASS (20 command + 19 readback); 24/24 SHA256 exact both manifests. Physical release/authority/COMMIT HOLD. | 2026-12-08 T03/T04: exact D0 source transfer 2/2 product branches; 39 original + 6 split targeted tests PASS; physical/live gate unchanged.",
           "Sadece kalan iş": "HUMAN typed işlem bağlantısı; generic bypass yok",
           "Bağımlılık / engel": "T02/T03; E02",
           "Ölçülebilir çıkış": "Typed korumalı işlem ve gerçek yetki",
@@ -879,16 +879,16 @@
           "İlk teşhis (öneri)": "İşlem türü, taslak ve sunucu otoritesi alanlarını incele. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
           "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: HUMAN typed işlem bağlantısı; generic bypass yok. Güvenlik veya otorite kapısını bypass etme.",
           "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-backend/app/core/transaction/review.py",
-          "Kaynak blob / doğrulama": "92ff17b24cac54357a54e808d14884d532f5e9ec @ 3ee809241c8649c57c3e54939e35bb715cd4e092; Git tree path/blob doğrulandı; sembol/çağrı ilişkisi doğrulanmadı.",
-          "Kesin sınıf/metot/API/DB/event": "EŞLEME BEKLİYOR — exact symbol/endpoint/table/event yalnız kaynak ve katalog incelemesiyle kaydedilecek.",
+          "Kaynak blob / doğrulama": "0c544319b12d3780d8a59e3df60cddbf620be882 @ afae7ee55f385604001036c987155ac5a61a5569; exact Git path/blob (D0 scope only).",
+          "Kesin sınıf/metot/API/DB/event": "WorkItemRequestDraft; inspect_workitem_request; valid_d0_research_project_ref (D0 review only)",
           "Girdi/çıktı sözleşmesi": "Bağlantı düzeyi: API → T1 Coordinator. Kesin şema, tip, örnek ve hata kodu henüz doğrulanmadı; plan §5–7,9–11 esas.",
-          "Onarım doğrulaması": "Typed korumalı işlem ve gerçek yetki. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor. | D0 ilgili paket düzeyi 39/39 PASS; satır bazında fiziksel oracle/kabul açık.",
-          "Rollback / onarım sınırı": "Mevcut HOLD ve bağımsız kapıları korunur. Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
+          "Onarım doğrulaması": "39 original + 6 target tests; typed draft cannot enter generic COMMIT; protected path opens no connection. Catalog: https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/afae7ee55f385604001036c987155ac5a61a5569/catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json",
+          "Rollback / onarım sınırı": "Normal scoped revert of afae7ee55f385604001036c987155ac5a61a5569; candidate 4843c4114e52e28d67cf60d9457c1bbf32157ee7 separately. No persisted data touched; actual authority/COMMIT/IV remains HOLD.",
           "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı",
           "Design Master / ADR bağlantısı": "DEC-30 §4; T1/R1 §3; related ADR-03/04 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/docs/0158/AI_Company_OS_DESIGN_MASTER_DOC_REV_0158_RECOVERY_ADAY.md#L93699-L93726",
           "Kabul testi / oracle eşlemesi": "MVP-03 E02/E04/E10 | Çıkış: Typed korumalı işlem ve gerçek yetki",
-          "Geçmiş test kanıtı referansı": "H210;HA — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil",
-          "Eşleme doğrulama durumu": "İLK ÇAPRAZ EŞLEME / ilgili master bölümü ve oracle; exact requirement→method→receipt kapsamı owner doğrulaması bekliyor",
+          "Geçmiş test kanıtı referansı": "H210;HA — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/afae7ee55f385604001036c987155ac5a61a5569/catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json (current D0 regression, not independent acceptance)",
+          "Eşleme doğrulama durumu": "D0 source/method and regression verified; actual acceptance oracle/receipt remains open.",
           "Gerçek kabul durumu": "KABUL YOK / güncel gerçek kabul kanıtı eşlenmedi",
           "Takip kapsamı": "MEVCUT 125 — RESEARCH-first çalışma envanteri",
           "Mimari alt modül ID (öneri)": "NOT_MAPPED",
@@ -903,7 +903,7 @@
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "2026-12-07 T03: 39/39 original D0 tests PASS (20 command + 19 readback); 24/24 SHA256 exact both manifests. Physical release/authority/COMMIT HOLD."
+          "Son işlem": "2026-12-08 T03/T04: exact D0 source transfer 2/2 product branches; 39 original + 6 split targeted tests PASS; physical/live gate unchanged."
         },
         {
           "Takip ID": "E01-12",
@@ -8272,7 +8272,7 @@
       "rows": [
         {
           "Ölçüm": "source",
-          "Değer": "584/597",
+          "Değer": "585/598",
           "Sınır": "Mevcut metrik — kabul ayrı"
         },
         {
@@ -8705,7 +8705,7 @@
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "A1 yönü onaylı; fiziksel otorite açık",
+          "Son işlem": "2026-12-08 T03/T04: exact D0 source transfer 2/2 product branches; 39 original + 6 split targeted tests PASS; physical/live gate unchanged.",
           "Açık ön koşul": "T03",
           "Kapsam sınırı": "Ürün tamamlanma adımı; gerçek gate/owner açık | Yetki/onay HOLD | Diğer ön koşullar: E02; T03",
           "MI": "MI-02/03/04/06",
@@ -8727,7 +8727,7 @@
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "D0 sabit plan binder mevcut",
+          "Son işlem": "2026-12-08 T03/T04: exact D0 source transfer 2/2 product branches; 39 original + 6 split targeted tests PASS; physical/live gate unchanged.",
           "Açık ön koşul": "T03",
           "Kapsam sınırı": "Ürün tamamlanma adımı; gerçek gate/owner açık | Yetki/onay HOLD | Diğer ön koşullar: T03; E03",
           "MI": "MI-02/03/04/06",
@@ -8749,7 +8749,7 @@
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "RESEARCH@mvp03-request-1-rc1; dar yayın sahibi atanmış",
+          "Son işlem": "2026-12-08 T03/T04: exact D0 source transfer 2/2 product branches; 39 original + 6 split targeted tests PASS; physical/live gate unchanged.",
           "Açık ön koşul": "T03",
           "Kapsam sınırı": "Ürün tamamlanma adımı; gerçek gate/owner açık | Yetki/onay HOLD | Diğer ön koşullar: T03; E08",
           "MI": "MI-02/03/04/06",
@@ -8771,7 +8771,7 @@
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "Yayın ile G7/G8 ayrımı planda",
+          "Son işlem": "2026-12-08 T03/T04: exact D0 source transfer 2/2 product branches; 39 original + 6 split targeted tests PASS; physical/live gate unchanged.",
           "Açık ön koşul": "T03",
           "Kapsam sınırı": "Ürün tamamlanma adımı; gerçek gate/owner açık | Yetki/onay HOLD | Diğer ön koşullar: T03; E10",
           "MI": "MI-02/03/04/06",
@@ -8793,7 +8793,7 @@
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "D0 WorkItemRequestDraft ve review mevcut",
+          "Son işlem": "2026-12-08 T03/T04: exact D0 source transfer 2/2 product branches; 39 original + 6 split targeted tests PASS; physical/live gate unchanged.",
           "Açık ön koşul": "T02; T03",
           "Kapsam sınırı": "Ürün tamamlanma adımı; gerçek gate/owner açık | Yetki/onay HOLD | Diğer ön koşullar: T02/T03; E02",
           "MI": "MI-02/03/04/06",
@@ -11650,9 +11650,9 @@
           "İlk teşhis (öneri)": "Project head, revision ve WorkOwner eşleşmesini incele. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
           "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: Mevcut fiziksel eşdeğer ve onaylı proje politikası. Güvenlik veya otorite kapısını bypass etme.",
           "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-backend/app/core/transaction/readback_review.py",
-          "Kesin sınıf/metot/API/DB/event": "EŞLEME BEKLİYOR — exact symbol/endpoint/table/event yalnız kaynak ve katalog incelemesiyle kaydedilecek.",
-          "Onarım doğrulaması": "Doğru revision, tek WorkOwner. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor. | D0 ilgili paket düzeyi 39/39 PASS; satır bazında fiziksel oracle/kabul açık.",
-          "Rollback / onarım sınırı": "Mevcut HOLD ve bağımsız kapıları korunur. Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
+          "Kesin sınıf/metot/API/DB/event": "ProjectRevisionPin; inspect_workitem_authority_readback (D0 readback only; unchanged module)",
+          "Onarım doğrulaması": "39 original command/readback + 6 targeted D0; not physical FK/Project authority. Catalog: https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/afae7ee55f385604001036c987155ac5a61a5569/catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json",
+          "Rollback / onarım sınırı": "Normal scoped revert of afae7ee55f385604001036c987155ac5a61a5569; candidate 4843c4114e52e28d67cf60d9457c1bbf32157ee7 separately. No persisted data touched; actual authority/COMMIT/IV remains HOLD.",
           "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı"
         },
         {
@@ -11662,9 +11662,9 @@
           "İlk teşhis (öneri)": "Plan digest, project ref ve approval kaydını karşılaştır. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
           "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: Gerçek approved plan ve stale revision kontrolü. Güvenlik veya otorite kapısını bypass etme.",
           "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-backend/app/core/orchestrator/research_command_review.py",
-          "Kesin sınıf/metot/API/DB/event": "EŞLEME BEKLİYOR — exact symbol/endpoint/table/event yalnız kaynak ve katalog incelemesiyle kaydedilecek.",
-          "Onarım doğrulaması": "Plan gerçek proje ve onayla eşleşir. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor. | D0 ilgili paket düzeyi 39/39 PASS; satır bazında fiziksel oracle/kabul açık.",
-          "Rollback / onarım sınırı": "Mevcut HOLD ve bağımsız kapıları korunur. Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
+          "Kesin sınıf/metot/API/DB/event": "bind_research_command; ResearchPlanBinding.to_workitem_draft (D0 only)",
+          "Onarım doğrulaması": "20 original command + 5 target T03 methods; no approved live plan or authority. Catalog: https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/afae7ee55f385604001036c987155ac5a61a5569/catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json",
+          "Rollback / onarım sınırı": "Normal scoped revert of afae7ee55f385604001036c987155ac5a61a5569; candidate 4843c4114e52e28d67cf60d9457c1bbf32157ee7 separately. No persisted data touched; actual authority/COMMIT/IV remains HOLD.",
           "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı"
         },
         {
@@ -11674,9 +11674,9 @@
           "İlk teşhis (öneri)": "Version, content/provenance digest ve karar kaydını kontrol et. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
           "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: Exact version QA/IV ve H01 release kaydı. Güvenlik veya otorite kapısını bypass etme.",
           "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-backend/app/core/orchestrator/research_command_review.py",
-          "Kesin sınıf/metot/API/DB/event": "EŞLEME BEKLİYOR — exact symbol/endpoint/table/event yalnız kaynak ve katalog incelemesiyle kaydedilecek.",
-          "Onarım doğrulaması": "Immutable yayın ve custody kaydı. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor. | D0 ilgili paket düzeyi 39/39 PASS; satır bazında fiziksel oracle/kabul açık.",
-          "Rollback / onarım sınırı": "Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
+          "Kesin sınıf/metot/API/DB/event": "bind_research_publication_draft; ResearchPublicationCandidate (immutable unpublished D0 package)",
+          "Onarım doğrulaması": "Current original command/readback and target publication binding PASS; no real publication. Catalog: https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/afae7ee55f385604001036c987155ac5a61a5569/catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json",
+          "Rollback / onarım sınırı": "Normal scoped revert of afae7ee55f385604001036c987155ac5a61a5569; candidate 4843c4114e52e28d67cf60d9457c1bbf32157ee7 separately. No persisted data touched; actual authority/COMMIT/IV remains HOLD.",
           "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı"
         },
         {
@@ -11686,9 +11686,9 @@
           "İlk teşhis (öneri)": "Entitlement, binding revision ve revoke durumunu incele. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
           "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: Ayrı binding revision/digest ve revoke. Güvenlik veya otorite kapısını bypass etme.",
           "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-backend/app/core/transaction/intent_authority.py",
-          "Kesin sınıf/metot/API/DB/event": "EŞLEME BEKLİYOR — exact symbol/endpoint/table/event yalnız kaynak ve katalog incelemesiyle kaydedilecek.",
-          "Onarım doğrulaması": "Sadece yetkili tenant kullanır. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor. | D0 ilgili paket düzeyi 39/39 PASS; satır bazında fiziksel oracle/kabul açık.",
-          "Rollback / onarım sınırı": "Mevcut HOLD ve bağımsız kapıları korunur. Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
+          "Kesin sınıf/metot/API/DB/event": "D0 related readback only: WorkTypeScopeBindingPin; inspect_workitem_authority_readback (readback_review.py); real authority path unresolved",
+          "Onarım doğrulaması": "Original readback 19/19 PASS; signed A10 and actual entitlement/revoke NOT_RUN. Catalog: https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/afae7ee55f385604001036c987155ac5a61a5569/catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json",
+          "Rollback / onarım sınırı": "Normal scoped revert of afae7ee55f385604001036c987155ac5a61a5569; candidate 4843c4114e52e28d67cf60d9457c1bbf32157ee7 separately. No persisted data touched; actual authority/COMMIT/IV remains HOLD.",
           "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı"
         },
         {
@@ -11698,9 +11698,9 @@
           "İlk teşhis (öneri)": "İşlem türü, taslak ve sunucu otoritesi alanlarını incele. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
           "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: HUMAN typed işlem bağlantısı; generic bypass yok. Güvenlik veya otorite kapısını bypass etme.",
           "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-backend/app/core/transaction/review.py",
-          "Kesin sınıf/metot/API/DB/event": "EŞLEME BEKLİYOR — exact symbol/endpoint/table/event yalnız kaynak ve katalog incelemesiyle kaydedilecek.",
-          "Onarım doğrulaması": "Typed korumalı işlem ve gerçek yetki. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor. | D0 ilgili paket düzeyi 39/39 PASS; satır bazında fiziksel oracle/kabul açık.",
-          "Rollback / onarım sınırı": "Mevcut HOLD ve bağımsız kapıları korunur. Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
+          "Kesin sınıf/metot/API/DB/event": "WorkItemRequestDraft; inspect_workitem_request; valid_d0_research_project_ref (D0 review only)",
+          "Onarım doğrulaması": "39 original + 6 target tests; typed draft cannot enter generic COMMIT; protected path opens no connection. Catalog: https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/afae7ee55f385604001036c987155ac5a61a5569/catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json",
+          "Rollback / onarım sınırı": "Normal scoped revert of afae7ee55f385604001036c987155ac5a61a5569; candidate 4843c4114e52e28d67cf60d9457c1bbf32157ee7 separately. No persisted data touched; actual authority/COMMIT/IV remains HOLD.",
           "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı"
         },
         {
@@ -13344,8 +13344,8 @@
           "Mimari alt modül ID (öneri)": "NOT_MAPPED",
           "Design Master / ADR bağlantısı": "DEC-30 §4; T1/R1 §3; related ADR-03/04 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/docs/0158/AI_Company_OS_DESIGN_MASTER_DOC_REV_0158_RECOVERY_ADAY.md#L93699-L93726",
           "Kabul testi / oracle eşlemesi": "MVP-03 E03/E05 | Çıkış: Doğru revision, tek WorkOwner",
-          "Geçmiş test kanıtı referansı": "H210;HA — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil",
-          "Eşleme doğrulama durumu": "İLK ÇAPRAZ EŞLEME / ilgili master bölümü ve oracle; exact requirement→method→receipt kapsamı owner doğrulaması bekliyor",
+          "Geçmiş test kanıtı referansı": "H210;HA — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/afae7ee55f385604001036c987155ac5a61a5569/catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json (current D0 regression, not independent acceptance)",
+          "Eşleme doğrulama durumu": "D0 source/method and regression verified; actual acceptance oracle/receipt remains open.",
           "Gerçek kabul durumu": "KABUL YOK / güncel gerçek kabul kanıtı eşlenmedi"
         },
         {
@@ -13354,8 +13354,8 @@
           "Mimari alt modül ID (öneri)": "NOT_MAPPED",
           "Design Master / ADR bağlantısı": "DEC-30 §4; T1/R1 §3; related ADR-03/04 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/docs/0158/AI_Company_OS_DESIGN_MASTER_DOC_REV_0158_RECOVERY_ADAY.md#L93699-L93726",
           "Kabul testi / oracle eşlemesi": "RT-008/018 | Çıkış: Plan gerçek proje ve onayla eşleşir",
-          "Geçmiş test kanıtı referansı": "H210;HA — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil",
-          "Eşleme doğrulama durumu": "İLK ÇAPRAZ EŞLEME / ilgili master bölümü ve oracle; exact requirement→method→receipt kapsamı owner doğrulaması bekliyor",
+          "Geçmiş test kanıtı referansı": "H210;HA — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/afae7ee55f385604001036c987155ac5a61a5569/catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json (current D0 regression, not independent acceptance)",
+          "Eşleme doğrulama durumu": "D0 source/method and regression verified; actual acceptance oracle/receipt remains open.",
           "Gerçek kabul durumu": "KABUL YOK / güncel gerçek kabul kanıtı eşlenmedi"
         },
         {
@@ -13364,8 +13364,8 @@
           "Mimari alt modül ID (öneri)": "D01-M1; D02-M1; D10-M1",
           "Design Master / ADR bağlantısı": "DEC-30 §4; T1/R1 §3; related ADR-03/04 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/docs/0158/AI_Company_OS_DESIGN_MASTER_DOC_REV_0158_RECOVERY_ADAY.md#L93699-L93726",
           "Kabul testi / oracle eşlemesi": "ADR-04 / WorkType publication oracle | Çıkış: Immutable yayın ve custody kaydı",
-          "Geçmiş test kanıtı referansı": "H210;HA — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil",
-          "Eşleme doğrulama durumu": "İLK ÇAPRAZ EŞLEME / ilgili master bölümü ve oracle; exact requirement→method→receipt kapsamı owner doğrulaması bekliyor",
+          "Geçmiş test kanıtı referansı": "H210;HA — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/afae7ee55f385604001036c987155ac5a61a5569/catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json (current D0 regression, not independent acceptance)",
+          "Eşleme doğrulama durumu": "D0 source/method and regression verified; actual acceptance oracle/receipt remains open.",
           "Gerçek kabul durumu": "KABUL YOK / güncel gerçek kabul kanıtı eşlenmedi"
         },
         {
@@ -13374,8 +13374,8 @@
           "Mimari alt modül ID (öneri)": "D02-M2; D12-M3",
           "Design Master / ADR bağlantısı": "DEC-30 §4; T1/R1 §3; related ADR-03/04 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/docs/0158/AI_Company_OS_DESIGN_MASTER_DOC_REV_0158_RECOVERY_ADAY.md#L93699-L93726",
           "Kabul testi / oracle eşlemesi": "ADR-04 / tenant binding oracle | Çıkış: Sadece yetkili tenant kullanır",
-          "Geçmiş test kanıtı referansı": "H210;HA — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil",
-          "Eşleme doğrulama durumu": "İLK ÇAPRAZ EŞLEME / ilgili master bölümü ve oracle; exact requirement→method→receipt kapsamı owner doğrulaması bekliyor",
+          "Geçmiş test kanıtı referansı": "H210;HA — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/afae7ee55f385604001036c987155ac5a61a5569/catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json (current D0 regression, not independent acceptance)",
+          "Eşleme doğrulama durumu": "D0 source/method and regression verified; actual acceptance oracle/receipt remains open.",
           "Gerçek kabul durumu": "KABUL YOK / güncel gerçek kabul kanıtı eşlenmedi"
         },
         {
@@ -13384,8 +13384,8 @@
           "Mimari alt modül ID (öneri)": "NOT_MAPPED",
           "Design Master / ADR bağlantısı": "DEC-30 §4; T1/R1 §3; related ADR-03/04 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/docs/0158/AI_Company_OS_DESIGN_MASTER_DOC_REV_0158_RECOVERY_ADAY.md#L93699-L93726",
           "Kabul testi / oracle eşlemesi": "MVP-03 E02/E04/E10 | Çıkış: Typed korumalı işlem ve gerçek yetki",
-          "Geçmiş test kanıtı referansı": "H210;HA — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil",
-          "Eşleme doğrulama durumu": "İLK ÇAPRAZ EŞLEME / ilgili master bölümü ve oracle; exact requirement→method→receipt kapsamı owner doğrulaması bekliyor",
+          "Geçmiş test kanıtı referansı": "H210;HA — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/afae7ee55f385604001036c987155ac5a61a5569/catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json (current D0 regression, not independent acceptance)",
+          "Eşleme doğrulama durumu": "D0 source/method and regression verified; actual acceptance oracle/receipt remains open.",
           "Gerçek kabul durumu": "KABUL YOK / güncel gerçek kabul kanıtı eşlenmedi"
         },
         {
@@ -18818,8 +18818,8 @@
   "next_tasks": {
     "schema": "1.0",
     "snapshot_id": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
-    "canonical": "ac013a82276c8240c0a7475dcd48b9ce05e452e2",
-    "candidate": "32ff8de83324ec56d1324f3d6155903ee0e5777c",
+    "canonical": "afae7ee55f385604001036c987155ac5a61a5569",
+    "candidate": "4843c4114e52e28d67cf60d9457c1bbf32157ee7",
     "classification": "OPERATIONAL_QUEUE_NOT_AUTHORITY_OR_ACCEPTANCE",
     "policy": {
       "ready": "Only verified bounded action; read-only review does not clear gate.",
@@ -18953,8 +18953,8 @@
         "prerequisites": [],
         "status": "HOLD",
         "scope": "Existing canonical gate; no new acceptance criterion.",
-        "latest_preflight_ref": "progress/GOAL_INTEGRATION.json#h01_t03_original_replay_20261207",
-        "latest_preflight": "2026-12-07 T03: 39/39 original D0 tests PASS (20 command + 19 readback); 24/24 SHA256 exact both manifests. Physical release/authority/COMMIT HOLD. Next: physical A1 mapping and current immutable publication provenance."
+        "latest_preflight_ref": "progress/GOAL_INTEGRATION.json#h01_t034_exact_boundary_transfer_20261208",
+        "latest_preflight": "2026-12-08 T03/T04: exact D0 source transfer 2/2 product branches; 39 original + 6 split targeted tests PASS; physical/live gate unchanged. Physical A1 mapping/current publication and QA/IV/H01 remain HOLD."
       },
       {
         "id": "T04",
@@ -18965,7 +18965,9 @@
           "CL06"
         ],
         "status": "HOLD",
-        "scope": "Existing canonical gate; no new acceptance criterion."
+        "scope": "Existing canonical gate; no new acceptance criterion.",
+        "latest_preflight_ref": "progress/GOAL_INTEGRATION.json#h01_t034_exact_boundary_transfer_20261208",
+        "latest_preflight": "Protected coordinator negative test PASS without opening connection or mapping; T02/T03/CL06 and strict durable expiry still HOLD."
       },
       {
         "id": "T05",
@@ -19275,12 +19277,19 @@
         "critical_path": "1 IAM / ORG / WorkType",
         "action": "Mevcut fiziksel eşdeğer ve onaylı proje politikası",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "A1 yönü onaylı; fiziksel otorite açık",
+        "last_action": "2026-12-08 T03/T04: exact D0 source transfer 2/2 product branches; 39 original + 6 split targeted tests PASS; physical/live gate unchanged.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "scoped_source_evidence": {
+          "ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/afae7ee55f385604001036c987155ac5a61a5569/catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json",
+          "canonical": "afae7ee55f385604001036c987155ac5a61a5569",
+          "candidate": "4843c4114e52e28d67cf60d9457c1bbf32157ee7",
+          "classification": "D0_SOURCE_TRANSFER_NOT_GATE_CLOSURE",
+          "remaining": "Mevcut fiziksel eşdeğer ve onaylı proje politikası"
+        }
       },
       {
         "id": "E01-08",
@@ -19303,12 +19312,19 @@
         "critical_path": "1 IAM / ORG / WorkType",
         "action": "Gerçek approved plan ve stale revision kontrolü",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "D0 sabit plan binder mevcut",
+        "last_action": "2026-12-08 T03/T04: exact D0 source transfer 2/2 product branches; 39 original + 6 split targeted tests PASS; physical/live gate unchanged.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "scoped_source_evidence": {
+          "ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/afae7ee55f385604001036c987155ac5a61a5569/catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json",
+          "canonical": "afae7ee55f385604001036c987155ac5a61a5569",
+          "candidate": "4843c4114e52e28d67cf60d9457c1bbf32157ee7",
+          "classification": "D0_SOURCE_TRANSFER_NOT_GATE_CLOSURE",
+          "remaining": "Gerçek approved plan ve stale revision kontrolü"
+        }
       },
       {
         "id": "E01-09",
@@ -19331,12 +19347,19 @@
         "critical_path": "1 IAM / ORG / WorkType",
         "action": "Exact version QA/IV ve H01 release kaydı",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "RESEARCH@mvp03-request-1-rc1; dar yayın sahibi atanmış",
+        "last_action": "2026-12-08 T03/T04: exact D0 source transfer 2/2 product branches; 39 original + 6 split targeted tests PASS; physical/live gate unchanged.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "scoped_source_evidence": {
+          "ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/afae7ee55f385604001036c987155ac5a61a5569/catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json",
+          "canonical": "afae7ee55f385604001036c987155ac5a61a5569",
+          "candidate": "4843c4114e52e28d67cf60d9457c1bbf32157ee7",
+          "classification": "D0_SOURCE_TRANSFER_NOT_GATE_CLOSURE",
+          "remaining": "Exact version QA/IV ve H01 release kaydı"
+        }
       },
       {
         "id": "E01-10",
@@ -19359,12 +19382,19 @@
         "critical_path": "1 IAM / ORG / WorkType",
         "action": "Ayrı binding revision/digest ve revoke",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "Yayın ile G7/G8 ayrımı planda",
+        "last_action": "2026-12-08 T03/T04: exact D0 source transfer 2/2 product branches; 39 original + 6 split targeted tests PASS; physical/live gate unchanged.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "scoped_source_evidence": {
+          "ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/afae7ee55f385604001036c987155ac5a61a5569/catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json",
+          "canonical": "afae7ee55f385604001036c987155ac5a61a5569",
+          "candidate": "4843c4114e52e28d67cf60d9457c1bbf32157ee7",
+          "classification": "D0_SOURCE_TRANSFER_NOT_GATE_CLOSURE",
+          "remaining": "Ayrı binding revision/digest ve revoke"
+        }
       },
       {
         "id": "E01-11",
@@ -19388,12 +19418,19 @@
         "critical_path": "1 IAM / ORG / WorkType",
         "action": "HUMAN typed işlem bağlantısı; generic bypass yok",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "D0 WorkItemRequestDraft ve review mevcut",
+        "last_action": "2026-12-08 T03/T04: exact D0 source transfer 2/2 product branches; 39 original + 6 split targeted tests PASS; physical/live gate unchanged.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "scoped_source_evidence": {
+          "ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/afae7ee55f385604001036c987155ac5a61a5569/catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json",
+          "canonical": "afae7ee55f385604001036c987155ac5a61a5569",
+          "candidate": "4843c4114e52e28d67cf60d9457c1bbf32157ee7",
+          "classification": "D0_SOURCE_TRANSFER_NOT_GATE_CLOSURE",
+          "remaining": "HUMAN typed işlem bağlantısı; generic bypass yok"
+        }
       },
       {
         "id": "E01-12",
@@ -24938,5 +24975,165 @@
     "raw_logs": "Local archive; GitHub record stores exact hashes only",
     "limits": "Current original readback and physical/signed tests NOT_RUN; no product branch or manifest change. Full source archive unavailable. No real IAM, release or COMMIT.",
     "next": "T03 A1 approved mapping/publication; T02 source owner A10 reconciliation and actual issuer/ORG; T04 approved physical PostgreSQL and strict durability proof."
+  },
+  "h01_t034_exact_boundary_transfer_20261208": {
+    "date": "2026-12-08",
+    "classification": "CONTROLLED_D0_SOURCE_TRANSFER_NOT_RUNTIME_OR_ACCEPTANCE",
+    "canonical": "afae7ee55f385604001036c987155ac5a61a5569",
+    "candidate": "4843c4114e52e28d67cf60d9457c1bbf32157ee7",
+    "previous_governance": "a17dae538dddd802877a607765b983d608433c91",
+    "parents": {
+      "canonical": "ac013a82276c8240c0a7475dcd48b9ce05e452e2",
+      "candidate": "32ff8de83324ec56d1324f3d6155903ee0e5777c",
+      "governance": "a17dae538dddd802877a607765b983d608433c91"
+    },
+    "catalog": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/afae7ee55f385604001036c987155ac5a61a5569/catalog/revisions/H01_T034_EXACT_BOUNDARY_TRANSFER_20261208.json",
+    "catalog_blob": "2694caa862c8a16c88cce9e8cbfe9fb6ac3c2c34",
+    "scope": [
+      "E01-07",
+      "E01-08",
+      "E01-09",
+      "E01-10",
+      "E01-11"
+    ],
+    "source_transfer": "PASS_2_OF_2_BRANCHES_READBACK",
+    "source_changes": [
+      {
+        "path": "ai-company-os-backend/app/core/transaction/review.py",
+        "old": "92ff17b24cac54357a54e808d14884d532f5e9ec",
+        "blob": "0c544319b12d3780d8a59e3df60cddbf620be882",
+        "bytes": 8563,
+        "sha256": "5e0c8ef00907a7d96996d8e3267ea3e0ef68f652bdfdf935c482b22102ec2b67"
+      },
+      {
+        "path": "ai-company-os-backend/app/core/orchestrator/research_command_review.py",
+        "old": "99ab2fe6fb0e23edca5627cebd4b5e6702fb57fc",
+        "blob": "ebdf3311914f208ae59c3355ee197e14ab1d020f",
+        "bytes": 10319,
+        "sha256": "e6c4851a19422242e232336a7cf7d187ca5517c543d3812b7090949d557d6c35"
+      },
+      {
+        "path": "ai-company-os-backend/tests/test_t034_exact_boundary_20261208.py",
+        "old": null,
+        "blob": "489aaf7023f6defe3aa66900215a7845356d67b9",
+        "bytes": 4727,
+        "sha256": "e50ca87532eab18f1d280576f5033c0f107ffda1f21e840060b8a3b30743a55a"
+      }
+    ],
+    "manifest": {
+      "canonical": 590,
+      "candidate": 598,
+      "matching_candidate_payloads": 585,
+      "divergences": 13,
+      "verification": "Complete Git trees and manifest path/byte sizes; changed exact local SHA256 and blob; not full local rehash"
+    },
+    "tests": {
+      "environment": "Python 3.13.5 Linux stdlib only; isolated reconstructed closure verified against both parent trees",
+      "original": 39,
+      "target": 6,
+      "unique_selected": 45,
+      "failures": 0,
+      "skipped": 0,
+      "commands": [
+        "PYTHONDONTWRITEBYTECODE=1 python -B -m unittest discover -s tests -p 'test_*mvp03.py' -v",
+        "PYTHONDONTWRITEBYTECODE=1 python -B -m unittest discover -s tests -p 'test_t034_exact_boundary_20261208.py' -v"
+      ],
+      "parent_closure": 23,
+      "previous_iam": "14/14 earlier, not rerun or transferred",
+      "logs": [
+        {
+          "path": "tests/evidence/h01-t034-transfer-20261208/original_current.log",
+          "blob": "d494e6163708c04de7ea3ec4cb38af258e052908",
+          "sha256": "1d63ac913262657961d8af56e7a0a0610323347ba0ff98330e78673c86f92f89"
+        },
+        {
+          "path": "tests/evidence/h01-t034-transfer-20261208/target_current.log",
+          "blob": "15babbe6721869290b7617ba83bb5b96126b75cb",
+          "sha256": "08a2e2728be2b18cc411b061e0714027d59f124c1b6ac28f38805f6a90b5eb17"
+        }
+      ]
+    },
+    "owner_disposition": {
+      "open_prs": 45,
+      "matching_prs": [
+        2,
+        3,
+        56
+      ],
+      "historical_prs_2_3": "79b2b442f51bb5ea7706a33a5f9f1e7aed258cd4 predates WorkItem; not promoted",
+      "pr56_head": "32ff8de83324ec56d1324f3d6155903ee0e5777c",
+      "iam_prs": [
+        19,
+        31,
+        56
+      ],
+      "iam": "A10 divergent; retain both original variants unchanged",
+      "disposition": "Exact isolated D0 T03 scope transfer, no active divergent writer for the two WorkItem paths observed in open PRs; no claim about uncommitted work."
+    },
+    "maintenance": {
+      "symptom": "Incorrect synthetic match for non-plain project/scope/plan/version/digest references",
+      "root_cause": "Subclass equality before exact type checks",
+      "symbols": [
+        "valid_d0_research_project_ref",
+        "inspect_workitem_request",
+        "bind_research_command",
+        "ResearchPlanBinding.to_workitem_draft",
+        "bind_research_publication_draft"
+      ],
+      "repair": "Existing boundaries reject non-plain references before equality; original fixture and all authority flags preserved",
+      "verification": "39 original command/readback + 6 split target tests; no connection in protected T1",
+      "rollback": "Normal scoped revert of these two replacements, new regression file and associated manifest/catalog/handover; no persisted data touched"
+    },
+    "task_counts_before": {
+      "READY": 0,
+      "IN_PROGRESS": 0,
+      "PARTIAL": 0,
+      "BLOCKED": 104,
+      "HOLD": 13,
+      "DONE": 18,
+      "NOT_RUN": 0,
+      "PLANNED": 26
+    },
+    "task_counts_after": {
+      "READY": 0,
+      "IN_PROGRESS": 0,
+      "PARTIAL": 0,
+      "BLOCKED": 104,
+      "HOLD": 13,
+      "DONE": 18,
+      "NOT_RUN": 0,
+      "PLANNED": 26
+    },
+    "stable_functions": 141,
+    "operational_steps": 161,
+    "metrics_before": {
+      "source": "584/597",
+      "plan": "55/170",
+      "core": "12/16",
+      "ui": "21/40",
+      "cl06": "4/10",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7",
+      "integration": "HESAPLANAMADI",
+      "weighted": "HESAPLANAMADI"
+    },
+    "metrics_after": {
+      "source": "585/598",
+      "plan": "55/170",
+      "core": "12/16",
+      "ui": "21/40",
+      "cl06": "4/10",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7",
+      "integration": "HESAPLANAMADI",
+      "weighted": "HESAPLANAMADI"
+    },
+    "root_gate_delta": 0,
+    "acceptance_delta": 0,
+    "limits": "T03 physical A1/actual publication, T02 issuer/A10/ORG and T04 actual protected PG remain HOLD; no new schema, API, event, dependency, real data, grant, CI, main or PROD. No full build/browser or independent acceptance. Full current source ZIP unavailable.",
+    "next": "CL06 physical OCI/security/license; T03 actual A1 physical mapping/current publication; T02 signed A10/real issuer/ORG; T04 strict durable commit proof.",
+    "rollback": "Normal scoped revert of these two replacements, new regression file and associated manifest/catalog/handover; no persisted data touched"
   }
 }
