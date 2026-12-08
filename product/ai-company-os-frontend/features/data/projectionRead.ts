@@ -20,15 +20,25 @@ export function createProjectionReader<T>(key:ProjectionKey,parse:Parser<T>,publ
  let generation=0,active:AbortController|null=null,timer:ReturnType<typeof setTimeout>|undefined,expiry:ReturnType<typeof setTimeout>|undefined;
  // A caller may shorten UI retention for tests, never extend beyond the 30s boundary.
  const retention=Number.isFinite(displayTtlMs)?Math.min(PROJECTION_DISPLAY_TTL_MS,Math.max(1,displayTtlMs)):PROJECTION_DISPLAY_TTL_MS;
- function cancel(){generation++;if(timer!==undefined)clearTimeout(timer);timer=undefined;if(expiry!==undefined)clearTimeout(expiry);expiry=undefined;active?.abort();active=null;}
- function invalidate(){cancel();publish({phase:'hold',data:null,reason:'STALE'});}
+ // Detach old state before abort listeners can synchronously start a replacement.
+ function retire(){
+  const id=++generation,controller=active,readTimer=timer,displayTimer=expiry;
+  active=null;timer=undefined;expiry=undefined;
+  if(readTimer!==undefined)clearTimeout(readTimer);
+  if(displayTimer!==undefined)clearTimeout(displayTimer);
+  controller?.abort();
+  return id;
+ }
+ function cancel(){retire();}
+ function invalidate(){const id=retire();if(id===generation)publish({phase:'hold',data:null,reason:'STALE'});}
  // Match the existing shared replay visibility boundary even before a visibilitychange event.
  const isHidden=()=>typeof document!=='undefined'&&document.hidden;
  async function read(){
-  cancel();if(isHidden()){invalidate();return;}
-  const id=generation,c=new AbortController(),deadline=performance.now()+timeoutMs;
+  const id=retire();if(id!==generation)return;
+  if(isHidden()){invalidate();return;}
+  const c=new AbortController(),deadline=performance.now()+timeoutMs;
   const timedOut=()=>performance.now()>=deadline;
-  const timeout=()=>{if(id!==generation)return;cancel();publish({phase:'hold',data:null,reason:'TIMEOUT'});};
+  const timeout=()=>{if(id!==generation)return;const retired=retire();if(retired===generation)publish({phase:'hold',data:null,reason:'TIMEOUT'});};
   active=c;publish({phase:'loading',data:null});
   // Publication may synchronously replace the reader or consume its deadline.
   // Only the still-current generation may own timers or start transport.
