@@ -339,3 +339,7 @@ See docs/UI-P10J/P10J09_REAL_UI_REVIEW.md, tests/evidence/TEST_EVIDENCE_UI_P10J0
 
 ## INT-E03 — D0 readiness state map (2026-12-08)
 [Scoped implementation and maintenance](../../catalog/revisions/H01_INT_E03_05_READINESS_STATE_20261208.json). Existing diagnostic scheduler only; no normative or authority change.
+
+
+## INT-E02 — D0 Outbox exact reference boundary (2026-12-08)
+[Scoped implementation and maintenance](../../catalog/revisions/H01_INT_E02_13_OUTBOX_EXACT_20261208.json). Existing read-only classification only; T1/R1 §§4–6 and all independent/authority gates unchanged.

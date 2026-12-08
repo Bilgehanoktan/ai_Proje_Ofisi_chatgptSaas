@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from enum import Enum
 import re
-from app.core.agent_runtime.lifecycle import Scope, valid_scope, token, uint, LeaseObservation, ClockSample, inspect_lease
+from app.core.agent_runtime.lifecycle import Scope, valid_scope, token, uint, LeaseObservation, ClockSample, inspect_lease, valid_lease
 
 
 class Phase(str, Enum):
@@ -46,13 +46,27 @@ class OutboxReview:
     decision: str = 'HOLD'
 
 
+def _exact_scope(scope: object) -> bool:
+    return (type(scope) is Scope
+            and all(type(v) is str for v in (
+                scope.tenant_id, scope.company_id, scope.environment_id, scope.plan_revision,
+                scope.task_id, scope.run_id, scope.agent_instance_id, scope.principal_id))
+            and valid_scope(scope))
+
+
+def _exact_lease(lease: object) -> bool:
+    return (type(lease) is LeaseObservation and _exact_scope(lease.scope)
+            and type(lease.lease_id) is str and type(lease.grant_id) is str
+            and valid_lease(lease))
+
+
 def valid_outbox(o: object) -> bool:
-    return (isinstance(o, OutboxObservation) and valid_scope(o.scope)
-            and all(token(v) for v in (o.effect_key, o.event_id, o.outbox_id))
-            and isinstance(o.request_digest, str) and re.fullmatch(r'[0-9a-f]{64}', o.request_digest) is not None
-            and isinstance(o.phase, Phase)
+    return (type(o) is OutboxObservation and _exact_scope(o.scope)
+            and all(type(v) is str and token(v) for v in (o.effect_key, o.event_id, o.outbox_id))
+            and type(o.request_digest) is str and re.fullmatch(r'[0-9a-f]{64}', o.request_digest) is not None
+            and type(o.phase) is Phase
             and all(uint(v) for v in (o.claim_generation, o.fence, o.policy_epoch, o.witness_epoch))
-            and all(v is None or token(v) for v in (o.commit_ref, o.claim_owner, o.lease_id,
+            and all(v is None or (type(v) is str and token(v)) for v in (o.commit_ref, o.claim_owner, o.lease_id,
                     o.send_intent_ref, o.provider_correlation, o.reconciliation_ref)))
 
 
@@ -78,10 +92,14 @@ def inspect_outbox(sample: OutboxObservation, expected: OutboxObservation | None
         return OutboxReview('LOCAL_HOLD', 'CLAIM_AND_LIVE_PEP_REQUIRED')
     if sample.phase != Phase.CLAIMED or sample.claim_generation == 0 or not sample.claim_owner:
         return OutboxReview('UNKNOWN_HOLD', 'CLAIM_INVALID')
-    if (not isinstance(lease, LeaseObservation) or lease.scope != sample.scope
+    if (not _exact_lease(lease) or lease.scope != sample.scope
             or sample.claim_owner != lease.scope.principal_id or sample.lease_id != lease.lease_id
             or (sample.fence, sample.policy_epoch, sample.witness_epoch) != (lease.fence, lease.policy_epoch, lease.witness_epoch)):
         return OutboxReview('UNKNOWN_HOLD', 'CLAIM_LEASE_BINDING_MISMATCH')
+    if not _exact_lease(lease_reference):
+        return OutboxReview('UNKNOWN_HOLD', 'LEASE_REFERENCE_INVALID_OR_MISSING')
+    if type(clock) is not ClockSample:
+        return OutboxReview('UNKNOWN_HOLD', 'CLOCK_SAMPLE_INVALID')
     check = inspect_lease(lease, lease_reference, clock)
     if check.freshness != 'FRESH':
         return OutboxReview('UNKNOWN_HOLD', check.reason, decision=check.decision)

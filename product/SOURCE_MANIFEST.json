@@ -283,8 +283,8 @@
       "sha256": "32ac801451c0532bf09fcee53d4f9121d33767d15acfa1006f78d6fb76b0d645"
     },
     "ai-company-os-backend/app/core/event_store/outbox_review.py": {
-      "bytes": 4408,
-      "sha256": "3ee900c996cc1bdc30668c7011d5e7963cf890e5caf7f09000782f0b523e282b"
+      "bytes": 5237,
+      "sha256": "0ced6c8f5bfa85f792e782d38858934f8717de2a7844abfe26e56fc195d9a2dd"
     },
     "ai-company-os-backend/app/core/event_store/plan_history_review.py": {
       "bytes": 10215,
@@ -2409,6 +2409,10 @@
     "ai-company-os-backend/tests/test_readiness_exact_state_20261208.py": {
       "bytes": 2204,
       "sha256": "10f6cc1535fc2861d223b910509484927451148b32033629a2e1be964c5c82cd"
+    },
+    "ai-company-os-backend/tests/test_outbox_exact_boundary.py": {
+      "bytes": 4400,
+      "sha256": "9fecbe7888768a99e5cb1a024f46d186286c148476818edff7d5a4eef21a1c04"
     }
   },
   "parent_source_manifest_blob": "ca790b2764136692eb4ac1c7e09264fb22d41ea4",
@@ -3217,5 +3221,17 @@
       "ai-company-os-backend/tests/test_readiness_exact_state_20261208.py"
     ],
     "tests": "36/36 PASS; 31 original, 5 new; exit 0"
+  },
+  "h01_int_e02_13_outbox_exact_20261208": {
+    "parent_git_commit": "9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a",
+    "parent_manifest_blob": "2ea825df541f8511b4609d1ba387a7d5c35a12c3",
+    "governance": "0e9715ac3c131c9f7c921769d7ff85116b0f09f4",
+    "catalog": "catalog/revisions/H01_INT_E02_13_OUTBOX_EXACT_20261208.json",
+    "classification": "COMMON_D0_OUTBOX_EXACT_BOUNDARY_FIX_NOT_LIVE_ACCEPTANCE",
+    "paths": [
+      "ai-company-os-backend/app/core/event_store/outbox_review.py",
+      "ai-company-os-backend/tests/test_outbox_exact_boundary.py"
+    ],
+    "tests": "17/17 PASS; 11 original + 6 new; exit 0"
   }
 }
