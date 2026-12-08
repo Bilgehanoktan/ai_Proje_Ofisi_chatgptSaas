@@ -550,3 +550,10 @@ Canonical `afae7ee55f385604001036c987155ac5a61a5569`, candidate `4843c4114e52e28
 
 ## 08.12.2026 — A1 D0 WorkItem readback (latest)
 Canonical `0cee1f67d56db44848dcf80e2f8a84ee4e2aa706`, candidate `5f2f5827b1d1777cf74e0c6b9895be404d8cab1d`; existing readback module and existing regression file integrated. Baseline 5 targeted methods had 35 failed subchecks; 19 original + 5 new + 11 admission = 35/35 selected PASS, 24 exact closure pins on both parent trees. Current WorkType source provenance cross-reference: historical 4/8 still exact, all 8 current pins reviewed, immutable candidate remains unpublished. PR55 stronger current resolver retained; CL06 physical branch unchanged; PR10/46/52 no reviews. 590/598 manifest entries, 585/598 matching payloads; 13 source differences unchanged. 161 operational steps / 141 stable functions: DONE 18 READY 0 BLOCKED 104 HOLD 13 PLANNED 26; no gate or acceptance delta. Final A1 physical DDL/authority, T02 issuer/A10 and T04 protected COMMIT HOLD. [Catalog and raw current logs](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/0cee1f67d56db44848dcf80e2f8a84ee4e2aa706/catalog/revisions/H01_T03_A1_READBACK_20261208.json). Full binary ZIP unavailable; scoped local evidence. Normal scoped revert.
+
+
+### 08.12.2026 — E05-01 mevcut adayın yeniden doğrulanması
+
+- 7 Aralık karantina adayı güncel D0 bağımlılıklarıyla 47/47 PASS; yeni aday üretilmedi, kanonik aktarım HOLD (CL02 signed consumer ve owner).
+- CL03/04: 20 nested arşiv, 631 metin, 1 boyut atlaması, 0 eşleşme; 71 özgün test hâlâ eksik. CL06 fiziksel kanıt değişmedi.
+- 161 görev: 18 DONE, 0 READY, 104 BLOCKED, 13 HOLD, 26 PLANNED. Kabul ve kaynak delta 0. Ana JSON kayıt: h01_e05_existing_candidate_revalidation_20261208.

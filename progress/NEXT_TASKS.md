@@ -45,3 +45,10 @@ Canonical `f2e029a6da83bc11327dc970a8c2e1af8533679a`, candidate `889bab154924d00
 
 ## 08.12.2026 — INT-E09 current D0 source transfer (latest)
 Canonical `ac013a82276c8240c0a7475dcd48b9ce05e452e2`, candidate `32ff8de83324ec56d1324f3d6155903ee0e5777c`. 1 existing module fixed, 1 previously developed test file added; 34/34 current exact D0 PASS, 23 parent source/test pins, 4/4 MI owner preimages; H01 §0.5 scoped technical disposition. 589/597 manifest entries; 584/597 matching candidate payloads, 13 A/B/C differences remain. E09-01, E09-03 live T07 BLOCKED; E09-05 HOLD. 141 stable functions / 161 steps: DONE 18, READY 0, IN_PROGRESS 0, BLOCKED 104, HOLD 13, PLANNED 26; all task and acceptance deltas 0. No real ledger, COMMIT, spend, signed runtime, full build/browser or IV acceptance. [Catalog and raw logs](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ac013a82276c8240c0a7475dcd48b9ce05e452e2/catalog/revisions/H01_INT_E09_BUDGET_EXACT_VALUE_20261208_R2.json). Full current ZIP unavailable. Next CL06 physical OCI/security/license, T03 current WorkType/physical A1, T02 actual issuer/ORG. Historical snapshots above retained; latest values in GOAL_INTEGRATION.json.
+
+
+### 08.12.2026 — E05-01 mevcut adayın yeniden doğrulanması
+
+- 7 Aralık karantina adayı güncel D0 bağımlılıklarıyla 47/47 PASS; yeni aday üretilmedi, kanonik aktarım HOLD (CL02 signed consumer ve owner).
+- CL03/04: 20 nested arşiv, 631 metin, 1 boyut atlaması, 0 eşleşme; 71 özgün test hâlâ eksik. CL06 fiziksel kanıt değişmedi.
+- 161 görev: 18 DONE, 0 READY, 104 BLOCKED, 13 HOLD, 26 PLANNED. Kabul ve kaynak delta 0. Ana JSON kayıt: h01_e05_existing_candidate_revalidation_20261208.

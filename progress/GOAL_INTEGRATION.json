@@ -2699,7 +2699,7 @@
           "Bağlantı": "Skill Engine → Runtime",
           "Öncelik": "P0",
           "Durum": "ADAY TESTLİ",
-          "Mevcut kanıt / tekrar etme": "INT-E03/E05 51/51; manifest_review aday",
+          "Mevcut kanıt / tekrar etme": "INT-E03/E05 51/51 (07.12 tarihsel); aynı karantina adayının 08.12 güncel D0 closure 47/47 PASS; signed consumers ve aktarım HOLD; yeni ürün kazanımı yok.",
           "Sadece kalan iş": "PR2/3 owner ve signed recovered consumers",
           "Bağımlılık / engel": "CL02; PR2/3",
           "Ölçülebilir çıkış": "Exact source/type/version pin",
@@ -2712,10 +2712,10 @@
           "İlk teşhis (öneri)": "Exact source/type/version pin ve aday postimage kontrol et. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
           "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: PR2/3 owner ve signed recovered consumers. Güvenlik veya otorite kapısını bypass etme.",
           "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-backend/app/engines/skill_engine/manifest_review.py",
-          "Kaynak blob / doğrulama": "26c4eea34bb938ae4e9a311d9331d3ccab77487d @ 3ee809241c8649c57c3e54939e35bb715cd4e092; Git tree path/blob doğrulandı; sembol/çağrı ilişkisi doğrulanmadı.",
-          "Kesin sınıf/metot/API/DB/event": "EŞLEME BEKLİYOR — exact symbol/endpoint/table/event yalnız kaynak ve katalog incelemesiyle kaydedilecek.",
+          "Kaynak blob / doğrulama": "Kanonik preimage 26c4eea34bb938ae4e9a311d9331d3ccab77487d; mevcut aday 6594ff18628195c9e9fbde6826020934d6ae9301; exact aday 47/47 D0 PASS; transfer HOLD.",
+          "Kesin sınıf/metot/API/DB/event": "manifest_review.py: _plain_scope(), valid_manifest(), inspect_skill(); resolver.py: inspect_capabilities() (D0, gerçek yetki değil).",
           "Girdi/çıktı sözleşmesi": "Bağlantı düzeyi: Skill Engine → Runtime. Kesin şema, tip, örnek ve hata kodu henüz doğrulanmadı; plan §18–19 esas.",
-          "Onarım doğrulaması": "Exact source/type/version pin. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor.",
+          "Onarım doğrulaması": "Mevcut aday 47/47 D0 PASS; gerçek signed consumer/owner kapısı açık. Log SHA256: 6ff32314b8e8dc43d29c7fe58a45e0ee96179230829eb5c3a7cc5bc4b5b59816",
           "Rollback / onarım sınırı": "Mevcut HOLD ve bağımsız kapıları korunur. Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
           "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı",
           "Design Master / ADR bağlantısı": "DEC-30 §§8–9; related ADR-03/04/12 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/docs/0158/AI_Company_OS_DESIGN_MASTER_DOC_REV_0158_RECOVERY_ADAY.md#L93828-L93908",
@@ -2736,7 +2736,7 @@
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "INT-E03/E05 51/51; manifest_review aday"
+          "Son işlem": "INT-E03/E05 51/51 (07.12 tarihsel); aynı karantina adayının 08.12 güncel D0 closure 47/47 PASS; signed consumers ve aktarım HOLD; yeni ürün kazanımı yok."
         },
         {
           "Takip ID": "E05-02",
@@ -25398,5 +25398,61 @@
     "next": "Exact final A1 mapping and authority custody ratification by Data/Runtime and independent MI10; actual WorkType QA/IV/H01 publication; CL06 physical OCI and signed A10. No new migration or fake grant.",
     "full_current_archive": "NOT_AVAILABLE",
     "rollback": "Scoped normal revert both branch commits and manifest. No persisted data, actual DB, API, event, dependency, IAM grant, release, COMMIT, CI/main/PROD or independent acceptance change."
+  },
+  "h01_e05_existing_candidate_revalidation_20261208": {
+    "date": "2026-12-08",
+    "classification": "EXISTING_QUARANTINED_CANDIDATE_REVALIDATION_NOT_SOURCE_PROMOTION",
+    "canonical": "0cee1f67d56db44848dcf80e2f8a84ee4e2aa706",
+    "candidate": "5f2f5827b1d1777cf74e0c6b9895be404d8cab1d",
+    "governance_parent": "ea22530fcbeee7cf02965ffda5c99bee46b16666",
+    "task": "E05-01",
+    "related": "E05-02",
+    "existing_delivery": "candidates/H01-INT-E03-E05-IDENTITY-BOUNDARIES-20261207/DELIVERY.json",
+    "delivery_blob": "d00996508da50335779d751a8c81bbcf1f9245fc",
+    "existing_postimages": [
+      {
+        "path": "app/engines/skill_engine/manifest_review.py",
+        "blob": "6594ff18628195c9e9fbde6826020934d6ae9301",
+        "sha256": "2840e69feae8e7f849f55db94125313ebdc9ddbff5ee9437e920e5ec044a574f"
+      },
+      {
+        "path": "tests/test_skill_exact_source_type_review.py",
+        "blob": "57e6016b2bbf03f155e6aa91cecaea6c728b874a",
+        "sha256": "30bf9b0aa2fa04c3a82eded3169e77cb52aa7a56ab22c67a826c93091d615fac"
+      }
+    ],
+    "local_test": {
+      "status": "PASS",
+      "count": 47,
+      "scope": "D0 stdlib, 29-file reconstructed closure, exact prior two candidate postimages, current dependencies",
+      "log_sha256": "6ff32314b8e8dc43d29c7fe58a45e0ee96179230829eb5c3a7cc5bc4b5b59816",
+      "modules": [
+        "test_skill_exact_source_type_review",
+        "test_skill_source_reference_boundary",
+        "test_adapter_skill_integration",
+        "test_adapter_pin_boundary",
+        "test_engines_0159b"
+      ],
+      "archive_sha256": "e04d9e8746dab91d7bd96c0af95b8d0ce7774480b3a7d27bab5ce9a7e23bc3fd",
+      "archive_scope": "local evidence; not uploaded to GitHub"
+    },
+    "duplicate_disposition": "Initial local alternative fix discarded from promotion after identifying exact 7 December candidate. No new product functionality, no new tests credited; no acceptance delta.",
+    "cl03_cl04": {
+      "nested_archives": 20,
+      "text_entries": 631,
+      "oversize_skipped": 1,
+      "hits": 0,
+      "known": 88,
+      "missing": 71,
+      "original_run": "0/159 NOT_RUN",
+      "status": "BLOCKED"
+    },
+    "cl06": {
+      "head": "54ed4663893125fc81dcd5c19e9b9caa8805bfd3",
+      "status": "BLOCKED",
+      "reason": "No new physical OCI or PostgreSQL evidence; Docker/psql unavailable locally."
+    },
+    "remaining": "PR2/3 owner review, CL02 signed recovered consumers; no source transfer, no grants, no independent acceptance.",
+    "status_delta": 0
   }
 }
