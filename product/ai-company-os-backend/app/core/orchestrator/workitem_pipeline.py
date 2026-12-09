@@ -145,6 +145,8 @@ def run_connected_workitem_pipeline(
             "principal_id": iam_obs.principal_id,
             "session_id": iam_obs.session_id,
         })
+        if pg_stage.get("workitem_id") != workitem_id:
+            raise ValueError("WORKITEM_PG_IDENTITY_MISMATCH")
     else:
         pg_stage = {"mode": "IN_MEMORY_REVIEW_ONLY", "workitem_id": workitem_id}
 
@@ -230,22 +232,37 @@ def run_connected_workitem_pipeline(
         raise ValueError("WORKITEM_MEMORY_INVARIANT_VIOLATION")
 
     # --- Stage 6 (E08): Unified Cross-Stage Causal Consistency & Evidence Digest ---
+    task_run_chain = [
+        {
+            "workitem_id": workitem_id,
+            "task_id": obs.scope.task_id,
+            "run_id": obs.scope.run_id,
+            "plan_revision": obs.scope.plan_revision,
+        }
+        for obs in sched_observations
+    ]
     stages = {
         "E06_iam_ceo_command": {
             "principal_id": iam_obs.principal_id,
             "session_kind": iam_obs.kind,
             "workitem_id": workitem_id,
+            "creation_anchor": creation_anchor,
+            "idempotency_key": cmd_binding.idempotency_key,
             "plan_revision": cmd_binding.plan_revision,
             "root_task_id": cmd_binding.root_task_id,
             "command_decision": cmd_binding.decision,
             "request_review_decision": req_review.decision,
             "structural_match": req_review.structural_match,
+            "commit_allowed": req_review.commit_allowed,
+            "dispatch_allowed": cmd_binding.dispatch_allowed,
             "status": "PASS",
         },
         "E02_physical_workitem": pg_stage,
         "E03_plan_dag_scheduler": {
             "workitem_id": workitem_id,
             "plan_revision": cmd_binding.plan_revision,
+            "approved_revision": approved_revision,
+            "root_task_id": cmd_binding.root_task_id,
             "ready_tasks": list(ready),
             "scheduler_decision": getattr(sched_review, "decision", str(sched_review)),
             "status": "PASS",
@@ -255,6 +272,7 @@ def run_connected_workitem_pipeline(
             "run_id": agent_scope.run_id,
             "task_id": agent_scope.task_id,
             "plan_revision": agent_scope.plan_revision,
+            "task_run_chain": task_run_chain,
             "route_decision": route_review.decision,
             "estimated_cost_minor": cost_est.estimated_minor,
             "gateway_class": type(gateway).__name__,

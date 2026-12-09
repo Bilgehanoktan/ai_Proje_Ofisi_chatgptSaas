@@ -62,7 +62,43 @@ class ConnectedWorkItemPipelineTests(unittest.TestCase):
             # Verify every stage carries the EXACT same workitem_id
             for k in ("E06_iam_ceo_command", "E02_physical_workitem", "E03_plan_dag_scheduler", "E04_agentrun_model_gateway", "E05_skill_memory"):
                 self.assertEqual(res.stages[k]["workitem_id"], res.workitem_id)
+            # E03-02: WorkItem <-> Plan Engine revision & root task linkage
+            e03 = res.stages["E03_plan_dag_scheduler"]
+            self.assertEqual(e03["plan_revision"], self.revision)
+            self.assertEqual(e03["approved_revision"], self.revision)
+            self.assertEqual(e03["root_task_id"], res.root_task_id)
+            self.assertEqual(e03["ready_tasks"][0], res.root_task_id)
+            # E04-02: WorkItem -> Task -> AgentRun lossless identity chain
+            chain = res.stages["E04_agentrun_model_gateway"]["task_run_chain"]
+            self.assertGreater(len(chain), 0)
+            for entry in chain:
+                self.assertEqual(entry["workitem_id"], res.workitem_id)
+                self.assertEqual(entry["plan_revision"], self.revision)
+                self.assertEqual(entry["run_id"], f"{res.run_id}-{entry['task_id']}")
+            # E06-05: Binder & Request contract invariants (fail-closed HOLD)
+            e06 = res.stages["E06_iam_ceo_command"]
+            self.assertEqual(e06["creation_anchor"], res.creation_anchor)
+            self.assertEqual(e06["idempotency_key"], "req-connected-001")
+            self.assertTrue(e06["structural_match"])
+            self.assertFalse(e06["commit_allowed"])
+            self.assertFalse(e06["dispatch_allowed"])
             self.assertTrue(res.evidence_digest.startswith("sha256:"))
+
+    def test_pg_persist_hook_identity_mismatch_rejected(self):
+        with tempfile.TemporaryDirectory(prefix="aios_pipe_") as td:
+            with self.assertRaises(ValueError):
+                run_connected_workitem_pipeline(
+                    session_resolver=self.resolver,
+                    human_secret=self.secret,
+                    raw_command_body=self.body,
+                    idempotency_key="req-pg-mismatch",
+                    project_ref="demo-research-project",
+                    retained_plan=self.plan,
+                    publication_package_bytes=self.pub_pkg,
+                    memory_db_path=Path(td) / "memory.d0.sqlite",
+                    memory_snapshot_builder=self._mem_builder,
+                    pg_persist_hook=lambda _p: {"workitem_id": "wi-forged"},
+                )
 
     def test_wrong_human_secret_blocks_before_command_and_engines(self):
         with tempfile.TemporaryDirectory(prefix="aios_pipe_") as td:

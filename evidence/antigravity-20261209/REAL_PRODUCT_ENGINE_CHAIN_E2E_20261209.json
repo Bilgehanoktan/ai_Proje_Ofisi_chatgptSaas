@@ -8,17 +8,21 @@
   "plan_revision": "sha256:6ad8b07933c43b06dffe7de9cb0e582d924449b3823c17f5425ce39086edbeb9",
   "root_task_id": "plan",
   "run_id": "demo-wi-f73eaad1ae41",
-  "evidence_digest": "sha256:f44c04a450839a7daff94d01284798b8ea5173b71f93f4335e38b9378498c324",
+  "evidence_digest": "sha256:afabc1648f5fd491289a573fe0aa8525b8f443dde78c197da60bf397f5d5ba2c",
   "pipeline_stages": {
     "E06_iam_ceo_command": {
       "principal_id": "demo-person",
       "session_kind": "HUMAN",
       "workitem_id": "wi-f73eaad1ae41",
+      "creation_anchor": "sha256:f73eaad1ae415d64210eb8a5b4ca9edee3acc37462e77f6a17a38c3d2517326a",
+      "idempotency_key": "req-connected-pg16-001",
       "plan_revision": "sha256:6ad8b07933c43b06dffe7de9cb0e582d924449b3823c17f5425ce39086edbeb9",
       "root_task_id": "plan",
       "command_decision": "HOLD",
       "request_review_decision": "HOLD",
       "structural_match": true,
+      "commit_allowed": false,
+      "dispatch_allowed": false,
       "status": "PASS"
     },
     "E02_physical_workitem": {
@@ -31,6 +35,8 @@
     "E03_plan_dag_scheduler": {
       "workitem_id": "wi-f73eaad1ae41",
       "plan_revision": "sha256:6ad8b07933c43b06dffe7de9cb0e582d924449b3823c17f5425ce39086edbeb9",
+      "approved_revision": "sha256:6ad8b07933c43b06dffe7de9cb0e582d924449b3823c17f5425ce39086edbeb9",
+      "root_task_id": "plan",
       "ready_tasks": [
         "plan"
       ],
@@ -42,6 +48,38 @@
       "run_id": "demo-wi-f73eaad1ae41",
       "task_id": "plan",
       "plan_revision": "sha256:6ad8b07933c43b06dffe7de9cb0e582d924449b3823c17f5425ce39086edbeb9",
+      "task_run_chain": [
+        {
+          "workitem_id": "wi-f73eaad1ae41",
+          "task_id": "plan",
+          "run_id": "demo-wi-f73eaad1ae41-plan",
+          "plan_revision": "sha256:6ad8b07933c43b06dffe7de9cb0e582d924449b3823c17f5425ce39086edbeb9"
+        },
+        {
+          "workitem_id": "wi-f73eaad1ae41",
+          "task_id": "research",
+          "run_id": "demo-wi-f73eaad1ae41-research",
+          "plan_revision": "sha256:6ad8b07933c43b06dffe7de9cb0e582d924449b3823c17f5425ce39086edbeb9"
+        },
+        {
+          "workitem_id": "wi-f73eaad1ae41",
+          "task_id": "draft",
+          "run_id": "demo-wi-f73eaad1ae41-draft",
+          "plan_revision": "sha256:6ad8b07933c43b06dffe7de9cb0e582d924449b3823c17f5425ce39086edbeb9"
+        },
+        {
+          "workitem_id": "wi-f73eaad1ae41",
+          "task_id": "merge",
+          "run_id": "demo-wi-f73eaad1ae41-merge",
+          "plan_revision": "sha256:6ad8b07933c43b06dffe7de9cb0e582d924449b3823c17f5425ce39086edbeb9"
+        },
+        {
+          "workitem_id": "wi-f73eaad1ae41",
+          "task_id": "qa",
+          "run_id": "demo-wi-f73eaad1ae41-qa",
+          "plan_revision": "sha256:6ad8b07933c43b06dffe7de9cb0e582d924449b3823c17f5425ce39086edbeb9"
+        }
+      ],
       "route_decision": "HOLD",
       "estimated_cost_minor": 7,
       "gateway_class": "DisabledModelGateway",
