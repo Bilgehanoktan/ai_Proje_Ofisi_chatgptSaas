@@ -32,15 +32,30 @@ CREATE TABLE t03_a1_candidate.project_revisions (
     environment_id      TEXT NOT NULL,
     project_id          TEXT NOT NULL,
     revision_no         INTEGER NOT NULL CHECK (revision_no >= 1),
-    parent_revision_no  INTEGER NULL CHECK (parent_revision_no IS NULL OR parent_revision_no = revision_no - 1),
+    parent_revision_no  INTEGER NULL,
     content_digest      TEXT NOT NULL CHECK (content_digest ~ '^sha256:[a-f0-9]{64}$'),
     author_principal_id TEXT NOT NULL,
     created_at          TIMESTAMPTZ NOT NULL DEFAULT now(),
     PRIMARY KEY (tenant_id, company_id, environment_id, project_id, revision_no),
+    CHECK (
+        (revision_no = 1 AND parent_revision_no IS NULL) OR
+        (revision_no > 1 AND parent_revision_no IS NOT NULL AND parent_revision_no = revision_no - 1)
+    ),
     FOREIGN KEY (tenant_id, company_id, environment_id, project_id)
         REFERENCES t03_a1_candidate.project_heads (tenant_id, company_id, environment_id, project_id)
+        ON DELETE RESTRICT,
+    FOREIGN KEY (tenant_id, company_id, environment_id, project_id, parent_revision_no)
+        REFERENCES t03_a1_candidate.project_revisions (tenant_id, company_id, environment_id, project_id, revision_no)
         ON DELETE RESTRICT
 );
+
+-- Link project_heads.current_revision to an existing project_revisions row (deferred for atomic head+rev1 creation)
+ALTER TABLE t03_a1_candidate.project_heads
+    ADD CONSTRAINT fk_project_heads_current_revision
+    FOREIGN KEY (tenant_id, company_id, environment_id, project_id, current_revision)
+    REFERENCES t03_a1_candidate.project_revisions (tenant_id, company_id, environment_id, project_id, revision_no)
+    ON DELETE RESTRICT
+    DEFERRABLE INITIALLY DEFERRED;
 
 -- 3. WorkType Versions (Immutable, platform-scoped publication)
 CREATE TABLE t03_a1_candidate.worktype_versions (
