@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-09",
+  "scope": "CL06 isolated DEV packaging and integrity, not product or independent acceptance",
+  "candidate_code_sha": "bb13cac828aed8319648fe070b82ab91c2e70d97",
+  "producer": {
+    "path": "scripts/cl06_oci_build.py",
+    "lines": [
+      279,
+      300
+    ],
+    "cause": "Copying the entire base layout retained Docker manifest.json pointing to the base 13-layer image; producer updated only index.json to the patched 14-layer image. Existing audit reads the OCI index, not Docker manifest.json."
+  },
+  "original": {
+    "asset_id": 856285313,
+    "release_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/releases/download/cl06-pg16-oci-dev-20261209/postgres-16.16-cl06-patched-oci.tar",
+    "local_bytes": 163778560,
+    "sha256": "ce807dd6693269df79cd5eeb1dd0954757411c87aafa78cb9e6494f08dc83ea6",
+    "github_digest_matches_local": true,
+    "oci_compressed_and_diffid_checks": "14/14 each",
+    "docker_view": {
+      "tags": [
+        "aicos-cl06-local:16.16"
+      ],
+      "layers": 13,
+      "config": "blobs/sha256/76500a7555b1f245546af93974bb208366013cf537fa3038f0bdd493efe0c612",
+      "matches_base": true,
+      "matches_patched": false
+    }
+  },
+  "successor": {
+    "filename": "postgres-16.16-cl06-patched-oci-only.tar",
+    "result": "PASS_LOCAL_OCI_BYTE_INTEGRITY_ONLY",
+    "bytes": 163737600,
+    "tar_sha256": "26f779c5f14daefe32b1bba52a7da9bd844f378491f76e1614a55190fc7a1665",
+    "index_sha256": "27b3164e5915f98ed9b65b097c6a4f08f4554a7332b5b49ac1956192c291e71c",
+    "manifest": "sha256:a83b371c10ea6aafaf247344cac7f404c5cf3bb6d0a46b4e53ac34c2f8ab1f7a",
+    "config": "sha256:fca7e0f88c1af50893d1428872a8999cade368da1b6645bdd9ff7dcd62aa350f",
+    "os": "linux",
+    "architecture": "amd64",
+    "layers": [
+      {
+        "ordinal": 1,
+        "bytes": 28247960,
+        "digest": "sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4",
+        "diff_id": "sha256:606229031e76a82c486df00d2565c45a89bb848a4df0fb315d9c4c47b3682530"
+      },
+      {
+        "ordinal": 2,
+        "bytes": 1320,
+        "digest": "sha256:eddbd751a288933f767b988103c7969b1eeabe790203f15b7c5eb5bfc8c0bd61",
+        "diff_id": "sha256:b719dff76e93235105422215b08d63bc40d4b5039ecd517c3cd85fcfea4ca5e5"
+      },
+      {
+        "ordinal": 3,
+        "bytes": 4534279,
+        "digest": "sha256:402d835448109b9c12422254a771cea814a488187b9a24cc11376e2c218283d1",
+        "diff_id": "sha256:161e9e15cd59b68f433c976c55723ab2e979fb945bf5ec6b5ea08dd98ca166b0"
+      },
+      {
+        "ordinal": 4,
+        "bytes": 1251443,
+        "digest": "sha256:7e992f6b42b265a6987c6e13fab9a2560a3bab49bfcec20aaa009acf6a1e5da5",
+        "diff_id": "sha256:3c0ebf4be417ff4e41fdd9efda35a71ab4b0291c8b5803e91b0c9c1d02869b42"
+      },
+      {
+        "ordinal": 5,
+        "bytes": 8066424,
+        "digest": "sha256:3c1995ad838c49dc170a90e37f8297b5d9cf3b7b2564323d07feef4bed217ba1",
+        "diff_id": "sha256:9b34446d5bc49578f54fec995ee57ffd219d46a7b74e50c3ce4ec40df68144cf"
+      },
+      {
+        "ordinal": 6,
+        "bytes": 1196482,
+        "digest": "sha256:ecaff6200f058269b5b2015ce1d02b4d31b56904e9d53ae86daa6e9a59ffb38b",
+        "diff_id": "sha256:640b276187b16bad3276c83da595086a6a2e82a98655d2e0e8e035455121206a"
+      },
+      {
+        "ordinal": 7,
+        "bytes": 116,
+        "digest": "sha256:9da20d1d0ec63f3ef6914893df6b6c8e41840b372f48b890b479cb683ecd0352",
+        "diff_id": "sha256:e33c2fa72b661b61060faff22cec576962df7a61136460af1d55aa490a0fc6d3"
+      },
+      {
+        "ordinal": 8,
+        "bytes": 3140,
+        "digest": "sha256:e15825153a207d9243345bb0a48e0d56c5ffe9a7756ca8c43c207f5ea33a9212",
+        "diff_id": "sha256:6cdac536285750fc51d76c72c58455f3409ee2ec330eaa139faf8ffbb8c89178"
+      },
+      {
+        "ordinal": 9,
+        "bytes": 118066742,
+        "digest": "sha256:c367c796bb8284d4d7ede9a1563f394f0184648f9535a6c46c03ea8e186f8c06",
+        "diff_id": "sha256:4b7879c9d226a1de699065616b69f951046de3064a608968efa02b0cc41e3040"
+      },
+      {
+        "ordinal": 10,
+        "bytes": 10011,
+        "digest": "sha256:4f8eee7d08eb8460cb9af7372706c2096d5dc78461e73f4f780994dae96a36d2",
+        "diff_id": "sha256:07924e837b36a91f6caeb11d8eb825b915fba930f0ae3c54eeb1a4f5ed76459c"
+      },
+      {
+        "ordinal": 11,
+        "bytes": 168,
+        "digest": "sha256:63eea362794944b459dbe8198cf1df3635e02369b96db603b9d548a37db976f5",
+        "diff_id": "sha256:a44979f8b6791fbf0bd9bc8ccd2537901179e3cde6a5103a71f115b8f65f32f0"
+      },
+      {
+        "ordinal": 12,
+        "bytes": 6101,
+        "digest": "sha256:e07dac1b993663b6cac585677ef3aae718d24d8a27cf8558d6557e560be8afd6",
+        "diff_id": "sha256:c969461aceb04a7288664e9c81d99bb92911adca5871617f05175c29dbcd1ab8"
+      },
+      {
+        "ordinal": 13,
+        "bytes": 182,
+        "digest": "sha256:7f73701e4cc25129953cc1f49a008bb0d07306e14f0bea1e79d6bde76443c046",
+        "diff_id": "sha256:427e1e52d67f8a8ea30cb5191a13c966e190a728f6d30e529996ae0706a893d6"
+      },
+      {
+        "ordinal": 14,
+        "bytes": 2314150,
+        "digest": "sha256:ed01d733edb30452837c6c7d7d0917254614b5ca782fdd291150e3d91c826854",
+        "diff_id": "sha256:8e06899a1e9c17f7c5da5ff48fd58dbe265c3caa04e39a01c807f5ac7fdd89be"
+      }
+    ],
+    "member_count": 18,
+    "docker_manifest_present": false,
+    "construction": "New non-overwriting local TAR; preserved exact OCI layout, index, manifest, config and each of 14 referenced layer byte streams; dropped stale Docker manifest and two unreachable base blobs; normalized TAR headers.",
+    "location": "Windows local delivery only; GitHub binary not uploaded."
+  },
+  "limits": {
+    "database_boot": "NOT_RUN",
+    "product_regression": "NOT_RUN",
+    "historical_26": "Existing isolated evidence retained; image manifest/config/layers unchanged. No new test credit.",
+    "security_license_authority": "HOLD",
+    "physical_acceptance": "HOLD",
+    "original_asset_changed": false,
+    "product_changed": false,
+    "ci_triggered": false
+  },
+  "next": "Producer owner should publish a separately named OCI-only asset after verifying the authorized importer resolves the exact patched manifest and config; never load the original dual-metadata archive by tag. No full rebuild is required for the packaging fix.",
+  "rollback": "Keep original and prior lock as immutable evidence; do not use original ambiguous TAR for runtime. Scoped revert of governance record only."
+}

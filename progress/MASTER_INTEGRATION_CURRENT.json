@@ -24,5 +24,28 @@
     "tests_this_round": "NOT_RUN_DOC_ONLY",
     "rollback": "scoped revert of this commit; retain history",
     "next": "Apply OPT-04 with exact evidence/authority/dependency and execute the first eligible critical action in parallel with root-gate closure"
+  },
+  "h01_cl06_oci_only_delivery_preflight_20261209": {
+    "date": "2026-12-09",
+    "canonical_product": "042ad8736142094b9f27a0e307d8782650e8af77",
+    "governance_parent": "5a1cb97715c33a00470035a6e2ad4152e63d56d8",
+    "head_of_candidate": "bb13cac828aed8319648fe070b82ab91c2e70d97",
+    "results": {
+      "release_bytes_and_oci_integrity": "PASS local SHA + GitHub-advertised digest match; 14/14 compressed digests + 14/14 DiffIDs",
+      "original_packaging": "HOLD divergent OCI/Docker entrypoints; Docker view points to verified base with 13 layers",
+      "local_oci_only_tar": "PASS byte-level proof, same patched image identity; no Docker manifest",
+      "canonical_promotion": "HOLD approved importer, signed physical lock, security/license, T03/T02/T04 and IV remain distinct"
+    },
+    "evidence": "tests/evidence/H01_CL06_OCI_ONLY_REPACK_20261209.json",
+    "blocked_review": {
+      "exact_id_matches": "104/104",
+      "authority_hold_24_plus_21": 45,
+      "remaining_59_authority_hold": 56,
+      "remaining_59_w8_preflight_and_c07": 3,
+      "ready_change": 0,
+      "closed_change": 0,
+      "mvp_change": 0
+    },
+    "rollback": "Normal scoped revert of this evidence commit; original asset not modified."
   }
 }
