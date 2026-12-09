@@ -42,6 +42,29 @@ def _sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def compute_rootfs_tree_sha256(rootfs: Path) -> str:
+    """Compute deterministic SHA-256 over every directory, symlink, and file in the image rootfs."""
+    h = hashlib.sha256()
+    for dirpath, dirnames, filenames in os.walk(rootfs):
+        dirnames.sort()
+        filenames.sort()
+        rel_dir = Path(dirpath).relative_to(rootfs).as_posix()
+        if rel_dir in ("proc", "dev", "sys") or rel_dir.startswith(("proc/", "dev/", "sys/", "tmp/pg_rw")):
+            dirnames[:] = []
+            continue
+        h.update(f"D:{rel_dir}\n".encode("utf-8"))
+        for fn in filenames:
+            p = Path(dirpath) / fn
+            rel = p.relative_to(rootfs).as_posix()
+            if rel == "tmp/pg_rw" or rel.startswith("tmp/pg_rw/"):
+                continue
+            if p.is_symlink():
+                h.update(f"L:{rel}->{os.readlink(p)}\n".encode("utf-8"))
+            elif p.is_file():
+                h.update(f"F:{rel}:{_sha256_file(p)}\n".encode("utf-8"))
+    return h.hexdigest()
+
+
 def load_locked_oci_config(lock_file: Path = DEFAULT_LOCK_FILE) -> dict[str, object]:
     if not lock_file.exists():
         raise FileNotFoundError(f"CL06_LOCK_MISSING:{lock_file}")
@@ -88,6 +111,14 @@ def verify_package_and_bind_rootfs(
     if actual_dpkg_sha != EXPECTED_DPKG_STATUS_SHA256:
         raise ValueError(
             f"CL06_ROOTFS_CONTENT_TAMPERED:actual_dpkg={actual_dpkg_sha} expected_dpkg={EXPECTED_DPKG_STATUS_SHA256}"
+        )
+    expected_tree_sha = lock_data["raw_oci_artifact_delivery"].get("rootfs_tree_sha256")
+    if not expected_tree_sha:
+        raise ValueError("CL06_LOCK_MISSING_ROOTFS_TREE_SHA256")
+    actual_tree_sha = compute_rootfs_tree_sha256(rootfs)
+    if actual_tree_sha != expected_tree_sha:
+        raise ValueError(
+            f"CL06_ROOTFS_TREE_DIGEST_MISMATCH:actual={actual_tree_sha} expected={expected_tree_sha}"
         )
     return lock_data
 
