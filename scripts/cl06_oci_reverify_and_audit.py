@@ -16,8 +16,9 @@ import sys
 import tarfile
 from pathlib import Path
 
-OCI_TAR = Path("/var/tmp/cl06-oci-20261209/postgres-16.16-cl06-patched-oci.tar")
-CLEAN_WORK = Path("/var/tmp/cl06-clean-reextract-20261209")
+OCI_TAR = Path("/mnt/c/Users/BİLGEHAN/AIOS-CL06-OCI-Only-20261209/postgres-16.16-cl06-patched-oci-only.tar")
+EXPECTED_OCI_TAR_SHA256 = "26f779c5f14daefe32b1bba52a7da9bd844f378491f76e1614a55190fc7a1665"
+CLEAN_WORK = Path("/var/tmp/cl06-oci-only-import-20261209")
 UNIFIED_GIT = Path("/mnt/c/AIOS/unified-source")
 OUT_DIR = Path("/mnt/c/AIOS/ag-work-20261209/evidence/antigravity-20261209")
 EXPECTED_AFTER_INV_SHA = "81ebc11d2f4d793515f9e8be23cdb2a651aee5886093118572ade71602982015"
@@ -140,6 +141,7 @@ def main() -> int:
 
     print("[1/4] Byte-verifying OCI archive, manifest, config, all 14 layers and all 14 diff_ids...")
     oci_tar_sha = sha256_file(OCI_TAR)
+    assert oci_tar_sha == EXPECTED_OCI_TAR_SHA256, f"OCI TAR SHA-256 mismatch: {oci_tar_sha} != {EXPECTED_OCI_TAR_SHA256}"
     with tarfile.open(OCI_TAR, "r") as tf:
         tf.extractall(oci_dir)
 

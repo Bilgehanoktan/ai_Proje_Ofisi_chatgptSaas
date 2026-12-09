@@ -24,9 +24,20 @@ import tempfile
 import time
 from typing import Iterator
 
-DEFAULT_ROOTFS = Path("/var/tmp/cl06-clean-reextract-20261209/rootfs")
+DEFAULT_LOCK_FILE = Path("/mnt/c/AIOS/ag-work-20261209/candidates/CL06-PG16/pg16_runtime_lock_candidate.json")
+DEFAULT_ROOTFS = Path("/var/tmp/cl06-oci-only-import-20261209/rootfs")
 PG_BIN = "/usr/lib/postgresql/16/bin"
 DEFAULT_PORT = 55439
+
+
+def load_locked_oci_config(lock_file: Path = DEFAULT_LOCK_FILE) -> dict[str, object]:
+    if not lock_file.exists():
+        raise FileNotFoundError(f"CL06_LOCK_MISSING:{lock_file}")
+    data = json.loads(lock_file.read_text(encoding="utf-8"))
+    delivery = data.get("raw_oci_artifact_delivery", {})
+    if not delivery.get("sha256") or not delivery.get("readback_verified"):
+        raise ValueError("CL06_LOCK_UNVERIFIED_OCI_DELIVERY")
+    return data
 
 
 class CanonicalPG16Runtime:
@@ -37,7 +48,9 @@ class CanonicalPG16Runtime:
         rootfs: Path = DEFAULT_ROOTFS,
         port: int = DEFAULT_PORT,
         superuser_password: str | None = None,
+        lock_file: Path = DEFAULT_LOCK_FILE,
     ):
+        self.lock_data = load_locked_oci_config(lock_file)
         self.rootfs = rootfs
         self.port = port
         self.superuser_password = superuser_password or secrets.token_hex(24)
@@ -69,8 +82,11 @@ class CanonicalPG16Runtime:
         )
 
     def start(self) -> dict[str, object]:
-        if not (self.rootfs / "usr/lib/postgresql/16/bin/postgres").exists():
-            raise FileNotFoundError(f"CL-06 patched PG16 rootfs not found at {self.rootfs}")
+        pg_bin_file = self.rootfs / "usr/lib/postgresql/16/bin/postgres"
+        if not pg_bin_file.exists():
+            raise FileNotFoundError(f"CL06_ROOTFS_MISSING_POSTGRES:{self.rootfs}")
+        if not (self.rootfs / "var/lib/dpkg/status").exists():
+            raise FileNotFoundError(f"CL06_ROOTFS_INVALID_LAYOUT:{self.rootfs}")
 
         # Ensure gosu cannot be invoked at runtime
         gosu = self.rootfs / "usr/local/bin/gosu"
