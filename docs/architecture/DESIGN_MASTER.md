@@ -343,3 +343,7 @@ See docs/UI-P10J/P10J09_REAL_UI_REVIEW.md, tests/evidence/TEST_EVIDENCE_UI_P10J0
 
 ## INT-E02 — D0 Outbox exact reference boundary (2026-12-08)
 [Scoped implementation and maintenance](../../catalog/revisions/H01_INT_E02_13_OUTBOX_EXACT_20261208.json). Existing read-only classification only; T1/R1 §§4–6 and all independent/authority gates unchanged.
+
+
+## 2026-12-09 — E08 D0 IV/receipt exact-value boundary
+Existing IV/receipt review rejects non-exact record types and caller-controlled string equality before artifact/readback and trust-plane comparisons. 15/15 selected D0 tests PASS. [Catalog/evidence](../../catalog/revisions/H01_INT_E08_IV_RECEIPT_EXACT_20261209.json). No normative, API, DB, dependency, independent acceptance or release change. Actual E08-08 remains HOLD.

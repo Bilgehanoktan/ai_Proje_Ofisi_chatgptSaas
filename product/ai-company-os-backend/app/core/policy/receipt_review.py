@@ -21,11 +21,11 @@ class ReceiptPin:
 
 
 def valid_receipt(r: object) -> bool:
-    return (isinstance(r, ReceiptPin) and valid_pin(r.artifact)
-            and all(token(x) for x in (r.receipt_id, r.signer_id, r.issuer_root, r.key_id))
+    return (type(r) is ReceiptPin and valid_pin(r.artifact)
+            and all(type(x) is str and token(x) for x in (r.receipt_id, r.signer_id, r.issuer_root, r.key_id))
             and all(uint(x) for x in (r.key_revision, r.valid_from_tick, r.valid_until_tick))
             and r.valid_from_tick < r.valid_until_tick and type(r.revoked) is bool
-            and digest_ok(r.readback_digest))
+            and type(r.readback_digest) is str and digest_ok(r.readback_digest))
 
 
 def inspect_receipt(o: IVObservation, current: ArtifactPin, receipt: ReceiptPin | None,
