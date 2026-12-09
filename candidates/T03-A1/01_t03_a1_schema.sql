@@ -18,6 +18,7 @@ CREATE TABLE t03_a1_candidate.project_heads (
     project_id         TEXT NOT NULL,
     current_revision   INTEGER NOT NULL CHECK (current_revision >= 1),
     owner_principal_id TEXT NOT NULL,
+    workowner_ref      TEXT NOT NULL CHECK (length(trim(workowner_ref)) > 0),
     status             TEXT NOT NULL CHECK (status IN ('ACTIVE', 'ARCHIVED', 'HOLD')),
     version            INTEGER NOT NULL DEFAULT 1 CHECK (version >= 1),
     created_at         TIMESTAMPTZ NOT NULL DEFAULT now(),
@@ -32,11 +33,14 @@ CREATE TABLE t03_a1_candidate.project_revisions (
     environment_id      TEXT NOT NULL,
     project_id          TEXT NOT NULL,
     revision_no         INTEGER NOT NULL CHECK (revision_no >= 1),
+    revision_ref        TEXT NOT NULL CHECK (revision_ref ~ '^[a-z0-9][a-z0-9._-]{0,63}$'),
     parent_revision_no  INTEGER NULL,
     content_digest      TEXT NOT NULL CHECK (content_digest ~ '^sha256:[a-f0-9]{64}$'),
     author_principal_id TEXT NOT NULL,
     created_at          TIMESTAMPTZ NOT NULL DEFAULT now(),
     PRIMARY KEY (tenant_id, company_id, environment_id, project_id, revision_no),
+    UNIQUE (tenant_id, company_id, environment_id, project_id, revision_ref),
+    UNIQUE (tenant_id, company_id, environment_id, project_id, revision_no, revision_ref),
     CHECK (
         (revision_no = 1 AND parent_revision_no IS NULL) OR
         (revision_no > 1 AND parent_revision_no IS NOT NULL AND parent_revision_no = revision_no - 1)
@@ -91,27 +95,34 @@ CREATE TABLE t03_a1_candidate.worktype_scope_bindings (
 
 -- 5. WorkItem Heads (HUMAN_WORKITEM_REQUEST, strictly separate from AgentRun)
 CREATE TABLE t03_a1_candidate.workitem_heads (
-    tenant_id             TEXT NOT NULL,
-    company_id            TEXT NOT NULL,
-    environment_id        TEXT NOT NULL,
-    project_id            TEXT NOT NULL,
-    workitem_id           TEXT NOT NULL,
-    project_revision_no   INTEGER NOT NULL,
-    worktype_id           TEXT NOT NULL,
-    worktype_version      TEXT NOT NULL,
-    request_kind          TEXT NOT NULL CHECK (request_kind = 'HUMAN_WORKITEM_REQUEST'),
-    creation_anchor       TEXT NOT NULL CHECK (creation_anchor ~ '^sha256:[a-f0-9]{64}$'),
-    idempotency_key       TEXT NOT NULL,
+    tenant_id              TEXT NOT NULL,
+    company_id             TEXT NOT NULL,
+    environment_id         TEXT NOT NULL,
+    project_id             TEXT NOT NULL,
+    workitem_id            TEXT NOT NULL,
+    project_revision_no    INTEGER NOT NULL,
+    project_revision_ref   TEXT NOT NULL CHECK (project_revision_ref ~ '^[a-z0-9][a-z0-9._-]{0,63}$'),
+    worktype_id            TEXT NOT NULL,
+    worktype_version       TEXT NOT NULL,
+    plan_ref               TEXT NOT NULL CHECK (length(trim(plan_ref)) > 0),
+    plan_revision          TEXT NOT NULL CHECK (plan_revision ~ '^sha256:[a-f0-9]{64}$'),
+    workowner_ref          TEXT NOT NULL CHECK (length(trim(workowner_ref)) > 0),
+    request_kind           TEXT NOT NULL CHECK (request_kind = 'HUMAN_WORKITEM_REQUEST'),
+    mutation_kind          TEXT NOT NULL CHECK (mutation_kind = 'T1_PROTECTED_MUTATION'),
+    creation_anchor        TEXT NOT NULL CHECK (creation_anchor ~ '^sha256:[a-f0-9]{64}$'),
+    request_digest         TEXT NOT NULL CHECK (request_digest ~ '^sha256:[a-f0-9]{64}$'),
+    idempotency_key        TEXT NOT NULL CHECK (length(trim(idempotency_key)) > 0),
     requester_principal_id TEXT NOT NULL,
-    iam_session_id        TEXT NOT NULL,
-    org_membership_digest TEXT NOT NULL CHECK (org_membership_digest ~ '^sha256:[a-f0-9]{64}$'),
-    state                 TEXT NOT NULL CHECK (state IN ('CREATED', 'ADMITTED', 'RUNNING', 'COMPLETED', 'FAILED', 'HOLD')),
-    version               INTEGER NOT NULL DEFAULT 1 CHECK (version >= 1),
-    created_at            TIMESTAMPTZ NOT NULL DEFAULT now(),
+    iam_session_id         TEXT NOT NULL,
+    org_membership_digest  TEXT NOT NULL CHECK (org_membership_digest ~ '^sha256:[a-f0-9]{64}$'),
+    state                  TEXT NOT NULL CHECK (state IN ('CREATED', 'ADMITTED', 'RUNNING', 'COMPLETED', 'FAILED', 'HOLD')),
+    version                INTEGER NOT NULL DEFAULT 1 CHECK (version >= 1),
+    created_at             TIMESTAMPTZ NOT NULL DEFAULT now(),
     PRIMARY KEY (tenant_id, company_id, environment_id, project_id, workitem_id),
     UNIQUE (tenant_id, company_id, environment_id, project_id, idempotency_key),
-    FOREIGN KEY (tenant_id, company_id, environment_id, project_id, project_revision_no)
-        REFERENCES t03_a1_candidate.project_revisions (tenant_id, company_id, environment_id, project_id, revision_no)
+    UNIQUE (tenant_id, company_id, environment_id, project_id, workitem_id, idempotency_key, request_digest),
+    FOREIGN KEY (tenant_id, company_id, environment_id, project_id, project_revision_no, project_revision_ref)
+        REFERENCES t03_a1_candidate.project_revisions (tenant_id, company_id, environment_id, project_id, revision_no, revision_ref)
         ON DELETE RESTRICT,
     FOREIGN KEY (tenant_id, company_id, environment_id, project_id, worktype_id, worktype_version)
         REFERENCES t03_a1_candidate.worktype_scope_bindings (tenant_id, company_id, environment_id, project_id, worktype_id, worktype_version)
@@ -179,13 +190,15 @@ CREATE TABLE t03_a1_candidate.workitem_fences (
     company_id      TEXT NOT NULL,
     environment_id  TEXT NOT NULL,
     project_id      TEXT NOT NULL,
-    idempotency_key TEXT NOT NULL,
+    idempotency_key TEXT NOT NULL CHECK (length(trim(idempotency_key)) > 0),
+    mutation_kind   TEXT NOT NULL CHECK (mutation_kind = 'T1_PROTECTED_MUTATION'),
+    request_digest  TEXT NOT NULL CHECK (request_digest ~ '^sha256:[a-f0-9]{64}$'),
     fence_digest    TEXT NOT NULL CHECK (fence_digest ~ '^sha256:[a-f0-9]{64}$'),
     workitem_id     TEXT NOT NULL,
     created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
     PRIMARY KEY (tenant_id, company_id, environment_id, project_id, idempotency_key),
-    FOREIGN KEY (tenant_id, company_id, environment_id, project_id, workitem_id)
-        REFERENCES t03_a1_candidate.workitem_heads (tenant_id, company_id, environment_id, project_id, workitem_id)
+    FOREIGN KEY (tenant_id, company_id, environment_id, project_id, workitem_id, idempotency_key, request_digest)
+        REFERENCES t03_a1_candidate.workitem_heads (tenant_id, company_id, environment_id, project_id, workitem_id, idempotency_key, request_digest)
         ON DELETE RESTRICT
 );
 
