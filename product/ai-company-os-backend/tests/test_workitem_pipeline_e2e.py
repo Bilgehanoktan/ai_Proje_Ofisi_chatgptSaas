@@ -36,11 +36,30 @@ class ConnectedWorkItemPipelineTests(unittest.TestCase):
             "expected_plan_revision": self.revision,
         }).encode("utf-8")
 
-    def _mem_builder(self, _agent_scope):
-        mf = mem_fixture.MemoryAccessTests()
-        mf.setUp()
-        snap = Snapshot(mf.run, mf.nodes, "cache", mf.view, mf.acl, mf.source, mf.span, mf.raw)
-        return snap, mf.run, mf.lease, mf.clock
+    def _mem_builder(self, agent_scope):
+        """AG-05: Build MemoryEngine Snapshot/Run/Lease directly from the real AgentRun scope."""
+        from hashlib import sha256
+        from app.core.agent_runtime.lifecycle import ClockSample, LeaseObservation, RunObservation, RunState
+        from app.engines.knowledge_engine.provenance import ClaimSpan, SourceVersion
+        from app.engines.memory_engine.retrieval import Node, TombstoneView
+        from app.engines.memory_engine.runtime_binding import MemoryAclEntry, MemoryAclView
+
+        run = RunObservation(agent_scope, RunState.RUNNING, 3, 1)
+        lease = LeaseObservation(agent_scope, "lease", "grant", 1, 1, 1, 2, 4, 100, 80)
+        clock = ClockSample(85, 2, 4, 10)
+        raw = "açık kaynak".encode("utf-8")
+        source = SourceVersion(agent_scope, "source", "v1", sha256(raw).hexdigest())
+        span = ClaimSpan(source, 1, 3, sha256(raw[1:3]).hexdigest())
+        nodes = (
+            Node(agent_scope, "source", "v1", source.raw_digest, ()),
+            Node(agent_scope, "cache", "v2", "b" * 64, ("source",)),
+            Node(agent_scope, "other", "v1", "c" * 64, ()),
+        )
+        view = TombstoneView(agent_scope, 5, 9, (), True)
+        entries = tuple(MemoryAclEntry(n.node_id, n.revision, n.digest, "ALLOW_READ") for n in nodes[:2])
+        acl = MemoryAclView(agent_scope, 3, 1, 2, 4, 5, 9, 7, True, entries)
+        snap = Snapshot(run, nodes, "cache", view, acl, source, span, raw)
+        return snap, run, lease, clock
 
     def test_full_connected_pipeline_same_workitem_id(self):
         with tempfile.TemporaryDirectory(prefix="aios_pipe_") as td:
@@ -98,6 +117,47 @@ class ConnectedWorkItemPipelineTests(unittest.TestCase):
                     memory_db_path=Path(td) / "memory.d0.sqlite",
                     memory_snapshot_builder=self._mem_builder,
                     pg_persist_hook=lambda _p: {"workitem_id": "wi-forged"},
+                )
+
+    def test_ag03_pg_hook_tenant_or_project_mismatch_rejected(self):
+        with tempfile.TemporaryDirectory(prefix="aios_pipe_") as td:
+            def _forged_tenant(payload):
+                out = dict(payload)
+                out["tenant_id"] = "forged-tenant"
+                return out
+            with self.assertRaisesRegex(ValueError, "WORKITEM_PG_INTEGRITY_MISMATCH:tenant_id"):
+                run_connected_workitem_pipeline(
+                    session_resolver=self.resolver,
+                    human_secret=self.secret,
+                    raw_command_body=self.body,
+                    idempotency_key="req-ag03-tenant",
+                    project_ref="demo-research-project",
+                    retained_plan=self.plan,
+                    publication_package_bytes=self.pub_pkg,
+                    memory_db_path=Path(td) / "memory.d0.sqlite",
+                    memory_snapshot_builder=self._mem_builder,
+                    pg_persist_hook=_forged_tenant,
+                )
+
+    def test_ag05_decoupled_memory_scope_rejected(self):
+        def _decoupled_mem_builder(_agent_scope):
+            mf = mem_fixture.MemoryAccessTests()
+            mf.setUp()
+            snap = Snapshot(mf.run, mf.nodes, "cache", mf.view, mf.acl, mf.source, mf.span, mf.raw)
+            return snap, mf.run, mf.lease, mf.clock
+
+        with tempfile.TemporaryDirectory(prefix="aios_pipe_") as td:
+            with self.assertRaisesRegex(ValueError, "WORKITEM_MEMORY_SCOPE_MISMATCH"):
+                run_connected_workitem_pipeline(
+                    session_resolver=self.resolver,
+                    human_secret=self.secret,
+                    raw_command_body=self.body,
+                    idempotency_key="req-ag05-decoupled",
+                    project_ref="demo-research-project",
+                    retained_plan=self.plan,
+                    publication_package_bytes=self.pub_pkg,
+                    memory_db_path=Path(td) / "memory.d0.sqlite",
+                    memory_snapshot_builder=_decoupled_mem_builder,
                 )
 
     def test_wrong_human_secret_blocks_before_command_and_engines(self):

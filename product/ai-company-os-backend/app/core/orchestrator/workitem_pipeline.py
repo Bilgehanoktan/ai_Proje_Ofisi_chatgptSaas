@@ -130,25 +130,29 @@ def run_connected_workitem_pipeline(
     workitem_id = f"wi-{creation_anchor[7:19]}"
     run_id = f"demo-{workitem_id}"
 
-    # --- Stage 2 (E02): Optional Physical PostgreSQL Persistence (same workitem_id) ---
+    # --- Stage 2 (E02): Optional Physical PostgreSQL Persistence (same workitem_id & full scope integrity) ---
+    pg_expected = {
+        "workitem_id": workitem_id,
+        "creation_anchor": creation_anchor,
+        "tenant_id": D0_SCOPE[0],
+        "company_id": D0_SCOPE[1],
+        "environment_id": D0_SCOPE[2],
+        "project_ref": cmd_binding.project_ref,
+        "plan_revision": cmd_binding.plan_revision,
+        "idempotency_key": cmd_binding.idempotency_key,
+    }
     pg_stage: dict[str, Any]
     if pg_persist_hook is not None:
         pg_stage = pg_persist_hook({
-            "workitem_id": workitem_id,
-            "creation_anchor": creation_anchor,
-            "tenant_id": D0_SCOPE[0],
-            "company_id": D0_SCOPE[1],
-            "environment_id": D0_SCOPE[2],
-            "project_ref": cmd_binding.project_ref,
-            "plan_revision": cmd_binding.plan_revision,
-            "idempotency_key": cmd_binding.idempotency_key,
+            **pg_expected,
             "principal_id": iam_obs.principal_id,
             "session_id": iam_obs.session_id,
         })
-        if pg_stage.get("workitem_id") != workitem_id:
-            raise ValueError("WORKITEM_PG_IDENTITY_MISMATCH")
+        for field_name, expected_val in pg_expected.items():
+            if pg_stage.get(field_name) != expected_val:
+                raise ValueError(f"WORKITEM_PG_INTEGRITY_MISMATCH:{field_name}")
     else:
-        pg_stage = {"mode": "IN_MEMORY_REVIEW_ONLY", "workitem_id": workitem_id}
+        pg_stage = {"mode": "IN_MEMORY_REVIEW_ONLY", **pg_expected}
 
     # --- Stage 3 (E03): Same workitem_id -> Plan -> DAG Readiness -> Scheduler ---
     initial_states = {t["id"]: RunState.QUEUED for t in retained_plan["tasks"]}
@@ -222,6 +226,11 @@ def run_connected_workitem_pipeline(
         raise ValueError("WORKITEM_SKILL_INVARIANT_VIOLATION")
 
     mem_snapshot, mem_run, mem_lease, mem_clock = memory_snapshot_builder(agent_scope)
+    # AG-05: Enforce real AgentRun scope binding on MemoryEngine Run (no decoupled fixture run)
+    mem_scope = getattr(mem_run, "scope", None)
+    for attr in ("tenant_id", "company_id", "environment_id", "plan_revision", "task_id", "run_id", "principal_id"):
+        if getattr(mem_scope, attr, None) != getattr(agent_scope, attr):
+            raise ValueError(f"WORKITEM_MEMORY_SCOPE_MISMATCH:{attr}")
     create_store(memory_db_path)
     mem_pin = publish_snapshot(memory_db_path, mem_snapshot, None)
     mem_review = inspect_stored_memory(

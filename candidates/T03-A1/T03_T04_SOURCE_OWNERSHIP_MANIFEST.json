@@ -1,0 +1,66 @@
+{
+  "schema_version": "t03-t04-source-ownership-manifest/v1",
+  "date": "2026-12-09",
+  "status": "PASS",
+  "branch": "antigravity/cl06-t03-closure-20261209",
+  "antigravity_scope": "AG-01..AG-12 isolated DEV physical closure, scram-sha-256 PG16 runtime, E02-01..05 schema/RLS/CAS/idempotency/rollback/restart/outbox proof, and E03/E04/E06 WorkItem pipeline linkage.",
+  "central_chatgpt_scope_hold": [
+    "Item 3: Independent Go/gosu security sign-off",
+    "Item 4: Dynamic IAM/ORG RLS integration",
+    "Item 5: Canonical protected T1 COMMIT chain",
+    "Item 6: Authoritative plan approval registry linkage",
+    "Item 7: Persistent production AgentRun identity registry"
+  ],
+  "owned_source_artifacts": [
+    {
+      "path": "candidates/CL06-PG16/pg16_runtime_lock_candidate.json",
+      "bytes": 4006,
+      "sha256": "e62b132fdbc18eee2112566b3950c07e53371d32a2fb853644406037e159d46a"
+    },
+    {
+      "path": "candidates/CL06-PG16/canonical_pg16_runtime_connector.py",
+      "bytes": 11747,
+      "sha256": "481153474e2b7b2e5881c02fc4ea0c340cf1612dafc05de2479f66855efeb542"
+    },
+    {
+      "path": "candidates/T03-A1/01_t03_a1_schema.sql",
+      "bytes": 9354,
+      "sha256": "9cc84b2721a31efb432142cd9cbdf88b86060ecbad3a2a02b55fd241e0f60869"
+    },
+    {
+      "path": "candidates/T03-A1/02_t03_a1_rls.sql",
+      "bytes": 1513,
+      "sha256": "3e82b309e315374ba0ca7a1543cba5f0c7a506510a3af4bd02c961b5169f4079"
+    },
+    {
+      "path": "candidates/T03-A1/verify_e02_physical_model_pg16.py",
+      "bytes": 13232,
+      "sha256": "1e3645b0ce79be61e9da94c049b8e3caa6660b3d68882236c9bce624131a81ff"
+    },
+    {
+      "path": "candidates/T03-A1/verify_ag06_to_ag10_pg16.py",
+      "bytes": 12630,
+      "sha256": "997c226b545cb0d7cd5be1c42e9dca01a07ec40b53328a438ae22b7bc00da006"
+    },
+    {
+      "path": "candidates/T02-T04/t02_t03_t04_e2e_pg.py",
+      "bytes": 22865,
+      "sha256": "c0abd1f400432b2977dec222b057c2d1f7e1bd09d14c74499122b678b6b1e1d0"
+    },
+    {
+      "path": "candidates/T05-T08/real_product_engine_chain_e2e_pg.py",
+      "bytes": 15885,
+      "sha256": "a7747d7325a85210f8f731439be36e28d199edc1940719e444b27714cac13c59"
+    },
+    {
+      "path": "product/ai-company-os-backend/app/core/orchestrator/workitem_pipeline.py",
+      "bytes": 14610,
+      "sha256": "a26e1c32c98fe1a8ccc59582db42469b38e1682c1ae065b5fed45632b1e42c03"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_workitem_pipeline_e2e.py",
+      "bytes": 10564,
+      "sha256": "b4edf4a8c4df6b7d5befabf80d4babec0023f001d615df9b55623d09bd500a35"
+    }
+  ]
+}

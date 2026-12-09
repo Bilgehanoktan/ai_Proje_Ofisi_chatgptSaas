@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "classification": "ISOLATED_DEV_AG06_TO_AG10_PROOF_NOT_PROD_ACCEPTANCE",
+  "tasks": {
+    "AG-06_idempotency": {
+      "status": "PASS",
+      "duplicate_idempotency_key_rejected": true,
+      "workitem_row_count": 1
+    },
+    "AG-07_concurrent_cas_and_stale_fence": {
+      "status": "PASS",
+      "concurrent_cas_updated_rows_sorted": [
+        0,
+        1
+      ],
+      "stale_fence_rejected": true
+    },
+    "AG-08_tx_rollback_no_partial_write": {
+      "status": "PASS",
+      "faulted_tx_rejected": true,
+      "post_rollback_row_counts": {
+        "workitem_heads": 0,
+        "workitem_events": 0,
+        "workitem_outbox": 0,
+        "workitem_fences": 0,
+        "workitem_audit": 0
+      }
+    },
+    "AG-09_pg_restart_durability": {
+      "status": "PASS",
+      "post_restart_row_counts": {
+        "workitem_heads": 1,
+        "workitem_events": 1,
+        "workitem_outbox": 1,
+        "workitem_fences": 1,
+        "workitem_audit": 1
+      },
+      "post_restart_workitem_version": 2
+    },
+    "AG-10_outbox_idempotent_recovery": {
+      "status": "PASS",
+      "first_dispatch_claimed_rows": 1,
+      "replay_dispatch_claimed_rows": 0
+    }
+  }
+}

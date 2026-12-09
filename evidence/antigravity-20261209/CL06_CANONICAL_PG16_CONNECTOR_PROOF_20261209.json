@@ -6,10 +6,18 @@
     "current_user": "postgres",
     "inet_server_addr": "UNIX_SOCKET_ONLY",
     "listen_addresses": "",
+    "password_encryption": "scram-sha-256",
+    "auth_method": "scram-sha-256",
+    "trust_auth_disabled": true,
     "socket_only_verified": true,
     "port": 55439,
     "uid": 999,
     "gid": 999
+  },
+  "ag02_scram_negative_auth_tests": {
+    "wrong_password_rejected": true,
+    "empty_password_rejected": true,
+    "unknown_role_rejected": true
   },
   "t03_a1_tables_created": 9,
   "t03_a1_enable_force_rls_tables": 8

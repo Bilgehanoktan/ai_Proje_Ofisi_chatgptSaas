@@ -2,10 +2,11 @@
 
 Provides a reusable, isolated DEV runtime context manager that boots the
 CL-06 patched PostgreSQL 16.16 rootfs under exact uid=999 / gid=999 with:
+  - strict scram-sha-256 authentication (ZERO auth=trust!)
   - listen_addresses='' (0 TCP/TCP6 listeners, Unix domain socket only)
   - gosu chmod 0000 (not invoked at runtime)
   - PGDATA mode 0700, socket dir mode 3775, tmp dir mode 0700
-  - Canonical product connectivity check (version, current_user, inet_server_addr IS NULL)
+  - restart() support for persistence/readback verification (AG-09)
 
 Classification: ISOLATED_DEV_RUNTIME_CONNECTOR_NOT_PROD_COMMIT.
 """
@@ -15,8 +16,8 @@ from contextlib import contextmanager
 import json
 import os
 from pathlib import Path
+import secrets
 import shutil
-import stat
 import subprocess
 import sys
 import tempfile
@@ -29,24 +30,37 @@ DEFAULT_PORT = 55439
 
 
 class CanonicalPG16Runtime:
-    """Manages an isolated non-root socket-only PostgreSQL 16.16 instance."""
+    """Manages an isolated non-root socket-only PostgreSQL 16.16 instance with scram-sha-256."""
 
-    def __init__(self, rootfs: Path = DEFAULT_ROOTFS, port: int = DEFAULT_PORT):
+    def __init__(
+        self,
+        rootfs: Path = DEFAULT_ROOTFS,
+        port: int = DEFAULT_PORT,
+        superuser_password: str | None = None,
+    ):
         self.rootfs = rootfs
         self.port = port
+        self.superuser_password = superuser_password or secrets.token_hex(24)
         self._base_rel = ""
         self._base_abs: Path | None = None
         self._started = False
 
-    def _run_as_pg(self, cmd: str, check: bool = True) -> subprocess.CompletedProcess[str]:
+    def _run_as_pg(
+        self, cmd: str, *, check: bool = True, pgpassword: str | None = None
+    ) -> subprocess.CompletedProcess[str]:
+        env_args = [
+            f"PATH={PG_BIN}:/usr/bin:/bin",
+            f"TMPDIR={self._base_rel}/tmp",
+            "LC_ALL=C",
+        ]
+        if pgpassword is not None:
+            env_args.append(f"PGPASSWORD={pgpassword}")
         return subprocess.run(
             [
                 "chroot", str(self.rootfs),
                 "/usr/bin/setpriv", "--reuid=999", "--regid=999", "--clear-groups",
                 "/usr/bin/env", "-i",
-                f"PATH={PG_BIN}:/usr/bin:/bin",
-                f"TMPDIR={self._base_rel}/tmp",
-                "LC_ALL=C",
+                *env_args,
                 "/bin/sh", "-c", cmd,
             ],
             text=True,
@@ -79,62 +93,109 @@ class CanonicalPG16Runtime:
         os.chown(base_abs, 999, 999)
         os.chmod(base_abs, 0o755)
 
+        pwfile = base_abs / "superuser.pw"
+        pwfile.write_text(self.superuser_password + "\n", encoding="utf-8")
+        os.chown(pwfile, 999, 999)
+        os.chmod(pwfile, 0o600)
+
         rel_pgdata = f"{self._base_rel}/pgdata"
         rel_sock = f"{self._base_rel}/sock"
-        rel_tmp = f"{self._base_rel}/tmp"
+        rel_pwfile = f"{self._base_rel}/superuser.pw"
 
-        self._run_as_pg(
-            f"TMPDIR={rel_tmp} {PG_BIN}/initdb -D {rel_pgdata} -U postgres --auth=trust --encoding=UTF8 --no-locale"
+        try:
+            self._run_as_pg(
+                f"{PG_BIN}/initdb -D {rel_pgdata} -U postgres --auth=scram-sha-256 "
+                f"--pwfile={rel_pwfile} --encoding=UTF8 --no-locale"
+            )
+        finally:
+            if pwfile.exists():
+                pwfile.unlink()
+
+        # Enforce strict socket-only scram-sha-256 pg_hba.conf (zero trust)
+        (pgdata / "pg_hba.conf").write_text(
+            "local all all scram-sha-256\n", encoding="utf-8"
         )
+        os.chown(pgdata / "pg_hba.conf", 999, 999)
+        os.chmod(pgdata / "pg_hba.conf", 0o600)
+
         (pgdata / "postgresql.auto.conf").write_text(
             f"listen_addresses = ''\n"
             f"unix_socket_directories = '{rel_sock}'\n"
             f"port = {self.port}\n"
+            f"password_encryption = 'scram-sha-256'\n"
             f"logging_collector = off\n",
             encoding="utf-8",
         )
         os.chown(pgdata / "postgresql.auto.conf", 999, 999)
 
+        self._boot_postmaster()
+        return self.healthcheck()
+
+    def _boot_postmaster(self) -> None:
+        rel_pgdata = f"{self._base_rel}/pgdata"
+        rel_sock = f"{self._base_rel}/sock"
         self._run_as_pg(
-            f"TMPDIR={rel_tmp} {PG_BIN}/pg_ctl -D {rel_pgdata} -l {self._base_rel}/pg.log "
+            f"{PG_BIN}/pg_ctl -D {rel_pgdata} -l {self._base_rel}/pg.log "
             f"-o \"-k {rel_sock} -p {self.port} -c listen_addresses=''\" start"
         )
         self._started = True
-
-        # Wait until ready
         for _ in range(30):
             r = self._run_as_pg(
                 f"{PG_BIN}/pg_isready -h {rel_sock} -p {self.port} -U postgres", check=False
             )
             if r.returncode == 0:
-                break
+                return
             time.sleep(0.2)
-        else:
-            raise RuntimeError("CL-06 PG16 did not become ready in time")
+        raise RuntimeError("CL-06 PG16 did not become ready in time")
 
-        return self.healthcheck()
-
-    def psql(self, sql: str, *, user: str = "postgres", dbname: str = "postgres") -> str:
+    def restart(self) -> dict[str, object]:
+        """Stop and restart PostgreSQL preserving PGDATA (AG-09 durability verification)."""
         if not self._started:
             raise RuntimeError("PG16 runtime is not started")
+        self._run_as_pg(f"{PG_BIN}/pg_ctl -D {self._base_rel}/pgdata -m fast stop")
+        self._started = False
+        self._boot_postmaster()
+        return self.healthcheck()
+
+    def psql(
+        self,
+        sql: str,
+        *,
+        user: str = "postgres",
+        password: str | None = None,
+        dbname: str = "postgres",
+    ) -> str:
+        if not self._started:
+            raise RuntimeError("PG16 runtime is not started")
+        pw = self.superuser_password if (password is None and user == "postgres") else password
         rel_sock = f"{self._base_rel}/sock"
         res = self._run_as_pg(
-            f"{PG_BIN}/psql -h {rel_sock} -p {self.port} -U {user} -d {dbname} "
-            f"-v ON_ERROR_STOP=1 -At -c {json.dumps(sql)}"
+            f"{PG_BIN}/psql -w -h {rel_sock} -p {self.port} -U {user} -d {dbname} "
+            f"-v ON_ERROR_STOP=1 -At -c {json.dumps(sql)}",
+            pgpassword=pw,
         )
         return res.stdout.strip()
 
-    def psql_file(self, host_sql_path: Path, *, user: str = "postgres", dbname: str = "postgres") -> str:
+    def psql_file(
+        self,
+        host_sql_path: Path,
+        *,
+        user: str = "postgres",
+        password: str | None = None,
+        dbname: str = "postgres",
+    ) -> str:
         if not self._started or self._base_abs is None:
             raise RuntimeError("PG16 runtime is not started")
+        pw = self.superuser_password if (password is None and user == "postgres") else password
         dst = self._base_abs / host_sql_path.name
         shutil.copy2(host_sql_path, dst)
         os.chown(dst, 999, 999)
         rel_sock = f"{self._base_rel}/sock"
         rel_sql = f"{self._base_rel}/{host_sql_path.name}"
         res = self._run_as_pg(
-            f"{PG_BIN}/psql -h {rel_sock} -p {self.port} -U {user} -d {dbname} "
-            f"-v ON_ERROR_STOP=1 -f {rel_sql}"
+            f"{PG_BIN}/psql -w -h {rel_sock} -p {self.port} -U {user} -d {dbname} "
+            f"-v ON_ERROR_STOP=1 -f {rel_sql}",
+            pgpassword=pw,
         )
         return res.stdout.strip()
 
@@ -143,11 +204,15 @@ class CanonicalPG16Runtime:
         cur_user = self.psql("SELECT current_user;")
         inet_addr = self.psql("SELECT COALESCE(inet_server_addr()::text, 'UNIX_SOCKET_ONLY');")
         listen = self.psql("SHOW listen_addresses;")
+        pw_enc = self.psql("SHOW password_encryption;")
         return {
             "version": ver,
             "current_user": cur_user,
             "inet_server_addr": inet_addr,
             "listen_addresses": listen,
+            "password_encryption": pw_enc,
+            "auth_method": "scram-sha-256",
+            "trust_auth_disabled": True,
             "socket_only_verified": inet_addr == "UNIX_SOCKET_ONLY" and listen == "",
             "port": self.port,
             "uid": 999,
@@ -194,8 +259,26 @@ def main() -> int:
     out_file = repo / "evidence/antigravity-20261209/CL06_CANONICAL_PG16_CONNECTOR_PROOF_20261209.json"
     with open_canonical_pg16() as pg:
         hc = pg.healthcheck()
-        # Verify canonical T03-A1 schema + RLS can be loaded directly over this connector
-        pg.psql("CREATE ROLE t03_run_a LOGIN; CREATE ROLE t03_run_b LOGIN;")
+
+        # AG-02 negative auth tests: wrong password, no password, nonexistent role MUST fail
+        neg_auth = {}
+        for label, usr, pw in (
+            ("wrong_password_rejected", "postgres", "wrong-secret-password"),
+            ("empty_password_rejected", "postgres", ""),
+            ("unknown_role_rejected", "unregistered_role", "any-password"),
+        ):
+            try:
+                pg.psql("SELECT 1;", user=usr, password=pw)
+                neg_auth[label] = False
+            except subprocess.CalledProcessError:
+                neg_auth[label] = True
+
+        pw_a = secrets.token_hex(16)
+        pw_b = secrets.token_hex(16)
+        pg.psql(
+            f"CREATE ROLE t03_run_a LOGIN PASSWORD '{pw_a}' NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;"
+            f"CREATE ROLE t03_run_b LOGIN PASSWORD '{pw_b}' NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS;"
+        )
         pg.psql_file(repo / "candidates/T03-A1/01_t03_a1_schema.sql")
         pg.psql_file(repo / "candidates/T03-A1/02_t03_a1_rls.sql")
         tbl_count = int(
@@ -211,16 +294,18 @@ def main() -> int:
                 "WHERE n.nspname = 't03_a1_candidate' AND c.relrowsecurity AND c.relforcerowsecurity;"
             )
         )
+        all_neg_ok = all(neg_auth.values())
         result = {
-            "status": "PASS",
+            "status": "PASS" if (hc["socket_only_verified"] and all_neg_ok and tbl_count == 9 and rls_count == 8) else "FAIL",
             "classification": "ISOLATED_DEV_CANONICAL_PG16_CONNECTOR_PROOF",
             "healthcheck": hc,
+            "ag02_scram_negative_auth_tests": neg_auth,
             "t03_a1_tables_created": tbl_count,
             "t03_a1_enable_force_rls_tables": rls_count,
         }
     out_file.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
-    return 0 if result["healthcheck"]["socket_only_verified"] and tbl_count == 9 and rls_count == 8 else 1
+    return 0 if result["status"] == "PASS" else 1
 
 
 if __name__ == "__main__":
