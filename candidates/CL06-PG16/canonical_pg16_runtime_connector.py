@@ -29,6 +29,7 @@ DEFAULT_LOCK_FILE = Path("/mnt/c/AIOS/ag-work-20261209/candidates/CL06-PG16/pg16
 DEFAULT_OCI_TAR = Path("/mnt/c/Users/BİLGEHAN/AIOS-CL06-OCI-Only-20261209/postgres-16.16-cl06-patched-oci-only.tar")
 DEFAULT_ROOTFS = Path("/var/tmp/cl06-oci-only-import-20261209/rootfs")
 EXPECTED_POSTGRES_BIN_SHA256 = "9c6a3a0bd45d5e6455674a5e9c8b8910e6ea31eacb70f56a6fc5b93ef79a09a2"
+EXPECTED_DPKG_STATUS_SHA256 = "52586d96443d5c32c84c8ba81511bf2acca970db07bb8a53d120905df2cae118"
 PG_BIN = "/usr/lib/postgresql/16/bin"
 DEFAULT_PORT = 55439
 
@@ -82,6 +83,11 @@ def verify_package_and_bind_rootfs(
     if actual_pg_sha != EXPECTED_POSTGRES_BIN_SHA256:
         raise ValueError(
             f"CL06_ROOTFS_IDENTITY_MISMATCH:actual_pg={actual_pg_sha} expected_pg={EXPECTED_POSTGRES_BIN_SHA256}"
+        )
+    actual_dpkg_sha = _sha256_file(dpkg_status)
+    if actual_dpkg_sha != EXPECTED_DPKG_STATUS_SHA256:
+        raise ValueError(
+            f"CL06_ROOTFS_CONTENT_TAMPERED:actual_dpkg={actual_dpkg_sha} expected_dpkg={EXPECTED_DPKG_STATUS_SHA256}"
         )
     return lock_data
 
@@ -308,6 +314,9 @@ def open_canonical_pg16(
 
 
 def main() -> int:
+    # Enforce package + rootfs identity BEFORE any unshare, mount, or PostgreSQL start
+    verify_package_and_bind_rootfs(DEFAULT_ROOTFS)
+
     if os.environ.get("CL06_CONN_UNSHARE") != "1":
         env = os.environ.copy()
         env["CL06_CONN_UNSHARE"] = "1"

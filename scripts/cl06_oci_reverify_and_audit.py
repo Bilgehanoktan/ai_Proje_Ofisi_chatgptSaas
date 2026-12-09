@@ -135,7 +135,8 @@ def main() -> int:
     if not OCI_TAR.exists():
         raise FileNotFoundError(f"CL06_PACKAGE_TAR_MISSING:{OCI_TAR}")
     oci_tar_sha = sha256_file(OCI_TAR)
-    assert oci_tar_sha == EXPECTED_OCI_TAR_SHA256, f"OCI TAR SHA-256 mismatch: {oci_tar_sha} != {EXPECTED_OCI_TAR_SHA256}"
+    if oci_tar_sha != EXPECTED_OCI_TAR_SHA256:
+        raise ValueError(f"CL06_OCI_TAR_SHA256_MISMATCH: {oci_tar_sha} != {EXPECTED_OCI_TAR_SHA256}")
 
     subprocess.check_call(["ip", "link", "set", "lo", "up"])
     if CLEAN_WORK.exists():
