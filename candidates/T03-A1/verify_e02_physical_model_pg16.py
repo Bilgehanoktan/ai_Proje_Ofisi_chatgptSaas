@@ -91,15 +91,14 @@ def main() -> int:
 
         # --- E02-01: Project PostgreSQL mapping ---
         pg.psql(
+            f"BEGIN;"
             f"INSERT INTO t03_a1_candidate.project_heads "
-            f"(tenant_id, company_id, environment_id, project_id, current_revision, owner_principal_id, status, version) "
-            f"VALUES ('ten_a','cmp_a','DEV','proj_1',1,'human_a','ACTIVE',1);",
-            user="t03_run_a",
-        )
-        pg.psql(
+            f"(tenant_id, company_id, environment_id, project_id, current_revision, owner_principal_id, workowner_ref, status, version) "
+            f"VALUES ('ten_a','cmp_a','DEV','proj_1',1,'human_a','wo_a','ACTIVE',1);"
             f"INSERT INTO t03_a1_candidate.project_revisions "
-            f"(tenant_id, company_id, environment_id, project_id, revision_no, parent_revision_no, content_digest, author_principal_id) "
-            f"VALUES ('ten_a','cmp_a','DEV','proj_1',1,NULL,'{d_rev1}','human_a');",
+            f"(tenant_id, company_id, environment_id, project_id, revision_no, revision_ref, parent_revision_no, content_digest, author_principal_id) "
+            f"VALUES ('ten_a','cmp_a','DEV','proj_1',1,'project-v1',NULL,'{d_rev1}','human_a');"
+            f"COMMIT;",
             user="t03_run_a",
         )
         immut_proj_rev_blocked, _ = _expect_fail(
@@ -141,17 +140,17 @@ def main() -> int:
         # --- E02-03: WorkItem physical tables ---
         pg.psql(
             f"INSERT INTO t03_a1_candidate.workitem_heads "
-            f"(tenant_id, company_id, environment_id, project_id, workitem_id, project_revision_no, "
-            f" worktype_id, worktype_version, request_kind, creation_anchor, idempotency_key, "
-            f" requester_principal_id, iam_session_id, org_membership_digest, state, version) "
-            f"VALUES ('ten_a','cmp_a','DEV','proj_1','wi_001',1,'RESEARCH','v1','HUMAN_WORKITEM_REQUEST',"
-            f"'{d_anch}','idem_001','human_a','sess_001','{d_org}','CREATED',1);",
+            f"(tenant_id, company_id, environment_id, project_id, workitem_id, project_revision_no, project_revision_ref, "
+            f" worktype_id, worktype_version, plan_ref, plan_revision, workowner_ref, request_kind, mutation_kind, "
+            f" creation_anchor, request_digest, idempotency_key, requester_principal_id, iam_session_id, org_membership_digest, state, version) "
+            f"VALUES ('ten_a','cmp_a','DEV','proj_1','wi_001',1,'project-v1','RESEARCH','v1','plan-1','{d_plan}','wo_a',"
+            f"'HUMAN_WORKITEM_REQUEST','T1_PROTECTED_MUTATION','{d_anch}','{d_anch}','idem_001','human_a','sess_001','{d_org}','CREATED',1);",
             user="t03_run_a",
         )
         pg.psql(
             f"INSERT INTO t03_a1_candidate.workitem_events VALUES ('ten_a','cmp_a','DEV','proj_1','wi_001',1,'ev_1','CREATED','{d_ev}',now());"
             f"INSERT INTO t03_a1_candidate.workitem_outbox VALUES ('ten_a','cmp_a','DEV','proj_1','wi_001','ev_1','{d_ev}',FALSE,now());"
-            f"INSERT INTO t03_a1_candidate.workitem_fences VALUES ('ten_a','cmp_a','DEV','proj_1','idem_001','{d_fence}','wi_001',now());"
+            f"INSERT INTO t03_a1_candidate.workitem_fences VALUES ('ten_a','cmp_a','DEV','proj_1','idem_001','T1_PROTECTED_MUTATION','{d_anch}','{d_fence}','wi_001',now());"
             f"INSERT INTO t03_a1_candidate.workitem_audit VALUES ('ten_a','cmp_a','DEV','proj_1','wi_001','tx_1','human_a','sess_001','CREATE','{d_audit}',now());",
             user="t03_run_a",
         )

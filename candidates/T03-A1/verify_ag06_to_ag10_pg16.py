@@ -82,9 +82,11 @@ def main() -> int:
             f"INSERT INTO t03_a1_candidate.worktype_versions VALUES ('RESEARCH','v1','{d_plan}','pub','PUBLISHED',now());"
         )
         pg.psql(
-            f"INSERT INTO t03_a1_candidate.project_heads VALUES ('ten_a','cmp_a','DEV','proj_1',1,'human_a','ACTIVE',1,now(),now());"
-            f"INSERT INTO t03_a1_candidate.project_revisions VALUES ('ten_a','cmp_a','DEV','proj_1',1,NULL,'{d_rev1}','human_a',now());"
-            f"INSERT INTO t03_a1_candidate.worktype_scope_bindings VALUES ('ten_a','cmp_a','DEV','proj_1','RESEARCH','v1','{d_bind}',TRUE,'human_a',now());",
+            f"BEGIN;"
+            f"INSERT INTO t03_a1_candidate.project_heads VALUES ('ten_a','cmp_a','DEV','proj_1',1,'human_a','wo_a','ACTIVE',1,now(),now());"
+            f"INSERT INTO t03_a1_candidate.project_revisions VALUES ('ten_a','cmp_a','DEV','proj_1',1,'project-v1',NULL,'{d_rev1}','human_a',now());"
+            f"INSERT INTO t03_a1_candidate.worktype_scope_bindings VALUES ('ten_a','cmp_a','DEV','proj_1','RESEARCH','v1','{d_bind}',TRUE,'human_a',now());"
+            f"COMMIT;",
             user="t03_run_a",
             password=pw_a,
         )
@@ -93,10 +95,10 @@ def main() -> int:
         pg.psql(
             f"BEGIN;"
             f"INSERT INTO t03_a1_candidate.workitem_heads VALUES "
-            f"('ten_a','cmp_a','DEV','proj_1','wi_idem_1',1,'RESEARCH','v1','HUMAN_WORKITEM_REQUEST','{d_anch}','idem_key_1','human_a','sess_1','{d_org}','CREATED',1,now());"
+            f"('ten_a','cmp_a','DEV','proj_1','wi_idem_1',1,'project-v1','RESEARCH','v1','plan-1','{d_plan}','wo_a','HUMAN_WORKITEM_REQUEST','T1_PROTECTED_MUTATION','{d_anch}','{d_anch}','idem_key_1','human_a','sess_1','{d_org}','CREATED',1,now());"
             f"INSERT INTO t03_a1_candidate.workitem_events VALUES ('ten_a','cmp_a','DEV','proj_1','wi_idem_1',1,'ev_1','CREATED','{d_ev}',now());"
             f"INSERT INTO t03_a1_candidate.workitem_outbox VALUES ('ten_a','cmp_a','DEV','proj_1','wi_idem_1','ev_1','{d_ev}',FALSE,now());"
-            f"INSERT INTO t03_a1_candidate.workitem_fences VALUES ('ten_a','cmp_a','DEV','proj_1','idem_key_1','{d_fence}','wi_idem_1',now());"
+            f"INSERT INTO t03_a1_candidate.workitem_fences VALUES ('ten_a','cmp_a','DEV','proj_1','idem_key_1','T1_PROTECTED_MUTATION','{d_anch}','{d_fence}','wi_idem_1',now());"
             f"INSERT INTO t03_a1_candidate.workitem_audit VALUES ('ten_a','cmp_a','DEV','proj_1','wi_idem_1','tx_1','human_a','sess_1','CREATE','{d_audit}',now());"
             f"COMMIT;",
             user="t03_run_a",
