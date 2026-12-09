@@ -1,3 +1,10 @@
+## 2026-12-09 — E02-10 commit interruption / PR61 CL06 physical delivery review
+
+- Product 042ad8736142094b9f27a0e307d8782650e8af77; RESEARCH b8d9a36901ea675089a129b0427bce34b4e1b263; previous governance 4a96ce80f496c14cf95cd9fe96e7fb3400f6f3d8.
+- Existing D0 T1 transport handles cancellation as UNKNOWN, preserves primary exception. 31/31 selected local tests PASS (6 new, 25 original); actual SQLite fixture persisted despite interrupted response; protected PG unchanged HOLD. [Catalog](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/042ad8736142094b9f27a0e307d8782650e8af77/catalog/revisions/H01_INT_E02_10_COMMIT_INTERRUPT_20261209.json).
+- Antigravity bb13cac828aed8319648fe070b82ab91c2e70d97: 10/10 owned source hashes verified, release asset metadata matches exact OCI lock candidate. Reported PG 26/26 plus physical E02-01..05 and AG06..11, not locally rerun. Raw OCI and security/license/lock, connector and A1 mapping gaps remain. [Review](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/pull/61#issuecomment-7560154910).
+- 591/604 source alignment, 13 differences unchanged. All manifest paths/sizes matched; full byte rehash NOT_RUN. 179 records: 36 DONE / 104 BLOCKED / 13 HOLD / 26 PLANNED, remaining 143. No acceptance delta. No main/CI/PROD. XLSX not regenerated.
+
 ## 2026-12-09 — E08-08 D0 exact receipt/IV integration
 
 - Product: 3314637eb90ea802f2b91e86f3d34b64e9c33062; RESEARCH: 6211dae05082602acc3e755e1e7d3e280eac7bc0; previous governance: ef80a129c29e6150014717aa6a8fae08ab0b7bb4.
