@@ -32756,5 +32756,144 @@
       "NOT_RUN": 0,
       "PLANNED": 26
     }
+  },
+  "h01_handover_antigravity_review_20261209": {
+    "date": "2026-12-09",
+    "classification": "H01_HANDOVER_AND_REPORTED_DEV_EVIDENCE_RECONCILIATION_NOT_PRODUCT_ACCEPTANCE",
+    "pins": {
+      "governance_parent": "625abab644fb8113ed5dacfe2de3435ef80186b4",
+      "canonical": "8f06e3980b1474f5ec10367a23c0584edab42e35",
+      "candidate": "2829314038e8dd9ac2ddcda670c1a86cec86c7bc",
+      "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+      "main": "3e69d436af10abe5207f02df33309985c839ba16",
+      "antigravity_reviewed": "ce3f1e87d27faa3dda9774f6c3216c789d9fabf7",
+      "antigravity_latest_observed": "f0f7ab8005cac1a3809dfb0f2a95d5312ba6c7ec"
+    },
+    "prs": {
+      "61": {
+        "previous_changed_files": 22,
+        "current_changed_files": 24,
+        "product_paths_added": [
+          "product/ai-company-os-backend/app/core/orchestrator/workitem_pipeline.py",
+          "product/ai-company-os-backend/tests/test_workitem_pipeline_e2e.py"
+        ],
+        "status": "OPEN_SOURCE_REVIEW_HOLD",
+        "prior_review": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/pull/61#issuecomment-7534004297"
+      },
+      "62": {
+        "status": "DRAFT_REVIEW_ONLY",
+        "main_merge": "HOLD",
+        "main_only_evidence": "evidence/Rev43/native-build-input-review.md"
+      }
+    },
+    "reported_evidence": {
+      "cl06": {
+        "pg": "16.16",
+        "B": "13/13",
+        "C": "10/10",
+        "D": "3/3",
+        "total": "26/26",
+        "oci": "14/14",
+        "inventory": "155/155",
+        "uid_gid": "999/999",
+        "socket_only": true,
+        "gosu": "not invoked; chmod 0000 in reported DEV run",
+        "immutable_approved_lock": "HOLD",
+        "source": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL06_REVERIFY_UID999_OCI_AUDIT_20261209.json",
+        "blob": "4282b58c4e9b3dadf33e4f67ca99496b6200aef5"
+      },
+      "cl02_03_04": {
+        "python": "3.13.17",
+        "crypto": "50.0.2",
+        "cffi": "2.1.0",
+        "openssl": "4.0.4",
+        "known_signed": "88/88 reported",
+        "original_roster": "88/159 known; 71 missing",
+        "backend": {
+          "discovered": 1351,
+          "pass": 1332,
+          "skip": 18,
+          "error": 1,
+          "fail": 0
+        },
+        "frontend": "scoped strict tsc reported PASS; full build/browser NOT_RUN",
+        "discrepancy": "FastAPI 0.163.0 in raw CL02 record versus 0.163.2 in reevaluation; 1332/1351 with 1 error versus claimed 1339/1339; immutable lock and original method identities unresolved",
+        "source": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json",
+        "blob": "428def485370e7bbc7a3fa44bf21db88c96f3f0b"
+      },
+      "t02_t03_t04": {
+        "scope": "isolated DEV A1 schema/RLS; negative IAM; atomic commit/rollback/replay/race/readback",
+        "source": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/T02_T03_T04_E2E_PG16_RESULT_20261209.json",
+        "blob": "57fadc5418b5c75296e22e07a8ddbda10008167e",
+        "residual": "approved physical schema/publication, genuine issuer/ORG, strict protected T1 durability and authority"
+      },
+      "pipeline_prior": {
+        "source": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/REAL_PRODUCT_ENGINE_CHAIN_E2E_20261209.json",
+        "blob": "1b95f569f32caf29b5ae3dfbbb780d268c46ceab",
+        "finding": "four required binder keyword arguments missing in prior runner; TypeError reported PASS; separate DEV calls not product chain"
+      },
+      "pipeline_latest": {
+        "source": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f0f7ab8005cac1a3809dfb0f2a95d5312ba6c7ec/evidence/antigravity-20261209/REAL_PRODUCT_ENGINE_CHAIN_E2E_20261209.json",
+        "blob": "270d3f38a4b209ba027c58e403de4e076983280d",
+        "product_source_blob": "dd55ab3001410bf27b3ad5fe9d2644e7af913222",
+        "test_blob": "26076bb8080c744acc112d2adc3999440953a60f",
+        "reported": "binder keyword call fixed; shared wi-f73eaad1ae41, plan revision, root task plan, demo run ID; PG persistence hook and readback; D0 IAM/command/scheduler/router decisions HOLD; DisabledModelGateway, Skill QUARANTINED, retrieval/dispatch/grant/spend false",
+        "limits": "New PR #61 candidate only; no canonical HTTP route binding or owner/manifest/negative regression verification in this turn. Injected pg_persist_hook and memory_snapshot_builder, demo identity, no actual protected T1, provider or IV. Do not infer product execution from PASS."
+      }
+    },
+    "blocked_review": {
+      "source": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/BLOCKED_104_REEVALUATION_20261209.json",
+      "blob": "6f9153f3c4b5f59bb26cff3354d85a4448d2f840",
+      "proposed": {
+        "isolated_dev": 24,
+        "partial": 21,
+        "blocked": 59
+      },
+      "disposition": "keyword-based proposal not accepted as gate closure; all 24 authority_hold, six additional dependencies omitted per prior handover; retain explicit dependencies and gate states; no READY inferred"
+    },
+    "counts": {
+      "READY": 0,
+      "IN_PROGRESS": 0,
+      "PARTIAL": 0,
+      "BLOCKED": 104,
+      "HOLD": 13,
+      "DONE": 36,
+      "NOT_RUN": 0,
+      "PLANNED": 26
+    },
+    "total": 179,
+    "remaining": 143,
+    "stable_functions": 141,
+    "technical_records": 38,
+    "metrics": {
+      "source": "589/602",
+      "plan": "55/170",
+      "core": "12/16",
+      "ui": "21/40",
+      "cl06": "4/10",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7",
+      "integration": "HESAPLANAMADI",
+      "weighted": "HESAPLANAMADI"
+    },
+    "delta": {
+      "product_code": 0,
+      "product_tests_run": 0,
+      "canonical_transfer": 0,
+      "acceptance": 0,
+      "task_status": 0,
+      "ordinal": 0
+    },
+    "next": [
+      "Review current PR61 pipeline candidate against canonical binder contract, active owner paths, manifest and existing original tests; do not duplicate newly added candidate.",
+      "Review CL06 physical evidence bytes, exact C/D oracle mapping and residual supported Go/gosu/client/security/license; close existing gates only on valid evidence.",
+      "Recover remaining 71 CL03/04 original methods and exact runtime lock; resolve FastAPI discrepancy.",
+      "Connect approved physical WorkItem, T02/T04 and real CEO API -> WorkItem -> Plan -> AgentRun -> Model/Skill/Memory -> QA/IV -> CEO/Office without bypasses.",
+      "CL05 native Sharp/libvips and C1 lock; 13 A10/B2/C1 differences (8 missing, 5 divergent) independently.",
+      "PR62 main review only until all mandatory gates and explicit main authority."
+    ],
+    "limits": "This is preservation of prior H01 handover plus readback of reported DEV evidence and newer PR61 source excerpts, not new physical execution, source transfer, approval, dependency-lock approval or independent acceptance. Full OCI bytes/raw log replay, full graph validation against actual product semantics and binary workbook not performed. No new tasks or norm change.",
+    "rollback": "Normal scoped governance-only revert; retain previous source and evidence commits."
   }
 }

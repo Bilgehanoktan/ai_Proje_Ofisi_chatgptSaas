@@ -1,6 +1,6 @@
 {
   "schema_version": "1.4",
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "classification": "H01 operational function inventory; NOT a normative architecture or approved integration denominator",
   "source_workbook": {
     "name": "AI_Company_OS_GOAL_INTEGRATION_20261207.xlsx",
@@ -11,7 +11,7 @@
     "extraction": "All nine sheets, 319 parsed lines; cell display values only. Original workbook formulas, styles and binary not represented."
   },
   "pins": {
-    "governance": "0e9715ac3c131c9f7c921769d7ff85116b0f09f4",
+    "governance": "625abab644fb8113ed5dacfe2de3435ef80186b4",
     "canonical": "8f06e3980b1474f5ec10367a23c0584edab42e35",
     "candidate": "2829314038e8dd9ac2ddcda670c1a86cec86c7bc",
     "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
@@ -1095,8 +1095,8 @@
           "Bağlantı": "T1 → PostgreSQL",
           "Öncelik": "P0",
           "Durum": "HOLD",
-          "Mevcut kanıt / tekrar etme": "Rev54 D0 authority readback 28/28",
-          "Sadece kalan iş": "workitem_heads, scoped ID, creation anchor; RUN ayrımı",
+          "Mevcut kanıt / tekrar etme": "Rev54 D0 authority readback 28/28 | PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
+          "Sadece kalan iş": "Review approved A1 physical WorkItem mapping and real authorized persistence; PR61 injected DEV hook not canonical T1.",
           "Bağımlılık / engel": "T03; CL06",
           "Ölçülebilir çıkış": "Aynı ID ve doğrulanmış fiziksel otorite",
           "MI sahipliği": "MI-02/04",
@@ -1127,14 +1127,14 @@
           "Kritik yol": "2 T1 / PostgreSQL",
           "Ön koşul ID": "T03; CL06",
           "Etkilenen ID'ler": "—",
-          "Sıradaki somut işlem": "workitem_heads, scoped ID, creation anchor; RUN ayrımı",
+          "Sıradaki somut işlem": "Review approved A1 physical WorkItem mapping and real authorized persistence; PR61 injected DEV hook not canonical T1.",
           "Paralel çalışma grubu": "E02",
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "Rev54 D0 authority readback 28/28",
+          "Son işlem": "PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
           "Kapanan alt kapsam": "—",
-          "Kalan ürün durumu": "HOLD — workitem_heads, scoped ID, creation anchor; RUN ayrımı"
+          "Kalan ürün durumu": "HOLD — Review approved A1 physical WorkItem mapping and real authorized persistence; PR61 injected DEV hook not canonical T1."
         },
         {
           "Takip ID": "E02-04",
@@ -1732,8 +1732,8 @@
           "Bağlantı": "T1 → Orchestrator",
           "Öncelik": "P0",
           "Durum": "HOLD",
-          "Mevcut kanıt / tekrar etme": "D0 plan binding; gerçek WorkItem yok",
-          "Sadece kalan iş": "Scope/WorkOwner/revision/digest ile approved plan bağla",
+          "Mevcut kanıt / tekrar etme": "D0 plan binding; gerçek WorkItem yok | PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
+          "Sadece kalan iş": "Review candidate shared identity and persisted plan binding against canonical source/owner; actual authorization and durable plan link remain.",
           "Bağımlılık / engel": "T05; E01/E02",
           "Ölçülebilir çıkış": "Same ID, duplicate plan yok",
           "MI sahipliği": "MI-02/04",
@@ -1764,14 +1764,14 @@
           "Kritik yol": "4 Orchestrator / DAG",
           "Ön koşul ID": "T05",
           "Etkilenen ID'ler": "—",
-          "Sıradaki somut işlem": "Scope/WorkOwner/revision/digest ile approved plan bağla",
+          "Sıradaki somut işlem": "Review candidate shared identity and persisted plan binding against canonical source/owner; actual authorization and durable plan link remain.",
           "Paralel çalışma grubu": "E03",
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "D0 plan binding; gerçek WorkItem yok",
+          "Son işlem": "PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
           "Kapanan alt kapsam": "—",
-          "Kalan ürün durumu": "HOLD — Scope/WorkOwner/revision/digest ile approved plan bağla"
+          "Kalan ürün durumu": "HOLD — Review candidate shared identity and persisted plan binding against canonical source/owner; actual authorization and durable plan link remain."
         },
         {
           "Takip ID": "E03-03",
@@ -2222,8 +2222,8 @@
           "Bağlantı": "Scheduler → Runtime",
           "Öncelik": "P0",
           "Durum": "HOLD",
-          "Mevcut kanıt / tekrar etme": "D0 review; real run yok",
-          "Sadece kalan iş": "Kalıcı WorkItem/Task/AgentRun provenance",
+          "Mevcut kanıt / tekrar etme": "D0 review; real run yok | PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
+          "Sadece kalan iş": "Review shared demo run identity; genuine authorized AgentRun/admission and durable link remain.",
           "Bağımlılık / engel": "E03; T05",
           "Ölçülebilir çıkış": "Same-ID ilişki",
           "MI sahipliği": "MI-03/04/07",
@@ -2254,14 +2254,14 @@
           "Kritik yol": "5 Agent Runtime",
           "Ön koşul ID": "T05",
           "Etkilenen ID'ler": "—",
-          "Sıradaki somut işlem": "Kalıcı WorkItem/Task/AgentRun provenance",
+          "Sıradaki somut işlem": "Review shared demo run identity; genuine authorized AgentRun/admission and durable link remain.",
           "Paralel çalışma grubu": "E04",
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "D0 review; real run yok",
+          "Son işlem": "PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
           "Kapanan alt kapsam": "—",
-          "Kalan ürün durumu": "HOLD — Kalıcı WorkItem/Task/AgentRun provenance"
+          "Kalan ürün durumu": "HOLD — Review shared demo run identity; genuine authorized AgentRun/admission and durable link remain."
         },
         {
           "Takip ID": "E04-03",
@@ -3006,8 +3006,8 @@
           "Bağlantı": "IAM → Memory",
           "Öncelik": "P0",
           "Durum": "HOLD",
-          "Mevcut kanıt / tekrar etme": "MEM05E mevcut bağlantı adayları",
-          "Sadece kalan iş": "Tenant/company/project/workitem/task/agent ve permission",
+          "Mevcut kanıt / tekrar etme": "MEM05E mevcut bağlantı adayları | PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
+          "Sadece kalan iş": "Review same-scope memory binding; fixture builder and disabled retrieval do not establish real authorization.",
           "Bağımlılık / engel": "E10; T07",
           "Ölçülebilir çıkış": "Cross-tenant leak yok",
           "MI sahipliği": "MI-07/08/09",
@@ -3038,14 +3038,14 @@
           "Kritik yol": "6 Model / Skill / Memory",
           "Ön koşul ID": "T07",
           "Etkilenen ID'ler": "E05-10",
-          "Sıradaki somut işlem": "Tenant/company/project/workitem/task/agent ve permission",
+          "Sıradaki somut işlem": "Review same-scope memory binding; fixture builder and disabled retrieval do not establish real authorization.",
           "Paralel çalışma grubu": "E05",
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "MEM05E mevcut bağlantı adayları",
+          "Son işlem": "PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
           "Kapanan alt kapsam": "—",
-          "Kalan ürün durumu": "HOLD — Tenant/company/project/workitem/task/agent ve permission"
+          "Kalan ürün durumu": "HOLD — Review same-scope memory binding; fixture builder and disabled retrieval do not establish real authorization."
         },
         {
           "Takip ID": "E05-06",
@@ -3447,8 +3447,8 @@
           "Bağlantı": "CEO → IAM/ORG API",
           "Öncelik": "P0",
           "Durum": "HOLD",
-          "Mevcut kanıt / tekrar etme": "D0 local project input",
-          "Sadece kalan iş": "Sunucudan yetkili proje ve revision",
+          "Mevcut kanıt / tekrar etme": "D0 local project input | PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
+          "Sadece kalan iş": "Verify source-owned pipeline and real authorized server-side Project revision; D0 demo project not production authorization.",
           "Bağımlılık / engel": "E01; E10",
           "Ölçülebilir çıkış": "Yetki dışı proje yok",
           "MI sahipliği": "MI-02/03/05/06",
@@ -3479,14 +3479,14 @@
           "Kritik yol": "3 CEO görev gönderimi",
           "Ön koşul ID": "—",
           "Etkilenen ID'ler": "—",
-          "Sıradaki somut işlem": "Sunucudan yetkili proje ve revision",
+          "Sıradaki somut işlem": "Verify source-owned pipeline and real authorized server-side Project revision; D0 demo project not production authorization.",
           "Paralel çalışma grubu": "E06",
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "D0 local project input",
+          "Son işlem": "PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
           "Kapanan alt kapsam": "—",
-          "Kalan ürün durumu": "HOLD — Sunucudan yetkili proje ve revision"
+          "Kalan ürün durumu": "HOLD — Verify source-owned pipeline and real authorized server-side Project revision; D0 demo project not production authorization."
         },
         {
           "Takip ID": "E06-05",
@@ -3643,8 +3643,8 @@
           "Bağlantı": "API → CEO",
           "Öncelik": "P0",
           "Durum": "HOLD",
-          "Mevcut kanıt / tekrar etme": "Plan §11; D0 HOLD görünümü",
-          "Sadece kalan iş": "201/200 replay/202 admission; deny/HOLD/UNKNOWN",
+          "Mevcut kanıt / tekrar etme": "Plan §11; D0 HOLD görünümü | PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
+          "Sadece kalan iş": "Verify canonical HTTP route/status, replay and admission; candidate binder call fixed but actual route not proven.",
           "Bağımlılık / engel": "T04; E04",
           "Ölçülebilir çıkış": "Sahte başarı veya admission yok",
           "MI sahipliği": "MI-02/03/05/06",
@@ -3675,14 +3675,14 @@
           "Kritik yol": "3 CEO görev gönderimi",
           "Ön koşul ID": "T04",
           "Etkilenen ID'ler": "—",
-          "Sıradaki somut işlem": "201/200 replay/202 admission; deny/HOLD/UNKNOWN",
+          "Sıradaki somut işlem": "Verify canonical HTTP route/status, replay and admission; candidate binder call fixed but actual route not proven.",
           "Paralel çalışma grubu": "E06",
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "Plan §11; D0 HOLD görünümü",
+          "Son işlem": "PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
           "Kapanan alt kapsam": "—",
-          "Kalan ürün durumu": "HOLD — 201/200 replay/202 admission; deny/HOLD/UNKNOWN"
+          "Kalan ürün durumu": "HOLD — Verify canonical HTTP route/status, replay and admission; candidate binder call fixed but actual route not proven."
         },
         {
           "Takip ID": "E06-09",
@@ -6731,35 +6731,35 @@
         {
           "CL": "CL02",
           "Alt iş": "Kalan kapı — CPython paket ve DLL zinciri",
-          "Korunan kanıt / tamamlanan": "Runtime exit 0, 7 imza/hash satırı, python.exe pin; 07.12 ham CPython 3.13.17 + 7 Valid imza kaydı ve OpenSSL 3.5.9 ayrı doğrulandı",
+          "Korunan kanıt / tamamlanan": "Runtime exit 0, 7 imza/hash satırı, python.exe pin; 07.12 ham CPython 3.13.17 + 7 Valid imza kaydı ve OpenSSL 3.5.9 ayrı doğrulandı | PR61 known original six modules 88/88 reported on candidate 28293140; 71 original identities missing. Full backend 1332 PASS /18 SKIP /1 ERROR.",
           "Eksik alt madde": "Orijinal nupkg byte hash, gerçek loaded DLL closure",
           "Durum": "HOLD",
           "Etkilenen iş": "CL03/04",
           "MI / rol": "MI-01/10",
           "Çıkış koşulu": "Exact package/load provenance",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/progress/MASTER_INTEGRATION_CURRENT.json"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json"
         },
         {
           "CL": "CL02",
           "Alt iş": "Kalan kapı — Signed ortam lock",
-          "Korunan kanıt / tamamlanan": "3 wheel, 160 RECORD; OpenSSL 4.0.4; C50/R9 + CL02 25 exact selection rows, 22 unchanged / 3 substituted, 26 metadata constraints PASS",
-          "Eksik alt madde": "25 selected rows bound to existing C50/R9 and physical CL02 wheels (22 retained, 3 substitutions); 26 selected metadata constraints PASS. Complete wheel byte/metadata/security/license and actual runtime provenance HOLD; two direct source-pin conflicts; 71 original methods missing; signed 0/159 NOT_RUN.",
+          "Korunan kanıt / tamamlanan": "3 wheel, 160 RECORD; OpenSSL 4.0.4; C50/R9 + CL02 25 exact selection rows, 22 unchanged / 3 substituted, 26 metadata constraints PASS | PR61 known original six modules 88/88 reported on candidate 28293140; 71 original identities missing. Full backend 1332 PASS /18 SKIP /1 ERROR.",
+          "Eksik alt madde": "Complete exact 22 retained artifact bytes/metadata/security/license and actual runtime provenance; resolve direct source pin conflicts and FastAPI version discrepancy; reuse valid three wheels.",
           "Durum": "HOLD",
           "Etkilenen iş": "CL03/04",
           "MI / rol": "MI-01/10",
           "Çıkış koşulu": "Onaylı exact signed runtime/test lock",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/progress/MASTER_INTEGRATION_CURRENT.json"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json"
         },
         {
           "CL": "CL02",
           "Alt iş": "Kalan kapı — Linked native güvenlik/lisans",
-          "Korunan kanıt / tamamlanan": "Mevcut CFFI/OpenSSL notice kanıtı",
+          "Korunan kanıt / tamamlanan": "Mevcut CFFI/OpenSSL notice kanıtı | PR61 known original six modules 88/88 reported on candidate 28293140; 71 original identities missing. Full backend 1332 PASS /18 SKIP /1 ERROR.",
           "Eksik alt madde": "Native libffi/Rust/OpenSSL advisory/notice, Sandbox trace/disposition",
           "Durum": "HOLD",
           "Etkilenen iş": "CL03/04",
           "MI / rol": "MI-01/10",
           "Çıkış koşulu": "Zorunlu teknik disposition",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/progress/MASTER_INTEGRATION_CURRENT.json"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json"
         },
         {
           "CL": "CL03/04",
@@ -6786,24 +6786,24 @@
         {
           "CL": "CL03",
           "Alt iş": "Kalan kapı — A10 atomik aktarım",
-          "Korunan kanıt / tamamlanan": "10 exact aday path; canlı blob karşılaştırıldı",
+          "Korunan kanıt / tamamlanan": "10 exact aday path; canlı blob karşılaştırıldı | PR61 known original six modules 88/88 reported on candidate 28293140; 71 original identities missing. Full backend 1332 PASS /18 SKIP /1 ERROR.",
           "Eksik alt madde": "Signed ve owner kapısı, manifest + readback",
           "Durum": "HOLD",
           "Etkilenen iş": "T01/E01",
           "MI / rol": "MI-03/04",
           "Çıkış koşulu": "10 path tek kontrollü aktarım",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/progress/MASTER_INTEGRATION_CURRENT.json"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json"
         },
         {
           "CL": "CL04",
           "Alt iş": "Kalan kapı — B2 atomik aktarım",
-          "Korunan kanıt / tamamlanan": "2 exact aday path; canlı blob karşılaştırıldı",
+          "Korunan kanıt / tamamlanan": "2 exact aday path; canlı blob karşılaştırıldı | PR61 known original six modules 88/88 reported on candidate 28293140; 71 original identities missing. Full backend 1332 PASS /18 SKIP /1 ERROR.",
           "Eksik alt madde": "Recovered signed ve owner kapısı, manifest + readback",
           "Durum": "HOLD",
           "Etkilenen iş": "T01/E04/E05",
           "MI / rol": "MI-07/08",
           "Çıkış koşulu": "2 path kontrollü aktarım",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/progress/MASTER_INTEGRATION_CURRENT.json"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json"
         },
         {
           "CL": "CL05",
@@ -6841,57 +6841,57 @@
         {
           "CL": "CL06",
           "Alt iş": "Kalan kapı — Güncellenmiş PG imajı",
-          "Korunan kanıt / tamamlanan": "7 Debian/5 DLL hash raporu; nonroot preflight; B 13/13 tarihsel",
-          "Eksik alt madde": "Actual updated OCI digest + installed inventory, residual advisory/license",
+          "Korunan kanıt / tamamlanan": "7 Debian/5 DLL hash raporu; nonroot preflight; B 13/13 tarihsel | PR61 reported PG16.16 B13/13+C10/10+D3/3; OCI14/14, inventory155/155, UID/GID999/999, socket-only; evidence readback, no independent approval.",
+          "Eksik alt madde": "Review original C/D oracle mapping and exact OCI bytes/raw logs; finish residual security/license, supported Go/gosu/client/runtime and immutable approved image. Reuse valid reported runs; no protected T1 permission.",
           "Durum": "HOLD",
           "Etkilenen iş": "E02",
           "MI / rol": "MI-01/02/04/10",
           "Çıkış koşulu": "Immutable onaylı image",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/progress/MASTER_INTEGRATION_CURRENT.json"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL06_PG_VERIFY_RESULT.json"
         },
         {
           "CL": "CL06",
           "Alt iş": "Kalan kapı — Go/gosu/client trace",
-          "Korunan kanıt / tamamlanan": "Önceki fiziksel kayıtlar korunur",
-          "Eksik alt madde": "Unsupported Go/gosu scope ve destekli libpq/Psycopg trace",
+          "Korunan kanıt / tamamlanan": "Önceki fiziksel kayıtlar korunur | PR61 reported PG16.16 B13/13+C10/10+D3/3; OCI14/14, inventory155/155, UID/GID999/999, socket-only; evidence readback, no independent approval.",
+          "Eksik alt madde": "Review original C/D oracle mapping and exact OCI bytes/raw logs; finish residual security/license, supported Go/gosu/client/runtime and immutable approved image. Reuse valid reported runs; no protected T1 permission.",
           "Durum": "HOLD",
           "Etkilenen iş": "E02",
           "MI / rol": "MI-01/02/10",
           "Çıkış koşulu": "Exact client/bootstrap kapsamı",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/progress/MASTER_INTEGRATION_CURRENT.json"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL06_PG_VERIFY_RESULT.json"
         },
         {
           "CL": "CL06",
           "Alt iş": "Kalan kapı — PG bootstrap",
-          "Korunan kanıt / tamamlanan": "Nonroot uid/gid 999, socket/storage preflight; raw uid/gid/mount record readback, başlatma yapılmadı",
-          "Eksik alt madde": "Onaylı izole PG bootstrap ve çalışma kanıtı",
+          "Korunan kanıt / tamamlanan": "Nonroot uid/gid 999, socket/storage preflight; raw uid/gid/mount record readback, başlatma yapılmadı | PR61 reported PG16.16 B13/13+C10/10+D3/3; OCI14/14, inventory155/155, UID/GID999/999, socket-only; evidence readback, no independent approval.",
+          "Eksik alt madde": "Review original C/D oracle mapping and exact OCI bytes/raw logs; finish residual security/license, supported Go/gosu/client/runtime and immutable approved image. Reuse valid reported runs; no protected T1 permission.",
           "Durum": "HOLD",
           "Etkilenen iş": "E02",
           "MI / rol": "MI-02/04",
           "Çıkış koşulu": "Yetkili izole runtime",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/progress/MASTER_INTEGRATION_CURRENT.json"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL06_PG_VERIFY_RESULT.json"
         },
         {
           "CL": "CL06",
           "Alt iş": "Kalan kapı — RLS C10",
-          "Korunan kanıt / tamamlanan": "B 13/13 tarihsel ayrı",
-          "Eksik alt madde": "C 0/10 NOT_RUN",
+          "Korunan kanıt / tamamlanan": "B 13/13 tarihsel ayrı | PR61 reported PG16.16 B13/13+C10/10+D3/3; OCI14/14, inventory155/155, UID/GID999/999, socket-only; evidence readback, no independent approval.",
+          "Eksik alt madde": "Review original C/D oracle mapping and exact OCI bytes/raw logs; finish residual security/license, supported Go/gosu/client/runtime and immutable approved image. Reuse valid reported runs; no protected T1 permission.",
           "Durum": "NOT_RUN",
           "Etkilenen iş": "E02/E10",
           "MI / rol": "MI-02/04/10",
           "Çıkış koşulu": "10 özgün RLS kanıtı",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/progress/MASTER_INTEGRATION_CURRENT.json"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL06_PG_VERIFY_RESULT.json"
         },
         {
           "CL": "CL06",
           "Alt iş": "Kalan kapı — RESEARCH D3",
-          "Korunan kanıt / tamamlanan": "D0 kaynak hazırlıkları korunur",
-          "Eksik alt madde": "D 0/3 NOT_RUN",
+          "Korunan kanıt / tamamlanan": "D0 kaynak hazırlıkları korunur | PR61 reported PG16.16 B13/13+C10/10+D3/3; OCI14/14, inventory155/155, UID/GID999/999, socket-only; evidence readback, no independent approval.",
+          "Eksik alt madde": "Review original C/D oracle mapping and exact OCI bytes/raw logs; finish residual security/license, supported Go/gosu/client/runtime and immutable approved image. Reuse valid reported runs; no protected T1 permission.",
           "Durum": "NOT_RUN",
           "Etkilenen iş": "E02/E06",
           "MI / rol": "MI-02/04",
           "Çıkış koşulu": "3 özgün RESEARCH kanıtı",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/progress/MASTER_INTEGRATION_CURRENT.json"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL06_PG_VERIFY_RESULT.json"
         },
         {
           "CL": "CL07",
@@ -7192,6 +7192,33 @@
           "Pin": "8f06e3980b1474f5ec10367a23c0584edab42e35",
           "Sınır / tekrar etmeme": "11 original + 6 new; both branches; no actual consumer/COMMIT/dispatch; preserve",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/8f06e3980b1474f5ec10367a23c0584edab42e35/catalog/revisions/H01_INT_E02_13_OUTBOX_EXACT_20261208.json"
+        },
+        {
+          "ID": "H01-AG-20261209-PG",
+          "Kanıt": "PR61 isolated PostgreSQL physical report",
+          "Sonuç": "26/26 reported; OCI 14/14; inventory 155/155",
+          "Kanıt türü": "Reported isolated DEV; readback",
+          "Pin": "ce3f1e87d27faa3dda9774f6c3216c789d9fabf7",
+          "Sınır / tekrar etmeme": "Original raw evidence and approved image review pending; not independent acceptance",
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL06_PG_VERIFY_RESULT.json"
+        },
+        {
+          "ID": "H01-AG-20261209-SIGNED",
+          "Kanıt": "PR61 known signed consumers",
+          "Sonuç": "88/88 reported; 71 original missing",
+          "Kanıt türü": "Reported isolated DEV; readback",
+          "Pin": "ce3f1e87d27faa3dda9774f6c3216c789d9fabf7",
+          "Sınır / tekrar etmeme": "Exact signed lock and roster review pending; full backend has 1 ERROR",
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json"
+        },
+        {
+          "ID": "H01-AG-20261209-PIPE",
+          "Kanıt": "PR61 updated connected D0 WorkItem pipeline",
+          "Sonuç": "Reported shared WorkItem/plan/demo run; HOLD",
+          "Kanıt türü": "PR candidate source and reported DEV proof",
+          "Pin": "f0f7ab8005cac1a3809dfb0f2a95d5312ba6c7ec",
+          "Sınır / tekrar etmeme": "No canonical promotion, actual grant, provider, protected commit or IV",
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f0f7ab8005cac1a3809dfb0f2a95d5312ba6c7ec/evidence/antigravity-20261209/REAL_PRODUCT_ENGINE_CHAIN_E2E_20261209.json"
         }
       ]
     },
@@ -7219,7 +7246,7 @@
           "ID": "T02",
           "Teslimat": "Gerçek HUMAN IAM/ORG",
           "Bağımlılık": "Yetkili issuer/project",
-          "Mevcut durum": "HOLD",
+          "Mevcut durum": "HOLD — PR61 isolated DEV evidence reported; authority / canonical connection pending",
           "Bağlı paket": "E01/E10",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md"
         },
@@ -7227,7 +7254,7 @@
           "ID": "T03",
           "Teslimat": "WorkType yayın/A1 fiziksel eşleme",
           "Bağımlılık": "Owner/QA/IV/H01",
-          "Mevcut durum": "HOLD",
+          "Mevcut durum": "HOLD — PR61 isolated DEV evidence reported; authority / canonical connection pending",
           "Bağlı paket": "E01/E02",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md"
         },
@@ -7235,7 +7262,7 @@
           "ID": "T04",
           "Teslimat": "Korumalı T1/PostgreSQL/readback",
           "Bağımlılık": "T02/T03; approved PG",
-          "Mevcut durum": "HOLD",
+          "Mevcut durum": "HOLD — PR61 isolated DEV evidence reported; authority / canonical connection pending",
           "Bağlı paket": "E02",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md"
         },
@@ -7243,7 +7270,7 @@
           "ID": "T05",
           "Teslimat": "CEO create + same-ID readback",
           "Bağımlılık": "T02–T04",
-          "Mevcut durum": "HOLD",
+          "Mevcut durum": "HOLD — PR61 isolated DEV evidence reported; authority / canonical connection pending",
           "Bağlı paket": "E06",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md"
         },
@@ -7251,7 +7278,7 @@
           "ID": "T06",
           "Teslimat": "Orchestrator/DAG/Scheduler",
           "Bağımlılık": "T05; source parallel",
-          "Mevcut durum": "HOLD",
+          "Mevcut durum": "HOLD — PR61 isolated DEV evidence reported; authority / canonical connection pending",
           "Bağlı paket": "E03",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md"
         },
@@ -7259,7 +7286,7 @@
           "ID": "T07",
           "Teslimat": "Runtime/admission",
           "Bağımlılık": "T06; grant/lease/budget",
-          "Mevcut durum": "HOLD",
+          "Mevcut durum": "HOLD — PR61 isolated DEV evidence reported; authority / canonical connection pending",
           "Bağlı paket": "E04/E09",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md"
         },
@@ -7267,7 +7294,7 @@
           "ID": "T08",
           "Teslimat": "Model/Skill/Memory",
           "Bağımlılık": "T07",
-          "Mevcut durum": "HOLD",
+          "Mevcut durum": "HOLD — PR61 isolated DEV evidence reported; authority / canonical connection pending",
           "Bağlı paket": "E04/E05",
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md"
         },
@@ -9451,12 +9478,12 @@
           "Kritik yol": "2 T1 / PostgreSQL",
           "Ön koşul ID": "T03; CL06",
           "Etkilenen ID'ler": "—",
-          "Sıradaki somut işlem": "workitem_heads, scoped ID, creation anchor; RUN ayrımı",
+          "Sıradaki somut işlem": "Review approved A1 physical WorkItem mapping and real authorized persistence; PR61 injected DEV hook not canonical T1.",
           "Paralel çalışma grubu": "E02",
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "Rev54 D0 authority readback 28/28",
+          "Son işlem": "PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
           "Açık ön koşul": "T03; CL06",
           "Kapsam sınırı": "Ürün tamamlanma adımı; gerçek gate/owner açık | Yetki/onay HOLD | Diğer ön koşullar: T03; CL06",
           "MI": "MI-02/04",
@@ -9715,12 +9742,12 @@
           "Kritik yol": "4 Orchestrator / DAG",
           "Ön koşul ID": "T05",
           "Etkilenen ID'ler": "—",
-          "Sıradaki somut işlem": "Scope/WorkOwner/revision/digest ile approved plan bağla",
+          "Sıradaki somut işlem": "Review candidate shared identity and persisted plan binding against canonical source/owner; actual authorization and durable plan link remain.",
           "Paralel çalışma grubu": "E03",
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "D0 plan binding; gerçek WorkItem yok",
+          "Son işlem": "PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
           "Açık ön koşul": "T05",
           "Kapsam sınırı": "Ürün tamamlanma adımı; gerçek gate/owner açık | Yetki/onay HOLD | Diğer ön koşullar: T05; E01/E02",
           "MI": "MI-02/04",
@@ -9935,12 +9962,12 @@
           "Kritik yol": "5 Agent Runtime",
           "Ön koşul ID": "T05",
           "Etkilenen ID'ler": "—",
-          "Sıradaki somut işlem": "Kalıcı WorkItem/Task/AgentRun provenance",
+          "Sıradaki somut işlem": "Review shared demo run identity; genuine authorized AgentRun/admission and durable link remain.",
           "Paralel çalışma grubu": "E04",
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "D0 review; real run yok",
+          "Son işlem": "PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
           "Açık ön koşul": "T05",
           "Kapsam sınırı": "Ürün tamamlanma adımı; gerçek gate/owner açık | Yetki/onay HOLD | Diğer ön koşullar: E03; T05",
           "MI": "MI-03/04/07",
@@ -10287,12 +10314,12 @@
           "Kritik yol": "6 Model / Skill / Memory",
           "Ön koşul ID": "T07",
           "Etkilenen ID'ler": "E05-10",
-          "Sıradaki somut işlem": "Tenant/company/project/workitem/task/agent ve permission",
+          "Sıradaki somut işlem": "Review same-scope memory binding; fixture builder and disabled retrieval do not establish real authorization.",
           "Paralel çalışma grubu": "E05",
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "MEM05E mevcut bağlantı adayları",
+          "Son işlem": "PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
           "Açık ön koşul": "T07",
           "Kapsam sınırı": "Ürün tamamlanma adımı; gerçek gate/owner açık | Yetki/onay HOLD | Diğer ön koşullar: E10; T07",
           "MI": "MI-07/08/09",
@@ -10419,12 +10446,12 @@
           "Kritik yol": "3 CEO görev gönderimi",
           "Ön koşul ID": "—",
           "Etkilenen ID'ler": "—",
-          "Sıradaki somut işlem": "Sunucudan yetkili proje ve revision",
+          "Sıradaki somut işlem": "Verify source-owned pipeline and real authorized server-side Project revision; D0 demo project not production authorization.",
           "Paralel çalışma grubu": "E06",
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "D0 local project input",
+          "Son işlem": "PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
           "Açık ön koşul": "—",
           "Kapsam sınırı": "Ürün tamamlanma adımı; gerçek gate/owner açık | Yetki/onay HOLD | Diğer ön koşullar: E01; E10",
           "MI": "MI-02/03/05/06",
@@ -10507,12 +10534,12 @@
           "Kritik yol": "3 CEO görev gönderimi",
           "Ön koşul ID": "T04",
           "Etkilenen ID'ler": "—",
-          "Sıradaki somut işlem": "201/200 replay/202 admission; deny/HOLD/UNKNOWN",
+          "Sıradaki somut işlem": "Verify canonical HTTP route/status, replay and admission; candidate binder call fixed but actual route not proven.",
           "Paralel çalışma grubu": "E06",
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "Plan §11; D0 HOLD görünümü",
+          "Son işlem": "PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
           "Açık ön koşul": "T04",
           "Kapsam sınırı": "Ürün tamamlanma adımı; gerçek gate/owner açık | Yetki/onay HOLD | Diğer ön koşullar: T04; E04",
           "MI": "MI-02/03/05/06",
@@ -11585,12 +11612,12 @@
           "Kritik yol": "0 Zorunlu teknik engeller",
           "Ön koşul ID": "CL01",
           "Etkilenen ID'ler": "—",
-          "Sıradaki somut işlem": "Reuse 25-row selected lock. Obtain exact remaining 22 artifact bytes/METADATA and required advisory/license disposition; resolve current two direct pin conflicts and actual runtime provenance; no rebuild of 3 verified wheels.",
+          "Sıradaki somut işlem": "Complete exact 22 retained artifact bytes/metadata/security/license and actual runtime provenance; resolve direct source pin conflicts and FastAPI version discrepancy; reuse valid three wheels.",
           "Paralel çalışma grubu": "CL02-EXEC",
           "Sorumlu": "ChatGPT teknik sahip / Codex fiziksel / Security bağımsız",
           "Çalışma ortamı": "Onaylı izole DEV / Windows / PostgreSQL (ilgili kapsam)",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız eksik zorunlu kanıt",
-          "Son işlem": "Existing C50/R9 + CL02 physical wheel pin reconciliation completed, selected dependency constraints 26/26; install/signed tests not authorized.",
+          "Son işlem": "PR61 signed DEV runtime report read; not immutable lock; 88/88 known consumer methods reported.",
           "Açık ön koşul": "CL01",
           "Kapsam sınırı": "Kapanış işlemi; mevcut güvenlik ve owner kapıları | Yetki/onay HOLD | Diğer ön koşullar: 25 selected rows bound to existing C50/R9 and physical CL02 wheels (22 retained, 3 substitutions); 26 selected metadata constraints PASS. Complete wheel byte/metadata/security/license and actual runtime provenance HOLD; two direct source-pin conflicts; 71 original methods missing; signed 0/159 NOT_RUN.",
           "MI": "Mevcut CL sahibi",
@@ -11607,12 +11634,12 @@
           "Kritik yol": "0 Zorunlu teknik engeller",
           "Ön koşul ID": "CL02",
           "Etkilenen ID'ler": "—",
-          "Sıradaki somut işlem": "159 özgün ve etkilenen signed tüketicileri koş; A10 exact owner incelemesi",
+          "Sıradaki somut işlem": "Review exact 88 reported test identities/logs and runtime pin; recover remaining 71 original methods; resolve FastAPI 0.163.0/0.163.2 discrepancy and approved CL02 lock; exact owner transfer HOLD.",
           "Paralel çalışma grubu": "CL03-EXEC",
           "Sorumlu": "Codex fiziksel; ChatGPT teknik kaynak",
           "Çalışma ortamı": "Onaylı izole DEV / Windows / PostgreSQL (ilgili kapsam)",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız eksik zorunlu kanıt",
-          "Son işlem": "10 exact aday path; canlı blob karşılaştırıldı",
+          "Son işlem": "PR61 known original six modules 88/88 reported on candidate 28293140; 71 original identities missing. Full backend 1332 PASS /18 SKIP /1 ERROR.",
           "Açık ön koşul": "CL02",
           "Kapsam sınırı": "Kapanış işlemi; mevcut güvenlik ve owner kapıları | Yetki/onay HOLD | Diğer ön koşullar: Mevcut gate ve zorunlu kanıt; yeni izin yok.",
           "MI": "Mevcut CL sahibi",
@@ -11629,12 +11656,12 @@
           "Kritik yol": "0 Zorunlu teknik engeller",
           "Ön koşul ID": "CL02",
           "Etkilenen ID'ler": "—",
-          "Sıradaki somut işlem": "B2 signed tüketici ve owner kanıtı",
+          "Sıradaki somut işlem": "Review exact 88 reported test identities/logs and runtime pin; recover remaining 71 original methods; resolve FastAPI 0.163.0/0.163.2 discrepancy and approved CL02 lock; exact owner transfer HOLD.",
           "Paralel çalışma grubu": "CL04-EXEC",
           "Sorumlu": "Codex fiziksel; ChatGPT teknik kaynak",
           "Çalışma ortamı": "Onaylı izole DEV / Windows / PostgreSQL (ilgili kapsam)",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız eksik zorunlu kanıt",
-          "Son işlem": "2 exact aday path; canlı blob karşılaştırıldı",
+          "Son işlem": "PR61 known original six modules 88/88 reported on candidate 28293140; 71 original identities missing. Full backend 1332 PASS /18 SKIP /1 ERROR.",
           "Açık ön koşul": "CL02",
           "Kapsam sınırı": "Kapanış işlemi; mevcut güvenlik ve owner kapıları | Yetki/onay HOLD | Diğer ön koşullar: Mevcut gate ve zorunlu kanıt; yeni izin yok.",
           "MI": "Mevcut CL sahibi",
@@ -11673,12 +11700,12 @@
           "Kritik yol": "0 Zorunlu teknik engeller",
           "Ön koşul ID": "—",
           "Etkilenen ID'ler": "—",
-          "Sıradaki somut işlem": "Actual updated OCI digest and installed inventory; residual risk/licensing, supported Go/gosu/client/runtime trace; approved socket-only nonroot bootstrap; C0/10 RLS and D0/3 RESEARCH NOT_RUN; no protected T1 COMMIT.",
+          "Sıradaki somut işlem": "Review original C/D oracle mapping and exact OCI bytes/raw logs; finish residual security/license, supported Go/gosu/client/runtime and immutable approved image. Reuse valid reported runs; no protected T1 permission.",
           "Paralel çalışma grubu": "CL06-EXEC",
           "Sorumlu": "Codex fiziksel; ChatGPT teknik kaynak",
           "Çalışma ortamı": "Onaylı izole DEV / Windows / PostgreSQL (ilgili kapsam)",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız eksik zorunlu kanıt",
-          "Son işlem": "7/7 signed package/control rows reported; 155→155 projected inventory, seven version updates, no added/removed packages; raw uid/gid/groups 999, PGDATA 0700, socket 03775, tmp 0700; historical B13/13 retained.",
+          "Son işlem": "PR61 reported PG16.16 B13/13+C10/10+D3/3; OCI14/14, inventory155/155, UID/GID999/999, socket-only; evidence readback, no independent approval.",
           "Açık ön koşul": "—",
           "Kapsam sınırı": "Kapanış işlemi; mevcut güvenlik ve owner kapıları | Yetki/onay HOLD | Diğer ön koşullar: Actual updated OCI digest and installed inventory; residual risk/licensing, supported Go/gosu/client/runtime trace; approved socket-only nonroot bootstrap; C0/10 RLS and D0/3 RESEARCH NOT_RUN; no protected T1 COMMIT.",
           "MI": "Mevcut CL sahibi",
@@ -19820,8 +19847,8 @@
         "scope": "Existing canonical gate; no new acceptance criterion.",
         "review_ref": "progress/GOAL_INTEGRATION.json#five_reviews_20261207.CL02",
         "residual": "25 selected rows bound to existing C50/R9 and physical CL02 wheels (22 retained, 3 substitutions); 26 selected metadata constraints PASS. Complete wheel byte/metadata/security/license and actual runtime provenance HOLD; two direct source-pin conflicts; 71 original methods missing; signed 0/159 NOT_RUN.",
-        "latest_preflight_ref": "progress/GOAL_INTEGRATION.json#h01_cl02_existing_c50_runtime_binding_20261208",
-        "latest_preflight": "25 selected rows bound to existing C50/R9 and physical CL02 wheels (22 retained, 3 substitutions); 26 selected metadata constraints PASS. Complete wheel byte/metadata/security/license and actual runtime provenance HOLD; two direct source-pin conflicts; 71 original methods missing; signed 0/159 NOT_RUN."
+        "latest_preflight_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json",
+        "latest_preflight": "PR61 known original six modules 88/88 reported on candidate 28293140; 71 original identities missing. Full backend 1332 PASS /18 SKIP /1 ERROR."
       },
       {
         "id": "CL03",
@@ -19830,7 +19857,9 @@
           "CL02"
         ],
         "status": "HOLD",
-        "scope": "Existing canonical gate; no new acceptance criterion."
+        "scope": "Existing canonical gate; no new acceptance criterion.",
+        "latest_preflight": "PR61 known original six modules 88/88 reported on candidate 28293140; 71 original identities missing. Full backend 1332 PASS /18 SKIP /1 ERROR.",
+        "latest_preflight_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json"
       },
       {
         "id": "CL04",
@@ -19839,7 +19868,9 @@
           "CL02"
         ],
         "status": "HOLD",
-        "scope": "Existing canonical gate; no new acceptance criterion."
+        "scope": "Existing canonical gate; no new acceptance criterion.",
+        "latest_preflight": "PR61 known original six modules 88/88 reported on candidate 28293140; 71 original identities missing. Full backend 1332 PASS /18 SKIP /1 ERROR.",
+        "latest_preflight_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json"
       },
       {
         "id": "CL05",
@@ -19857,9 +19888,9 @@
         "status": "HOLD",
         "scope": "Existing canonical gate; no new acceptance criterion.",
         "review_ref": "progress/GOAL_INTEGRATION.json#five_reviews_20261207.CL06",
-        "residual": "Actual updated OCI digest and installed inventory; residual risk/licensing, supported Go/gosu/client/runtime trace; approved socket-only nonroot bootstrap; C0/10 RLS and D0/3 RESEARCH NOT_RUN; no protected T1 COMMIT.",
-        "latest_preflight_ref": "progress/GOAL_INTEGRATION.json#t02_t03_cl06_root_preflight_20261207.CL06",
-        "latest_preflight": "Obtain exact already-authorized physical OCI digest and installed inventory, residual Go/gosu/advisory/license disposition, approved socket-only nonroot and original C/D test logs; no repeated acquisition or B regression."
+        "residual": "Review original C/D oracle mapping and exact OCI bytes/raw logs; finish residual security/license, supported Go/gosu/client/runtime and immutable approved image. Reuse valid reported runs; no protected T1 permission.",
+        "latest_preflight_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL06_PG_VERIFY_RESULT.json",
+        "latest_preflight": "PR61 reported PG16.16 B13/13+C10/10+D3/3; OCI14/14, inventory155/155, UID/GID999/999, socket-only; evidence readback, no independent approval."
       },
       {
         "id": "CL07",
@@ -20509,14 +20540,15 @@
         "mi": "MI-02/04",
         "group": "E02",
         "critical_path": "2 T1 / PostgreSQL",
-        "action": "workitem_heads, scoped ID, creation anchor; RUN ayrımı",
+        "action": "Review approved A1 physical WorkItem mapping and real authorized persistence; PR61 injected DEV hook not canonical T1.",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "Rev54 D0 authority readback 28/28",
+        "last_action": "PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f0f7ab8005cac1a3809dfb0f2a95d5312ba6c7ec/evidence/antigravity-20261209/REAL_PRODUCT_ENGINE_CHAIN_E2E_20261209.json"
       },
       {
         "id": "E02-04",
@@ -20877,14 +20909,15 @@
         "mi": "MI-02/04",
         "group": "E03",
         "critical_path": "4 Orchestrator / DAG",
-        "action": "Scope/WorkOwner/revision/digest ile approved plan bağla",
+        "action": "Review candidate shared identity and persisted plan binding against canonical source/owner; actual authorization and durable plan link remain.",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "D0 plan binding; gerçek WorkItem yok",
+        "last_action": "PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f0f7ab8005cac1a3809dfb0f2a95d5312ba6c7ec/evidence/antigravity-20261209/REAL_PRODUCT_ENGINE_CHAIN_E2E_20261209.json"
       },
       {
         "id": "E03-03",
@@ -21158,14 +21191,15 @@
         "mi": "MI-03/04/07",
         "group": "E04",
         "critical_path": "5 Agent Runtime",
-        "action": "Kalıcı WorkItem/Task/AgentRun provenance",
+        "action": "Review shared demo run identity; genuine authorized AgentRun/admission and durable link remain.",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "D0 review; real run yok",
+        "last_action": "PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f0f7ab8005cac1a3809dfb0f2a95d5312ba6c7ec/evidence/antigravity-20261209/REAL_PRODUCT_ENGINE_CHAIN_E2E_20261209.json"
       },
       {
         "id": "E04-03",
@@ -21610,14 +21644,15 @@
         "mi": "MI-07/08/09",
         "group": "E05",
         "critical_path": "6 Model / Skill / Memory",
-        "action": "Tenant/company/project/workitem/task/agent ve permission",
+        "action": "Review same-scope memory binding; fixture builder and disabled retrieval do not establish real authorization.",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "MEM05E mevcut bağlantı adayları",
+        "last_action": "PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f0f7ab8005cac1a3809dfb0f2a95d5312ba6c7ec/evidence/antigravity-20261209/REAL_PRODUCT_ENGINE_CHAIN_E2E_20261209.json"
       },
       {
         "id": "E05-06",
@@ -21858,14 +21893,15 @@
         "mi": "MI-02/03/05/06",
         "group": "E06",
         "critical_path": "3 CEO görev gönderimi",
-        "action": "Sunucudan yetkili proje ve revision",
+        "action": "Verify source-owned pipeline and real authorized server-side Project revision; D0 demo project not production authorization.",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "D0 local project input",
+        "last_action": "PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f0f7ab8005cac1a3809dfb0f2a95d5312ba6c7ec/evidence/antigravity-20261209/REAL_PRODUCT_ENGINE_CHAIN_E2E_20261209.json"
       },
       {
         "id": "E06-05",
@@ -21974,14 +22010,15 @@
         "mi": "MI-02/03/05/06",
         "group": "E06",
         "critical_path": "3 CEO görev gönderimi",
-        "action": "201/200 replay/202 admission; deny/HOLD/UNKNOWN",
+        "action": "Verify canonical HTTP route/status, replay and admission; candidate binder call fixed but actual route not proven.",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "Plan §11; D0 HOLD görünümü",
+        "last_action": "PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f0f7ab8005cac1a3809dfb0f2a95d5312ba6c7ec/evidence/antigravity-20261209/REAL_PRODUCT_ENGINE_CHAIN_E2E_20261209.json"
       },
       {
         "id": "E06-09",
@@ -24203,7 +24240,7 @@
         "prerequisites": [
           "CL01"
         ],
-        "dependency_note": "25 selected rows bound to existing C50/R9 and physical CL02 wheels (22 retained, 3 substitutions); 26 selected metadata constraints PASS. Complete wheel byte/metadata/security/license and actual runtime provenance HOLD; two direct source-pin conflicts; 71 original methods missing; signed 0/159 NOT_RUN.",
+        "dependency_note": "Complete exact 22 retained artifact bytes/metadata/security/license and actual runtime provenance; resolve direct source pin conflicts and FastAPI version discrepancy; reuse valid three wheels.",
         "dependency_review": "PARTIAL_GATE_MAPPING_OTHER_CONDITIONS_REMAIN",
         "authority_hold": true,
         "execution_environment": "Onaylı izole DEV / Windows / PostgreSQL (ilgili kapsam)",
@@ -24211,14 +24248,15 @@
         "mi": "Mevcut CL sahibi",
         "group": "CL02-EXEC",
         "critical_path": "0 Zorunlu teknik engeller",
-        "action": "Reuse 25-row selected lock. Obtain exact remaining 22 artifact bytes/METADATA and required advisory/license disposition; resolve current two direct pin conflicts and actual runtime provenance; no rebuild of 3 verified wheels.",
+        "action": "Complete exact 22 retained artifact bytes/metadata/security/license and actual runtime provenance; resolve direct source pin conflicts and FastAPI version discrepancy; reuse valid three wheels.",
         "repeat": "KOŞULLU — yalnız eksik zorunlu kanıt",
-        "last_action": "Existing C50/R9 + CL02 physical wheel pin reconciliation completed, selected dependency constraints 26/26; install/signed tests not authorized.",
+        "last_action": "PR61 signed DEV runtime report read; not immutable lock; 88/88 known consumer methods reported.",
         "scope": "Kapanış işlemi; mevcut güvenlik ve owner kapıları",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/37325e90cf509b9583cd270b63836ab596037c62/progress/GOAL_INTEGRATION.json",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json"
       },
       {
         "id": "CL03:SIGNED",
@@ -24232,7 +24270,7 @@
         "prerequisites": [
           "CL02"
         ],
-        "dependency_note": "Mevcut gate ve zorunlu kanıt; yeni izin yok.",
+        "dependency_note": "Review exact 88 reported test identities/logs and runtime pin; recover remaining 71 original methods; resolve FastAPI 0.163.0/0.163.2 discrepancy and approved CL02 lock; exact owner transfer HOLD.",
         "dependency_review": "PARTIAL_GATE_MAPPING_OTHER_CONDITIONS_REMAIN",
         "authority_hold": true,
         "execution_environment": "Onaylı izole DEV / Windows / PostgreSQL (ilgili kapsam)",
@@ -24240,14 +24278,15 @@
         "mi": "Mevcut CL sahibi",
         "group": "CL03-EXEC",
         "critical_path": "0 Zorunlu teknik engeller",
-        "action": "159 özgün ve etkilenen signed tüketicileri koş; A10 exact owner incelemesi",
+        "action": "Review exact 88 reported test identities/logs and runtime pin; recover remaining 71 original methods; resolve FastAPI 0.163.0/0.163.2 discrepancy and approved CL02 lock; exact owner transfer HOLD.",
         "repeat": "KOŞULLU — yalnız eksik zorunlu kanıt",
-        "last_action": "10 exact aday path; canlı blob karşılaştırıldı",
+        "last_action": "PR61 known original six modules 88/88 reported on candidate 28293140; 71 original identities missing. Full backend 1332 PASS /18 SKIP /1 ERROR.",
         "scope": "Kapanış işlemi; mevcut güvenlik ve owner kapıları",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/37325e90cf509b9583cd270b63836ab596037c62/progress/GOAL_INTEGRATION.json",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json"
       },
       {
         "id": "CL04:SIGNED",
@@ -24261,7 +24300,7 @@
         "prerequisites": [
           "CL02"
         ],
-        "dependency_note": "Mevcut gate ve zorunlu kanıt; yeni izin yok.",
+        "dependency_note": "Review exact 88 reported test identities/logs and runtime pin; recover remaining 71 original methods; resolve FastAPI 0.163.0/0.163.2 discrepancy and approved CL02 lock; exact owner transfer HOLD.",
         "dependency_review": "PARTIAL_GATE_MAPPING_OTHER_CONDITIONS_REMAIN",
         "authority_hold": true,
         "execution_environment": "Onaylı izole DEV / Windows / PostgreSQL (ilgili kapsam)",
@@ -24269,14 +24308,15 @@
         "mi": "Mevcut CL sahibi",
         "group": "CL04-EXEC",
         "critical_path": "0 Zorunlu teknik engeller",
-        "action": "B2 signed tüketici ve owner kanıtı",
+        "action": "Review exact 88 reported test identities/logs and runtime pin; recover remaining 71 original methods; resolve FastAPI 0.163.0/0.163.2 discrepancy and approved CL02 lock; exact owner transfer HOLD.",
         "repeat": "KOŞULLU — yalnız eksik zorunlu kanıt",
-        "last_action": "2 exact aday path; canlı blob karşılaştırıldı",
+        "last_action": "PR61 known original six modules 88/88 reported on candidate 28293140; 71 original identities missing. Full backend 1332 PASS /18 SKIP /1 ERROR.",
         "scope": "Kapanış işlemi; mevcut güvenlik ve owner kapıları",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/37325e90cf509b9583cd270b63836ab596037c62/progress/GOAL_INTEGRATION.json",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json"
       },
       {
         "id": "CL05:NATIVE",
@@ -24315,7 +24355,7 @@
         "original_status": "HOLD",
         "mode": "GATED_PRODUCT_WORK",
         "prerequisites": [],
-        "dependency_note": "Actual updated OCI digest and installed inventory; residual risk/licensing, supported Go/gosu/client/runtime trace; approved socket-only nonroot bootstrap; C0/10 RLS and D0/3 RESEARCH NOT_RUN; no protected T1 COMMIT.",
+        "dependency_note": "Review original C/D oracle mapping and exact OCI bytes/raw logs; finish residual security/license, supported Go/gosu/client/runtime and immutable approved image. Reuse valid reported runs; no protected T1 permission.",
         "dependency_review": "PARTIAL_GATE_MAPPING_OTHER_CONDITIONS_REMAIN",
         "authority_hold": true,
         "execution_environment": "Onaylı izole DEV / Windows / PostgreSQL (ilgili kapsam)",
@@ -24323,14 +24363,15 @@
         "mi": "Mevcut CL sahibi",
         "group": "CL06-EXEC",
         "critical_path": "0 Zorunlu teknik engeller",
-        "action": "Actual updated OCI digest and installed inventory; residual risk/licensing, supported Go/gosu/client/runtime trace; approved socket-only nonroot bootstrap; C0/10 RLS and D0/3 RESEARCH NOT_RUN; no protected T1 COMMIT.",
+        "action": "Review original C/D oracle mapping and exact OCI bytes/raw logs; finish residual security/license, supported Go/gosu/client/runtime and immutable approved image. Reuse valid reported runs; no protected T1 permission.",
         "repeat": "KOŞULLU — yalnız eksik zorunlu kanıt",
-        "last_action": "7/7 signed package/control rows reported; 155→155 projected inventory, seven version updates, no added/removed packages; raw uid/gid/groups 999, PGDATA 0700, socket 03775, tmp 0700; historical B13/13 retained.",
+        "last_action": "PR61 reported PG16.16 B13/13+C10/10+D3/3; OCI14/14, inventory155/155, UID/GID999/999, socket-only; evidence readback, no independent approval.",
         "scope": "Kapanış işlemi; mevcut güvenlik ve owner kapıları",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/37325e90cf509b9583cd270b63836ab596037c62/progress/GOAL_INTEGRATION.json",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL06_PG_VERIFY_RESULT.json"
       },
       {
         "id": "CL07:FULL",
@@ -27838,5 +27879,144 @@
     },
     "scope": "D0 Outbox exact boundary fixed. Actual T04/T09/T11 durable consumer/order/dedup and authority HOLD. No new task or acceptance denominator.",
     "rollback": "Normal scoped revert on both product branches and governance; no migration."
+  },
+  "h01_handover_antigravity_review_20261209": {
+    "date": "2026-12-09",
+    "classification": "H01_HANDOVER_AND_REPORTED_DEV_EVIDENCE_RECONCILIATION_NOT_PRODUCT_ACCEPTANCE",
+    "pins": {
+      "governance_parent": "625abab644fb8113ed5dacfe2de3435ef80186b4",
+      "canonical": "8f06e3980b1474f5ec10367a23c0584edab42e35",
+      "candidate": "2829314038e8dd9ac2ddcda670c1a86cec86c7bc",
+      "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+      "main": "3e69d436af10abe5207f02df33309985c839ba16",
+      "antigravity_reviewed": "ce3f1e87d27faa3dda9774f6c3216c789d9fabf7",
+      "antigravity_latest_observed": "f0f7ab8005cac1a3809dfb0f2a95d5312ba6c7ec"
+    },
+    "prs": {
+      "61": {
+        "previous_changed_files": 22,
+        "current_changed_files": 24,
+        "product_paths_added": [
+          "product/ai-company-os-backend/app/core/orchestrator/workitem_pipeline.py",
+          "product/ai-company-os-backend/tests/test_workitem_pipeline_e2e.py"
+        ],
+        "status": "OPEN_SOURCE_REVIEW_HOLD",
+        "prior_review": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/pull/61#issuecomment-7534004297"
+      },
+      "62": {
+        "status": "DRAFT_REVIEW_ONLY",
+        "main_merge": "HOLD",
+        "main_only_evidence": "evidence/Rev43/native-build-input-review.md"
+      }
+    },
+    "reported_evidence": {
+      "cl06": {
+        "pg": "16.16",
+        "B": "13/13",
+        "C": "10/10",
+        "D": "3/3",
+        "total": "26/26",
+        "oci": "14/14",
+        "inventory": "155/155",
+        "uid_gid": "999/999",
+        "socket_only": true,
+        "gosu": "not invoked; chmod 0000 in reported DEV run",
+        "immutable_approved_lock": "HOLD",
+        "source": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL06_REVERIFY_UID999_OCI_AUDIT_20261209.json",
+        "blob": "4282b58c4e9b3dadf33e4f67ca99496b6200aef5"
+      },
+      "cl02_03_04": {
+        "python": "3.13.17",
+        "crypto": "50.0.2",
+        "cffi": "2.1.0",
+        "openssl": "4.0.4",
+        "known_signed": "88/88 reported",
+        "original_roster": "88/159 known; 71 missing",
+        "backend": {
+          "discovered": 1351,
+          "pass": 1332,
+          "skip": 18,
+          "error": 1,
+          "fail": 0
+        },
+        "frontend": "scoped strict tsc reported PASS; full build/browser NOT_RUN",
+        "discrepancy": "FastAPI 0.163.0 in raw CL02 record versus 0.163.2 in reevaluation; 1332/1351 with 1 error versus claimed 1339/1339; immutable lock and original method identities unresolved",
+        "source": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json",
+        "blob": "428def485370e7bbc7a3fa44bf21db88c96f3f0b"
+      },
+      "t02_t03_t04": {
+        "scope": "isolated DEV A1 schema/RLS; negative IAM; atomic commit/rollback/replay/race/readback",
+        "source": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/T02_T03_T04_E2E_PG16_RESULT_20261209.json",
+        "blob": "57fadc5418b5c75296e22e07a8ddbda10008167e",
+        "residual": "approved physical schema/publication, genuine issuer/ORG, strict protected T1 durability and authority"
+      },
+      "pipeline_prior": {
+        "source": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/REAL_PRODUCT_ENGINE_CHAIN_E2E_20261209.json",
+        "blob": "1b95f569f32caf29b5ae3dfbbb780d268c46ceab",
+        "finding": "four required binder keyword arguments missing in prior runner; TypeError reported PASS; separate DEV calls not product chain"
+      },
+      "pipeline_latest": {
+        "source": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f0f7ab8005cac1a3809dfb0f2a95d5312ba6c7ec/evidence/antigravity-20261209/REAL_PRODUCT_ENGINE_CHAIN_E2E_20261209.json",
+        "blob": "270d3f38a4b209ba027c58e403de4e076983280d",
+        "product_source_blob": "dd55ab3001410bf27b3ad5fe9d2644e7af913222",
+        "test_blob": "26076bb8080c744acc112d2adc3999440953a60f",
+        "reported": "binder keyword call fixed; shared wi-f73eaad1ae41, plan revision, root task plan, demo run ID; PG persistence hook and readback; D0 IAM/command/scheduler/router decisions HOLD; DisabledModelGateway, Skill QUARANTINED, retrieval/dispatch/grant/spend false",
+        "limits": "New PR #61 candidate only; no canonical HTTP route binding or owner/manifest/negative regression verification in this turn. Injected pg_persist_hook and memory_snapshot_builder, demo identity, no actual protected T1, provider or IV. Do not infer product execution from PASS."
+      }
+    },
+    "blocked_review": {
+      "source": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/BLOCKED_104_REEVALUATION_20261209.json",
+      "blob": "6f9153f3c4b5f59bb26cff3354d85a4448d2f840",
+      "proposed": {
+        "isolated_dev": 24,
+        "partial": 21,
+        "blocked": 59
+      },
+      "disposition": "keyword-based proposal not accepted as gate closure; all 24 authority_hold, six additional dependencies omitted per prior handover; retain explicit dependencies and gate states; no READY inferred"
+    },
+    "counts": {
+      "READY": 0,
+      "IN_PROGRESS": 0,
+      "PARTIAL": 0,
+      "BLOCKED": 104,
+      "HOLD": 13,
+      "DONE": 36,
+      "NOT_RUN": 0,
+      "PLANNED": 26
+    },
+    "total": 179,
+    "remaining": 143,
+    "stable_functions": 141,
+    "technical_records": 38,
+    "metrics": {
+      "source": "589/602",
+      "plan": "55/170",
+      "core": "12/16",
+      "ui": "21/40",
+      "cl06": "4/10",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7",
+      "integration": "HESAPLANAMADI",
+      "weighted": "HESAPLANAMADI"
+    },
+    "delta": {
+      "product_code": 0,
+      "product_tests_run": 0,
+      "canonical_transfer": 0,
+      "acceptance": 0,
+      "task_status": 0,
+      "ordinal": 0
+    },
+    "next": [
+      "Review current PR61 pipeline candidate against canonical binder contract, active owner paths, manifest and existing original tests; do not duplicate newly added candidate.",
+      "Review CL06 physical evidence bytes, exact C/D oracle mapping and residual supported Go/gosu/client/security/license; close existing gates only on valid evidence.",
+      "Recover remaining 71 CL03/04 original methods and exact runtime lock; resolve FastAPI discrepancy.",
+      "Connect approved physical WorkItem, T02/T04 and real CEO API -> WorkItem -> Plan -> AgentRun -> Model/Skill/Memory -> QA/IV -> CEO/Office without bypasses.",
+      "CL05 native Sharp/libvips and C1 lock; 13 A10/B2/C1 differences (8 missing, 5 divergent) independently.",
+      "PR62 main review only until all mandatory gates and explicit main authority."
+    ],
+    "limits": "This is preservation of prior H01 handover plus readback of reported DEV evidence and newer PR61 source excerpts, not new physical execution, source transfer, approval, dependency-lock approval or independent acceptance. Full OCI bytes/raw log replay, full graph validation against actual product semantics and binary workbook not performed. No new tasks or norm change.",
+    "rollback": "Normal scoped governance-only revert; retain previous source and evidence commits."
   }
 }
