@@ -148,6 +148,8 @@ CREATE TABLE t03_a1_candidate.workitem_events (
     payload_digest TEXT NOT NULL CHECK (payload_digest ~ '^sha256:[a-f0-9]{64}$'),
     created_at     TIMESTAMPTZ NOT NULL DEFAULT now(),
     PRIMARY KEY (tenant_id, company_id, environment_id, project_id, workitem_id, seq_no),
+    UNIQUE (tenant_id, company_id, environment_id, project_id, workitem_id, event_id),
+    UNIQUE (tenant_id, company_id, environment_id, project_id, workitem_id, event_id, payload_digest),
     FOREIGN KEY (tenant_id, company_id, environment_id, project_id, workitem_id)
         REFERENCES t03_a1_candidate.workitem_heads (tenant_id, company_id, environment_id, project_id, workitem_id)
         ON DELETE RESTRICT
@@ -166,6 +168,9 @@ CREATE TABLE t03_a1_candidate.workitem_outbox (
     PRIMARY KEY (tenant_id, company_id, environment_id, project_id, workitem_id, event_id),
     FOREIGN KEY (tenant_id, company_id, environment_id, project_id, workitem_id)
         REFERENCES t03_a1_candidate.workitem_heads (tenant_id, company_id, environment_id, project_id, workitem_id)
+        ON DELETE RESTRICT,
+    FOREIGN KEY (tenant_id, company_id, environment_id, project_id, workitem_id, event_id, payload_digest)
+        REFERENCES t03_a1_candidate.workitem_events (tenant_id, company_id, environment_id, project_id, workitem_id, event_id, payload_digest)
         ON DELETE RESTRICT
 );
 
