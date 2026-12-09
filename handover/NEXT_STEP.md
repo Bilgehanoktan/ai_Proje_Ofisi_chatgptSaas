@@ -191,3 +191,6 @@ Preserve 36/36 scoped proof. Actual same-WorkItem predecessor/event state, autho
 
 ## INT-E02 / E02-13 — D0 Outbox exact reference boundary (2026-12-08)
 Existing `valid_outbox`/`inspect_outbox` now require exact observation/scope/lease/reference/clock types before equality. Baseline 12/17 methods PASS (11 failed subchecks), fixed 17/17 PASS (11 original + 6 new); all effect/retry/reconcile permissions remain false. 18/18 input pins on both parents; historical PR2/3 old blob unchanged. One source replacement and one test addition, no API/DB/event/dependency/authority changes. See `catalog/revisions/H01_INT_E02_13_OUTBOX_EXACT_20261208.json`. T04/T09/T11 actual durable consumer, order/dedup, protected PG, signed lock, W8 and IV HOLD/NOT_RUN. No repeat of unchanged scoped proof. Normal scoped revert; local scoped evidence archive only.
+
+## E02-07 next — after D0 coordinator repair (2026-12-09)
+Reuse the 27/27 targeted evidence only for this exact scope. Verify the authorized importer and CL-06 immutable lock, the approved physical A1 map, and actual issuer/ORG authority before protected PostgreSQL E02-07 write/readback/rollback acceptance. [Scope and test pins](../catalog/revisions/H01_INT_E02_07_TRANSITION_RECEIPT_20261209.json). No change to retry, PROD, CI, main, or IV authority.

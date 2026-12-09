@@ -284,3 +284,6 @@ Parent 8f06e3980b1474f5ec10367a23c0584edab42e35; 2 existing product modules fixe
 
 ## 2026-12-09 — E02-10 D0 COMMIT interruption
 Parent 3314637eb90ea802f2b91e86f3d34b64e9c33062; fixed existing postgres_transaction, added six regressions. Baseline 1/6, fixed 31/31 (25 original + 6 new). [Catalog](../catalog/revisions/H01_INT_E02_10_COMMIT_INTERRUPT_20261209.json) and [test output](../tests/evidence/H01_INT_E02_10_COMMIT_INTERRUPT_20261209.log). Real PG protected commit and CL06/physical A1 still HOLD; no retry grant. Normal scoped revert, no data migration.
+
+## 2026-12-09 — E02-07 exact D0 rollback boundary
+The existing coordinator now validates a stored transition after-state and canonical receipt before allowing commit; malformed readback/receipt rolls back. 27/27 coordinator tests and 6/6 strict no-connection checks passed; prior CL-06 26 physical scenarios were not rerun. [Catalog](../catalog/revisions/H01_INT_E02_07_TRANSITION_RECEIPT_20261209.json) · [test output](../tests/evidence/H01_INT_E02_07_TRANSITION_RECEIPT_20261209.log). Keep E02-07/T04, T02/T03/CL06, formal IV and product acceptance open. No database migration. Normal scoped revert.

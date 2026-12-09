@@ -1,0 +1,21 @@
+# Raw structured runner output (Python 3.12.16; python -B -S; isolated mock mapping)
+BASE_MANIFEST_INPUTS 8
+BASELINE 2 FAIL 6 ERROR 0 SKIP 0
+FIXED 27 FAIL 0 ERROR 0 SKIP 0
+POSTIMAGE app/core/transaction/port.py 5148 c52f2df6b5966f399e17a996032b337720a05465cd6a22a00d026fcd9e0a8c3e 759ca143c81fa4acecc6ef6a8c6bef89ef8985d6
+POSTIMAGE tests/test_transition_transaction_0193.py 11164 034850a83ecf4537062f10b571063d32b943c5e8a345c930abfe71b636290146 9cee9da7d230361299df2e51a085f5f4435c5acd
+
+# Verbatim unittest footers from separate selected before/after execution
+Ran 2 tests in 0.007s
+FAILED (failures=6)
+Ran 27 tests in 0.023s
+OK
+
+# Regressions: test_noncanonical_postimage_rolls_back_before_receipt, test_noncanonical_receipt_rolls_back_before_commit.
+# Each baseline negative subcase: AssertionError: ValueError not raised.
+# Physical PostgreSQL, real grants, broader expiry/SQLite scenarios and full suite not run here.
+
+# Additional affected StrictRoute guarded no-connect checks, exact ninth input matched
+Ran 6 tests in 0.004s
+OK
+STRICT_NO_CONNECTION 6 FAIL 0 ERROR 0 SKIP 0

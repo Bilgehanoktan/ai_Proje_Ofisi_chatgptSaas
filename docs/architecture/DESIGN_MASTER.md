@@ -351,3 +351,6 @@ Existing IV/receipt review rejects non-exact record types and caller-controlled 
 
 ## 2026-12-09 — E02-10 existing D0 transaction interruption boundary
 Cancellation during/after commit is classified as UNKNOWN; cleanup cannot mask the primary exception. Strict protected PostgreSQL remains HOLD. 31/31 selected local tests PASS, including actual SQLite fixture persistence after interruption. [Catalog](../../catalog/revisions/H01_INT_E02_10_COMMIT_INTERRUPT_20261209.json). No normative architecture, DB, API, dependency or authority change.
+
+## 2026-12-09 — E02-07 transaction postimage and receipt boundary
+Existing T1 coordinator rejects noncanonical persisted run state, counters and commit receipts before committing. Two affected negative methods reproduce six baseline failures; 27/27 selected D0 tests pass with the fix. [Function, maintenance, rollback and evidence](../../catalog/revisions/H01_INT_E02_07_TRANSITION_RECEIPT_20261209.json). No normative/API/schema/dependency change, actual protected commit or independent acceptance.

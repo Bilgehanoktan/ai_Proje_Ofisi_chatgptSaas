@@ -4,6 +4,7 @@ from typing import Protocol, NoReturn, Callable
 from contextlib import AbstractContextManager
 from app.core.transaction.review import (LogicalIntent, valid_intent, required_roles,
                                          WorkItemRequestDraft, T1Review, inspect_workitem_request)
+from app.core.agent_runtime.lifecycle import token, uint
 
 @dataclass(frozen=True)
 class CommitIntent:
@@ -91,14 +92,16 @@ class LogicalT1Coordinator:
             if transition is not None:
                 expected = RunObservation(before.scope, target, before.version+1, before.attempt)
                 after = session.read_transition(intent)
-                if not isinstance(after, RunObservation) or after != expected:
+                if (type(after) is not RunObservation or after.state is not target
+                        or not uint(after.version) or not uint(after.attempt) or after != expected):
                     raise ValueError("T1_TRANSITION_POSTIMAGE_MISMATCH")
             receipt = session.verify_write_set(intent, roles)
-            if (not isinstance(receipt, CommitReceipt)
-                    or not isinstance(receipt.transaction_ref, str)
-                    or not receipt.transaction_ref
+            if (type(receipt) is not CommitReceipt
+                    or type(receipt.transaction_ref) is not str
+                    or not token(receipt.transaction_ref)
                     or type(receipt.committed_version) is not int
                     or receipt.committed_version != intent.expected_version + 1
+                    or type(receipt.request_digest) is not str
                     or receipt.request_digest != intent.request_digest):
                 raise ValueError("T1_RECEIPT_MISMATCH")
         return receipt
