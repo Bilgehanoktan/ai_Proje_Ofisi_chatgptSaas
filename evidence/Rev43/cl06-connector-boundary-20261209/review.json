@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-09",
+  "classification": "SCOPED_REVIEW_PATCH_AND_MOCK_REGRESSION_NOT_PHYSICAL_OR_ACCEPTANCE",
+  "task": "CL06",
+  "owner": "Antigravity active PR61; ChatGPT technical review; do not directly write owner branch",
+  "governance_parent": "c8f42cd85878e8ff77a91be5bfe1b45ee1b0188e",
+  "canonical": "042ad8736142094b9f27a0e307d8782650e8af77",
+  "candidate": "b8d9a36901ea675089a129b0427bce34b4e1b263",
+  "pr61_head": "bb13cac828aed8319648fe070b82ab91c2e70d97",
+  "source": "candidates/CL06-PG16/canonical_pg16_runtime_connector.py",
+  "preimage_blob": "95b7d64776ffc90c3f20a4a5e559e481ad9812f3",
+  "preimage_sha256": "481153474e2b7b2e5881c02fc4ea0c340cf1612dafc05de2479f66855efeb542",
+  "postimage_blob": "c6d12d6616581e6b2ca728b70d03e244a1d956d1",
+  "postimage_sha256": "39532f5b61f49b1310e867821a40af8e9cc2f4ca7241bd78b7f9a34d62bb4b86",
+  "patch_blob": "75c3642b07f5cc51468fe75723a52c72443844dd",
+  "patch_sha256": "c0eca96dfb514c4a42d06568b6fd8f57fea49238137b1c0a30c3c738fd1a5fda",
+  "test_blob": "d1da618c52adb24b8aaa677f5e93072f46c2d151",
+  "test_sha256": "a54e87bb5e945deac986d8fff6d4035bc72bf2cdfc89081ecf118b648e67077d",
+  "tests": {
+    "environment": "Python 3.13.5 local Linux, mocked subprocess; temporary files; no privileged operation or database",
+    "baseline": "0/9 methods PASS; 16 failures including subtests",
+    "baseline_log_sha256": "513d0bad0b79374d7a29a59aaa5fc2db8e2f6c3567bf28a550a806500a22f246",
+    "fixed": "9/9 PASS",
+    "fixed_log_blob": "9a89ab6fa229fa6b3199f7caec05b92d76db2cb5",
+    "fixed_log_sha256": "4520b9766c303d5006cca5355b2c07ccee3880a280cdecf65e234107a22b101b",
+    "patch_apply_check": "PASS; exact postimage blob",
+    "reproduction": "Place original and patched connector under sibling filenames original.py and canonical_pg16_runtime_connector.py, then CL06_SOURCE=original.py python test_connector_boundary.py and python test_connector_boundary.py."
+  },
+  "scope": [
+    "fixed argv/no shell; password removed from argv (still process environment; custody remains open)",
+    "reject libpq conninfo/URI and invalid port",
+    "standalone UTF-8 SQL via stdin, no basename overwrite; exact A1 SQL has no relative includes",
+    "failed start/stop preserves possible-running state and data"
+  ],
+  "residual": [
+    "Physical PostgreSQL revalidation NOT_RUN; actual process and auth checks, namespace and mount teardown, immutable raw OCI bytes, security/license, PGPASSWORD environment custody and independent approval remain open.",
+    "The missing 71 signed methods remain HOLD: 27 unique ZIP archives including 20 nested, 7097 text entries checked for exact commit or 159-run markers, one large entry skipped; no hits; target commit returns HTTP 422.",
+    "PR61 is active owner; patch proposed only; no promotion or product change."
+  ],
+  "queue": {
+    "total": 179,
+    "blocked": 104,
+    "hold": 13,
+    "done": 36,
+    "planned": 26,
+    "delta": 0
+  },
+  "acceptance_delta": 0,
+  "rollback": "Do not apply patch or revert scoped owner commit; governance evidence can be reverted normally."
+}
