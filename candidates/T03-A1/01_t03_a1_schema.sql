@@ -119,7 +119,7 @@ CREATE TABLE t03_a1_candidate.workitem_heads (
     version                INTEGER NOT NULL DEFAULT 1 CHECK (version >= 1),
     created_at             TIMESTAMPTZ NOT NULL DEFAULT now(),
     PRIMARY KEY (tenant_id, company_id, environment_id, project_id, workitem_id),
-    UNIQUE (tenant_id, company_id, environment_id, project_id, idempotency_key),
+    UNIQUE (tenant_id, company_id, environment_id, idempotency_key),
     UNIQUE (tenant_id, company_id, environment_id, project_id, workitem_id, idempotency_key, request_digest),
     FOREIGN KEY (tenant_id, company_id, environment_id, project_id, project_revision_no, project_revision_ref)
         REFERENCES t03_a1_candidate.project_revisions (tenant_id, company_id, environment_id, project_id, revision_no, revision_ref)
@@ -196,7 +196,7 @@ CREATE TABLE t03_a1_candidate.workitem_fences (
     fence_digest    TEXT NOT NULL CHECK (fence_digest ~ '^sha256:[a-f0-9]{64}$'),
     workitem_id     TEXT NOT NULL,
     created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
-    PRIMARY KEY (tenant_id, company_id, environment_id, project_id, idempotency_key),
+    PRIMARY KEY (tenant_id, company_id, environment_id, idempotency_key),
     FOREIGN KEY (tenant_id, company_id, environment_id, project_id, workitem_id, idempotency_key, request_digest)
         REFERENCES t03_a1_candidate.workitem_heads (tenant_id, company_id, environment_id, project_id, workitem_id, idempotency_key, request_digest)
         ON DELETE RESTRICT
