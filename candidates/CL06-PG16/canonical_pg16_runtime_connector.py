@@ -13,6 +13,7 @@ Classification: ISOLATED_DEV_RUNTIME_CONNECTOR_NOT_PROD_COMMIT.
 from __future__ import annotations
 
 from contextlib import contextmanager
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -26,8 +27,17 @@ from typing import Iterator
 
 DEFAULT_LOCK_FILE = Path("/mnt/c/AIOS/ag-work-20261209/candidates/CL06-PG16/pg16_runtime_lock_candidate.json")
 DEFAULT_ROOTFS = Path("/var/tmp/cl06-oci-only-import-20261209/rootfs")
+EXPECTED_POSTGRES_BIN_SHA256 = "9c6a3a0bd45d5e6455674a5e9c8b8910e6ea31eacb70f56a6fc5b93ef79a09a2"
 PG_BIN = "/usr/lib/postgresql/16/bin"
 DEFAULT_PORT = 55439
+
+
+def _sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def load_locked_oci_config(lock_file: Path = DEFAULT_LOCK_FILE) -> dict[str, object]:
@@ -40,6 +50,39 @@ def load_locked_oci_config(lock_file: Path = DEFAULT_LOCK_FILE) -> dict[str, obj
     return data
 
 
+def verify_package_and_bind_rootfs(
+    rootfs: Path,
+    *,
+    lock_file: Path = DEFAULT_LOCK_FILE,
+    oci_tar_path: Path | None = None,
+) -> dict[str, object]:
+    """Verify package digest first, then bind only to a rootfs matching this image's identity."""
+    lock_data = load_locked_oci_config(lock_file)
+    expected_tar_sha = lock_data["raw_oci_artifact_delivery"]["sha256"]
+    if oci_tar_path is not None:
+        if not oci_tar_path.exists():
+            raise FileNotFoundError(f"CL06_PACKAGE_TAR_MISSING:{oci_tar_path}")
+        actual_tar_sha = _sha256_file(oci_tar_path)
+        if actual_tar_sha != expected_tar_sha:
+            raise ValueError(
+                f"CL06_PACKAGE_DIGEST_MISMATCH:actual={actual_tar_sha} expected={expected_tar_sha}"
+            )
+
+    pg_bin_file = rootfs / "usr/lib/postgresql/16/bin/postgres"
+    dpkg_status = rootfs / "var/lib/dpkg/status"
+    if not pg_bin_file.exists():
+        raise FileNotFoundError(f"CL06_ROOTFS_MISSING_POSTGRES:{rootfs}")
+    if not dpkg_status.exists():
+        raise FileNotFoundError(f"CL06_ROOTFS_INVALID_LAYOUT:{rootfs}")
+
+    actual_pg_sha = _sha256_file(pg_bin_file)
+    if actual_pg_sha != EXPECTED_POSTGRES_BIN_SHA256:
+        raise ValueError(
+            f"CL06_ROOTFS_IDENTITY_MISMATCH:actual_pg={actual_pg_sha} expected_pg={EXPECTED_POSTGRES_BIN_SHA256}"
+        )
+    return lock_data
+
+
 class CanonicalPG16Runtime:
     """Manages an isolated non-root socket-only PostgreSQL 16.16 instance with scram-sha-256."""
 
@@ -49,8 +92,11 @@ class CanonicalPG16Runtime:
         port: int = DEFAULT_PORT,
         superuser_password: str | None = None,
         lock_file: Path = DEFAULT_LOCK_FILE,
+        oci_tar_path: Path | None = None,
     ):
-        self.lock_data = load_locked_oci_config(lock_file)
+        self.lock_data = verify_package_and_bind_rootfs(
+            rootfs, lock_file=lock_file, oci_tar_path=oci_tar_path
+        )
         self.rootfs = rootfs
         self.port = port
         self.superuser_password = superuser_password or secrets.token_hex(24)
