@@ -26,6 +26,7 @@ import time
 from typing import Iterator
 
 DEFAULT_LOCK_FILE = Path("/mnt/c/AIOS/ag-work-20261209/candidates/CL06-PG16/pg16_runtime_lock_candidate.json")
+DEFAULT_OCI_TAR = Path("/mnt/c/Users/BİLGEHAN/AIOS-CL06-OCI-Only-20261209/postgres-16.16-cl06-patched-oci-only.tar")
 DEFAULT_ROOTFS = Path("/var/tmp/cl06-oci-only-import-20261209/rootfs")
 EXPECTED_POSTGRES_BIN_SHA256 = "9c6a3a0bd45d5e6455674a5e9c8b8910e6ea31eacb70f56a6fc5b93ef79a09a2"
 PG_BIN = "/usr/lib/postgresql/16/bin"
@@ -54,19 +55,21 @@ def verify_package_and_bind_rootfs(
     rootfs: Path,
     *,
     lock_file: Path = DEFAULT_LOCK_FILE,
-    oci_tar_path: Path | None = None,
+    oci_tar_path: Path = DEFAULT_OCI_TAR,
 ) -> dict[str, object]:
-    """Verify package digest first, then bind only to a rootfs matching this image's identity."""
+    """Verify package digest first, then bind only to the verified extracted rootfs."""
     lock_data = load_locked_oci_config(lock_file)
     expected_tar_sha = lock_data["raw_oci_artifact_delivery"]["sha256"]
-    if oci_tar_path is not None:
-        if not oci_tar_path.exists():
-            raise FileNotFoundError(f"CL06_PACKAGE_TAR_MISSING:{oci_tar_path}")
-        actual_tar_sha = _sha256_file(oci_tar_path)
-        if actual_tar_sha != expected_tar_sha:
-            raise ValueError(
-                f"CL06_PACKAGE_DIGEST_MISMATCH:actual={actual_tar_sha} expected={expected_tar_sha}"
-            )
+    if not oci_tar_path.exists():
+        raise FileNotFoundError(f"CL06_PACKAGE_TAR_MISSING:{oci_tar_path}")
+    actual_tar_sha = _sha256_file(oci_tar_path)
+    if actual_tar_sha != expected_tar_sha:
+        raise ValueError(
+            f"CL06_PACKAGE_DIGEST_MISMATCH:actual={actual_tar_sha} expected={expected_tar_sha}"
+        )
+
+    if rootfs.resolve() != DEFAULT_ROOTFS.resolve():
+        raise ValueError(f"CL06_UNVERIFIED_ROOTFS_PATH:{rootfs}")
 
     pg_bin_file = rootfs / "usr/lib/postgresql/16/bin/postgres"
     dpkg_status = rootfs / "var/lib/dpkg/status"
@@ -92,7 +95,7 @@ class CanonicalPG16Runtime:
         port: int = DEFAULT_PORT,
         superuser_password: str | None = None,
         lock_file: Path = DEFAULT_LOCK_FILE,
-        oci_tar_path: Path | None = None,
+        oci_tar_path: Path = DEFAULT_OCI_TAR,
     ):
         self.lock_data = verify_package_and_bind_rootfs(
             rootfs, lock_file=lock_file, oci_tar_path=oci_tar_path

@@ -131,6 +131,12 @@ def main() -> int:
         env["CL06_REVERIFY_UNSHARE"] = "1"
         return subprocess.call(["unshare", "--mount", "--net", "--", sys.executable, __file__], env=env)
 
+    print("[1/4] Byte-verifying OCI archive, manifest, config, all 14 layers and all 14 diff_ids...")
+    if not OCI_TAR.exists():
+        raise FileNotFoundError(f"CL06_PACKAGE_TAR_MISSING:{OCI_TAR}")
+    oci_tar_sha = sha256_file(OCI_TAR)
+    assert oci_tar_sha == EXPECTED_OCI_TAR_SHA256, f"OCI TAR SHA-256 mismatch: {oci_tar_sha} != {EXPECTED_OCI_TAR_SHA256}"
+
     subprocess.check_call(["ip", "link", "set", "lo", "up"])
     if CLEAN_WORK.exists():
         shutil.rmtree(CLEAN_WORK)
@@ -138,10 +144,6 @@ def main() -> int:
     rootfs = CLEAN_WORK / "rootfs"
     oci_dir.mkdir(parents=True)
     rootfs.mkdir(parents=True)
-
-    print("[1/4] Byte-verifying OCI archive, manifest, config, all 14 layers and all 14 diff_ids...")
-    oci_tar_sha = sha256_file(OCI_TAR)
-    assert oci_tar_sha == EXPECTED_OCI_TAR_SHA256, f"OCI TAR SHA-256 mismatch: {oci_tar_sha} != {EXPECTED_OCI_TAR_SHA256}"
     with tarfile.open(OCI_TAR, "r") as tf:
         tf.extractall(oci_dir)
 
