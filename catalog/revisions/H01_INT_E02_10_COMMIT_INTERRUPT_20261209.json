@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-09",
+  "classification": "D0_EXISTING_T1_TRANSPORT_CANCEL_UNKNOWN_FIX_NOT_PROTECTED_COMMIT",
+  "task": "E02-10",
+  "mi": "MI-02/04",
+  "canonical_parent": "3314637eb90ea802f2b91e86f3d34b64e9c33062",
+  "candidate_parent": "6211dae05082602acc3e755e1e7d3e280eac7bc0",
+  "governance": "4a96ce80f496c14cf95cd9fe96e7fb3400f6f3d8",
+  "authority": "CEO-0174/0179=B; WORKING_STANDARD 0.5; strict PG gate unchanged",
+  "architecture": {
+    "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+    "sections": "Design Master lines 18,25,137,1620,12119: UNKNOWN/no blind retry",
+    "normative_change": false
+  },
+  "changes": [
+    {
+      "path": "ai-company-os-backend/app/core/transaction/postgres_session.py",
+      "pre": "6c0995712bd368f72c239cb19cd3e85aa781c1b9",
+      "pre_sha256": "947ace60209c98e2c8e495cc992ec05ed99ad01e47b9577f0ee43f851d91d6c3",
+      "blob": "47c055710b751de376c34b4f66fc9162eacbe71d",
+      "bytes": 3936,
+      "sha256": "0f5752efa60f254abf571fc86a9b39f868e5ed404836819dabfe830c12e48e6f"
+    },
+    {
+      "path": "ai-company-os-backend/tests/test_postgres_interrupt_20261209.py",
+      "pre": null,
+      "blob": "8bf87fa427a5c685e3955ea514c2832a1027c05d",
+      "bytes": 4517,
+      "sha256": "5ffacff355319362d473b3b054ac2ade545c66749c9e7aa8dee56474c8049c52"
+    }
+  ],
+  "functions": [
+    "postgres_transaction",
+    "CommitOutcomeUnknown"
+  ],
+  "root_cause": "Cancellation derived from BaseException during/after commit escaped existing unknown-outcome classification; cleanup cancellation could mask the original error. Reproduced using actual local tests.",
+  "fix": "Preserve commit uncertainty and original exception cause; prevent rollback/close cleanup interruption masking primary errors. Existing protected_postgres_transaction remains fail-closed. No new retry, authority or DB schema.",
+  "tests": {
+    "environment": "Python 3.13.5 -I -S -B; standard-library mocks and local SQLite persisted fixture; no physical PostgreSQL",
+    "command": "python -I -S -B -c 'import sys,unittest;sys.path[:0]=[\".\",\"tests\"];unittest.main(module=None,argv=[\"test\",\"-v\",\"test_postgres_interrupt_20261209\",\"test_transition_transaction_0193\"])'",
+    "baseline": "1/6 passing; 3 nonzero assertion/error exits and 2 interrupted (-2) isolated processes",
+    "baseline_local_sha256": "beced24a0d0117ba5e33826e577b3987bb81f3c4f839a461be70a6ac3c24839d",
+    "fixed": "31/31 PASS (6 new + 25 original), exit 0",
+    "fixed_local_sha256": "1cf560fc875b5f0bae76e203ac55b023fb0f3932b59e914938280ccfab76e27f",
+    "fixed_log_blob": "7b646b9e3ed1e91c21c7f1e50634b3947803ca9f",
+    "fixed_log_path": "tests/evidence/H01_INT_E02_10_COMMIT_INTERRUPT_20261209.log",
+    "original_input_pins": "13/13 Git blob matches both product parents (including original transport preimage); no new dependencies",
+    "full_suite": "NOT_RUN"
+  },
+  "ownership": "45 open PR file lists excluding evolving main draft #62 checked; no target path delta on those PRs; canonical and candidate source pins exact; uncommitted work not observable",
+  "maintenance": {
+    "symptom": "D0 commit cancellation misclassified as ordinary interruption, or primary write error hidden by cleanup interruption",
+    "diagnosis": "Run exact interruption regression; distinguish before COMMIT from after attempt and require independent readback; never retry blindly",
+    "rollback": "Normal scoped revert on each development branch; no data migration."
+  },
+  "limits": "Real PostgreSQL cancellation test, protected strict COMMIT, IAM/ORG, W-A, production acceptance and independent IV remain open. No main/CI/PROD."
+}

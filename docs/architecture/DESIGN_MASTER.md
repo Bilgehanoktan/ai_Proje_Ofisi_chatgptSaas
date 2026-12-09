@@ -347,3 +347,7 @@ See docs/UI-P10J/P10J09_REAL_UI_REVIEW.md, tests/evidence/TEST_EVIDENCE_UI_P10J0
 
 ## 2026-12-09 — E08 D0 IV/receipt exact-value boundary
 Existing IV/receipt review rejects non-exact record types and caller-controlled string equality before artifact/readback and trust-plane comparisons. 15/15 selected D0 tests PASS. [Catalog/evidence](../../catalog/revisions/H01_INT_E08_IV_RECEIPT_EXACT_20261209.json). No normative, API, DB, dependency, independent acceptance or release change. Actual E08-08 remains HOLD.
+
+
+## 2026-12-09 — E02-10 existing D0 transaction interruption boundary
+Cancellation during/after commit is classified as UNKNOWN; cleanup cannot mask the primary exception. Strict protected PostgreSQL remains HOLD. 31/31 selected local tests PASS, including actual SQLite fixture persistence after interruption. [Catalog](../../catalog/revisions/H01_INT_E02_10_COMMIT_INTERRUPT_20261209.json). No normative architecture, DB, API, dependency or authority change.

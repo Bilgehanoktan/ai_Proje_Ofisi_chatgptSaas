@@ -282,3 +282,7 @@ Existing `valid_outbox`/`inspect_outbox` now require exact observation/scope/lea
 
 ## 2026-12-09 — INT-E08 exact IV/receipt readback
 Parent 2829314038e8dd9ac2ddcda670c1a86cec86c7bc; 2 existing product modules fixed + 1 regression file. 23/23 original test input blobs matched both branches; 1/6 baseline PASS (14 failed subchecks), 15/15 selected PASS after fix. See [catalog](../catalog/revisions/H01_INT_E08_IV_RECEIPT_EXACT_20261209.json) and [raw selected log](../tests/evidence/H01_INT_E08_IV_RECEIPT_EXACT_20261209.log). No new independent receipt, genuine authority, full build, W8 or product acceptance. Remaining: CL06/T02/T03/T04 physical gates and PR61 candidate review. Normal scoped revert; no DB change.
+
+
+## 2026-12-09 — E02-10 D0 COMMIT interruption
+Parent 6211dae05082602acc3e755e1e7d3e280eac7bc0; fixed existing postgres_transaction, added six regressions. Baseline 1/6, fixed 31/31 (25 original + 6 new). [Catalog](../catalog/revisions/H01_INT_E02_10_COMMIT_INTERRUPT_20261209.json) and [test output](../tests/evidence/H01_INT_E02_10_COMMIT_INTERRUPT_20261209.log). Real PG protected commit and CL06/physical A1 still HOLD; no retry grant. Normal scoped revert, no data migration.

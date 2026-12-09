@@ -39,7 +39,7 @@ def postgres_transaction(connect, mapping):
     This legacy path is D0 diagnostic only; it does not enforce strict expiry.
     Protected callers must use protected_postgres_transaction.
 
-    Before COMMIT, errors rollback. COMMIT errors have unknown outcome: never
+    Before COMMIT, errors rollback. COMMIT errors or cancellation have unknown outcome: never
     imply rollback reversed them. Cleanup errors must not hide the original error.
     """
     connection = connect()
@@ -53,20 +53,23 @@ def postgres_transaction(connect, mapping):
         commit_attempted = True
         try:
             connection.commit()
-        except Exception as exc:
+        except BaseException as exc:
+            # Cancellation may arrive after the server durably commits. Preserve
+            # UNKNOWN and the original cause; never imply retry or rollback.
             raise CommitOutcomeUnknown("T1_COMMIT_OUTCOME_UNKNOWN") from exc
     except BaseException:
         active_error = True
         if not commit_attempted:
             try:
                 connection.rollback()
-            except Exception:
+            except BaseException:
+                # Cleanup cannot replace the primary pre-COMMIT failure.
                 pass
         raise
     finally:
         try:
             connection.close()
-        except Exception as exc:
+        except BaseException as exc:
             if not active_error:
                 # Commit completed but cleanup failed: preserve uncertainty semantics
                 # for callers; independent readback is required before any retry.
