@@ -143,28 +143,32 @@ class CanonicalPG16Runtime:
         if not (self.rootfs / "var/lib/dpkg/status").exists():
             raise FileNotFoundError(f"CL06_ROOTFS_INVALID_LAYOUT:{self.rootfs}")
 
-        # Ensure gosu cannot be invoked at runtime
-        gosu = self.rootfs / "usr/local/bin/gosu"
-        if gosu.exists():
-            os.chmod(gosu, 0o000)
+        # Prepare separate writable runtime directory outside the read-only image rootfs
+        rw_base = Path(tempfile.mkdtemp(prefix="aios_pg16_rw_", dir="/var/tmp"))
+        self._base_abs = rw_base
+        self._base_rel = "/tmp/pg_rw"
 
-        tmp_root = self.rootfs / "tmp"
-        tmp_root.mkdir(parents=True, exist_ok=True)
-        base_abs = Path(tempfile.mkdtemp(prefix="aios_canon_pg16_", dir=tmp_root))
-        self._base_abs = base_abs
-        self._base_rel = "/" + base_abs.relative_to(self.rootfs).as_posix()
-
-        pgdata = base_abs / "pgdata"
-        sockdir = base_abs / "sock"
-        tmpdir = base_abs / "tmp"
+        pgdata = rw_base / "pgdata"
+        sockdir = rw_base / "sock"
+        tmpdir = rw_base / "tmp"
         for d, mode in ((pgdata, 0o700), (sockdir, 0o3775), (tmpdir, 0o700)):
             d.mkdir(mode=mode)
             os.chown(d, 999, 999)
             os.chmod(d, mode)
-        os.chown(base_abs, 999, 999)
-        os.chmod(base_abs, 0o755)
+        os.chown(rw_base, 999, 999)
+        os.chmod(rw_base, 0o755)
 
-        pwfile = base_abs / "superuser.pw"
+        # Ensure mount target exists on rootfs, then remount rootfs read-only and bind RW runtime dir
+        rw_mount = self.rootfs / "tmp/pg_rw"
+        rw_mount.mkdir(parents=True, exist_ok=True)
+        subprocess.check_call(["mount", "--bind", str(self.rootfs), str(self.rootfs)])
+        subprocess.check_call(["mount", "-o", "remount,ro,bind", str(self.rootfs)])
+        subprocess.check_call(["mount", "-t", "proc", "proc", str(self.rootfs / "proc")])
+        subprocess.check_call(["mount", "--bind", "/dev", str(self.rootfs / "dev")])
+        subprocess.check_call(["mount", "--bind", "/dev/shm", str(self.rootfs / "dev/shm")])
+        subprocess.check_call(["mount", "--bind", str(rw_base), str(rw_mount)])
+
+        pwfile = rw_base / "superuser.pw"
         pwfile.write_text(self.superuser_password + "\n", encoding="utf-8")
         os.chown(pwfile, 999, 999)
         os.chmod(pwfile, 0o600)
@@ -296,6 +300,9 @@ class CanonicalPG16Runtime:
                 f"{PG_BIN}/pg_ctl -D {self._base_rel}/pgdata -m fast stop", check=False
             )
             self._started = False
+        rw_mount = self.rootfs / "tmp/pg_rw"
+        subprocess.run(["umount", "-l", str(rw_mount)], check=False, capture_output=True)
+        subprocess.run(["umount", "-l", str(self.rootfs)], check=False, capture_output=True)
         if self._base_abs and self._base_abs.exists():
             shutil.rmtree(self._base_abs, ignore_errors=True)
             self._base_abs = None
@@ -325,9 +332,6 @@ def main() -> int:
         )
 
     subprocess.check_call(["ip", "link", "set", "lo", "up"])
-    subprocess.check_call(["mount", "-t", "proc", "proc", str(DEFAULT_ROOTFS / "proc")])
-    subprocess.check_call(["mount", "--bind", "/dev", str(DEFAULT_ROOTFS / "dev")])
-    subprocess.check_call(["mount", "--bind", "/dev/shm", str(DEFAULT_ROOTFS / "dev/shm")])
 
     repo = Path("/mnt/c/AIOS/ag-work-20261209")
     out_file = repo / "evidence/antigravity-20261209/CL06_CANONICAL_PG16_CONNECTOR_PROOF_20261209.json"
