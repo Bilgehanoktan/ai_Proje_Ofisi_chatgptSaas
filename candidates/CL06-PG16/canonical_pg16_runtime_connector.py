@@ -19,6 +19,7 @@ import os
 from pathlib import Path
 import secrets
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -43,25 +44,49 @@ def _sha256_file(path: Path) -> str:
 
 
 def compute_rootfs_tree_sha256(rootfs: Path) -> str:
-    """Compute deterministic SHA-256 over every directory, symlink, and file in the image rootfs."""
+    """Compute deterministic SHA-256 over all entry types, dir/file symlink targets, modes, and uid/gid."""
     h = hashlib.sha256()
-    for dirpath, dirnames, filenames in os.walk(rootfs):
+    for dirpath, dirnames, filenames in os.walk(rootfs, followlinks=False):
         dirnames.sort()
         filenames.sort()
         rel_dir = Path(dirpath).relative_to(rootfs).as_posix()
         if rel_dir in ("proc", "dev", "sys") or rel_dir.startswith(("proc/", "dev/", "sys/", "tmp/pg_rw")):
             dirnames[:] = []
             continue
-        h.update(f"D:{rel_dir}\n".encode("utf-8"))
+        st_dir = os.lstat(dirpath)
+        h.update(
+            f"D:{rel_dir}:{stat.S_IMODE(st_dir.st_mode):04o}:{st_dir.st_uid}:{st_dir.st_gid}\n".encode("utf-8")
+        )
+        # Capture directory symlinks explicitly (os.walk puts dir symlinks in dirnames when followlinks=False)
+        kept_dirs = []
+        for dn in dirnames:
+            dp = Path(dirpath) / dn
+            rel_d = dp.relative_to(rootfs).as_posix()
+            if rel_d in ("proc", "dev", "sys", "tmp/pg_rw"):
+                continue
+            if dp.is_symlink():
+                st_l = os.lstat(dp)
+                h.update(
+                    f"LD:{rel_d}->{os.readlink(dp)}:{st_l.st_uid}:{st_l.st_gid}\n".encode("utf-8")
+                )
+            else:
+                kept_dirs.append(dn)
+        dirnames[:] = kept_dirs
+
         for fn in filenames:
             p = Path(dirpath) / fn
             rel = p.relative_to(rootfs).as_posix()
             if rel == "tmp/pg_rw" or rel.startswith("tmp/pg_rw/"):
                 continue
-            if p.is_symlink():
-                h.update(f"L:{rel}->{os.readlink(p)}\n".encode("utf-8"))
-            elif p.is_file():
-                h.update(f"F:{rel}:{_sha256_file(p)}\n".encode("utf-8"))
+            st = os.lstat(p)
+            mode = stat.S_IMODE(st.st_mode)
+            if stat.S_ISLNK(st.st_mode):
+                h.update(f"L:{rel}->{os.readlink(p)}:{st.st_uid}:{st.st_gid}\n".encode("utf-8"))
+            elif stat.S_ISREG(st.st_mode):
+                h.update(f"F:{rel}:{mode:04o}:{st.st_uid}:{st.st_gid}:{_sha256_file(p)}\n".encode("utf-8"))
+            else:
+                ftype = stat.S_IFMT(st.st_mode)
+                h.update(f"S:{rel}:{ftype:o}:{mode:04o}:{st.st_uid}:{st.st_gid}\n".encode("utf-8"))
     return h.hexdigest()
 
 

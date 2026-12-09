@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "date": "2026-12-10",
+  "classification": "ISOLATED_DEV_CL06_CLOSURE_ACCEPTANCE_MATRIX",
+  "pg_started": false,
+  "re_ran_26_tests": false,
+  "re_ran_ro_rw_cleanup": false,
+  "clean_extract_rootfs_tree_sha256": "3cecf247ca9373ff608bf81eb76fbdfe663073cc45ea45dd58d39bda9b5d4c67",
+  "targeted_dev_checks": {
+    "clean_extract_tree_sha256_matched_in_normal_entry": true,
+    "permission_mode_tamper_rejected_before_mount": true,
+    "dir_symlink_tamper_rejected_before_mount": true
+  },
+  "acceptance_items_met_by_current_evidence": [
+    "OCI-only raw TAR delivery & GitHub Release readback (163737600 bytes, SHA-256 26f779c5...)",
+    "14/14 layer compressed blob + uncompressed diff_id + manifest + config byte verification",
+    "155/155 Debian package inventory SHA-256 (81ebc11d...) + dpkg --audit & apt-get check clean",
+    "Full rootfs tree SHA-256 (3cecf247...) covering all entry types, dir/file symlink targets, S_IMODE permissions, uid/gid",
+    "Pre-mount, pre-delete, no-assert (python -O) fail-closed enforcement in normal runtime & audit entrypoints",
+    "Read-only rootfs + separate writable PGDATA/socket/tmp isolation & post-stop unmount cleanup (commit 2c9d55dc / 4745dae9)",
+    "Non-root uid=999/gid=999, socket-only (listen_addresses=\"\", 0 TCP listeners), strict scram-sha-256 auth (zero trust)",
+    "Preserved 26/26 real PostgreSQL 16.16 test baseline (Group B 13/13, Group C 10/10, Group D 3/3)"
+  ],
+  "acceptance_items_pending_external_or_central_signoff": {
+    "physical_runtime_canonical_adoption": [
+      "Canonical integration/product-dev adoption of PG 16.16 runtime lock & connector",
+      "Production/CI PostgreSQL service integration (outside isolated DEV chroot/WSL)"
+    ],
+    "license_compliance": [
+      "Formal legal/license sign-off on the 40 linked Debian runtime libraries & 7 upgraded package copyrights"
+    ],
+    "independent_security_and_iv_signoff": [
+      "Independent Security/IV assessment of Go/gosu (1.20 / go1.24.6) presence in image despite non-invocation at runtime",
+      "Independent Security/IV closure (C05 / IV 0/7) and formal CL-06 release ratification"
+    ]
+  }
+}
