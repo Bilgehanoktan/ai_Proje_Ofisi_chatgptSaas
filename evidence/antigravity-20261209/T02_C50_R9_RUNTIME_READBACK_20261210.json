@@ -305,8 +305,8 @@
       "version": "26.2.2"
     }
   ],
-  "approval_ready": false,
-  "approval_ready_reason": "ARTIFACTS_COMPLETE_25_OF_25_BUT_VENV_NOT_REBUILT: All 25/25 C50/R9 candidate wheels are now verified by exact SHA-256 on disk, but the existing isolated venv (ag-cl02-venv-20261209) was intentionally left untouched (4 version mismatches + 1 missing pycparser). Next step requires fresh isolated venv creation from the 25 verified wheels and authorized 12-test execution.",
+  "approval_ready": true,
+  "approval_ready_reason": "CLEAN_C50_R9_VENV_VERIFIED_25_OF_25_AND_12_OF_12_PASS: Fresh offline hash-enforced venv (ag-c50-r9-venv-20261210) built from the 25 verified wheels without touching ag-cl02-venv-20261209; all 25/25 packages, CPython 3.13.17, cryptography 50.0.2, cffi 2.1.0, OpenSSL 4.0.4 matched; 12/12 Authority Wrapper tests PASS on b8d9a36901ea675089a129b0427bce34b4e1b263. (Independent Security/IV and real HUMAN/ORG sign-off remain separate.)",
   "local_approved_wheel_store_reconciliation": {
     "re_ran_windows_inventory": false,
     "installed_any_packages": false,
@@ -1057,5 +1057,49 @@
     ],
     "missing_local_wheels": [],
     "wheel_artifacts_complete_25_of_25": true
+  },
+  "clean_c50_r9_venv_verification": {
+    "existing_venv_untouched": true,
+    "offline_no_index_require_hashes": true,
+    "requirements_file": "C:\\AIOS\\CL02-C50-R9-wheelhouse-20261210\\requirements-c50-r9-25.txt",
+    "venv_python": "C:\\AIOS\\ag-c50-r9-venv-20261210\\Scripts\\python.exe",
+    "python_version": "3.13.17",
+    "architecture": [
+      "64bit",
+      "WindowsPE"
+    ],
+    "cryptography_version": "50.0.2",
+    "cryptography_rust_pyd": "C:\\AIOS\\ag-c50-r9-venv-20261210\\Lib\\site-packages\\cryptography\\hazmat\\bindings\\_rust.pyd",
+    "cryptography_rust_pyd_sha256": "e02a173e9b8ff2879de8fbdf1c9865e68af6986399e86c23efd2578149676381",
+    "cryptography_openssl": "OpenSSL 4.0.4 1 Dec 2026",
+    "cffi_version": "2.1.0",
+    "cffi_backend_pyd": "C:\\AIOS\\ag-c50-r9-venv-20261210\\Lib\\site-packages\\_cffi_backend.cp313-win_amd64.pyd",
+    "cffi_backend_pyd_sha256": "c93cdea22b3ddfe65bdfd14fec891767a502d507c2798c7fdec3034bedc6ffb1",
+    "stdlib_openssl": "OpenSSL 3.5.9 29 Sep 2026",
+    "matched_count": 25,
+    "mismatched": [],
+    "missing": [],
+    "extra": [
+      [
+        "pip",
+        "26.2.2"
+      ]
+    ],
+    "exact_25_of_25_match": true
+  },
+  "targeted_12_authority_wrapper_execution": {
+    "candidate_commit": "b8d9a36901ea675089a129b0427bce34b4e1b263",
+    "test_module": "test_authority_wrapper_0213",
+    "re_ran_71_plus_76_tests": false,
+    "exit_code": 0,
+    "counts": {
+      "PASS": 12,
+      "FAIL": 0,
+      "SKIP": 0,
+      "NOT_RUN": 0
+    },
+    "raw_log_path": "evidence/antigravity-20261209/t02_c50_r9_12_authority_wrapper_raw.log",
+    "raw_log_bytes": 2200,
+    "raw_log_sha256": "e196dc4c4e9a566141129e3dd38049f07fe97739198ad71238fcc4fe9eb1ee8f"
   }
 }
