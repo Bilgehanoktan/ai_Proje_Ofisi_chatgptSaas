@@ -93,7 +93,8 @@ class ConnectedWorkItemPipelineTests(unittest.TestCase):
             for entry in chain:
                 self.assertEqual(entry["workitem_id"], res.workitem_id)
                 self.assertEqual(entry["plan_revision"], self.revision)
-                self.assertEqual(entry["run_id"], f"{res.run_id}-{entry['task_id']}")
+                expected_run_id = res.run_id if entry["task_id"] == res.root_task_id else f"{res.run_id}-{entry['task_id']}"
+            self.assertEqual(entry["run_id"], expected_run_id)
             # E06-05: Binder & Request contract invariants (fail-closed HOLD)
             e06 = res.stages["E06_iam_ceo_command"]
             self.assertEqual(e06["creation_anchor"], res.creation_anchor)

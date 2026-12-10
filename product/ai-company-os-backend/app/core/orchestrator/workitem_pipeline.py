@@ -75,6 +75,21 @@ class ConnectedWorkItemResult:
     retrieval_allowed: bool = False
 
 
+def verify_scheduler_agent_root_run(
+    sched_observations: tuple[RunObservation, ...],
+    agent_scope: Scope,
+) -> None:
+    """Enforce exact root run_id equality between Scheduler root task observation and AgentRun Scope."""
+    root_obs = [obs for obs in sched_observations if obs.scope.task_id == agent_scope.task_id]
+    if len(root_obs) != 1:
+        raise ValueError("WORKITEM_SCHEDULER_ROOT_TASK_OBSERVATION_MISSING")
+    if root_obs[0].scope.run_id != agent_scope.run_id:
+        raise ValueError(
+            f"WORKITEM_SCHEDULER_AGENT_RUN_ID_MISMATCH:"
+            f"scheduler={root_obs[0].scope.run_id} agent={agent_scope.run_id}"
+        )
+
+
 def run_connected_workitem_pipeline(
     *,
     session_resolver: D0SessionResolver,
@@ -165,7 +180,8 @@ def run_connected_workitem_pipeline(
         RunObservation(
             Scope(
                 D0_SCOPE[0], D0_SCOPE[1], D0_SCOPE[2], cmd_binding.plan_revision,
-                t["id"], f"{run_id}-{t['id']}", "demo-agent", iam_obs.principal_id,
+                t["id"], run_id if t["id"] == ready[0] else f"{run_id}-{t['id']}",
+                "demo-agent", iam_obs.principal_id,
             ),
             RunState.QUEUED, 0, 0,
         )
@@ -179,6 +195,7 @@ def run_connected_workitem_pipeline(
         D0_SCOPE[0], D0_SCOPE[1], D0_SCOPE[2], cmd_binding.plan_revision,
         ready[0], run_id, "demo-agent", iam_obs.principal_id,
     )
+    verify_scheduler_agent_root_run(sched_observations, agent_scope)
     adapter_a = AdapterPin(agent_scope, "demo-model", "v1", "b" * 64, ("text", "demo-tool"), ())
     adapter_b = replace(adapter_a, adapter_id="demo-fallback")
     registry = (adapter_a, adapter_b)

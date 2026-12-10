@@ -43,5 +43,25 @@
     "Legal/license review sign-off (40 linked Debian runtime libraries & 7 upgraded package copyrights)",
     "Independent Security/IV decision & formal CL-06 ratification (including Go/gosu presence and PGPASSWORD env custody)",
     "Canonical integration/product-dev transfer review and adoption (T03 SQL, product branch, real migration, CI, and PROD remain out of scope of this isolated DEV delivery)"
-  ]
+  ],
+  "pg_started_without_approval": false,
+  "repackaged_oci_candidate": false,
+  "psql_helper_is_not_product_dbapi_contract": true,
+  "owner_signoff_required_before_canonical_handover": {
+    "MI-01_MI-02": [
+      "Approve exact OCI-only importer & immutable canonical DEV runtime lock (path + SHA-256) replacing candidate machine-specific path",
+      "Approve source-owner consumer callsite & permission for app/core/transaction/postgres_session.py::postgres_transaction and commit_scheduled_admission / read_plan_snapshot (no psql facade simulating durable transaction)"
+    ],
+    "MI-04": [
+      "Approve supported psycopg-compatible connection factory, dedicated Unix socket path, and SCRAM-SHA-256 credential custody contract (fresh dedicated connection, cursor/commit/rollback/close/autocommit cleanup)"
+    ],
+    "Legal_License": [
+      "Formal legal/license sign-off on the 40 linked Debian runtime libraries & 7 upgraded package copyrights"
+    ],
+    "Independent_Security_IV": [
+      "Independent Security/IV assessment of Go/gosu (1.20 / go1.24.6) presence in image despite non-invocation at runtime (chmod 0000)",
+      "Independent Security/IV assessment of PGPASSWORD process environment custody",
+      "Independent Security/IV closure (C05 / IV 0/7) and formal CL-06 release ratification"
+    ]
+  }
 }
