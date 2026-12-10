@@ -27,7 +27,12 @@ from app.core.orchestrator.research_command_review import (
     bind_research_publication_draft,
 )
 from app.core.runtime_preview import Scope as PreviewScope
-from app.core.transaction.review import WorkItemScopeDraft, inspect_workitem_request
+from app.core.transaction.readback_review import (
+    WorkItemReadbackPin,
+    WorkItemRoleReadback,
+    inspect_workitem_authority_readback,
+)
+from app.core.transaction.review import WorkItemRequestDraft, WorkItemScopeDraft, inspect_workitem_request
 from app.engines.memory_engine.snapshot_store import (
     Snapshot,
     create_store,
@@ -75,40 +80,6 @@ class ConnectedWorkItemResult:
     retrieval_allowed: bool = False
 
 
-@dataclass(frozen=True)
-class WorkItemReadbackObservation:
-    """Candidate readback contract aligning WorkItem HEAD/event/outbox, ScopeBinding, and root AgentRun."""
-
-    workitem_id: str
-    creation_anchor: str
-    idempotency_key: str
-    plan_revision: str
-    root_task_id: str
-    run_id: str
-    head_event_ref: str
-    outbox_event_ref: str
-    scope_binding_revision: str
-    scope_binding_digest: str
-    commit_allowed: bool = False
-    dispatch_allowed: bool = False
-
-
-def verify_workitem_readback_binding(
-    expected: dict[str, str],
-    obs: WorkItemReadbackObservation,
-) -> None:
-    """Fail-closed verification of WorkItem HEAD/event/outbox + ScopeBinding + root AgentRun identity."""
-    if obs.commit_allowed or obs.dispatch_allowed:
-        raise ValueError("WORKITEM_READBACK_HOLD_INVARIANT_VIOLATION")
-    for field_name in ("workitem_id", "creation_anchor", "idempotency_key", "plan_revision", "root_task_id", "run_id"):
-        if getattr(obs, field_name) != expected[field_name]:
-            raise ValueError(f"WORKITEM_READBACK_IDENTITY_MISMATCH:{field_name}")
-    if not obs.head_event_ref or not obs.outbox_event_ref or obs.head_event_ref != obs.outbox_event_ref:
-        raise ValueError("WORKITEM_READBACK_EVENT_OUTBOX_MISMATCH")
-    if not obs.scope_binding_revision or not obs.scope_binding_digest:
-        raise ValueError("WORKITEM_READBACK_SCOPE_BINDING_MISSING")
-
-
 def verify_scheduler_agent_root_run(
     sched_observations: tuple[RunObservation, ...],
     agent_scope: Scope,
@@ -136,6 +107,10 @@ def run_connected_workitem_pipeline(
     memory_db_path: Path,
     memory_snapshot_builder: Callable[[Scope], tuple[Snapshot, Any, Any, Any]],
     pg_persist_hook: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
+    authority_readback_provider: Callable[
+        [WorkItemRequestDraft],
+        tuple[WorkItemReadbackPin | None, WorkItemReadbackPin | None, tuple[WorkItemRoleReadback, ...], bool],
+    ] | None = None,
     max_body_bytes: int = 4096,
 ) -> ConnectedWorkItemResult:
     """Execute all 6 product engine stages over ONE shared WorkItem identity."""
@@ -170,6 +145,20 @@ def run_connected_workitem_pipeline(
     req_review = inspect_workitem_request(workitem_draft)
     if req_review.decision != "HOLD" or not req_review.structural_match or req_review.commit_allowed:
         raise ValueError("WORKITEM_REQUEST_REVIEW_INVARIANT_VIOLATION")
+
+    authority_readback_reason = "NOT_PROVIDED_HOLD"
+    if authority_readback_provider is not None:
+        exp_pin, obs_pin, role_rows, outcome_unknown = authority_readback_provider(workitem_draft)
+        rb_review = inspect_workitem_authority_readback(
+            workitem_draft,
+            exp_pin,
+            obs_pin,
+            role_rows,
+            outcome_unknown=outcome_unknown,
+        )
+        if rb_review.commit_allowed or not rb_review.structural_match:
+            raise ValueError(f"WORKITEM_CANONICAL_READBACK_HOLD:{rb_review.reason}")
+        authority_readback_reason = rb_review.reason
 
     # Derive deterministic scoped WorkItem identity & creation anchor
     creation_anchor = _sha256_hex(

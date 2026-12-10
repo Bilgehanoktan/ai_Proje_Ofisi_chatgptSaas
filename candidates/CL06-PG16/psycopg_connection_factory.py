@@ -17,6 +17,8 @@ import re
 from typing import Any, Callable
 
 _IDENT_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,62}$")
+PINNED_PSYCOPG_VERSION = "3.3.2"
+PINNED_LIBPQ_VERSION = 180007
 
 
 def _validate_identifier(value: str, label: str) -> str:
@@ -57,21 +59,23 @@ class CL06SocketConnectionSpec:
 
 
 def _default_driver_connect(**kwargs: Any) -> Any:
-    """Resolve an installed real psycopg (v3) or psycopg2 driver; never fall back to psql."""
+    """Use the single pinned psycopg v3 / libpq driver; never fall back to psycopg2 or psql."""
     try:
         import psycopg  # type: ignore[import-not-found]
-
-        return psycopg.connect(**kwargs)
-    except ImportError:
-        pass
-    try:
-        import psycopg2  # type: ignore[import-not-found]
-
-        conn = psycopg2.connect(**kwargs)
-        conn.autocommit = False
-        return conn
     except ImportError as exc:
         raise RuntimeError("CL06_PSYCOPG_DRIVER_NOT_INSTALLED") from exc
+
+    actual_psycopg = getattr(psycopg, "__version__", "")
+    if actual_psycopg != PINNED_PSYCOPG_VERSION:
+        raise RuntimeError(
+            f"CL06_PSYCOPG_VERSION_MISMATCH:actual={actual_psycopg} expected={PINNED_PSYCOPG_VERSION}"
+        )
+    actual_libpq = psycopg.pq.version()
+    if actual_libpq != PINNED_LIBPQ_VERSION:
+        raise RuntimeError(
+            f"CL06_LIBPQ_VERSION_MISMATCH:actual={actual_libpq} expected={PINNED_LIBPQ_VERSION}"
+        )
+    return psycopg.connect(**kwargs)
 
 
 def build_cl06_psycopg_connect_factory(

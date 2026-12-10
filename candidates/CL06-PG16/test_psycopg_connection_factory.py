@@ -16,6 +16,8 @@ from app.core.transaction.postgres_session import (
 )
 from psycopg_connection_factory import (
     CL06SocketConnectionSpec,
+    PINNED_LIBPQ_VERSION,
+    PINNED_PSYCOPG_VERSION,
     build_cl06_psycopg_connect_factory,
 )
 
@@ -125,6 +127,32 @@ class CL06PsycopgFactoryTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(PermissionError, "T1_STRICT_COMMIT_EXPIRY_UNPROVEN_HOLD"):
             protected_postgres_transaction(connect, mapping=object())
+
+    def test_default_driver_path_enforces_pinned_psycopg_and_libpq(self) -> None:
+        from unittest.mock import patch
+
+        try:
+            import psycopg  # type: ignore[import-not-found]
+        except ImportError:
+            self.skipTest("psycopg 3.3.2 not installed in this Python runtime")
+
+        self.assertEqual(psycopg.__version__, PINNED_PSYCOPG_VERSION)
+        self.assertEqual(psycopg.pq.version(), PINNED_LIBPQ_VERSION)
+
+        fake_conn = _FakeConn(autocommit=False)
+        connect = build_cl06_psycopg_connect_factory(
+            self._spec(),
+            password_provider=lambda: "scram-fixture-secret",
+        )
+        with patch.object(psycopg, "connect", return_value=fake_conn) as m_conn:
+            with postgres_transaction(connect, mapping=object()) as sess:
+                sess.cursor.execute("SELECT 1")
+            m_conn.assert_called_once()
+        self.assertEqual(fake_conn.log, ["cursor_enter", "exec:SELECT 1", "cursor_exit", "commit", "close"])
+
+        with patch.object(psycopg, "__version__", "3.0.0"):
+            with self.assertRaisesRegex(RuntimeError, "CL06_PSYCOPG_VERSION_MISMATCH"):
+                connect()
 
 
 if __name__ == "__main__":

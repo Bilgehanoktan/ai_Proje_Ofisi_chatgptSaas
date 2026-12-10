@@ -4,11 +4,8 @@ from __future__ import annotations
 import unittest
 
 from app.core.agent_runtime.lifecycle import RunObservation, RunState, Scope
-from app.core.orchestrator.workitem_pipeline import (
-    WorkItemReadbackObservation,
-    verify_scheduler_agent_root_run,
-    verify_workitem_readback_binding,
-)
+from app.core.orchestrator.workitem_pipeline import verify_scheduler_agent_root_run
+from app.core.transaction.readback_review import inspect_workitem_authority_readback
 
 
 class WorkItemPipelineRootRunIdTests(unittest.TestCase):
@@ -47,62 +44,17 @@ class WorkItemPipelineRootRunIdTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "WORKITEM_SCHEDULER_AGENT_RUN_ID_MISMATCH"):
                     verify_scheduler_agent_root_run(sched_obs, agent_scope)
 
-    def test_workitem_readback_binding_accepts_exact_match_and_rejects_drift(self) -> None:
-        expected = {
-            "workitem_id": "wi-abc123",
-            "creation_anchor": "sha256:" + "a" * 64,
-            "idempotency_key": "req-001",
-            "plan_revision": "plan-v1",
-            "root_task_id": "task-root",
-            "run_id": "demo-wi-abc123",
-        }
-        good = WorkItemReadbackObservation(
-            **expected,
-            head_event_ref="evt-001",
-            outbox_event_ref="evt-001",
-            scope_binding_revision="sb-v1",
-            scope_binding_digest="sha256:" + "b" * 64,
+    def test_canonical_authority_readback_rejects_missing_pins(self) -> None:
+        review = inspect_workitem_authority_readback(
+            None,  # type: ignore[arg-type]
+            None,
+            None,
+            (),
+            outcome_unknown=False,
         )
-        verify_workitem_readback_binding(expected, good)
-
-        # Different request/idempotency_key rejected
-        with self.assertRaisesRegex(ValueError, "WORKITEM_READBACK_IDENTITY_MISMATCH:idempotency_key"):
-            verify_workitem_readback_binding(
-                expected,
-                WorkItemReadbackObservation(
-                    **{**expected, "idempotency_key": "req-other"},
-                    head_event_ref="evt-001",
-                    outbox_event_ref="evt-001",
-                    scope_binding_revision="sb-v1",
-                    scope_binding_digest="sha256:" + "b" * 64,
-                ),
-            )
-
-        # Cross-swapped HEAD/OUTBOX event ref rejected
-        with self.assertRaisesRegex(ValueError, "WORKITEM_READBACK_EVENT_OUTBOX_MISMATCH"):
-            verify_workitem_readback_binding(
-                expected,
-                WorkItemReadbackObservation(
-                    **expected,
-                    head_event_ref="evt-001",
-                    outbox_event_ref="evt-002",
-                    scope_binding_revision="sb-v1",
-                    scope_binding_digest="sha256:" + "b" * 64,
-                ),
-            )
-
-        # Missing ScopeBinding pin rejected
-        with self.assertRaisesRegex(ValueError, "WORKITEM_READBACK_SCOPE_BINDING_MISSING"):
-            verify_workitem_readback_binding(
-                expected,
-                WorkItemReadbackObservation(
-                    **expected,
-                    head_event_ref="evt-001",
-                    outbox_event_ref="evt-001",
-                    scope_binding_revision="",
-                    scope_binding_digest="",
-                ),
-            )
+        self.assertEqual(review.reason, "WORKITEM_DRAFT_HOLD")
+        self.assertFalse(review.structural_match)
+        self.assertFalse(review.commit_allowed)
 
 
 if __name__ == "__main__":
