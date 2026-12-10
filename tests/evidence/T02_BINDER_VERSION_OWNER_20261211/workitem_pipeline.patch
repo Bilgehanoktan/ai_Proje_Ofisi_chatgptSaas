@@ -1,0 +1,41 @@
+--- a/product/ai-company-os-backend/app/core/orchestrator/workitem_pipeline.py
++++ b/product/ai-company-os-backend/app/core/orchestrator/workitem_pipeline.py
+@@ -116,24 +116,28 @@
+     max_body_bytes: int = 4096,
+ ) -> ConnectedWorkItemResult:
+     """Execute all 6 product engine stages over ONE shared WorkItem identity."""
+-    # --- Stage 1 (E06-04/08): Real IAM Session + Real CEO Research Command + Publication Draft ---
++    # --- Stage 1 (E06-04/08): Synthetic HUMAN session + D0 Research command + Publication Draft ---
+     iam_obs = session_resolver.resolve(human_secret, expected_scope=D0_SCOPE)
+     if iam_obs is None or iam_obs.kind != "HUMAN":
+         raise PermissionError("WORKITEM_PIPELINE_HUMAN_SESSION_DENIED")
+ 
++    # A legacy binder must never silently reopen the command review path.
++    try:
++        review_flag = inspect.signature(bind_research_command).parameters.get("d0_review_only")
++    except (TypeError, ValueError) as exc:
++        raise ValueError("WORKITEM_COMMAND_BINDER_VERSION_HOLD") from exc
++    if (review_flag is None or review_flag.kind is not inspect.Parameter.KEYWORD_ONLY
++            or review_flag.default is not False):
++        raise ValueError("WORKITEM_COMMAND_BINDER_VERSION_HOLD")
+     approved_revision = canonical_plan(retained_plan)["revision"]
+-    bind_kwargs: dict[str, Any] = {
+-        "max_body_bytes": max_body_bytes,
+-        "project_ref": project_ref,
+-        "approved_revision": approved_revision,
+-        "retained_plan": retained_plan,
+-    }
+-    if "d0_review_only" in inspect.signature(bind_research_command).parameters:
+-        bind_kwargs["d0_review_only"] = True
+     cmd_binding = bind_research_command(
+         raw_command_body,
+         idempotency_key,
+-        **bind_kwargs,
++        max_body_bytes=max_body_bytes,
++        project_ref=project_ref,
++        approved_revision=approved_revision,
++        retained_plan=retained_plan,
++        d0_review_only=True,
+     )
+     if cmd_binding.decision != "HOLD" or cmd_binding.committed or cmd_binding.dispatch_allowed:
+         raise ValueError("WORKITEM_COMMAND_INVARIANT_VIOLATION")
