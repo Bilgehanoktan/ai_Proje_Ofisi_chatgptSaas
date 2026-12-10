@@ -306,7 +306,7 @@
     }
   ],
   "approval_ready": false,
-  "approval_ready_reason": "NOT_READY: 6/25 candidate wheels are missing from approved local wheel stores and 5/25 packages in current isolated venv do not match the C50/R9 candidate lock (4 version mismatches: annotated-doc, certifi, pydantic, pydantic-core; 1 missing: pycparser).",
+  "approval_ready_reason": "ARTIFACTS_COMPLETE_25_OF_25_BUT_VENV_NOT_REBUILT: All 25/25 C50/R9 candidate wheels are now verified by exact SHA-256 on disk, but the existing isolated venv (ag-cl02-venv-20261209) was intentionally left untouched (4 version mismatches + 1 missing pycparser). Next step requires fresh isolated venv creation from the 25 verified wheels and authorized 12-test execution.",
   "local_approved_wheel_store_reconciliation": {
     "re_ran_windows_inventory": false,
     "installed_any_packages": false,
@@ -321,11 +321,25 @@
       "C:\\AIOS\\w8-stage-s1-313",
       "C:\\AIOS\\w8-stage-s2-313",
       "C:\\AIOS\\w8-stage-s3-313",
-      "C:\\AIOS\\ag-tmp"
+      "C:\\AIOS\\ag-tmp",
+      "C:\\AIOS\\CL02-C50-R9-wheelhouse-20261210"
     ],
-    "verified_local_wheel_count": 19,
-    "missing_local_wheel_count": 6,
+    "verified_local_wheel_count": 25,
+    "missing_local_wheel_count": 0,
     "verified_local_wheels": [
+      {
+        "name": "annotated-doc",
+        "version": "0.0.7",
+        "expected_wheel_sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
+        "verified_paths": [
+          {
+            "path": "C:\\AIOS\\CL02-C50-R9-wheelhouse-20261210\\annotated_doc-0.0.7-py3-none-any.whl",
+            "filename": "annotated_doc-0.0.7-py3-none-any.whl",
+            "size_bytes": 5286,
+            "sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6"
+          }
+        ]
+      },
       {
         "name": "annotated-types",
         "version": "0.8.0",
@@ -438,6 +452,19 @@
         ]
       },
       {
+        "name": "certifi",
+        "version": "2026.11.20",
+        "expected_wheel_sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+        "verified_paths": [
+          {
+            "path": "C:\\AIOS\\CL02-C50-R9-wheelhouse-20261210\\certifi-2026.11.20-py3-none-any.whl",
+            "filename": "certifi-2026.11.20-py3-none-any.whl",
+            "size_bytes": 127913,
+            "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+          }
+        ]
+      },
+      {
         "name": "cffi",
         "version": "2.1.0",
         "expected_wheel_sha256": "e102b029690e850ebba3e75d5df278c50f4bd0414ab010ea1db7d42dba203409",
@@ -503,6 +530,19 @@
             "filename": "cryptography-50.0.2-cp313-abi3-win_amd64.whl",
             "size_bytes": 3738738,
             "sha256": "4c2136373de10dfa707535fa694b107f12fa6f477bc37cc8df2fe15894ab5d97"
+          }
+        ]
+      },
+      {
+        "name": "fastapi",
+        "version": "0.163.2",
+        "expected_wheel_sha256": "825a8fdd18d7bfcb1b86735e9805c59b7400d55c4060d3df5331b62ae452f004",
+        "verified_paths": [
+          {
+            "path": "C:\\AIOS\\CL02-C50-R9-wheelhouse-20261210\\fastapi-0.163.2-py3-none-any.whl",
+            "filename": "fastapi-0.163.2-py3-none-any.whl",
+            "size_bytes": 154717,
+            "sha256": "825a8fdd18d7bfcb1b86735e9805c59b7400d55c4060d3df5331b62ae452f004"
           }
         ]
       },
@@ -760,6 +800,45 @@
         ]
       },
       {
+        "name": "pycparser",
+        "version": "3.0",
+        "expected_wheel_sha256": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992",
+        "verified_paths": [
+          {
+            "path": "C:\\AIOS\\CL02-C50-R9-wheelhouse-20261210\\pycparser-3.0-py3-none-any.whl",
+            "filename": "pycparser-3.0-py3-none-any.whl",
+            "size_bytes": 48172,
+            "sha256": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992"
+          }
+        ]
+      },
+      {
+        "name": "pydantic",
+        "version": "2.14.4",
+        "expected_wheel_sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
+        "verified_paths": [
+          {
+            "path": "C:\\AIOS\\CL02-C50-R9-wheelhouse-20261210\\pydantic-2.14.4-py3-none-any.whl",
+            "filename": "pydantic-2.14.4-py3-none-any.whl",
+            "size_bytes": 494865,
+            "sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc"
+          }
+        ]
+      },
+      {
+        "name": "pydantic-core",
+        "version": "2.50.5",
+        "expected_wheel_sha256": "d34c0d4dd4a318f2be788a60a972c3a1ed5da0155a7c06d6dd810dc5d60ad704",
+        "verified_paths": [
+          {
+            "path": "C:\\AIOS\\CL02-C50-R9-wheelhouse-20261210\\pydantic_core-2.50.5-cp313-cp313-win_amd64.whl",
+            "filename": "pydantic_core-2.50.5-cp313-cp313-win_amd64.whl",
+            "size_bytes": 2268229,
+            "sha256": "d34c0d4dd4a318f2be788a60a972c3a1ed5da0155a7c06d6dd810dc5d60ad704"
+          }
+        ]
+      },
+      {
         "name": "referencing",
         "version": "0.37.0",
         "expected_wheel_sha256": "381329a9f99628c9069361716891d34ad94af76e461dcb0335825aecc7692231",
@@ -976,55 +1055,7 @@
         ]
       }
     ],
-    "missing_local_wheels": [
-      {
-        "name": "annotated-doc",
-        "expected_version": "0.0.7",
-        "expected_filename": "annotated_doc-0.0.7-py3-none-any.whl",
-        "expected_wheel_sha256": "6bc31bbbec6dfaaedc1676dbc11dbda96fe22a2b5c400e9ebad113fec44a9dc6",
-        "installed_version_in_venv": "0.0.6",
-        "required_next_step": "Approve & supply exact wheel artifact matching expected_wheel_sha256 from authorized release/wheelhouse, then create a fresh approved isolated venv (do not mutate current venv or create new lock)."
-      },
-      {
-        "name": "certifi",
-        "expected_version": "2026.11.20",
-        "expected_filename": "certifi-2026.11.20-py3-none-any.whl",
-        "expected_wheel_sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
-        "installed_version_in_venv": "2026.10.23",
-        "required_next_step": "Approve & supply exact wheel artifact matching expected_wheel_sha256 from authorized release/wheelhouse, then create a fresh approved isolated venv (do not mutate current venv or create new lock)."
-      },
-      {
-        "name": "fastapi",
-        "expected_version": "0.163.2",
-        "expected_filename": "fastapi-0.163.2-py3-none-any.whl",
-        "expected_wheel_sha256": "825a8fdd18d7bfcb1b86735e9805c59b7400d55c4060d3df5331b62ae452f004",
-        "installed_version_in_venv": "0.163.2",
-        "required_next_step": "Approve & supply exact wheel artifact matching expected_wheel_sha256 from authorized release/wheelhouse, then create a fresh approved isolated venv (do not mutate current venv or create new lock)."
-      },
-      {
-        "name": "pycparser",
-        "expected_version": "3.0",
-        "expected_filename": "pycparser-3.0-py3-none-any.whl",
-        "expected_wheel_sha256": "b727414169a36b7d524c1c3e31839a521725078d7b2ff038656844266160a992",
-        "installed_version_in_venv": null,
-        "required_next_step": "Approve & supply exact wheel artifact matching expected_wheel_sha256 from authorized release/wheelhouse, then create a fresh approved isolated venv (do not mutate current venv or create new lock)."
-      },
-      {
-        "name": "pydantic",
-        "expected_version": "2.14.4",
-        "expected_filename": "pydantic-2.14.4-py3-none-any.whl",
-        "expected_wheel_sha256": "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc",
-        "installed_version_in_venv": "2.14.3",
-        "required_next_step": "Approve & supply exact wheel artifact matching expected_wheel_sha256 from authorized release/wheelhouse, then create a fresh approved isolated venv (do not mutate current venv or create new lock)."
-      },
-      {
-        "name": "pydantic-core",
-        "expected_version": "2.50.5",
-        "expected_filename": "pydantic_core-2.50.5-cp313-cp313-win_amd64.whl",
-        "expected_wheel_sha256": "d34c0d4dd4a318f2be788a60a972c3a1ed5da0155a7c06d6dd810dc5d60ad704",
-        "installed_version_in_venv": "2.50.4",
-        "required_next_step": "Approve & supply exact wheel artifact matching expected_wheel_sha256 from authorized release/wheelhouse, then create a fresh approved isolated venv (do not mutate current venv or create new lock)."
-      }
-    ]
+    "missing_local_wheels": [],
+    "wheel_artifacts_complete_25_of_25": true
   }
 }
