@@ -343,8 +343,12 @@
       "sha256": "954b2b251e5d4561c5dfced7e7cf153bbbf4cf2b192db3648bdc022d9842a544"
     },
     "ai-company-os-backend/app/core/orchestrator/research_command_review.py": {
-      "bytes": 10319,
-      "sha256": "e6c4851a19422242e232336a7cf7d187ca5517c543d3812b7090949d557d6c35"
+      "bytes": 10609,
+      "sha256": "de5a7ecc9af5ad349fb5fc9a88904afa34dfbdb96ed7023f4651b6d41985bfb5"
+    },
+    "ai-company-os-backend/app/core/orchestrator/workitem_pipeline.py": {
+      "bytes": 18102,
+      "sha256": "01374e81fb649f6ef183379a4ef9ec8d3d88da448119d8a8d8a457d3c7bf21b9"
     },
     "ai-company-os-backend/app/core/outbox_review.py": {
       "bytes": 421,
@@ -1107,12 +1111,12 @@
       "sha256": "10f6cc1535fc2861d223b910509484927451148b32033629a2e1be964c5c82cd"
     },
     "ai-company-os-backend/tests/test_research_command_review_mvp03.py": {
-      "bytes": 15109,
-      "sha256": "879806d9fcdb661ada6c9ff6a27d5a9f2402b55fdfa6897793a7aabf1389e8ea"
+      "bytes": 18036,
+      "sha256": "ec497a0cf84e004298dffb317fc8dc133432b29e5dc487cf7def079c62b71253"
     },
     "ai-company-os-backend/tests/test_research_company_snapshot_0224.py": {
-      "bytes": 9283,
-      "sha256": "121bacd07310189cf5cc981e1b561ffe6f5a62185d8b2f17ab69d3e0a94b4cde"
+      "bytes": 9304,
+      "sha256": "a0d6b43c4ec94eb5778765134f23771307eb6a04f36a4366eff3eb338f94c638"
     },
     "ai-company-os-backend/tests/test_research_roster_0224.py": {
       "bytes": 4141,
@@ -1206,9 +1210,13 @@
       "bytes": 1460,
       "sha256": "26429417400059f85ae23aa618400b8b339e44fe452a02a9b0bb694c9cb48ffa"
     },
+    "ai-company-os-backend/tests/test_t02_pipeline_binder_version.py": {
+      "bytes": 6027,
+      "sha256": "d87f0998d750d37a45f12085dcea90eeae19145a78c3be5047deb21e211493a5"
+    },
     "ai-company-os-backend/tests/test_t034_exact_boundary_20261208.py": {
-      "bytes": 4727,
-      "sha256": "e50ca87532eab18f1d280576f5033c0f107ffda1f21e840060b8a3b30743a55a"
+      "bytes": 4747,
+      "sha256": "50a2fb6a27cdc111cd536350babb1cfc9b90cad40c8205e4f9b0c674d54bba9d"
     },
     "ai-company-os-backend/tests/test_t1_review_0157.py": {
       "bytes": 4357,
@@ -1246,9 +1254,13 @@
       "bytes": 8253,
       "sha256": "cf157958b9686f897cca79b8b238842a7cd56d040b5eb2ea4f0affc4f4368f64"
     },
+    "ai-company-os-backend/tests/test_workitem_pipeline_e2e.py": {
+      "bytes": 16825,
+      "sha256": "14a148ca7861e729707e0099cc15639f9096d57154edb48ec1a0fd5bdd91b330"
+    },
     "ai-company-os-backend/tests/test_workitem_readback_mvp03.py": {
-      "bytes": 25985,
-      "sha256": "222dfa9823b625bb4eaf2dd6fd610b82c5bf94822f562c93106f3c1a24d86aa6"
+      "bytes": 26006,
+      "sha256": "e1b33ff5c0d942f41280c419c0adc4d86f0414c80c59c03cbb7ae43483248bf1"
     },
     "ai-company-os-frontend/.gitignore": {
       "bytes": 59,
@@ -2907,5 +2919,95 @@
       "ai-company-os-backend/tests/test_transition_transaction_0193.py"
     ],
     "tests": "27/27 selected coordinator PASS + 6/6 strict fail-closed (mock); physical Pg NOT_RUN"
+  },
+  "h01_t02_human_org_command_fail_closed_20261210": {
+    "task": "T02 E01-04/E01-06",
+    "base": "26de0947757e063526753caf2a9d096090fb1af3",
+    "base_manifest_blob": "da899dbb43e3ed3e51a957f6bc937ae367af5052",
+    "scope": "D0 fail-closed command consumer patch; no real authority producer",
+    "status": "HOLD",
+    "tests": "55/55 scoped Linux DEV (51 existing + 4 new), not signed C50/R9",
+    "prior_t02": "25/25 package and 12/12 test evidence preserved",
+    "source_pins": [
+      {
+        "path": "product/ai-company-os-backend/app/core/orchestrator/research_command_review.py",
+        "old": "ebdf3311914f208ae59c3355ee197e14ab1d020f",
+        "post": "0a05e52fa4e2da2b00a6bcf08122f4d97f31d446",
+        "bytes": 10609,
+        "sha256": "de5a7ecc9af5ad349fb5fc9a88904afa34dfbdb96ed7023f4651b6d41985bfb5"
+      },
+      {
+        "path": "product/ai-company-os-backend/tests/test_research_command_review_mvp03.py",
+        "old": "3630e347fb6bd11b7b475055f73fab749c5d847c",
+        "post": "e8d3b71ff87d949d3ecde1a5c3a5d2f4f84a84a7",
+        "bytes": 18036,
+        "sha256": "ec497a0cf84e004298dffb317fc8dc133432b29e5dc487cf7def079c62b71253"
+      },
+      {
+        "path": "product/ai-company-os-backend/tests/test_research_company_snapshot_0224.py",
+        "old": "692d8330744759253de63fe7c28b3a33da0fd6e4",
+        "post": "3d958121603a959de51a17f1d1390f9b5e3e202b",
+        "bytes": 9304,
+        "sha256": "a0d6b43c4ec94eb5778765134f23771307eb6a04f36a4366eff3eb338f94c638"
+      },
+      {
+        "path": "product/ai-company-os-backend/tests/test_t034_exact_boundary_20261208.py",
+        "old": "489aaf7023f6defe3aa66900215a7845356d67b9",
+        "post": "5af27eba777c7eed57934b73401929c418459adc",
+        "bytes": 4747,
+        "sha256": "50a2fb6a27cdc111cd536350babb1cfc9b90cad40c8205e4f9b0c674d54bba9d"
+      },
+      {
+        "path": "product/ai-company-os-backend/tests/test_workitem_readback_mvp03.py",
+        "old": "2e03fc9afef1c35f409c834209a6d51ec4daafa7",
+        "post": "74761ac9a7b57f7e308ab46b31087362c6d57801",
+        "bytes": 26006,
+        "sha256": "e1b33ff5c0d942f41280c419c0adc4d86f0414c80c59c03cbb7ae43483248bf1"
+      }
+    ],
+    "rollback": "reverse scoped patch; authority remains HOLD",
+    "owner": "MI-03 IAM, MI-02/03 ORG, MI-04 consumer; independent Security/IV",
+    "limitations": "PR61 SQL/readers untouched; PR61 D0 caller must explicitly select review; no real session/revocation/ORG grant evidence; no canonical transfer or acceptance"
+  },
+  "h01_t02_pipeline_join_20261211": {
+    "classification": "ISOLATED_REVIEW_SOURCE_JOIN_NOT_ACCEPTANCE",
+    "base": "26de0947757e063526753caf2a9d096090fb1af3",
+    "t02": "ad9cd2dfdc2c1e81b556c03b807dd3b36a48b796",
+    "antigravity": "d4eb3068ea2a3b6b6029b6f4f92a6ab36ffb8c8d",
+    "previous_manifest_blob": "cbd48d1fba73f9aa5c9d04068bc98638442e1a11",
+    "source_pins": [
+      {
+        "path": "product/ai-company-os-backend/app/core/orchestrator/workitem_pipeline.py",
+        "blob": "c9cfb4fc0e98ed651d753776d5bd8585d8382ac5",
+        "bytes": 17777,
+        "sha256": "775e27ffbdeb6b4ff0cc3947fb154efc2252a5210e2ecdad31e2a4dc02f83f8e"
+      },
+      {
+        "path": "product/ai-company-os-backend/tests/test_workitem_pipeline_e2e.py",
+        "blob": "1770089452e6d648d6036b9a3de2d290a5864564",
+        "bytes": 16825,
+        "sha256": "14a148ca7861e729707e0099cc15639f9096d57154edb48ec1a0fd5bdd91b330"
+      }
+    ],
+    "binder_blob": "0a05e52fa4e2da2b00a6bcf08122f4d97f31d446",
+    "tests": "NOT_RUN at source join; existing 55/55 T02 and reported Antigravity 8/8 retained separately",
+    "scope": "Pipeline and original E2E boundary test only; no SQL/readers, CI, real authority or protected COMMIT. No HTTP exposure. Optional PG hook outside this verification.",
+    "rollback": "scoped revert on review branch only"
+  },
+  "h01_t02_h01_approved_transfer_20261211": {
+    "classification": "H01_APPROVED_D0_SOURCE_TRANSFER_NOT_ACCEPTANCE",
+    "base": "26de0947757e063526753caf2a9d096090fb1af3",
+    "review": "aee43b5254f0cbba1cd7aa4d9b3ac87380c21182",
+    "governance": "10c2eb0e4cc424dd654f87c2879b2738b4c5a1e9",
+    "prior_manifest": "da899dbb43e3ed3e51a957f6bc937ae367af5052",
+    "review_manifest": "f53d743e0f1f984ef8c1d66394a345761a6b8b5b",
+    "pipeline_blob": "a2c131e8195cb74d7a93a56ef3be99791ab4ce7c",
+    "binder_blob": "0a05e52fa4e2da2b00a6bcf08122f4d97f31d446",
+    "test_blob": "8cf10e4453e351b2afbadb53f9a878a19aa75164",
+    "source_delta": "2 source modules + 6 tests, 5 replacements / 3 additions; no SQL or PG reader",
+    "previous_evidence": "55/55, 5/5, 4/4 separate local D0 scopes; 25/25 and 12/12 separately retained",
+    "source_audit": "596/596 and 598/598 tree path/size; all unchanged Git blobs equal; 48/48 previous input manifest pins before patch; postimage exact blob",
+    "authority": "real IAM/ORG, protected COMMIT and independent acceptance HOLD",
+    "rollback": "Normal scoped revert; keep default deny active in any rollback; never enable old binder fallback."
   }
 }
