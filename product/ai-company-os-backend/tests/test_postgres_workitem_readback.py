@@ -500,5 +500,37 @@ class PostgresWorkItemReadbackUnitTests(unittest.TestCase):
                 )
 
 
+    def test_caller_and_all_six_roles_on_stale_binding_revision_rejected_when_db_current_differs(self):
+        # Caller context AND workitem_heads (all 6 roles) agree on stale sb-rev-1,
+        # while DB worktype_scope_bindings current record is sb-rev-2 -> must fail closed.
+        from dataclasses import replace
+
+        tables = self._valid_tables(binding_revision="sb-rev-2")
+        head_row = list(tables["workitem_heads"])
+        head_row[5] = "sb-rev-1"  # binding_revision on workitem_heads (old rev)
+        tables["workitem_heads"] = tuple(head_row)
+
+        stale_ctx = replace(self._context(), binding_revision="sb-rev-1")
+        provider = build_postgres_authority_readback_provider(
+            lambda: _FakeConnection(tables),
+            stale_ctx,
+        )
+        with tempfile.TemporaryDirectory(prefix="aios_pg_rb_") as td:
+            with self.assertRaisesRegex(WorkItemReadbackError, "WORKITEM_HEAD_INVARIANT_MISMATCH_HOLD"):
+                run_connected_workitem_pipeline(
+                    session_resolver=self.resolver,
+                    human_secret=self.secret,
+                    raw_command_body=self.body,
+                    idempotency_key=self.idem_key,
+                    project_ref="demo-research-project",
+                    retained_plan=self.plan,
+                    publication_package_bytes=self.pub_pkg,
+                    memory_db_path=Path(td) / "memory.d0.sqlite",
+                    memory_snapshot_builder=self._mem_builder,
+                    authority_readback_provider=provider,
+                    project_revision="project-v2",
+                )
+
+
 if __name__ == "__main__":
     unittest.main()
