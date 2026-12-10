@@ -301,6 +301,7 @@ def run_connected_workitem_pipeline(
             "root_task_id": cmd_binding.root_task_id,
             "command_decision": cmd_binding.decision,
             "request_review_decision": req_review.decision,
+            "authority_readback_reason": authority_readback_reason,
             "structural_match": req_review.structural_match,
             "commit_allowed": req_review.commit_allowed,
             "dispatch_allowed": cmd_binding.dispatch_allowed,

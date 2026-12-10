@@ -13,6 +13,15 @@ from app.core.iam_session import D0_SCOPE, D0SessionResolver, SessionRecord, cre
 from app.core.orchestrator.engine import canonical_plan
 from app.core.orchestrator.research_command_review import ResearchCommandError
 from app.core.orchestrator.workitem_pipeline import run_connected_workitem_pipeline
+from app.core.transaction.readback_review import (
+    BASE_ROLES,
+    ProjectRevisionPin,
+    WorkItemAuthorityPins,
+    WorkItemReadbackPin,
+    WorkItemRoleReadback,
+    WorkTypeScopeBindingPin,
+    WorkTypeVersionPin,
+)
 from app.engines.memory_engine.snapshot_store import Snapshot
 import test_memory_access_0194 as mem_fixture
 
@@ -206,6 +215,132 @@ class ConnectedWorkItemPipelineTests(unittest.TestCase):
                     memory_db_path=Path(td) / "memory.d0.sqlite",
                     memory_snapshot_builder=self._mem_builder,
                 )
+
+    def _build_matching_authority_readback(self, draft):
+        s = draft.scope
+        scope_tuple = (s.tenant_id, s.company_id, s.environment_id)
+        wt_digest = draft.worktype_content_digest or ("a" * 64)
+        prov_digest = draft.worktype_provenance_digest or ("b" * 64)
+        authorities = WorkItemAuthorityPins(
+            project=ProjectRevisionPin(
+                scope=scope_tuple,
+                project_ref=s.project_ref,
+                revision=draft.project_revision,
+                revision_digest="c" * 64,
+                workowner_ref=draft.workowner_ref,
+            ),
+            worktype=WorkTypeVersionPin(
+                worktype_id=draft.worktype,
+                version=draft.worktype_version,
+                content_digest=wt_digest,
+                provenance_digest=prov_digest,
+                publish_ref="pub-ref-1",
+            ),
+            binding=WorkTypeScopeBindingPin(
+                scope=scope_tuple,
+                worktype_id=draft.worktype,
+                version=draft.worktype_version,
+                content_digest=wt_digest,
+                revision="sb-rev-1",
+                binding_digest="d" * 64,
+                publish_ref="pub-ref-1",
+                entitlement_ref="ent-ref-1",
+                activation_ref="act-ref-1",
+            ),
+        )
+        pin = WorkItemReadbackPin(
+            draft=draft,
+            request_id="req-rb-1",
+            transaction_ref="tx-rb-1",
+            version=1,
+            request_digest="e" * 64,
+            worktype_digest=wt_digest,
+            publish_ref="pub-ref-1",
+            entitlement_ref="ent-ref-1",
+            issuer_ref="issuer-ref-1",
+            session_ref="sess-ref-1",
+            authz_revision="authz-rev-1",
+            policy_epoch=2,
+            witness_epoch=3,
+            authorities=authorities,
+        )
+        rows = tuple(
+            WorkItemRoleReadback(
+                role=role,
+                record_id="req-rb-1" if role == "HEAD" else f"rec-{role.lower()}-1",
+                pin=pin,
+                event_ref="evt-rb-1" if role in ("EVENT", "OUTBOX") else None,
+                dispatchable=False,
+            )
+            for role in sorted(BASE_ROLES)
+        )
+        return pin, pin, rows, False
+
+    def test_authority_readback_provider_matching_stays_d0_hold(self):
+        calls = []
+
+        def provider(draft):
+            calls.append(draft)
+            return self._build_matching_authority_readback(draft)
+
+        with tempfile.TemporaryDirectory(prefix="aios_pipe_") as td:
+            res = run_connected_workitem_pipeline(
+                session_resolver=self.resolver,
+                human_secret=self.secret,
+                raw_command_body=self.body,
+                idempotency_key="req-rb-match",
+                project_ref="demo-research-project",
+                retained_plan=self.plan,
+                publication_package_bytes=self.pub_pkg,
+                memory_db_path=Path(td) / "memory.d0.sqlite",
+                memory_snapshot_builder=self._mem_builder,
+                authority_readback_provider=provider,
+            )
+            self.assertEqual(len(calls), 1)
+            self.assertEqual(res.decision, "HOLD")
+            self.assertFalse(res.dispatch_allowed)
+            e06 = res.stages["E06_iam_ceo_command"]
+            self.assertFalse(e06["commit_allowed"])
+            self.assertFalse(e06["dispatch_allowed"])
+            self.assertEqual(e06["authority_readback_reason"], "D0_WORKITEM_AUTHORITY_LINKS_MATCH_HOLD")
+
+    def test_authority_readback_provider_mismatched_rejected(self):
+        from dataclasses import replace
+
+        def bad_binding_provider(draft):
+            exp, obs, rows, unk = self._build_matching_authority_readback(draft)
+            bad_binding = replace(exp.authorities.binding, entitlement_ref="ent-other")
+            bad_auth = replace(exp.authorities, binding=bad_binding)
+            bad_pin = replace(exp, authorities=bad_auth)
+            bad_rows = tuple(replace(r, pin=bad_pin) for r in rows)
+            return bad_pin, bad_pin, bad_rows, unk
+
+        def bad_event_outbox_provider(draft):
+            exp, obs, rows, unk = self._build_matching_authority_readback(draft)
+            bad_rows = tuple(
+                replace(r, event_ref="evt-other") if r.role == "OUTBOX" else r
+                for r in rows
+            )
+            return exp, obs, bad_rows, unk
+
+        for name, prov, expected_err in (
+            ("scope_binding_mismatch", bad_binding_provider, "WORKITEM_SCOPE_BINDING_LINK_HOLD"),
+            ("event_outbox_mismatch", bad_event_outbox_provider, "WORKITEM_EVENT_OUTBOX_LINK_HOLD"),
+        ):
+            with self.subTest(case=name), tempfile.TemporaryDirectory(prefix="aios_pipe_") as td:
+                with self.assertRaisesRegex(ValueError, f"WORKITEM_CANONICAL_READBACK_HOLD:{expected_err}"):
+                    run_connected_workitem_pipeline(
+                        session_resolver=self.resolver,
+                        human_secret=self.secret,
+                        raw_command_body=self.body,
+                        idempotency_key=f"req-rb-{name}",
+                        project_ref="demo-research-project",
+                        retained_plan=self.plan,
+                        publication_package_bytes=self.pub_pkg,
+                        memory_db_path=Path(td) / "memory.d0.sqlite",
+                        memory_snapshot_builder=self._mem_builder,
+                        authority_readback_provider=prov,
+                    )
 
 
 if __name__ == "__main__":
