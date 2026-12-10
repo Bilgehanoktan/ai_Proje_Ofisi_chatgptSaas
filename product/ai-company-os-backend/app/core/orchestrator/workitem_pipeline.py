@@ -111,6 +111,7 @@ def run_connected_workitem_pipeline(
         [WorkItemRequestDraft],
         tuple[WorkItemReadbackPin | None, WorkItemReadbackPin | None, tuple[WorkItemRoleReadback, ...], bool],
     ] | None = None,
+    project_revision: str = "project-v1",
     max_body_bytes: int = 4096,
 ) -> ConnectedWorkItemResult:
     """Execute all 6 product engine stages over ONE shared WorkItem identity."""
@@ -139,7 +140,7 @@ def run_connected_workitem_pipeline(
         publication_package_bytes,
         retained_plan,
         scope_draft,
-        project_revision="project-v1",
+        project_revision=project_revision,
         workowner_ref="demo-owner",
     )
     req_review = inspect_workitem_request(workitem_draft)
@@ -147,6 +148,10 @@ def run_connected_workitem_pipeline(
         raise ValueError("WORKITEM_REQUEST_REVIEW_INVARIANT_VIOLATION")
 
     authority_readback_reason = "NOT_PROVIDED_HOLD"
+    authority_readback_workitem_id: str | None = None
+    authority_readback_event_id: str | None = None
+    authority_readback_project_revision: str | None = None
+    authority_readback_scope_binding_revision: str | None = None
     if authority_readback_provider is not None:
         exp_pin, obs_pin, role_rows, outcome_unknown = authority_readback_provider(workitem_draft)
         rb_review = inspect_workitem_authority_readback(
@@ -159,6 +164,14 @@ def run_connected_workitem_pipeline(
         if rb_review.commit_allowed or not rb_review.structural_match:
             raise ValueError(f"WORKITEM_CANONICAL_READBACK_HOLD:{rb_review.reason}")
         authority_readback_reason = rb_review.reason
+        if obs_pin is not None:
+            authority_readback_workitem_id = obs_pin.request_id
+            if obs_pin.authorities is not None:
+                authority_readback_project_revision = obs_pin.authorities.project.revision
+                authority_readback_scope_binding_revision = obs_pin.authorities.binding.revision
+        event_row = next((r for r in role_rows if r.role == "EVENT"), None)
+        if event_row is not None:
+            authority_readback_event_id = event_row.event_ref
 
     # Derive deterministic scoped WorkItem identity & creation anchor
     creation_anchor = _sha256_hex(
@@ -302,6 +315,10 @@ def run_connected_workitem_pipeline(
             "command_decision": cmd_binding.decision,
             "request_review_decision": req_review.decision,
             "authority_readback_reason": authority_readback_reason,
+            "authority_readback_workitem_id": authority_readback_workitem_id,
+            "authority_readback_event_id": authority_readback_event_id,
+            "authority_readback_project_revision": authority_readback_project_revision,
+            "authority_readback_scope_binding_revision": authority_readback_scope_binding_revision,
             "structural_match": req_review.structural_match,
             "commit_allowed": req_review.commit_allowed,
             "dispatch_allowed": cmd_binding.dispatch_allowed,

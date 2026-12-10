@@ -21,6 +21,41 @@
     "Item 6: Authoritative plan approval registry linkage",
     "Item 7: Persistent production AgentRun identity registry"
   ],
+  "t03_t04_t05_persistent_workitem_linkage_status": {
+    "date": "2026-12-10",
+    "status": "ISOLATED_DEV_READBACK_VERIFIED_HOLD",
+    "classification": "ISOLATED_DEV_CANDIDATE_READBACK_ONLY",
+    "authoritative": false,
+    "decision": "HOLD",
+    "baseline_commit": "345c83bc695edd7da56ce6a393298e5762715e55",
+    "authority_readback_provider_path": "product/ai-company-os-backend/app/core/orchestrator/workitem_pipeline.py::run_connected_workitem_pipeline(authority_readback_provider)",
+    "server_side_readers_implemented": [
+      "product/ai-company-os-backend/app/core/orchestrator/postgres_scope_binding_reader.py",
+      "product/ai-company-os-backend/app/core/transaction/postgres_workitem_readback.py"
+    ],
+    "isolated_dev_proof_artifact": "evidence/antigravity-20261209/T03_T04_T05_AUTHORITY_READBACK_PG16_PROOF_20261210.json",
+    "isolated_dev_proof_artifact_sha256": "5e2906cf3b100dff157cefbc58a8c1ba39570661030e9cd0307b06852741371e",
+    "isolated_dev_raw_log_artifact": "evidence/antigravity-20261209/t03_t04_t05_authority_readback_pg16_raw.log",
+    "isolated_dev_raw_log_sha256": "5e2906cf3b100dff157cefbc58a8c1ba39570661030e9cd0307b06852741371e",
+    "isolated_dev_verification": {
+      "unit_tests_passed": "41/41 (test_postgres_workitem_readback, test_workitem_pipeline_e2e, test_workitem_pipeline_root_run_id, test_workitem_readback_mvp03)",
+      "pg16_runtime": "Patched PG 16.16 + psycopg 3.3.2 / libpq 180007, distinct write PID 11384 / readback PID 11385",
+      "current_revision_verified": "project-v2 (rev 2) PASS->HOLD; stale project-v1 rejected with PROJECT_REVISION_NOT_CURRENT_HOLD",
+      "scope_binding_verified": "RESEARCH/mvp03-request-1-rc1 active=TRUE PASS->HOLD; active=FALSE rejected with SCOPE_BINDING_INACTIVE_HOLD",
+      "persistent_event_id_verified": "wi-8acbe7eb41cf / ev-wi-8acbe7eb41cf-1 / D0_WORKITEM_AUTHORITY_LINKS_MATCH_HOLD; cross-tenant RLS t03_run_b rejected",
+      "root_agentrun_match_verified": "plan -> demo-wi-8acbe7eb41cf exact match; tampered root run_id rejected"
+    },
+    "persistent_workitem_id_bound_to_plan_and_root_agentrun_isolated_dev": true,
+    "persistent_workitem_id_bound_to_prod_or_ratified_authority": false,
+    "test_data_bound_as_real_source": false,
+    "real_migration_executed": false,
+    "protected_commit_enabled": false,
+    "agent_execution_enabled": false,
+    "remaining_central_approvals_hold": [
+      "MI-02/03 formal ratification of ScopeBinding authoritative source ownership",
+      "Central sign-off on Items 5-7 (protected T1 COMMIT, authoritative plan approval registry, persistent production AgentRun identity registry)"
+    ]
+  },
   "owned_source_artifacts": [
     {
       "path": "candidates/CL06-PG16/pg16_runtime_lock_candidate.json",
@@ -64,8 +99,28 @@
     },
     {
       "path": "product/ai-company-os-backend/app/core/orchestrator/workitem_pipeline.py",
-      "bytes": 14610,
-      "sha256": "a26e1c32c98fe1a8ccc59582db42469b38e1682c1ae065b5fed45632b1e42c03"
+      "bytes": 17560,
+      "sha256": "5b640b110cb8e0237f91574f1cc312c6228346bcb5328c373a8c352cb26d18ef"
+    },
+    {
+      "path": "product/ai-company-os-backend/app/core/orchestrator/postgres_scope_binding_reader.py",
+      "bytes": 10857,
+      "sha256": "07f64e747d821e7208e1d423f73f3fa74e7e80e9500d8fbf1ee7fae97e709d12"
+    },
+    {
+      "path": "product/ai-company-os-backend/app/core/transaction/postgres_workitem_readback.py",
+      "bytes": 19003,
+      "sha256": "3ab6ba5fc4fe22c034e3e150a36589ac0c2be8f5b77fb6e8a33fafa802afb29c"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_postgres_workitem_readback.py",
+      "bytes": 19620,
+      "sha256": "48a1f8875832615b80f17868163fc6fb86668a215d2a4496e79c9bf4a5e10a79"
+    },
+    {
+      "path": "candidates/T05-T08/verify_t03_t04_t05_authority_readback_pg16.py",
+      "bytes": 25306,
+      "sha256": "165d8fb85b6174ca539de998d38d90b77f30a732d596b3dcecb67926d884c995"
     },
     {
       "path": "product/ai-company-os-backend/tests/test_workitem_pipeline_e2e.py",
