@@ -1,37 +1,47 @@
 {
-  "status": "PASS",
+  "status": "READY_FOR_TRANSFER_REVIEW_PENDING_EXTERNAL_SIGNOFF",
   "date": "2026-12-10",
   "classification": "ISOLATED_DEV_CL06_CLOSURE_ACCEPTANCE_MATRIX",
-  "pg_started": false,
   "re_ran_26_tests": false,
+  "re_ran_archive_build": false,
   "re_ran_ro_rw_cleanup": false,
+  "preserved_image_verification_commit": "12d2db5c831cf2fe8b1e23047da734f2678e27b1",
   "clean_extract_rootfs_tree_sha256": "3cecf247ca9373ff608bf81eb76fbdfe663073cc45ea45dd58d39bda9b5d4c67",
   "targeted_dev_checks": {
     "clean_extract_tree_sha256_matched_in_normal_entry": true,
     "permission_mode_tamper_rejected_before_mount": true,
-    "dir_symlink_tamper_rejected_before_mount": true
+    "dir_symlink_tamper_rejected_before_mount": true,
+    "connector_boundary_regression_tests_passed": "10/10",
+    "changed_path_physical_dev_verification": {
+      "status": "PASS",
+      "healthcheck_socket_only": true,
+      "literal_sql_no_shell_expansion": true,
+      "psql_file_stdin_no_copy": true,
+      "stop_clean_exit": true
+    }
   },
-  "acceptance_items_met_by_current_evidence": [
+  "technical_completed_items": [
     "OCI-only raw TAR delivery & GitHub Release readback (163737600 bytes, SHA-256 26f779c5...)",
     "14/14 layer compressed blob + uncompressed diff_id + manifest + config byte verification",
     "155/155 Debian package inventory SHA-256 (81ebc11d...) + dpkg --audit & apt-get check clean",
-    "Full rootfs tree SHA-256 (3cecf247...) covering all entry types, dir/file symlink targets, S_IMODE permissions, uid/gid",
+    "Full rootfs tree SHA-256 (3cecf247...) covering all entry types, dir/file symlink targets, S_IMODE permissions, uid/gid (commit 12d2db5c preserved)",
     "Pre-mount, pre-delete, no-assert (python -O) fail-closed enforcement in normal runtime & audit entrypoints",
     "Read-only rootfs + separate writable PGDATA/socket/tmp isolation & post-stop unmount cleanup (commit 2c9d55dc / 4745dae9)",
     "Non-root uid=999/gid=999, socket-only (listen_addresses=\"\", 0 TCP listeners), strict scram-sha-256 auth (zero trust)",
-    "Preserved 26/26 real PostgreSQL 16.16 test baseline (Group B 13/13, Group C 10/10, Group D 3/3)"
+    "Preserved 26/26 real PostgreSQL 16.16 test baseline (Group B 13/13, Group C 10/10, Group D 3/3)",
+    "Connector boundary hardening: fixed argv / shell=False (no /bin/sh -c), allowlisted PG binaries, PGPASSWORD removed from argv to subprocess env, port and libpq user/dbname identifier validation, standalone UTF-8 SQL via stdin (-f -) without basename copy, and fail-closed start/stop state & PGDATA preservation (10/10 unit regression + targeted isolated DEV physical path PASS)"
   ],
-  "acceptance_items_pending_external_or_central_signoff": {
-    "physical_runtime_canonical_adoption": [
-      "Canonical integration/product-dev adoption of PG 16.16 runtime lock & connector",
-      "Production/CI PostgreSQL service integration (outside isolated DEV chroot/WSL)"
-    ],
-    "license_compliance": [
-      "Formal legal/license sign-off on the 40 linked Debian runtime libraries & 7 upgraded package copyrights"
-    ],
-    "independent_security_and_iv_signoff": [
-      "Independent Security/IV assessment of Go/gosu (1.20 / go1.24.6) presence in image despite non-invocation at runtime",
-      "Independent Security/IV closure (C05 / IV 0/7) and formal CL-06 release ratification"
-    ]
-  }
+  "license_review_pending": [
+    "Formal legal/license sign-off on the 40 linked Debian runtime libraries & 7 upgraded package copyrights"
+  ],
+  "independent_security_and_iv_decision_pending": [
+    "Independent Security/IV assessment of Go/gosu (1.20 / go1.24.6) presence in image despite non-invocation at runtime (chmod 0000)",
+    "Independent Security/IV assessment of PGPASSWORD process environment custody",
+    "Independent Security/IV closure (C05 / IV 0/7) and formal CL-06 release ratification"
+  ],
+  "canonical_transfer_remaining_blockers": [
+    "Legal/license review sign-off (40 linked Debian runtime libraries & 7 upgraded package copyrights)",
+    "Independent Security/IV decision & formal CL-06 ratification (including Go/gosu presence and PGPASSWORD env custody)",
+    "Canonical integration/product-dev transfer review and adoption (T03 SQL, product branch, real migration, CI, and PROD remain out of scope of this isolated DEV delivery)"
+  ]
 }

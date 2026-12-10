@@ -17,6 +17,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import secrets
 import shutil
 import stat
@@ -159,6 +160,8 @@ class CanonicalPG16Runtime:
         lock_file: Path = DEFAULT_LOCK_FILE,
         oci_tar_path: Path = DEFAULT_OCI_TAR,
     ):
+        if type(port) is not int or not 1 <= port <= 65535:
+            raise ValueError("INVALID_PG_PORT")
         self.lock_data = verify_package_and_bind_rootfs(
             rootfs, lock_file=lock_file, oci_tar_path=oci_tar_path
         )
@@ -170,29 +173,50 @@ class CanonicalPG16Runtime:
         self._started = False
 
     def _run_as_pg(
-        self, cmd: str, *, check: bool = True, pgpassword: str | None = None
+        self,
+        argv: list[str],
+        *,
+        check: bool = True,
+        pgpassword: str | None = None,
+        stdin: str | None = None,
     ) -> subprocess.CompletedProcess[str]:
-        env_args = [
-            f"PATH={PG_BIN}:/usr/bin:/bin",
-            f"TMPDIR={self._base_rel}/tmp",
-            "LC_ALL=C",
-        ]
+        if type(argv) is not list or not argv or any(type(arg) is not str for arg in argv):
+            raise TypeError("INVALID_PG_ARGV")
+        if argv[0] not in {f"{PG_BIN}/{name}" for name in ("initdb", "pg_ctl", "pg_isready", "psql")}:
+            raise ValueError("INVALID_PG_EXECUTABLE")
+        env = {
+            "PATH": f"{PG_BIN}:/usr/bin:/bin",
+            "TMPDIR": f"{self._base_rel}/tmp",
+            "LC_ALL": "C",
+        }
         if pgpassword is not None:
-            env_args.append(f"PGPASSWORD={pgpassword}")
+            env["PGPASSWORD"] = pgpassword
+        chroot_bin = shutil.which("chroot", path="/usr/sbin:/usr/bin:/sbin:/bin") or "/usr/sbin/chroot"
         return subprocess.run(
             [
-                "chroot", str(self.rootfs),
+                chroot_bin, str(self.rootfs),
                 "/usr/bin/setpriv", "--reuid=999", "--regid=999", "--clear-groups",
-                "/usr/bin/env", "-i",
-                *env_args,
-                "/bin/sh", "-c", cmd,
+                *argv,
             ],
+            env=env,
+            input=stdin,
             text=True,
             capture_output=True,
             check=check,
+            shell=False,
         )
 
+    @staticmethod
+    def _validate_psql_identity(user: str, dbname: str) -> None:
+        # libpq treats dbname strings containing '=' or URI prefixes as
+        # connection parameters. The current DEV fixtures use simple identifiers.
+        for value in (user, dbname):
+            if type(value) is not str or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]{0,62}", value):
+                raise ValueError("INVALID_PG_IDENTITY")
+
     def start(self) -> dict[str, object]:
+        if self._base_abs is not None or self._started:
+            raise RuntimeError("PG16_RUNTIME_ALREADY_ALLOCATED")
         pg_bin_file = self.rootfs / "usr/lib/postgresql/16/bin/postgres"
         if not pg_bin_file.exists():
             raise FileNotFoundError(f"CL06_ROOTFS_MISSING_POSTGRES:{self.rootfs}")
@@ -235,8 +259,11 @@ class CanonicalPG16Runtime:
 
         try:
             self._run_as_pg(
-                f"{PG_BIN}/initdb -D {rel_pgdata} -U postgres --auth=scram-sha-256 "
-                f"--pwfile={rel_pwfile} --encoding=UTF8 --no-locale"
+                [
+                    f"{PG_BIN}/initdb", "-D", rel_pgdata, "-U", "postgres",
+                    "--auth=scram-sha-256", f"--pwfile={rel_pwfile}",
+                    "--encoding=UTF8", "--no-locale",
+                ]
             )
         finally:
             if pwfile.exists():
@@ -265,14 +292,17 @@ class CanonicalPG16Runtime:
     def _boot_postmaster(self) -> None:
         rel_pgdata = f"{self._base_rel}/pgdata"
         rel_sock = f"{self._base_rel}/sock"
-        self._run_as_pg(
-            f"{PG_BIN}/pg_ctl -D {rel_pgdata} -l {self._base_rel}/pg.log "
-            f"-o \"-k {rel_sock} -p {self.port} -c listen_addresses=''\" start"
-        )
+        # pg_ctl may launch a server and then return an error. Retain the
+        # possibly-running state so stop() cannot silently delete PGDATA.
         self._started = True
+        # Configuration is already written to postgresql.auto.conf; no -o shell string.
+        self._run_as_pg(
+            [f"{PG_BIN}/pg_ctl", "-D", rel_pgdata, "-l", f"{self._base_rel}/pg.log", "start"]
+        )
         for _ in range(30):
             r = self._run_as_pg(
-                f"{PG_BIN}/pg_isready -h {rel_sock} -p {self.port} -U postgres", check=False
+                [f"{PG_BIN}/pg_isready", "-h", rel_sock, "-p", str(self.port), "-U", "postgres"],
+                check=False,
             )
             if r.returncode == 0:
                 return
@@ -283,7 +313,7 @@ class CanonicalPG16Runtime:
         """Stop and restart PostgreSQL preserving PGDATA (AG-09 durability verification)."""
         if not self._started:
             raise RuntimeError("PG16 runtime is not started")
-        self._run_as_pg(f"{PG_BIN}/pg_ctl -D {self._base_rel}/pgdata -m fast stop")
+        self._run_as_pg([f"{PG_BIN}/pg_ctl", "-D", f"{self._base_rel}/pgdata", "-m", "fast", "stop"])
         self._started = False
         self._boot_postmaster()
         return self.healthcheck()
@@ -300,9 +330,12 @@ class CanonicalPG16Runtime:
             raise RuntimeError("PG16 runtime is not started")
         pw = self.superuser_password if (password is None and user == "postgres") else password
         rel_sock = f"{self._base_rel}/sock"
+        self._validate_psql_identity(user, dbname)
         res = self._run_as_pg(
-            f"{PG_BIN}/psql -w -h {rel_sock} -p {self.port} -U {user} -d {dbname} "
-            f"-v ON_ERROR_STOP=1 -At -c {json.dumps(sql)}",
+            [
+                f"{PG_BIN}/psql", "-X", "-w", "-h", rel_sock, "-p", str(self.port),
+                "-U", user, "-d", dbname, "-v", "ON_ERROR_STOP=1", "-At", "-c", sql,
+            ],
             pgpassword=pw,
         )
         return res.stdout.strip()
@@ -318,15 +351,18 @@ class CanonicalPG16Runtime:
         if not self._started or self._base_abs is None:
             raise RuntimeError("PG16 runtime is not started")
         pw = self.superuser_password if (password is None and user == "postgres") else password
-        dst = self._base_abs / host_sql_path.name
-        shutil.copy2(host_sql_path, dst)
-        os.chown(dst, 999, 999)
+        self._validate_psql_identity(user, dbname)
         rel_sock = f"{self._base_rel}/sock"
-        rel_sql = f"{self._base_rel}/{host_sql_path.name}"
+        # The existing DEV SQL inputs are standalone UTF-8 scripts. Do not
+        # copy a caller-selected basename into the running server directory.
+        sql = host_sql_path.read_bytes().decode("utf-8", errors="strict")
         res = self._run_as_pg(
-            f"{PG_BIN}/psql -w -h {rel_sock} -p {self.port} -U {user} -d {dbname} "
-            f"-v ON_ERROR_STOP=1 -f {rel_sql}",
+            [
+                f"{PG_BIN}/psql", "-X", "-w", "-h", rel_sock, "-p", str(self.port),
+                "-U", user, "-d", dbname, "-v", "ON_ERROR_STOP=1", "-f", "-",
+            ],
             pgpassword=pw,
+            stdin=sql,
         )
         return res.stdout.strip()
 
@@ -353,15 +389,16 @@ class CanonicalPG16Runtime:
     def stop(self) -> None:
         if self._started and self._base_rel:
             self._run_as_pg(
-                f"{PG_BIN}/pg_ctl -D {self._base_rel}/pgdata -m fast stop", check=False
+                [f"{PG_BIN}/pg_ctl", "-D", f"{self._base_rel}/pgdata", "-m", "fast", "stop"]
             )
             self._started = False
         rw_mount = self.rootfs / "tmp/pg_rw"
         subprocess.run(["umount", "-l", str(rw_mount)], check=False, capture_output=True)
         subprocess.run(["umount", "-l", str(self.rootfs)], check=False, capture_output=True)
         if self._base_abs and self._base_abs.exists():
-            shutil.rmtree(self._base_abs, ignore_errors=True)
+            shutil.rmtree(self._base_abs)
             self._base_abs = None
+            self._base_rel = ""
 
 
 @contextmanager
