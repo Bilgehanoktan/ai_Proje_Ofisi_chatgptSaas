@@ -89,12 +89,21 @@ class ConnectedWorkItemPipelineTests(unittest.TestCase):
             self.assertEqual(e03["ready_tasks"][0], res.root_task_id)
             # E04-02: WorkItem -> Task -> AgentRun lossless identity chain
             chain = res.stages["E04_agentrun_model_gateway"]["task_run_chain"]
-            self.assertGreater(len(chain), 0)
+            self.assertGreater(len(chain), 1)
+            root_entries = []
+            child_entries = []
             for entry in chain:
                 self.assertEqual(entry["workitem_id"], res.workitem_id)
                 self.assertEqual(entry["plan_revision"], self.revision)
-                expected_run_id = res.run_id if entry["task_id"] == res.root_task_id else f"{res.run_id}-{entry['task_id']}"
-            self.assertEqual(entry["run_id"], expected_run_id)
+                if entry["task_id"] == res.root_task_id:
+                    self.assertEqual(entry["run_id"], res.run_id)
+                    root_entries.append(entry)
+                else:
+                    self.assertEqual(entry["run_id"], f"{res.run_id}-{entry['task_id']}")
+                    self.assertNotEqual(entry["run_id"], res.run_id)
+                    child_entries.append(entry)
+            self.assertEqual(len(root_entries), 1)
+            self.assertGreaterEqual(len(child_entries), 1)
             # E06-05: Binder & Request contract invariants (fail-closed HOLD)
             e06 = res.stages["E06_iam_ceo_command"]
             self.assertEqual(e06["creation_anchor"], res.creation_anchor)
