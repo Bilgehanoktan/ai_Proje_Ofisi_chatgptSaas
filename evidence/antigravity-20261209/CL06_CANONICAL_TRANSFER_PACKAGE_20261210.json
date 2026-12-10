@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-10",
+  "classification": "CL06_CANONICAL_TRANSFER_REVIEW_PACKAGE_NO_MERGE_NO_MIGRATION",
+  "source_commit": "14214e3f3526319e22835d501a19811614513a24",
+  "target_branch": "integration/product-dev",
+  "merge_executed": false,
+  "migration_executed": false,
+  "re_ran_old_tests": false,
+  "preserved_evidence": {
+    "boundary_regression_tests": "10/10 PASS (WSL Linux)",
+    "changed_path_physical_dev_verification": "PASS (HEALTHCHECK_SOCKET_ONLY=True, LITERAL_SQL, STDIN_FILE_OUT=42, STOP_CLEAN_EXIT=OK)",
+    "image_verification_commit": "12d2db5c831cf2fe8b1e23047da734f2678e27b1",
+    "clean_extract_rootfs_tree_sha256": "3cecf247ca9373ff608bf81eb76fbdfe663073cc45ea45dd58d39bda9b5d4c67"
+  },
+  "minimal_file_set": [
+    {
+      "path": "candidates/CL06-PG16/canonical_pg16_runtime_connector.py",
+      "size_bytes": 19817,
+      "sha256": "02e1023d61bde37e488a0d2a251f5c8620bd1f604f6e1eac212bf12cf29a3e15"
+    },
+    {
+      "path": "candidates/CL06-PG16/pg16_runtime_lock_candidate.json",
+      "size_bytes": 5334,
+      "sha256": "bd8f1c32a87ee9e586a86f650d86f545900b607671e1e4165ce7d55fd17479a9"
+    },
+    {
+      "path": "candidates/CL06-PG16/test_connector_boundary.py",
+      "size_bytes": 4737,
+      "sha256": "5a715e118e533b98acba4f5ec60844c9edaff15d271566cffe84494697e47a52"
+    },
+    {
+      "path": "evidence/antigravity-20261209/CL06_CLOSURE_ACCEPTANCE_MATRIX_20261210.json",
+      "size_bytes": 3253,
+      "sha256": "5c8189a934113894fad1d2733e09a1482832f24cde48d982c0a012a66dfca0b3"
+    }
+  ],
+  "review_patch": {
+    "path": "evidence/antigravity-20261209/CL06_CANONICAL_TRANSFER_REVIEW_20261210.patch",
+    "size_bytes": 71568,
+    "sha256": "3cd93a682800586e9cfce43656b108d7d803c5032d0d485cacd0dc5cb9c499f0"
+  },
+  "acceptance_matrix_separation_ref": "evidence/antigravity-20261209/CL06_CLOSURE_ACCEPTANCE_MATRIX_20261210.json",
+  "t03_files_touched": false
+}
