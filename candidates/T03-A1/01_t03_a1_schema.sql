@@ -76,7 +76,8 @@ CREATE TABLE t03_a1_candidate.worktype_versions (
     UNIQUE (worktype_id, worktype_version, content_digest, publish_ref)
 );
 
--- 4. WorkType Scope Bindings (Per-scope activation of an immutable WorkTypeVersion)
+-- 4. WorkType Scope Bindings (Per-scope revisioned activation of an immutable WorkTypeVersion;
+--    historical revisions are preserved while at most ONE revision is active/current per scope+worktype+version)
 CREATE TABLE t03_a1_candidate.worktype_scope_bindings (
     tenant_id        TEXT NOT NULL,
     company_id       TEXT NOT NULL,
@@ -93,7 +94,7 @@ CREATE TABLE t03_a1_candidate.worktype_scope_bindings (
     active           BOOLEAN NOT NULL DEFAULT TRUE,
     bound_by         TEXT NOT NULL,
     bound_at         TIMESTAMPTZ NOT NULL DEFAULT now(),
-    PRIMARY KEY (tenant_id, company_id, environment_id, project_id, worktype_id, worktype_version),
+    PRIMARY KEY (tenant_id, company_id, environment_id, project_id, worktype_id, worktype_version, binding_revision),
     UNIQUE (tenant_id, company_id, environment_id, project_id, worktype_id, worktype_version, binding_revision, publish_ref, entitlement_ref),
     FOREIGN KEY (tenant_id, company_id, environment_id, project_id)
         REFERENCES t03_a1_candidate.project_heads (tenant_id, company_id, environment_id, project_id)
@@ -102,6 +103,11 @@ CREATE TABLE t03_a1_candidate.worktype_scope_bindings (
         REFERENCES t03_a1_candidate.worktype_versions (worktype_id, worktype_version, content_digest, publish_ref)
         ON DELETE RESTRICT
 );
+
+-- Enforce at most ONE active/current ScopeBinding revision per (scope, project, worktype_id, worktype_version)
+CREATE UNIQUE INDEX uq_worktype_scope_bindings_single_active
+    ON t03_a1_candidate.worktype_scope_bindings (tenant_id, company_id, environment_id, project_id, worktype_id, worktype_version)
+    WHERE active IS TRUE;
 
 -- 5. WorkItem Heads (HUMAN_WORKITEM_REQUEST, strictly separate from AgentRun)
 CREATE TABLE t03_a1_candidate.workitem_heads (
@@ -162,6 +168,41 @@ CREATE TRIGGER trg_project_revisions_immutable
 CREATE TRIGGER trg_worktype_versions_immutable
     BEFORE UPDATE OR DELETE ON t03_a1_candidate.worktype_versions
     FOR EACH ROW EXECUTE FUNCTION t03_a1_candidate.reject_immutable_mutation();
+
+-- Preserve historical ScopeBinding revisions: forbid DELETE and forbid mutating any column
+-- except active=TRUE -> FALSE supersession.
+CREATE OR REPLACE FUNCTION t03_a1_candidate.protect_scope_binding_history()
+RETURNS TRIGGER LANGUAGE plpgsql AS $$
+BEGIN
+    IF TG_OP = 'DELETE' THEN
+        RAISE EXCEPTION 'IMMUTABLE_SCOPE_BINDING_HISTORY_VIOLATION: DELETE forbidden on %.%', TG_TABLE_SCHEMA, TG_TABLE_NAME
+            USING ERRCODE = '55000';
+    END IF;
+    IF NEW.tenant_id IS DISTINCT FROM OLD.tenant_id
+       OR NEW.company_id IS DISTINCT FROM OLD.company_id
+       OR NEW.environment_id IS DISTINCT FROM OLD.environment_id
+       OR NEW.project_id IS DISTINCT FROM OLD.project_id
+       OR NEW.worktype_id IS DISTINCT FROM OLD.worktype_id
+       OR NEW.worktype_version IS DISTINCT FROM OLD.worktype_version
+       OR NEW.content_digest IS DISTINCT FROM OLD.content_digest
+       OR NEW.binding_revision IS DISTINCT FROM OLD.binding_revision
+       OR NEW.binding_digest IS DISTINCT FROM OLD.binding_digest
+       OR NEW.publish_ref IS DISTINCT FROM OLD.publish_ref
+       OR NEW.entitlement_ref IS DISTINCT FROM OLD.entitlement_ref
+       OR NEW.activation_ref IS DISTINCT FROM OLD.activation_ref
+       OR NEW.bound_by IS DISTINCT FROM OLD.bound_by
+       OR NEW.bound_at IS DISTINCT FROM OLD.bound_at
+       OR NOT (OLD.active IS TRUE AND NEW.active IS FALSE) THEN
+        RAISE EXCEPTION 'IMMUTABLE_SCOPE_BINDING_HISTORY_VIOLATION: only active TRUE->FALSE supersession allowed'
+            USING ERRCODE = '55000';
+    END IF;
+    RETURN NEW;
+END;
+$$;
+
+CREATE TRIGGER trg_worktype_scope_bindings_history
+    BEFORE UPDATE OR DELETE ON t03_a1_candidate.worktype_scope_bindings
+    FOR EACH ROW EXECUTE FUNCTION t03_a1_candidate.protect_scope_binding_history();
 
 -- Protected T04 persistent transaction tables (outbox, events, fences, audit) scoped to WorkItem
 CREATE TABLE t03_a1_candidate.workitem_events (

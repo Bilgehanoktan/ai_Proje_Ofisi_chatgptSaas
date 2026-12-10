@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "classification": "ISOLATED_DEV_SCOPE_BINDING_TRANSITION_ONLY",
+  "authoritative": false,
+  "decision": "HOLD",
+  "commit_allowed": false,
+  "real_migration_executed": false,
+  "protected_commit_enabled": false,
+  "driver": {
+    "psycopg": "3.3.2",
+    "libpq": 180007
+  },
+  "runtime": {
+    "database": "aicos_d0_t03_sb_transition",
+    "write_backend_pid": 11658,
+    "historical_readback_backend_pid": 11665,
+    "distinct_connections_verified": true
+  },
+  "transition_checks": {
+    "old_workitem_untouched": {
+      "workitem_id": "wi-ed972ece955c",
+      "binding_revision": "sb-rev-1",
+      "entitlement_ref": "ent-d0-rev-1",
+      "status": "PASS"
+    },
+    "single_active_enforced": {
+      "dual_active_rejected_constraint": "uq_worktype_scope_bindings_single_active",
+      "table_revisions_after_transition": [
+        {
+          "binding_revision": "sb-rev-1",
+          "active": false
+        },
+        {
+          "binding_revision": "sb-rev-2",
+          "active": true
+        }
+      ],
+      "history_delete_rejected": "IMMUTABLE_SCOPE_BINDING_HISTORY_VIOLATION: DELETE forbidden on t03_a1_candidate.worktype_scope_bindings",
+      "status": "PASS"
+    },
+    "current_reader_returns_new_revision": {
+      "binding_revision": "sb-rev-2",
+      "binding_active": true,
+      "entitlement_ref": "ent-d0-rev-2",
+      "decision": "HOLD",
+      "authoritative": false,
+      "status": "PASS"
+    },
+    "old_workitem_rejected_as_current_authority": {
+      "rejected_with": "WORKITEM_HEAD_INVARIANT_MISMATCH_HOLD",
+      "status": "PASS"
+    },
+    "old_workitem_historical_readback": {
+      "workitem_id": "wi-ed972ece955c",
+      "persistent_event_id": "ev-wi-ed972ece955c-1",
+      "original_binding_revision": "sb-rev-1",
+      "original_binding_active": false,
+      "superseded_by_current_binding_revision": "sb-rev-2",
+      "eligible_as_current_authority": false,
+      "verified_role_count": 6,
+      "review_reason": "D0_WORKITEM_AUTHORITY_LINKS_MATCH_HOLD",
+      "classification": "ISOLATED_DEV_HISTORICAL_READBACK_ONLY",
+      "decision": "HOLD",
+      "authoritative": false,
+      "status": "PASS"
+    }
+  }
+}
