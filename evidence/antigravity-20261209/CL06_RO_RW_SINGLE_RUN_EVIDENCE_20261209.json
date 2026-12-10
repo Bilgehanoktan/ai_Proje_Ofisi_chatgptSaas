@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "date": "2026-12-09",
+  "tested_commit": "2c9d55dc7cad1d02b84a7b9ca25237cbf9753a80",
+  "classification": "ISOLATED_DEV_CL06_RO_RW_SINGLE_RUN_EVIDENCE",
+  "provenance": {
+    "oci_tar_path": "/mnt/c/Users/B\u0130LGEHAN/AIOS-CL06-OCI-Only-20261209/postgres-16.16-cl06-patched-oci-only.tar",
+    "oci_tar_sha256": "26f779c5f14daefe32b1bba52a7da9bd844f378491f76e1614a55190fc7a1665",
+    "rootfs_path": "/var/tmp/cl06-oci-only-import-20261209/rootfs",
+    "postgres_bin_sha256": "9c6a3a0bd45d5e6455674a5e9c8b8910e6ea31eacb70f56a6fc5b93ef79a09a2",
+    "dpkg_status_sha256": "52586d96443d5c32c84c8ba81511bf2acca970db07bb8a53d120905df2cae118",
+    "installed_packages_count": 155,
+    "installed_inventory_sha256": "81ebc11d2f4d793515f9e8be23cdb2a651aee5886093118572ade71602982015",
+    "expected_inventory_sha256": "81ebc11d2f4d793515f9e8be23cdb2a651aee5886093118572ade71602982015",
+    "inventory_matches_approved_oci": true
+  },
+  "runtime_ro_rw_isolation": {
+    "pre_run_mountinfo_hits": [],
+    "during_run_mountinfo_hits": [
+      "669 434 8:48 /var/tmp/cl06-oci-only-import-20261209/rootfs /var/tmp/cl06-oci-only-import-20261209/rootfs ro,relatime - ext4 /dev/sdd rw,discard,errors=remount-ro,data=ordered",
+      "670 669 0:91 / /var/tmp/cl06-oci-only-import-20261209/rootfs/proc rw,relatime - proc proc rw",
+      "671 669 0:6 / /var/tmp/cl06-oci-only-import-20261209/rootfs/dev rw,nosuid,relatime - devtmpfs none rw,size=4062488k,nr_inodes=1015622,mode=755",
+      "672 671 0:65 / /var/tmp/cl06-oci-only-import-20261209/rootfs/dev/shm rw,nosuid,nodev,noatime - tmpfs none rw",
+      "673 669 8:48 /var/tmp/aios_pg16_rw_dw1a1dpu /var/tmp/cl06-oci-only-import-20261209/rootfs/tmp/pg_rw rw,relatime - ext4 /dev/sdd rw,discard,errors=remount-ro,data=ordered"
+    ],
+    "ro_write_probe_output": "touch: cannot touch '/usr/ro_probe_test': Read-only file system",
+    "ro_write_rejected": true,
+    "rw_base_path": "/var/tmp/aios_pg16_rw_dw1a1dpu",
+    "healthcheck": {
+      "version": "PostgreSQL 16.16 (Debian 16.16-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+      "current_user": "postgres",
+      "inet_server_addr": "UNIX_SOCKET_ONLY",
+      "listen_addresses": "",
+      "password_encryption": "scram-sha-256",
+      "auth_method": "scram-sha-256",
+      "trust_auth_disabled": true,
+      "socket_only_verified": true,
+      "port": 55439,
+      "uid": 999,
+      "gid": 999
+    }
+  },
+  "post_stop_cleanup": {
+    "post_stop_mountinfo_hits": [],
+    "remaining_mounts_count": 0,
+    "rw_dir_exists_after_stop": false
+  }
+}

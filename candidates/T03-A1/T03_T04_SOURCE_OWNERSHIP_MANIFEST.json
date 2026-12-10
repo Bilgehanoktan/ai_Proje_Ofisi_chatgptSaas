@@ -1,0 +1,131 @@
+{
+  "schema_version": "t03-t04-source-ownership-manifest/v1",
+  "date": "2026-12-09",
+  "status": "PASS",
+  "branch": "antigravity/cl06-t03-closure-20261209",
+  "t03_sql_single_writer_policy": {
+    "single_writer": "Antigravity",
+    "scoped_sql_candidates": [
+      "candidates/T03-A1/01_t03_a1_schema.sql",
+      "candidates/T03-A1/02_t03_a1_rls.sql"
+    ],
+    "real_migration_execution_allowed": false,
+    "canonical_database_write_allowed": false,
+    "rule": "Antigravity is the single writer for PR #61 T03 SQL candidate files only; no real/canonical migration may be executed."
+  },
+  "antigravity_scope": "AG-01..AG-12 isolated DEV physical closure, scram-sha-256 PG16 runtime, E02-01..05 schema/RLS/CAS/idempotency/rollback/restart/outbox proof, and E03/E04/E06 WorkItem pipeline linkage.",
+  "central_chatgpt_scope_hold": [
+    "Item 3: Independent Go/gosu security sign-off",
+    "Item 4: Dynamic IAM/ORG RLS integration",
+    "Item 5: Canonical protected T1 COMMIT chain",
+    "Item 6: Authoritative plan approval registry linkage",
+    "Item 7: Persistent production AgentRun identity registry"
+  ],
+  "t03_t04_t05_persistent_workitem_linkage_status": {
+    "date": "2026-12-10",
+    "status": "ISOLATED_DEV_READBACK_VERIFIED_HOLD",
+    "classification": "ISOLATED_DEV_CANDIDATE_READBACK_ONLY",
+    "authoritative": false,
+    "decision": "HOLD",
+    "baseline_commit": "c075da428376c04be8d05be75b1044020006be19",
+    "authority_readback_provider_path": "product/ai-company-os-backend/app/core/orchestrator/workitem_pipeline.py::run_connected_workitem_pipeline(authority_readback_provider)",
+    "server_side_readers_implemented": [
+      "product/ai-company-os-backend/app/core/orchestrator/postgres_scope_binding_reader.py",
+      "product/ai-company-os-backend/app/core/transaction/postgres_workitem_readback.py"
+    ],
+    "isolated_dev_proof_artifact": "evidence/antigravity-20261209/T03_T04_T05_AUTHORITY_READBACK_PG16_PROOF_20261210.json",
+    "isolated_dev_proof_artifact_sha256": "4868affb3963f842e44de9f4c68a248d58e931de90860469542852a634ba2558",
+    "isolated_dev_raw_log_artifact": "evidence/antigravity-20261209/t03_t04_t05_authority_readback_pg16_raw.log",
+    "isolated_dev_raw_log_sha256": "4868affb3963f842e44de9f4c68a248d58e931de90860469542852a634ba2558",
+    "isolated_dev_verification": {
+      "unit_tests_passed": "42/42 (test_postgres_workitem_readback, test_workitem_pipeline_e2e, test_workitem_pipeline_root_run_id, test_workitem_readback_mvp03)",
+      "pg16_runtime": "Patched PG 16.16 + psycopg 3.3.2 / libpq 180007, distinct write PID 11542 / readback PID 11543",
+      "current_revision_verified": "project-v2 (rev 2) PASS->HOLD; stale project-v1 rejected with PROJECT_REVISION_NOT_CURRENT_HOLD",
+      "scope_binding_verified": "RESEARCH/mvp03-request-1-rc1 DB-column binding_revision=sb-rev-2 active=TRUE PASS->HOLD; stale expected sb-rev-1 rejected with WORKITEM_AUTHORITY_READBACK_HOLD:WORKITEM_READBACK_PIN_MISMATCH_HOLD; active=FALSE rejected with SCOPE_BINDING_INACTIVE_HOLD",
+      "persistent_event_id_verified": "wi-8acbe7eb41cf / ev-wi-8acbe7eb41cf-1 / D0_WORKITEM_AUTHORITY_LINKS_MATCH_HOLD; cross-tenant RLS t03_run_b rejected",
+      "root_agentrun_match_verified": "plan -> demo-wi-8acbe7eb41cf exact match; tampered root run_id rejected"
+    },
+    "persistent_workitem_id_bound_to_plan_and_root_agentrun_isolated_dev": true,
+    "persistent_workitem_id_bound_to_prod_or_ratified_authority": false,
+    "test_data_bound_as_real_source": false,
+    "real_migration_executed": false,
+    "protected_commit_enabled": false,
+    "agent_execution_enabled": false,
+    "remaining_central_approvals_hold": [
+      "MI-02/03 formal ratification of ScopeBinding authoritative source ownership",
+      "Central sign-off on Items 5-7 (protected T1 COMMIT, authoritative plan approval registry, persistent production AgentRun identity registry)"
+    ]
+  },
+  "owned_source_artifacts": [
+    {
+      "path": "candidates/CL06-PG16/pg16_runtime_lock_candidate.json",
+      "bytes": 5334,
+      "sha256": "bd8f1c32a87ee9e586a86f650d86f545900b607671e1e4165ce7d55fd17479a9"
+    },
+    {
+      "path": "candidates/CL06-PG16/canonical_pg16_runtime_connector.py",
+      "bytes": 18083,
+      "sha256": "182a361e0a86d51c16ae91645380e259036cb0fa403a53ebea4e64f71aedaca9"
+    },
+    {
+      "path": "candidates/T03-A1/01_t03_a1_schema.sql",
+      "bytes": 13561,
+      "sha256": "89ad86c88264e5989371494bebe888b12054b9dd67e55d9ca580fd89b689729a"
+    },
+    {
+      "path": "candidates/T03-A1/02_t03_a1_rls.sql",
+      "bytes": 1513,
+      "sha256": "3e82b309e315374ba0ca7a1543cba5f0c7a506510a3af4bd02c961b5169f4079"
+    },
+    {
+      "path": "candidates/T03-A1/verify_e02_physical_model_pg16.py",
+      "bytes": 13471,
+      "sha256": "81e406f877256d125c399e3dfff14a2a604e2a16cb226e26efbaf5d4ed3dad17"
+    },
+    {
+      "path": "candidates/T03-A1/verify_ag06_to_ag10_pg16.py",
+      "bytes": 12805,
+      "sha256": "3c09337f02b48f2bee681f1cccd1ba331f97cb2012bde15a5ad3cbec969779b2"
+    },
+    {
+      "path": "candidates/T02-T04/t02_t03_t04_e2e_pg.py",
+      "bytes": 22865,
+      "sha256": "c0abd1f400432b2977dec222b057c2d1f7e1bd09d14c74499122b678b6b1e1d0"
+    },
+    {
+      "path": "candidates/T05-T08/real_product_engine_chain_e2e_pg.py",
+      "bytes": 15885,
+      "sha256": "a7747d7325a85210f8f731439be36e28d199edc1940719e444b27714cac13c59"
+    },
+    {
+      "path": "product/ai-company-os-backend/app/core/orchestrator/workitem_pipeline.py",
+      "bytes": 17560,
+      "sha256": "5b640b110cb8e0237f91574f1cc312c6228346bcb5328c373a8c352cb26d18ef"
+    },
+    {
+      "path": "product/ai-company-os-backend/app/core/orchestrator/postgres_scope_binding_reader.py",
+      "bytes": 11988,
+      "sha256": "4cd9a2b9942d6c9e7ade1358f610cade372b0c03635c2e0af68032afd011e0d6"
+    },
+    {
+      "path": "product/ai-company-os-backend/app/core/transaction/postgres_workitem_readback.py",
+      "bytes": 20517,
+      "sha256": "c41078cb78caad9a4807e77c8d1e0a46c72ea782b8f8659ee1ecd0771552fa13"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_postgres_workitem_readback.py",
+      "bytes": 21897,
+      "sha256": "dbff2564714dc1b31bd1c887eeefd430fd32bb34091492a5941676cf949025f4"
+    },
+    {
+      "path": "candidates/T05-T08/verify_t03_t04_t05_authority_readback_pg16.py",
+      "bytes": 28279,
+      "sha256": "e3a16ff916cda427fb45cf81165c5b09f66582cc6d6cc0e6e64eddf50338068f"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_workitem_pipeline_e2e.py",
+      "bytes": 10564,
+      "sha256": "b4edf4a8c4df6b7d5befabf80d4babec0023f001d615df9b55623d09bd500a35"
+    }
+  ]
+}

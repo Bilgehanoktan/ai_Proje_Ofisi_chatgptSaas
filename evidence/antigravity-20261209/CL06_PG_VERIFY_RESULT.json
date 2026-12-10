@@ -1,0 +1,143 @@
+{
+  "status": "PASS",
+  "non_root_perms": {
+    "PGDATA_mode": "0o700",
+    "SOCK_mode": "0o3775",
+    "TMP_mode": "0o700",
+    "PGDATA_uid_gid": [
+      999,
+      999
+    ],
+    "gosu_invoked": false
+  },
+  "socket_only_audit": {
+    "version": "PostgreSQL 16.16 (Debian 16.16-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+    "listen_addresses": "",
+    "unix_socket_directories": "/run/postgresql",
+    "tcp_listeners_count": 0,
+    "tcp6_listeners_count": 0,
+    "postgres_processes_uid_gid": [
+      "999   986     505 postgres",
+      "999   986     506 postgres",
+      "999   986     507 postgres",
+      "999   986     508 postgres"
+    ],
+    "socket_only_verified": true
+  },
+  "group_c_rls_10": {
+    "passed": 10,
+    "total": 10,
+    "tests": {
+      "test_policy_inventory": {
+        "status": "PASS",
+        "detail": "tables=16/16 ENABLE+FORCE owner=aicos_d4_owner, policies=49"
+      },
+      "test_same_tenant_crud": {
+        "status": "PASS",
+        "detail": "a_heads=2, b_heads=2, same-tenant UPDATE rc=2"
+      },
+      "test_cross_tenant_select_join": {
+        "status": "PASS",
+        "detail": "cross-tenant SELECT and JOIN returned 0 rows for both A and B"
+      },
+      "test_cross_tenant_insert_update_delete": {
+        "status": "PASS",
+        "detail": "cross-tenant UPDATE=0, DELETE=0, INSERT denied (42501)"
+      },
+      "test_forged_context": {
+        "status": "PASS",
+        "detail": "GUC spoofing ignored; only synthetic-tenant visible"
+      },
+      "test_role_escalation": {
+        "status": "PASS",
+        "detail": "all SET ROLE escalations denied (42501); aicos_d4_owner NOLOGIN/NOSUPERUSER/NOBYPASSRLS"
+      },
+      "test_owner_force_missing_context": {
+        "status": "PASS",
+        "detail": "unmapped sees 0 rows & writes denied; aicos_d4_owner sees 0 rows under FORCE RLS"
+      },
+      "test_foreign_key_isolation": {
+        "status": "PASS",
+        "detail": "cross-scope FK insert rejected with SQLSTATE=23503"
+      },
+      "test_rollback_and_fresh_connection": {
+        "status": "PASS",
+        "detail": "in-tx=QUEUED, post-rollback fresh-conn=RUNNING"
+      },
+      "test_concurrent_distinct_tenant_rows": {
+        "status": "PASS",
+        "detail": "concurrent distinct-tenant writers isolated with zero contention and zero leakage"
+      }
+    }
+  },
+  "group_d_research_3": {
+    "passed": 3,
+    "total": 3,
+    "tests": {
+      "test_native_pinned_prefix_and_fresh_readback": {
+        "status": "PASS",
+        "detail": "7 Core DDLs + native T1 admission commit + pinned plan_revision=sha256:c75ec fresh snapshot (structural_match=True, budget_reconciled=True, event_count=1)"
+      },
+      "test_native_reject_unverified_child": {
+        "status": "PASS",
+        "detail": "unverified child rejected (SQLSTATE=23503), reservation count unchanged (1)"
+      },
+      "test_native_same_snapshot_two_writers": {
+        "status": "PASS",
+        "detail": "two-writer CAS race: results=[1, 0], final=(version=1, state=ADMITTED)"
+      }
+    }
+  },
+  "group_b_original_13": {
+    "passed_suites": 3,
+    "total_suites": 3,
+    "suites": {
+      "0194": {
+        "returncode": 0,
+        "status": "PASS",
+        "stderr_tail": [
+          "test_commit_readback (product.ai-company-os-backend.tests.test_pg_transition_mapping_0194.RealPostgresTests.test_commit_readback) ... ok",
+          "test_rollback_all_roles (product.ai-company-os-backend.tests.test_pg_transition_mapping_0194.RealPostgresTests.test_rollback_all_roles) ... ok",
+          "test_row_lock_nowait (product.ai-company-os-backend.tests.test_pg_transition_mapping_0194.RealPostgresTests.test_row_lock_nowait) ... ok",
+          "test_stale_lease_rollback (product.ai-company-os-backend.tests.test_pg_transition_mapping_0194.RealPostgresTests.test_stale_lease_rollback) ... ok",
+          "test_two_writers (product.ai-company-os-backend.tests.test_pg_transition_mapping_0194.RealPostgresTests.test_two_writers) ... ok",
+          "",
+          "----------------------------------------------------------------------",
+          "Ran 5 tests in 0.501s",
+          "",
+          "OK"
+        ]
+      },
+      "0196L": {
+        "returncode": 0,
+        "status": "PASS",
+        "stderr_tail": [
+          "test_chain (product.ai-company-os-backend.tests.test_pg_lifecycle_mapping_0196.PgLifecycleTests.test_chain) ... ok",
+          "test_renewal_rollback_expiry (product.ai-company-os-backend.tests.test_pg_lifecycle_mapping_0196.PgLifecycleTests.test_renewal_rollback_expiry) ... ok",
+          "test_renewal_vs_terminal (product.ai-company-os-backend.tests.test_pg_lifecycle_mapping_0196.PgLifecycleTests.test_renewal_vs_terminal) ... ok",
+          "test_rollback_all_terminal_roles (product.ai-company-os-backend.tests.test_pg_lifecycle_mapping_0196.PgLifecycleTests.test_rollback_all_terminal_roles) ... ok",
+          "test_shared_budget_claim_cas (product.ai-company-os-backend.tests.test_pg_lifecycle_mapping_0196.PgLifecycleTests.test_shared_budget_claim_cas) ... ok",
+          "",
+          "----------------------------------------------------------------------",
+          "Ran 5 tests in 0.794s",
+          "",
+          "OK"
+        ]
+      },
+      "0200S": {
+        "returncode": 0,
+        "status": "PASS",
+        "stderr_tail": [
+          "test_actual_admission_snapshot (product.ai-company-os-backend.tests.test_pg_snapshot_0200.PgSnapshotTests.test_actual_admission_snapshot) ... ok",
+          "test_actual_concurrent_commit_not_visible_until_fresh_snapshot (product.ai-company-os-backend.tests.test_pg_snapshot_0200.PgSnapshotTests.test_actual_concurrent_commit_not_visible_until_fresh_snapshot) ... ok",
+          "test_actual_transaction_rejects_write (product.ai-company-os-backend.tests.test_pg_snapshot_0200.PgSnapshotTests.test_actual_transaction_rejects_write) ... ok",
+          "",
+          "----------------------------------------------------------------------",
+          "Ran 3 tests in 0.390s",
+          "",
+          "OK"
+        ]
+      }
+    }
+  }
+}

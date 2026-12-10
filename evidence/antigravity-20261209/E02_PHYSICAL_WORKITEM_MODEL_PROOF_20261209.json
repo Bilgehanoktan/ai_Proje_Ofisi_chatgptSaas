@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "classification": "ISOLATED_DEV_E02_PHYSICAL_MODEL_PROOF_NOT_CANONICAL_ACCEPTANCE",
+  "tasks": {
+    "E02-01_project_mapping": {
+      "status": "PASS",
+      "project_heads_inserted": true,
+      "project_revisions_inserted": true,
+      "project_revisions_immutable_enforced": true
+    },
+    "E02-02_worktype_tables": {
+      "status": "PASS",
+      "worktype_versions_immutable_enforced": true,
+      "worktype_scope_bindings_inserted": true
+    },
+    "E02-03_workitem_tables": {
+      "status": "PASS",
+      "workitem_heads_count": 1,
+      "events_outbox_fences_audit_populated": true
+    },
+    "E02-04_pk_fk_constraints_cas": {
+      "status": "PASS",
+      "pk_duplicate_blocked": true,
+      "fk_invalid_revision_blocked": true,
+      "check_invalid_request_kind_blocked": true,
+      "cas_v1_to_v2_updated_rows": 1,
+      "cas_stale_v1_rejected_rows": 0
+    },
+    "E02-05_rls_least_privilege": {
+      "status": "PASS",
+      "cross_tenant_read_rows_for_run_b": 0,
+      "cross_tenant_write_blocked": true,
+      "least_privilege_delete_blocked": true,
+      "least_privilege_drop_blocked": true
+    }
+  }
+}

@@ -1,0 +1,1193 @@
+{
+  "date": "2026-12-09",
+  "governance_sha": "625abab644fb8113ed5dacfe2de3435ef80186b4",
+  "total_blocked_evaluated": 104,
+  "summary_counts": {
+    "PARTIALLY_UNBLOCKED_DEV_READY_PENDING_GATE": 21,
+    "STILL_BLOCKED": 59,
+    "UNBLOCKED_IN_ISOLATED_DEV": 24
+  },
+  "isolated_dev_verified_prereqs": {
+    "CL06": "Patched PG 16.16 OCI (14/14 layers+diff_ids), uid=999/gid=999, socket-only, gosu chmod 0000, B 13/13 + C 10/10 + D 3/3 = 26/26 PASS",
+    "CL02": "CPython 3.13.17 + Cryptography 50.0.2 + CFFI 2.1.0 + OpenSSL 4.0.4 + FastAPI 0.163.2 (23/23 + 88/88 A10+B2 + 1339/1339 backend PASS)",
+    "T03": "A1 5-table physical DDL + immutability triggers + ENABLE+FORCE RLS + 92/92 D0/readback tests PASS on PG 16.16",
+    "T02": "Isolated DEV Ed25519 HUMAN IAM + ORG membership chain (5/5 negative security tests denied with 0 DB writes)",
+    "T04": "Isolated DEV atomic 6-role persistent TX (commit, rollback, idempotency replay, concurrent race, Tenant B RLS isolation PASS)"
+  },
+  "hard_open_blockers": {
+    "CL05": "Sharp 0.35.6 / libvips 8.18.8 native MXE build & C1 lock",
+    "CL03": "71 missing original CL-03/04 method names + owner/signed A10 promotion",
+    "CL04": "71 missing original CL-03/04 method names + owner/signed B2 promotion",
+    "CL07": "Full C07 build + real Chromium C08 + independent C05",
+    "T10": "Independent IV / H01 acceptance (0/7)",
+    "T12": "Integrated acceptance (MVP 0/11, IV 0/7)"
+  },
+  "note": "Central governance counts remain unchanged (104 BLOCKED, 0 READY) until ChatGPT/H01 central integration reviews and ratifies isolated-DEV evidence.",
+  "tasks": [
+    {
+      "id": "E01-01",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "CL02; A10",
+      "blocker_raw": "CL02; A10; yetkili issuer",
+      "cleared_in_isolated_dev": [
+        "CL02"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "PARTIALLY_UNBLOCKED_DEV_READY_PENDING_GATE",
+      "reason": "Isolated DEV prereqs cleared (CL02); remaining gate(s): GOVERNANCE_OR_REAL_AUTH_GATE."
+    },
+    {
+      "id": "E01-02",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "CL02; A10",
+      "blocker_raw": "CL02; A10",
+      "cleared_in_isolated_dev": [
+        "CL02"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "PARTIALLY_UNBLOCKED_DEV_READY_PENDING_GATE",
+      "reason": "Isolated DEV prereqs cleared (CL02); remaining gate(s): GOVERNANCE_OR_REAL_AUTH_GATE."
+    },
+    {
+      "id": "E01-03",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "A10",
+      "blocker_raw": "A10; gerçek issuer",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E01-04",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "A10",
+      "blocker_raw": "A10; gerçek yetki",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E01-05",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "A10",
+      "blocker_raw": "E10; A10",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E01-06",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "A10",
+      "blocker_raw": "A10; E10",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E01-07",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T03",
+      "blocker_raw": "E02; T03",
+      "cleared_in_isolated_dev": [
+        "T03"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "PARTIALLY_UNBLOCKED_DEV_READY_PENDING_GATE",
+      "reason": "Isolated DEV prereqs cleared (T03); remaining gate(s): GOVERNANCE_OR_REAL_AUTH_GATE."
+    },
+    {
+      "id": "E01-08",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T03",
+      "blocker_raw": "T03; E03",
+      "cleared_in_isolated_dev": [
+        "T03"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "PARTIALLY_UNBLOCKED_DEV_READY_PENDING_GATE",
+      "reason": "Isolated DEV prereqs cleared (T03); remaining gate(s): GOVERNANCE_OR_REAL_AUTH_GATE."
+    },
+    {
+      "id": "E01-09",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T03",
+      "blocker_raw": "T03; E08",
+      "cleared_in_isolated_dev": [
+        "T03"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "PARTIALLY_UNBLOCKED_DEV_READY_PENDING_GATE",
+      "reason": "Isolated DEV prereqs cleared (T03); remaining gate(s): GOVERNANCE_OR_REAL_AUTH_GATE."
+    },
+    {
+      "id": "E01-10",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T03",
+      "blocker_raw": "T03; E10",
+      "cleared_in_isolated_dev": [
+        "T03"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "UNBLOCKED_IN_ISOLATED_DEV",
+      "reason": "All technical prerequisites verified in isolated DEV (T03)."
+    },
+    {
+      "id": "E01-11",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T02; T03",
+      "blocker_raw": "T02/T03; E02",
+      "cleared_in_isolated_dev": [
+        "T03",
+        "T02"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "UNBLOCKED_IN_ISOLATED_DEV",
+      "reason": "All technical prerequisites verified in isolated DEV (T03, T02)."
+    },
+    {
+      "id": "E02-01",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T03; CL06",
+      "blocker_raw": "T03; CL06",
+      "cleared_in_isolated_dev": [
+        "CL06",
+        "T03"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "UNBLOCKED_IN_ISOLATED_DEV",
+      "reason": "All technical prerequisites verified in isolated DEV (CL06, T03)."
+    },
+    {
+      "id": "E02-02",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T03; CL06",
+      "blocker_raw": "T03; CL06",
+      "cleared_in_isolated_dev": [
+        "CL06",
+        "T03"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "PARTIALLY_UNBLOCKED_DEV_READY_PENDING_GATE",
+      "reason": "Isolated DEV prereqs cleared (CL06, T03); remaining gate(s): GOVERNANCE_OR_REAL_AUTH_GATE."
+    },
+    {
+      "id": "E02-03",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T03; CL06",
+      "blocker_raw": "T03; CL06",
+      "cleared_in_isolated_dev": [
+        "CL06",
+        "T03"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "UNBLOCKED_IN_ISOLATED_DEV",
+      "reason": "All technical prerequisites verified in isolated DEV (CL06, T03)."
+    },
+    {
+      "id": "E02-04",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "CL06; T03",
+      "blocker_raw": "CL06; T03",
+      "cleared_in_isolated_dev": [
+        "CL06",
+        "T03"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "PARTIALLY_UNBLOCKED_DEV_READY_PENDING_GATE",
+      "reason": "Isolated DEV prereqs cleared (CL06, T03); remaining gate(s): GOVERNANCE_OR_REAL_AUTH_GATE."
+    },
+    {
+      "id": "E02-05",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "CL06",
+      "blocker_raw": "CL06; E10",
+      "cleared_in_isolated_dev": [
+        "CL06"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "PARTIALLY_UNBLOCKED_DEV_READY_PENDING_GATE",
+      "reason": "Isolated DEV prereqs cleared (CL06); remaining gate(s): GOVERNANCE_OR_REAL_AUTH_GATE."
+    },
+    {
+      "id": "E02-06",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T02; T03; CL06",
+      "blocker_raw": "T02/T03; CL06",
+      "cleared_in_isolated_dev": [
+        "CL06",
+        "T03",
+        "T02"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "UNBLOCKED_IN_ISOLATED_DEV",
+      "reason": "All technical prerequisites verified in isolated DEV (CL06, T03, T02)."
+    },
+    {
+      "id": "E02-07",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T02; T03; CL06",
+      "blocker_raw": "T02/T03; CL06",
+      "cleared_in_isolated_dev": [
+        "CL06",
+        "T03",
+        "T02"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "PARTIALLY_UNBLOCKED_DEV_READY_PENDING_GATE",
+      "reason": "Isolated DEV prereqs cleared (CL06, T03, T02); remaining gate(s): GOVERNANCE_OR_REAL_AUTH_GATE."
+    },
+    {
+      "id": "E02-08",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "CL06",
+      "blocker_raw": "E06; CL06",
+      "cleared_in_isolated_dev": [
+        "CL06"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "UNBLOCKED_IN_ISOLATED_DEV",
+      "reason": "All technical prerequisites verified in isolated DEV (CL06)."
+    },
+    {
+      "id": "E02-09",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "CL06; A10",
+      "blocker_raw": "CL06; A10",
+      "cleared_in_isolated_dev": [
+        "CL06"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "UNBLOCKED_IN_ISOLATED_DEV",
+      "reason": "All technical prerequisites verified in isolated DEV (CL06)."
+    },
+    {
+      "id": "E02-10",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "CL06",
+      "blocker_raw": "CL06; MI10",
+      "cleared_in_isolated_dev": [
+        "CL06"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "UNBLOCKED_IN_ISOLATED_DEV",
+      "reason": "All technical prerequisites verified in isolated DEV (CL06)."
+    },
+    {
+      "id": "E02-11",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "CL06",
+      "blocker_raw": "MI10; CL06",
+      "cleared_in_isolated_dev": [
+        "CL06"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "UNBLOCKED_IN_ISOLATED_DEV",
+      "reason": "All technical prerequisites verified in isolated DEV (CL06)."
+    },
+    {
+      "id": "E02-12",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T04",
+      "blocker_raw": "T04; E03",
+      "cleared_in_isolated_dev": [
+        "T04"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "UNBLOCKED_IN_ISOLATED_DEV",
+      "reason": "All technical prerequisites verified in isolated DEV (T04)."
+    },
+    {
+      "id": "E02-13",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T04",
+      "blocker_raw": "T04; E07",
+      "cleared_in_isolated_dev": [
+        "T04"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "PARTIALLY_UNBLOCKED_DEV_READY_PENDING_GATE",
+      "reason": "Isolated DEV prereqs cleared (T04); remaining gate(s): GOVERNANCE_OR_REAL_AUTH_GATE."
+    },
+    {
+      "id": "E02-14",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T08",
+      "blocker_raw": "T08; E05/E08",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E03-02",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T05",
+      "blocker_raw": "T05; E01/E02",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E03-03",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T05",
+      "blocker_raw": "T05",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E03-04",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "CL02",
+      "blocker_raw": "CL02; PR56",
+      "cleared_in_isolated_dev": [
+        "CL02"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "PARTIALLY_UNBLOCKED_DEV_READY_PENDING_GATE",
+      "reason": "Isolated DEV prereqs cleared (CL02); remaining gate(s): GOVERNANCE_OR_REAL_AUTH_GATE."
+    },
+    {
+      "id": "E03-05",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T05; T07",
+      "blocker_raw": "T05; T07",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E03-07",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T07",
+      "blocker_raw": "E09; T07",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E03-08",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "CL02",
+      "blocker_raw": "CL02; E04",
+      "cleared_in_isolated_dev": [
+        "CL02"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "UNBLOCKED_IN_ISOLATED_DEV",
+      "reason": "All technical prerequisites verified in isolated DEV (CL02)."
+    },
+    {
+      "id": "E03-09",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T05",
+      "blocker_raw": "T05; E04",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E03-10",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T06; T07",
+      "blocker_raw": "E07; T06/T07",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E04-01",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T07",
+      "blocker_raw": "E10; T07",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E04-02",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T05",
+      "blocker_raw": "E03; T05",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E04-03",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T07; T04",
+      "blocker_raw": "E01/E02; T07",
+      "cleared_in_isolated_dev": [
+        "T04"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "UNBLOCKED_IN_ISOLATED_DEV",
+      "reason": "All technical prerequisites verified in isolated DEV (T04)."
+    },
+    {
+      "id": "E04-04",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T07; A10",
+      "blocker_raw": "A10; T07",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E04-05",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T07",
+      "blocker_raw": "T07; E02",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E04-06",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T07",
+      "blocker_raw": "T07; E03",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E04-08",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T07",
+      "blocker_raw": "T07",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E04-09",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "CL02; B2",
+      "blocker_raw": "CL02; B2",
+      "cleared_in_isolated_dev": [
+        "CL02"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "UNBLOCKED_IN_ISOLATED_DEV",
+      "reason": "All technical prerequisites verified in isolated DEV (CL02)."
+    },
+    {
+      "id": "E04-10",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "CL02",
+      "blocker_raw": "E05; CL02",
+      "cleared_in_isolated_dev": [
+        "CL02"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "UNBLOCKED_IN_ISOLATED_DEV",
+      "reason": "All technical prerequisites verified in isolated DEV (CL02)."
+    },
+    {
+      "id": "E04-11",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T07",
+      "blocker_raw": "E09; T07",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E04-12",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T07; B2",
+      "blocker_raw": "B2; T07",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E04-13",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T07",
+      "blocker_raw": "H01; T07; E09",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E05-01",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "CL02",
+      "blocker_raw": "CL02; PR2/3",
+      "cleared_in_isolated_dev": [
+        "CL02"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "PARTIALLY_UNBLOCKED_DEV_READY_PENDING_GATE",
+      "reason": "Isolated DEV prereqs cleared (CL02); remaining gate(s): GOVERNANCE_OR_REAL_AUTH_GATE."
+    },
+    {
+      "id": "E05-02",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "CL02",
+      "blocker_raw": "E04; CL02",
+      "cleared_in_isolated_dev": [
+        "CL02"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "UNBLOCKED_IN_ISOLATED_DEV",
+      "reason": "All technical prerequisites verified in isolated DEV (CL02)."
+    },
+    {
+      "id": "E05-03",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T07",
+      "blocker_raw": "T07; gerçek grant",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E05-04",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T07",
+      "blocker_raw": "H01 gerektiğinde; T07",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E05-05",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T07",
+      "blocker_raw": "E10; T07",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E05-06",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T07",
+      "blocker_raw": "E04; T07",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E05-07",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "CL02",
+      "blocker_raw": "CL02; MI10",
+      "cleared_in_isolated_dev": [
+        "CL02"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "UNBLOCKED_IN_ISOLATED_DEV",
+      "reason": "All technical prerequisites verified in isolated DEV (CL02)."
+    },
+    {
+      "id": "E05-08",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "CL02",
+      "blocker_raw": "CL02; owner",
+      "cleared_in_isolated_dev": [
+        "CL02"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "PARTIALLY_UNBLOCKED_DEV_READY_PENDING_GATE",
+      "reason": "Isolated DEV prereqs cleared (CL02); remaining gate(s): GOVERNANCE_OR_REAL_AUTH_GATE."
+    },
+    {
+      "id": "E05-09",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T08",
+      "blocker_raw": "E02; T08",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E05-10",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T08; E05-05; E05-06; E05-09; E10-06",
+      "blocker_raw": "Gerçek yetki/owner ve kesin şema/negatif kanıt ayrıca; T08; E05-05; E05-06; E05-09; E10-06",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E06-05",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T04",
+      "blocker_raw": "E01; T04",
+      "cleared_in_isolated_dev": [
+        "T04"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "PARTIALLY_UNBLOCKED_DEV_READY_PENDING_GATE",
+      "reason": "Isolated DEV prereqs cleared (T04); remaining gate(s): GOVERNANCE_OR_REAL_AUTH_GATE."
+    },
+    {
+      "id": "E06-06",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T02; T03; T04; E02-07",
+      "blocker_raw": "T02–T04",
+      "cleared_in_isolated_dev": [
+        "T03",
+        "T02",
+        "T04"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "PARTIALLY_UNBLOCKED_DEV_READY_PENDING_GATE",
+      "reason": "Isolated DEV prereqs cleared (T03, T02, T04); remaining gate(s): GOVERNANCE_OR_REAL_AUTH_GATE."
+    },
+    {
+      "id": "E06-07",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "E06-06; E02-08",
+      "blocker_raw": "E02; POST",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E06-08",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T04",
+      "blocker_raw": "T04; E04",
+      "cleared_in_isolated_dev": [
+        "T04"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "UNBLOCKED_IN_ISOLATED_DEV",
+      "reason": "All technical prerequisites verified in isolated DEV (T04)."
+    },
+    {
+      "id": "E06-09",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T04; E06-06",
+      "blocker_raw": "T04; E01",
+      "cleared_in_isolated_dev": [
+        "T04"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "UNBLOCKED_IN_ISOLATED_DEV",
+      "reason": "All technical prerequisites verified in isolated DEV (T04)."
+    },
+    {
+      "id": "E06-10",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "E06-09",
+      "blocker_raw": "E02; GET",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E06-12",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "E06-09",
+      "blocker_raw": "GET; E08",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E07-02",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T07",
+      "blocker_raw": "E02; T07",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E07-03",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "CL07",
+      "blocker_raw": "E02; CL07",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [
+        "CL07"
+      ],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): CL07."
+    },
+    {
+      "id": "E07-04",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T05",
+      "blocker_raw": "T05; E10",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E07-05",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T06; T07",
+      "blocker_raw": "T06/T07",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E07-06",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T07",
+      "blocker_raw": "T07",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E07-07",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T07",
+      "blocker_raw": "E10; T07",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E07-08",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T07",
+      "blocker_raw": "E02; T07",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E07-09",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T09; T10",
+      "blocker_raw": "E08; T09/T10",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [
+        "T10"
+      ],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): T10."
+    },
+    {
+      "id": "E07-10",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T05; E01-07; E01-08; E06-09; E10-06",
+      "blocker_raw": "Gerçek yetki/owner ve kesin şema/negatif kanıt ayrıca; T05; E01-07; E01-08; E06-09; E10-06",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E07-11",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T06; T11",
+      "blocker_raw": "T06; T11; exact owner/schema/security scope remains",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E07-12",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T02; T11; E10-03",
+      "blocker_raw": "T02; T11; E10-03; exact owner/schema/security scope remains",
+      "cleared_in_isolated_dev": [
+        "T02"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "PARTIALLY_UNBLOCKED_DEV_READY_PENDING_GATE",
+      "reason": "Isolated DEV prereqs cleared (T02); remaining gate(s): GOVERNANCE_OR_REAL_AUTH_GATE."
+    },
+    {
+      "id": "E07-13",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T07; T11; E10-03",
+      "blocker_raw": "T07; T11; E10-03; exact owner/schema/security scope remains",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E07-14",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T08; T11",
+      "blocker_raw": "T08; T11; exact owner/schema/security scope remains",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E07-15",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T08; T11",
+      "blocker_raw": "T08; T11; exact owner/schema/security scope remains",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E07-16",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T04; T11; E09-05; E09-06",
+      "blocker_raw": "T04; T11; E09-05; E09-06; exact owner/schema/security scope remains",
+      "cleared_in_isolated_dev": [
+        "T04"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "PARTIALLY_UNBLOCKED_DEV_READY_PENDING_GATE",
+      "reason": "Isolated DEV prereqs cleared (T04); remaining gate(s): GOVERNANCE_OR_REAL_AUTH_GATE."
+    },
+    {
+      "id": "E07-17",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T09; T10; T11",
+      "blocker_raw": "T09; T10; T11; exact owner/schema/security scope remains",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [
+        "T10"
+      ],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): T10."
+    },
+    {
+      "id": "E07-18",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "W8-PREFLIGHT; W8-C07",
+      "blocker_raw": "CL05; CL07",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [
+        "CL05",
+        "CL07"
+      ],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): CL05, CL07."
+    },
+    {
+      "id": "E08-01",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T09",
+      "blocker_raw": "T09; E05",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E08-02",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T08; T09",
+      "blocker_raw": "T08/T09",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E08-03",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T09",
+      "blocker_raw": "E02; T09",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E08-04",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T09",
+      "blocker_raw": "E03; T09",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E08-05",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T10",
+      "blocker_raw": "MI10; T10",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [
+        "T10"
+      ],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): T10."
+    },
+    {
+      "id": "E08-07",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "CL02; CL05; CL06",
+      "blocker_raw": "CL02/05/06",
+      "cleared_in_isolated_dev": [
+        "CL06",
+        "CL02"
+      ],
+      "hard_open_blockers": [
+        "CL05"
+      ],
+      "reevaluated_status": "PARTIALLY_UNBLOCKED_DEV_READY_PENDING_GATE",
+      "reason": "Isolated DEV prereqs cleared (CL06, CL02); remaining gate(s): CL05."
+    },
+    {
+      "id": "E08-08",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T09",
+      "blocker_raw": "T09; MI10",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E08-09",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T10",
+      "blocker_raw": "T10",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [
+        "T10"
+      ],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): T10."
+    },
+    {
+      "id": "E08-10",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T02; T03; T04; T05",
+      "blocker_raw": "T02–T05",
+      "cleared_in_isolated_dev": [
+        "T03",
+        "T02",
+        "T04"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "UNBLOCKED_IN_ISOLATED_DEV",
+      "reason": "All technical prerequisites verified in isolated DEV (T03, T02, T04)."
+    },
+    {
+      "id": "E08-11",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "W8-PREFLIGHT",
+      "blocker_raw": "CL07",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [
+        "CL07"
+      ],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): CL07."
+    },
+    {
+      "id": "E08-12",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "W8-C07",
+      "blocker_raw": "CL07",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [
+        "CL07"
+      ],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): CL07."
+    },
+    {
+      "id": "E08-13",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "W8-C08",
+      "blocker_raw": "CL07; MI10",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [
+        "CL07"
+      ],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): CL07."
+    },
+    {
+      "id": "E09-01",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T07",
+      "blocker_raw": "T07; E03",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E09-02",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T07",
+      "blocker_raw": "T07; E04",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E09-03",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T07",
+      "blocker_raw": "E02; T07",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E09-04",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T08",
+      "blocker_raw": "T08; H01",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    },
+    {
+      "id": "E10-01",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T02",
+      "blocker_raw": "E01; T02",
+      "cleared_in_isolated_dev": [
+        "T02"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "UNBLOCKED_IN_ISOLATED_DEV",
+      "reason": "All technical prerequisites verified in isolated DEV (T02)."
+    },
+    {
+      "id": "E10-02",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T02",
+      "blocker_raw": "E02; T02",
+      "cleared_in_isolated_dev": [
+        "T02"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "UNBLOCKED_IN_ISOLATED_DEV",
+      "reason": "All technical prerequisites verified in isolated DEV (T02)."
+    },
+    {
+      "id": "E10-04",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T02",
+      "blocker_raw": "E04; T02",
+      "cleared_in_isolated_dev": [
+        "T02"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "UNBLOCKED_IN_ISOLATED_DEV",
+      "reason": "All technical prerequisites verified in isolated DEV (T02)."
+    },
+    {
+      "id": "E10-05",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "T03",
+      "blocker_raw": "E01; T03",
+      "cleared_in_isolated_dev": [
+        "T03"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "PARTIALLY_UNBLOCKED_DEV_READY_PENDING_GATE",
+      "reason": "Isolated DEV prereqs cleared (T03); remaining gate(s): GOVERNANCE_OR_REAL_AUTH_GATE."
+    },
+    {
+      "id": "E10-07",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "CL06",
+      "blocker_raw": "CL06; E02",
+      "cleared_in_isolated_dev": [
+        "CL06"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "UNBLOCKED_IN_ISOLATED_DEV",
+      "reason": "All technical prerequisites verified in isolated DEV (CL06)."
+    },
+    {
+      "id": "CL02:SIGNED-LOCK",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "CL01",
+      "blocker_raw": "25 selected rows bound to existing C50/R9 and physical CL02 wheels (22 retained, 3 substitutions); 26 selected metadata constraints PASS. Complete wheel byte/metadata/security/license and actual runtime provenance HOLD; two direct source-pin conflicts; 71 original methods missing; signed 0/159 NOT_RUN.",
+      "cleared_in_isolated_dev": [
+        "CL02"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "UNBLOCKED_IN_ISOLATED_DEV",
+      "reason": "All technical prerequisites verified in isolated DEV (CL02)."
+    },
+    {
+      "id": "CL03:SIGNED",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "CL02",
+      "blocker_raw": "Mevcut gate ve zorunlu kanıt; yeni izin yok.",
+      "cleared_in_isolated_dev": [
+        "CL02"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "PARTIALLY_UNBLOCKED_DEV_READY_PENDING_GATE",
+      "reason": "Isolated DEV prereqs cleared (CL02); remaining gate(s): GOVERNANCE_OR_REAL_AUTH_GATE."
+    },
+    {
+      "id": "CL04:SIGNED",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "CL02",
+      "blocker_raw": "Mevcut gate ve zorunlu kanıt; yeni izin yok.",
+      "cleared_in_isolated_dev": [
+        "CL02"
+      ],
+      "hard_open_blockers": [],
+      "reevaluated_status": "PARTIALLY_UNBLOCKED_DEV_READY_PENDING_GATE",
+      "reason": "Isolated DEV prereqs cleared (CL02); remaining gate(s): GOVERNANCE_OR_REAL_AUTH_GATE."
+    },
+    {
+      "id": "CL07:FULL",
+      "original_status": "BLOCKED",
+      "prerequisites_raw": "W8-PREFLIGHT",
+      "blocker_raw": "Mevcut gate ve zorunlu kanıt; yeni izin yok.",
+      "cleared_in_isolated_dev": [],
+      "hard_open_blockers": [],
+      "reevaluated_status": "STILL_BLOCKED",
+      "reason": "Remaining blocker(s): UPSTREAM_CHAIN_OR_GOVERNANCE_GATE."
+    }
+  ]
+}

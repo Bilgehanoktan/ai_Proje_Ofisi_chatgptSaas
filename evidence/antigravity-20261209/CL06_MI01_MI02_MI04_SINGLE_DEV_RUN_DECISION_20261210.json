@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-10",
+  "classification": "CL06_SINGLE_ISOLATED_DEV_TECHNICAL_DECISION_AND_RAW_EXECUTION_RESULT",
+  "scope_constraints": {
+    "repackaged_oci": false,
+    "re_ran_old_tests": false,
+    "migration_executed": false,
+    "protected_commit_enabled": false,
+    "main_or_prod_touched": false,
+    "secrets_written_to_github": false
+  },
+  "role_assignment_status": {
+    "authorized_by": "Bilgehan (project owner \u2014 single isolated DEV run approval)",
+    "separate_formal_role_assignments_pending": [
+      "MI-01/02 formal independent owner assignment",
+      "MI-04 formal independent owner assignment"
+    ]
+  },
+  "decisions": {
+    "MI-01_MI-02": {
+      "decision": "ONAY (single isolated DEV test scope, authorized by Bilgehan)",
+      "oci_importer_commit": "14214e3f3526319e22835d501a19811614513a24",
+      "oci_importer_path": "candidates/CL06-PG16/canonical_pg16_runtime_connector.py",
+      "oci_importer_sha256": "02e1023d61bde37e488a0d2a251f5c8620bd1f604f6e1eac212bf12cf29a3e15",
+      "immutable_dev_lock_path": "candidates/CL06-PG16/pg16_runtime_lock_candidate.json",
+      "immutable_dev_lock_sha256": "bd8f1c32a87ee9e586a86f650d86f545900b607671e1e4165ce7d55fd17479a9",
+      "dbapi_factory_commit": "41b24257222f0ce3dd91b92a57d75a95940c2778",
+      "dbapi_factory_path": "candidates/CL06-PG16/psycopg_connection_factory.py",
+      "dbapi_factory_sha256": "53599737ad7aea689790253b9dbc445f0d13923ff4afb69a7bc903a34fe9c22d",
+      "approved_product_calls_in_isolated_dev": [
+        "app.core.transaction.postgres_session.postgres_transaction (D0 write path, autocommit=False)",
+        "separate fresh psycopg connection readback (distinct pg_backend_pid)"
+      ]
+    },
+    "MI-04": {
+      "decision": "ONAY (single isolated DEV test scope, authorized by Bilgehan)",
+      "exact_dev_runtime": "WSL Linux /usr/bin/python3 under unshare --mount --net, psycopg==3.3.2, libpq==180007",
+      "unix_socket_path_pattern": "/var/tmp/aios_pg16_rw_*/sock (mode 3775, listen_addresses='', 0 TCP listeners, port 55439)",
+      "restricted_scram_role": "cl06_d0_event_rw (LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS; GRANT SELECT, INSERT ON cl06_d0_probe_events only; REVOKE ALL FROM PUBLIC)",
+      "credential_custody_and_cleanup": "Ephemeral in-memory secrets.token_hex(24) supplied via callable password_provider to psycopg.connect; never written to disk, logs, or GitHub; cleared from memory and ephemeral rw_base destroyed on stop()."
+    }
+  },
+  "raw_isolated_dev_execution_result": {
+    "status": "PASS",
+    "driver": {
+      "psycopg_version": "3.3.2",
+      "pinned_psycopg_version": "3.3.2",
+      "libpq_version": 180007,
+      "pinned_libpq_version": 180007,
+      "default_driver_path_used": true
+    },
+    "write_connection": {
+      "via": "app.core.transaction.postgres_session.postgres_transaction",
+      "pg_backend_pid": 10579,
+      "current_user": "cl06_d0_event_rw",
+      "inet_server_addr": "UNIX_SOCKET_ONLY",
+      "autocommit": false
+    },
+    "readback_connection": {
+      "via": "separate_fresh_psycopg_connect",
+      "pg_backend_pid": 10580,
+      "distinct_connection_verified": true,
+      "current_user": "cl06_d0_event_rw",
+      "inet_server_addr": "UNIX_SOCKET_ONLY",
+      "row_readback": {
+        "event_id": "evt-cl06-d0-single-20261210-001",
+        "payload_digest": "sha256:8634c5ca16174e73d9bb27820ff47b4c5209d03d08d702752dfce878deefe897",
+        "created_by": "cl06_d0_event_rw"
+      },
+      "exact_match": true
+    },
+    "scram_wrong_password_rejected_by_psycopg": true,
+    "protected_postgres_transaction_remains_denied": true,
+    "socket_dir_ephemeral_pattern": "/var/tmp/aios_pg16_rw_*/sock",
+    "port": 55439,
+    "credential_persisted": false
+  },
+  "probe_script": {
+    "path": "candidates/CL06-PG16/cl06_single_dev_event_probe.py",
+    "size_bytes": 7106,
+    "sha256": "b311db4a1c620a59e3650a801ef21568a6dd66f91769fbc8e064b404cccc98e2",
+    "re_ran_connection_test": false,
+    "note": "Exact script used for the 512d6311 single isolated DEV psycopg 3.3.2 write/separate-readback run; added for auditability and ChatGPT product-path test handoff."
+  }
+}

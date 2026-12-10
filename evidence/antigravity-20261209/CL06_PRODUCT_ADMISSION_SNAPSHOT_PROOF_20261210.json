@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-10",
+  "classification": "ISOLATED_DEV_CL06_PRODUCT_ADMISSION_AND_SNAPSHOT_READBACK_PROOF",
+  "probe_script_path": "candidates/CL06-PG16/cl06_product_admission_snapshot_probe.py",
+  "probe_script_bytes": 11016,
+  "probe_script_sha256": "2785c6d2e2105bf5b28dd7d301ebadd2a2f3a3307a6712f0080b92d12886f218",
+  "raw_execution_result": {
+    "status": "PASS",
+    "driver": {
+      "psycopg_version": "3.3.2",
+      "pinned_psycopg_version": "3.3.2",
+      "libpq_version": 180007,
+      "pinned_libpq_version": 180007
+    },
+    "database": "aicos_d0_cl06_product",
+    "role": "cl06_d0_product_rw",
+    "write_backend_pid": 10881,
+    "readback_backend_pid": 10882,
+    "distinct_connections_verified": true,
+    "commit_scheduled_admission_receipt": {
+      "transaction_ref": "d0-tx-4c127c6a2a319182df5365d0f09d20b53283114a22bfb36aaf32c479621236e5",
+      "committed_version": 1,
+      "request_digest": "f03c200305f1813a76e2a417ff4baf96b6e8b6bb50b22b03162e553c92be4d45"
+    },
+    "read_plan_snapshot_result": {
+      "reason": "D0_PLAN_EXACT_REFERENCE_MATCH_ONLY",
+      "structural_match": true,
+      "plan_revision": "sha256:6ad8b07933c43b06dffe7de9cb0e582d924449b3823c17f5425ce39086edbeb9",
+      "event_count": 1,
+      "dispatch_allowed": false,
+      "release_ready": false,
+      "root_plan_task": {
+        "task_id": "plan",
+        "role": "orchestrator",
+        "state": "ADMITTED",
+        "version": 1,
+        "event_count": 1,
+        "dependency_status": "HISTORICAL_RUN"
+      }
+    },
+    "credential_persisted": false
+  }
+}

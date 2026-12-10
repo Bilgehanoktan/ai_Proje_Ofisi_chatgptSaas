@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "classification": "ISOLATED_DEV_VERTICAL_SLICE_PROOF_NOT_PROD_ACCEPTANCE",
+  "runtime": "Patched PostgreSQL 16.16, uid=999/gid=999, listen_addresses='', gosu chmod 0000",
+  "chain": {
+    "T02_T03_T04_T05_ceo_workitem_create_and_readback": {
+      "status": "PASS",
+      "workitem_id": "wi_ceo_001",
+      "creation_anchor": "sha256:18ceffd47d10fcb6d501da7ce31e0db126024bba5e533abc423bb1118a1d9cd4",
+      "write_set_counts": {
+        "events": 1,
+        "outbox": 1,
+        "fences": 1,
+        "audit": 1
+      }
+    },
+    "T06_orchestrator_dag_canonical_plan": {
+      "status": "PASS",
+      "plan_revision": "sha256:c75ec1070786538f38bdccdcf6a75de62a9e02e9bcb7e4a4bb9df5f7e96638a0",
+      "task_count": 6
+    },
+    "T07_runtime_admission_lease_budget_cas": {
+      "status": "PASS",
+      "committed_version": 1
+    },
+    "T08_snapshot_and_provenance_binding": {
+      "status": "PASS",
+      "structural_match": true,
+      "budget_reconciled": true,
+      "event_count": 1,
+      "provenance_digest": "sha256:e07015b702f3e3598fdddcf31932a1f1e251474c268bdf6f47613b368bd685c1"
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-09",
+  "agent": "Antigravity",
+  "base_product_dev_sha": "8f06e3980b1474f5ec10367a23c0584edab42e35",
+  "candidate_research_sha": "2829314038e8dd9ac2ddcda670c1a86cec86c7bc",
+  "governance_sha": "625abab644fb8113ed5dacfe2de3435ef80186b4",
+  "reporting_sha": "b6983047430cecde80a02c6384a22fe80301ad93",
+  "cl02_verified_runtime": {
+    "python": "CPython 3.13.17 (Windows x64)",
+    "cryptography": {
+      "version": "50.0.2",
+      "wheel": "cryptography-50.0.2-cp313-abi3-win_amd64.whl",
+      "sha256": "4c2136373de10dfa707535fa694b107f12fa6f477bc37cc8df2fe15894ab5d97",
+      "openssl": "OpenSSL 4.0.4 1 Dec 2026"
+    },
+    "cffi": {
+      "version": "2.1.0",
+      "wheel": "cffi-2.1.0-cp313-cp313-win_amd64.whl",
+      "sha256": "e102b029690e850ebba3e75d5df278c50f4bd0414ab010ea1db7d42dba203409"
+    },
+    "offline_wheelhouse_additions": [
+      "fastapi==0.163.0",
+      "starlette==1.10.0",
+      "uvicorn==0.34.2",
+      "httpx==0.28.1",
+      "pydantic==2.14.3",
+      "pydantic-core==2.50.4",
+      "jsonschema==4.26.0"
+    ],
+    "note": "Isolated disposable DEV venv only; not an approved production/immutable runtime lock."
+  },
+  "cl03_cl04_signed_consumer_verification": {
+    "known_original_a10_b2_modules": [
+      "test_authority_wrapper_0213",
+      "test_core_org_session_sqlite_d5g7",
+      "test_iam_authority_d5g2",
+      "test_iam_identity_d5g4",
+      "test_iam_org_d5g5",
+      "test_recovered_sample_consumer"
+    ],
+    "candidate_commit": "2829314038e8dd9ac2ddcda670c1a86cec86c7bc",
+    "ran": 88,
+    "passed": 88,
+    "failed": 0,
+    "errors": 0,
+    "duration_seconds": 3.713,
+    "status": "PASS",
+    "missing_original_roster_methods": 71,
+    "missing_roster_status": "HOLD_NOT_FABRICATED"
+  },
+  "canonical_backend_full_suite": {
+    "commit": "8f06e3980b1474f5ec10367a23c0584edab42e35",
+    "ascii_temp_required": "C:\\AIOS\\ag-tmp (Windows user profile path contains non-ASCII 'İ', rejected by snapshot_store.py MEMORY_SNAPSHOT_PATH_HOLD)",
+    "total_discovered": 1351,
+    "passed": 1332,
+    "skipped": 18,
+    "errors": 1,
+    "failures": 0,
+    "duration_seconds": 35.567
+  },
+  "frontend_scoped_typecheck": {
+    "commit": "8f06e3980b1474f5ec10367a23c0584edab42e35",
+    "files": [
+      "product/ai-company-os-frontend/app/api/demo/mvp/route.ts",
+      "product/ai-company-os-frontend/features/mvp/mvpDiagnostics.ts"
+    ],
+    "tsc_exit_code": 0,
+    "status": "PASS"
+  },
+  "independent_acceptance": "HOLD"
+}

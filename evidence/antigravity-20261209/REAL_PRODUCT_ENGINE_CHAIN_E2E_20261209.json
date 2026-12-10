@@ -1,0 +1,111 @@
+{
+  "status": "PASS",
+  "classification": "ISOLATED_DEV_CONNECTED_PRODUCT_PIPELINE_NOT_PROD_ACCEPTANCE",
+  "runtime": "Patched PostgreSQL 16.16, uid=999/gid=999, listen_addresses='', gosu chmod 0000",
+  "bind_research_command_bug_fixed": true,
+  "shared_workitem_id": "wi-f73eaad1ae41",
+  "creation_anchor": "sha256:f73eaad1ae415d64210eb8a5b4ca9edee3acc37462e77f6a17a38c3d2517326a",
+  "plan_revision": "sha256:6ad8b07933c43b06dffe7de9cb0e582d924449b3823c17f5425ce39086edbeb9",
+  "root_task_id": "plan",
+  "run_id": "demo-wi-f73eaad1ae41",
+  "evidence_digest": "sha256:afabc1648f5fd491289a573fe0aa8525b8f443dde78c197da60bf397f5d5ba2c",
+  "pipeline_stages": {
+    "E06_iam_ceo_command": {
+      "principal_id": "demo-person",
+      "session_kind": "HUMAN",
+      "workitem_id": "wi-f73eaad1ae41",
+      "creation_anchor": "sha256:f73eaad1ae415d64210eb8a5b4ca9edee3acc37462e77f6a17a38c3d2517326a",
+      "idempotency_key": "req-connected-pg16-001",
+      "plan_revision": "sha256:6ad8b07933c43b06dffe7de9cb0e582d924449b3823c17f5425ce39086edbeb9",
+      "root_task_id": "plan",
+      "command_decision": "HOLD",
+      "request_review_decision": "HOLD",
+      "structural_match": true,
+      "commit_allowed": false,
+      "dispatch_allowed": false,
+      "status": "PASS"
+    },
+    "E02_physical_workitem": {
+      "workitem_id": "wi-f73eaad1ae41",
+      "pg_committed": true,
+      "fresh_readback_state": "CREATED",
+      "tenant_b_rls_visible": 0,
+      "status": "PASS"
+    },
+    "E03_plan_dag_scheduler": {
+      "workitem_id": "wi-f73eaad1ae41",
+      "plan_revision": "sha256:6ad8b07933c43b06dffe7de9cb0e582d924449b3823c17f5425ce39086edbeb9",
+      "approved_revision": "sha256:6ad8b07933c43b06dffe7de9cb0e582d924449b3823c17f5425ce39086edbeb9",
+      "root_task_id": "plan",
+      "ready_tasks": [
+        "plan"
+      ],
+      "scheduler_decision": "HOLD",
+      "status": "PASS"
+    },
+    "E04_agentrun_model_gateway": {
+      "workitem_id": "wi-f73eaad1ae41",
+      "run_id": "demo-wi-f73eaad1ae41",
+      "task_id": "plan",
+      "plan_revision": "sha256:6ad8b07933c43b06dffe7de9cb0e582d924449b3823c17f5425ce39086edbeb9",
+      "task_run_chain": [
+        {
+          "workitem_id": "wi-f73eaad1ae41",
+          "task_id": "plan",
+          "run_id": "demo-wi-f73eaad1ae41-plan",
+          "plan_revision": "sha256:6ad8b07933c43b06dffe7de9cb0e582d924449b3823c17f5425ce39086edbeb9"
+        },
+        {
+          "workitem_id": "wi-f73eaad1ae41",
+          "task_id": "research",
+          "run_id": "demo-wi-f73eaad1ae41-research",
+          "plan_revision": "sha256:6ad8b07933c43b06dffe7de9cb0e582d924449b3823c17f5425ce39086edbeb9"
+        },
+        {
+          "workitem_id": "wi-f73eaad1ae41",
+          "task_id": "draft",
+          "run_id": "demo-wi-f73eaad1ae41-draft",
+          "plan_revision": "sha256:6ad8b07933c43b06dffe7de9cb0e582d924449b3823c17f5425ce39086edbeb9"
+        },
+        {
+          "workitem_id": "wi-f73eaad1ae41",
+          "task_id": "merge",
+          "run_id": "demo-wi-f73eaad1ae41-merge",
+          "plan_revision": "sha256:6ad8b07933c43b06dffe7de9cb0e582d924449b3823c17f5425ce39086edbeb9"
+        },
+        {
+          "workitem_id": "wi-f73eaad1ae41",
+          "task_id": "qa",
+          "run_id": "demo-wi-f73eaad1ae41-qa",
+          "plan_revision": "sha256:6ad8b07933c43b06dffe7de9cb0e582d924449b3823c17f5425ce39086edbeb9"
+        }
+      ],
+      "route_decision": "HOLD",
+      "estimated_cost_minor": 7,
+      "gateway_class": "DisabledModelGateway",
+      "provider_call_allowed": false,
+      "spend_allowed": false,
+      "status": "PASS"
+    },
+    "E05_skill_memory": {
+      "workitem_id": "wi-f73eaad1ae41",
+      "run_id": "demo-wi-f73eaad1ae41",
+      "skill_status": "QUARANTINED",
+      "skill_diagnostic_overlap": [
+        "demo-tool"
+      ],
+      "skill_enabled": false,
+      "memory_pin_digest": "8bcbc9e88356907052a280c05a93142cef61954ae86fd08c35f068a2eefe4a9f",
+      "memory_retrieval_allowed": false,
+      "memory_release_allowed": false,
+      "status": "PASS"
+    }
+  },
+  "pg16_t1_admission_snapshot": {
+    "committed_version": 1,
+    "structural_match": true,
+    "budget_reconciled": true,
+    "event_count": 1,
+    "status": "PASS"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "classification": "ISOLATED_DEV_E2E_PROOF_NOT_PROTECTED_PROD_COMMIT",
+  "runtime": "Patched PostgreSQL 16.16, uid=999/gid=999, listen_addresses='', gosu chmod 0000",
+  "tests": {
+    "t03_immutability_trigger": "PASS (UPDATE on project_revisions rejected SQLSTATE 55000)",
+    "t02_negative_security_5_cases": {
+      "status": "PASS",
+      "cases": {
+        "forged": "DENIED (T02_INVALID_ED25519_SIGNATURE)",
+        "expired": "DENIED (T02_SESSION_EXPIRED)",
+        "agent_principal": "DENIED (T02_NON_HUMAN_PRINCIPAL_DENIED)",
+        "cross_tenant": "DENIED (T02_CROSS_TENANT_SCOPE_DENIED)",
+        "revoked": "DENIED (T02_SESSION_REVOKED)"
+      },
+      "db_rows_after": 0
+    },
+    "t04_atomic_rollback": "PASS (fault before audit rolled back all 5 tables to 0 rows)",
+    "t04_atomic_commit_and_readback": {
+      "status": "PASS",
+      "result": {
+        "outcome": "COMMITTED",
+        "workitem_id": "wi_001",
+        "creation_anchor": "sha256:74a6898dab69612cfca47e3ec16b3f982e4b28049328cc9e62d3ce8f972e36e5",
+        "iam_session_id": "sess_h01_001",
+        "org_membership_digest": "sha256:5c7c5baa1839aa7e207619634421a8143632205b5dc6d53d08c6798f455904ae",
+        "write_set_counts": {
+          "events": 1,
+          "outbox": 1,
+          "fences": 1,
+          "audit": 1
+        }
+      }
+    },
+    "t04_idempotent_replay": {
+      "status": "PASS",
+      "result": {
+        "outcome": "IDEMPOTENT_REPLAY",
+        "workitem_id": "wi_001",
+        "creation_anchor": "sha256:74a6898dab69612cfca47e3ec16b3f982e4b28049328cc9e62d3ce8f972e36e5",
+        "state": "CREATED",
+        "version": 1
+      }
+    },
+    "t04_concurrent_idempotency_race": {
+      "status": "PASS",
+      "outcomes": [
+        "UNIQUE_VIOLATION_REJECTED",
+        "COMMITTED"
+      ]
+    },
+    "t03_t04_rls_tenant_b_isolation": {
+      "status": "PASS",
+      "tenant_b_visible_rows": {
+        "project_heads": 0,
+        "project_revisions": 0,
+        "worktype_scope_bindings": 0,
+        "workitem_heads": 0,
+        "workitem_events": 0,
+        "workitem_outbox": 0,
+        "workitem_fences": 0,
+        "workitem_audit": 0
+      }
+    }
+  }
+}
