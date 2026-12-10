@@ -1,6 +1,8 @@
 """Isolated DEV PostgreSQL server-side reader for ProjectRevision, WorkTypeVersion,
 and WorkTypeScopeBinding (t03_a1_candidate).
 
+All pin fields (including content_digest, provenance_digest, publish_ref, binding_revision,
+binding_digest, entitlement_ref, activation_ref) are read directly from PostgreSQL columns.
 Classification: ISOLATED_DEV_CANDIDATE_READBACK_ONLY.
 Never grants authority, entitlement, G8 approval, or protected COMMIT permission.
 Every returned record remains fail-closed HOLD.
@@ -43,14 +45,16 @@ _PROJECT_CURRENT_REV_SQL = (
 )
 
 _WORKTYPE_VERSION_SQL = (
-    "SELECT worktype_id, worktype_version, plan_digest, publication_owner_id, status "
+    "SELECT worktype_id, worktype_version, plan_digest, content_digest, "
+    "       provenance_digest, publish_ref, publication_owner_id, status "
     "FROM t03_a1_candidate.worktype_versions "
     "WHERE worktype_id = %s "
     "  AND worktype_version = %s"
 )
 
 _SCOPE_BINDING_SQL = (
-    "SELECT binding_digest, active, bound_by "
+    "SELECT content_digest, binding_revision, binding_digest, publish_ref, "
+    "       entitlement_ref, activation_ref, active, bound_by "
     "FROM t03_a1_candidate.worktype_scope_bindings "
     "WHERE tenant_id = %s "
     "  AND company_id = %s "
@@ -69,12 +73,17 @@ class ScopeBindingReadbackError(ValueError):
 class ScopeBindingReadbackRecord:
     """Server-side isolated DEV readback of current Project revision, WorkTypeVersion, and ScopeBinding.
 
+    All fields are sourced directly from PostgreSQL columns.
     Not an authoritative MI-02/03 approval, entitlement, or COMMIT grant.
     """
 
     authorities: WorkItemAuthorityPins
     current_revision_no: int
     current_revision_ref: str
+    binding_revision: str
+    publish_ref: str
+    entitlement_ref: str
+    activation_ref: str | None
     publication_owner_id: str
     binding_active: bool
     bound_by: str
@@ -114,19 +123,10 @@ def check_d0_readonly_context(cursor) -> tuple:
 def read_scope_binding_on_cursor(
     cursor,
     draft: WorkItemRequestDraft,
-    *,
-    publish_ref: str,
-    entitlement_ref: str,
-    binding_revision: str,
-    activation_ref: str | None = None,
 ) -> ScopeBindingReadbackRecord:
-    """Read and validate current Project revision, published WorkTypeVersion, and active ScopeBinding."""
+    """Read and validate current Project revision, published WorkTypeVersion, and active ScopeBinding from DB."""
     if not inspect_workitem_request(draft).structural_match:
         raise ScopeBindingReadbackError("WORKITEM_DRAFT_HOLD")
-    if not all(type(v) is str and token(v) for v in (publish_ref, entitlement_ref, binding_revision)):
-        raise ScopeBindingReadbackError("SCOPE_BINDING_REFERENCE_HOLD")
-    if activation_ref is not None and (type(activation_ref) is not str or not token(activation_ref)):
-        raise ScopeBindingReadbackError("SCOPE_BINDING_ACTIVATION_REF_HOLD")
 
     s = draft.scope
     scope_tuple = (s.tenant_id, s.company_id, s.environment_id)
@@ -154,23 +154,40 @@ def read_scope_binding_on_cursor(
         raise ScopeBindingReadbackError("PROJECT_WORKOWNER_MISMATCH_HOLD")
     rev_digest_hex = _strip_sha256_prefix(rev_content_digest, "PROJECT_REVISION_DIGEST_HOLD")
 
-    # 2. Immutable WorkTypeVersion (must be PUBLISHED and match draft.plan_revision)
+    # 2. Immutable WorkTypeVersion (must be PUBLISHED and match draft plan/content/provenance)
     cursor.execute(_WORKTYPE_VERSION_SQL, (draft.worktype, draft.worktype_version))
     wt_row = cursor.fetchone()
     if wt_row is None or cursor.fetchone() is not None:
         raise ScopeBindingReadbackError("WORKTYPE_VERSION_MISSING_HOLD")
-    wt_id, wt_ver, plan_digest, pub_owner_id, wt_status = wt_row
+    (
+        wt_id,
+        wt_ver,
+        plan_digest,
+        wt_content_digest_col,
+        wt_provenance_digest_col,
+        wt_publish_ref,
+        pub_owner_id,
+        wt_status,
+    ) = wt_row
     if (
         wt_id != draft.worktype
         or wt_ver != draft.worktype_version
         or wt_status != "PUBLISHED"
         or plan_digest != draft.plan_revision
+        or type(wt_publish_ref) is not str
+        or not token(wt_publish_ref)
         or type(pub_owner_id) is not str
         or not token(pub_owner_id)
     ):
         raise ScopeBindingReadbackError("WORKTYPE_VERSION_NOT_PUBLISHED_HOLD")
+    wt_content_hex = _strip_sha256_prefix(wt_content_digest_col, "WORKTYPE_CONTENT_DIGEST_HOLD")
+    wt_provenance_hex = _strip_sha256_prefix(wt_provenance_digest_col, "WORKTYPE_PROVENANCE_DIGEST_HOLD")
+    if draft.worktype_content_digest is not None and wt_content_hex != draft.worktype_content_digest:
+        raise ScopeBindingReadbackError("WORKTYPE_CONTENT_DIGEST_MISMATCH_HOLD")
+    if draft.worktype_provenance_digest is not None and wt_provenance_hex != draft.worktype_provenance_digest:
+        raise ScopeBindingReadbackError("WORKTYPE_PROVENANCE_DIGEST_MISMATCH_HOLD")
 
-    # 3. Scoped WorkTypeScopeBinding (must exist and be active=TRUE)
+    # 3. Scoped WorkTypeScopeBinding (all binding fields sourced from DB; must be active=TRUE)
     cursor.execute(
         _SCOPE_BINDING_SQL,
         (s.tenant_id, s.company_id, s.environment_id, s.project_ref, draft.worktype, draft.worktype_version),
@@ -178,17 +195,29 @@ def read_scope_binding_on_cursor(
     bind_row = cursor.fetchone()
     if bind_row is None or cursor.fetchone() is not None:
         raise ScopeBindingReadbackError("SCOPE_BINDING_MISSING_HOLD")
-    binding_digest, active, bound_by = bind_row
+    (
+        bind_content_digest_col,
+        binding_revision,
+        binding_digest_col,
+        bind_publish_ref,
+        entitlement_ref,
+        activation_ref,
+        active,
+        bound_by,
+    ) = bind_row
     if active is not True:
         raise ScopeBindingReadbackError("SCOPE_BINDING_INACTIVE_HOLD")
-    if type(bound_by) is not str or not token(bound_by):
-        raise ScopeBindingReadbackError("SCOPE_BINDING_ACTOR_HOLD")
-    binding_digest_hex = _strip_sha256_prefix(binding_digest, "SCOPE_BINDING_DIGEST_HOLD")
-
-    wt_content_digest = draft.worktype_content_digest or _strip_sha256_prefix(plan_digest, "WORKTYPE_PLAN_DIGEST_HOLD")
-    wt_provenance_digest = draft.worktype_provenance_digest or _strip_sha256_prefix(
-        plan_digest, "WORKTYPE_PROVENANCE_DIGEST_HOLD"
-    )
+    if not all(
+        type(v) is str and token(v)
+        for v in (binding_revision, bind_publish_ref, entitlement_ref, bound_by)
+    ):
+        raise ScopeBindingReadbackError("SCOPE_BINDING_REFERENCE_HOLD")
+    if activation_ref is not None and (type(activation_ref) is not str or not token(activation_ref)):
+        raise ScopeBindingReadbackError("SCOPE_BINDING_ACTIVATION_REF_HOLD")
+    bind_content_hex = _strip_sha256_prefix(bind_content_digest_col, "SCOPE_BINDING_CONTENT_DIGEST_HOLD")
+    binding_digest_hex = _strip_sha256_prefix(binding_digest_col, "SCOPE_BINDING_DIGEST_HOLD")
+    if bind_content_hex != wt_content_hex or bind_publish_ref != wt_publish_ref:
+        raise ScopeBindingReadbackError("SCOPE_BINDING_VERSION_LINK_MISMATCH_HOLD")
 
     authorities = WorkItemAuthorityPins(
         project=ProjectRevisionPin(
@@ -201,18 +230,18 @@ def read_scope_binding_on_cursor(
         worktype=WorkTypeVersionPin(
             worktype_id=wt_id,
             version=wt_ver,
-            content_digest=wt_content_digest,
-            provenance_digest=wt_provenance_digest,
-            publish_ref=publish_ref,
+            content_digest=wt_content_hex,
+            provenance_digest=wt_provenance_hex,
+            publish_ref=wt_publish_ref,
         ),
         binding=WorkTypeScopeBindingPin(
             scope=scope_tuple,
             worktype_id=wt_id,
             version=wt_ver,
-            content_digest=wt_content_digest,
+            content_digest=bind_content_hex,
             revision=binding_revision,
             binding_digest=binding_digest_hex,
-            publish_ref=publish_ref,
+            publish_ref=bind_publish_ref,
             entitlement_ref=entitlement_ref,
             activation_ref=activation_ref,
         ),
@@ -221,6 +250,10 @@ def read_scope_binding_on_cursor(
         authorities=authorities,
         current_revision_no=current_rev_no,
         current_revision_ref=rev_ref,
+        binding_revision=binding_revision,
+        publish_ref=bind_publish_ref,
+        entitlement_ref=entitlement_ref,
+        activation_ref=activation_ref,
         publication_owner_id=pub_owner_id,
         binding_active=True,
         bound_by=bound_by,
@@ -230,13 +263,8 @@ def read_scope_binding_on_cursor(
 def read_scope_binding_snapshot(
     connect: Callable[[], object],
     draft: WorkItemRequestDraft,
-    *,
-    publish_ref: str,
-    entitlement_ref: str,
-    binding_revision: str,
-    activation_ref: str | None = None,
 ) -> ScopeBindingReadbackRecord:
-    """Open a fresh REPEATABLE READ READ ONLY connection, read ScopeBinding, rollback and close."""
+    """Open a fresh REPEATABLE READ READ ONLY connection, read ScopeBinding from DB, rollback and close."""
     db = None
     record: ScopeBindingReadbackRecord | None = None
     try:
@@ -249,14 +277,7 @@ def read_scope_binding_snapshot(
             cursor.execute("SET LOCAL statement_timeout='5s'")
             cursor.execute("SET LOCAL lock_timeout='2s'")
             before = check_d0_readonly_context(cursor)
-            record = read_scope_binding_on_cursor(
-                cursor,
-                draft,
-                publish_ref=publish_ref,
-                entitlement_ref=entitlement_ref,
-                binding_revision=binding_revision,
-                activation_ref=activation_ref,
-            )
+            record = read_scope_binding_on_cursor(cursor, draft)
             if check_d0_readonly_context(cursor) != before:
                 raise ScopeBindingReadbackError("D0_PG_SCOPE_BINDING_CONTEXT_CHANGED")
     finally:

@@ -66,10 +66,14 @@ CREATE TABLE t03_a1_candidate.worktype_versions (
     worktype_id          TEXT NOT NULL,
     worktype_version     TEXT NOT NULL,
     plan_digest          TEXT NOT NULL CHECK (plan_digest ~ '^sha256:[a-f0-9]{64}$'),
+    content_digest       TEXT NOT NULL CHECK (content_digest ~ '^sha256:[a-f0-9]{64}$'),
+    provenance_digest    TEXT NOT NULL CHECK (provenance_digest ~ '^sha256:[a-f0-9]{64}$'),
+    publish_ref          TEXT NOT NULL CHECK (length(trim(publish_ref)) > 0),
     publication_owner_id TEXT NOT NULL,
     status               TEXT NOT NULL CHECK (status IN ('PUBLISHED', 'DEPRECATED')),
     published_at         TIMESTAMPTZ NOT NULL DEFAULT now(),
-    PRIMARY KEY (worktype_id, worktype_version)
+    PRIMARY KEY (worktype_id, worktype_version),
+    UNIQUE (worktype_id, worktype_version, content_digest, publish_ref)
 );
 
 -- 4. WorkType Scope Bindings (Per-scope activation of an immutable WorkTypeVersion)
@@ -80,16 +84,22 @@ CREATE TABLE t03_a1_candidate.worktype_scope_bindings (
     project_id       TEXT NOT NULL,
     worktype_id      TEXT NOT NULL,
     worktype_version TEXT NOT NULL,
+    content_digest   TEXT NOT NULL CHECK (content_digest ~ '^sha256:[a-f0-9]{64}$'),
+    binding_revision TEXT NOT NULL CHECK (length(trim(binding_revision)) > 0),
     binding_digest   TEXT NOT NULL CHECK (binding_digest ~ '^sha256:[a-f0-9]{64}$'),
+    publish_ref      TEXT NOT NULL CHECK (length(trim(publish_ref)) > 0),
+    entitlement_ref  TEXT NOT NULL CHECK (length(trim(entitlement_ref)) > 0),
+    activation_ref   TEXT NULL CHECK (activation_ref IS NULL OR length(trim(activation_ref)) > 0),
     active           BOOLEAN NOT NULL DEFAULT TRUE,
     bound_by         TEXT NOT NULL,
     bound_at         TIMESTAMPTZ NOT NULL DEFAULT now(),
     PRIMARY KEY (tenant_id, company_id, environment_id, project_id, worktype_id, worktype_version),
+    UNIQUE (tenant_id, company_id, environment_id, project_id, worktype_id, worktype_version, binding_revision, publish_ref, entitlement_ref),
     FOREIGN KEY (tenant_id, company_id, environment_id, project_id)
         REFERENCES t03_a1_candidate.project_heads (tenant_id, company_id, environment_id, project_id)
         ON DELETE RESTRICT,
-    FOREIGN KEY (worktype_id, worktype_version)
-        REFERENCES t03_a1_candidate.worktype_versions (worktype_id, worktype_version)
+    FOREIGN KEY (worktype_id, worktype_version, content_digest, publish_ref)
+        REFERENCES t03_a1_candidate.worktype_versions (worktype_id, worktype_version, content_digest, publish_ref)
         ON DELETE RESTRICT
 );
 
@@ -104,6 +114,13 @@ CREATE TABLE t03_a1_candidate.workitem_heads (
     project_revision_ref   TEXT NOT NULL CHECK (project_revision_ref ~ '^[a-z0-9][a-z0-9._-]{0,63}$'),
     worktype_id            TEXT NOT NULL,
     worktype_version       TEXT NOT NULL,
+    binding_revision       TEXT NOT NULL CHECK (length(trim(binding_revision)) > 0),
+    publish_ref            TEXT NOT NULL CHECK (length(trim(publish_ref)) > 0),
+    entitlement_ref        TEXT NOT NULL CHECK (length(trim(entitlement_ref)) > 0),
+    issuer_ref             TEXT NOT NULL CHECK (length(trim(issuer_ref)) > 0),
+    authz_revision         TEXT NOT NULL CHECK (length(trim(authz_revision)) > 0),
+    policy_epoch           INTEGER NOT NULL CHECK (policy_epoch >= 0),
+    witness_epoch          INTEGER NOT NULL CHECK (witness_epoch >= 0),
     plan_ref               TEXT NOT NULL CHECK (length(trim(plan_ref)) > 0),
     plan_revision          TEXT NOT NULL CHECK (plan_revision ~ '^sha256:[a-f0-9]{64}$'),
     workowner_ref          TEXT NOT NULL CHECK (length(trim(workowner_ref)) > 0),
@@ -124,8 +141,8 @@ CREATE TABLE t03_a1_candidate.workitem_heads (
     FOREIGN KEY (tenant_id, company_id, environment_id, project_id, project_revision_no, project_revision_ref)
         REFERENCES t03_a1_candidate.project_revisions (tenant_id, company_id, environment_id, project_id, revision_no, revision_ref)
         ON DELETE RESTRICT,
-    FOREIGN KEY (tenant_id, company_id, environment_id, project_id, worktype_id, worktype_version)
-        REFERENCES t03_a1_candidate.worktype_scope_bindings (tenant_id, company_id, environment_id, project_id, worktype_id, worktype_version)
+    FOREIGN KEY (tenant_id, company_id, environment_id, project_id, worktype_id, worktype_version, binding_revision, publish_ref, entitlement_ref)
+        REFERENCES t03_a1_candidate.worktype_scope_bindings (tenant_id, company_id, environment_id, project_id, worktype_id, worktype_version, binding_revision, publish_ref, entitlement_ref)
         ON DELETE RESTRICT
 );
 

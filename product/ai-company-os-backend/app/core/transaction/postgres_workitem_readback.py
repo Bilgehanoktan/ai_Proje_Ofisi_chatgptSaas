@@ -1,13 +1,17 @@
 """Isolated DEV PostgreSQL server-side reader for WorkItem HEAD/EVENT/OUTBOX/FENCE/AUDIT
 and ScopeBinding, wired into workitem_pipeline.run_connected_workitem_pipeline(authority_readback_provider).
 
+All observed_pin fields (including binding_revision, publish_ref, entitlement_ref, issuer_ref,
+authz_revision, policy_epoch, witness_epoch) are read directly from PostgreSQL columns and
+compared against caller-supplied expected_pin via inspect_workitem_authority_readback().
+
 Classification: ISOLATED_DEV_CANDIDATE_READBACK_ONLY.
 Reads from a fresh REPEATABLE READ READ ONLY connection, rolls back and closes it.
 Never presents test data as real authority; always preserves fail-closed HOLD.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Callable
 
 from app.core.agent_runtime.lifecycle import token, uint
@@ -19,6 +23,7 @@ from app.core.orchestrator.postgres_scope_binding_reader import (
 )
 from app.core.transaction.readback_review import (
     ReadbackReview,
+    WorkItemAuthorityPins,
     WorkItemReadbackPin,
     WorkItemRoleReadback,
     inspect_workitem_authority_readback,
@@ -30,7 +35,9 @@ _BACKEND_PID_SQL = "SELECT pg_backend_pid()"
 
 _WORKITEM_HEAD_SQL = (
     "SELECT workitem_id, project_revision_no, project_revision_ref, "
-    "       worktype_id, worktype_version, plan_ref, plan_revision, workowner_ref, "
+    "       worktype_id, worktype_version, binding_revision, publish_ref, "
+    "       entitlement_ref, issuer_ref, authz_revision, policy_epoch, witness_epoch, "
+    "       plan_ref, plan_revision, workowner_ref, "
     "       request_kind, mutation_kind, creation_anchor, request_digest, "
     "       idempotency_key, requester_principal_id, iam_session_id, state, version "
     "FROM t03_a1_candidate.workitem_heads "
@@ -89,7 +96,7 @@ class WorkItemReadbackError(ValueError):
 
 @dataclass(frozen=True)
 class WorkItemReadbackContext:
-    """Caller-pinned reference metadata for isolated DEV readback comparison (not authority)."""
+    """Caller-pinned expected reference metadata for isolated DEV comparison (never substituted into observed DB pins)."""
 
     publish_ref: str
     entitlement_ref: str
@@ -192,18 +199,11 @@ def read_workitem_authority_snapshot(
             if isinstance(pid_row, (tuple, list)) and len(pid_row) == 1 and type(pid_row[0]) is int:
                 backend_pid = pid_row[0]
 
-            # 1. Server-side catalog & ScopeBinding readback (enforces current revision & active binding)
-            scope_binding = read_scope_binding_on_cursor(
-                cursor,
-                draft,
-                publish_ref=context.publish_ref,
-                entitlement_ref=context.entitlement_ref,
-                binding_revision=context.binding_revision,
-                activation_ref=context.activation_ref,
-            )
+            # 1. Server-side catalog & ScopeBinding readback (100% DB-column sourced)
+            scope_binding = read_scope_binding_on_cursor(cursor, draft)
 
             s = draft.scope
-            # 2. WorkItem HEAD readback
+            # 2. WorkItem HEAD readback (100% DB-column sourced)
             cursor.execute(
                 _WORKITEM_HEAD_SQL,
                 (s.tenant_id, s.company_id, s.environment_id, s.project_ref, draft.idempotency_key),
@@ -217,6 +217,13 @@ def read_workitem_authority_snapshot(
                 proj_rev_ref,
                 wt_id,
                 wt_ver,
+                head_binding_revision,
+                head_publish_ref,
+                head_entitlement_ref,
+                head_issuer_ref,
+                head_authz_revision,
+                head_policy_epoch,
+                head_witness_epoch,
                 plan_ref,
                 plan_rev,
                 workowner_ref,
@@ -238,6 +245,15 @@ def read_workitem_authority_snapshot(
                 or proj_rev_ref != scope_binding.current_revision_ref
                 or wt_id != draft.worktype
                 or wt_ver != draft.worktype_version
+                or head_binding_revision != scope_binding.binding_revision
+                or head_publish_ref != scope_binding.publish_ref
+                or head_entitlement_ref != scope_binding.entitlement_ref
+                or not all(
+                    type(v) is str and token(v)
+                    for v in (head_issuer_ref, head_authz_revision, iam_session_id)
+                )
+                or not uint(head_policy_epoch)
+                or not uint(head_witness_epoch)
                 or plan_ref != draft.plan_ref
                 or plan_rev != draft.plan_revision
                 or workowner_ref != draft.workowner_ref
@@ -245,7 +261,6 @@ def read_workitem_authority_snapshot(
                 or mut_kind != "T1_PROTECTED_MUTATION"
                 or idem_key != draft.idempotency_key
                 or requester_principal_id != s.principal_id
-                or iam_session_id != context.session_ref
                 or head_state not in ("CREATED", "HOLD")
                 or type(head_version) is not int
                 or head_version != 1
@@ -331,7 +346,7 @@ def read_workitem_authority_snapshot(
             if check_d0_readonly_context(cursor) != before:
                 raise WorkItemReadbackError("D0_PG_WORKITEM_CONTEXT_CHANGED")
 
-            # Build observed pin from server-side DB rows and expected pin from caller context
+            # Observed pin is built strictly from PostgreSQL columns
             wt_digest_hex = scope_binding.authorities.worktype.content_digest
             observed_pin = WorkItemReadbackPin(
                 draft=draft,
@@ -340,14 +355,27 @@ def read_workitem_authority_snapshot(
                 version=head_version,
                 request_digest=request_digest_hex,
                 worktype_digest=wt_digest_hex,
-                publish_ref=context.publish_ref,
-                entitlement_ref=context.entitlement_ref,
-                issuer_ref=context.issuer_ref,
+                publish_ref=head_publish_ref,
+                entitlement_ref=head_entitlement_ref,
+                issuer_ref=head_issuer_ref,
                 session_ref=iam_session_id,
-                authz_revision=context.authz_revision,
-                policy_epoch=context.policy_epoch,
-                witness_epoch=context.witness_epoch,
+                authz_revision=head_authz_revision,
+                policy_epoch=head_policy_epoch,
+                witness_epoch=head_witness_epoch,
                 authorities=scope_binding.authorities,
+            )
+
+            # Expected pin uses caller context pins; any drift vs DB-sourced observed_pin fails closed
+            expected_authorities = WorkItemAuthorityPins(
+                project=scope_binding.authorities.project,
+                worktype=replace(scope_binding.authorities.worktype, publish_ref=context.publish_ref),
+                binding=replace(
+                    scope_binding.authorities.binding,
+                    revision=context.binding_revision,
+                    publish_ref=context.publish_ref,
+                    entitlement_ref=context.entitlement_ref,
+                    activation_ref=context.activation_ref,
+                ),
             )
             expected_id = context.expected_workitem_id or workitem_id
             expected_pin = WorkItemReadbackPin(
@@ -364,7 +392,7 @@ def read_workitem_authority_snapshot(
                 authz_revision=context.authz_revision,
                 policy_epoch=context.policy_epoch,
                 witness_epoch=context.witness_epoch,
-                authorities=scope_binding.authorities,
+                authorities=expected_authorities,
             )
 
             if context.expected_event_id is not None and event_id != context.expected_event_id:

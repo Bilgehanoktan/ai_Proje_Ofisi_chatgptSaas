@@ -138,6 +138,9 @@ class PostgresWorkItemReadbackUnitTests(unittest.TestCase):
         self.plan = json.loads((fixtures / "core.preview.json").read_text(encoding="utf-8"))["plan"]
         self.revision = canonical_plan(self.plan)["revision"]
         self.pub_pkg = (fixtures / "research.worktype.publication_candidate.json").read_bytes()
+        pub_doc = json.loads(self.pub_pkg.decode("utf-8"))
+        self.wt_content_digest = "sha256:" + pub_doc["content_digest"]
+        self.wt_provenance_digest = "sha256:" + pub_doc["provenance_digest"]
         self.secret = secrets.token_urlsafe(32)
         rec = SessionRecord(
             "demo-session",
@@ -194,7 +197,15 @@ class PostgresWorkItemReadbackUnitTests(unittest.TestCase):
         snap = Snapshot(run, nodes, "cache", view, acl, source, span, raw)
         return snap, run, lease, clock
 
-    def _valid_tables(self, *, project_rev_no=2, project_rev_ref="project-v2", binding_active=True, dispatched=False):
+    def _valid_tables(
+        self,
+        *,
+        project_rev_no=2,
+        project_rev_ref="project-v2",
+        binding_revision="sb-rev-2",
+        binding_active=True,
+        dispatched=False,
+    ):
         return {
             "project_current_rev": (
                 project_rev_no,
@@ -204,14 +215,39 @@ class PostgresWorkItemReadbackUnitTests(unittest.TestCase):
                 project_rev_ref,
                 _sha256_prefixed(f"proj:{project_rev_ref}"),
             ),
-            "worktype_versions": ("RESEARCH", "mvp03-request-1-rc1", self.revision, "H01", "PUBLISHED"),
-            "worktype_scope_bindings": (_sha256_prefixed("bind:RESEARCH:mvp03-request-1-rc1"), binding_active, "demo-owner"),
+            "worktype_versions": (
+                "RESEARCH",
+                "mvp03-request-1-rc1",
+                self.revision,
+                self.wt_content_digest,
+                self.wt_provenance_digest,
+                "pub-h01-1",
+                "H01",
+                "PUBLISHED",
+            ),
+            "worktype_scope_bindings": (
+                self.wt_content_digest,
+                binding_revision,
+                _sha256_prefixed("bind:RESEARCH:mvp03-request-1-rc1"),
+                "pub-h01-1",
+                "ent-d0-1",
+                "act-d0-1",
+                binding_active,
+                "demo-owner",
+            ),
             "workitem_heads": (
                 self.workitem_id,
                 project_rev_no,
                 project_rev_ref,
                 "RESEARCH",
                 "mvp03-request-1-rc1",
+                binding_revision,
+                "pub-h01-1",
+                "ent-d0-1",
+                "issuer-d0-1",
+                "authz-d0-1",
+                2,
+                3,
                 self.plan["id"],
                 self.revision,
                 "demo-owner",
@@ -425,21 +461,43 @@ class PostgresWorkItemReadbackUnitTests(unittest.TestCase):
             cmd, self.pub_pkg, self.plan, scope_draft, project_revision="project-v2", workowner_ref="demo-owner"
         )
         conn = _FakeConnection(self._valid_tables())
-        rec = read_scope_binding_snapshot(
-            lambda: conn,
-            draft,
-            publish_ref="pub-h01-1",
-            entitlement_ref="ent-d0-1",
-            binding_revision="sb-rev-2",
-            activation_ref="act-d0-1",
-        )
+        rec = read_scope_binding_snapshot(lambda: conn, draft)
         self.assertTrue(conn.rolled_back and conn.closed)
         self.assertEqual(rec.decision, "HOLD")
         self.assertFalse(rec.authoritative)
         self.assertFalse(rec.commit_allowed)
         self.assertEqual(rec.current_revision_no, 2)
         self.assertEqual(rec.current_revision_ref, "project-v2")
+        self.assertEqual(rec.binding_revision, "sb-rev-2")
+        self.assertEqual(rec.publish_ref, "pub-h01-1")
+        self.assertEqual(rec.entitlement_ref, "ent-d0-1")
+        self.assertEqual(rec.activation_ref, "act-d0-1")
         self.assertTrue(rec.binding_active)
+
+    def test_db_binding_revision_mismatch_against_expected_fails_closed(self):
+        # DB has sb-rev-2; caller expects stale sb-rev-1 -> must fail closed (zero caller pin substitution)
+        from dataclasses import replace
+
+        stale_ctx = replace(self._context(), binding_revision="sb-rev-1")
+        provider = build_postgres_authority_readback_provider(
+            lambda: _FakeConnection(self._valid_tables(binding_revision="sb-rev-2")),
+            stale_ctx,
+        )
+        with tempfile.TemporaryDirectory(prefix="aios_pg_rb_") as td:
+            with self.assertRaisesRegex(WorkItemReadbackError, "WORKITEM_READBACK_PIN_MISMATCH_HOLD"):
+                run_connected_workitem_pipeline(
+                    session_resolver=self.resolver,
+                    human_secret=self.secret,
+                    raw_command_body=self.body,
+                    idempotency_key=self.idem_key,
+                    project_ref="demo-research-project",
+                    retained_plan=self.plan,
+                    publication_package_bytes=self.pub_pkg,
+                    memory_db_path=Path(td) / "memory.d0.sqlite",
+                    memory_snapshot_builder=self._mem_builder,
+                    authority_readback_provider=provider,
+                    project_revision="project-v2",
+                )
 
 
 if __name__ == "__main__":

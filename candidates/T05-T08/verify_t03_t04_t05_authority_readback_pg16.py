@@ -15,6 +15,7 @@ Classification: ISOLATED_DEV_CANDIDATE_READBACK_ONLY (NOT PROD, NOT REAL MIGRATI
 """
 from __future__ import annotations
 
+from dataclasses import replace
 import hashlib
 import json
 from pathlib import Path
@@ -23,7 +24,7 @@ import subprocess
 import sys
 import tempfile
 
-REPO = Path("/mnt/c/AIOS/ag-work-20261209")
+REPO = Path(__file__).resolve().parents[2]
 BACKEND = REPO / "product/ai-company-os-backend"
 FIXTURES = BACKEND / "fixtures"
 SCHEMA_SQL = REPO / "candidates/T03-A1/01_t03_a1_schema.sql"
@@ -46,6 +47,7 @@ from app.core.orchestrator.workitem_pipeline import (
 from app.core.transaction.postgres_workitem_readback import (
     WorkItemAuthorityReadbackSnapshot,
     WorkItemReadbackContext,
+    WorkItemReadbackError,
     build_postgres_authority_readback_provider,
 )
 from app.engines.knowledge_engine.provenance import ClaimSpan, SourceVersion
@@ -96,8 +98,20 @@ def main() -> int:
     plan = json.loads((FIXTURES / "core.preview.json").read_text(encoding="utf-8"))["plan"]
     plan_rev = canonical_plan(plan)["revision"]
     pub_pkg = (FIXTURES / "research.worktype.publication_candidate.json").read_bytes()
-    worktype_version = json.loads(pub_pkg.decode("utf-8"))["content"]["version"]
+    pub_doc = json.loads(pub_pkg.decode("utf-8"))
+    worktype_version = pub_doc["content"]["version"]
+    wt_content_digest = "sha256:" + pub_doc["content_digest"]
+    wt_provenance_digest = "sha256:" + pub_doc["provenance_digest"]
     assert worktype_version == "mvp03-request-1-rc1"
+
+    publish_ref = "pub-h01-dev-1"
+    entitlement_ref = "ent-d0-dev-1"
+    binding_revision = "sb-rev-2"
+    activation_ref = "act-d0-dev-1"
+    issuer_ref = "issuer-d0-dev-1"
+    authz_revision = "authz-d0-dev-1"
+    policy_epoch = 2
+    witness_epoch = 3
 
     idem_key = "req-t03-t04-t05-dev-001"
     project_ref = "demo-research-project"
@@ -150,8 +164,8 @@ def main() -> int:
         # Publish immutable RESEARCH WorkTypeVersion (isolated DEV test data, NOT ratified H01)
         rt.psql(
             f"INSERT INTO t03_a1_candidate.worktype_versions "
-            f"(worktype_id, worktype_version, plan_digest, publication_owner_id, status) "
-            f"VALUES ('RESEARCH', '{worktype_version}', '{plan_rev}', 'H01', 'PUBLISHED');",
+            f"(worktype_id, worktype_version, plan_digest, content_digest, provenance_digest, publish_ref, publication_owner_id, status) "
+            f"VALUES ('RESEARCH', '{worktype_version}', '{plan_rev}', '{wt_content_digest}', '{wt_provenance_digest}', '{publish_ref}', 'H01', 'PUBLISHED');",
             dbname=dbname,
         )
 
@@ -204,24 +218,31 @@ def main() -> int:
             )
             cw.execute(
                 "INSERT INTO t03_a1_candidate.worktype_scope_bindings "
-                "(tenant_id, company_id, environment_id, project_id, worktype_id, worktype_version, binding_digest, active, bound_by) "
-                "VALUES (%s, %s, %s, %s, 'RESEARCH', %s, %s, TRUE, %s)",
+                "(tenant_id, company_id, environment_id, project_id, worktype_id, worktype_version, "
+                " content_digest, binding_revision, binding_digest, publish_ref, entitlement_ref, activation_ref, active, bound_by) "
+                "VALUES (%s, %s, %s, %s, 'RESEARCH', %s, %s, %s, %s, %s, %s, %s, TRUE, %s)",
                 (
                     D0_SCOPE[0],
                     D0_SCOPE[1],
                     D0_SCOPE[2],
                     project_ref,
                     worktype_version,
+                    wt_content_digest,
+                    binding_revision,
                     _sha256_prefixed(f"bind:RESEARCH:{worktype_version}"),
+                    publish_ref,
+                    entitlement_ref,
+                    activation_ref,
                     workowner_ref,
                 ),
             )
             cw.execute(
                 "INSERT INTO t03_a1_candidate.workitem_heads "
                 "(tenant_id, company_id, environment_id, project_id, workitem_id, project_revision_no, project_revision_ref, "
-                " worktype_id, worktype_version, plan_ref, plan_revision, workowner_ref, request_kind, mutation_kind, "
+                " worktype_id, worktype_version, binding_revision, publish_ref, entitlement_ref, issuer_ref, authz_revision, "
+                " policy_epoch, witness_epoch, plan_ref, plan_revision, workowner_ref, request_kind, mutation_kind, "
                 " creation_anchor, request_digest, idempotency_key, requester_principal_id, iam_session_id, org_membership_digest, state, version) "
-                "VALUES (%s,%s,%s,%s,%s,2,'project-v2','RESEARCH',%s,%s,%s,%s,'HUMAN_WORKITEM_REQUEST','T1_PROTECTED_MUTATION',%s,%s,%s,%s,%s,%s,'HOLD',1)",
+                "VALUES (%s,%s,%s,%s,%s,2,'project-v2','RESEARCH',%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,'HUMAN_WORKITEM_REQUEST','T1_PROTECTED_MUTATION',%s,%s,%s,%s,%s,%s,'HOLD',1)",
                 (
                     D0_SCOPE[0],
                     D0_SCOPE[1],
@@ -229,6 +250,13 @@ def main() -> int:
                     project_ref,
                     workitem_id,
                     worktype_version,
+                    binding_revision,
+                    publish_ref,
+                    entitlement_ref,
+                    issuer_ref,
+                    authz_revision,
+                    policy_epoch,
+                    witness_epoch,
                     plan["id"],
                     plan_rev,
                     workowner_ref,
@@ -387,6 +415,31 @@ def main() -> int:
             stale_error = str(exc)
         assert stale_error == "PROJECT_REVISION_NOT_CURRENT_HOLD", f"Unexpected stale_error={stale_error}"
 
+        # 2b. Negative check: DB binding_revision (sb-rev-2) vs stale expected binding_revision (sb-rev-1) must FAIL CLOSED
+        binding_rev_error = None
+        try:
+            with tempfile.TemporaryDirectory(prefix="aios_t03_sbrev_") as td:
+                run_connected_workitem_pipeline(
+                    session_resolver=resolver,
+                    human_secret=human_secret,
+                    raw_command_body=cmd_body,
+                    idempotency_key=idem_key,
+                    project_ref=project_ref,
+                    retained_plan=plan,
+                    publication_package_bytes=pub_pkg,
+                    memory_db_path=Path(td) / "memory.d0.sqlite",
+                    memory_snapshot_builder=_mem_builder,
+                    authority_readback_provider=build_postgres_authority_readback_provider(
+                        connect_a, replace(rb_ctx, binding_revision="sb-rev-1")
+                    ),
+                    project_revision="project-v2",
+                )
+        except WorkItemReadbackError as exc:
+            binding_rev_error = str(exc)
+        assert (
+            binding_rev_error == "WORKITEM_AUTHORITY_READBACK_HOLD:WORKITEM_READBACK_PIN_MISMATCH_HOLD"
+        ), f"Unexpected binding_rev_error={binding_rev_error}"
+
         # 3. Negative check: cross-tenant RLS isolation (t03_run_b sees 0 rows -> FAIL CLOSED)
         rls_error = None
         try:
@@ -486,7 +539,12 @@ def main() -> int:
                 "scope_binding_enforced": {
                     "worktype_id": "RESEARCH",
                     "worktype_version": worktype_version,
-                    "binding_revision": rb_ctx.binding_revision,
+                    "binding_revision_source": "t03_a1_candidate.worktype_scope_bindings.binding_revision",
+                    "binding_revision": snap.scope_binding.binding_revision,
+                    "publish_ref": snap.scope_binding.publish_ref,
+                    "entitlement_ref": snap.scope_binding.entitlement_ref,
+                    "activation_ref": snap.scope_binding.activation_ref,
+                    "stale_binding_revision_rejected_with": binding_rev_error,
                     "inactive_binding_rejected_with": inactive_error,
                     "status": "PASS",
                 },
