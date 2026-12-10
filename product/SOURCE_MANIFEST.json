@@ -346,6 +346,10 @@
       "bytes": 10609,
       "sha256": "de5a7ecc9af5ad349fb5fc9a88904afa34dfbdb96ed7023f4651b6d41985bfb5"
     },
+    "ai-company-os-backend/app/core/orchestrator/workitem_pipeline.py": {
+      "bytes": 17777,
+      "sha256": "775e27ffbdeb6b4ff0cc3947fb154efc2252a5210e2ecdad31e2a4dc02f83f8e"
+    },
     "ai-company-os-backend/app/core/outbox_review.py": {
       "bytes": 421,
       "sha256": "29e740da522087b1beeee27c1f974e12e7f29efb5e87b8cf4589ecea91e46ef4"
@@ -1245,6 +1249,10 @@
     "ai-company-os-backend/tests/test_witnessed_t1_0209.py": {
       "bytes": 8253,
       "sha256": "cf157958b9686f897cca79b8b238842a7cd56d040b5eb2ea4f0affc4f4368f64"
+    },
+    "ai-company-os-backend/tests/test_workitem_pipeline_e2e.py": {
+      "bytes": 16825,
+      "sha256": "14a148ca7861e729707e0099cc15639f9096d57154edb48ec1a0fd5bdd91b330"
     },
     "ai-company-os-backend/tests/test_workitem_readback_mvp03.py": {
       "bytes": 26006,
@@ -2956,5 +2964,30 @@
     "rollback": "reverse scoped patch; authority remains HOLD",
     "owner": "MI-03 IAM, MI-02/03 ORG, MI-04 consumer; independent Security/IV",
     "limitations": "PR61 SQL/readers untouched; PR61 D0 caller must explicitly select review; no real session/revocation/ORG grant evidence; no canonical transfer or acceptance"
+  },
+  "h01_t02_pipeline_join_20261211": {
+    "classification": "ISOLATED_REVIEW_SOURCE_JOIN_NOT_ACCEPTANCE",
+    "base": "26de0947757e063526753caf2a9d096090fb1af3",
+    "t02": "ad9cd2dfdc2c1e81b556c03b807dd3b36a48b796",
+    "antigravity": "d4eb3068ea2a3b6b6029b6f4f92a6ab36ffb8c8d",
+    "previous_manifest_blob": "cbd48d1fba73f9aa5c9d04068bc98638442e1a11",
+    "source_pins": [
+      {
+        "path": "product/ai-company-os-backend/app/core/orchestrator/workitem_pipeline.py",
+        "blob": "c9cfb4fc0e98ed651d753776d5bd8585d8382ac5",
+        "bytes": 17777,
+        "sha256": "775e27ffbdeb6b4ff0cc3947fb154efc2252a5210e2ecdad31e2a4dc02f83f8e"
+      },
+      {
+        "path": "product/ai-company-os-backend/tests/test_workitem_pipeline_e2e.py",
+        "blob": "1770089452e6d648d6036b9a3de2d290a5864564",
+        "bytes": 16825,
+        "sha256": "14a148ca7861e729707e0099cc15639f9096d57154edb48ec1a0fd5bdd91b330"
+      }
+    ],
+    "binder_blob": "0a05e52fa4e2da2b00a6bcf08122f4d97f31d446",
+    "tests": "NOT_RUN at source join; existing 55/55 T02 and reported Antigravity 8/8 retained separately",
+    "scope": "Pipeline and original E2E boundary test only; no SQL/readers, CI, real authority or protected COMMIT. No HTTP exposure. Optional PG hook outside this verification.",
+    "rollback": "scoped revert on review branch only"
   }
 }
