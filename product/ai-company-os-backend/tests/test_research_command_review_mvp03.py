@@ -1,7 +1,7 @@
 """H01-MVP03-01 D0 binder checks; no route, identity proof, write, or durable dedup."""
 from copy import deepcopy
 from dataclasses import replace
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 import json
 from pathlib import Path
 import unittest
@@ -27,10 +27,55 @@ class ResearchCommandReviewTests(unittest.TestCase):
 
     def bind(self, raw=None, key="request-1", **kwargs):
         params = dict(max_body_bytes=4096, project_ref="demo-research-project",
-                      approved_revision=self.revision, retained_plan=self.plan)
+                      approved_revision=self.revision, retained_plan=self.plan, d0_review_only=True)
         params.update(kwargs)
         return bind_research_command(json.dumps(self.body).encode() if raw is None else raw,
                                      key, **params)
+
+    def test_command_default_denies_before_plan_compilation(self):
+        with patch('app.core.orchestrator.research_command_review.canonical_plan') as compiler:
+            with self.assertRaisesRegex(ResearchCommandError, '^COMMAND_HUMAN_ORG_AUTHORITY_HOLD$'):
+                bind_research_command(json.dumps(self.body).encode(), 'request-1',
+                                      max_body_bytes=4096, project_ref=self.body['project_ref'],
+                                      approved_revision=self.revision, retained_plan=self.plan)
+            compiler.assert_not_called()
+
+    def test_command_unverified_cross_project_denies_even_with_matching_pins(self):
+        with patch('app.core.orchestrator.research_command_review.canonical_plan') as compiler:
+            for project in ('demo-other-project', 'project-real'):
+                self.body['project_ref'] = project
+                with self.subTest(project=project), self.assertRaisesRegex(
+                        ResearchCommandError, '^COMMAND_HUMAN_ORG_AUTHORITY_HOLD$'):
+                    self.bind(project_ref=project, d0_review_only=False)
+            compiler.assert_not_called()
+
+    def test_command_missing_revoked_or_claimed_authority_cannot_open_entry(self):
+        # Negative untrusted inputs, not real session/ORG decisions or grants.
+        cases = ({}, {'session_ref': 'demo-revoked', 'revoked': True},
+                 {'session_ref': 'demo-claimed', 'project_permission': None},
+                 {'session_ref': 'demo-claimed', 'project_permission': 'ALLOW',
+                  'grant_ref': 'demo-forged', 'principal_kind': 'HUMAN'})
+        with patch('app.core.orchestrator.research_command_review.canonical_plan') as compiler:
+            for claims in cases:
+                body = json.dumps(dict(self.body, **claims)).encode()
+                with self.subTest(claims=claims), self.assertRaisesRegex(
+                        ResearchCommandError, '^COMMAND_HUMAN_ORG_AUTHORITY_HOLD$'):
+                    self.bind(raw=body, d0_review_only=False)
+                if claims:
+                    with self.assertRaisesRegex(ResearchCommandError, '^COMMAND_FIELDS_INVALID$'):
+                        self.bind(raw=body)
+            compiler.assert_not_called()
+
+    def test_review_switch_is_not_a_request_field_or_truthy_authority(self):
+        for mode in (None, False, 1, 'true', {'decision': 'ALLOW'}, object()):
+            with self.subTest(mode=mode), self.assertRaisesRegex(
+                    ResearchCommandError, '^COMMAND_HUMAN_ORG_AUTHORITY_HOLD$'):
+                self.bind(d0_review_only=mode)
+        self.body['d0_review_only'] = True
+        with self.assertRaisesRegex(ResearchCommandError, '^COMMAND_HUMAN_ORG_AUTHORITY_HOLD$'):
+            self.bind(d0_review_only=False)
+        with self.assertRaisesRegex(ResearchCommandError, '^COMMAND_FIELDS_INVALID$'):
+            self.bind()
 
     def test_fixed_reference_is_hold_not_receipt(self):
         result = self.bind()

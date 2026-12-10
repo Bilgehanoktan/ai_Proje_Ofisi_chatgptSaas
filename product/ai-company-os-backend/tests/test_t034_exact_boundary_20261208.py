@@ -30,7 +30,7 @@ class ExactBoundary(unittest.TestCase):
         self.scope = WorkItemScopeDraft(*D0_SCOPE, self.project, 'demo-human')
         self.raw = json.dumps(dict(worktype='RESEARCH',project_ref=self.project,plan_ref=self.plan['id'],expected_plan_revision=self.rev)).encode()
     def bind(self, **kwargs):
-        args=dict(max_body_bytes=4096, project_ref=self.project,approved_revision=self.rev,retained_plan=self.plan,idempotency_key='request-1')
+        args=dict(max_body_bytes=4096, project_ref=self.project,approved_revision=self.rev,retained_plan=self.plan,idempotency_key='request-1',d0_review_only=True)
         args.update(kwargs)
         return bind_research_command(self.raw, **args)
     def draft(self):

@@ -85,7 +85,7 @@ class ResearchCompanySnapshotTests(unittest.TestCase):
                         expected_plan_revision=RESEARCH_REVISION)
             binding = bind_research_command(json.dumps(body).encode(), 'demo-key', max_body_bytes=4096,
                                             project_ref=project, approved_revision=RESEARCH_REVISION,
-                                            retained_plan=self.plan)
+                                            retained_plan=self.plan, d0_review_only=True)
             scope = WorkItemScopeDraft(*SCOPE, project, 'demo-human')
             return binding.to_workitem_draft(scope, project_revision='project-v1',
                                              worktype_version='research-v1', workowner_ref='demo-owner')
