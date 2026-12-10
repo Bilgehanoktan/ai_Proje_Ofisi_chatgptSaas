@@ -13,6 +13,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 import hashlib
+import inspect
 import json
 from pathlib import Path
 from typing import Any, Callable
@@ -121,13 +122,18 @@ def run_connected_workitem_pipeline(
         raise PermissionError("WORKITEM_PIPELINE_HUMAN_SESSION_DENIED")
 
     approved_revision = canonical_plan(retained_plan)["revision"]
+    bind_kwargs: dict[str, Any] = {
+        "max_body_bytes": max_body_bytes,
+        "project_ref": project_ref,
+        "approved_revision": approved_revision,
+        "retained_plan": retained_plan,
+    }
+    if "d0_review_only" in inspect.signature(bind_research_command).parameters:
+        bind_kwargs["d0_review_only"] = True
     cmd_binding = bind_research_command(
         raw_command_body,
         idempotency_key,
-        max_body_bytes=max_body_bytes,
-        project_ref=project_ref,
-        approved_revision=approved_revision,
-        retained_plan=retained_plan,
+        **bind_kwargs,
     )
     if cmd_binding.decision != "HOLD" or cmd_binding.committed or cmd_binding.dispatch_allowed:
         raise ValueError("WORKITEM_COMMAND_INVARIANT_VIOLATION")
