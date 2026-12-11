@@ -2,7 +2,7 @@
 This is an observation of dependency readiness, not admission or lease issuance.
 """
 from dataclasses import dataclass, field
-from app.core.agent_runtime.lifecycle import RunObservation, RunState, valid_scope, uint
+from app.core.agent_runtime.lifecycle import RunObservation, RunState, valid_scope, uint, EDGES
 from app.core.orchestrator.engine import canonical_plan
 from app.core.orchestrator.readiness import ready_tasks
 
@@ -46,6 +46,18 @@ def inspect_schedule(plan, observations):
     return SchedulerReview('D0_READY_ONLY_ADMISSION_AND_LEASE_REQUIRED', ready)
 
 
+def _minimum_state_distance(start, target):
+    """Lower bound from the existing lifecycle graph; not history proof."""
+    frontier, seen, distance = {start}, {start}, 0
+    while frontier:
+        if target in frontier:
+            return distance
+        frontier = {end for state in frontier for end in EDGES.get(state, ())} - seen
+        seen.update(frontier)
+        distance += 1
+    return None
+
+
 def inspect_pinned_schedule(plan, observations, initial_observations):
     """D0 readiness with exact initial identity/attempt roster; no success proof yet.
 
@@ -74,6 +86,11 @@ def inspect_pinned_schedule(plan, observations, initial_observations):
         if (current.state is RunState.CREATED
                 or (current.state is RunState.QUEUED and current.version != pin.version)):
             raise ValueError('D0_SCHEDULE_QUEUE_REENTRY_HOLD')
+        # Each lifecycle edge consumes at least one version. Renewals can
+        # consume additional versions, but cannot shorten a transition path.
+        minimum = _minimum_state_distance(pin.state, current.state)
+        if minimum is None or current.version - pin.version < minimum:
+            raise ValueError('D0_SCHEDULE_STATE_VERSION_HOLD')
     if not set(review.ready).issubset(baseline.ready):
         raise ValueError('D0_SCHEDULE_PREDECESSOR_PROOF_HOLD')
     return SchedulerReview('D0_PINNED_READY_ONLY_HISTORY_AND_ADMISSION_REQUIRED', review.ready)

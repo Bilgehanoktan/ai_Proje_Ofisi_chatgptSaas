@@ -455,6 +455,7 @@ class PostgresWorkItemReadbackUnitTests(unittest.TestCase):
             project_ref="demo-research-project",
             approved_revision=self.revision,
             retained_plan=self.plan,
+            d0_review_only=True,
         )
         scope_draft = WorkItemScopeDraft(D0_SCOPE[0], D0_SCOPE[1], D0_SCOPE[2], "demo-research-project", "demo-person")
         _, draft = bind_research_publication_draft(

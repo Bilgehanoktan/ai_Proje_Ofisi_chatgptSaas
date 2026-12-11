@@ -202,3 +202,8 @@ Reuse 9672b373 physical transition proof and 58478330 targeted historic test sco
 
 ## T02/T03/T04 D0 session/readback binding — 2026-12-11
 Four negative cross-stage defects fixed; new 5/5 and affected binder 4/4 Linux D0 tests PASS. Source base 9951b74a retains already-transferred read-only PG readers and candidate SQL. Manifest 602→604. Exact root regression source transferred (not rerun exact this round). Real IAM issuer/durable revocation/current ORG project permissions and protected COMMIT/IV HOLD. [Catalog and maintenance](../catalog/revisions/H01_T02_T03_T04_SESSION_READBACK_20261211.json). No migration, live grant or external effects. Next: actual authoritative issuer/revision/ORG sources and atomic fence; run canonical combined reader suite in approved environment.
+
+## 2026-12-11 — Remaining gates after A10/B2 & CL01-04/06 technical closure
+1. Connect real server HUMAN IAM issuer/session/revocation and current ORG membership/role/permission source (T02/T04 runtime authority).
+2. Complete CL05 native Sharp 0.35.6 / libvips 8.18.8 lock and promote remaining 1 source diff (`C1`: `product/ai-company-os-frontend/package-lock.json`) for full W8 C07/C08.
+3. Independent Security/IV/License evaluation for CL06 OCI/client lock and C05.

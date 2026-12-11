@@ -12,7 +12,7 @@ import unittest
 from app.core.iam_session import D0_SCOPE, D0SessionResolver, SessionRecord, credential_digest
 from app.core.orchestrator.engine import canonical_plan
 from app.core.orchestrator.research_command_review import ResearchCommandError
-from app.core.orchestrator.workitem_pipeline import run_connected_workitem_pipeline
+from app.core.orchestrator.workitem_pipeline import _sha256_hex, run_connected_workitem_pipeline
 from app.core.transaction.readback_review import (
     BASE_ROLES,
     ProjectRevisionPin,
@@ -219,6 +219,8 @@ class ConnectedWorkItemPipelineTests(unittest.TestCase):
     def _build_matching_authority_readback(self, draft):
         s = draft.scope
         scope_tuple = (s.tenant_id, s.company_id, s.environment_id)
+        anchor = _sha256_hex(f"{scope_tuple[0]}:{scope_tuple[1]}:{scope_tuple[2]}:{s.project_ref}:" f"{draft.plan_revision}:{draft.idempotency_key}:{s.principal_id}")
+        wid = f"wi-{anchor[7:19]}"
         wt_digest = draft.worktype_content_digest or ("a" * 64)
         prov_digest = draft.worktype_provenance_digest or ("b" * 64)
         authorities = WorkItemAuthorityPins(
@@ -250,7 +252,7 @@ class ConnectedWorkItemPipelineTests(unittest.TestCase):
         )
         pin = WorkItemReadbackPin(
             draft=draft,
-            request_id="req-rb-1",
+            request_id=wid,
             transaction_ref="tx-rb-1",
             version=1,
             request_digest="e" * 64,
@@ -258,7 +260,7 @@ class ConnectedWorkItemPipelineTests(unittest.TestCase):
             publish_ref="pub-ref-1",
             entitlement_ref="ent-ref-1",
             issuer_ref="issuer-ref-1",
-            session_ref="sess-ref-1",
+            session_ref="demo-session",
             authz_revision="authz-rev-1",
             policy_epoch=2,
             witness_epoch=3,
@@ -267,7 +269,7 @@ class ConnectedWorkItemPipelineTests(unittest.TestCase):
         rows = tuple(
             WorkItemRoleReadback(
                 role=role,
-                record_id="req-rb-1" if role == "HEAD" else f"rec-{role.lower()}-1",
+                record_id=wid if role == "HEAD" else f"rec-{role.lower()}-1",
                 pin=pin,
                 event_ref="evt-rb-1" if role in ("EVENT", "OUTBOX") else None,
                 dispatchable=False,

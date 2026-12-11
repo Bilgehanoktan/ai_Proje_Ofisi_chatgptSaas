@@ -58,3 +58,23 @@ class ResearchRosterTests(unittest.TestCase):
     def test_plan_content_drift(self):
         plan=json.loads(json.dumps(self.plan)); plan['tasks'][0]['label']+=' changed'; self.reject(plan=plan)
     def test_no_terminal_failure_profile(self): self.reject(current=self.update('plan',state=RunState.FAILED,version=4))
+
+    def test_nonplain_revision_and_project_rejected(self):
+        class AliasText(str):
+            def __eq__(self, other): return True
+            def __ne__(self, other): return False
+        self.reject(revision=AliasText('sha256:'+'f'*64))
+        self.reject(project=AliasText('demo-project'))
+
+    def test_aliased_runtime_identity_rejected(self):
+        class AliasText(str):
+            def __eq__(self, other): return True
+            def __ne__(self, other): return False
+        r=self.initial[2]
+        self.reject(current=self.update('plan',scope=replace(r.scope,agent_instance_id=AliasText('demo-other'))))
+
+    def test_nonplain_run_record_rejected(self):
+        class RunAlias(RunObservation):
+            pass
+        r=self.initial[2]
+        self.reject(current=tuple(RunAlias(x.scope,x.state,x.version,x.attempt) if x is r else x for x in self.initial))

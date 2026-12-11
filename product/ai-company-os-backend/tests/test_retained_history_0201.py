@@ -57,6 +57,31 @@ class ReferenceTests(unittest.TestCase):
             db.execute('UPDATE reference_objects SET body=? WHERE digest=?', (b'changed', key))
         with self.assertRaises(ValueError): self.store.read(key)
 
+    def test_duplicate_digest_never_matches_or_acknowledges_put(self):
+        key = self.store.put(self.body)
+        # Simulate a malformed restored archive, not a normal writer operation.
+        # A valid first row must not hide a second corrupt or duplicate row.
+        for other in (self.body, b'changed', b'', sqlite3.Binary(b'x' * (8*1024*1024+1))):
+            with self.subTest(other_size=len(other)):
+                with closing(sqlite3.connect(self.path)) as db, db:
+                    db.execute('DROP TABLE reference_objects')
+                    db.execute('CREATE TABLE reference_objects (digest TEXT, body BLOB)')
+                    db.executemany('INSERT INTO reference_objects VALUES (?,?)', ((key,self.body),(key,other)))
+                for operation in ('read', 'put'):
+                    with self.subTest(operation=operation), self.assertRaises(ValueError):
+                        if operation == 'read': ReferenceReader(self.path).read(key)
+                        else: self.store.put(self.body)
+                with closing(sqlite3.connect(self.path)) as db:
+                    self.assertEqual(db.execute('SELECT count(*) FROM reference_objects').fetchone(), (2,))
+
+    def test_single_malformed_row_denied_without_replacement(self):
+        key = self.store.put(self.body)
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute('DROP TRIGGER reference_no_update')
+            db.execute('UPDATE reference_objects SET body=? WHERE digest=?', ('not bytes',key))
+        with self.assertRaises(ValueError): ReferenceReader(self.path).read(key)
+        with self.assertRaises(ValueError): self.store.put(self.body)
+
     def test_type_separation(self):
         for a, b in ((True,1), ([],()), ({'a':1}, [('a',1)])):
             self.assertNotEqual(reference_bytes('plan-history-v1', a), reference_bytes('plan-history-v1', b))
