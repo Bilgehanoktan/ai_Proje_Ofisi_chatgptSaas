@@ -33325,5 +33325,116 @@
       "iv": "0/7"
     },
     "rollback": "Normal scoped revert on integration/product-dev, integration/h01-r6-research-unified-20261127, and planning/master-integration-governance."
+  },
+  "h01_t02_windows_recovery_20261212": {
+    "date": "2026-12-12",
+    "scope": [
+      "E01-02",
+      "E01-03"
+    ],
+    "classification": "PARTIAL_D0_DEV_EVIDENCE_NO_REAL_AUTHORITY_OR_ACCEPTANCE",
+    "canonical": "b58f425e9ae083286566d86a4ef1e43bb75da91d",
+    "research": "c8a0a96b9a738d5902c956697e8cddb23ce255fd",
+    "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
+    "patch": {
+      "commit": "5fc9fcb91bc86c5b22b16e2c7fe47f133f368748",
+      "path": "evidence/t02-20261212/T02_RECOVERY.patch",
+      "blob": "9083298ef0855d52b216bb8ae1fe4772eec6c624",
+      "bytes": 4618,
+      "sha256": "a7e595a73798b4326159b2359825f65ca4d1aa1b418cbea436dd6e738f724084",
+      "symbols": [
+        "_exact_d0_scope",
+        "D0SessionResolver.__init__",
+        "D0SessionResolver.resolve",
+        "D0SessionResolver._read_durable"
+      ],
+      "files": [
+        {
+          "path": "product/ai-company-os-backend/app/core/iam_session.py",
+          "before_blob": "f3c37428acd475e09c228bce47d534d6584cd944",
+          "after_blob": "2f803a0c10fc40ae95d60de606396caa9cc3e9c2",
+          "before_sha256": "f2850117721cad5d8b5f0d981a8562da8f81359fae9aa9b28c46b63b8b3193e3",
+          "after_sha256": "90a83f1246850d6e83719cf6996a3658d394a997088eab0606634b87e61b8c0f"
+        },
+        {
+          "path": "product/ai-company-os-backend/tests/test_iam_session_d5g1.py",
+          "before_blob": "6be21cfdcaf7408d7d17b5848966bb7f6772581e",
+          "after_blob": "1c2c1521b18e3ebb85258fe090ed2190a58e0452",
+          "before_sha256": "9f5361d9da2b2757a35bb0cdce9aeb1f5804483a0468f60c69abdc0235072ecc",
+          "after_sha256": "0399f9b370805e43ac8ccd2a8513a818fdb8e400a0f7002f4880d21493ce9f7d"
+        },
+        {
+          "path": "product/ai-company-os-backend/tests/test_iam_authority_d5g2.py",
+          "before_blob": "16bfc7013ae77cdcf437227b9fb6ac8a9a69d08c",
+          "after_blob": "2cfa33d3f68103bec8654e231ac5b45c4e408130",
+          "before_sha256": "d3ee505241afee5255080ce046bd078d76e9e12dce8c1c438f1cf228b2f1f043",
+          "after_sha256": "36a11b0a6925937d8e7f44a58652e11aaaba863885a6c5ccc2d89153f59e8dff"
+        }
+      ]
+    },
+    "local_package": {
+      "filename": "AIOS_T02_WINDOWS_RECOVERY_20261212.zip",
+      "sha256": "4c3369fb4f33aeabf51d186f2c20fc9f9fecb430a077976330a570854f28e614",
+      "bytes": 24017,
+      "location": "user/chat attachment; full ZIP not uploaded to repo"
+    },
+    "prior_evidence": {
+      "original_dev": "36/36 historical; original ZIP unavailable",
+      "signed_roster": "159/159 historical, no new credit"
+    },
+    "archival_dev": {
+      "base": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+      "python": "3.13.5",
+      "before_failed_subchecks": 10,
+      "after_failed_subchecks": 0,
+      "session": 17,
+      "durable": 20,
+      "identity": 14,
+      "wrapper": 12,
+      "pass": 63,
+      "limitation": "different transitive dependencies; not canonical or signed acceptance"
+    },
+    "windows": {
+      "classification": "USER_SUPPLIED_CONSOLE_TRANSCRIPT",
+      "transcript_sha256": "0433fe86d0286bc5eafdb859b492f06c4161f9d3c2cf94806d8b86bf57268f39",
+      "transcript_bytes": 36139,
+      "planned": 107,
+      "executed": 37,
+      "pass": 17,
+      "error": 20,
+      "not_run": 70,
+      "exit_code": 2,
+      "session": "17/17 PASS",
+      "durable": "0/20 PASS; 20 setup ERROR",
+      "failure": "D0_AUTHORITY_PATH_HOLD",
+      "path_function": "app/core/transaction/intent_authority.py::_path",
+      "openssl_warning": "OpenSSL 3 legacy provider failed to load; separate unresolved warning",
+      "result_json": "reported generated, not supplied/read",
+      "cause": "Exact rejecting predicate not established; inspect filename, resolved vs absolute path, symlinks/junctions and temp location on Windows. Do not relax path guard.",
+      "not_run_modules": [
+        "test_iam_identity_d5g4:14",
+        "test_authority_wrapper_0213:12",
+        "test_iam_org_d5g5:12",
+        "test_core_org_session_sqlite_d5g7:19",
+        "test_workitem_pipeline_e2e:8",
+        "test_t02_pipeline_authority_binding:5"
+      ]
+    },
+    "queue_179": {
+      "DONE": 45,
+      "READY": 0,
+      "IN_PROGRESS": 0,
+      "PARTIAL": 0,
+      "BLOCKED": 87,
+      "HOLD": 21,
+      "NOT_RUN": 0,
+      "PLANNED": 26,
+      "remaining": 134
+    },
+    "task_delta": 0,
+    "task_status": "E01-01..06 HOLD; no changes to canonical task or acceptance metrics",
+    "next": "Diagnose Windows fixture path using existing C50/R9 environment and same pinned source; preserve valid 17/17, rerun 20 failed and 70 unrun after correction; check preflight, exact dependency pins and safe path; scoped transfer only after PASS. Real issuer, current ORG project entitlements and independent Security/IV remain separate HOLD.",
+    "rollback": "Scoped revert of evidence and this record; no product mutation.",
+    "pr_reference": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/pull/61#issuecomment-7637152755"
   }
 }
