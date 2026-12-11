@@ -1,3 +1,9 @@
+## 2026-12-12 — T02 exact D0 source transfer PASS
+
+- Kanonik `fd2ce5552dd4e612b810df9af90eca376f30e77b`, RESEARCH `aa668c2bfc2fc15b46b245434e4738bd3db192e0`; 3/3 tested source blobs identical, 7 scoped file changes per branch, expected-parent non-force and HEAD readback PASS. Manifest 611/612; C1 frontend package-lock.json only.
+- R2 result.json SHA-256 `ba7d486c333998c22ca7939610ed6e80b458d073f1d5f6f5dffd7809a7b86cb6`, console and 107/107 D0 DEV (90 new + 17 reused) matched; old Windows 8.3 TEMP alias root cause confirmed. Original authority path guard unchanged. No test rerun; individual raw logs not supplied. [Catalog and maintenance](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/fd2ce5552dd4e612b810df9af90eca376f30e77b/catalog/revisions/H01_T02_WINDOWS_R2_SCOPE_20261212.json).
+- Next: E01-01/02/03/04/05/06 — actual verified server HUMAN issuer/principal, durable expiry/revoke, current ORG membership and separate project create/read entitlements, existing consumers only; no new authority motor or fake grants. T03/T04 physical readback and atomic protected fence separately. Parallel CL05:NATIVE and CL06:PG residual lock/licensing/Security-IV; CL07 order preserved. 45 DONE, 87 BLOCKED, 21 HOLD, 26 PLANNED, 134 open; no new closure or acceptance. Normal scoped revert.
+
 ## 2026-12-12 — T02 Windows R2 D0 DEV ve sıradaki iş
 
 - 107/107 kapsam (90 yeni PASS, 17 doğrulanarak yeniden kullanım bildirildi), exit 0; 20 setup ERROR giderildi. [Merkezi kanıt](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/85b6807d8df4282681ed98b13fde49687d3f7513/progress/MASTER_INTEGRATION_CURRENT.json). Kullanıcı konsol kaydı doğrulandı; result.json ve per-suite ham logların okunması bekleniyor. OpenSSL legacy-provider uyarısı ayrı. Gerçek yetki/bağımsız kabul değil.
