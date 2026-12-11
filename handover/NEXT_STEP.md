@@ -207,3 +207,7 @@ Four negative cross-stage defects fixed; new 5/5 and affected binder 4/4 Linux D
 1. Connect real server HUMAN IAM issuer/session/revocation and current ORG membership/role/permission source (T02/T04 runtime authority).
 2. Complete CL05 native Sharp 0.35.6 / libvips 8.18.8 lock and promote remaining 1 source diff (`C1`: `product/ai-company-os-frontend/package-lock.json`) for full W8 C07/C08.
 3. Independent Security/IV/License evaluation for CL06 OCI/client lock and C05.
+
+
+## 2026-12-12 — T02 next
+Use existing [R2 evidence](../catalog/revisions/H01_T02_WINDOWS_R2_SCOPE_20261212.json). Do not rerun unchanged 107 tests. Bind actual verified issuer/principal, durable expiry/revoke and current ORG create/read; then T03/T04 atomic fence. Real authority, protected COMMIT and independent acceptance HOLD.

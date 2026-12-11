@@ -319,8 +319,8 @@
       "sha256": "82f2a1f452471ae0a0079134065973eb1d4488b64a7d726946fb0d18fe9840fe"
     },
     "ai-company-os-backend/app/core/iam_session.py": {
-      "bytes": 15424,
-      "sha256": "f2850117721cad5d8b5f0d981a8562da8f81359fae9aa9b28c46b63b8b3193e3"
+      "bytes": 15549,
+      "sha256": "90a83f1246850d6e83719cf6996a3658d394a997088eab0606634b87e61b8c0f"
     },
     "ai-company-os-backend/app/core/iv_review.py": {
       "bytes": 373,
@@ -927,8 +927,8 @@
       "sha256": "1b332af65de9e3c9c31d16a4a922a74d94e2ba5534d2dcb41edebe8bf0738773"
     },
     "ai-company-os-backend/tests/test_iam_authority_d5g2.py": {
-      "bytes": 11216,
-      "sha256": "d3ee505241afee5255080ce046bd078d76e9e12dce8c1c438f1cf228b2f1f043"
+      "bytes": 11667,
+      "sha256": "36a11b0a6925937d8e7f44a58652e11aaaba863885a6c5ccc2d89153f59e8dff"
     },
     "ai-company-os-backend/tests/test_iam_identity_d5g4.py": {
       "bytes": 7172,
@@ -939,8 +939,8 @@
       "sha256": "2ee0f3d580038c2b60464324385bbb5c135807588671fc10929535e89ea8e8df"
     },
     "ai-company-os-backend/tests/test_iam_session_d5g1.py": {
-      "bytes": 4691,
-      "sha256": "9f5361d9da2b2757a35bb0cdce9aeb1f5804483a0468f60c69abdc0235072ecc"
+      "bytes": 5827,
+      "sha256": "0399f9b370805e43ac8ccd2a8513a818fdb8e400a0f7002f4880d21493ce9f7d"
     },
     "ai-company-os-backend/tests/test_identity_fence_readback_d5b.py": {
       "bytes": 3707,
@@ -3149,5 +3149,19 @@
     "remaining": "Real IAM issuer, durable revocation, current ORG membership/role/permission and actual protected COMMIT not implemented; atomic revocation/write fence and independent IV HOLD. Candidate schema not migrated. No HTTP/provider activation or real PG started.",
     "rollback": "Normal scoped revert; keep default-deny. Do not enable real grants.",
     "full_current_archive": "Unavailable; scoped exact recovery only."
+  },
+  "h01_t02_windows_r2_scope_transfer_20261212": {
+    "parent_git_commit": "b58f425e9ae083286566d86a4ef1e43bb75da91d",
+    "parent_manifest_blob": "a01949f903ff0614a0227ad6106c8b21f73ac6e1",
+    "governance": "6ec54d7da126d2cc3c8815273661b5e933214712",
+    "catalog": "catalog/revisions/H01_T02_WINDOWS_R2_SCOPE_20261212.json",
+    "classification": "EXACT_WINDOWS_TESTED_D0_SCOPE_PATCH_NOT_REAL_AUTHORITY_OR_INDEPENDENT_ACCEPTANCE",
+    "paths": [
+      "ai-company-os-backend/app/core/iam_session.py",
+      "ai-company-os-backend/tests/test_iam_session_d5g1.py",
+      "ai-company-os-backend/tests/test_iam_authority_d5g2.py"
+    ],
+    "tests": "107/107 D0 DEV (90 new, 17 reused)",
+    "result_sha256": "ba7d486c333998c22ca7939610ed6e80b458d073f1d5f6f5dffd7809a7b86cb6"
   }
 }

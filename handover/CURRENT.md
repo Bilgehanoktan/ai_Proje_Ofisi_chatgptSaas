@@ -298,3 +298,7 @@ Four negative cross-stage defects fixed; new 5/5 and affected binder 4/4 Linux D
 
 ## 2026-12-11 — Canonical A10/B2, INT-E03/E05, Rev50, Rev55-R1 & CL01/02/06 physical closure
 Promoted verified official-pinned A10 (10 IAM/ORG/Authority files) and B2 (2 Model Gateway recovered sample consumer files) 12/12 byte-exact, plus INT-E03/E05 (`research_slice.py`, `manifest_review.py`), Rev50 (`retained_history.py`), Rev55-R1 (`scheduler_review.py`), and `d0_review_only=True` alignment in `test_postgres_workitem_readback.py` on top of `1acdcd17` (604 -> 611 manifest entries). Recorded physical CL01/CL02 provenance & 25-wheel closure (`tests/evidence/H01_CL01_CL02_PHYSICAL_CLOSURE_20261211.json`) and unmodified CL06 C10 (`10/10`) + D3 (`3/3`) oracle execution (`tests/evidence/H01_CL06_ORIGINAL_C10_D3_ORACLE_PROOF_20261211.json`). Real runtime HUMAN/ORG issuer, protected PG COMMIT, CL05/C1 native frontend lock, and independent Security/IV acceptance remain HOLD.
+
+
+## 2026-12-12 — T02 exact Windows-tested D0 scope transfer
+107/107 D0 DEV (90 new + 17 reused), source pins exact. Three files, manifest 611 unchanged; 8.3 TEMP root fixed in R2, guard unchanged. See [catalog](../catalog/revisions/H01_T02_WINDOWS_R2_SCOPE_20261212.json). Real IAM/ORG and protected COMMIT/IV HOLD. Scoped revert; no migration.

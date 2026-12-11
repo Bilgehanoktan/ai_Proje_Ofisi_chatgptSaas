@@ -29,6 +29,11 @@ def _demo_id(value):
     return type(value) is str and re.fullmatch(r'demo-[A-Za-z0-9][A-Za-z0-9_.:-]{0,122}', value) is not None
 
 
+def _exact_d0_scope(value):
+    return (type(value) is tuple and len(value) == len(D0_SCOPE)
+            and all(type(item) is str for item in value) and value == D0_SCOPE)
+
+
 def _tick(value):
     return type(value) is int and 0 <= value < 2**63
 
@@ -71,8 +76,8 @@ class D0SessionResolver:
             if (type(r) is not SessionRecord or not _demo_id(r.session_id)
                     or not _demo_id(r.principal_id) or type(r.credential_sha256) is not str
                     or re.fullmatch(r'[0-9a-f]{64}', r.credential_sha256) is None
-                    or type(r.scope) is not tuple or r.scope != D0_SCOPE
-                    or r.kind not in ('HUMAN', 'AGENT')
+                    or not _exact_d0_scope(r.scope)
+                    or type(r.kind) is not str or r.kind not in ('HUMAN', 'AGENT')
                     or (r.kind == 'HUMAN' and r.agent_instance_id is not None)
                     or (r.kind == 'AGENT' and not _demo_id(r.agent_instance_id))
                     or not _tick(r.issued) or not _tick(r.expires)
@@ -111,7 +116,7 @@ class D0SessionResolver:
         """Resolve opaque credential; never accept caller-supplied principal or time."""
         if self._authority is not None:
             return self._resolve_durable(credential, expected_scope)
-        if type(expected_scope) is not tuple or expected_scope != D0_SCOPE:
+        if not _exact_d0_scope(expected_scope):
             return None
         try:
             digest = credential_digest(credential)
@@ -244,7 +249,7 @@ class D0SessionResolver:
         return now
 
     def _read_durable(self, db, credential, expected_scope, *, persist_clock):
-        if type(expected_scope) is not tuple or expected_scope != D0_SCOPE:
+        if not _exact_d0_scope(expected_scope):
             return None
         digest = credential_digest(credential)
         records, revoked, revision, pin = self._state(db,self._root,self._domain)

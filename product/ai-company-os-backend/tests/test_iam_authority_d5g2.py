@@ -89,6 +89,15 @@ class DurableTests(unittest.TestCase):
         self.assertIsNone(self.read(secrets.token_urlsafe(32)))
         self.assertIsNone(self.r.resolve(self.secret,expected_scope=('other',*D0_SCOPE[1:])))
 
+    def test_durable_scope_fields_require_exact_strings(self):
+        class Alias(str):
+            def __eq__(self, other): return True
+            def __ne__(self, other): return False
+        for index in range(3):
+            scope = tuple(Alias('forged') if i == index else item for i, item in enumerate(D0_SCOPE))
+            with self.subTest(index=index):
+                self.assertIsNone(self.r.resolve(self.secret, expected_scope=scope))
+
     def test_legacy_claim_and_root_publish_blocked_on_iam_store(self):
         with self.assertRaisesRegex(ValueError,'D0_IAM_CHECK_REQUIRED_HOLD'):
             with self.claim(): self.fail('legacy bypass')
