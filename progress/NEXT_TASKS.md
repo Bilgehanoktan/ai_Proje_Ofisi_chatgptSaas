@@ -1,3 +1,11 @@
+## 2026-12-12 — T02 Windows R2 D0 DEV ve sıradaki iş
+
+- 107/107 kapsam (90 yeni PASS, 17 doğrulanarak yeniden kullanım bildirildi), exit 0; 20 setup ERROR giderildi. [Merkezi kanıt](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/85b6807d8df4282681ed98b13fde49687d3f7513/progress/MASTER_INTEGRATION_CURRENT.json). Kullanıcı konsol kaydı doğrulandı; result.json ve per-suite ham logların okunması bekleniyor. OpenSSL legacy-provider uyarısı ayrı. Gerçek yetki/bağımsız kabul değil.
+- Öncelik 1 E01-02/03: kesin R2 result ve kaynak/lock pinlerini bağla, üç dosyalık yamayı manifestle iki ürün dalına expected-parent non-force aktar; değişmemiş testleri tekrarlama.
+- Öncelik 2 E01-01/04/05/06: mevcut gerçek HUMAN issuer/principal, kalıcı expiry/revoke ve güncel ORG project create/read yetkileri; sahte grant/issuer yok.
+- Paralel E02-01/03 ve T04: mevcut readback/current revision, atomik fence/idempotency; fiziksel migration/COMMIT ayrı HOLD. CL05:NATIVE: Sharp/libvips + C1 lock; CL06:PG: mevcut 13 fiziksel oracle PASS korunur, lisans/immutable runtime/Security-IV açık. CL07:FULL: owner/preflight → C07 → C08 → bağımsız C05.
+- 45/179 DONE, 87 BLOCKED, 21 HOLD, 26 PLANNED; READY 0; 134 açık. Bu sıralama koşullu iş planıdır, yeni READY/DONE değildir. Kaynak manifesti 611/612 (tek C1 farkı), kabul değişmedi. Normal scoped revert.
+
 ## 2026-12-11 — Kanonik A10/B2, T02–T05, INT-E03/E05, Rev50, Rev55-R1 entegrasyonu ve CL01/02/03/04/06 teknik kapı kapanışı
 
 - Kanonik `integration/product-dev`: `b58f425e9ae083286566d86a4ef1e43bb75da91d` (ürün ağacı `0342a9a2ed0bc8348a94a1d2d0f43750af3c25db`, manifest `a01949f903ff0614a0227ad6106c8b21f73ac6e1`, `604 -> 611` manifest girdisi, `verify_product.py` `MATCH`). Birleşik aday `integration/h01-r6-research-unified-20261127`: `c8a0a96b9a738d5902c956697e8cddb23ce255fd` (ürün ağacı `208dcd360e3b175f0e55769eb3b42e270674d559`, manifest `34d4aea06044d3e6ef3dd2723fffdcbe44605821`, `604 -> 612` manifest girdisi, `verify_product.py` `MATCH`). Yönetişim önceki HEAD: `3253f35ffa1b0c7580c97bb6705a06ac5a901518` (paralel T02/T03/T04 kaydı korunmuştur; kanonik ebeveyn `1acdcd178cabaf2ef20cd6713078000834f24553`, yeni kanonik/aday SHA'ları aşağıdaki güncel kayıtta).
