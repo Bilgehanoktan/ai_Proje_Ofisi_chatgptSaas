@@ -191,6 +191,17 @@ def run_connected_workitem_pipeline(
     workitem_id = f"wi-{creation_anchor[7:19]}"
     run_id = f"demo-{workitem_id}"
 
+    # Even a consistent six-role readback must match this request and session.
+    if authority_readback_provider is not None:
+        if authority_readback_workitem_id != workitem_id:
+            raise ValueError("WORKITEM_READBACK_ID_MISMATCH_HOLD")
+        if obs_pin.session_ref != iam_obs.session_id:
+            raise PermissionError("WORKITEM_READBACK_SESSION_MISMATCH_HOLD")
+    # An intervening readback may outlive the synthetic HUMAN observation.
+    # Recheck the entire D0 observation before the optional persistence hook.
+    if session_resolver.resolve(human_secret, expected_scope=D0_SCOPE) != iam_obs:
+        raise PermissionError("WORKITEM_PIPELINE_HUMAN_SESSION_CHANGED_HOLD")
+
     # --- Stage 2 (E02): Optional Physical PostgreSQL Persistence (same workitem_id & full scope integrity) ---
     pg_expected = {
         "workitem_id": workitem_id,

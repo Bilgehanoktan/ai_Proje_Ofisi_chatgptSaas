@@ -198,3 +198,7 @@ Reuse the 27/27 targeted evidence only for this exact scope. Verify the authoriz
 
 ## 2026-12-11 — T03/T04 exact reader transfer next
 Reuse 9672b373 physical transition proof and 58478330 targeted historic test scope. Only changed-consumer canonical regression remains: tests.test_postgres_workitem_readback (8 methods as current source) after exact approved local dependency checkout, no blanket PG repeat. Complete real T02 issuer/revocation and ORG project/role/permission; candidate DDL stays non-migration until ratified. CL06 lock and T1 strict COMMIT gate unchanged. See [catalog](../catalog/revisions/H01_T03_T04_SCOPED_READBACK_TRANSFER_20261211.json).
+
+
+## T02/T03/T04 D0 session/readback binding — 2026-12-11
+Four negative cross-stage defects fixed; new 5/5 and affected binder 4/4 Linux D0 tests PASS. Source base 9951b74a retains already-transferred read-only PG readers and candidate SQL. Manifest 602→604. Exact root regression source transferred (not rerun exact this round). Real IAM issuer/durable revocation/current ORG project permissions and protected COMMIT/IV HOLD. [Catalog and maintenance](../catalog/revisions/H01_T02_T03_T04_SESSION_READBACK_20261211.json). No migration, live grant or external effects. Next: actual authoritative issuer/revision/ORG sources and atomic fence; run canonical combined reader suite in approved environment.

@@ -291,3 +291,7 @@ The existing coordinator now validates a stored transition after-state and canon
 
 ## 2026-12-11 — T03/T04 isolated readback source transfer
 H01 §0.22 / CEO-0174/0179=B: exact PR61 successor pins reconciled (9672b373/58478330, 8/8 source/runner/proof/lock SHA-256). Added two read-only readers + original test to product, two exact DEV SQL files only under candidates/T03-A1 (no migration); 599→602 manifest. T02 default-deny binder/pipeline unchanged. Existing 42/42 and 2/2 reported historical DEV, later exact isolated PG transition PASS/HOLD separate. No new test; combined canonical unit NOT_RUN, actual IAM/ORG, WorkType publication, protected COMMIT, CL06 approved lock and independent acceptance HOLD. See [catalog](../catalog/revisions/H01_T03_T04_SCOPED_READBACK_TRANSFER_20261211.json). Normal scoped revert; no data rollback.
+
+
+## T02/T03/T04 D0 session/readback binding — 2026-12-11
+Four negative cross-stage defects fixed; new 5/5 and affected binder 4/4 Linux D0 tests PASS. Source base 9951b74a retains already-transferred read-only PG readers and candidate SQL. Manifest 602→604. Exact root regression source transferred (not rerun exact this round). Real IAM issuer/durable revocation/current ORG project permissions and protected COMMIT/IV HOLD. [Catalog and maintenance](../catalog/revisions/H01_T02_T03_T04_SESSION_READBACK_20261211.json). No migration, live grant or external effects. Next: actual authoritative issuer/revision/ORG sources and atomic fence; run canonical combined reader suite in approved environment.
