@@ -194,3 +194,7 @@ Existing `valid_outbox`/`inspect_outbox` now require exact observation/scope/lea
 
 ## E02-07 next — after D0 coordinator repair (2026-12-09)
 Reuse the 27/27 targeted evidence only for this exact scope. Verify the authorized importer and CL-06 immutable lock, the approved physical A1 map, and actual issuer/ORG authority before protected PostgreSQL E02-07 write/readback/rollback acceptance. [Scope and test pins](../catalog/revisions/H01_INT_E02_07_TRANSITION_RECEIPT_20261209.json). No change to retry, PROD, CI, main, or IV authority.
+
+
+## 2026-12-11 — T03/T04 exact reader transfer next
+Reuse 9672b373 physical transition proof and 58478330 targeted historic test scope. Only changed-consumer canonical regression remains: tests.test_postgres_workitem_readback (8 methods as current source) after exact approved local dependency checkout, no blanket PG repeat. Complete real T02 issuer/revocation and ORG project/role/permission; candidate DDL stays non-migration until ratified. CL06 lock and T1 strict COMMIT gate unchanged. See [catalog](../catalog/revisions/H01_T03_T04_SCOPED_READBACK_TRANSFER_20261211.json).

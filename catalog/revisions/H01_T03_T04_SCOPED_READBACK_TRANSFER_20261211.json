@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-11",
+  "classification": "CONTROLLED_D0_READ_ONLY_SOURCE_TRANSFER_NOT_REAL_AUTHORITY_OR_ACCEPTANCE",
+  "tasks": [
+    "T03",
+    "T04",
+    "E02-01",
+    "E02-03",
+    "E02-04",
+    "E02-05"
+  ],
+  "authority": "H01 working standard §0.22; CEO-0174/0179=B; current H01 goal. No separate personal writer veto. Real security and acceptance gates unchanged.",
+  "base": "94090b8dd11d083e6d970773fb45be5575b21fba",
+  "base_tree": "90189c908aa02e19b6953d5b755577d80a538cf0",
+  "governance": "8bf2212084d6a3b5c401b33f503230044b99601e",
+  "source_head": "d4eb3068ea2a3b6b6029b6f4f92a6ab36ffb8c8d",
+  "prior_manifest": "10ea2a0d2f98caeeaae4e555c532752f7b4a1de4",
+  "files": [
+    {
+      "path": "candidates/T03-A1/01_t03_a1_schema.sql",
+      "blob": "8f53d12a38cc3a5dad79d37950bbfc7e5745bf69",
+      "bytes": 15812,
+      "sha256": "6cc62c1fdead6995df0b7e6df95fb4798840caab73cb056059b6d85851b31df8",
+      "proof": "9672b37349df6ddae0469c15a0a3790cecf8acf6"
+    },
+    {
+      "path": "candidates/T03-A1/02_t03_a1_rls.sql",
+      "blob": "414d9c9fcc4d48bd66b83bfb10ce620b26725c10",
+      "bytes": 1513,
+      "sha256": "3e82b309e315374ba0ca7a1543cba5f0c7a506510a3af4bd02c961b5169f4079",
+      "proof": "41c498384ef28c20bd13095e22854f46b4e23fc3"
+    },
+    {
+      "path": "product/ai-company-os-backend/app/core/orchestrator/postgres_scope_binding_reader.py",
+      "blob": "4421997369873f980a2c07440a0835e9c282dccd",
+      "bytes": 18914,
+      "sha256": "66551c6d5e0c1e60216dd847a8fced5627d960bd12b06e1e6723bdc9d6632622",
+      "proof": "9672b37349df6ddae0469c15a0a3790cecf8acf6"
+    },
+    {
+      "path": "product/ai-company-os-backend/app/core/transaction/postgres_workitem_readback.py",
+      "blob": "05eac76fc823a27cc3a07cfd5ede022e543337c5",
+      "bytes": 35157,
+      "sha256": "245698491c27e703a3a769efcf816c8f60a7b2a1db00642b591160a9a242c869",
+      "proof": "9672b37349df6ddae0469c15a0a3790cecf8acf6"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_postgres_workitem_readback.py",
+      "blob": "f5f43cce0ea4bbdc54512acdf2f21dc478bff564",
+      "bytes": 23520,
+      "sha256": "babc59cddee19197e436b8cd5f5375e044b31aee3a2559a14cd25c8280ba3b07",
+      "proof": "58478330a1a423e3914ddf0ea67d35624bb36784"
+    }
+  ],
+  "product_manifest_entries_before": 599,
+  "product_manifest_entries_after": 602,
+  "source_pin_reconciliation": {
+    "previous_manifest_retained": "candidates/T03-A1/T03_T04_SOURCE_OWNERSHIP_MANIFEST.json @ d4eb3068",
+    "current": "Four stale entries superseded only for scoped transfer by the exact tested successor commit pins, no historical manifest overwritten.",
+    "verified": "8/8 source, runner, report and candidate-lock SHA-256 matched",
+    "transition_commit": "9672b37349df6ddae0469c15a0a3790cecf8acf6",
+    "test_commit": "58478330a1a423e3914ddf0ea67d35624bb36784"
+  },
+  "test_evidence": {
+    "prior_42": "41c498384ef28c20bd13095e22854f46b4e23fc3 reports 42/42 unit PASS, physical DEV; historical not counted as new",
+    "targeted": "58478330a1a423e3914ddf0ea67d35624bb36784 reports 2/2 targeted PASS on prior reader version, no 41 rerun; not additive",
+    "transition": "9672b37349df6ddae0469c15a0a3790cecf8acf6 reports isolated PG16 ScopeBinding transition PASS/HOLD on exact current reader/SQL postimages",
+    "transition_report": {
+      "path": "evidence/antigravity-20261209/T03_SCOPE_BINDING_TRANSITION_PG16_PROOF_20261210.json",
+      "blob": "01dc3a26f19654ba680c309ca3148363341c2517",
+      "sha256": "97f99e555a026cf75a434a0d224b3ae7da2dcec12b34f60734429fad840cabc4"
+    },
+    "transition_runner": {
+      "path": "candidates/T05-T08/verify_t03_scope_binding_transition_pg16.py",
+      "blob": "db312ee39ffbe82d10c23fabaeadb43c6e9b01f4",
+      "sha256": "0f59f36d71fe1ff585db7dcd491604412330a7c8aea95b984bdf82119ff07dc3"
+    },
+    "candidate_lock": {
+      "path": "candidates/CL06-PG16/pg16_runtime_lock_candidate.json",
+      "sha256": "bd8f1c32a87ee9e586a86f650d86f545900b607671e1e4165ce7d55fd17479a9",
+      "status": "review candidate, not approved immutable runtime lock"
+    },
+    "driver": "reported PG16.16, psycopg3.3.2, libpq180007; distinct write/read PIDs 11658/11665",
+    "current_combined_unit": "NOT_RUN: exact local checkout unavailable, no network git DNS; prior T02 guard remains; canonical combined unit scope still open",
+    "new_test_count": 0,
+    "real_migration": "NOT_RUN",
+    "protected_commit": "HOLD",
+    "independent_acceptance": "HOLD"
+  },
+  "dependency_check": {
+    "matching": [
+      "app/core/transaction/readback_review.py",
+      "app/core/transaction/review.py",
+      "app/core/agent_runtime/lifecycle.py",
+      "app/core/task_engine/dag.py",
+      "app/engines/budget_engine/reservation_review.py",
+      "app/core/iam_session.py",
+      "app/core/orchestrator/engine.py"
+    ],
+    "changed_test_consumers": "canonical binder + pipeline retain default-deny and mandatory internal D0 flag; source diff checked, unchanged readback contract. Do not overwrite; canonical combined regression remains NOT_RUN.",
+    "scope": "No default connection or API route activation, no driver/lock change."
+  },
+  "functions": [
+    {
+      "path": "product/ai-company-os-backend/app/core/orchestrator/postgres_scope_binding_reader.py",
+      "symbols": [
+        "read_scope_binding_snapshot",
+        "read_scope_binding_on_cursor",
+        "read_historical_scope_binding_on_cursor",
+        "check_d0_readonly_context"
+      ],
+      "purpose": "Fresh isolated read-only Project/WorkType/ScopeBinding current or historical pinned readback.",
+      "diagnosis": "Check current Project revision, active binding and non-superuser/non-BYPASSRLS read-only snapshot, token/digest mismatch.",
+      "repair": "Correct scoped source pins/reader; never convert historical binding to current authority."
+    },
+    {
+      "path": "product/ai-company-os-backend/app/core/transaction/postgres_workitem_readback.py",
+      "symbols": [
+        "read_workitem_authority_snapshot",
+        "read_historical_workitem_snapshot",
+        "build_postgres_authority_readback_provider"
+      ],
+      "purpose": "Same-ID six-role readback; historical evidence cannot authorize current work.",
+      "diagnosis": "Verify event/outbox/fence/audit links, revision/pins and distinct connection cleanup; HOLD on unknown or mismatch.",
+      "repair": "Restore exact read-only reader/DDL candidate; no live authorization or forced COMMIT."
+    }
+  ],
+  "architecture": "Full Design Master 0158 blob cc6b04ac4a1d34722b845518663095a804e4dba0; DEC-30 §§4–7 and RESEARCH-first §§6–10; no normative change. DDL only in candidates/T03-A1, not migration path; static DEV RLS not dynamic IAM/ORG.",
+  "scope_limits": "No IAM grant, actual ORG role/permission, real WorkType publication, physical DB migration, protected COMMIT, external effect, new CI, main/PROD or IV acceptance. Existing candidate source and history preserved.",
+  "conflict_check": "47 open PR list checked; target paths observed only PR61; large PRs 1/2/3/56/62 exact head trees checked. Uncommitted local work not observable.",
+  "rollback": "Normal scoped revert of this commit removes 2 readers, one test and 2 candidate SQL files and restores manifest/records. No database was migrated; no data rollback. If later isolated DDL is exercised, drop child workitem tables before bindings and remove protection/history trigger/function; no live migration authorization.",
+  "remaining": "T02 real HUMAN issuer/revocation + current ORG permission; T03 ratified WorkType publication and A1 migration; T04 protected COMMIT, exact approved CL06 lock and canonical combined regression; Security/IV. No stable task closure or acceptance denominator change."
+}

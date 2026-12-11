@@ -338,6 +338,10 @@
       "bytes": 3082,
       "sha256": "354e3b173c50f3c9de55209f33bd6045e53feb48c09808d97e705c0671c91ca3"
     },
+    "ai-company-os-backend/app/core/orchestrator/postgres_scope_binding_reader.py": {
+      "bytes": 18914,
+      "sha256": "66551c6d5e0c1e60216dd847a8fced5627d960bd12b06e1e6723bdc9d6632622"
+    },
     "ai-company-os-backend/app/core/orchestrator/readiness.py": {
       "bytes": 1027,
       "sha256": "954b2b251e5d4561c5dfced7e7cf153bbbf4cf2b192db3648bdc022d9842a544"
@@ -473,6 +477,10 @@
     "ai-company-os-backend/app/core/transaction/postgres_transition_mapping.py": {
       "bytes": 8493,
       "sha256": "0969f92e818d514d7dd83d22cd7283ebe52bc33651585e6223fd1bbeac35cea0"
+    },
+    "ai-company-os-backend/app/core/transaction/postgres_workitem_readback.py": {
+      "bytes": 35157,
+      "sha256": "245698491c27e703a3a769efcf816c8f60a7b2a1db00642b591160a9a242c869"
     },
     "ai-company-os-backend/app/core/transaction/readback_review.py": {
       "bytes": 14966,
@@ -1093,6 +1101,10 @@
     "ai-company-os-backend/tests/test_postgres_strict_expiry_d5c_r6.py": {
       "bytes": 6387,
       "sha256": "5121861d8b307e856c38a647732ede8b5da2d33534d300c58f1d920bba396b33"
+    },
+    "ai-company-os-backend/tests/test_postgres_workitem_readback.py": {
+      "bytes": 23520,
+      "sha256": "babc59cddee19197e436b8cd5f5375e044b31aee3a2559a14cd25c8280ba3b07"
     },
     "ai-company-os-backend/tests/test_prefix_wire_p03.py": {
       "bytes": 1765,
@@ -3009,5 +3021,45 @@
     "source_audit": "596/596 and 598/598 tree path/size; all unchanged Git blobs equal; 48/48 previous input manifest pins before patch; postimage exact blob",
     "authority": "real IAM/ORG, protected COMMIT and independent acceptance HOLD",
     "rollback": "Normal scoped revert; keep default deny active in any rollback; never enable old binder fallback."
+  },
+  "h01_t03_t04_scoped_readback_transfer_20261211": {
+    "classification": "CONTROLLED_D0_READ_ONLY_SOURCE_TRANSFER_NOT_REAL_AUTHORITY_OR_ACCEPTANCE",
+    "base": "94090b8dd11d083e6d970773fb45be5575b21fba",
+    "source_head": "d4eb3068ea2a3b6b6029b6f4f92a6ab36ffb8c8d",
+    "prior_manifest": "10ea2a0d2f98caeeaae4e555c532752f7b4a1de4",
+    "catalog": "catalog/revisions/H01_T03_T04_SCOPED_READBACK_TRANSFER_20261211.json",
+    "files": [
+      {
+        "path": "product/ai-company-os-backend/app/core/orchestrator/postgres_scope_binding_reader.py",
+        "blob": "4421997369873f980a2c07440a0835e9c282dccd",
+        "bytes": 18914,
+        "sha256": "66551c6d5e0c1e60216dd847a8fced5627d960bd12b06e1e6723bdc9d6632622",
+        "proof": "9672b37349df6ddae0469c15a0a3790cecf8acf6"
+      },
+      {
+        "path": "product/ai-company-os-backend/app/core/transaction/postgres_workitem_readback.py",
+        "blob": "05eac76fc823a27cc3a07cfd5ede022e543337c5",
+        "bytes": 35157,
+        "sha256": "245698491c27e703a3a769efcf816c8f60a7b2a1db00642b591160a9a242c869",
+        "proof": "9672b37349df6ddae0469c15a0a3790cecf8acf6"
+      },
+      {
+        "path": "product/ai-company-os-backend/tests/test_postgres_workitem_readback.py",
+        "blob": "f5f43cce0ea4bbdc54512acdf2f21dc478bff564",
+        "bytes": 23520,
+        "sha256": "babc59cddee19197e436b8cd5f5375e044b31aee3a2559a14cd25c8280ba3b07",
+        "proof": "58478330a1a423e3914ddf0ea67d35624bb36784"
+      }
+    ],
+    "evidence": {
+      "previous_manifest_retained": "candidates/T03-A1/T03_T04_SOURCE_OWNERSHIP_MANIFEST.json @ d4eb3068",
+      "current": "Four stale entries superseded only for scoped transfer by the exact tested successor commit pins, no historical manifest overwritten.",
+      "verified": "8/8 source, runner, report and candidate-lock SHA-256 matched",
+      "transition_commit": "9672b37349df6ddae0469c15a0a3790cecf8acf6",
+      "test_commit": "58478330a1a423e3914ddf0ea67d35624bb36784"
+    },
+    "tests": "previous scoped DEV proofs retained; new canonical combined run NOT_RUN",
+    "authority": "HOLD",
+    "rollback": "Normal scoped revert of this commit removes 2 readers, one test and 2 candidate SQL files and restores manifest/records. No database was migrated; no data rollback. If later isolated DDL is exercised, drop child workitem tables before bindings and remove protection/history trigger/function; no live migration authorization."
   }
 }

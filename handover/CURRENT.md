@@ -287,3 +287,7 @@ Parent 3314637eb90ea802f2b91e86f3d34b64e9c33062; fixed existing postgres_transac
 
 ## 2026-12-09 — E02-07 exact D0 rollback boundary
 The existing coordinator now validates a stored transition after-state and canonical receipt before allowing commit; malformed readback/receipt rolls back. 27/27 coordinator tests and 6/6 strict no-connection checks passed; prior CL-06 26 physical scenarios were not rerun. [Catalog](../catalog/revisions/H01_INT_E02_07_TRANSITION_RECEIPT_20261209.json) · [test output](../tests/evidence/H01_INT_E02_07_TRANSITION_RECEIPT_20261209.log). Keep E02-07/T04, T02/T03/CL06, formal IV and product acceptance open. No database migration. Normal scoped revert.
+
+
+## 2026-12-11 — T03/T04 isolated readback source transfer
+H01 §0.22 / CEO-0174/0179=B: exact PR61 successor pins reconciled (9672b373/58478330, 8/8 source/runner/proof/lock SHA-256). Added two read-only readers + original test to product, two exact DEV SQL files only under candidates/T03-A1 (no migration); 599→602 manifest. T02 default-deny binder/pipeline unchanged. Existing 42/42 and 2/2 reported historical DEV, later exact isolated PG transition PASS/HOLD separate. No new test; combined canonical unit NOT_RUN, actual IAM/ORG, WorkType publication, protected COMMIT, CL06 approved lock and independent acceptance HOLD. See [catalog](../catalog/revisions/H01_T03_T04_SCOPED_READBACK_TRANSFER_20261211.json). Normal scoped revert; no data rollback.
