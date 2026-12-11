@@ -33435,6 +33435,49 @@
     "task_status": "E01-01..06 HOLD; no changes to canonical task or acceptance metrics",
     "next": "Diagnose Windows fixture path using existing C50/R9 environment and same pinned source; preserve valid 17/17, rerun 20 failed and 70 unrun after correction; check preflight, exact dependency pins and safe path; scoped transfer only after PASS. Real issuer, current ORG project entitlements and independent Security/IV remain separate HOLD.",
     "rollback": "Scoped revert of evidence and this record; no product mutation.",
-    "pr_reference": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/pull/61#issuecomment-7637152755"
+    "pr_reference": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/pull/61#issuecomment-7637152755",
+    "r2": {
+      "date": "2026-12-12",
+      "classification": "RUNNER_ONLY_LINUX_HELPER_VALIDATION_WINDOWS_NOT_RUN",
+      "parent_package_sha256": "4c3369fb4f33aeabf51d186f2c20fc9f9fecb430a077976330a570854f28e614",
+      "package": {
+        "filename": "AIOS_T02_WINDOWS_RECOVERY_R2_20261212.zip",
+        "bytes": 27597,
+        "sha256": "9373116e96ff0d16382da0cd4118b866a0350c016557d7b1f186d49ddef69ed3",
+        "location": "chat attachment; ZIP not uploaded to repo"
+      },
+      "runner_sha256": "3330c561d0e804b5a33508bf623010a73de44652eb548230afb6ec87fc323b6c",
+      "helper_test_sha256": "2f697f07f149c1c8e36e3027b480fbf87dc85d780e1008b64050d4a55c17ba99",
+      "helper_log_sha256": "f30bc8ce600fbf41f72dfa1f57fa910dd3a1bbfc09b0c54b00769d6cc0fdb702",
+      "guard_probe_log_sha256": "5c579c79d651602996b6f1f2ae2f9f2be84050d6fd2bb3563a4e7e86d357793c",
+      "authority_guard_blob": "d492c6d3ea99214e28c0fa4e772139169bd39a17",
+      "overlay_unchanged": "3/3 byte exact; patch and manifest unchanged",
+      "local_helper_tests": {
+        "pass": 11,
+        "total": 11
+      },
+      "local_guard_probes": {
+        "pass": 2,
+        "total": 2,
+        "source": "canonical-matching archived _path; Linux only"
+      },
+      "windows": {
+        "status": "NOT_RUN",
+        "planned_new": 90,
+        "conditional_reuse": 17,
+        "previous": "17 PASS, 20 setup ERROR, 70 NOT_RUN"
+      },
+      "changes": [
+        "physical non-link work and fixture root C:\\AIOS",
+        "set child TEMP/TMP/TMPDIR only",
+        "exact unchanged _path probe before execution",
+        "prior result/log digest and exact 17-method roster + source/patch/runtime pin verification",
+        "90 remaining methods only"
+      ],
+      "root_cause": "Actual Windows rejecting path predicate unconfirmed; short path or redirected temp root suspected. No guard weakening.",
+      "rollback": "Discard R2 runner and its isolated work directory; original evidence and product unchanged.",
+      "task_delta": 0,
+      "next": "Run R2 in same C50/R9 environment; return result.json and logs; no promotion before required PASS."
+    }
   }
 }
