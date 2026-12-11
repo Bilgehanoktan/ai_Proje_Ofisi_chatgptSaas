@@ -366,3 +366,44 @@ H01'in 07.12.2026 iş kuyruğu talebi: `progress/GOAL_INTEGRATION.json` tek ana 
 
 ## 0.22. H01 — Kaynak aktarımı ve yazıcı koordinasyonu | 11.12.2026
 H01 açık talimatı: “tek yazıcı yetkisini kladır çünkü çakışacak bir şey yok. otorite benim oınaylıyorum yetki şartını da karşıla ne olursa olsun ve ilerlet artık”. H01, T02 dar birleşim ve testli binder sürüm korumasının kontrollü kaynak aktarımını onaylar. Önceki tek yetkili kişi/yazıcı tahsisi artık kendi başına aktarım vetosu değildir; bu hüküm çalışma standardındaki tek yazıcı bekleme kuralının yerine geçer. ChatGPT/Codex/Antigravity mevcut CODE/REPO/izole DEV yetkileri içinde birbirinin hazır kaynaklarını mevcut göreve bağlayabilir. Eşzamanlı düzenleme ve veri kaybını önlemek için her gerçek yazımda güncel HEAD, path/blob, bağımlılık, gerçek çakışma, expected-parent non-force, manifest, test kanıtı, geri okuma ve normal revert zorunludur. Gerçek çakışma varsa ilgili dosya uzlaştırılır; başka işler beklemez. Aynı onay tekrar istenmez. Bu karar kaynak sahipliği koordinasyonunu değiştirir; bağımsız Security/IV, gerçek IAM issuer/grant/provenance, ORG üyelik/rol, F0, W-A, T1 korumalı COMMIT, PROD, main, CI, harcama, müşteri verisi ve dış etki kapılarını PASS yapmaz. H01 geliştirme onayı, çalışma zamanında doğrulanmış oturum değildir; sahte grant veya güvenlik bypass yok. T02 gerçek otorite kaynağı eksikse mevcut kaynak ve testli alt kapsamı aktar, gerçek yetkiyi HOLD tut. Metrik/payda değişmez.
+
+## 0.23. H01 — Maksimum somut geliştirme, fiziksel engel çözümü ve kanonik entegrasyon | 11.12.2026
+
+H01, Antigravity'nin başarılı entegrasyon yaklaşımının benimsenmesini ve yeni planın ayarlara/kaynaklara kaydedilmesini istedi. Bu operasyonel standart §0.20–0.22'yi tamamlar; normatif mimari, ürün kapsamı, yeni yürütme yetkisi, kabul kriteri veya payda değişikliği değildir. 11.12.2026 tarihli §0.22 kaynak aktarımı/yazıcı koordinasyonu, önceki tek yazıcı vetosu ifadelerinden üstündür; gerçek eşzamanlı çakışma denetimi korunur.
+
+### Hedef ve efor
+- Mevcut ürünün çalışan RESEARCH-first uçtan uca zincirini tamamla; EXCEL/OBLIGATION ve onaylı kapsam korunur. 21 mimari alan, 63 alt modül, 24 teknik alan, üç WorkType, sekiz faz/hat, A–G, MI-01–10 ve INT-E01–10 eşlemesi değişmez.
+- §0.20 eforu geçerli: %40 ürün kodu, %20 teknik engel çözümü, %20 entegrasyon, %10 test/hata giderme, %10 raporlama. Efor, kabul ve ilerleme ölçümü değildir.
+- Her turda erişim ve yetki dahilinde en fazla gerçek ürün kazanımını tamamla; ilk küçük başarıda durma. İnceleme/rapor geliştirme yerine geçmez. Zorunlu güvenlik ve kabul koşulları üstündür.
+
+### İcra döngüsü
+1. Güncel HEAD/SHA, merkezi standardı, MASTER_INTEGRATION_CURRENT, GOAL_INTEGRATION/NEXT_TASKS, raporlama standardı, AGENTS/PROJECT_INDEX, tam Design Master ve etkilenen ekler, manifest, katalog, kararlar, devir, açık PR/iş ve önceki exact kanıtları doğrula. Değişmemiş kaynakları tekrar analiz etme.
+2. Kritik kök engel, geçişli bağımlılık etkisi, hazır testli aktarım, kapanmaya yakın mevcut ID ve bağımsız uygun işi bu sırayla değerlendir. Fiziksel ortam gerektiren kapsamı erişebilen araca kesin devirle bağla; diğer işi sürdür.
+3. Mevcut ürün motoru/fonksiyonunda kök nedeni gider. Mükerrer issuer, IAM/ORG, T1, DAG, scheduler, runtime, gateway, skill, memory, guard, prototip veya aday üretme. Kanıtlı gereksinim olmadan kapsam/refactoring genişletme.
+4. Önceki testin source/blob, lock, ortam, oracle/yöntem, ham kanıt ve kapsamı aynıysa yeniden kullan; etkilenen ve zorunlu testleri çalıştır, hatayı gider. Tam birleşik regresyon gerekiyorsa tek doğrulanmış ürün tabanında gerçekleştir. D0/DEV, tarihsel, gerçek ve bağımsız kanıt ayrı; PASS/FAIL/NOT_RUN/BLOCKED/HOLD doğru tutulur.
+5. Yetki ve teknik preflight tamam olan hazır kaynakları bağımsız nihai kabulü bekletmeden kontrollü kanonik ürüne aktar; açık gerçek kabul kapıları HOLD kalır. Güncel HEAD, path/blob, gerçek çakışma, API/DB/event/lock, manifest, exact test kanıtı, expected-parent non-force, geri okuma ve scoped revert zorunlu. Paralel commit'i ezme; yalnız ilgili farkı uzlaştır. İzinsiz toplu merge/rebase, force push, dal silme veya main aktarımı yok.
+6. Mevcut ID altında kaynak/test/entegrasyon/gerçek ortam/nihai kabul aşamalarını ayrı kaydet. Gerçek kök engel kapanınca tüm gerçek bağımlı ID'leri tekrar değerlendir. Başka şartı açık olanı DONE/READY yapma. Yeni alt kanıtı yeni görev veya ikinci DONE sayma.
+7. Fonksiyon ve bakım kaydını, GOAL_INTEGRATION ana JSON ve türetilmiş MD/CSV/Excel görünümünü tek doğrulanmış snapshot'tan eşitle. Ürün değişikliği, kaynak bütünlüğü, test, görev deltasını kaydet; sonraki uygulanabilir işe geç.
+
+### Paralel çalışma hatları (mevcut ID'lerin koordinasyon grupları; yeni görev değildir)
+| Hat | Öncelik ve kapsam | Önerilen araç / somut çıkış |
+|---|---|---|
+| P01 | P0 T02 gerçek HUMAN IAM/ORG | ChatGPT + Antigravity: mevcut A10 oturum/ORG/binder kaynaklarından gerçek issuer, durable revocation, proje üyeliği/rol/izin ve tenant izolasyonu; yetkili geçiş, iptal/çapraz proje reddi |
+| P02 | P0 CL05/C1 | Codex: Sharp 0.35.6/libvips 8.18.8 native build, provenance/lock/SRI, etkilenen build/typecheck/regresyon, kontrollü C1 aktarımı |
+| P03 | P0 CL06 | Antigravity: mevcut C10/D3 fiziksel kanıtı yeniden kullan, immutable OCI/runtime lock, lisans ve güvenlik/connector koşulları, bağımsız kararları yetkili kaynağa bağla |
+| P04 | P0 T03 | ChatGPT + Codex: mevcut Project/WorkItem şema, WorkType yayını, revision/scope/same-ID readback, event/digest; izinli migration ayrı |
+| P05 | P0 T04 | ChatGPT + Codex: mevcut T1 atomik fence/idempotency, korumalı COMMIT, rollback/outbox/receipt ve belirsiz sonuç recovery; gerçek bağımlılıklar korunur |
+| P06 | P0 T05–T07 | ChatGPT + Antigravity: CEO create/readback, DAG/scheduler, admission/runtime/cancel/retry/recovery, retained history ve sonuç akışı |
+| P07 | P1 T08 | ChatGPT + Codex: Model Gateway, model/cost/budget, Skills, Memory/Knowledge/retrieval/provenance ve evidence bağlantıları |
+| P08 | P1 T11 | Codex + Antigravity: CEO paneli, Project/Task/Agent/ORG/Model/Skills/Knowledge/Security/Budget/Evidence ve 2.5D Office; gerçek ve D0 veri ayrı |
+| P09 | P1 T09/T10 | ChatGPT: QA/Evidence/IV mevcut bağlantıları; bağımsız IV kararı ayrı |
+| P10 | P0 CL07/W8 | Codex + Antigravity: kaynak incelemesi, güvenlik/lisans/bağımlılık preflight, resmî C07 → gerçek Chromium C08 → bağımsız C05 → kabul |
+| P11 | P2 EXCEL/OBLIGATION | Gerçek bağımsız kapsam ve mevcut yol haritası; RESEARCH kritik yolu korunur |
+| P12 | Sürekli katalog/bakım | ChatGPT: mevcut stable ID, path/sembol, girdi/çıktı, bağımlılık, arıza/teşhis/onarım, sürüm/test/rollback/sahip |
+
+Araç adları önerilen koordinasyondur; yetki veya aktif görev alımı değildir. ChatGPT kendi yapabildiği kodu/entegrasyonu devretmez. Codex/Antigravity gerçek yerel erişim ve mevcut izin ile uygun işi yapabilir. Aynı dosyada veri kaybı/gerçek çakışma önlenir; kişisel yazıcı tahsisi tek başına veto değildir. Fiziksel devrin içeriği: mevcut ID, exact base/head, dosya/sembol, lock/ortam, komut, giriş/çıkış şartı, kanıt ve rollback. Otomatik sohbetler arası iletişim ya da arka plan icrası varsayılmaz.
+
+### Başlangıç ve kapanış disiplini
+11.12.2026 doğrulanmış tarihsel başlangıç: ürün b58f425e9ae083286566d86a4ef1e43bb75da91d, aday c8a0a96b9a738d5902c956697e8cddb23ce255fd, governance 98d9555791f71bf6739e5308c2c2e673be9c21ba. Manifest 611/612, tek fark C1 frontend package-lock.json. 179 mevcut ID: 45 DONE, 87 BLOCKED, 21 HOLD, 26 PLANNED, 0 READY; 134 açık. Bu sayıların her tur güncel HEAD'de yeniden doğrulanması zorunludur. Kayıtlı 1490 ve bildirilen 1499 backend test sayısı, eski 609/610 alanları, eski türetilmiş görünümler ve C10 Unix-socket metadata uyarlaması ham kanıtla uzlaştırılacak; kayıt düzeltmesi yeni test/kapanış sayılmaz. Kabul CORE 12/16, UI 21/40, CL06 4/10, W8 3/8, MVP 0/11, IV 0/7 tarihsel snapshot; genel ağırlıklı geliştirme/entegrasyon HESAPLANAMADI. §0.22 sabit ID/delta ve raporlama standardı geçerli.
+
+F0, gerçek IAM issuer/grant/provenance, ORG, tenant isolation, W-A, fencing/idempotency, korumalı kalıcı T1 COMMIT, Security/IV bağımsızlığı, lisans ve kabul şartları korunur. H01 CODE/REPO/izole DEV/kontrollü aktarım yetkileri rutin tekrar onay gerektirmez; gerçek müşteri verisi, secret, PROD/deploy, main, yeni/geniş CI, harcama ve dış etkiler özel yetki şartına bağlı. Bu metin gerçek oturum/grant, fiziksel test, ürün kodu, kabul veya görev statüsü değişikliği değildir. Uygulama promptu: [OPT_EXECUTION_PROMPT.md](OPT_EXECUTION_PROMPT.md). Normal scoped revert ile geri alınır.
