@@ -1,3 +1,9 @@
+## 2026-12-11 — T03/T04 kanonik D0 kaynak aktarımı ve roster doğrulaması
+
+- Kanonik 9951b74a127ef0b3d905ec0655b58a52f74cb832; aday b8d9a36901ea675089a129b0427bce34b4e1b263; [katalog ve exact pinler](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9951b74a127ef0b3d905ec0655b58a52f74cb832/catalog/revisions/H01_T03_T04_SCOPED_READBACK_TRANSFER_20261211.json). 602/602 manifest yol/boyut; 8/8 scoped SHA256; 599 önceki payload blob korunmuştur. 584/604 eşleşme önce/sonra sabit; 591/604 tarihsel kayıt. Yeni birleşik test ve tam rehash NOT_RUN.
+- [CL03/04 exact roster](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/a40cd52e12d039a42c795fd2465ac5bcda3aa148/evidence/antigravity-20261209/T02_CL03_04_159_EXECUTION_PROOF_20261210.json): 159/159 ID, 88+71 ayrık, 12/12 özgün AST modülü/kaynak SHA256. CL03/04:ROSTER DONE yalnız READ_ONLY_REVIEW; imzalı lock/çalışma/kabul HOLD. PR61 25/25 wheel ve 12/12 wrapper raporu korunur; yeni test yok.
+- T02 gerçek IAM/ORG ve T04 strict COMMIT HOLD; T03 gerçek şema/migration ve otorite HOLD. 179 sabit iş: 37 DONE, 104 BLOCKED, 12 HOLD, 26 PLANNED; 142 kalan. Ürün kabulü ve ağırlıklı metrik değişmedi. Normal scoped revert; DB değişikliği yok.
+
 ## 2026-12-09 — E02-10 commit interruption / PR61 CL06 physical delivery review
 
 - Product 042ad8736142094b9f27a0e307d8782650e8af77; RESEARCH b8d9a36901ea675089a129b0427bce34b4e1b263; previous governance 4a96ce80f496c14cf95cd9fe96e7fb3400f6f3d8.

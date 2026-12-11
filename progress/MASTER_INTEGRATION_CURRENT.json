@@ -33156,5 +33156,73 @@
     "evidence": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/94090b8dd11d083e6d970773fb45be5575b21fba/catalog/revisions/H01_T02_APPROVED_SOURCE_TRANSFER_20261211.json",
     "remaining": "Kanonik D0 kaynak aktarımı PASS; ayrı kaynak sahibi onayı beklenmiyor. Gerçek HUMAN issuer/oturum/iptal ve güncel ORG proje üyeliği, rol ve izin otoritesi ile bağımsız kabul eksik. MI-03/04 gerçek kaynak bağlantısını ilerlet; sentetik oturum/role gerçek grant değildir.",
     "rollback": "Scoped revert with default-deny retained; no history rewrite."
+  },
+  "h01_t03_t04_roster_reconciliation_20261211": {
+    "date": "2026-12-11",
+    "previous_governance": "8bf2212084d6a3b5c401b33f503230044b99601e",
+    "previous_canonical": "94090b8dd11d083e6d970773fb45be5575b21fba",
+    "canonical": "9951b74a127ef0b3d905ec0655b58a52f74cb832",
+    "canonical_tree": "e56e1d729288644b7553963b761c7859cfac15e2",
+    "canonical_manifest": "55e31348232afe16a49f891aa95930ba521c5146",
+    "candidate": "b8d9a36901ea675089a129b0427bce34b4e1b263",
+    "scope": "T03/T04 controlled D0 source transfer; no migration, grant, protected COMMIT or acceptance",
+    "catalog": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9951b74a127ef0b3d905ec0655b58a52f74cb832/catalog/revisions/H01_T03_T04_SCOPED_READBACK_TRANSFER_20261211.json",
+    "source_checks": "8/8 scoped exact SHA256; manifest 602/602 path and size; 599 prior payload blobs unchanged; full byte rehash NOT_RUN",
+    "source_alignment": {
+      "before": "584/604",
+      "after": "584/604",
+      "previous_record": "591/604 historical stale comparison",
+      "canonical_entries": 602,
+      "candidate_entries": 604,
+      "candidate_missing_in_canonical": 8,
+      "shared_different": 12,
+      "canonical_only": 6
+    },
+    "roster": {
+      "id": "CL03/04:ROSTER",
+      "scope": "READ_ONLY_REVIEW: recovered list verification only",
+      "reported_provenance": "Antigravity Rev54 selector provenance reported; original command not independently rerun",
+      "evidence": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/a40cd52e12d039a42c795fd2465ac5bcda3aa148/evidence/antigravity-20261209/T02_CL03_04_159_EXECUTION_PROOF_20261210.json",
+      "ids_blob": "78a9d88d29210c0d34e1bf49c19d0dfc8afd1705",
+      "recovered_blob": "e65e4fcb637a530f715a58dddab87306c14bb9b0",
+      "proof_blob": "25d1832e64915e507866addb78335b82d4108ab9",
+      "sorted_ids_sha256": "04ef2f0639a5543b76277538ca56312585c4a7613aba8fe57a00e0a19b8f9c51",
+      "verification": "159 unique IDs = 88 prior + 71 recovered; AST inventory of 12 original source modules and 12/12 manifest hashes match. No fresh execution.",
+      "status": "DONE scoped list review; CL03/04 signed acceptance HOLD"
+    },
+    "runtime": "PR61 reports C50/R9 offline exact 25/25 wheels and 12/12 wrapper tests; formal approved lock/provenance/security gates remain open",
+    "tests_this_turn": "NOT_RUN; exact prior scoped proof reused; canonical combined regression NOT_RUN",
+    "remaining": [
+      "T02 actual trusted HUMAN issuer/session/revocation and dynamic ORG project membership/role/permission",
+      "A10 atomic transfer under existing CL02/03 signed evidence requirements",
+      "T03 approved authority/schema and physical migration",
+      "T04 protected strict COMMIT and approved runtime/DB lock",
+      "independent Security/IV"
+    ],
+    "rollback": "normal scoped revert of 9951b74a and this governance update; no DB changes",
+    "queue": {
+      "before": {
+        "READY": 0,
+        "IN_PROGRESS": 0,
+        "PARTIAL": 0,
+        "BLOCKED": 104,
+        "HOLD": 13,
+        "DONE": 36,
+        "NOT_RUN": 0,
+        "PLANNED": 26
+      },
+      "after": {
+        "READY": 0,
+        "IN_PROGRESS": 0,
+        "PARTIAL": 0,
+        "BLOCKED": 104,
+        "HOLD": 12,
+        "DONE": 37,
+        "NOT_RUN": 0,
+        "PLANNED": 26
+      },
+      "total": 179
+    },
+    "acceptance_delta": 0
   }
 }
