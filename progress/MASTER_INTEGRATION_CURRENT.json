@@ -33250,5 +33250,80 @@
     },
     "rollback": "Normal scoped revert; no migration.",
     "excel": "Physical XLSX not regenerated."
+  },
+  "h01_integrated_d0_and_signed_closure_20261211": {
+    "date": "2026-12-11",
+    "canonical_product": "b58f425e9ae083286566d86a4ef1e43bb75da91d",
+    "canonical_product_tree": "0342a9a2ed0bc8348a94a1d2d0f43750af3c25db",
+    "canonical_manifest_blob": "a01949f903ff0614a0227ad6106c8b21f73ac6e1",
+    "canonical_manifest_entries": 609,
+    "head_of_candidate": "c8a0a96b9a738d5902c956697e8cddb23ce255fd",
+    "candidate_product_tree": "208dcd360e3b175f0e55769eb3b42e270674d559",
+    "candidate_manifest_blob": "34d4aea06044d3e6ef3dd2723fffdcbe44605821",
+    "candidate_manifest_entries": 610,
+    "governance_parent": "3253f35ffa1b0c7580c97bb6705a06ac5a901518",
+    "source_alignment": "611/612 (remaining 1 difference: C1 frontend package-lock.json under CL05 HOLD)",
+    "closed_gates": [
+      "CL01",
+      "CL02",
+      "CL03",
+      "CL04",
+      "A10",
+      "B2"
+    ],
+    "closed_tasks": [
+      "CL03/04:ROSTER",
+      "CL02:SIGNED-LOCK",
+      "CL03:SIGNED",
+      "CL04:SIGNED",
+      "E03-04",
+      "E05-01",
+      "E05-02",
+      "E05-07",
+      "E05-08"
+    ],
+    "unblocked_to_authority_hold": [
+      "E01-01",
+      "E01-02",
+      "E01-03",
+      "E01-04",
+      "E01-05",
+      "E01-06",
+      "E03-08",
+      "E04-09",
+      "E04-10"
+    ],
+    "verification": {
+      "backend_full_suite_c50_r9_py31317": "1490 ran (1472 PASS, 18 opt-in PG/WSL SKIP, 0 FAIL, 0 ERROR)",
+      "studio_0223_cross_stack": "5/5 Python + 55/55 Node TAP PASS",
+      "cl01_cl02_physical_provenance": "python.3.13.17.nupkg + 45 loaded DLLs + 25/25 wheels (808 RECORD files) PASS",
+      "cl06_original_c10_d3_oracle": "pg_rls_diagnostic_0217 10/10 PASS + pg_research_company_diagnostic 3/3 PASS on patched non-root socket-only SCRAM-SHA-256 PG 16.16"
+    },
+    "evidence": [
+      "catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json",
+      "tests/evidence/H01_CL01_CL02_PHYSICAL_CLOSURE_20261211.json",
+      "tests/evidence/H01_CL06_ORIGINAL_C10_D3_ORACLE_PROOF_20261211.json",
+      "tests/evidence/H01_CL06_ORIGINAL_C10_D3_ORACLE_20261211.log"
+    ],
+    "queue_179": {
+      "DONE": 45,
+      "READY": 0,
+      "IN_PROGRESS": 0,
+      "PARTIAL": 0,
+      "BLOCKED": 87,
+      "HOLD": 21,
+      "NOT_RUN": 0,
+      "PLANNED": 26,
+      "remaining": 134
+    },
+    "acceptance_unchanged": {
+      "core": "12/16",
+      "ui": "21/40",
+      "cl06": "4/10",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7"
+    },
+    "rollback": "Normal scoped revert on integration/product-dev, integration/h01-r6-research-unified-20261127, and planning/master-integration-governance."
   }
 }

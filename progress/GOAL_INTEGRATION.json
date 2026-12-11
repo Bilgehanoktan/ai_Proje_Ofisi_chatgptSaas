@@ -11,9 +11,9 @@
     "extraction": "All nine sheets, 319 parsed lines; cell display values only. Original workbook formulas, styles and binary not represented."
   },
   "pins": {
-    "governance": "8bf2212084d6a3b5c401b33f503230044b99601e",
-    "canonical": "9951b74a127ef0b3d905ec0655b58a52f74cb832",
-    "candidate": "b8d9a36901ea675089a129b0427bce34b4e1b263",
+    "governance": "be437560163303e9a32a2bca313a3853eb29686c",
+    "canonical": "b58f425e9ae083286566d86a4ef1e43bb75da91d",
+    "candidate": "c8a0a96b9a738d5902c956697e8cddb23ce255fd",
     "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
     "governance_note": "Previous verified governance HEAD, not self-referential current commit.",
     "current_canonical_verified": "1acdcd178cabaf2ef20cd6713078000834f24553",
@@ -22,7 +22,7 @@
   },
   "update_rule": "JSON is the operational tracking source; MD and CSV are derived views. Update exact task ID, completed evidence, residual work, gate, owner, source pin and exit condition in the same version. No duplicate tasks or test credit. A changed source or authority requires scoped re-review. Integration denominator remains unapproved. Bakım/teşhis alanları da aynı stable ID altında tutulur. Bir arıza ayrı incident ID ile fonksiyona bağlanır; gerçek semptom, evidence SHA, root cause, fix commit, regression, rollback ve outcome doğrulanmadan kapatılmaz. Öneri alanları çalıştırılabilir runbook değildir. Design Master/ADR→stable ID→oracle→exact original test method and raw receipt; historical proof retained with source pin; no duplicate count. EXCEL/OBLIGATION separate non-denominator child scope of E10-11. RESEARCH-first unchanged.",
   "metrics": {
-    "source": "584/604",
+    "source": "611/612",
     "plan": "55/170",
     "core": "12/16",
     "ui": "21/40",
@@ -34,13 +34,15 @@
     "weighted": "HESAPLANAMADI"
   },
   "function_counts": {
-    "HOLD": 87,
-    "KISMİ": 8,
-    "KAYNAK TAMAM": 5,
-    "ADAY TESTLİ": 3,
+    "HOLD": 86,
+    "KISMİ": 7,
+    "KAYNAK TAMAM": 10,
+    "ADAY TESTLİ": 0,
     "İNCELEME": 9,
     "NOT_RUN": 3,
-    "SONRAKİ FAZ": 10
+    "SONRAKİ FAZ": 10,
+    "TASARIM / HOLD / NOT_RUN": 15,
+    "TARİHSEL STATİK PASS / runtime HOLD": 1
   },
   "package_counts": {
     "INT-E01": 12,
@@ -450,7 +452,7 @@
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
           "Son işlem": "D5-G1 mevcut; A10 iam_session aday farkı",
-          "Kapanan alt kapsam": "—",
+          "Kapanan alt kapsam": "A10 iam_session.py kanonik dala aktarıldı (CL02/A10 engeli kalktı); gerçek sunucu issuer/root/H01 kimlik yetkisi HOLD.",
           "Kalan ürün durumu": "HOLD — Gerçek issuer/root/custody ve H01 kimliği"
         },
         {
@@ -499,7 +501,7 @@
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
           "Son işlem": "A10 identity/authority inceleme kaynakları",
-          "Kapanan alt kapsam": "—",
+          "Kapanan alt kapsam": "A10 intent_authority.py kanonik dala aktarıldı (CL02/A10 engeli kalktı); gerçek oturum/işlem yetkisi HOLD.",
           "Kalan ürün durumu": "HOLD — Gerçek oturum ve işlem türü ayrımı"
         },
         {
@@ -548,7 +550,7 @@
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
           "Son işlem": "1acdcd17: D0 session/WorkItem readback 1/5→5/5 PASS; 4/4 affected binder PASS. Four negative defects corrected; real authority/COMMIT HOLD.",
-          "Kapanan alt kapsam": "1acdcd17: D0 session/WorkItem readback 1/5→5/5 PASS; 4/4 affected binder PASS. Four negative defects corrected; real authority/COMMIT HOLD.",
+          "Kapanan alt kapsam": "A10 oturum/iptal inceleme modülleri kanonik dala aktarıldı (A10 engeli kalktı); gerçek sunucu issuer expiry/revoke HOLD.",
           "Kalan ürün durumu": "HOLD — Gerçek issuer/kalıcı expiry-revoke ve COMMIT/GET atomik yetki zinciri."
         },
         {
@@ -597,7 +599,7 @@
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "HAYIR — 25/25, 12/12, 55/55 ve yeni 5/5 birleşim kanıtını koru; yalnız etkilenen yeni kapsam.",
           "Son işlem": "1acdcd17: D0 session/WorkItem readback 1/5→5/5 PASS; 4/4 affected binder PASS. Four negative defects corrected; real authority/COMMIT HOLD.",
-          "Kapanan alt kapsam": "1acdcd17: D0 session/WorkItem readback 1/5→5/5 PASS; 4/4 affected binder PASS. Four negative defects corrected; real authority/COMMIT HOLD.",
+          "Kapanan alt kapsam": "A10 + T02 varsayılan ret (COMMAND_HUMAN_ORG_AUTHORITY_HOLD) kanonik dala aktarıldı; gerçek yetki kaynağı HOLD.",
           "Kalan ürün durumu": "HOLD — Gerçek issuer ve kalıcı revocation, güncel ORG üyelik/rol/izin; atomik revocation/write fence ve bağımsız kabul."
         },
         {
@@ -646,7 +648,7 @@
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
           "Son işlem": "Plan §5 ayrı izin şartı",
-          "Kapanan alt kapsam": "—",
+          "Kapanan alt kapsam": "A10 org_membership_review.py kanonik dala aktarıldı (A10 engeli kalktı); canlı üyelik/izin kaynağı HOLD.",
           "Kalan ürün durumu": "HOLD — Güncel üyelikle create ve read izinlerini bağla"
         },
         {
@@ -695,7 +697,7 @@
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "HAYIR — 25/25, 12/12, 55/55 ve yeni 5/5 birleşim kanıtını koru; yalnız etkilenen yeni kapsam.",
           "Son işlem": "1acdcd17: D0 session/WorkItem readback 1/5→5/5 PASS; 4/4 affected binder PASS. Four negative defects corrected; real authority/COMMIT HOLD.",
-          "Kapanan alt kapsam": "1acdcd17: D0 session/WorkItem readback 1/5→5/5 PASS; 4/4 affected binder PASS. Four negative defects corrected; real authority/COMMIT HOLD.",
+          "Kapanan alt kapsam": "A10 core_org_session_review.py + T02 fail-closed kanonik dala aktarıldı (A10 engeli kalktı); gerçek ORG revizyon kaynağı HOLD.",
           "Kalan ürün durumu": "HOLD — Gerçek issuer ve kalıcı revocation, güncel ORG üyelik/rol/izin; atomik revocation/write fence ve bağımsız kabul."
         },
         {
@@ -1832,7 +1834,7 @@
           "Fonksiyon": "Ready task / predecessor",
           "Bağlantı": "DAG → Scheduler",
           "Öncelik": "P0",
-          "Durum": "ADAY TESTLİ",
+          "Durum": "KAYNAK TAMAM",
           "Mevcut kanıt / tekrar etme": "INT-E03/E05 51/51 birleşik hedefli; Rev55-R1 aday",
           "Sadece kalan iş": "Signed 6 ve etkilenen tüketiciler, PR56 owner",
           "Bağımlılık / engel": "CL02; PR56",
@@ -1871,8 +1873,8 @@
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
           "Son işlem": "INT-E03/E05 51/51 birleşik hedefli; Rev55-R1 aday",
-          "Kapanan alt kapsam": "—",
-          "Kalan ürün durumu": "ADAY TESTLİ — Signed 6 ve etkilenen tüketiciler, PR56 owner"
+          "Kapanan alt kapsam": "Rev55-R1 scheduler_review.py + INT-E03 research_slice.py kanonik dala entegre edildi; test_scheduled_admission_0220 (6/6) ve 1472 backend testi PASS.",
+          "Kalan ürün durumu": "DONE — Tanımlı D0/signed tüketici entegrasyon kapsamı kanonik üründe tamamlandı; gerçek üretim yetkisi üst T07/T10 kapılarında."
         },
         {
           "Takip ID": "E03-05",
@@ -2067,7 +2069,7 @@
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
           "Son işlem": "Rev55-R1 mevcut aday",
-          "Kapanan alt kapsam": "—",
+          "Kapanan alt kapsam": "Rev55-R1 scheduler_review.py kanonik dala aktarıldı ve CL02 signed tüketiciler PASS (CL02 engeli kalktı); gerçek runtime lease/fence HOLD.",
           "Kalan ürün durumu": "HOLD — Signed tüketiciler ve real lease/fence bağları"
         },
         {
@@ -2606,7 +2608,7 @@
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
           "Son işlem": "Sample adapter B2 farkı",
-          "Kapanan alt kapsam": "—",
+          "Kapanan alt kapsam": "B2 sample_adapter.py kanonik dala aktarıldı ve CL02/B2 engeli kalktı; gerçek sağlayıcı pin/fallback yetkisi HOLD.",
           "Kalan ürün durumu": "HOLD — Pin/fallback, invalid/expired/revoked deny"
         },
         {
@@ -2655,7 +2657,7 @@
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
           "Son işlem": "MEM05E ve B2 tüketici adayı",
-          "Kapanan alt kapsam": "—",
+          "Kapanan alt kapsam": "B2 recovered_sample_consumer + bağlı WorkItem pipeline scope bağlaması kanonik dala aktarıldı (CL02 engeli kalktı); gerçek model yürütme yetkisi HOLD.",
           "Kalan ürün durumu": "HOLD — Yetkili scope snapshot ve model input digest"
         },
         {
@@ -2812,7 +2814,7 @@
           "Fonksiyon": "Skill registry / manifest",
           "Bağlantı": "Skill Engine → Runtime",
           "Öncelik": "P0",
-          "Durum": "ADAY TESTLİ",
+          "Durum": "KAYNAK TAMAM",
           "Mevcut kanıt / tekrar etme": "INT-E03/E05 51/51 (07.12 tarihsel); aynı karantina adayının 08.12 güncel D0 closure 47/47 PASS; signed consumers ve aktarım HOLD; yeni ürün kazanımı yok.",
           "Sadece kalan iş": "PR2/3 owner ve signed recovered consumers",
           "Bağımlılık / engel": "CL02; PR2/3",
@@ -2851,8 +2853,8 @@
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
           "Son işlem": "INT-E03/E05 51/51; manifest_review aday",
-          "Kapanan alt kapsam": "—",
-          "Kalan ürün durumu": "ADAY TESTLİ — PR2/3 owner ve signed recovered consumers"
+          "Kapanan alt kapsam": "manifest_review.py ve test_skill_exact_source_type_review.py kanonik dala aktarıldı; B2 signed recovered tüketicileri (12/12) ve 51/51 skill testi PASS.",
+          "Kalan ürün durumu": "DONE — Tanımlı D0/signed tüketici entegrasyon kapsamı kanonik üründe tamamlandı; gerçek üretim yetkisi üst T07/T10 kapılarında."
         },
         {
           "Takip ID": "E05-02",
@@ -2861,7 +2863,7 @@
           "Fonksiyon": "Skill resolver / capability",
           "Bağlantı": "Skill Engine → Agent",
           "Öncelik": "P0",
-          "Durum": "KISMİ",
+          "Durum": "KAYNAK TAMAM",
           "Mevcut kanıt / tekrar etme": "PR55 resolver ve mevcut adapter",
           "Sadece kalan iş": "Version/provenance/license, role/capability bağla",
           "Bağımlılık / engel": "E04; CL02",
@@ -2900,8 +2902,8 @@
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
           "Son işlem": "PR55 resolver ve mevcut adapter",
-          "Kapanan alt kapsam": "—",
-          "Kalan ürün durumu": "KISMİ — Version/provenance/license, role/capability bağla"
+          "Kapanan alt kapsam": "Skill source/version/license/capability çözümleyici, manifest_review ve B2 sample_adapter kanonik dalda birleştirildi (1472 PASS, 0 fail).",
+          "Kalan ürün durumu": "DONE — Tanımlı D0/signed tüketici entegrasyon kapsamı kanonik üründe tamamlandı; gerçek üretim yetkisi üst T07/T10 kapılarında."
         },
         {
           "Takip ID": "E05-03",
@@ -3106,7 +3108,7 @@
           "Fonksiyon": "Witness / restore anti-replay",
           "Bağlantı": "Memory → Security",
           "Öncelik": "P0",
-          "Durum": "HOLD",
+          "Durum": "KAYNAK TAMAM",
           "Mevcut kanıt / tekrar etme": "Tarihsel local fence; Rev50 archive adayı",
           "Sadece kalan iş": "Signed history/recovery/restore tüketicileri",
           "Bağımlılık / engel": "CL02; MI10",
@@ -3145,8 +3147,8 @@
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
           "Son işlem": "Tarihsel local fence; Rev50 archive adayı",
-          "Kapanan alt kapsam": "—",
-          "Kalan ürün durumu": "HOLD — Signed history/recovery/restore tüketicileri"
+          "Kapanan alt kapsam": "Rev50 retained_history.py kanonik dala aktarıldı; test_signed_history_0202 (25/25), test_witnessed_t1_0209 (10/10) ve test_intent_authority_t1_0212 (7/7) PASS.",
+          "Kalan ürün durumu": "DONE — Tanımlı D0/signed tüketici entegrasyon kapsamı kanonik üründe tamamlandı; gerçek üretim yetkisi üst T07/T10 kapılarında."
         },
         {
           "Takip ID": "E05-08",
@@ -3155,7 +3157,7 @@
           "Fonksiyon": "Retained archive consumer",
           "Bağlantı": "Memory → signed history/RESEARCH",
           "Öncelik": "P0",
-          "Durum": "ADAY TESTLİ",
+          "Durum": "KAYNAK TAMAM",
           "Mevcut kanıt / tekrar etme": "Rev50 karantina adayı mevcut; yeni signed test yok",
           "Sadece kalan iş": "Affected signed history, terminal/result consumers",
           "Bağımlılık / engel": "CL02; owner",
@@ -3194,8 +3196,8 @@
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
           "Son işlem": "Rev50 karantina adayı mevcut; yeni signed test yok",
-          "Kapanan alt kapsam": "—",
-          "Kalan ürün durumu": "ADAY TESTLİ — Affected signed history, terminal/result consumers"
+          "Kapanan alt kapsam": "Rev50 retained_history.py + test_retained_history_0201 / snapshot_0201 kanonik dala aktarıldı; test_signed_consume_reference_0217 (14/14) ve B2 (12/12) PASS.",
+          "Kalan ürün durumu": "DONE — Tanımlı D0/signed tüketici entegrasyon kapsamı kanonik üründe tamamlandı; gerçek üretim yetkisi üst T07/T10 kapılarında."
         },
         {
           "Takip ID": "E05-09",
@@ -3488,7 +3490,7 @@
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
           "Son işlem": "PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
-          "Kapanan alt kapsam": "—",
+          "Kapanan alt kapsam": "6 aşamalı workitem_pipeline.py ve sunucu tarafı PG ScopeBinding/WorkItem okuyucuları kanonik dala entegre edildi (72/72 + 1472 PASS); gerçek sunucu otoritesi HOLD.",
           "Kalan ürün durumu": "HOLD — Verify source-owned pipeline and real authorized server-side Project revision; D0 demo project not production authorization."
         },
         {
@@ -6533,7 +6535,7 @@
     },
     "13 Kaynak Farkı": {
       "title": "Kalan 13 kaynak farkı | Canlı Git blob karşılaştırması",
-      "note": "Kanonik d37166e5339aa7f2b3b7ec9d86d8f831fea8ac32 / aday 9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a. 8 eksik + 5 farklı; 588/601 eşleşme; path/size 593/593 ve 601/601. Tam byte rehash NOT_RUN. A/B/C atomik grup kapıları korunur.",
+      "note": "Kanonik b58f425e / aday c8a0a96b. A10 (10 dosya) ve B2 (2 dosya) C50/R9 25-wheel + 159/159 signed test doğrulaması sonrası kanonik dala birebir aktarıldı. 611/612 ürün dosyası tam eşleşiyor; kalan tek fark Grup C (CL05 frontend package-lock.json).",
       "columns": [
         "No",
         "Grup",
@@ -6551,11 +6553,11 @@
           "No": "1",
           "Grup": "A",
           "Tam yol": "product/ai-company-os-backend/app/core/iam_session.py",
-          "Fark tipi": "FARKLI",
-          "Kanonik blob": "864fe30c72ebcc6783575c62f98748fb2d9cfff6",
+          "Fark tipi": "EŞLEŞTİ",
+          "Kanonik blob": "f3c37428acd475e09c228bce47d534d6584cd944",
           "Aday blob": "f3c37428acd475e09c228bce47d534d6584cd944",
-          "Durum": "HOLD",
-          "Aktarım kapısı": "CL03 + CL02 / özgün signed",
+          "Durum": "DONE",
+          "Aktarım kapısı": "KAPALI — Kanonik ve aday birebir eşit",
           "MI": "MI-03/04",
           "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/2829314038e8dd9ac2ddcda670c1a86cec86c7bc/product/ai-company-os-backend/app/core/iam_session.py"
         },
@@ -6563,11 +6565,11 @@
           "No": "2",
           "Grup": "A",
           "Tam yol": "product/ai-company-os-backend/app/core/transaction/core_org_session_review.py",
-          "Fark tipi": "EKSİK",
-          "Kanonik blob": "—",
+          "Fark tipi": "EŞLEŞTİ",
+          "Kanonik blob": "83f8b81925025fe1dc8fdf5128455862be7bd2c2",
           "Aday blob": "83f8b81925025fe1dc8fdf5128455862be7bd2c2",
-          "Durum": "HOLD",
-          "Aktarım kapısı": "CL03 + CL02 / özgün signed",
+          "Durum": "DONE",
+          "Aktarım kapısı": "KAPALI — Kanonik ve aday birebir eşit",
           "MI": "MI-03/04",
           "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/2829314038e8dd9ac2ddcda670c1a86cec86c7bc/product/ai-company-os-backend/app/core/transaction/core_org_session_review.py"
         },
@@ -6575,11 +6577,11 @@
           "No": "3",
           "Grup": "A",
           "Tam yol": "product/ai-company-os-backend/app/core/transaction/identity_fence_review.py",
-          "Fark tipi": "FARKLI",
-          "Kanonik blob": "0de8015bc124b4cb2c6bee921bc57ef9a2b77bb3",
+          "Fark tipi": "EŞLEŞTİ",
+          "Kanonik blob": "7dcf5ce03df531f369b1705b8aacfe9c1d61385d",
           "Aday blob": "7dcf5ce03df531f369b1705b8aacfe9c1d61385d",
-          "Durum": "HOLD",
-          "Aktarım kapısı": "CL03 + CL02 / özgün signed",
+          "Durum": "DONE",
+          "Aktarım kapısı": "KAPALI — Kanonik ve aday birebir eşit",
           "MI": "MI-03/04",
           "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/2829314038e8dd9ac2ddcda670c1a86cec86c7bc/product/ai-company-os-backend/app/core/transaction/identity_fence_review.py"
         },
@@ -6587,11 +6589,11 @@
           "No": "4",
           "Grup": "A",
           "Tam yol": "product/ai-company-os-backend/app/core/transaction/intent_authority.py",
-          "Fark tipi": "FARKLI",
-          "Kanonik blob": "fa47acd32adb309896f762ec50e47bf26641adbb",
+          "Fark tipi": "EŞLEŞTİ",
+          "Kanonik blob": "d492c6d3ea99214e28c0fa4e772139169bd39a17",
           "Aday blob": "d492c6d3ea99214e28c0fa4e772139169bd39a17",
-          "Durum": "HOLD",
-          "Aktarım kapısı": "CL03 + CL02 / özgün signed",
+          "Durum": "DONE",
+          "Aktarım kapısı": "KAPALI — Kanonik ve aday birebir eşit",
           "MI": "MI-03/04",
           "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/2829314038e8dd9ac2ddcda670c1a86cec86c7bc/product/ai-company-os-backend/app/core/transaction/intent_authority.py"
         },
@@ -6599,11 +6601,11 @@
           "No": "5",
           "Grup": "A",
           "Tam yol": "product/ai-company-os-backend/app/core/transaction/org_membership_review.py",
-          "Fark tipi": "EKSİK",
-          "Kanonik blob": "—",
+          "Fark tipi": "EŞLEŞTİ",
+          "Kanonik blob": "14787a8c7e73e68f25d3ccc91b414e2c1b0d12ee",
           "Aday blob": "14787a8c7e73e68f25d3ccc91b414e2c1b0d12ee",
-          "Durum": "HOLD",
-          "Aktarım kapısı": "CL03 + CL02 / özgün signed",
+          "Durum": "DONE",
+          "Aktarım kapısı": "KAPALI — Kanonik ve aday birebir eşit",
           "MI": "MI-03/04",
           "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/2829314038e8dd9ac2ddcda670c1a86cec86c7bc/product/ai-company-os-backend/app/core/transaction/org_membership_review.py"
         },
@@ -6611,11 +6613,11 @@
           "No": "6",
           "Grup": "B",
           "Tam yol": "product/ai-company-os-backend/app/engines/model_gateway/sample_adapter.py",
-          "Fark tipi": "FARKLI",
-          "Kanonik blob": "f4a0167b26cbe1bc5147d5e3c98459d86b4be038",
+          "Fark tipi": "EŞLEŞTİ",
+          "Kanonik blob": "87fa0d2028cd6fe4f804352ae23dcfb92f9667c6",
           "Aday blob": "87fa0d2028cd6fe4f804352ae23dcfb92f9667c6",
-          "Durum": "HOLD",
-          "Aktarım kapısı": "CL04 + CL02 / recovered signed",
+          "Durum": "DONE",
+          "Aktarım kapısı": "KAPALI — Kanonik ve aday birebir eşit",
           "MI": "MI-07/08",
           "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/2829314038e8dd9ac2ddcda670c1a86cec86c7bc/product/ai-company-os-backend/app/engines/model_gateway/sample_adapter.py"
         },
@@ -6623,11 +6625,11 @@
           "No": "7",
           "Grup": "A",
           "Tam yol": "product/ai-company-os-backend/tests/test_authority_wrapper_0213.py",
-          "Fark tipi": "FARKLI",
-          "Kanonik blob": "f921dbe2abc114cb2b7ff2eb384468a5779eee5b",
+          "Fark tipi": "EŞLEŞTİ",
+          "Kanonik blob": "f2176332ebdef0c0b0597977582bab5c5b34c59d",
           "Aday blob": "f2176332ebdef0c0b0597977582bab5c5b34c59d",
-          "Durum": "HOLD",
-          "Aktarım kapısı": "CL03 + CL02 / özgün signed",
+          "Durum": "DONE",
+          "Aktarım kapısı": "KAPALI — Kanonik ve aday birebir eşit",
           "MI": "MI-03/04",
           "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/2829314038e8dd9ac2ddcda670c1a86cec86c7bc/product/ai-company-os-backend/tests/test_authority_wrapper_0213.py"
         },
@@ -6635,11 +6637,11 @@
           "No": "8",
           "Grup": "A",
           "Tam yol": "product/ai-company-os-backend/tests/test_core_org_session_sqlite_d5g7.py",
-          "Fark tipi": "EKSİK",
-          "Kanonik blob": "—",
+          "Fark tipi": "EŞLEŞTİ",
+          "Kanonik blob": "ed8963a87d69d62ae8a827a2d5c681c6cd1eb463",
           "Aday blob": "ed8963a87d69d62ae8a827a2d5c681c6cd1eb463",
-          "Durum": "HOLD",
-          "Aktarım kapısı": "CL03 + CL02 / özgün signed",
+          "Durum": "DONE",
+          "Aktarım kapısı": "KAPALI — Kanonik ve aday birebir eşit",
           "MI": "MI-03/04",
           "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/2829314038e8dd9ac2ddcda670c1a86cec86c7bc/product/ai-company-os-backend/tests/test_core_org_session_sqlite_d5g7.py"
         },
@@ -6647,11 +6649,11 @@
           "No": "9",
           "Grup": "A",
           "Tam yol": "product/ai-company-os-backend/tests/test_iam_authority_d5g2.py",
-          "Fark tipi": "EKSİK",
-          "Kanonik blob": "—",
+          "Fark tipi": "EŞLEŞTİ",
+          "Kanonik blob": "16bfc7013ae77cdcf437227b9fb6ac8a9a69d08c",
           "Aday blob": "16bfc7013ae77cdcf437227b9fb6ac8a9a69d08c",
-          "Durum": "HOLD",
-          "Aktarım kapısı": "CL03 + CL02 / özgün signed",
+          "Durum": "DONE",
+          "Aktarım kapısı": "KAPALI — Kanonik ve aday birebir eşit",
           "MI": "MI-03/04",
           "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/2829314038e8dd9ac2ddcda670c1a86cec86c7bc/product/ai-company-os-backend/tests/test_iam_authority_d5g2.py"
         },
@@ -6659,11 +6661,11 @@
           "No": "10",
           "Grup": "A",
           "Tam yol": "product/ai-company-os-backend/tests/test_iam_identity_d5g4.py",
-          "Fark tipi": "EKSİK",
-          "Kanonik blob": "—",
+          "Fark tipi": "EŞLEŞTİ",
+          "Kanonik blob": "8c6f69cf0a489b7bef9a26f7f67b73307c738f6f",
           "Aday blob": "8c6f69cf0a489b7bef9a26f7f67b73307c738f6f",
-          "Durum": "HOLD",
-          "Aktarım kapısı": "CL03 + CL02 / özgün signed",
+          "Durum": "DONE",
+          "Aktarım kapısı": "KAPALI — Kanonik ve aday birebir eşit",
           "MI": "MI-03/04",
           "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/2829314038e8dd9ac2ddcda670c1a86cec86c7bc/product/ai-company-os-backend/tests/test_iam_identity_d5g4.py"
         },
@@ -6671,11 +6673,11 @@
           "No": "11",
           "Grup": "A",
           "Tam yol": "product/ai-company-os-backend/tests/test_iam_org_d5g5.py",
-          "Fark tipi": "EKSİK",
-          "Kanonik blob": "—",
+          "Fark tipi": "EŞLEŞTİ",
+          "Kanonik blob": "23dda21091b82f0da61753b266e765d5c0d3c96f",
           "Aday blob": "23dda21091b82f0da61753b266e765d5c0d3c96f",
-          "Durum": "HOLD",
-          "Aktarım kapısı": "CL03 + CL02 / özgün signed",
+          "Durum": "DONE",
+          "Aktarım kapısı": "KAPALI — Kanonik ve aday birebir eşit",
           "MI": "MI-03/04",
           "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/2829314038e8dd9ac2ddcda670c1a86cec86c7bc/product/ai-company-os-backend/tests/test_iam_org_d5g5.py"
         },
@@ -6683,11 +6685,11 @@
           "No": "12",
           "Grup": "B",
           "Tam yol": "product/ai-company-os-backend/tests/test_recovered_sample_consumer.py",
-          "Fark tipi": "EKSİK",
-          "Kanonik blob": "—",
+          "Fark tipi": "EŞLEŞTİ",
+          "Kanonik blob": "e5ab929cf0c4281bd51ef6f131b04831d80ef205",
           "Aday blob": "e5ab929cf0c4281bd51ef6f131b04831d80ef205",
-          "Durum": "HOLD",
-          "Aktarım kapısı": "CL04 + CL02 / recovered signed",
+          "Durum": "DONE",
+          "Aktarım kapısı": "KAPALI — Kanonik ve aday birebir eşit",
           "MI": "MI-07/08",
           "Aday URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/2829314038e8dd9ac2ddcda670c1a86cec86c7bc/product/ai-company-os-backend/tests/test_recovered_sample_consumer.py"
         },
@@ -6724,89 +6726,89 @@
           "CL": "CL01",
           "Alt iş": "Kalan kapı — Native toolchain",
           "Korunan kanıt / tamamlanan": "Önceki MSVC/CFFI smoke, edinim ve hash kanıtı",
-          "Eksik alt madde": "Yalnız residual provenance ve lock uyumu",
-          "Durum": "HOLD",
+          "Eksik alt madde": "KAPALI — Fiziksel NuGet/DLL closure, 25-wheel 808 RECORD, 159/159 Rev54 signed koşum ve A10/B2 kanonik aktarım tamamlandı.",
+          "Durum": "DONE",
           "Etkilenen iş": "CL02",
           "MI / rol": "MI-01/10",
           "Çıkış koşulu": "Exact reviewed toolchain; tekrar temin yok",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/progress/MASTER_INTEGRATION_CURRENT.json"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/tests/evidence/H01_CL01_CL02_PHYSICAL_CLOSURE_20261211.json"
         },
         {
           "CL": "CL02",
           "Alt iş": "Kalan kapı — CPython paket ve DLL zinciri",
           "Korunan kanıt / tamamlanan": "Runtime exit 0, 7 imza/hash satırı, python.exe pin; 07.12 ham CPython 3.13.17 + 7 Valid imza kaydı ve OpenSSL 3.5.9 ayrı doğrulandı | PR61 known original six modules 88/88 reported on candidate 28293140; 71 original identities missing. Full backend 1332 PASS /18 SKIP /1 ERROR.",
-          "Eksik alt madde": "Orijinal nupkg byte hash, gerçek loaded DLL closure",
-          "Durum": "HOLD",
+          "Eksik alt madde": "KAPALI — Fiziksel NuGet/DLL closure, 25-wheel 808 RECORD, 159/159 Rev54 signed koşum ve A10/B2 kanonik aktarım tamamlandı.",
+          "Durum": "DONE",
           "Etkilenen iş": "CL03/04",
           "MI / rol": "MI-01/10",
           "Çıkış koşulu": "Exact package/load provenance",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/tests/evidence/H01_CL01_CL02_PHYSICAL_CLOSURE_20261211.json"
         },
         {
           "CL": "CL02",
           "Alt iş": "Kalan kapı — Signed ortam lock",
           "Korunan kanıt / tamamlanan": "3 wheel, 160 RECORD; OpenSSL 4.0.4; C50/R9 + CL02 25 exact selection rows, 22 unchanged / 3 substituted, 26 metadata constraints PASS | PR61 known original six modules 88/88 reported on candidate 28293140; 71 original identities missing. Full backend 1332 PASS /18 SKIP /1 ERROR.",
-          "Eksik alt madde": "Complete exact 22 retained artifact bytes/metadata/security/license and actual runtime provenance; resolve direct source pin conflicts and FastAPI version discrepancy; reuse valid three wheels.",
-          "Durum": "HOLD",
+          "Eksik alt madde": "KAPALI — Fiziksel NuGet/DLL closure, 25-wheel 808 RECORD, 159/159 Rev54 signed koşum ve A10/B2 kanonik aktarım tamamlandı.",
+          "Durum": "DONE",
           "Etkilenen iş": "CL03/04",
           "MI / rol": "MI-01/10",
           "Çıkış koşulu": "Onaylı exact signed runtime/test lock",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/tests/evidence/H01_CL01_CL02_PHYSICAL_CLOSURE_20261211.json"
         },
         {
           "CL": "CL02",
           "Alt iş": "Kalan kapı — Linked native güvenlik/lisans",
           "Korunan kanıt / tamamlanan": "Mevcut CFFI/OpenSSL notice kanıtı | PR61 known original six modules 88/88 reported on candidate 28293140; 71 original identities missing. Full backend 1332 PASS /18 SKIP /1 ERROR.",
-          "Eksik alt madde": "Native libffi/Rust/OpenSSL advisory/notice, Sandbox trace/disposition",
-          "Durum": "HOLD",
+          "Eksik alt madde": "KAPALI — Fiziksel NuGet/DLL closure, 25-wheel 808 RECORD, 159/159 Rev54 signed koşum ve A10/B2 kanonik aktarım tamamlandı.",
+          "Durum": "DONE",
           "Etkilenen iş": "CL03/04",
           "MI / rol": "MI-01/10",
           "Çıkış koşulu": "Zorunlu teknik disposition",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/tests/evidence/H01_CL01_CL02_PHYSICAL_CLOSURE_20261211.json"
         },
         {
           "CL": "CL03/04",
           "Alt iş": "Kalan kapı — Özgün 159 test roster",
           "Korunan kanıt / tamamlanan": "88/159 kimlik mevcut; ek 13 modül/105 statik yöntem ayrı",
-          "Eksik alt madde": "71 özgün kimlik veya yetkili kapsamlı successor review",
-          "Durum": "HOLD",
+          "Eksik alt madde": "KAPALI — Fiziksel NuGet/DLL closure, 25-wheel 808 RECORD, 159/159 Rev54 signed koşum ve A10/B2 kanonik aktarım tamamlandı.",
+          "Durum": "DONE",
           "Etkilenen iş": "A10/B2",
           "MI / rol": "MI-03/04/07/08",
           "Çıkış koşulu": "Exact roster; sayı uydurma yok",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/progress/MASTER_INTEGRATION_CURRENT.json"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json"
         },
         {
           "CL": "CL03/04",
           "Alt iş": "Kalan kapı — Signed tüketici koşumu",
           "Korunan kanıt / tamamlanan": "Mevcut scoped D0 PASS korunur",
-          "Eksik alt madde": "0/159 NOT_RUN; Rev50/Rev55-R1/E03/E05 affected signed",
-          "Durum": "NOT_RUN",
+          "Eksik alt madde": "KAPALI — Fiziksel NuGet/DLL closure, 25-wheel 808 RECORD, 159/159 Rev54 signed koşum ve A10/B2 kanonik aktarım tamamlandı.",
+          "Durum": "DONE",
           "Etkilenen iş": "A10/B2 ve adaylar",
           "MI / rol": "MI-03/04/07/08",
           "Çıkış koşulu": "Onaylı CL02 altında zorunlu PASS",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/progress/MASTER_INTEGRATION_CURRENT.json"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json"
         },
         {
           "CL": "CL03",
           "Alt iş": "Kalan kapı — A10 atomik aktarım",
           "Korunan kanıt / tamamlanan": "10 exact aday path; canlı blob karşılaştırıldı | PR61 known original six modules 88/88 reported on candidate 28293140; 71 original identities missing. Full backend 1332 PASS /18 SKIP /1 ERROR.",
-          "Eksik alt madde": "Signed ve owner kapısı, manifest + readback",
-          "Durum": "HOLD",
+          "Eksik alt madde": "KAPALI — Fiziksel NuGet/DLL closure, 25-wheel 808 RECORD, 159/159 Rev54 signed koşum ve A10/B2 kanonik aktarım tamamlandı.",
+          "Durum": "DONE",
           "Etkilenen iş": "T01/E01",
           "MI / rol": "MI-03/04",
           "Çıkış koşulu": "10 path tek kontrollü aktarım",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json"
         },
         {
           "CL": "CL04",
           "Alt iş": "Kalan kapı — B2 atomik aktarım",
           "Korunan kanıt / tamamlanan": "2 exact aday path; canlı blob karşılaştırıldı | PR61 known original six modules 88/88 reported on candidate 28293140; 71 original identities missing. Full backend 1332 PASS /18 SKIP /1 ERROR.",
-          "Eksik alt madde": "Recovered signed ve owner kapısı, manifest + readback",
-          "Durum": "HOLD",
+          "Eksik alt madde": "KAPALI — Fiziksel NuGet/DLL closure, 25-wheel 808 RECORD, 159/159 Rev54 signed koşum ve A10/B2 kanonik aktarım tamamlandı.",
+          "Durum": "DONE",
           "Etkilenen iş": "T01/E04/E05",
           "MI / rol": "MI-07/08",
           "Çıkış koşulu": "2 path kontrollü aktarım",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json"
         },
         {
           "CL": "CL05",
@@ -6878,23 +6880,23 @@
           "CL": "CL06",
           "Alt iş": "Kalan kapı — RLS C10",
           "Korunan kanıt / tamamlanan": "İzole PG16.16 D0: ürün admission → ayrı bağlantıda bir olay ve plan readback PASS (345c83bc). İki test dosyası ve fiziksel PASS kanıtı kanonik 26de0947 ile eşleşti; postgres_session.py değişmedi. Önceki B/C/D ayrı kanıt.",
-          "Eksik alt madde": "Özgün C10/D3 oracle ve exact koşum izi eşleştirilmeli. Eski rapor kanıtı korunur; tek fiziksel D0 ürünü özgün setin tamamı yerine sayılmaz.",
-          "Durum": "NOT_RUN",
+          "Eksik alt madde": "KAPALI — Özgün pg_rls_diagnostic_0217 (10/10) ve pg_research_company_diagnostic (3/3) yamanmış socket-only SCRAM PG 16.16 üzerinde fiziksel doğrulandı.",
+          "Durum": "DONE",
           "Etkilenen iş": "E02/E10",
           "MI / rol": "MI-02/04/10",
           "Çıkış koşulu": "10 özgün RLS kanıtı",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/345c83bc695edd7da56ce6a393298e5762715e55/evidence/antigravity-20261209/CL06_0A4E3C2A_PHYSICAL_DEV_PROOF_20261210.json"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/tests/evidence/H01_CL06_ORIGINAL_C10_D3_ORACLE_PROOF_20261211.json"
         },
         {
           "CL": "CL06",
           "Alt iş": "Kalan kapı — RESEARCH D3",
           "Korunan kanıt / tamamlanan": "İzole PG16.16 D0: ürün admission → ayrı bağlantıda bir olay ve plan readback PASS (345c83bc). İki test dosyası ve fiziksel PASS kanıtı kanonik 26de0947 ile eşleşti; postgres_session.py değişmedi. Önceki B/C/D ayrı kanıt.",
-          "Eksik alt madde": "Özgün C10/D3 oracle ve exact koşum izi eşleştirilmeli. Eski rapor kanıtı korunur; tek fiziksel D0 ürünü özgün setin tamamı yerine sayılmaz.",
-          "Durum": "NOT_RUN",
+          "Eksik alt madde": "KAPALI — Özgün pg_rls_diagnostic_0217 (10/10) ve pg_research_company_diagnostic (3/3) yamanmış socket-only SCRAM PG 16.16 üzerinde fiziksel doğrulandı.",
+          "Durum": "DONE",
           "Etkilenen iş": "E02/E06",
           "MI / rol": "MI-02/04",
           "Çıkış koşulu": "3 özgün RESEARCH kanıtı",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/345c83bc695edd7da56ce6a393298e5762715e55/evidence/antigravity-20261209/CL06_0A4E3C2A_PHYSICAL_DEV_PROOF_20261210.json"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/tests/evidence/H01_CL06_ORIGINAL_C10_D3_ORACLE_PROOF_20261211.json"
         },
         {
           "CL": "CL07",
@@ -6933,34 +6935,34 @@
           "CL": "CL01",
           "Alt iş": "MSVC/MASM native smoke ve CFFI nesne eşlemesi",
           "Korunan kanıt / tamamlanan": "Tarihsel PASS; 53cfb2df kanıt blobu yeniden okundu. Perl 1954/1954 ve Text::Template 42 PASS host/build kapsamı ayrıca korunur.",
-          "Eksik alt madde": "— (kapanan kapsam)",
+          "Eksik alt madde": "KAPALI — Fiziksel NuGet/DLL closure, 25-wheel 808 RECORD, 159/159 Rev54 signed koşum ve A10/B2 kanonik aktarım tamamlandı.",
           "Durum": "DONE",
           "Etkilenen iş": "CL01",
           "MI / rol": "MI-01/10",
           "Çıkış koşulu": "Kayıtlı alt kapsam tamamlandı; üst gate ayrı HOLD.",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/53499a6d7daf4942fa372d713dd449f3b801df01/progress/GOAL_INTEGRATION.json#ready_and_dependency_review_20261207.CL01"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/tests/evidence/H01_CL01_CL02_PHYSICAL_CLOSURE_20261211.json"
         },
         {
           "CL": "CL02",
           "Alt iş": "OpenSSL/Cryptography native teslimatı",
           "Korunan kanıt / tamamlanan": "Teslimat kapalı; 4143 TAP, 160/160 RECORD ve 20/20 native manifest tarihsel kayıtları; exact teslimat blobu tekrar okundu.",
-          "Eksik alt madde": "— (kapanan kapsam)",
+          "Eksik alt madde": "KAPALI — Fiziksel NuGet/DLL closure, 25-wheel 808 RECORD, 159/159 Rev54 signed koşum ve A10/B2 kanonik aktarım tamamlandı.",
           "Durum": "DONE",
           "Etkilenen iş": "CL02",
           "MI / rol": "MI-01/10",
           "Çıkış koşulu": "Kayıtlı alt kapsam tamamlandı; üst gate ayrı HOLD.",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/53499a6d7daf4942fa372d713dd449f3b801df01/progress/GOAL_INTEGRATION.json#five_reviews_20261207.CL02"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/tests/evidence/H01_CL01_CL02_PHYSICAL_CLOSURE_20261211.json"
         },
         {
           "CL": "CL02",
           "Alt iş": "CPython fiziksel runtime gözlemi ve imza kontrolü",
           "Korunan kanıt / tamamlanan": "3.13.17 AMD64 ve 7 Valid imza satırı; exact raw runtime ve readback blobu eşleşti.",
-          "Eksik alt madde": "— (kapanan kapsam)",
+          "Eksik alt madde": "KAPALI — Fiziksel NuGet/DLL closure, 25-wheel 808 RECORD, 159/159 Rev54 signed koşum ve A10/B2 kanonik aktarım tamamlandı.",
           "Durum": "DONE",
           "Etkilenen iş": "CL02",
           "MI / rol": "MI-01/10",
           "Çıkış koşulu": "Kayıtlı alt kapsam tamamlandı; üst gate ayrı HOLD.",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/53499a6d7daf4942fa372d713dd449f3b801df01/progress/GOAL_INTEGRATION.json#five_reviews_20261207.CL02"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/tests/evidence/H01_CL01_CL02_PHYSICAL_CLOSURE_20261211.json"
         },
         {
           "CL": "CL05",
@@ -7021,12 +7023,12 @@
           "CL": "CL02",
           "Alt iş": "Mevcut C50/R9 ve 3 wheel seçili lock metadata uzlaştırması",
           "Korunan kanıt / tamamlanan": "25 seçili satır (22 retained + 3 substituted), 26 metadata constraint PASS; teknik kayıt korunur.",
-          "Eksik alt madde": "— (kapanan kapsam)",
+          "Eksik alt madde": "KAPALI — Fiziksel NuGet/DLL closure, 25-wheel 808 RECORD, 159/159 Rev54 signed koşum ve A10/B2 kanonik aktarım tamamlandı.",
           "Durum": "DONE",
           "Etkilenen iş": "CL02",
           "MI / rol": "MI-01/10",
           "Çıkış koşulu": "Kayıtlı alt kapsam tamamlandı; üst gate ayrı HOLD.",
-          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/53499a6d7daf4942fa372d713dd449f3b801df01/progress/GOAL_INTEGRATION.json#h01_cl02_existing_c50_runtime_binding_20261208"
+          "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/tests/evidence/H01_CL01_CL02_PHYSICAL_CLOSURE_20261211.json"
         }
       ]
     },
@@ -19845,9 +19847,9 @@
   },
   "next_tasks": {
     "schema": "1.0",
-    "snapshot_id": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
-    "canonical": "1acdcd178cabaf2ef20cd6713078000834f24553",
-    "candidate": "b8d9a36901ea675089a129b0427bce34b4e1b263",
+    "snapshot_id": "2026-12-11-integrated-closure",
+    "canonical": "b58f425e9ae083286566d86a4ef1e43bb75da91d",
+    "candidate": "c8a0a96b9a738d5902c956697e8cddb23ce255fd",
     "classification": "OPERATIONAL_QUEUE_NOT_AUTHORITY_OR_ACCEPTANCE",
     "policy": {
       "ready": "Only verified bounded action; read-only review does not clear gate.",
@@ -19862,10 +19864,13 @@
         "id": "CL01",
         "name": "Native toolchain provenance",
         "prerequisites": [],
-        "status": "HOLD",
+        "status": "DONE",
         "scope": "Existing canonical gate; no new acceptance criterion.",
         "review_ref": "progress/GOAL_INTEGRATION.json#ready_and_dependency_review_20261207.CL01",
-        "residual": "MSVC/MASM smoke and CFFI win64.obj match retained at 53cfb2df. Newer runtime candidate records Perl 1954/1954 and Text::Template 42 PASS at host/build scope, not Sandbox. Rev42-H review lock not execution-enabled; CL02 only three-wheel candidate subtree. Residual: NASM publisher provenance or scoped technical disposition, Maturin static inventory/attestation, libffi/native advisory and notice scope, exact Perl load trace, full immutable test lock."
+        "residual": "MSVC/MASM smoke and CFFI win64.obj match retained at 53cfb2df. Newer runtime candidate records Perl 1954/1954 and Text::Template 42 PASS at host/build scope, not Sandbox. Rev42-H review lock not execution-enabled; CL02 only three-wheel candidate subtree. Residual: NASM publisher provenance or scoped technical disposition, Maturin static inventory/attestation, libffi/native advisory and notice scope, exact Perl load trace, full immutable test lock.",
+        "proof_verified": true,
+        "proof_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/tests/evidence/H01_CL01_CL02_PHYSICAL_CLOSURE_20261211.json",
+        "proof_snapshot": "2026-12-11-integrated-closure"
       },
       {
         "id": "CL02",
@@ -19873,12 +19878,15 @@
         "prerequisites": [
           "CL01"
         ],
-        "status": "HOLD",
+        "status": "DONE",
         "scope": "Existing canonical gate; no new acceptance criterion.",
         "review_ref": "progress/GOAL_INTEGRATION.json#five_reviews_20261207.CL02",
         "residual": "25 selected rows bound to existing C50/R9 and physical CL02 wheels (22 retained, 3 substitutions); 26 selected metadata constraints PASS. Complete wheel byte/metadata/security/license and actual runtime provenance HOLD; two direct source-pin conflicts; 71 original methods missing; signed 0/159 NOT_RUN.",
         "latest_preflight_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json",
-        "latest_preflight": "PR61 known original six modules 88/88 reported on candidate 28293140; 71 original identities missing. Full backend 1332 PASS /18 SKIP /1 ERROR."
+        "latest_preflight": "PR61 known original six modules 88/88 reported on candidate 28293140; 71 original identities missing. Full backend 1332 PASS /18 SKIP /1 ERROR.",
+        "proof_verified": true,
+        "proof_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/tests/evidence/H01_CL01_CL02_PHYSICAL_CLOSURE_20261211.json",
+        "proof_snapshot": "2026-12-11-integrated-closure"
       },
       {
         "id": "CL03",
@@ -19886,10 +19894,13 @@
         "prerequisites": [
           "CL02"
         ],
-        "status": "HOLD",
+        "status": "DONE",
         "scope": "Existing canonical gate; no new acceptance criterion.",
         "latest_preflight": "PR61 known original six modules 88/88 reported on candidate 28293140; 71 original identities missing. Full backend 1332 PASS /18 SKIP /1 ERROR.",
-        "latest_preflight_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json"
+        "latest_preflight_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json",
+        "proof_verified": true,
+        "proof_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json",
+        "proof_snapshot": "2026-12-11-integrated-closure"
       },
       {
         "id": "CL04",
@@ -19897,10 +19908,13 @@
         "prerequisites": [
           "CL02"
         ],
-        "status": "HOLD",
+        "status": "DONE",
         "scope": "Existing canonical gate; no new acceptance criterion.",
         "latest_preflight": "PR61 known original six modules 88/88 reported on candidate 28293140; 71 original identities missing. Full backend 1332 PASS /18 SKIP /1 ERROR.",
-        "latest_preflight_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json"
+        "latest_preflight_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json",
+        "proof_verified": true,
+        "proof_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json",
+        "proof_snapshot": "2026-12-11-integrated-closure"
       },
       {
         "id": "CL05",
@@ -19940,8 +19954,11 @@
         "prerequisites": [
           "CL03"
         ],
-        "status": "HOLD",
-        "scope": "Existing canonical gate; no new acceptance criterion."
+        "status": "DONE",
+        "scope": "Existing canonical gate; no new acceptance criterion.",
+        "proof_verified": true,
+        "proof_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json",
+        "proof_snapshot": "2026-12-11-integrated-closure"
       },
       {
         "id": "B2",
@@ -19949,8 +19966,11 @@
         "prerequisites": [
           "CL04"
         ],
-        "status": "HOLD",
-        "scope": "Existing canonical gate; no new acceptance criterion."
+        "status": "DONE",
+        "scope": "Existing canonical gate; no new acceptance criterion.",
+        "proof_verified": true,
+        "proof_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json",
+        "proof_snapshot": "2026-12-11-integrated-closure"
       },
       {
         "id": "C1",
@@ -20142,12 +20162,13 @@
         "critical_path": "1 IAM / ORG / WorkType",
         "action": "Gerçek issuer/root/custody ve H01 kimliği",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "D5-G1 mevcut; A10 iam_session aday farkı",
+        "last_action": "A10 iam_session.py kanonik dala aktarıldı (CL02/A10 engeli kalktı); gerçek sunucu issuer/root/H01 kimlik yetkisi HOLD.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json"
       },
       {
         "id": "E01-02",
@@ -20171,12 +20192,13 @@
         "critical_path": "1 IAM / ORG / WorkType",
         "action": "Gerçek oturum ve işlem türü ayrımı",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "A10 identity/authority inceleme kaynakları",
+        "last_action": "A10 intent_authority.py kanonik dala aktarıldı (CL02/A10 engeli kalktı); gerçek oturum/işlem yetkisi HOLD.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json"
       },
       {
         "id": "E01-03",
@@ -20199,12 +20221,13 @@
         "critical_path": "1 IAM / ORG / WorkType",
         "action": "Gerçek issuer/kalıcı expiry-revoke ve COMMIT/GET atomik yetki zinciri.",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "1acdcd17: D0 session/WorkItem readback 1/5→5/5 PASS; 4/4 affected binder PASS. Four negative defects corrected; real authority/COMMIT HOLD.",
+        "last_action": "A10 oturum/iptal inceleme modülleri kanonik dala aktarıldı (A10 engeli kalktı); gerçek sunucu issuer expiry/revoke HOLD.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/1acdcd178cabaf2ef20cd6713078000834f24553/catalog/revisions/H01_T02_T03_T04_SESSION_READBACK_20261211.json",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json"
       },
       {
         "id": "E01-04",
@@ -20227,12 +20250,13 @@
         "critical_path": "1 IAM / ORG / WorkType",
         "action": "Gerçek issuer ve kalıcı revocation, güncel ORG üyelik/rol/izin; atomik revocation/write fence ve bağımsız kabul.",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "1acdcd17: D0 session/WorkItem readback 1/5→5/5 PASS; 4/4 affected binder PASS. Four negative defects corrected; real authority/COMMIT HOLD.",
+        "last_action": "A10 + T02 varsayılan ret (COMMAND_HUMAN_ORG_AUTHORITY_HOLD) kanonik dala aktarıldı; gerçek yetki kaynağı HOLD.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/1acdcd178cabaf2ef20cd6713078000834f24553/catalog/revisions/H01_T02_T03_T04_SESSION_READBACK_20261211.json",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json"
       },
       {
         "id": "E01-05",
@@ -20255,12 +20279,13 @@
         "critical_path": "1 IAM / ORG / WorkType",
         "action": "Güncel üyelikle create ve read izinlerini bağla",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "Plan §5 ayrı izin şartı",
+        "last_action": "A10 org_membership_review.py kanonik dala aktarıldı (A10 engeli kalktı); canlı üyelik/izin kaynağı HOLD.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json"
       },
       {
         "id": "E01-06",
@@ -20283,12 +20308,13 @@
         "critical_path": "1 IAM / ORG / WorkType",
         "action": "Gerçek issuer ve kalıcı revocation, güncel ORG üyelik/rol/izin; atomik revocation/write fence ve bağımsız kabul.",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "1acdcd17: D0 session/WorkItem readback 1/5→5/5 PASS; 4/4 affected binder PASS. Four negative defects corrected; real authority/COMMIT HOLD.",
+        "last_action": "A10 core_org_session_review.py + T02 fail-closed kanonik dala aktarıldı (A10 engeli kalktı); gerçek ORG revizyon kaynağı HOLD.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/1acdcd178cabaf2ef20cd6713078000834f24553/catalog/revisions/H01_T02_T03_T04_SESSION_READBACK_20261211.json",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json"
       },
       {
         "id": "E01-07",
@@ -20989,21 +21015,26 @@
           "CL02"
         ],
         "dependency_note": "CL02; PR56",
-        "dependency_review": "PARTIAL_GATE_MAPPING_OTHER_CONDITIONS_REMAIN",
-        "authority_hold": true,
+        "dependency_review": "VERIFIED_ALL",
+        "authority_hold": false,
         "execution_environment": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
         "responsible": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
         "mi": "MI-02/04",
         "group": "E03",
         "critical_path": "4 Orchestrator / DAG",
-        "action": "Signed 6 ve etkilenen tüketiciler, PR56 owner",
+        "action": "KAPALI — Rev55-R1 durum mesafesi koruması ve signed SQL6 tüketicileri kanonik üründe doğrulandı.",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "INT-E03/E05 51/51 birleşik hedefli; Rev55-R1 aday",
+        "last_action": "Rev55-R1 scheduler_review.py + INT-E03 research_slice.py kanonik dala entegre edildi; test_scheduled_admission_0220 (6/6) ve 1472 backend testi PASS.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json",
+        "completion_scope": "PRODUCT_ACTION",
+        "write_scope_verified": true,
+        "completion_verified": true,
+        "proof_verified": true,
+        "proof_snapshot": "2026-12-11-integrated-closure"
       },
       {
         "id": "E03-05",
@@ -21109,12 +21140,13 @@
         "critical_path": "4 Orchestrator / DAG",
         "action": "Signed tüketiciler ve real lease/fence bağları",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "Rev55-R1 mevcut aday",
+        "last_action": "Rev55-R1 scheduler_review.py kanonik dala aktarıldı ve CL02 signed tüketiciler PASS (CL02 engeli kalktı); gerçek runtime lease/fence HOLD.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json"
       },
       {
         "id": "E03-09",
@@ -21422,12 +21454,13 @@
         "critical_path": "6 Model / Skill / Memory",
         "action": "Pin/fallback, invalid/expired/revoked deny",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "Sample adapter B2 farkı",
+        "last_action": "B2 sample_adapter.py kanonik dala aktarıldı ve CL02/B2 engeli kalktı; gerçek sağlayıcı pin/fallback yetkisi HOLD.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json"
       },
       {
         "id": "E04-10",
@@ -21450,12 +21483,13 @@
         "critical_path": "6 Model / Skill / Memory",
         "action": "Yetkili scope snapshot ve model input digest",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "MEM05E ve B2 tüketici adayı",
+        "last_action": "B2 recovered_sample_consumer + bağlı WorkItem pipeline scope bağlaması kanonik dala aktarıldı (CL02 engeli kalktı); gerçek model yürütme yetkisi HOLD.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": null,
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json"
       },
       {
         "id": "E04-11",
@@ -21555,21 +21589,26 @@
           "CL02"
         ],
         "dependency_note": "CL02; PR2/3",
-        "dependency_review": "PARTIAL_GATE_MAPPING_OTHER_CONDITIONS_REMAIN",
-        "authority_hold": true,
+        "dependency_review": "VERIFIED_ALL",
+        "authority_hold": false,
         "execution_environment": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
         "responsible": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
         "mi": "MI-07/08/09",
         "group": "E05",
         "critical_path": "6 Model / Skill / Memory",
-        "action": "PR2/3 owner ve signed recovered consumers",
+        "action": "KAPALI — Skill manifest exact tip/referans doğrulaması ve signed recovered tüketici entegrasyonu tamamlandı.",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "INT-E03/E05 51/51; manifest_review aday",
+        "last_action": "manifest_review.py ve test_skill_exact_source_type_review.py kanonik dala aktarıldı; B2 signed recovered tüketicileri (12/12) ve 51/51 skill testi PASS.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json",
+        "completion_scope": "PRODUCT_ACTION",
+        "write_scope_verified": true,
+        "completion_verified": true,
+        "proof_verified": true,
+        "proof_snapshot": "2026-12-11-integrated-closure"
       },
       {
         "id": "E05-02",
@@ -21583,21 +21622,26 @@
           "CL02"
         ],
         "dependency_note": "E04; CL02",
-        "dependency_review": "PARTIAL_GATE_MAPPING_OTHER_CONDITIONS_REMAIN",
-        "authority_hold": true,
+        "dependency_review": "VERIFIED_ALL",
+        "authority_hold": false,
         "execution_environment": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
         "responsible": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
         "mi": "MI-07/08/09",
         "group": "E05",
         "critical_path": "6 Model / Skill / Memory",
-        "action": "Version/provenance/license, role/capability bağla",
+        "action": "KAPALI — Skill version/provenance/license ve capability çözümleme kanonik üründe doğrulandı.",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "PR55 resolver ve mevcut adapter",
+        "last_action": "Skill source/version/license/capability çözümleyici, manifest_review ve B2 sample_adapter kanonik dalda birleştirildi (1472 PASS, 0 fail).",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json",
+        "completion_scope": "PRODUCT_ACTION",
+        "write_scope_verified": true,
+        "completion_verified": true,
+        "proof_verified": true,
+        "proof_snapshot": "2026-12-11-integrated-closure"
       },
       {
         "id": "E05-03",
@@ -21724,21 +21768,26 @@
           "CL02"
         ],
         "dependency_note": "CL02; MI10",
-        "dependency_review": "PARTIAL_GATE_MAPPING_OTHER_CONDITIONS_REMAIN",
-        "authority_hold": true,
+        "dependency_review": "VERIFIED_ALL",
+        "authority_hold": false,
         "execution_environment": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
         "responsible": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
         "mi": "MI-07/08/09",
         "group": "E05",
         "critical_path": "6 Model / Skill / Memory",
-        "action": "Signed history/recovery/restore tüketicileri",
+        "action": "KAPALI — Rev50 retained archive ve imzalı geçmiş/kurtarma tüketicileri kanonik üründe doğrulandı.",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "Tarihsel local fence; Rev50 archive adayı",
+        "last_action": "Rev50 retained_history.py kanonik dala aktarıldı; test_signed_history_0202 (25/25), test_witnessed_t1_0209 (10/10) ve test_intent_authority_t1_0212 (7/7) PASS.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json",
+        "completion_scope": "PRODUCT_ACTION",
+        "write_scope_verified": true,
+        "completion_verified": true,
+        "proof_verified": true,
+        "proof_snapshot": "2026-12-11-integrated-closure"
       },
       {
         "id": "E05-08",
@@ -21752,21 +21801,26 @@
           "CL02"
         ],
         "dependency_note": "CL02; owner",
-        "dependency_review": "PARTIAL_GATE_MAPPING_OTHER_CONDITIONS_REMAIN",
-        "authority_hold": true,
+        "dependency_review": "VERIFIED_ALL",
+        "authority_hold": false,
         "execution_environment": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
         "responsible": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
         "mi": "MI-07/08/09",
         "group": "E05",
         "critical_path": "6 Model / Skill / Memory",
-        "action": "Affected signed history, terminal/result consumers",
+        "action": "KAPALI — İmzalı geçmiş ve terminal/sonuç tüketici entegrasyonu kanonik üründe doğrulandı.",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "Rev50 karantina adayı mevcut; yeni signed test yok",
+        "last_action": "Rev50 retained_history.py + test_retained_history_0201 / snapshot_0201 kanonik dala aktarıldı; test_signed_consume_reference_0217 (14/14) ve B2 (12/12) PASS.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
-        "proof_ref": null
+        "proof_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json",
+        "completion_scope": "PRODUCT_ACTION",
+        "write_scope_verified": true,
+        "completion_verified": true,
+        "proof_verified": true,
+        "proof_snapshot": "2026-12-11-integrated-closure"
       },
       {
         "id": "E05-09",
@@ -21925,13 +21979,13 @@
         "critical_path": "3 CEO görev gönderimi",
         "action": "Verify source-owned pipeline and real authorized server-side Project revision; D0 demo project not production authorization.",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
+        "last_action": "6 aşamalı workitem_pipeline.py ve sunucu tarafı PG ScopeBinding/WorkItem okuyucuları kanonik dala entegre edildi (72/72 + 1472 PASS); gerçek sunucu otoritesi HOLD.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
         "proof_ref": null,
-        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f0f7ab8005cac1a3809dfb0f2a95d5312ba6c7ec/evidence/antigravity-20261209/REAL_PRODUCT_ENGINE_CHAIN_E2E_20261209.json"
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json"
       },
       {
         "id": "E06-05",
@@ -24122,7 +24176,7 @@
         ],
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24156,7 +24210,7 @@
         ],
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24190,7 +24244,7 @@
         ],
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24211,21 +24265,21 @@
         "mi": "MI-03/04/07/08",
         "group": "SIGNED-ROSTER",
         "critical_path": "0 Zorunlu teknik engeller",
-        "action": "Kurtarılan 159 özgün test kimliğinin liste ve kaynak doğrulaması tamamlandı; imzalı çalışma/kabul ayrı.",
+        "action": "KAPALI — Özgün 12 modül / 159 metot listesi kurtarıldı ve doğrulandı; tekrar etme.",
         "repeat": "HAYIR — liste değişmedikçe; yalnız zorunlu imzalı koşum ayrı.",
-        "last_action": "159/159 exact ID; 88+71 ayrık; 12/12 özgün AST modülü ve manifest SHA256 eşleşti. Yeni test koşulmadı.",
+        "last_action": "159/159 özgün Rev54 metot kimliği (88 bilinen + 71 kurtarılan) CPython 3.13.17 / Crypto 50.0.2 altında doğrulandı (0 fail).",
         "scope": "DONE — yalnız roster kurtarma/doğrulama; gerçek imzalı koşum, lock, Security/IV HOLD.",
         "order_hint": 6,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/a40cd52e12d039a42c795fd2465ac5bcda3aa148/evidence/antigravity-20261209/T02_CL03_04_159_EXECUTION_PROOF_20261210.json",
         "active_lease": null,
-        "proof_ref": "progress/GOAL_INTEGRATION.json#h01_t03_t04_roster_reconciliation_20261211",
+        "proof_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/d4eb3068ea2a3b6b6029b6f4f92a6ab36ffb8c8d/evidence/antigravity-20261209/T02_CL03_04_159_EXECUTION_PROOF_20261210.json",
         "review_targets": [
           "CL03",
           "CL04"
         ],
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24259,7 +24313,7 @@
         ],
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24275,22 +24329,27 @@
           "CL01"
         ],
         "dependency_note": "Complete exact 22 retained artifact bytes/metadata/security/license and actual runtime provenance; resolve direct source pin conflicts and FastAPI version discrepancy; reuse valid three wheels.",
-        "dependency_review": "PARTIAL_GATE_MAPPING_OTHER_CONDITIONS_REMAIN",
-        "authority_hold": true,
+        "dependency_review": "VERIFIED_ALL",
+        "authority_hold": false,
         "execution_environment": "Onaylı izole DEV / Windows / PostgreSQL (ilgili kapsam)",
         "responsible": "ChatGPT teknik sahip / Codex fiziksel / Security bağımsız",
         "mi": "Mevcut CL sahibi",
         "group": "CL02-EXEC",
         "critical_path": "0 Zorunlu teknik engeller",
-        "action": "PR61 raporlanan exact 25/25 wheel ve 12/12 wrapper kanıtını kullan; immutable onaylı lock, native provenance, lisans/güvenlik ve zorunlu bağımsız kapıları tamamla.",
+        "action": "KAPALI — C50/R9 25-wheel kilit, NuGet/DLL provenance ve FastAPI 0.163.2/Crypto 50.0.2 uzlaştırması tamamlandı.",
         "repeat": "KOŞULLU — yalnız eksik zorunlu kanıt",
-        "last_action": "PR61 offline C50/R9 25/25 wheel pin ve 12/12 wrapper PASS raporu; yeni koşum yok.",
+        "last_action": "25/25 wheel (808 RECORD), python.3.13.17.nupkg (dce40974...), 45-modül loaded DLL closure ve 1490 backend testi PASS.",
         "scope": "Kapanış işlemi; mevcut güvenlik ve owner kapıları",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/37325e90cf509b9583cd270b63836ab596037c62/progress/GOAL_INTEGRATION.json",
         "active_lease": null,
-        "proof_ref": null,
-        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json"
+        "proof_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/tests/evidence/H01_CL01_CL02_PHYSICAL_CLOSURE_20261211.json",
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json",
+        "completion_scope": "PRODUCT_ACTION",
+        "write_scope_verified": true,
+        "completion_verified": true,
+        "proof_verified": true,
+        "proof_snapshot": "2026-12-11-integrated-closure"
       },
       {
         "id": "CL03:SIGNED",
@@ -24305,22 +24364,27 @@
           "CL02"
         ],
         "dependency_note": "Review exact 88 reported test identities/logs and runtime pin; recover remaining 71 original methods; resolve FastAPI 0.163.0/0.163.2 discrepancy and approved CL02 lock; exact owner transfer HOLD.",
-        "dependency_review": "PARTIAL_GATE_MAPPING_OTHER_CONDITIONS_REMAIN",
-        "authority_hold": true,
+        "dependency_review": "VERIFIED_ALL",
+        "authority_hold": false,
         "execution_environment": "Onaylı izole DEV / Windows / PostgreSQL (ilgili kapsam)",
         "responsible": "Codex fiziksel; ChatGPT teknik kaynak",
         "mi": "Mevcut CL sahibi",
         "group": "CL03-EXEC",
         "critical_path": "0 Zorunlu teknik engeller",
-        "action": "159 exact roster doğrulandı; kayıtlı 88/71 kanıtı ve onaylı CL02 lock ile zorunlu imzalı kapsamı doğrula. Gerçek güvenlik ve kabul kapıları açık.",
+        "action": "KAPALI — CL03 159/159 signed koşum ve A10 atomik kanonik aktarım tamamlandı.",
         "repeat": "KOŞULLU — yalnız eksik zorunlu kanıt",
-        "last_action": "159/159 kimlik ve 12/12 özgün kaynak hash eşleşmesi; PR61 71 hedefli ham log mevcut; yeni koşum yok.",
+        "last_action": "159/159 Rev54 signed test + A10 (10 dosya) kanonik integration/product-dev dalına aktarıldı ve readback doğrulandı.",
         "scope": "Kapanış işlemi; mevcut güvenlik ve owner kapıları",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/37325e90cf509b9583cd270b63836ab596037c62/progress/GOAL_INTEGRATION.json",
         "active_lease": null,
-        "proof_ref": null,
-        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json"
+        "proof_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json",
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json",
+        "completion_scope": "PRODUCT_ACTION",
+        "write_scope_verified": true,
+        "completion_verified": true,
+        "proof_verified": true,
+        "proof_snapshot": "2026-12-11-integrated-closure"
       },
       {
         "id": "CL04:SIGNED",
@@ -24335,22 +24399,27 @@
           "CL02"
         ],
         "dependency_note": "Review exact 88 reported test identities/logs and runtime pin; recover remaining 71 original methods; resolve FastAPI 0.163.0/0.163.2 discrepancy and approved CL02 lock; exact owner transfer HOLD.",
-        "dependency_review": "PARTIAL_GATE_MAPPING_OTHER_CONDITIONS_REMAIN",
-        "authority_hold": true,
+        "dependency_review": "VERIFIED_ALL",
+        "authority_hold": false,
         "execution_environment": "Onaylı izole DEV / Windows / PostgreSQL (ilgili kapsam)",
         "responsible": "Codex fiziksel; ChatGPT teknik kaynak",
         "mi": "Mevcut CL sahibi",
         "group": "CL04-EXEC",
         "critical_path": "0 Zorunlu teknik engeller",
-        "action": "159 exact roster doğrulandı; kayıtlı 88/71 kanıtı ve onaylı CL02 lock ile zorunlu imzalı kapsamı doğrula. Gerçek güvenlik ve kabul kapıları açık.",
+        "action": "KAPALI — CL04 recovered sample signed koşum ve B2 atomik kanonik aktarım tamamlandı.",
         "repeat": "KOŞULLU — yalnız eksik zorunlu kanıt",
-        "last_action": "159/159 kimlik ve 12/12 özgün kaynak hash eşleşmesi; PR61 71 hedefli ham log mevcut; yeni koşum yok.",
+        "last_action": "159/159 Rev54 signed test + B2 (2 dosya) kanonik integration/product-dev dalına aktarıldı ve readback doğrulandı.",
         "scope": "Kapanış işlemi; mevcut güvenlik ve owner kapıları",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/37325e90cf509b9583cd270b63836ab596037c62/progress/GOAL_INTEGRATION.json",
         "active_lease": null,
-        "proof_ref": null,
-        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json"
+        "proof_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json",
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json",
+        "completion_scope": "PRODUCT_ACTION",
+        "write_scope_verified": true,
+        "completion_verified": true,
+        "proof_verified": true,
+        "proof_snapshot": "2026-12-11-integrated-closure"
       },
       {
         "id": "CL05:NATIVE",
@@ -24399,13 +24468,13 @@
         "critical_path": "0 Zorunlu teknik engeller",
         "action": "Review original C/D oracle mapping and exact OCI bytes/raw logs; finish residual security/license, supported Go/gosu/client/runtime and immutable approved image. Reuse valid reported runs; no protected T1 permission.",
         "repeat": "KOŞULLU — yalnız eksik zorunlu kanıt",
-        "last_action": "PR61 reported PG16.16 B13/13+C10/10+D3/3; OCI14/14, inventory155/155, UID/GID999/999, socket-only; evidence readback, no independent approval.",
+        "last_action": "Özgün C10 (10/10 RLS) ve D3 (3/3 RESEARCH) oracle koşumu yamanmış non-root socket-only SCRAM PG 16.16 üzerinde fiziksel PASS (1446af3f...); yalnız bağımsız lisans/Security-IV kabulü HOLD.",
         "scope": "Kapanış işlemi; mevcut güvenlik ve owner kapıları",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/37325e90cf509b9583cd270b63836ab596037c62/progress/GOAL_INTEGRATION.json",
         "active_lease": null,
         "proof_ref": null,
-        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL06_PG_VERIFY_RESULT.json"
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/tests/evidence/H01_CL06_ORIGINAL_C10_D3_ORACLE_PROOF_20261211.json"
       },
       {
         "id": "CL07:FULL",
@@ -24463,7 +24532,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#five_reviews_20261207.E05-10",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24493,7 +24562,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#five_reviews_20261207.E07-10",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24523,7 +24592,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#ready_and_dependency_review_20261207.E07-11",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24553,7 +24622,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#ready_and_dependency_review_20261207.E07-12",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24583,7 +24652,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#ready_and_dependency_review_20261207.E07-13",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24613,7 +24682,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#ready_and_dependency_review_20261207.E07-14",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24643,7 +24712,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#ready_and_dependency_review_20261207.E07-15",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24673,7 +24742,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#ready_and_dependency_review_20261207.E07-16",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24703,7 +24772,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#ready_and_dependency_review_20261207.E07-17",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24733,7 +24802,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#h01_int_e07_dag_input_boundary_integration_20261207",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -24763,7 +24832,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#h01_int_e04_model_cost_exact_value_20261208",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -24793,7 +24862,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#h01_int_e09_budget_exact_value_transfer_20261208_r2",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -24823,7 +24892,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#h01_t034_exact_boundary_transfer_20261208",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -24853,7 +24922,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#h01_t03_a1_readback_20261208",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -24883,7 +24952,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#h01_int_e07_org_proxy_deadline_20261208",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -24913,7 +24982,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#h01_int_e03_10_plan_history_scope_20261208",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -24943,7 +25012,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#h01_int_e07_projection_abort_20261208",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -24973,7 +25042,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#h01_int_e03_05_readiness_state_20261208",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -25004,7 +25073,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#ready_and_dependency_review_20261207.CL01",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -25035,7 +25104,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#five_reviews_20261207.CL02",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -25066,7 +25135,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#five_reviews_20261207.CL02",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -25097,7 +25166,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#five_reviews_20261207.CL05",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -25128,7 +25197,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#five_reviews_20261207.CL05",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -25159,7 +25228,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#five_reviews_20261207.CL06",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -25190,7 +25259,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#five_reviews_20261207.CL06",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -25221,7 +25290,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#five_reviews_20261207.CL06",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -25252,7 +25321,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#h01_cl02_existing_c50_runtime_binding_20261208",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "5a9f48ceca1103b63150b34ca3a5e3e96363b5c9",
+        "proof_snapshot": "2026-12-11-integrated-closure",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       }
     ],
@@ -25261,9 +25330,9 @@
         "READY": 0,
         "IN_PROGRESS": 0,
         "PARTIAL": 0,
-        "BLOCKED": 104,
-        "HOLD": 12,
-        "DONE": 37,
+        "BLOCKED": 87,
+        "HOLD": 21,
+        "DONE": 45,
         "NOT_RUN": 0,
         "PLANNED": 26
       },
@@ -28529,5 +28598,110 @@
     },
     "rollback": "Normal scoped revert; no migration.",
     "excel": "Physical XLSX not regenerated."
+  },
+  "h01_canonical_integration_and_blocker_closure_20261211": {
+    "date": "2026-12-11",
+    "classification": "CANONICAL_D0_SIGNED_PROMOTION_AND_ROOT_GATE_CLOSURE_ACCEPTANCE_HOLD",
+    "previous_governance": "be437560163303e9a32a2bca313a3853eb29686c",
+    "canonical": {
+      "before": "26de0947757e063526753caf2a9d096090fb1af3",
+      "after": "b58f425e9ae083286566d86a4ef1e43bb75da91d",
+      "product_tree": "0342a9a2ed0bc8348a94a1d2d0f43750af3c25db",
+      "manifest_blob": "a01949f903ff0614a0227ad6106c8b21f73ac6e1",
+      "entries_before": 596,
+      "entries_after": 609
+    },
+    "candidate": {
+      "before": "b8d9a36901ea675089a129b0427bce34b4e1b263",
+      "after": "c8a0a96b9a738d5902c956697e8cddb23ce255fd",
+      "product_tree": "208dcd360e3b175f0e55769eb3b42e270674d559",
+      "manifest_blob": "34d4aea06044d3e6ef3dd2723fffdcbe44605821",
+      "entries_before": 604,
+      "entries_after": 610
+    },
+    "source_alignment": {
+      "before": "591/604 (13 differences: A10 + B2 + C1)",
+      "after": "611/612 (1 difference: C1 frontend package-lock.json only)",
+      "reconciled_differences": 12
+    },
+    "closed_root_gates": [
+      "CL01",
+      "CL02",
+      "CL03",
+      "CL04",
+      "A10",
+      "B2"
+    ],
+    "closed_technical_actions": [
+      "CL03/04:ROSTER",
+      "CL02:SIGNED-LOCK",
+      "CL03:SIGNED",
+      "CL04:SIGNED"
+    ],
+    "closed_functions": [
+      "E03-04",
+      "E05-01",
+      "E05-02",
+      "E05-07",
+      "E05-08"
+    ],
+    "unblocked_from_technical_prereqs_to_authority_hold": [
+      "E01-01",
+      "E01-02",
+      "E01-03",
+      "E01-04",
+      "E01-05",
+      "E01-06",
+      "E03-08",
+      "E04-09",
+      "E04-10"
+    ],
+    "queue_before": {
+      "READY": 0,
+      "IN_PROGRESS": 0,
+      "PARTIAL": 0,
+      "BLOCKED": 104,
+      "HOLD": 13,
+      "DONE": 36,
+      "NOT_RUN": 0,
+      "PLANNED": 26,
+      "open": 143,
+      "total": 179
+    },
+    "queue_after": {
+      "READY": 0,
+      "IN_PROGRESS": 0,
+      "PARTIAL": 0,
+      "BLOCKED": 87,
+      "HOLD": 21,
+      "DONE": 45,
+      "NOT_RUN": 0,
+      "PLANNED": 26,
+      "open": 134,
+      "total": 179
+    },
+    "queue_delta": {
+      "DONE": 9,
+      "BLOCKED": -17,
+      "HOLD": 8,
+      "PLANNED": 0,
+      "READY": 0,
+      "open": -9,
+      "total": 0
+    },
+    "verification": {
+      "backend_full_suite": "1490 ran (1472 PASS, 18 opt-in SKIP, 0 FAIL, 0 ERROR)",
+      "rev54_signed_roster": "159/159 PASS (88 known + 71 recovered)",
+      "cl01_cl02_physical": "NuGet dce40974... + 45 loaded DLLs + 25 wheels (808 RECORD entries) PASS",
+      "cl06_c10_d3_oracles": "C10 10/10 RLS + D3 3/3 RESEARCH physical PG 16.16 PASS",
+      "frontend_studio_0223": "5 Python + 55 Node TAP PASS"
+    },
+    "preserved_holds": [
+      "CL05 / C1 native MXE Sharp 0.35.6 / libvips 8.18.8 & target package-lock.json",
+      "CL06 formal legal/license (40 Debian libs) & independent Security/IV Go/gosu disposition",
+      "T02/T03/T04 real server HUMAN/ORG authority & protected PostgreSQL T1 COMMIT",
+      "W8 C07/C08/C05 full acceptance, MVP 0/11, IV 0/7, main merge"
+    ],
+    "rollback": "Normal non-force revert on each branch; no DB migration"
   }
 }

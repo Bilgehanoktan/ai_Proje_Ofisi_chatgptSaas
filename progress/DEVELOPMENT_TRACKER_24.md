@@ -1,6 +1,6 @@
 # 24 Teknik Alan — TRACK-20261208-REPORTING
 
-8 Aralık 2026 · Kanonik `8f06e3980b1474f5ec10367a23c0584edab42e35` · Aday `2829314038e8dd9ac2ddcda670c1a86cec86c7bc`. 17.11.2026 TRACK-0227 ordinal puanları aynen korunmuştur; bunlar ilerleme yüzdesi değildir. Güncel kapsam ve kalan işler aşağıda; yeni ürün kabulü yok.
+11 Aralık 2026 · Kanonik `b58f425e9ae083286566d86a4ef1e43bb75da91d` · Aday `c8a0a96b9a738d5902c956697e8cddb23ce255fd`. 17.11.2026 TRACK-0227 ordinal puanları aynen korunmuştur; bunlar ilerleme yüzdesi değildir. Güncel kapsam ve kalan işler aşağıda; yeni ürün kabulü yok.
 
 | ID | Alan | Tasarım ordinal | Kaynak ordinal | Güncel kanıt kapsamı | Kalan |
 |---:|---|---:|---:|---|---|
@@ -29,7 +29,7 @@
 | 23 | Backup & Disaster Recovery | 75 | 25 | No new backup/restore evidence; historical baseline retained. | Authorized durable PG restart/restore and recovery proof. |
 | 24 | Teknik katalog & dokümantasyon | 75 | 75 | Central function, closure and maintenance records synchronized; 141 stable IDs. | Keep source/owner/evidence and reporting views aligned. |
 
-Exact evidence references: [JSON](DEVELOPMENT_TRACKER_24.json). Source 588/601; CORE 12/16; UI 21/40; CL06 4/10; W8 3/8; MVP 0/11; IV 0/7. Full product build/browser and independent acceptance remain open.
+Exact evidence references: [JSON](DEVELOPMENT_TRACKER_24.json). Source 611/612; CORE 12/16; UI 21/40; CL06 4/10; W8 3/8; MVP 0/11; IV 0/7. Full product build/browser and independent acceptance remain open.
 
 ---
 

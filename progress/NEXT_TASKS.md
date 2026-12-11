@@ -1,3 +1,26 @@
+## 2026-12-11 — Kanonik A10/B2, T02–T05, INT-E03/E05, Rev50, Rev55-R1 entegrasyonu ve CL01/02/03/04/06 teknik kapı kapanışı
+
+- Kanonik `integration/product-dev`: `b58f425e9ae083286566d86a4ef1e43bb75da91d` (ürün ağacı `0342a9a2ed0bc8348a94a1d2d0f43750af3c25db`, manifest `a01949f903ff0614a0227ad6106c8b21f73ac6e1`, `604 -> 611` manifest girdisi, `verify_product.py` `MATCH`). Birleşik aday `integration/h01-r6-research-unified-20261127`: `c8a0a96b9a738d5902c956697e8cddb23ce255fd` (ürün ağacı `208dcd360e3b175f0e55769eb3b42e270674d559`, manifest `34d4aea06044d3e6ef3dd2723fffdcbe44605821`, `604 -> 612` manifest girdisi, `verify_product.py` `MATCH`). Yönetişim önceki HEAD: `3253f35ffa1b0c7580c97bb6705a06ac5a901518` (paralel T02/T03/T04 kaydı korunmuştur; kanonik ebeveyn `1acdcd178cabaf2ef20cd6713078000834f24553`, yeni kanonik/aday SHA'ları aşağıdaki güncel kayıtta).
+- Kanonik kaynağa aktarılan kapsamlar: `T02` varsayılan ret yaması (`bind_research_command` `COMMAND_HUMAN_ORG_AUTHORITY_HOLD`) + 6 aşamalı D0 `workitem_pipeline.py`; `T03–T05` sunucu tarafı PG scope/readback okuyucuları (`postgres_scope_binding_reader.py`, `postgres_workitem_readback.py`); `A10` (10 IAM/ORG/Authority dosyası) ve `B2` (2 Model Gateway recovered sample consumer dosyası) `official-pins.json` ile 12/12 bayt eşleşmeli; `INT-E03/E05` (`research_slice.py`, `manifest_review.py`), `Rev50` (`retained_history.py`), `Rev55-R1` (`scheduler_review.py`). Kaynak uzlaştırması `591/604 -> 611/612`; kalan tek fark `C1` (`product/ai-company-os-frontend/package-lock.json`, `CL05` HOLD).
+- Fiziksel doğrulama ve kapanan teknik kapılar:
+  - `CL01` & `CL02` + `CL02:SIGNED-LOCK`: Resmi `python.3.13.17.nupkg` (`dce40974...`), `python-3.13.17-amd64.exe` (`5da01210...`), `45` yüklü DLL ve `25/25` wheel (`808` RECORD payload) kanıtlandı (`tests/evidence/H01_CL01_CL02_PHYSICAL_CLOSURE_20261211.json`). Temiz C50/R9 Python 3.13.17 ortamında tam backend süiti `1490` koşum (`1472 PASS, 18 SKIP, 0 FAIL, 0 ERROR`) + çapraz yığın Studio 0223 (`5/5` Python + `55/55` Node TAP PASS).
+  - `CL03`, `CL04`, `A10`, `B2` (`CL03/04:ROSTER`, `CL03:SIGNED`, `CL04:SIGNED`) ve D0/signed fonksiyonlar (`E03-04`, `E05-01`, `E05-02`, `E05-07`, `E05-08`) `DONE`.
+  - `CL06` özgün oracle koşumu: Yamalı non-root (`uid=999/gid=999`) salt okunur rootfs socket-only SCRAM-SHA-256 PostgreSQL 16.16 üzerinde değiştirilmemiş `pg_rls_diagnostic_0217.py` `10/10 PASS` (`D0_RLS_FIXTURE_PASS`) ve `pg_research_company_diagnostic.py` `3/3 PASS` (`D0_DIAGNOSTIC_PASS`) (`tests/evidence/H01_CL06_ORIGINAL_C10_D3_ORACLE_PROOF_20261211.json`, ham log SHA-256 `1446af3f...`). Bağımsız lisans/Security/IV değerlendirmesi açık olduğundan `CL06` resmî kabul `4/10` ve `HOLD` korunur.
+- Gerçek sunucu HUMAN/ORG yetkisi, korumalı PG `COMMIT`, `CL05/C1` yerel Sharp/libvips kilidi ve bağımsız Security/IV/MVP kabulü açık olduğundan `9` fonksiyon (`E01-01..06`, `E03-08`, `E04-09`, `E04-10`) `BLOCKED -> HOLD` durumuna geçmiş, sahte kabul üretilmemiştir (`CORE 12/16`, `UI 21/40`, `CL06 4/10`, `W8 3/8`, `MVP 0/11`, `IV 0/7`, `weighted/integration HESAPLANAMADI`).
+
+| Durum | Önceki | Güncel | Değişim | Oran (179 sabit ID) |
+|---|---:|---:|---:|---:|
+| DONE | 37 | 45 | +8 | %25.14 |
+| READY | 0 | 0 | 0 | %0.00 |
+| IN_PROGRESS | 0 | 0 | 0 | %0.00 |
+| PARTIAL | 0 | 0 | 0 | %0.00 |
+| BLOCKED | 104 | 87 | -17 | %48.60 |
+| HOLD | 12 | 21 | +9 | %11.73 |
+| NOT_RUN | 0 | 0 | 0 | %0.00 |
+| PLANNED | 26 | 26 | 0 | %14.53 |
+| Kalan toplam | 142 | 134 | -8 | %74.86 |
+| Toplam | 179 | 179 | 0 | %100.00 |
+
 ## 2026-12-11 — T03/T04 kanonik D0 kaynak aktarımı ve roster doğrulaması
 
 - Kanonik 9951b74a127ef0b3d905ec0655b58a52f74cb832; aday b8d9a36901ea675089a129b0427bce34b4e1b263; [katalog ve exact pinler](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/9951b74a127ef0b3d905ec0655b58a52f74cb832/catalog/revisions/H01_T03_T04_SCOPED_READBACK_TRANSFER_20261211.json). 602/602 manifest yol/boyut; 8/8 scoped SHA256; 599 önceki payload blob korunmuştur. 584/604 eşleşme önce/sonra sabit; 591/604 tarihsel kayıt. Yeni birleşik test ve tam rehash NOT_RUN.
