@@ -201,3 +201,7 @@ Preserve 36/36 scoped proof. Actual same-WorkItem predecessor/event state, autho
 
 ## INT-E02 / E02-13 — D0 Outbox exact reference boundary (2026-12-08)
 Existing `valid_outbox`/`inspect_outbox` now require exact observation/scope/lease/reference/clock types before equality. Baseline 12/17 methods PASS (11 failed subchecks), fixed 17/17 PASS (11 original + 6 new); all effect/retry/reconcile permissions remain false. 18/18 input pins on both parents; historical PR2/3 old blob unchanged. One source replacement and one test addition, no API/DB/event/dependency/authority changes. See `catalog/revisions/H01_INT_E02_13_OUTBOX_EXACT_20261208.json`. T04/T09/T11 actual durable consumer, order/dedup, protected PG, signed lock, W8 and IV HOLD/NOT_RUN. No repeat of unchanged scoped proof. Normal scoped revert; local scoped evidence archive only.
+
+
+## 2026-12-12 — T02 next
+Use existing [R2 evidence](../catalog/revisions/H01_T02_WINDOWS_R2_SCOPE_20261212.json). Do not rerun unchanged 107 tests. Bind actual verified issuer/principal, durable expiry/revoke and current ORG create/read; then T03/T04 atomic fence. Real authority, protected COMMIT and independent acceptance HOLD.

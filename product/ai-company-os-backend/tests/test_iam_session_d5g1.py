@@ -59,6 +59,31 @@ class SessionTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 D0SessionResolver((record,))
 
+    def test_scope_fields_require_exact_strings(self):
+        class Alias(str):
+            def __eq__(self, other): return True
+            def __ne__(self, other): return False
+        for index in range(3):
+            scope = tuple(Alias('forged') if i == index else item for i, item in enumerate(D0_SCOPE))
+            with self.subTest(index=index):
+                self.assertIsNone(self.resolve(scope=scope))
+
+    def test_bootstrap_scope_fields_require_exact_strings(self):
+        class Alias(str):
+            def __eq__(self, other): return True
+            def __ne__(self, other): return False
+        for index in range(3):
+            scope = tuple(Alias('forged') if i == index else item for i, item in enumerate(D0_SCOPE))
+            with self.subTest(index=index):
+                with self.assertRaises(ValueError):
+                    D0SessionResolver((replace(self.record, scope=scope),))
+
+    def test_bootstrap_kind_requires_exact_string(self):
+        class Alias(str):
+            pass
+        with self.assertRaises(ValueError):
+            D0SessionResolver((replace(self.record, kind=Alias('HUMAN')),))
+
     def test_future_issue(self):
         self.now = 99
         self.assertIsNone(self.resolve())

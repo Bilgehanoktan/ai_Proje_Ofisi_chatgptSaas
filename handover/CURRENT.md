@@ -286,3 +286,7 @@ Parent 2829314038e8dd9ac2ddcda670c1a86cec86c7bc; 2 existing product modules fixe
 
 ## 2026-12-09 — E02-10 D0 COMMIT interruption
 Parent 6211dae05082602acc3e755e1e7d3e280eac7bc0; fixed existing postgres_transaction, added six regressions. Baseline 1/6, fixed 31/31 (25 original + 6 new). [Catalog](../catalog/revisions/H01_INT_E02_10_COMMIT_INTERRUPT_20261209.json) and [test output](../tests/evidence/H01_INT_E02_10_COMMIT_INTERRUPT_20261209.log). Real PG protected commit and CL06/physical A1 still HOLD; no retry grant. Normal scoped revert, no data migration.
+
+
+## 2026-12-12 — T02 exact Windows-tested D0 scope transfer
+107/107 D0 DEV (90 new + 17 reused), exact canonical fd2ce5552dd4e612b810df9af90eca376f30e77b source pins. Three files, manifest 612 unchanged; 8.3 TEMP root fixed in R2, guard unchanged. See [catalog](../catalog/revisions/H01_T02_WINDOWS_R2_SCOPE_20261212.json). Real IAM/ORG and protected COMMIT/IV HOLD. Scoped revert; no migration.
