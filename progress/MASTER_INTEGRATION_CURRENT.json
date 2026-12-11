@@ -33610,5 +33610,60 @@
     ],
     "limits": "No product transfer in this record-only turn. Real IAM/ORG, protected COMMIT, Security/IV HOLD. 107 includes 17 reused, not additive to 159 historical or Linux 63. Do not infer signed acceptance from console alone.",
     "rollback": "Scoped revert evidence record; product unchanged."
+  },
+  "h01_t02_windows_r2_canonical_transfer_20261212": {
+    "date": "2026-12-12",
+    "classification": "CONTROLLED_EXACT_D0_SCOPE_TRANSFER_NO_REAL_AUTHORITY_ACCEPTANCE",
+    "previous_governance": "6ec54d7da126d2cc3c8815273661b5e933214712",
+    "canonical": {
+      "before": "b58f425e9ae083286566d86a4ef1e43bb75da91d",
+      "after": "fd2ce5552dd4e612b810df9af90eca376f30e77b",
+      "tree": "813dca22f27ad2a4b15590e210aa9df2bbb906e2",
+      "manifest_blob": "3b8db6b1f30c98b73b937d56f63e57e78fc6c82d",
+      "manifest_entries": 611
+    },
+    "research": {
+      "before": "c8a0a96b9a738d5902c956697e8cddb23ce255fd",
+      "after": "aa668c2bfc2fc15b46b245434e4738bd3db192e0",
+      "tree": "d7fb6b987f80e755a4c3dd2293a322c0fc205db2",
+      "manifest_blob": "535f3597b7b66ff2a155dcf24c0531c2b76b6678",
+      "manifest_entries": 612
+    },
+    "catalog": "catalog/revisions/H01_T02_WINDOWS_R2_SCOPE_20261212.json",
+    "catalog_blob": "4dd8cc2b4e4b3bb73b51ed939ea3950576fedcb9",
+    "result_sha256": "ba7d486c333998c22ca7939610ed6e80b458d073f1d5f6f5dffd7809a7b86cb6",
+    "source_alignment": "611/612; only C1 frontend package-lock.json",
+    "source_changes": 3,
+    "tested_source_identity": "3/3 Git blob and SHA256; full tree diff 7 scoped files each; expected-parent non-force and remote HEAD readback PASS",
+    "test_evidence": {
+      "new_pass": 90,
+      "reused_pass": 17,
+      "total": 107,
+      "classification": "D0 DEV user-run; result and console matched; individual raw logs not supplied",
+      "new_tests_this_turn": 0
+    },
+    "root_cause": "Windows 8.3 TEMP alias expands on resolve; no guard weakening",
+    "queue_179": {
+      "DONE": 45,
+      "READY": 0,
+      "IN_PROGRESS": 0,
+      "PARTIAL": 0,
+      "BLOCKED": 87,
+      "HOLD": 21,
+      "NOT_RUN": 0,
+      "PLANNED": 26,
+      "remaining": 134
+    },
+    "acceptance": {
+      "core": "12/16",
+      "ui": "21/40",
+      "cl06": "4/10",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7"
+    },
+    "task_delta": 0,
+    "remaining": "E01-01..06 real IAM/ORG HOLD; T03/T04 protected COMMIT HOLD; Security/IV independent. CL05 and CL06 separate. OpenSSL legacy-provider warning retained.",
+    "rollback": "Normal scoped revert on the two development branches; no migration; preserve original evidence."
   }
 }
