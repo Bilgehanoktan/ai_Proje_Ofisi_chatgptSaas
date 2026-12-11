@@ -33479,5 +33479,136 @@
       "task_delta": 0,
       "next": "Run R2 in same C50/R9 environment; return result.json and logs; no promotion before required PASS."
     }
+  },
+  "h01_t02_windows_r2_pass_20261212": {
+    "date": "2026-12-12",
+    "classification": "USER_SUPPLIED_WINDOWS_R2_D0_DEV_PASS_CONSOLE_VERIFIED_RAW_RESULT_JSON_PENDING",
+    "base": "b58f425e9ae083286566d86a4ef1e43bb75da91d",
+    "candidate": "c8a0a96b9a738d5902c956697e8cddb23ce255fd",
+    "patch": {
+      "commit": "5fc9fcb91bc86c5b22b16e2c7fe47f133f368748",
+      "path": "evidence/t02-20261212/T02_RECOVERY.patch",
+      "blob": "9083298ef0855d52b216bb8ae1fe4772eec6c624",
+      "bytes": 4618,
+      "sha256": "a7e595a73798b4326159b2359825f65ca4d1aa1b418cbea436dd6e738f724084",
+      "symbols": [
+        "_exact_d0_scope",
+        "D0SessionResolver.__init__",
+        "D0SessionResolver.resolve",
+        "D0SessionResolver._read_durable"
+      ],
+      "files": [
+        {
+          "path": "product/ai-company-os-backend/app/core/iam_session.py",
+          "before_blob": "f3c37428acd475e09c228bce47d534d6584cd944",
+          "after_blob": "2f803a0c10fc40ae95d60de606396caa9cc3e9c2",
+          "before_sha256": "f2850117721cad5d8b5f0d981a8562da8f81359fae9aa9b28c46b63b8b3193e3",
+          "after_sha256": "90a83f1246850d6e83719cf6996a3658d394a997088eab0606634b87e61b8c0f"
+        },
+        {
+          "path": "product/ai-company-os-backend/tests/test_iam_session_d5g1.py",
+          "before_blob": "6be21cfdcaf7408d7d17b5848966bb7f6772581e",
+          "after_blob": "1c2c1521b18e3ebb85258fe090ed2190a58e0452",
+          "before_sha256": "9f5361d9da2b2757a35bb0cdce9aeb1f5804483a0468f60c69abdc0235072ecc",
+          "after_sha256": "0399f9b370805e43ac8ccd2a8513a818fdb8e400a0f7002f4880d21493ce9f7d"
+        },
+        {
+          "path": "product/ai-company-os-backend/tests/test_iam_authority_d5g2.py",
+          "before_blob": "16bfc7013ae77cdcf437227b9fb6ac8a9a69d08c",
+          "after_blob": "2cfa33d3f68103bec8654e231ac5b45c4e408130",
+          "before_sha256": "d3ee505241afee5255080ce046bd078d76e9e12dce8c1c438f1cf228b2f1f043",
+          "after_sha256": "36a11b0a6925937d8e7f44a58652e11aaaba863885a6c5ccc2d89153f59e8dff"
+        }
+      ]
+    },
+    "package_sha256": "9373116e96ff0d16382da0cd4118b866a0350c016557d7b1f186d49ddef69ed3",
+    "transcript": {
+      "filename": "Yapıştırılan metin(20261211-224447).txt",
+      "bytes": 14818,
+      "sha256": "b418875c5ef5c9e64021f86dca84691ebf4ed2f847fc82c99d3b0d38841d8836",
+      "raw_uploaded_to_github": false,
+      "checked_90_distinct_ok_lines": true
+    },
+    "windows": {
+      "reported_status": "PASS_D0_DEV",
+      "total": 107,
+      "new_pass": 90,
+      "reused_pass": 17,
+      "errors": 0,
+      "failures": 0,
+      "not_run": 0,
+      "exit_code": 0,
+      "fixture_path_probe": "accepted true; physical resolved path matches; no guard weakening",
+      "suites": {
+        "test_iam_session_d5g1": {
+          "pass": 17,
+          "reused": true
+        },
+        "test_iam_authority_d5g2": 20,
+        "test_iam_identity_d5g4": 14,
+        "test_authority_wrapper_0213": 12,
+        "test_iam_org_d5g5": 12,
+        "test_core_org_session_sqlite_d5g7": 19,
+        "test_workitem_pipeline_e2e": 8,
+        "test_t02_pipeline_authority_binding": 5
+      },
+      "result_json": "reported written; not yet supplied",
+      "warning": "OpenSSL 3 legacy provider failed to load; retained as separate warning"
+    },
+    "manifest": {
+      "canonical": 611,
+      "candidate": 612,
+      "matching": 611,
+      "difference": "ai-company-os-frontend/package-lock.json",
+      "basis": "live manifest comparison; historical 609/610 fields not current counts"
+    },
+    "queue": {
+      "DONE": 45,
+      "READY": 0,
+      "IN_PROGRESS": 0,
+      "PARTIAL": 0,
+      "BLOCKED": 87,
+      "HOLD": 21,
+      "NOT_RUN": 0,
+      "PLANNED": 26,
+      "remaining": 134
+    },
+    "acceptance": {
+      "core": "12/16",
+      "ui": "21/40",
+      "cl06": "4/10",
+      "w8": "3/8",
+      "mvp": "0/11",
+      "iv": "0/7"
+    },
+    "task_delta": 0,
+    "next_actions": [
+      {
+        "ids": "E01-02/E01-03",
+        "action": "Read R2 result.json/logs; check exact source/dependency pins, transfer three-file IAM patch and manifest with expected-parent non-force to canonical and RESEARCH; no blanket rerun."
+      },
+      {
+        "ids": "E01-01/E01-04/E01-05/E01-06",
+        "action": "Use existing real issuer, principal, durable revocation and current ORG membership/role/project create/read authorities if verified; no new issuer or grant."
+      },
+      {
+        "ids": "E02-01/E02-03/T04",
+        "action": "Exact current revision/readback and protected fence/idempotency; preserve separate migration/physical acceptance gates."
+      },
+      {
+        "ids": "CL05:NATIVE",
+        "action": "Native Sharp/libvips, SRI and C1 lock with scoped build/test."
+      },
+      {
+        "ids": "CL06:PG",
+        "action": "Use existing physical C10/D3 proof; residual immutable runtime, licensing and independent security disposition."
+      },
+      {
+        "ids": "CL07:FULL",
+        "action": "Owner/preflight, C07, Chromium C08, independent C05."
+      }
+    ],
+    "limits": "No product transfer in this record-only turn. Real IAM/ORG, protected COMMIT, Security/IV HOLD. 107 includes 17 reused, not additive to 159 historical or Linux 63. Do not infer signed acceptance from console alone.",
+    "rollback": "Scoped revert evidence record; product unchanged."
   }
 }
