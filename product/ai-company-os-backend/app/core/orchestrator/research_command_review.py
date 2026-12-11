@@ -77,14 +77,19 @@ def bind_research_command(
     project_ref: str,
     approved_revision: str,
     retained_plan: dict,
+    d0_review_only: bool = False,
 ) -> ResearchPlanBinding:
-    """Compare draft input with server-selected pins and compile the existing D0 DAG.
+    """Default-deny the command entry until real HUMAN/ORG sources are wired.
 
-    The caller supplies observed project and plan pins, not authority. The D0
-    cap and fixed fixture are source-review limits only. Durable idempotency,
-    real HUMAN IAM, protected persistence and admission remain separate HOLD gates.
-    A returned binding is not a receipt, grant or authorization.
+    Only trusted internal D0 review callers may explicitly select the existing
+    fixed-plan review path. Never derive this switch from HTTP/request data.
+    No caller-provided session, role, grant or permission is accepted as proof.
+    The review path still returns HOLD, not authentication or a write grant.
+    A real entry must obtain current HUMAN session and project permission from
+    approved server-owned sources; no such producer is bound here yet.
     """
+    if d0_review_only is not True:
+        raise ResearchCommandError("COMMAND_HUMAN_ORG_AUTHORITY_HOLD")
     if type(max_body_bytes) is not int or not 1 <= max_body_bytes <= _D0_MAX_BODY_BYTES:
         raise ResearchCommandError("COMMAND_LIMIT_INVALID")
     if type(body) is not bytes or not 1 <= len(body) <= max_body_bytes:

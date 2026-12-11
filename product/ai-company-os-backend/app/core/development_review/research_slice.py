@@ -4,7 +4,7 @@ pins. The local archive/journal are separate stores, not an atomic cross-store
 snapshot or independent custody. No API, live placement, execution or release.
 """
 from dataclasses import dataclass, field, replace
-from app.core.agent_runtime.lifecycle import RunState
+from app.core.agent_runtime.lifecycle import RunState, RunObservation, Scope
 from app.core.transaction.review import valid_d0_research_project_ref
 from app.core.agent_runtime.scheduler_review import inspect_pinned_schedule
 from app.core.orchestrator.engine import canonical_plan
@@ -25,9 +25,23 @@ class ResearchRosterReview:
     dispatch_allowed: bool = field(default=False, init=False)
 
 
+def _plain_roster(records):
+    # Validate value records before the scheduler compares scope identities.
+    return (type(records) is tuple and len(records) <= 100
+            and all(type(r) is RunObservation and type(r.scope) is Scope
+                    and all(type(v) is str for v in (
+                        r.scope.tenant_id, r.scope.company_id, r.scope.environment_id,
+                        r.scope.plan_revision, r.scope.task_id, r.scope.run_id,
+                        r.scope.agent_instance_id, r.scope.principal_id))
+                    for r in records))
+
+
 def review_research_roster(plan, expected_revision, project_id, initial, observations):
     """Pure identity/prefix preflight; does not read DB or bind an actual project."""
     try:
+        if (type(expected_revision) is not str or type(project_id) is not str
+                or not _plain_roster(initial) or not _plain_roster(observations)):
+            raise ValueError('D0_RESEARCH_ROSTER_RECORD_HOLD')
         projection = canonical_plan(plan)
         if (expected_revision != RESEARCH_REVISION or projection['revision'] != expected_revision
                 or not valid_d0_research_project_ref(project_id)):

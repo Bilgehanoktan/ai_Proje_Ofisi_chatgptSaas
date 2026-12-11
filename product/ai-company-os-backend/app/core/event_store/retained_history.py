@@ -62,6 +62,20 @@ def digest(data):
     return sha256(data).hexdigest()
 
 
+def _unique_body(db, key):
+    # Do not filter malformed rows away: that can hide ambiguous restored data.
+    # CASE bounds materialized bytes even for an oversized or non-BLOB row.
+    rows = db.execute(
+        "SELECT CASE WHEN typeof(body)='blob' AND length(body) BETWEEN 1 AND ? "
+        "THEN body ELSE NULL END FROM reference_objects WHERE digest=? LIMIT 2",
+        (MAX_BYTES, key)).fetchall()
+    if not rows:
+        return None
+    if len(rows) != 1 or rows[0][0] is None:
+        raise ValueError('D0_REFERENCE_MISSING_OR_CORRUPT')
+    return rows[0][0]
+
+
 class ReferenceReader:
     """Read-only connection; independent custody remains an external prerequisite."""
     def __init__(self, path):
@@ -71,10 +85,10 @@ class ReferenceReader:
         if type(expected) is not str or not re.fullmatch('[0-9a-f]{64}', expected):
             raise ValueError('D0_REFERENCE_DIGEST_HOLD')
         with closing(sqlite3.connect(self.path.as_uri() + '?mode=ro', uri=True)) as db:
-            row = db.execute('SELECT body FROM reference_objects WHERE digest=? AND length(body) BETWEEN 1 AND ?', (expected, MAX_BYTES)).fetchone()
-        if row is None or digest(row[0]) != expected:
+            body = _unique_body(db, expected)
+        if body is None or digest(body) != expected:
             raise ValueError('D0_REFERENCE_MISSING_OR_CORRUPT')
-        return row[0]
+        return body
 
 
 class ReferenceStore(ReferenceReader):
@@ -91,10 +105,10 @@ class ReferenceStore(ReferenceReader):
         key = digest(body)
         with closing(sqlite3.connect(self.path)) as db, db:
             db.execute('BEGIN IMMEDIATE')
-            row = db.execute('SELECT body FROM reference_objects WHERE digest=?', (key,)).fetchone()
-            if row is None:
+            existing = _unique_body(db, key)
+            if existing is None:
                 db.execute('INSERT INTO reference_objects VALUES (?,?)', (key, body))
-            elif row[0] != body:
+            elif existing != body:
                 raise ValueError('D0_REFERENCE_COLLISION_HOLD')
         return key
 
@@ -152,6 +166,16 @@ def review_retained_snapshot(store, connect, plan, revision, pins, expected, *, 
         mode = {"require_terminal_anchors": True} if require_terminal_anchors else {}
         review = read_plan_snapshot(connect, plan, revision, pins, exclusive_budget_anchors=anchors, **mode)
         if not review.structural_match: return RetainedReview('D0_RETAINED_READBACK_HOLD')
+        # Detect observable cross-store drift before returning historical evidence.
+        # This is deliberately not a cross-store transaction or anti-restore proof.
+        if history_reference(plan, revision, pins, anchors) != original or store.read(expected) != original:
+            raise ValueError('D0_REFERENCE_CHANGED')
+        for pin in pins:
+            for cmd in pin.commands:
+                if isinstance(cmd, LifecyclePin) and cmd.spec.renewal is None:
+                    body = reference_bytes('terminal-command-v1', cmd)
+                    if store.read(digest(body)) != body:
+                        raise ValueError('D0_TERMINAL_REFERENCE_HOLD')
         return RetainedReview('D0_RETAINED_REFERENCE_MATCH_ONLY', review, tuple(sorted(failures)), True, require_terminal_anchors)
     except Exception:
         return RetainedReview('D0_RETAINED_REFERENCE_HOLD')

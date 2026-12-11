@@ -1,5 +1,7 @@
 """Uses existing 0199 SQLite fixture and real plan reader; PG adapter is patched."""
 import copy
+import sqlite3
+from contextlib import closing
 import tempfile
 import unittest
 from pathlib import Path
@@ -51,6 +53,29 @@ class RetainedSnapshotTests(unittest.TestCase):
         self.hold(self.review(pins,key,((run,'0'*64),))); self.readback.assert_not_called()
         r=self.review(pins,key,((run,tkey),)); self.assertTrue(r.reference_match)
         self.assertEqual(r.failure_commands[0][:2],(run,tkey)); self.assertFalse(r.independent_verified)
+
+    def test_archive_drift_during_snapshot_withholds_all_history(self):
+        for terminal in (False, True):
+            with self.subTest(terminal=terminal):
+                if terminal: self.f.f.chain()
+                pins,key = self.seal()
+                refs = ()
+                if terminal:
+                    cmd = pins[0].commands[-1]
+                    changed = self.store.put(reference_bytes('terminal-command-v1',cmd))
+                    refs = ((pins[0].initial.scope.run_id,changed),)
+                else:
+                    changed = key
+                def drift(*args, **kwargs):
+                    result = self.snapshot(*args, **kwargs)
+                    self.assertTrue(result.structural_match)
+                    with closing(sqlite3.connect(self.store.path)) as db, db:
+                        db.execute('DROP TRIGGER IF EXISTS reference_no_update')
+                        db.execute('UPDATE reference_objects SET body=? WHERE digest=?', (b'changed',changed))
+                    return result
+                self.readback.side_effect = drift
+                self.hold(self.review(pins,key,refs))
+                self.readback.side_effect = self.snapshot
 
     def test_tampered_ledger(self):
         pins,key=self.seal(); self.f.change('DELETE FROM run_audit'); self.hold(self.review(pins,key))

@@ -23,7 +23,7 @@ class WorkItemReadbackTests(unittest.TestCase):
                     plan_ref=plan['id'], expected_plan_revision=rev)
         binding = bind_research_command(json.dumps(body).encode(), 'key-1', max_body_bytes=4096,
                                         project_ref=body['project_ref'], approved_revision=rev,
-                                        retained_plan=plan)
+                                        retained_plan=plan, d0_review_only=True)
         scope = WorkItemScopeDraft('synthetic-tenant', 'synthetic-company', 'A0_SAMPLE_ONLY',
                                    body['project_ref'], 'demo-human')
         self.binding, self.plan = binding, plan

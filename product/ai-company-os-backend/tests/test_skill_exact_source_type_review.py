@@ -82,3 +82,32 @@ class SkillExactSourceTypeTests(TestCase):
         r = self.review(self.p, self.p, ('read', 'write'))
         self.assertEqual(r.reason, 'CAPABILITY_HOLD')
         self.assertEqual(r.diagnostic_overlap, ('read',))
+
+    def assert_manifest_held(self, skill, reference, scope=None):
+        result = inspect_capabilities(skill, reference, self.s if scope is None else scope,
+                                      self.p, self.p, self.a, (self.a,), ('read',), ('read',))
+        self.assertEqual(result.reason, 'SKILL_PIN_SCOPE_HOLD')
+        self.assertEqual(result.diagnostic_overlap, ())
+        self.assertEqual(result.effective_tools, ())
+        self.assertIs(result.enabled, False)
+
+    def test_manifest_reference_subclass_rejected(self):
+        class AliasManifest(SkillManifestSample):
+            def __eq__(self, other): return True
+            def __ne__(self, other): return False
+        self.assert_manifest_held(self.m, AliasManifest(self.s, 'other', 'v2', 'a'*64, 'b'*64, 'c'*64, ('read',)))
+
+    def test_manifest_version_alias_rejected(self):
+        self.assert_manifest_held(self.m, replace(self.m, version=EqualText('v2')))
+
+    def test_manifest_scope_alias_rejected(self):
+        wrong = replace(self.s, principal_id=EqualText('demo-other'))
+        self.assert_manifest_held(self.m, replace(self.m, scope=wrong))
+
+    def test_nonplain_tool_tuple_rejected(self):
+        class AliasTuple(tuple):
+            pass
+        self.assert_manifest_held(replace(self.m, tool_ids=AliasTuple(('read',))), self.m)
+
+    def test_plain_manifest_keeps_diagnostic_only(self):
+        self.assertEqual(self.review(self.p, self.p).diagnostic_overlap, ('read',))

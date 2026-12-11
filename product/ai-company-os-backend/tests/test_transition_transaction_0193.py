@@ -75,6 +75,35 @@ class TransactionTests(unittest.TestCase):
         self.connection.rollback.assert_called_once()
         self.connection.commit.assert_not_called()
 
+    def test_noncanonical_postimage_rolls_back_before_receipt(self):
+        for after in (replace(AFTER, state=TARGET.value),
+                      replace(AFTER, version=float(AFTER.version)),
+                      replace(AFTER, attempt=True)):
+            with self.subTest(after=after):
+                self.connection.reset_mock()
+                self.mapping.reset_mock()
+                self.mapping.read_transition.return_value = after
+                with self.assertRaisesRegex(ValueError, 'POSTIMAGE'):
+                    self.run_transition()
+                self.mapping.verify_write_set.assert_not_called()
+                self.connection.rollback.assert_called_once()
+                self.connection.commit.assert_not_called()
+
+    def test_noncanonical_receipt_rolls_back_before_commit(self):
+        class TextSubclass(str):
+            pass
+
+        for receipt in (CommitReceipt(' ', 5, INTENT.request_digest),
+                        CommitReceipt(TextSubclass('tx'), 5, INTENT.request_digest),
+                        CommitReceipt('tx', 5, TextSubclass(INTENT.request_digest))):
+            with self.subTest(receipt=receipt):
+                self.connection.reset_mock()
+                self.mapping.verify_write_set.return_value = receipt
+                with self.assertRaisesRegex(ValueError, 'RECEIPT'):
+                    self.run_transition()
+                self.connection.rollback.assert_called_once()
+                self.connection.commit.assert_not_called()
+
     def test_role_failure(self):
         self.mapping.write_transition_role.side_effect = RuntimeError('write failure')
         with self.assertRaisesRegex(RuntimeError, 'write failure'):

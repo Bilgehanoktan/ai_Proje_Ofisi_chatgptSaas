@@ -125,3 +125,27 @@ class PinnedScheduleTests(TestCase):
             self.assertEqual(review.ready,())
             self.assertEqual(review.decision,'HOLD')
             self.assertFalse(review.claim_allowed or review.dispatch_allowed)
+
+    def test_pinned_state_requires_minimum_transition_distance(self):
+        rows=tuple(replace(r,version=7) for r in initial())
+        for state, minimum in ((RunState.PLANNING,2), (RunState.RUNNING,2),
+                               (RunState.WAITING_APPROVAL,3), (RunState.VERIFYING,3),
+                               (RunState.FAILED,3)):
+            with self.subTest(state=state):
+                changed=(replace(rows[0],state=state,version=7+minimum-1),*rows[1:])
+                with self.assertRaisesRegex(ValueError,'D0_SCHEDULE_STATE_VERSION_HOLD'):
+                    inspect_pinned_schedule(PLAN,changed,rows)
+
+    def test_reachable_states_at_or_above_minimum_remain_hold_only(self):
+        rows=tuple(replace(r,version=7) for r in initial())
+        for state, minimum in ((RunState.ADMITTED,1), (RunState.PLANNING,2),
+                               (RunState.RUNNING,2), (RunState.WAITING_APPROVAL,3),
+                               (RunState.VERIFYING,3), (RunState.FAILED,3),
+                               (RunState.CANCELLED,1), (RunState.TIMED_OUT,1)):
+            for extra in (0,2):
+                with self.subTest(state=state,extra=extra):
+                    changed=(replace(rows[0],state=state,version=7+minimum+extra),*rows[1:])
+                    result=inspect_pinned_schedule(PLAN,changed,rows)
+                    self.assertEqual(result.ready,())
+                    self.assertEqual(result.decision,'HOLD')
+                    self.assertFalse(result.claim_allowed or result.dispatch_allowed)
