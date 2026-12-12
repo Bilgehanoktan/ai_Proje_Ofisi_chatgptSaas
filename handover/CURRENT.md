@@ -290,3 +290,8 @@ Parent 6211dae05082602acc3e755e1e7d3e280eac7bc0; fixed existing postgres_transac
 
 ## 2026-12-12 — T02 exact Windows-tested D0 scope transfer
 107/107 D0 DEV (90 new + 17 reused), exact canonical fd2ce5552dd4e612b810df9af90eca376f30e77b source pins. Three files, manifest 612 unchanged; 8.3 TEMP root fixed in R2, guard unchanged. See [catalog](../catalog/revisions/H01_T02_WINDOWS_R2_SCOPE_20261212.json). Real IAM/ORG and protected COMMIT/IV HOLD. Scoped revert; no migration.
+
+
+## 2026-12-13 — T02 D0 claim exact-reference regression
+- E01-02/03: SessionClaimCheck.inspect exact primitive/AGENT/HOLD validation before equality and durable claim. Three new methods fail before patch (13 failed checks); 40/40 selected tests PASS on Python 3.13.5 / SQLite 3.46.1 (3 new + 37 regression). Malformed reference consumes neither claims nor iam_claim_pins, valid subsequent claim succeeds. [Catalog](../catalog/revisions/H01_T02_CLAIM_EXACT_20261213.json) · [Raw evidence](../evidence/h01-t02-claim-exact-20261213/evidence.zip).
+- Existing source only, no schema/API/dependency/normative or acceptance change. Real verified HUMAN issuer, durable revocation/current ORG permissions, physical PostgreSQL readback/protected T1 COMMIT and independent Security/IV remain HOLD. Reuse scoped evidence; do not routinely repeat tests. Normal scoped revert; no data reset.
