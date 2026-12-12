@@ -1,3 +1,8 @@
+## 2026-12-13 — T03/T04 Windows D0 readback kanıtı PASS
+
+- Kanonik `fd2ce5552dd4e612b810df9af90eca376f30e77b`; özgün `evidence/h01-t03-t04-windows-readback-20261213/evidence.zip` (ZIP SHA-256 `67ff75e5d7c7bf9faf8cab348173be9ef5e6e7efc8735d60080a88c61bd74355`), CRC 2/2, ayrı result.json birebir, ham readback.log SHA-256 ve 8 yöntem receipt eşleşmesi PASS. 8/8 user-run DEV, önceki 107 tekrarlanmadı; fake PG fixture, fiziksel PostgreSQL/gerçek yetki/korumalı COMMIT veya bağımsız kabul değil.
+- 611 manifest girdisi, 21 native pin, 25 paket ve 864 installed RECORD hash koşum raporunda bildirildi; özgün wheel replay 0, legacy provider warning ayrı. Kaynak ZIP baytları mevcut değil. DONE 45/179, BLOCKED 87, HOLD 21, PLANNED 26, açık 134; delta 0. T02 gerçek IAM/ORG, T03/T04 fiziksel readback/atomik fence ve CL06/CL05 kalan kapıları sırada. Normal scoped revert.
+
 ## 2026-12-12 — T02 exact D0 source transfer PASS
 
 - Kanonik `fd2ce5552dd4e612b810df9af90eca376f30e77b`, RESEARCH `aa668c2bfc2fc15b46b245434e4738bd3db192e0`; 3/3 tested source blobs identical, 7 scoped file changes per branch, expected-parent non-force and HEAD readback PASS. Manifest 611/612; C1 frontend package-lock.json only.
