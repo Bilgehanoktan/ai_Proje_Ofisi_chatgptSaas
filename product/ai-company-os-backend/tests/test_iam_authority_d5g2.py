@@ -130,6 +130,57 @@ class DurableTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'IAM_CLAIM_HOLD'):
             with self.claim(check): self.fail('wrong agent')
 
+    def test_claim_rejects_noncanonical_principal_and_agent(self):
+        class Alias(str):
+            def __eq__(self, other): return True
+            def __ne__(self, other): return False
+        check = self.check()
+        with closing(self.a._db()) as db:
+            db.execute('BEGIN IMMEDIATE')
+            for field in ('principal', 'agent'):
+                with self.subTest(field=field):
+                    with self.assertRaisesRegex(ValueError, 'IAM_CLAIM_HOLD'):
+                        replace(check, **{field: Alias('demo-forged')}).inspect(self.a, db)
+            db.execute('ROLLBACK')
+
+    def test_claim_rejects_noncanonical_observation_fields(self):
+        class Alias(str):
+            def __eq__(self, other): return True
+            def __ne__(self, other): return False
+        class NumberAlias(int):
+            def __eq__(self, other): return True
+            def __ne__(self, other): return False
+        check = self.check()
+        values = dict(principal_id=Alias('demo-forged'), kind=Alias('HUMAN'),
+                      scope=(Alias('demo-forged'), *D0_SCOPE[1:]),
+                      agent_instance_id=Alias('demo-forged'), session_id=Alias('demo-forged'),
+                      expires=NumberAlias(0), revision=True, decision=Alias('ALLOW'),
+                      grant_allowed=0, dispatch_allowed=0)
+        with closing(self.a._db()) as db:
+            db.execute('BEGIN IMMEDIATE')
+            for field, value in values.items():
+                obs = replace(check.observation)
+                object.__setattr__(obs, field, value)
+                with self.subTest(field=field):
+                    with self.assertRaisesRegex(ValueError, 'IAM_CLAIM_HOLD'):
+                        replace(check, observation=obs).inspect(self.a, db)
+            db.execute('ROLLBACK')
+
+    def test_malformed_claim_does_not_consume_scope(self):
+        class Alias(str):
+            def __eq__(self, other): return True
+            def __ne__(self, other): return False
+        check = self.check()
+        with self.assertRaisesRegex(ValueError, 'IAM_CLAIM_HOLD'):
+            with self.claim(replace(check, principal=Alias('demo-forged'))):
+                self.fail('noncanonical principal entered fence')
+        self.assertEqual(self.count('claims'), 0)
+        self.assertEqual(self.count('iam_claim_pins'), 0)
+        with self.claim(check):
+            self.assertFalse(check.observation.grant_allowed)
+        self.assertEqual(self.count('claims'), 1)
+        self.assertEqual(self.count('iam_claim_pins'), 1)
+
     def test_revoked_observation_rejected_before_claim(self):
         check=self.check()
         self.assertTrue(self.r.revoke_local('demo-session',expected_revision=1))

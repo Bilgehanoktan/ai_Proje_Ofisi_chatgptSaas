@@ -309,8 +309,19 @@ class SessionClaimCheck:
     agent: str
 
     def inspect(self, authority, db):
+        # Validate exact primitive types before dataclass/tuple equality. A
+        # noncanonical retained reference must not consume the durable claim.
+        obs = self.observation
         if (type(self.resolver) is not D0SessionResolver or self.resolver._authority is not authority
-                or type(self.observation) is not SessionObservation):
+                or not _exact_d0_scope(self.scope)
+                or not _demo_id(self.principal) or not _demo_id(self.agent)
+                or type(obs) is not SessionObservation
+                or not _demo_id(obs.principal_id) or not _demo_id(obs.session_id)
+                or not _demo_id(obs.agent_instance_id) or not _exact_d0_scope(obs.scope)
+                or type(obs.kind) is not str or obs.kind != 'AGENT'
+                or not _tick(obs.expires) or not _tick(obs.revision) or obs.revision < 1
+                or type(obs.decision) is not str or obs.decision != 'HOLD'
+                or obs.grant_allowed is not False or obs.dispatch_allowed is not False):
             raise ValueError('IAM_CLAIM_HOLD')
         actual = self.resolver._read_durable(db,self.credential,self.scope,persist_clock=False)
         if (actual is None or actual != self.observation or actual.kind != 'AGENT'
