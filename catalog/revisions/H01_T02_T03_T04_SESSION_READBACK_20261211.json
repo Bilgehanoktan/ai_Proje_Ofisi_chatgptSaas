@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-11",
+  "classification": "CANONICAL_D0_SESSION_WORKITEM_READBACK_BOUNDARY_NOT_ACCEPTANCE",
+  "base": "9951b74a127ef0b3d905ec0655b58a52f74cb832",
+  "previous_verified_base": "94090b8dd11d083e6d970773fb45be5575b21fba",
+  "governance": "8bf2212084d6a3b5c401b33f503230044b99601e",
+  "antigravity": "d4eb3068ea2a3b6b6029b6f4f92a6ab36ffb8c8d",
+  "concurrent_transfer": "9951b74a already imported 2 PG readers, unit test and candidate SQL; no duplicate write. All 599 existing manifest entries unchanged.",
+  "changed": [
+    {
+      "path": "product/ai-company-os-backend/app/core/orchestrator/workitem_pipeline.py",
+      "blob": "181cfbd239cf3a781ec9a8603439351c7e67e60c",
+      "bytes": 18800,
+      "sha256": "93a82cd826e6a684e1075ecefbcba356d25945d9a8c8aa63e7fab816be326be2"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_t02_pipeline_authority_binding.py",
+      "blob": "694769e3ee32b1cf56af4eb69b54eab19bb6dc28",
+      "bytes": 4635,
+      "sha256": "0e0239d4b5679841255016716d404b49d2373f39db893dab6fd4e05df70d0ea5"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_workitem_pipeline_root_run_id.py",
+      "blob": "0c512abfa4af118493de8e6dd29758a51b112548",
+      "bytes": 2488,
+      "sha256": "1d77c029504d3b8183c05183c41e0860aa5a5ce4fc89d9ebfe8000aec7c9ba89"
+    }
+  ],
+  "manifest_entries_before": 602,
+  "manifest_entries_after": 604,
+  "local_tests": {
+    "before": "1/5 PASS, four negative failures reaching optional hook",
+    "after": "5/5 PASS",
+    "affected_existing_binder": "4/4 PASS rerun after pipeline change",
+    "inputs": "44/44 exact scoped prior input SHA256; 599 prior canonical manifest entries unchanged at new base",
+    "environment": "Linux CPython 3.13.5, no socket/subprocess",
+    "command": "PYTHONPATH=. PYTHONDONTWRITEBYTECODE=1 python tests/test_t02_pipeline_authority_binding.py",
+    "after_log": {
+      "blob": "1f845edfa7afc9d9377d40dd4a5a737660b4a0fe",
+      "sha256": "597acf56a4bec4184e6889138d8fdaf90fb919f8320f76d676fab03ad24bd686"
+    }
+  },
+  "root_test": "Exact Antigravity source transfer only; prior reports retained. Local manually reconstructed copy differs from Git blob and its 3/3 not counted; exact root test NOT_RUN in this round.",
+  "prior_pg": "9672b373 transition report and 584783 targeted test preserved separately; combined canonical PG reader suite NOT_RUN.",
+  "functions": {
+    "run_connected_workitem_pipeline": "Require same derived WorkItem ID and readback session; re-resolve entire D0 HUMAN observation before optional persistence callback.",
+    "diagnosis": "WORKITEM_READBACK_ID_MISMATCH_HOLD, WORKITEM_READBACK_SESSION_MISMATCH_HOLD, WORKITEM_PIPELINE_HUMAN_SESSION_CHANGED_HOLD. Reject stale/wrong observations before subsequent callback."
+  },
+  "remaining": "Real IAM issuer, durable revocation, current ORG membership/role/permission and actual protected COMMIT not implemented; atomic revocation/write fence and independent IV HOLD. Candidate schema not migrated. No HTTP/provider activation or real PG started.",
+  "rollback": "Normal scoped revert; keep default-deny. Do not enable real grants.",
+  "full_current_archive": "Unavailable; scoped exact recovery only.",
+  "manifest": "bb68b4eecd41b4a25beef7d65b18c04f2cedebc2"
+}

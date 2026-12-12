@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-08",
+  "classification": "COMMON_D0_OUTBOX_EXACT_BOUNDARY_FIX_NOT_LIVE_ACCEPTANCE",
+  "task": "E02-13",
+  "mi": "MI-02/04",
+  "canonical_parent": "d37166e5339aa7f2b3b7ec9d86d8f831fea8ac32",
+  "candidate_parent": "9ee886cb1f3fd363bffbc90023c8eff5f3dfa69a",
+  "governance": "0e9715ac3c131c9f7c921769d7ff85116b0f09f4",
+  "authority": "CEO-0174/0179=B; WORKING_STANDARD §0.5/0.20. Scoped common D0 source fix only.",
+  "architecture": {
+    "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+    "sections": "T1/R1 §§4–6, lines 74770–74790",
+    "normative_change": false
+  },
+  "changes": [
+    {
+      "path": "ai-company-os-backend/app/core/event_store/outbox_review.py",
+      "pre": "40bb09dfd9023739c4d0ed730f745d6e8688140e",
+      "pre_sha256": "3ee900c996cc1bdc30668c7011d5e7963cf890e5caf7f09000782f0b523e282b",
+      "blob": "ff98cbf9c844192482b97f4b6dafe57574ab9476",
+      "bytes": 5237,
+      "sha256": "0ced6c8f5bfa85f792e782d38858934f8717de2a7844abfe26e56fc195d9a2dd"
+    },
+    {
+      "path": "ai-company-os-backend/tests/test_outbox_exact_boundary.py",
+      "pre": null,
+      "blob": "8cbc25e90dd68faf6ce839aa72d46f7d545ea743",
+      "bytes": 4400,
+      "sha256": "9fecbe7888768a99e5cb1a024f46d186286c148476818edff7d5a4eef21a1c04"
+    }
+  ],
+  "root_cause": "Outbox diagnostic comparisons accepted string subclasses with overridden equality and malformed scope values before exact validation; foreign equality could throw. No actual external effect was possible.",
+  "fix": "Validate exact OutboxObservation, Scope and plain string fields before comparison; validate exact LeaseObservation/reference and clock before existing inspect_lease. Preserve uncertain marker priority, existing DENY and no retry/reconcile/dispatch authority.",
+  "tests": {
+    "environment": "Python 3.13.5 -I -S -B standard library only",
+    "modules": [
+      "test_runtime_preview_0156",
+      "test_outbox_exact_boundary"
+    ],
+    "baseline": "12/17 methods PASS; 11 failed subchecks across 5 methods",
+    "fixed": "17/17 PASS (11 original + 6 new); exit 0",
+    "baseline_log_sha256": "9ed8520b6c35b8a7b93ae41fbdb258424e1ab04d52f25dd93eea078763fe828c",
+    "fixed_log_sha256": "baa862aaa81f932371002dee318da27a6a801891ddb8dba9ecb4a00526a7e9a2",
+    "archive_sha256": "b78c956c114eba8d6cc8091b475fd402d882bc5eed42db6b7af891a58a781012",
+    "archive_bytes": 22025,
+    "archive_crc": "23/23 PASS local scoped archive, not full product archive",
+    "signed_full_build": "NOT_RUN"
+  },
+  "ownership": "45 open PR lists inspected. Historical PR2 and PR3 have exact old outbox blob, PR1 pre-relocation old facade only; no competing target source change observed. 18/18 original local input SHA256/bytes/Git blob matched both manifests and trees. Uncommitted local work not observable.",
+  "maintenance": {
+    "symptom": "Invalid D0 reference classified as local match or malformed equality exception; no real incident.",
+    "diagnosis": "Inspect exact observation/scope/reference/lease/clock types before equality; run original RuntimePreview and exact-boundary regressions.",
+    "rollback": "Normal scoped revert on both development branches; no data migration."
+  },
+  "limits": "T04/T09/T11 actual durable consumer/order/dedup, live authority, protected PG, signed gates, W8 and IV remain HOLD/NOT_RUN. No API/DB/event schema/dependency/authority change; no CI/main/PROD."
+}

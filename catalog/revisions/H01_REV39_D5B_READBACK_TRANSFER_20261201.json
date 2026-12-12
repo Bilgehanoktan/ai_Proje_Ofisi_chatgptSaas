@@ -1,0 +1,91 @@
+{
+  "revision": 39,
+  "date": "2026-12-01",
+  "classification": "CANONICAL_D0_READ_ONLY_SOURCE_TRANSFER; SHARED_AUTHORITY_GROUP_STAGED_HOLD",
+  "parent": "85fb2ff79632777e3499aaab3550ec5460ed944b",
+  "candidate": "aed1175329856d37c654ad9d87f92d0d6526ccc7",
+  "governance": "7ed2b8fba0c14613e9f6680e852548f395b44c78",
+  "architecture": {
+    "master_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+    "lines": [
+      "21114-21145",
+      "21201-21232",
+      "21319-21330",
+      "51866-51887",
+      "53091-53112"
+    ],
+    "normative_change": false
+  },
+  "scope": [
+    {
+      "path": "product/ai-company-os-backend/app/core/transaction/identity_fence_review.py",
+      "preimage": null,
+      "blob": "0de8015bc124b4cb2c6bee921bc57ef9a2b77bb3",
+      "bytes": 3241,
+      "sha256": "3b5298543c3d25fb90f906c0fac128dbc9865aca7ca46bf438f9420cf960fcd6"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_identity_fence_readback_d5b.py",
+      "preimage": null,
+      "blob": "37c7b4302abc3f95c81c3c25cfa49d9413d8f1da",
+      "bytes": 3707,
+      "sha256": "f2f034c3528e0765aa21c6ca89a5b7a6cdcf5fe0981c6aae3c58739fd20cd531"
+    }
+  ],
+  "selection": "Exact independent D5-B prefix of candidate identity_fence_review.py before G4 durable IAM imports. Current RootPin, identity binding and intent review unchanged. No authority mutation, no new caller, API, DB, events, dependencies or grant. All results HOLD even on structural match. New regression checks reader noninvocation via explicit call tracking; initial assertion inside caught callback corrected.",
+  "validation": {
+    "python": "3.13.5 -I -S -B",
+    "sqlite": "3.46.1",
+    "imports_denied": [
+      "cryptography",
+      "psycopg",
+      "fastapi",
+      "httpx",
+      "requests"
+    ],
+    "canonical_selected_pass": 49,
+    "new_methods": 8,
+    "existing_methods": 41,
+    "fail": 0,
+    "error": 0,
+    "skip": 0,
+    "log_sha256": "48739508e8923b6e3faa2c2acef81568e44c9fd5927fa46c4fb6dd3e4808b2a2",
+    "staged_group_pass": 131,
+    "staged_group_log_sha256": [
+      "c85e44e6916cab822b4762b81f6ade02a73bb7146e37ce00103bbb6505ffd9fd",
+      "6ba900f350ca9c51180b26ca4681fe4b231490a5af615045a98966f93d122622"
+    ],
+    "candidate_original_pass": 64,
+    "candidate_log_sha256": "fc7a5c09e978fce8c90d14b0158208a67e151c54031c4d7bc8f5c432dda0452f",
+    "not_additive": "Overlapping test suites; do not sum as unique methods.",
+    "raw_storage": "local evidence package"
+  },
+  "held_group": {
+    "prepared_commit": "7f7622017765e173f4751df9bd056c289e805630",
+    "status": "UNPROMOTED; isolated nine-file integration, not product-dev",
+    "reason": "Shared D0IntentAuthority class is also consumed by the existing signed wrapper. Although legacy wrapper bytes unchanged, mandatory current signed regression remains NOT_RUN. PR19/46 source hold not waived. 131 D0 PASS is not signed verification.",
+    "projected_alignment_if_later_approved": "588/593, 5 remaining (not achieved)"
+  },
+  "source_alignment": {
+    "previous": 580,
+    "current": 580,
+    "total": 593,
+    "remaining": 13,
+    "missing": 8,
+    "changed": 5,
+    "canonical_entries": 586,
+    "candidate_entries": 593,
+    "canonical_only_test": 1
+  },
+  "gates": {
+    "pr52": "DO NOT INSTALL",
+    "signed": "HOLD",
+    "protected_commit": "HOLD",
+    "full_build": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "independent": "HOLD",
+    "restore": "known joint-restore residual not fixed"
+  },
+  "rollback": "Normal revert of the two added D0 source/test paths and manifest/catalog/handover; preserve original candidate and previous tests.",
+  "acceptance_delta": 0
+}

@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: fixed GET, no cache or redirect, exact parser
+ok 1 - fixed GET, no cache or redirect, exact parser
+  ---
+  duration_ms: 29.954872
+  type: 'test'
+  ...
+# Subtest: unknown endpoint never calls transport
+ok 2 - unknown endpoint never calls transport
+  ---
+  duration_ms: 0.266871
+  type: 'test'
+  ...
+# Subtest: HTTP error
+ok 3 - HTTP error
+  ---
+  duration_ms: 0.446582
+  type: 'test'
+  ...
+# Subtest: wrong media
+ok 4 - wrong media
+  ---
+  duration_ms: 0.411659
+  type: 'test'
+  ...
+# Subtest: invalid JSON
+ok 5 - invalid JSON
+  ---
+  duration_ms: 0.70483
+  type: 'test'
+  ...
+# Subtest: authority spoof
+ok 6 - authority spoof
+  ---
+  duration_ms: 0.358459
+  type: 'test'
+  ...
+# Subtest: oversize
+ok 7 - oversize
+  ---
+  duration_ms: 0.354473
+  type: 'test'
+  ...
+# Subtest: invalid UTF8
+ok 8 - invalid UTF8
+  ---
+  duration_ms: 0.484488
+  type: 'test'
+  ...
+# Subtest: success then failure clears old data
+ok 9 - success then failure clears old data
+  ---
+  duration_ms: 1.624563
+  type: 'test'
+  ...
+# Subtest: superseded response cannot replace newer data
+ok 10 - superseded response cannot replace newer data
+  ---
+  duration_ms: 0.980194
+  type: 'test'
+  ...
+# Subtest: cancel suppresses post-unmount response
+ok 11 - cancel suppresses post-unmount response
+  ---
+  duration_ms: 0.266701
+  type: 'test'
+  ...
+# Subtest: deadline clears data even if transport ignores abort
+ok 12 - deadline clears data even if transport ignores abort
+  ---
+  duration_ms: 10.397044
+  type: 'test'
+  ...
+# Subtest: browser and proxy accept the same explicit JSON media types
+ok 13 - browser and proxy accept the same explicit JSON media types
+  ---
+  duration_ms: 1.942151
+  type: 'test'
+  ...
+# Subtest: browser and proxy reject malformed or unsupported JSON parameters before parsing
+ok 14 - browser and proxy reject malformed or unsupported JSON parameters before parsing
+  ---
+  duration_ms: 1.294848
+  type: 'test'
+  ...
+# Subtest: invalid media on refresh clears previous historical projection
+ok 15 - invalid media on refresh clears previous historical projection
+  ---
+  duration_ms: 0.460094
+  type: 'test'
+  ...
+# Subtest: elapsed deadline rejects valid data before delayed timer callback
+ok 16 - elapsed deadline rejects valid data before delayed timer callback
+  ---
+  duration_ms: 31.586947
+  type: 'test'
+  ...
+# Subtest: elapsed deadline takes precedence over late parser failure
+ok 17 - elapsed deadline takes precedence over late parser failure
+  ---
+  duration_ms: 31.011712
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 118.938137

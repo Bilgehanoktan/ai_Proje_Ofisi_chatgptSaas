@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-08",
+  "classification": "CONTROLLED_D0_PRODUCT_SOURCE_FIX_NOT_LIVE_ACCEPTANCE",
+  "task": "E07-08",
+  "related": "E07-03",
+  "mi": "MI-02/05/06",
+  "canonical_parent": "8ad1606397fed62f2c2f45bb4c29da65ab8352dd",
+  "candidate_parent": "aaf2d87d957882527928ffe01429b712f49ed464",
+  "governance": "4a475df5d88218ddde5f035c0ce7c978d49c991e",
+  "authority": "CEO-0174/0179=B; WORKING_STANDARD §§0.5/0.20; central technical writer, no independent acceptance",
+  "architecture": {
+    "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+    "sections": "DEC-30 §§13–14 lines 93992–94035; existing independent D0 projection read",
+    "normative_change": false
+  },
+  "changes": [
+    {
+      "path": "ai-company-os-frontend/features/data/projectionRead.ts",
+      "pre": "79ee389c5c7e759fdd1149a93b6f1e196b4e3de6",
+      "pre_sha256": "663dab9d6916549a6e4b7fa677fed14771da5da0815aee973aef8c80ee657b53",
+      "blob": "051fac34977185fbd4379c15c7af995b4bce56e1",
+      "bytes": 5267,
+      "sha256": "91a578f80d45bdadca35ab4828d004b8e8edcc75ef8b63826cd831c5084982f6"
+    },
+    {
+      "path": "ai-company-os-frontend/tests/projection-read.test.cjs",
+      "pre": "b559829e96d55a375f0b8e849e96eb48eba22d79",
+      "pre_sha256": "3a8137a14320108745e720abae0e32c584bb9d6e974803bbec03abefcc923e3c",
+      "blob": "73f65310b94710475083bfbc355f449a4380c5ee",
+      "bytes": 11482,
+      "sha256": "ee4cd7836b2bfd2720f292e47139b5a00c69156ee2fa3d791f7c5a4550e5c572"
+    }
+  ],
+  "closure": [
+    {
+      "path": "features/organization/organizationProjection.ts",
+      "blob": "cb824d03aa76b45aae3f7f11237f4f6fa82fd96f",
+      "sha256": "254a188851fa2f0e63661f2dd6977d7446a7f5ae7d4dd0622ea4a40f578dd461"
+    },
+    {
+      "path": "features/mvp/readBoundedD0Json.ts",
+      "blob": "acb56f2219e637e8ebc3b17216caf53016f83d31",
+      "sha256": "0b6b98f95fde46b24bbf92ee876535f526411035d40cda9bf6b8aef95b509788"
+    }
+  ],
+  "root_cause": "Synchronous AbortSignal listeners can start a replacement read while old cancellation is still clearing shared state; old read/HOLD may supersede the new generation.",
+  "fix": "Detach old controller and timer ownership before abort, retire with generation ID, guard read and STALE/TIMEOUT publication; reuse existing shared replay pattern, no new API/DB/event/dependency.",
+  "tests": {
+    "environment": "Linux Node 22.16.0, global TypeScript 5.8.3; no install",
+    "command": "tsc --strict --target ES2022 --module commonjs --lib ES2022,DOM --outDir out features/data/projectionRead.ts && node tests/projection-read.test.cjs $PWD/out/data/projectionRead.js",
+    "baseline": "22/25 PASS + fourth targeted baseline 0/1; 4 distinct failures",
+    "fixed": "26/26 PASS; 22 original + 4 new; strict TS PASS",
+    "baseline_log_sha256": "89f3e9d1e02ccf8336ebb61b56c1afdcd5cedd7d7c01bb36c3edea00a35d7c65",
+    "baseline_fourth_log_sha256": "4cc94ae3139109ef0b4e7b41ea63632095ef271bee6fb43c4386cd48bb565669",
+    "fixed_log_sha256": "d0cacd147418cb2dfd6d6cfb0474f01df0ade5dec9d17cf09443d728d63f74b9",
+    "raw_logs": "Local scoped evidence; not uploaded as archive.",
+    "full_build_browser": "NOT_RUN"
+  },
+  "owner_review": {
+    "open_pr_file_lists": 45,
+    "overlap": [
+      48,
+      49,
+      56
+    ],
+    "historical_pr48": "59400debd73bf3b5e2df1e0d2fe008fd4e633917 / b9046f4f4f92ea121ecb530c7fa781af96d8d79d",
+    "historical_pr49": "3361ae04310b9b7f51114aefca83f8c8c5255410 / 4cbdcedff13166a6f4228fafd260b2ebf5add90a",
+    "disposition": "PR48/49 historical variants retain the old cancellation defect; not merged/edited. PR56 is current common candidate with same exact preimage. Central writer scoped repair; uncommitted local work not observable."
+  },
+  "maintenance": {
+    "symptom": "Duplicate GET or incorrect HOLD after reentrant cancellation; reproduced by synthetic transport, no production incident.",
+    "diagnosis": "Check generation ownership, abort listener reentry, active controller, timer and stale/timeout state.",
+    "verification": "Four named regression methods in existing projection-read.test.cjs and original 22 methods; no new runtime authority.",
+    "rollback": "Normal scoped revert on both development branches; no persistent data."
+  },
+  "limits": "E07-08/T07/T11 live and W8/IV remain blocked; no actual grant/COMMIT/main/CI/PROD, no real projection, full current ZIP unavailable.",
+  "manifest": "Four exact local input blobs and SHA256 match both pinned manifests; only 2 product entries replaced; full byte rehash NOT_RUN.",
+  "task_delta": 0,
+  "acceptance_delta": 0
+}
