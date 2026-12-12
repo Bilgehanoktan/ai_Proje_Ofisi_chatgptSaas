@@ -1,3 +1,8 @@
+## 2026-12-13 — T02 D0 claim sınırı düzeltmesi
+
+- 13.12 T02 D0 claim: 3/3 new negative methods failed before fix (13 failed checks); 40/40 selected Linux SQLite DEV PASS (3 new + 37 regression); exact source/test postimages transferred to 7551c08b and dedf83d1. No malformed claim/pin consumption; real IAM/ORG/COMMIT/IV HOLD. https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/7551c08b5dff0d256e69158c9cea1d6af70c3214/catalog/revisions/H01_T02_CLAIM_EXACT_20261213.json
+- [Ham loglar ve exact patch](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/7551c08b5dff0d256e69158c9cea1d6af70c3214/evidence/h01-t02-claim-exact-20261213/evidence.zip); manifest canonical 611/611, candidate 612/612 path/size; ortak 611 exact blob, tek fark frontend C1 lock. Görev delta 0; 45 DONE, 87 BLOCKED, 21 HOLD, 26 PLANNED, 134 açık. Gerçek HUMAN IAM/ORG, fiziksel PG, korumalı COMMIT ve bağımsız kabul HOLD. Normal scoped revert; veri sıfırlama yok.
+
 ## 2026-12-13 — T03/T04 Windows D0 readback kanıtı PASS
 
 - Kanonik `fd2ce5552dd4e612b810df9af90eca376f30e77b`; özgün `evidence/h01-t03-t04-windows-readback-20261213/evidence.zip` (ZIP SHA-256 `67ff75e5d7c7bf9faf8cab348173be9ef5e6e7efc8735d60080a88c61bd74355`), CRC 2/2, ayrı result.json birebir, ham readback.log SHA-256 ve 8 yöntem receipt eşleşmesi PASS. 8/8 user-run DEV, önceki 107 tekrarlanmadı; fake PG fixture, fiziksel PostgreSQL/gerçek yetki/korumalı COMMIT veya bağımsız kabul değil.

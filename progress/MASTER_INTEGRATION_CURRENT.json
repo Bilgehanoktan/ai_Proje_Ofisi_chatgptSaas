@@ -33736,5 +33736,57 @@
     },
     "next": "T02 real HUMAN IAM/ORG; T03/T04 physical readback and protected atomic fence separately; CL06/CL05 independent outstanding gates. Reuse exact scoped evidence where valid.",
     "rollback": "Normal scoped revert of governance evidence commit; product, main and CI unchanged."
+  },
+  "h01_t02_claim_exact_20261213": {
+    "date": "2026-12-13",
+    "classification": "D0_LOCAL_SQLITE_REGRESSION_EXACT_TRANSFER_NOT_REAL_AUTHORITY_OR_ACCEPTANCE",
+    "canonical": "7551c08b5dff0d256e69158c9cea1d6af70c3214",
+    "candidate": "dedf83d151bce2565f766d0c1d5df2e66b1112cb",
+    "canonical_parent": "fd2ce5552dd4e612b810df9af90eca376f30e77b",
+    "candidate_parent": "aa668c2bfc2fc15b46b245434e4738bd3db192e0",
+    "ids": [
+      "E01-02",
+      "E01-03"
+    ],
+    "catalog": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/7551c08b5dff0d256e69158c9cea1d6af70c3214/catalog/revisions/H01_T02_CLAIM_EXACT_20261213.json",
+    "evidence": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/7551c08b5dff0d256e69158c9cea1d6af70c3214/evidence/h01-t02-claim-exact-20261213/evidence.zip",
+    "evidence_blob": "e267a6ab1d6ceb2fa5a73a8ef199878c312d0f8c",
+    "evidence_sha256": "c2a740d6ab37f033a8c951c5f304881450d39312d6bafd159a122592e13ba48a",
+    "baseline": {
+      "methods": 3,
+      "failed_checks": 13
+    },
+    "tests": {
+      "pass": 40,
+      "new_methods": 3,
+      "regression_methods": 37,
+      "fail": 0,
+      "error": 0,
+      "python": "3.13.5",
+      "sqlite": "3.46.1",
+      "scope": "selected stdlib D0 local regression; no signed Windows or physical PG"
+    },
+    "manifest": {
+      "canonical": 611,
+      "candidate": 612,
+      "common_exact": 611,
+      "remaining": [
+        "ai-company-os-frontend/package-lock.json"
+      ],
+      "path_size_verified": true,
+      "changed_source_blobs_verified": true,
+      "full_byte_rehash": "NOT_RUN"
+    },
+    "queue": {
+      "DONE": 45,
+      "BLOCKED": 87,
+      "HOLD": 21,
+      "PLANNED": 26,
+      "remaining": 134
+    },
+    "task_delta": 0,
+    "acceptance_change": false,
+    "remaining": "Actual HUMAN issuer/root/custody, durable expiry/revocation and ORG create/read entitlements; T03 physical PG and T04 protected atomic COMMIT; independent Security/IV HOLD.",
+    "rollback": "Normal scoped revert, no data reset"
   }
 }
