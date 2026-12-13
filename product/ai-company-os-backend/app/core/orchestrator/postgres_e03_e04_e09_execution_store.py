@@ -134,6 +134,8 @@ def register_dag_task(
     _req_tok(task_id, "E03_TASK_ID_INVALID")
     if predecessor_task_id is not None:
         _req_tok(predecessor_task_id, "E03_PREDECESSOR_INVALID")
+        if predecessor_task_id == task_id:
+            raise T03StoreError("E03_SELF_PREDECESSOR_FORBIDDEN")
     _req_tok(required_role, "E03_ROLE_INVALID")
     if type(estimated_micro_usd) is not int or estimated_micro_usd < 0:
         raise T03StoreError("E03_ESTIMATE_INVALID")
@@ -283,6 +285,115 @@ def reserve_budget_and_admit_agent_run(
     }
 
 
+def transition_agent_run_running(
+    cursor: Any,
+    *,
+    scope: T03Scope,
+    run_id: str,
+    lease_token: str,
+    expected_fence_epoch: int,
+) -> dict[str, Any]:
+    """E04-04/E04-05: Fenced ADMITTED_HOLD -> RUNNING transition in isolated DEV."""
+    if type(scope) is not T03Scope:
+        raise T03StoreError("E04_SCOPE_INVALID")
+    _req_tok(run_id, "E04_RUN_INVALID")
+    _req_tok(lease_token, "E04_LEASE_INVALID")
+    if type(expected_fence_epoch) is not int or expected_fence_epoch < 1:
+        raise T03StoreError("E04_FENCE_EPOCH_INVALID")
+    verify_t03_rls_context(cursor)
+
+    cursor.execute(
+        "SELECT workitem_id, task_id, lease_token, fence_epoch, state "
+        "FROM execution_candidate.agent_runs "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND run_id = %s FOR UPDATE",
+        (scope.tenant_id, scope.company_id, scope.environment_id, run_id),
+    )
+    row = cursor.fetchone()
+    if row is None:
+        raise T03StoreError("E04_RUN_NOT_FOUND")
+    workitem_id, task_id, stored_lease, stored_epoch, cur_state = row
+    if stored_lease != lease_token or int(stored_epoch) != expected_fence_epoch:
+        raise T03StoreConflictError("E04_LEASE_FENCE_MISMATCH")
+    if cur_state != "ADMITTED_HOLD":
+        raise T03StoreConflictError(f"E04_INVALID_STATE_TRANSITION:{cur_state}")
+
+    cursor.execute(
+        "UPDATE execution_candidate.agent_runs "
+        "SET state = 'RUNNING', updated_at = now() "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND run_id = %s",
+        (scope.tenant_id, scope.company_id, scope.environment_id, run_id),
+    )
+    cursor.execute(
+        "UPDATE execution_candidate.dag_tasks "
+        "SET state = 'RUNNING', version = version + 1 "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND workitem_id = %s AND task_id = %s",
+        (scope.tenant_id, scope.company_id, scope.environment_id, workitem_id, task_id),
+    )
+    return {
+        "run_id": run_id,
+        "task_id": task_id,
+        "state": "RUNNING",
+        "fence_epoch": int(stored_epoch),
+        "spend_allowed": False,
+        "dispatch_allowed": False,
+    }
+
+
+def revoke_agent_run_lease(
+    cursor: Any,
+    *,
+    scope: T03Scope,
+    run_id: str,
+    reason_code: str,
+) -> dict[str, Any]:
+    """E04-04/E04-06 + E09-04: Revoke active run lease, bump fence_epoch, release reserved budget & capacity."""
+    if type(scope) is not T03Scope:
+        raise T03StoreError("E04_SCOPE_INVALID")
+    _req_tok(run_id, "E04_RUN_INVALID")
+    _req_tok(reason_code, "E04_REASON_INVALID")
+    verify_t03_rls_context(cursor)
+
+    cursor.execute(
+        "SELECT project_id, workitem_id, task_id, fence_epoch, reserved_micro_usd, state "
+        "FROM execution_candidate.agent_runs "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND run_id = %s FOR UPDATE",
+        (scope.tenant_id, scope.company_id, scope.environment_id, run_id),
+    )
+    row = cursor.fetchone()
+    if row is None:
+        raise T03StoreError("E04_RUN_NOT_FOUND")
+    project_id, workitem_id, task_id, cur_epoch, reserved_u, cur_state = row
+    if cur_state not in ("ADMITTED_HOLD", "RUNNING"):
+        raise T03StoreConflictError("E04_RUN_ALREADY_TERMINAL")
+
+    new_epoch = int(cur_epoch) + 1
+    cursor.execute(
+        "UPDATE execution_candidate.agent_runs "
+        "SET state = 'REVOKED', fence_epoch = %s, updated_at = now() "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND run_id = %s",
+        (new_epoch, scope.tenant_id, scope.company_id, scope.environment_id, run_id),
+    )
+    cursor.execute(
+        "UPDATE execution_candidate.dag_tasks "
+        "SET state = 'CANCELLED', version = version + 1 "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND workitem_id = %s AND task_id = %s",
+        (scope.tenant_id, scope.company_id, scope.environment_id, workitem_id, task_id),
+    )
+    cursor.execute(
+        "UPDATE execution_candidate.budget_ledgers "
+        "SET reserved_micro_usd = reserved_micro_usd - %s, active_runs = active_runs - 1, version = version + 1 "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND project_id = %s",
+        (reserved_u, scope.tenant_id, scope.company_id, scope.environment_id, project_id),
+    )
+    return {
+        "run_id": run_id,
+        "state": "REVOKED",
+        "fence_epoch": new_epoch,
+        "released_micro_usd": int(reserved_u),
+        "reason_code": reason_code,
+    }
+
+
 def settle_agent_run_terminal(
     cursor: Any,
     *,
@@ -291,6 +402,7 @@ def settle_agent_run_terminal(
     lease_token: str,
     terminal_state: str,
     actual_micro_usd: int,
+    expected_fence_epoch: int | None = None,
 ) -> dict[str, Any]:
     """E04-05/06/11/12 + E09-04: Fenced terminal settlement releasing unused budget & capacity."""
     if type(scope) is not T03Scope:
@@ -301,10 +413,12 @@ def settle_agent_run_terminal(
         raise T03StoreError("E04_TERMINAL_STATE_INVALID")
     if type(actual_micro_usd) is not int or actual_micro_usd < 0:
         raise T03StoreError("E09_ACTUAL_COST_INVALID")
+    if expected_fence_epoch is not None and (type(expected_fence_epoch) is not int or expected_fence_epoch < 1):
+        raise T03StoreError("E04_FENCE_EPOCH_INVALID")
     verify_t03_rls_context(cursor)
 
     cursor.execute(
-        "SELECT project_id, workitem_id, task_id, lease_token, reserved_micro_usd, state "
+        "SELECT project_id, workitem_id, task_id, lease_token, reserved_micro_usd, state, fence_epoch "
         "FROM execution_candidate.agent_runs "
         "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND run_id = %s FOR UPDATE",
         (scope.tenant_id, scope.company_id, scope.environment_id, run_id),
@@ -312,9 +426,11 @@ def settle_agent_run_terminal(
     rrow = cursor.fetchone()
     if rrow is None:
         raise T03StoreError("E04_RUN_NOT_FOUND")
-    project_id, workitem_id, task_id, stored_lease, reserved_u, cur_state = rrow
+    project_id, workitem_id, task_id, stored_lease, reserved_u, cur_state, stored_epoch = rrow
     if stored_lease != lease_token:
         raise T03StoreConflictError("E04_LEASE_FENCE_MISMATCH")
+    if expected_fence_epoch is not None and int(stored_epoch) != expected_fence_epoch:
+        raise T03StoreConflictError("E04_FENCE_EPOCH_MISMATCH")
     if cur_state not in ("ADMITTED_HOLD", "RUNNING"):
         raise T03StoreConflictError("E04_RUN_ALREADY_TERMINAL")
     if actual_micro_usd > reserved_u:

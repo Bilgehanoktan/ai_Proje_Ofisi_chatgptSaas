@@ -157,6 +157,7 @@
     "status": "SOURCE_TRANSFER_ONLY"
   },
   "doc_revision": "MI03-GATE03-SQL-REGRESSION-R1",
+  "file_count": 622,
   "files": {
     "AI_Company_OS_Offline_Demo.html": {
       "bytes": 70327,
@@ -235,8 +236,8 @@
       "sha256": "a873be8454f1e1a1c3820ff856e80801917b758a440e5f85d3b2ae900d823727"
     },
     "ai-company-os-backend/app/api/postgres_e05_e08_projection_qa_service.py": {
-      "bytes": 11172,
-      "sha256": "8e6ba6d5924e8a5d7720e0e54a64a3851d49cfcb69f6488fdd5126cd12bcd9fa"
+      "bytes": 16358,
+      "sha256": "885e2592a439099ec3b6746b9428be280dbf3e7999542e090358fb55492480e2"
     },
     "ai-company-os-backend/app/api/task_budget_projection.py": {
       "bytes": 839,
@@ -499,8 +500,8 @@
       "sha256": "354e3b173c50f3c9de55209f33bd6045e53feb48c09808d97e705c0671c91ca3"
     },
     "ai-company-os-backend/app/core/orchestrator/postgres_e03_e04_e09_execution_store.py": {
-      "bytes": 14827,
-      "sha256": "6473377045854c63da059df1cf2d18412e7bf4c575d84fc28445775e9e4a25bb"
+      "bytes": 19869,
+      "sha256": "ee7cb8697dddb111b0f88443316f06c6f111b6e03cbd1095e233c7aa68e15312"
     },
     "ai-company-os-backend/app/core/orchestrator/postgres_scope_binding_reader.py": {
       "bytes": 18914,
@@ -639,8 +640,8 @@
       "sha256": "829e6ec7b1048770a6ee3e80afaafae2f75408a9c4e10796c4fdeb2ab409b60e"
     },
     "ai-company-os-backend/app/core/transaction/postgres_e01_e02_e10_domain_store.py": {
-      "bytes": 14192,
-      "sha256": "5025747c4fa4995705a0d5ad894d8e85fc1bdc8c7af020265f9ddb914ac62f47"
+      "bytes": 21583,
+      "sha256": "08ceab7447179ebffaf45855e7e041e39798dc0b9c5ee72dd375e06e6a3f4c0b"
     },
     "ai-company-os-backend/app/core/transaction/postgres_lifecycle_mapping.py": {
       "bytes": 18997,
@@ -1285,6 +1286,10 @@
     "ai-company-os-backend/tests/test_plan_text_boundary.py": {
       "bytes": 2508,
       "sha256": "259b78d7b5bc5b6b432d10b65706f9c01ef1d42fdb35f5a69ac0c5177429eb89"
+    },
+    "ai-company-os-backend/tests/test_postgres_e01_e10_full_stack.py": {
+      "bytes": 37917,
+      "sha256": "e45bd1c7ed9f39a39879ee8c6d5ea2dd6b99ed97ae43c586a03e9a755981f83e"
     },
     "ai-company-os-backend/tests/test_postgres_interrupt_20261209.py": {
       "bytes": 4517,
@@ -2643,6 +2648,17 @@
       "sha256": "299053a646112831337334bf467678a4ce01ee365e06d68b6654af111d975e1e"
     }
   },
+  "h01_e05_05_retrieval_restore_20261213": {
+    "canonical": "f1898ceb2f4130a135f2059a6daf8285e70575e6",
+    "catalog": "catalog/revisions/H01_E05_05_RETRIEVAL_RESTORE_20261213.json",
+    "classification": "EXACT_HISTORICAL_D0_RETRIEVAL_SOURCE_RESTORE_NOT_LIVE_RETRIEVAL_OR_ACCEPTANCE",
+    "historical_ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+    "parent": "73267651e3fb6cadc89617f679f4e54ec4266286",
+    "prior_manifest": "dca6ca82ec13ef1e0c7c2a7c162af9b0ff046ce6",
+    "source_blob": "7b12226e93c07b58d8c9a3a4b4728569a890fc0b",
+    "test_blob": "0f48ef470db902be579090980cd43197b98096ad",
+    "tests": "Canonical 60/60 local D0, candidate identical 27/27 unchanged input pins and two exact restored blobs; no redundant rerun"
+  },
   "h01_e07_07_p08_restore_20261213": {
     "canonical": "05567c237d86b05ca85b30f69907d3fc43f89c62",
     "historical": "cf8d86c2a840a50c50bf58cbb823d7b7d45d1e76",
@@ -3368,16 +3384,5 @@
     "ORG_ORG06": "a59a15a94b9eaa2bb7687297e9057e286f297ede",
     "SKILL": "cc8bae72ef0f5f47b62b9a9f2fae7fdfb2382603"
   },
-  "version": "0.1.0-draft.6-recovery-r11-task-budget-dev",
-  "h01_e05_05_retrieval_restore_20261213": {
-    "parent": "73267651e3fb6cadc89617f679f4e54ec4266286",
-    "prior_manifest": "dca6ca82ec13ef1e0c7c2a7c162af9b0ff046ce6",
-    "canonical": "f1898ceb2f4130a135f2059a6daf8285e70575e6",
-    "historical_ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
-    "source_blob": "7b12226e93c07b58d8c9a3a4b4728569a890fc0b",
-    "test_blob": "0f48ef470db902be579090980cd43197b98096ad",
-    "classification": "EXACT_HISTORICAL_D0_RETRIEVAL_SOURCE_RESTORE_NOT_LIVE_RETRIEVAL_OR_ACCEPTANCE",
-    "tests": "Canonical 60/60 local D0, candidate identical 27/27 unchanged input pins and two exact restored blobs; no redundant rerun",
-    "catalog": "catalog/revisions/H01_E05_05_RETRIEVAL_RESTORE_20261213.json"
-  }
+  "version": "0.1.0-draft.6-recovery-r11-task-budget-dev"
 }

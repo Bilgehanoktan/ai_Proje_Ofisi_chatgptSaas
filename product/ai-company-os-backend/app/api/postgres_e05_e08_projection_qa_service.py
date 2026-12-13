@@ -18,6 +18,7 @@ from app.core.transaction.postgres_t02_iam_org_store import (
 )
 from app.core.transaction.postgres_t03_workitem_store import (
     T03Scope,
+    T03StoreConflictError,
     T03StoreError,
     verify_t03_rls_context,
 )
@@ -128,6 +129,29 @@ def record_review_verdict(
     _req_sha(provenance_digest, "E08_PROVENANCE_INVALID")
     verify_t03_rls_context(cursor)
 
+    # Enforce stage ordering and separation of duties across QA -> IV -> H01.
+    cursor.execute(
+        "SELECT review_stage, verdict, reviewer_principal_id "
+        "FROM qa_skill_candidate.review_verdicts "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
+        "  AND workitem_id = %s AND result_id = %s",
+        (scope.tenant_id, scope.company_id, scope.environment_id, workitem_id, result_id),
+    )
+    prior_verdicts = {r[0]: (r[1], r[2]) for r in cursor.fetchall()}
+    if review_stage == "IV":
+        qa = prior_verdicts.get("QA")
+        if qa is None or qa[0] != "PASS":
+            raise T03StoreConflictError("E08_QA_PASS_REQUIRED_BEFORE_IV")
+        if qa[1] == reviewer_principal_id:
+            raise T03StoreConflictError("E08_SEPARATION_OF_DUTIES_VIOLATION")
+    elif review_stage == "H01":
+        qa = prior_verdicts.get("QA")
+        iv = prior_verdicts.get("IV")
+        if qa is None or qa[0] != "PASS" or iv is None:
+            raise T03StoreConflictError("E08_IV_RECORD_REQUIRED_BEFORE_H01")
+        if reviewer_principal_id in (qa[1], iv[1]):
+            raise T03StoreConflictError("E08_SEPARATION_OF_DUTIES_VIOLATION")
+
     # In isolated DEV, release_allowed is always False (external independent H01 ratification required).
     release_allowed = False
     cursor.execute(
@@ -141,11 +165,30 @@ def record_review_verdict(
             verdict, provenance_digest, release_allowed,
         ),
     )
+
+    next_result_state = None
+    if review_stage == "QA":
+        next_result_state = "QA_PASS" if verdict == "PASS" else "QA_FAIL"
+    elif review_stage == "IV":
+        next_result_state = "IV_HOLD"
+    elif review_stage == "H01":
+        next_result_state = "RELEASE_HOLD"
+
+    if next_result_state is not None:
+        cursor.execute(
+            "UPDATE domain_core_candidate.workitem_results "
+            "SET state = %s "
+            "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
+            "  AND workitem_id = %s AND result_id = %s",
+            (next_result_state, scope.tenant_id, scope.company_id, scope.environment_id, workitem_id, result_id),
+        )
+
     return {
         "workitem_id": workitem_id,
         "result_id": result_id,
         "review_stage": review_stage,
         "verdict": verdict,
+        "result_state": next_result_state,
         "release_allowed": release_allowed,
         "remediation_required": verdict == "FAIL",
     }
@@ -259,6 +302,72 @@ def read_authorized_ceo_office_projection(
             {"stage": r[0], "verdict": r[1], "reviewer": r[2], "release_allowed": bool(r[3])}
             for r in cur.fetchall()
         ]
+
+        cur.execute(
+            "SELECT plan_ref, plan_revision, dag_digest, approved_by, status "
+            "FROM domain_core_candidate.approved_plans "
+            "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND project_id = %s "
+            "ORDER BY plan_ref, plan_revision",
+            (scope.tenant_id, scope.company_id, scope.environment_id, project_id),
+        )
+        approved_plans = [
+            {"plan_ref": r[0], "plan_revision": r[1], "dag_digest": r[2], "approved_by": r[3], "status": r[4]}
+            for r in cur.fetchall()
+        ]
+
+        cur.execute(
+            "SELECT result_id, result_digest, evidence_digest, terminal_anchor, state "
+            "FROM domain_core_candidate.workitem_results "
+            "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND workitem_id = %s "
+            "ORDER BY result_id",
+            (scope.tenant_id, scope.company_id, scope.environment_id, workitem_id),
+        )
+        results = [
+            {"result_id": r[0], "result_digest": r[1], "evidence_digest": r[2], "terminal_anchor": r[3], "state": r[4]}
+            for r in cur.fetchall()
+        ]
+
+        cur.execute(
+            "SELECT run_id, skill_ref, policy_digest, memory_snapshot_digest, retrieval_allowed, decision "
+            "FROM qa_skill_candidate.skill_memory_bindings "
+            "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND workitem_id = %s "
+            "ORDER BY run_id, skill_ref",
+            (scope.tenant_id, scope.company_id, scope.environment_id, workitem_id),
+        )
+        skill_bindings = [
+            {
+                "run_id": r[0], "skill_ref": r[1], "policy_digest": r[2],
+                "memory_snapshot_digest": r[3], "retrieval_allowed": bool(r[4]), "decision": r[5],
+            }
+            for r in cur.fetchall()
+        ]
+
+        cur.execute(
+            "SELECT agent_instance_id, agent_def_id, unit_id, workstation_ref, status "
+            "FROM domain_core_candidate.agent_instances "
+            "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
+            "ORDER BY agent_instance_id",
+            (scope.tenant_id, scope.company_id, scope.environment_id),
+        )
+        agent_instances = [
+            {
+                "agent_instance_id": r[0], "agent_def_id": r[1], "unit_id": r[2],
+                "workstation_ref": r[3], "status": r[4],
+            }
+            for r in cur.fetchall()
+        ]
+
+        cur.execute(
+            "SELECT consumer_id, event_id, event_seq "
+            "FROM domain_core_candidate.outbox_consumptions "
+            "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND workitem_id = %s "
+            "ORDER BY consumer_id, event_seq",
+            (scope.tenant_id, scope.company_id, scope.environment_id, workitem_id),
+        )
+        outbox_consumptions = [
+            {"consumer_id": r[0], "event_id": r[1], "event_seq": int(r[2])}
+            for r in cur.fetchall()
+        ]
         conn.rollback()
     finally:
         try:
@@ -288,8 +397,13 @@ def read_authorized_ceo_office_projection(
             "state": wi[6],
             "version": int(wi[7]),
         },
+        "approved_plans": approved_plans,
         "dag_tasks": tasks,
         "agent_runs": runs,
+        "agent_instances": agent_instances,
+        "skill_memory_bindings": skill_bindings,
+        "outbox_consumptions": outbox_consumptions,
+        "workitem_results": results,
         "budget": budget,
         "verdicts": verdicts,
     }
