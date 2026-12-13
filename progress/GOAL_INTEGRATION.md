@@ -1,3 +1,7 @@
+## 2026-12-13 — E07-07 P08 exact kaynak geri kazanımı
+
+Kanonik `05567c237d86b05ca85b30f69907d3fc43f89c62`, birleşik aday `ed1046ab4831a17edbc113e2d4b27385b79bc62f`. 12/12 kaynak pini; 0/5→5/5 yeni hedefli, 22/22 seçili D0 DEV test PASS; 613/613 ve 614/614 manifest yol/boyut. E07-07 kaynak/DEV alt kapsamı kapandı; gerçek geometry/T07/E10/IV HOLD, görev ve kabul delta 0. [Katalog](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/05567c237d86b05ca85b30f69907d3fc43f89c62/catalog/revisions/H01_E07_07_P08_RESTORE_20261213.json) · [Ham log](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/05567c237d86b05ca85b30f69907d3fc43f89c62/tests/evidence/H01_E07_07_P08_RESTORE_20261213.log). Tam byte rehash ve güncel writer/Next HTTP NOT_RUN.
+
 ## 2026-12-13 — R2 ana JSON ve CSV eşitlemesi
 
 R2 kayıtları ana GOAL JSON içindeki 125 RESEARCH-first + 16 WorkType kimliğine işlendi; 113 kaynak ilişkisi (E10-16 kısmi D0), 5 güvenlik/kabul kapısı, 23 kesin eşleme bekleyen kayıt. Ana fonksiyon CSV, 08_functions, 10_maintenance ve 11_architecture aynı snapshot ile eşitlendi. Görev kuyruğu ve metrikler değiştirilmedi. Önceki aktarım hatası bu kapsamda giderildi; 332 aday dalın tam semantik incelemesi ve gerçek eksik sayısı açık. Normal scoped revert.
