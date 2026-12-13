@@ -1,0 +1,15 @@
+PG16: PG16_READY rls_tables=27
+PG16_RELAY: 127.0.0.1:58632 -> 172.29.2.136:55440
+FASTAPI: READY on 127.0.0.1:17339
+NEXTJS: READY on 127.0.0.1:17338
+NEG-1 POST unauth: 403 T02_AUTHZ_DENIED
+POS-1 POST create: 201 wi=wi-live-1 committed=True
+POS-2 GET same-id: 200 freshness=CURRENT
+NEG-2 POST idempotency conflict: 409 T03_IDEMPOTENCY_DIGEST_CONFLICT
+POS-3 POST execute: 200 anchor=sha256:6d7448cc1b8b3d92a3657b8068a84e435ddd39ec9bde1e67a1ceb689a32e361a
+NEG-3 IV before QA: 409 E08_QA_PASS_REQUIRED_BEFORE_IV
+POS-4 QA PASS: 201 state=QA_PASS
+NEG-4 SoD violation: 409 E08_SEPARATION_OF_DUTIES_VIOLATION
+POS-5 IV+H01 HOLD: iv=201 h01=201 release_allowed=False
+CHROME NEG-5: HTTP 403 T02_AUTHZ_DENIED verified + screenshot captured
+CHROME POS-6: HTTP 200 full 9-section RESEARCH projection verified + screenshot captured
