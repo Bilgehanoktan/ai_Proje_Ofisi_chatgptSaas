@@ -1,3 +1,10 @@
+## 2026-12-13 — Tarihsel dal uzlaştırması (343/343 tree; 246 kod blobu)
+
+- İlk ürün snapshot `b5c99305495e614aea32c6329200ffbcce5f2f1b`; güncel doğrulama `91d1e6068cc08a71f92a37c23acf0e4e7269b8e9` (71/71 eşlenmiş yol aynı blob); T03 store/test sonradan eklenen exact eşleme E02-01..05.
+- 343 dal / 342 HEAD / 187 ürün ağacı, 67 dalda tarihsel-only yol: 13 yol / 15 blob varyantı; 2 birebir taşınmış kaynak. 71 eşlenmiş yolun 48'inde 162 eski farklı blob. 246 benzersiz kod blobu: 2046 bildirim, 569 kanonik sembol, 6 yolda 15 eski isim adayı. 112/141 kaynak yolu eşlenmiş; 29 açık (13 RESEARCH + 16 WorkType). Bu sayılar fonksiyonel kabul değil.
+- E07-07: P08 hardened Office reader tarihsel 26/26 D0, exact blob `d370681092a192088d67aca908eb6b0d76e5eaef` kanonikte yok; geri kazanım için scoped preflight, geometri/gerçek assignment HOLD. T02 eski protected wrapper yalnız HOLD stub; gerçek issuer/ORG yetki HOLD.
+- Önceki altı-manifest ön incelemesi korundu. Kanıt: [snapshot](evidence/H01_HISTORICAL_RECONCILIATION_20261213_SNAPSHOT.json), [tree/path varyantları](evidence/H01_HISTORICAL_RECONCILIATION_20261213_TREES.json), [semboller](evidence/H01_HISTORICAL_RECONCILIATION_20261213_SYMBOLS.json). 332 dalın ürün dışı aday kaynaklarında semantik inceleme tamamlanmadı; silinmiş ref/atalar kapsam dışı. Yeni görev, kabul, ürün kodu veya test koşumu yok. Stable 179 ID ve paydalar korunur.
+
 ## 2026-12-13 — Temiz 613/614 manifest bütünlüğü ve T03/T04 store sıkılaştırması
 
 - Kanonik `91d1e6068cc08a71f92a37c23acf0e4e7269b8e9` (manifest `9d7d863087e39b204f1edc4ced1f73f330107cf7`, `613/613 MATCH` — 11 `__pycache__/*.pyc` temizlendi) ve birleşik aday `8793a0d8f1762350ecd8cb578e19bde40b7a3f0f` (manifest `a9b30f48bfc37e7953f8daae4923e098ac0e72bc`, `614/614 MATCH`; tek fark `C1` `package-lock.json`).

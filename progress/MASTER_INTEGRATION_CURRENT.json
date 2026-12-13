@@ -33879,5 +33879,148 @@
       "tests": "47/47 test_postgres_*.py + 12/12 test_t02_pipeline_*.py + 11/11 test_workitem_pipeline_*.py PASS"
     },
     "cl06_preserved": "Live OCI factory probe PASS & Security/IV decision bundle preserved without rerun; independent Security/IV decision & protected COMMIT remain HOLD."
+  },
+  "h01_historical_source_reconciliation_20261213": {
+    "date": "2026-12-13",
+    "classification": "TREE_RECONCILED / DECLARATIONS_INDEXED / FUNCTIONAL_ACCEPTANCE_UNCHANGED",
+    "canonical_initial": "b5c99305495e614aea32c6329200ffbcce5f2f1b",
+    "canonical_rechecked": "91d1e6068cc08a71f92a37c23acf0e4e7269b8e9",
+    "governance_parent": "d51e2b2e506254696c15853d0a917459d5fdb8ad",
+    "previous_partial_record": {
+      "date": "2026-12-13",
+      "classification": "PARTIAL_READONLY_RECONCILIATION_NO_ACCEPTANCE",
+      "record": "progress/HISTORICAL_SOURCE_RECONCILIATION_20261213.json",
+      "record_commit": "fc58d9363daa763bc366a62b481a1d63590f9aa9",
+      "record_blob": "b30317dcda2221990aa3a7130f92b65a27c62f25",
+      "canonical": "91d1e6068cc08a71f92a37c23acf0e4e7269b8e9",
+      "branches_discovered": 343,
+      "manifests_compared": 6,
+      "unique_differing_path_hashes": 100,
+      "maintenance_ids": 141,
+      "canonical_path_mapped": 112,
+      "unmapped": 29,
+      "task_status_changes": 0,
+      "rule": "Consult this evidence before new implementation; path presence is not functional completion; no missing declaration without full historical/candidate review."
+    },
+    "source_evidence": {
+      "snapshot": "progress/evidence/H01_HISTORICAL_RECONCILIATION_20261213_SNAPSHOT.json",
+      "trees": "progress/evidence/H01_HISTORICAL_RECONCILIATION_20261213_TREES.json",
+      "symbols": "progress/evidence/H01_HISTORICAL_RECONCILIATION_20261213_SYMBOLS.json"
+    },
+    "source_evidence_blobs": {
+      "snapshot": "059659934f16183b2251bf5bc3e8c2181657e2f6",
+      "trees": "6903b7e3c87714a576be7af1948465abbd510a00",
+      "symbols": "e7f8d6ecf3e905fa2e1beffaa63459980278ba32"
+    },
+    "tree_counts": {
+      "branch_count": 343,
+      "unique_heads": 342,
+      "unique_product_trees": 187,
+      "all_exact_product": 1,
+      "branch_with_old_only": 67,
+      "unique_only_path_count": 13,
+      "only_variants": 15,
+      "old_only_same_blob_elsewhere": 2,
+      "mapped_paths": 71,
+      "mapped_changed_paths": 48,
+      "mapped_variants": 162,
+      "candidate_branches": 332,
+      "functions": 141,
+      "canonical_paths_present": 112
+    },
+    "symbol_counts": {
+      "unique_blobs": 246,
+      "source_declarations": 2046,
+      "canonical_symbols": 569,
+      "historical_candidate_names": 15,
+      "paths_with_old_names": 6,
+      "zero_declaration_canonical_paths": []
+    },
+    "coverage": {
+      "function_ids": 141,
+      "technical_actions": 38,
+      "initial_paths": 71,
+      "rechecked_paths_unchanged": 71,
+      "additional_post_snapshot_store": 1,
+      "mapped_ids": 112,
+      "unmapped_ids": 29,
+      "unmapped_research": 13,
+      "unmapped_worktype": 16,
+      "fully_verified_behavior_count": "NOT_ESTABLISHED"
+    },
+    "post_snapshot_store": {
+      "path": "product/ai-company-os-backend/app/core/transaction/postgres_t03_workitem_store.py",
+      "blob": "6782ea39c09c543f2313feb4388503ba0cc4290c",
+      "test_path": "product/ai-company-os-backend/tests/test_postgres_t03_workitem_store.py",
+      "test_blob": "5588a34e7e79e9ffc93c83505c25f0fdc5a8bdbe",
+      "ids": [
+        "E02-01",
+        "E02-02",
+        "E02-03",
+        "E02-04",
+        "E02-05"
+      ],
+      "tests": "existing latest governance 47/47 postgres +12/12 T02 pipeline +11/11 workitem pipeline; not executed in this round"
+    },
+    "dispositions": [
+      {
+        "id": "E07-07",
+        "status": "EXISTING_TESTED_HISTORICAL_SOURCE_GAP",
+        "old_blob": "d370681092a192088d67aca908eb6b0d76e5eaef",
+        "old_sha256": "48fbb4cc23c5335bfc6e67cc7b26fe2948983e68b371175ea01d5aad6ede10fe",
+        "old_commit": "cf8d86c2a840a50c50bf58cbb823d7b7d45d1e76",
+        "current_blob": "9a0f053482c0783f453b9afc3972aab97c3881ea",
+        "old_evidence": "tests/evidence/TEST_EVIDENCE_W1_0198_P08.json",
+        "historical_result": "26/26 D0; overlapping P09 39/39 not additive",
+        "remaining": "scoped transfer preflight and affected regression; no real geometry acceptance"
+      },
+      {
+        "ids": [
+          "E01-02",
+          "E01-04",
+          "E01-10",
+          "E10-05"
+        ],
+        "status": "OLD_HOLD_STUB_NOT_REAL_AUTHORITY",
+        "blob": "88fd68c563db7e620c5b06c1a9c6b68d304ae071",
+        "symbol": "execute_protected_authority_fenced_transition"
+      },
+      {
+        "status": "EXACT_RELOCATION_NO_DUPLICATE",
+        "pairs": [
+          [
+            "DraftInspector.tsx",
+            "WorkflowDraftInspector.tsx"
+          ],
+          [
+            "HistoricalEvidence.tsx (latest old variant)",
+            "HistoricalEvidencePanel.tsx"
+          ]
+        ]
+      },
+      {
+        "status": "REFACTORED_REVIEW_NOT_NEW_IMPLEMENTATION",
+        "symbols": [
+          "OfficeWorkbenchPanel.read -> useProjectionRead",
+          "WorkflowDraft.add -> addEdge/editDraft",
+          "organizationProxy.bounded -> beforeDeadline"
+        ]
+      },
+      {
+        "status": "REVIEW_REQUIRED",
+        "scope": "Dashboard old internal names, other historical-only paths/tests and behavior equivalence; no automatic transfer"
+      }
+    ],
+    "limitations": [
+      "343 existing branch HEAD trees at initial snapshot, not every ancestor/deleted ref",
+      "246 unique code blobs indexed by lexical declarations, not AST/call graph/semantic equivalence",
+      "332 branches contain unmatched non-product candidate-like paths; content/ownership/requirements not fully reviewed",
+      "29 IDs remain unmapped; missing declarations not equivalent to missing functions",
+      "No product source changed, no tests rerun, no new task or acceptance"
+    ],
+    "task_status_changes": 0,
+    "product_source_changes": 0,
+    "new_tests_run": 0,
+    "rule": "Before new code: consult stable ID, pinned source tree and symbols, old candidates and test scope; reuse exact verified existing source, distinguish historical-only/replaced/partial/unknown; declare truly missing only after semantic and candidate coverage."
   }
 }
