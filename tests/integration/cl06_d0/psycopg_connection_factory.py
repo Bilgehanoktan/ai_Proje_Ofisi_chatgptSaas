@@ -124,6 +124,8 @@ def _default_live_runtime_identity_probe(conn: Any) -> tuple[str, str, Any]:
             "SELECT current_setting('server_version'), current_setting('listen_addresses'), inet_server_addr()"
         )
         row = cur.fetchone()
+    # Leave connection IDLE so callers can execute SET TRANSACTION ISOLATION LEVEL cleanly.
+    conn.rollback()
     if not isinstance(row, tuple) or len(row) != 3:
         raise RuntimeError("CL06_LIVE_RUNTIME_IDENTITY_UNAVAILABLE")
     return row
