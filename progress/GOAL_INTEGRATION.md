@@ -1,3 +1,11 @@
+## 2026-12-13 — T02 PG IAM/ORG atomik write-fence, T05 CEO POST/same-ID GET ve fiziksel PG 16.16 OCI kanıtı
+
+- Kanonik `8bc1ce85f0d10aaf5e68c1e80d2abb4a77dbc3e4` (manifest `e95253f767f3dd1f60edabbe4ee2773907f78b34`, `616/616 MATCH`) ve birleşik aday `f030f8de95717b51927cdab56b44d25422a9578f` (manifest `af7dfb1ac7fceee73345dfb6b21220017ffdd7e0`, `617/617 MATCH`; tek fark `C1` `package-lock.json`).
+- **T02 (`postgres_t02_iam_org_store.py`):** `E01-01..06`, `E01-12`, `E10-03`, `E10-06` için izole DEV PostgreSQL IAM/ORG mağazası (`issuer_roots`, `iam_sessions`, `iam_revocations`, `org_units`, `org_memberships`), `FOR SHARE` atomik revocation/write fence, tek tip existence-leak reddi (`T02_AUTHZ_DENIED`), `authorize_and_persist_workitem_atomic()` ve fail-closed `protected_authorize_and_persist_workitem()` eklendi.
+- **T05 (`ceo_workitem_service.py`):** `E06-04` (`POST` + same-ID `GET` readback) ve `E06-11` (`409 CONFLICT`, commit kesintisi `503 UNKNOWN`, `CURRENT`/`STALE_REVISION` freshness) eklendi.
+- **Doğrulama:** Gerçek izole **PostgreSQL 16.16 OCI** (`verify_live_pg_runtime_identity()`, non-superuser `t02_run_a`/`t02_run_b`, `ENABLE+FORCE RLS`, sıfır mock) **PASS** (`tests/evidence/H01_T02_T05_PHYSICAL_PG_PROOF_20261213.json`); `test_postgres_*.py` **53/53 PASS**, `test_t02_*.py` **12/12 PASS**, `test_workitem_pipeline*.py` **11/11 PASS**, WSL `CL06` factory **8/8 PASS**, `W8` preflight **23/23 PASS**.
+- **Korunan sınırlar:** Bağımsız Security/IV kararları (`CL06`/`CL05`), `CL05` host CVE/`C1` kilidi ve korumalı `COMMIT` `HOLD` korunur; 179 sabit ID (`45 DONE, 87 BLOCKED, 21 HOLD, 26 PLANNED, 0 READY`) ve 12 CSV görünümü eşitlendi.
+
 ## 2026-12-13 — Tarihsel kaynak uzlaştırması R3
 
 - R2 ana JSON ve 4 CSV görünümü atomik eşitlendi (`8663760a`); 141 kimlik, 113 kaynak ilişkisi, 5 kabul/güvenlik kapısı, 23 kesin eşleme açık.
