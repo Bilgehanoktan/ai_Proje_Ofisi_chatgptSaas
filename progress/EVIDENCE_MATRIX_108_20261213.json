@@ -2164,5 +2164,56 @@
       "protected_prod_commit_ratified": false,
       "main_branch_untouched": true
     }
+  },
+  "p0_p1_security_model_gateway_and_26_gates_20261213": {
+    "date": "2026-12-13",
+    "canonical_commit": "f9b77b90a88bdf77e531129a6fc51047a100d621",
+    "manifest_blob": "3373759e1ddd4ddd4b83c74cd533c4c6284f510d",
+    "manifest_entries": 627,
+    "main_commit_untouched": "3cb6b0b2dd5b87838c00afde6b988e7956358118",
+    "status": "VERIFIED_P0_1_TO_5_AND_P1_1_P1_2_REMEDIATED",
+    "router_unit_tests": "7/7 PASS (0.170s)",
+    "p0_1_server_clock_only": "PASS (client now_epoch rejected 422 CLIENT_CLOCK_FORBIDDEN; server_now_epoch=1797191656)",
+    "p0_2_session_bound_reviewer": "PASS (client reviewer_principal_id rejected 422 CLIENT_REVIEWER_FORBIDDEN; 3 distinct HUMAN sessions: human-qa-a, human-iv-a, human-ceo-a)",
+    "p0_3_stage_specific_role_authz": "PASS (CEO QA -> 403 T02_STAGE_AUTHZ_DENIED; QA_REVIEWER IV -> 403 T02_STAGE_AUTHZ_DENIED)",
+    "p0_4_server_runtime_cost_and_result": "PASS (client actual_micro_usd/result_summary rejected 422; server estimated=563, actual=265)",
+    "p0_5_model_gateway_wired": "PASS (existing app.engines.model_gateway sample_adapter + cost_estimator wired; adapter_id=demo-model, provider_called=false, spend_allowed=false)",
+    "p1_1_ceo_panel_real_session_context": "PASS (GET /api/v1/research/session/context + Next.js proxy; zero hardcoded sample IDs; verified in Google Chrome)",
+    "p1_2_26_acceptance_gates_reconciled_to_hold": {
+      "reconciled_count": 26,
+      "gate_ids": [
+        "CL01:REVIEW",
+        "CL02:REVIEW",
+        "CL05:NATIVE",
+        "CL05:REVIEW",
+        "CL06:PG",
+        "CL06:REVIEW",
+        "CL07:FULL",
+        "E01-01",
+        "E01-02",
+        "E01-03",
+        "E01-04",
+        "E01-05",
+        "E01-06",
+        "E01-12",
+        "E03-06",
+        "E03-08",
+        "E04-07",
+        "E04-09",
+        "E04-10",
+        "E06-04",
+        "E06-11",
+        "E08-06",
+        "E09-05",
+        "E09-06",
+        "E10-03",
+        "E10-06"
+      ],
+      "queue_after_reconciliation": "127 DONE, 26 HOLD, 26 PLANNED, 0 BLOCKED, 0 READY (179 fixed IDs)"
+    },
+    "screenshots": {
+      "01-research-live-403-denied.png": "sha256:6bd22fe8b579355e2e7899877a27c7a17b5503c0f55cdda37a7fd3206722655f",
+      "02-research-live-200-projection.png": "sha256:4d253506b7162c057626851d9785acf095dfd9cac42a330b3884511dcd00fee8"
+    }
   }
 }
