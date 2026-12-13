@@ -1,3 +1,9 @@
+## 2026-12-13 — T02 pipeline exact session/observation koruması ve 12 türetilmiş görünüm uzlaştırması
+
+- Kanonik `a9ad4c763d85129bbb3f9989e843d955306445c7` (ağaç `bbc96a1adcf1ee6411d6321b3fb4fd8a587f0beb`, manifest `3432057e8e79371822d615b4ad77bc676fd015e5`, `611/611 MATCH`) ve birleşik aday `9b7f0ed52b903144488338cab5d9df25019d520d` (ağaç `59ced8fb13436c346ca75d07aa82645161976550`, manifest `c1a5e168085a09fc1f4cd44fdae6ea7ba4ce3f9c`, `612/612 MATCH`; tek fark `C1` `package-lock.json`).
+- `workitem_pipeline.py` içinde `type(session_resolver) is D0SessionResolver` ve exact `SessionObservation` (`D0_SCOPE`, `agent_instance_id is None`, `HOLD`, `grant_allowed=False`, `dispatch_allowed=False`) zorunlu kılındı; 3 yeni negatif/kalıcı test (duck-typed resolver, subclassed resolver, kalıcı SQLite `bootstrap_durable` revocation) eklendi. TDD: yama öncesi subclassed resolver `pg_persist_hook`'a ulaşıyordu; yama sonrası `12/12` hedefli PASS + `1509` tam backend süiti `0 FAIL, 0 ERROR, 18 SKIP`.
+- Yönetişim uzlaştırması (§0.23): `snapshot_id` (`2026-12-13-t02-pipeline-observation-guard`) ile doğrulanmış `DONE` kapı/görevlerin `proof_snapshot` alanları eşitlendi ve `progress/views/*.csv` (12 görünüm) yeniden üretildi. `derive_next_tasks.cjs` deterministik çıktısı: `45 DONE, 87 BLOCKED, 21 HOLD, 26 PLANNED, 0 READY` (179 sabit ID, delta 0). Gerçek HUMAN/ORG yetkisi, korumalı PG COMMIT, CL05/C1 ve bağımsız Security/IV HOLD korunur.
+
 ## 2026-12-13 — T02 D0 claim sınırı düzeltmesi
 
 - 13.12 T02 D0 claim: 3/3 new negative methods failed before fix (13 failed checks); 40/40 selected Linux SQLite DEV PASS (3 new + 37 regression); exact source/test postimages transferred to 7551c08b and dedf83d1. No malformed claim/pin consumption; real IAM/ORG/COMMIT/IV HOLD. https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/7551c08b5dff0d256e69158c9cea1d6af70c3214/catalog/revisions/H01_T02_CLAIM_EXACT_20261213.json

@@ -33788,5 +33788,21 @@
     "acceptance_change": false,
     "remaining": "Actual HUMAN issuer/root/custody, durable expiry/revocation and ORG create/read entitlements; T03 physical PG and T04 protected atomic COMMIT; independent Security/IV HOLD.",
     "rollback": "Normal scoped revert, no data reset"
+  },
+  "h01_t02_pipeline_exact_session_guard_20261213": {
+    "date": "2026-12-13",
+    "canonical": "a9ad4c763d85129bbb3f9989e843d955306445c7",
+    "candidate": "9b7f0ed52b903144488338cab5d9df25019d520d",
+    "governance_parent": "f942c99be400b289335f9139bd467ae585366967",
+    "previous_snapshot_id": "2026-12-12-t02-exact-source-transfer",
+    "snapshot_id": "2026-12-13-t02-pipeline-observation-guard",
+    "scope": "Enforce exact D0SessionResolver and SessionObservation types plus HOLD/no-grant/no-dispatch/D0_SCOPE invariants in run_connected_workitem_pipeline; verify durable SQLite revocation during readback.",
+    "verification": {
+      "targeted": "12/12 test_t02_pipeline_*.py PASS + 11/11 test_workitem_pipeline_*.py PASS",
+      "full_backend_c50_r9_py31317": "1509 ran (0 FAIL, 0 ERROR, 18 opt-in PG/WSL SKIP)",
+      "manifests": "canonical 611/611 MATCH, candidate 612/612 MATCH (remaining 1 diff: C1 package-lock.json)"
+    },
+    "catalog": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/a9ad4c763d85129bbb3f9989e843d955306445c7/catalog/revisions/H01_T02_PIPELINE_EXACT_SESSION_GUARD_20261213.json",
+    "queue_reconciliation": "Aligned verified DONE proof_snapshot values to current snapshot_id and regenerated all 12 progress/views/*.csv; exact 179-ID stats restored (45 DONE, 87 BLOCKED, 21 HOLD, 26 PLANNED, 0 READY)."
   }
 }
