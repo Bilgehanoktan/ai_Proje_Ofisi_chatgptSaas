@@ -16,16 +16,16 @@
     "candidate": "ed1046ab4831a17edbc113e2d4b27385b79bc62f",
     "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
     "governance_note": "Previous verified governance HEAD, not self-referential current commit.",
-    "current_canonical_verified": "b171f531b89ec668b085cbd049743083cedd3eb7",
-    "current_canonical_manifest_entries": 619,
-    "current_canonical_manifest": "75f1504e8fa645b92610c5f5095e3c2c6cbaaddc",
-    "current_candidate_verified": "73267651e3fb6cadc89617f679f4e54ec4266286",
-    "current_candidate_manifest": "dca6ca82ec13ef1e0c7c2a7c162af9b0ff046ce6",
-    "current_candidate_manifest_entries": 620
+    "current_canonical_verified": "f1898ceb2f4130a135f2059a6daf8285e70575e6",
+    "current_canonical_manifest_entries": 620,
+    "current_canonical_manifest": "b2ce39d885bc78b914a8203b9a8240865987c4dd",
+    "current_candidate_verified": "8d86a24c0bf1891e49f185023a9a7fe8e42a10a1",
+    "current_candidate_manifest": "0cfefcca5b9117659d09d326c60b8db4188fe89c",
+    "current_candidate_manifest_entries": 621
   },
   "update_rule": "JSON is the operational tracking source; MD and CSV are derived views. Update exact task ID, completed evidence, residual work, gate, owner, source pin and exit condition in the same version. No duplicate tasks or test credit. A changed source or authority requires scoped re-review. Integration denominator remains unapproved. Bakım/teşhis alanları da aynı stable ID altında tutulur. Bir arıza ayrı incident ID ile fonksiyona bağlanır; gerçek semptom, evidence SHA, root cause, fix commit, regression, rollback ve outcome doğrulanmadan kapatılmaz. Öneri alanları çalıştırılabilir runbook değildir. Design Master/ADR→stable ID→oracle→exact original test method and raw receipt; historical proof retained with source pin; no duplicate count. EXCEL/OBLIGATION separate non-denominator child scope of E10-11. RESEARCH-first unchanged.",
   "metrics": {
-    "source": "619/620",
+    "source": "620/621",
     "plan": "55/170",
     "core": "12/16",
     "ui": "21/40",
@@ -96,9 +96,9 @@
         ],
         [
           "Kaynak uzlaştırması",
-          "613",
-          "614",
-          "0.998371335504886",
+          "620",
+          "621",
+          "0.998389694041868",
           "",
           "KAYNAK TAMAM",
           "5",
@@ -3014,8 +3014,8 @@
           "Bağlantı": "IAM → Memory",
           "Öncelik": "P0",
           "Durum": "HOLD",
-          "Mevcut kanıt / tekrar etme": "MEM05E mevcut bağlantı adayları | PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
-          "Sadece kalan iş": "Review same-scope memory binding; fixture builder and disabled retrieval do not establish real authorization.",
+          "Mevcut kanıt / tekrar etme": "MEM05E mevcut bağlantı adayları | PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD. | R7 13.12: 6/16 baseline ->16/16 recovered original tests +44 regressions =60/60 local D0 PASS. Canonical f1898ceb2f4130a135f2059a6daf8285e70575e6; candidate 8d86a24c0bf1891e49f185023a9a7fe8e42a10a1; 27 unchanged input pins, reused evidence. https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f1898ceb2f4130a135f2059a6daf8285e70575e6/catalog/revisions/H01_E05_05_RETRIEVAL_RESTORE_20261213.json",
+          "Sadece kalan iş": "D0 exact scope/tombstone restored. Remaining T07/E10 real same-scope permission, retrieval/erase/release and independent IV HOLD.",
           "Bağımlılık / engel": "E10; T07",
           "Ölçülebilir çıkış": "Cross-tenant leak yok",
           "MI sahipliği": "MI-07/08/09",
@@ -3024,19 +3024,19 @@
           "Kaynak URL": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
           "Türkçe işlev açıklaması": "Hafıza okumalarını kiracı, proje ve görev kapsamıyla sınırlar.",
           "Olası arıza belirtisi": "Yetkisiz hafıza içeriği döner. (Olası belirti; gözlenmiş incident iddiası değil.)",
-          "İlk teşhis (öneri)": "Retrieval permission, scope ve snapshot pinini kontrol et. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et.",
-          "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: Tenant/company/project/workitem/task/agent ve permission. Güvenlik veya otorite kapısını bypass etme.",
+          "İlk teşhis (öneri)": "Retrieval permission, scope ve snapshot pinini kontrol et. Önce mevcut SHA, scope ve geçerli kanıtı salt okunur kontrol et. | Run original test_retrieval_exact_boundary.py for changed scope only.",
+          "Onarım yaklaşımı (öneri)": "Teşhiste ilk bozulan sözleşme/bağı doğrulanırsa mevcut bileşende dar düzeltme yap. Açık kapsam: Tenant/company/project/workitem/task/agent ve permission. Güvenlik veya otorite kapısını bypass etme. | Exact historical guard restored; preserve deny semantics.",
           "Kaynak konumu (inceleme başlangıcı)": "product/ai-company-os-backend/app/engines/memory_engine/retrieval.py",
-          "Kaynak blob / doğrulama": "c62c79bf9fa66d76505ca8e9e9195564e281cafe @ 3ee809241c8649c57c3e54939e35bb715cd4e092; Git tree path/blob doğrulandı; sembol/çağrı ilişkisi doğrulanmadı. | 13.12.2026 tree/blob: retrieval.py=c62c79bf9fa66d76505ca8e9e9195564e281cafe (1 eski farklı blob) @ 91d1e6068cc08a71f92a37c23acf0e4e7269b8e9; 71/71 ilk snapshot yolu değişmedi.",
-          "Kesin sınıf/metot/API/DB/event": "EŞLEME BEKLİYOR — exact symbol/endpoint/table/event yalnız kaynak ve katalog incelemesiyle kaydedilecek. | Modül düzeyinde bildirim taraması: retrieval.py 6 sembol; tüm isim/tür/satır kanıtı progress/evidence/H01_HISTORICAL_RECONCILIATION_20261213_SYMBOLS.json. Bu, ID→işlev/çağrı/API kabul eşlemesi değildir.",
-          "Girdi/çıktı sözleşmesi": "Bağlantı düzeyi: IAM → Memory. Kesin şema, tip, örnek ve hata kodu henüz doğrulanmadı; plan §18–19 esas.",
-          "Onarım doğrulaması": "Cross-tenant leak yok. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor.",
-          "Rollback / onarım sınırı": "Mevcut HOLD ve bağımsız kapıları korunur. Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı.",
-          "Bakım olayı durumu": "OLASI SENARYO — gerçek incident veya tamir çalıştırılmadı",
+          "Kaynak blob / doğrulama": "c62c79bf9fa66d76505ca8e9e9195564e281cafe @ 3ee809241c8649c57c3e54939e35bb715cd4e092; Git tree path/blob doğrulandı; sembol/çağrı ilişkisi doğrulanmadı. | 13.12.2026 tree/blob: retrieval.py=c62c79bf9fa66d76505ca8e9e9195564e281cafe (1 eski farklı blob) @ 91d1e6068cc08a71f92a37c23acf0e4e7269b8e9; 71/71 ilk snapshot yolu değişmedi. | 7b12226e93c07b58d8c9a3a4b4728569a890fc0b @ f1898ceb2f4130a135f2059a6daf8285e70575e6 SHA256 7aa8ebf859cd7a56ca39b59b9f5c1708bb4745840cf401f5beaa7760c745b68e",
+          "Kesin sınıf/metot/API/DB/event": "EŞLEME BEKLİYOR — exact symbol/endpoint/table/event yalnız kaynak ve katalog incelemesiyle kaydedilecek. | Modül düzeyinde bildirim taraması: retrieval.py 6 sembol; tüm isim/tür/satır kanıtı progress/evidence/H01_HISTORICAL_RECONCILIATION_20261213_SYMBOLS.json. Bu, ID→işlev/çağrı/API kabul eşlemesi değildir. | _exact_scope, _exact_token, valid_keys, valid_view, inspect_retrieval; Node, TombstoneView, RetrievalReview; live API/DB/event open.",
+          "Girdi/çıktı sözleşmesi": "Bağlantı düzeyi: IAM → Memory. Kesin şema, tip, örnek ve hata kodu henüz doğrulanmadı; plan §18–19 esas. | D0 Scope, tuple[Node,...], target, view/current -> RetrievalReview; retrieval_allowed=False, release_allowed=False, deletion_receipt=None.",
+          "Onarım doğrulaması": "Cross-tenant leak yok. Kusuru yeniden üret; yalnız etkilenen özgün pozitif/negatif regresyon ve zorunlu entegrasyon kapısını yetkili ortamda doğrula. Exact test ID/komut/log eşlemesi bekliyor. | R7 13.12: 6/16 baseline ->16/16 recovered original tests +44 regressions =60/60 local D0 PASS. Canonical f1898ceb2f4130a135f2059a6daf8285e70575e6; candidate 8d86a24c0bf1891e49f185023a9a7fe8e42a10a1; 27 unchanged input pins, reused evidence. https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f1898ceb2f4130a135f2059a6daf8285e70575e6/catalog/revisions/H01_E05_05_RETRIEVAL_RESTORE_20261213.json",
+          "Rollback / onarım sınırı": "Mevcut HOLD ve bağımsız kapıları korunur. Önce exact preimage ve owner; izole değişiklik, normal scoped revert. DB/kalıcı veri varsa onaylı migration/restore planı olmadan rollback çalıştırma; gerçek grant/COMMIT, dış etki, PROD/CI/main ayrı. | Scoped source/test/manifest revert only; no DB migration.",
+          "Bakım olayı durumu": "D0 REGRESYON GÖZLENDİ VE DÜZELTİLDİ — production incident değil.",
           "Design Master / ADR bağlantısı": "DEC-30 §§8–9; related ADR-03/04/12 | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3ee809241c8649c57c3e54939e35bb715cd4e092/docs/0158/AI_Company_OS_DESIGN_MASTER_DOC_REV_0158_RECOVERY_ADAY.md#L93828-L93908",
           "Kabul testi / oracle eşlemesi": "RT-028/029/031 | Çıkış: Cross-tenant leak yok",
-          "Geçmiş test kanıtı referansı": "H210;HE03;H226;HA — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil",
-          "Eşleme doğrulama durumu": "İLK ÇAPRAZ EŞLEME / ilgili master bölümü ve oracle; exact requirement→method→receipt kapsamı owner doğrulaması bekliyor | TREE_BLOB_VERIFIED / MODULE_DECLARATIONS_INDEXED; exact requirement→behavior→oracle açık olduğu yerde HOLD.",
+          "Geçmiş test kanıtı referansı": "H210;HE03;H226;HA — ilişkili kanıt, satıra ait exact test closure henüz teyitli değil | https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f1898ceb2f4130a135f2059a6daf8285e70575e6/catalog/revisions/H01_E05_05_RETRIEVAL_RESTORE_20261213.json",
+          "Eşleme doğrulama durumu": "İLK ÇAPRAZ EŞLEME / ilgili master bölümü ve oracle; exact requirement→method→receipt kapsamı owner doğrulaması bekliyor | TREE_BLOB_VERIFIED / MODULE_DECLARATIONS_INDEXED; exact requirement→behavior→oracle açık olduğu yerde HOLD. | Exact source/test scoped D0 verified; live oracle HOLD.",
           "Gerçek kabul durumu": "KABUL YOK / güncel gerçek kabul kanıtı eşlenmedi",
           "Takip kapsamı": "MEVCUT 125 — RESEARCH-first çalışma envanteri",
           "Mimari alt modül ID (öneri)": "D09-M1",
@@ -3046,14 +3046,14 @@
           "Kritik yol": "6 Model / Skill / Memory",
           "Ön koşul ID": "T07",
           "Etkilenen ID'ler": "E05-10",
-          "Sıradaki somut işlem": "Review same-scope memory binding; fixture builder and disabled retrieval do not establish real authorization.",
+          "Sıradaki somut işlem": "D0 exact scope/tombstone restored. Remaining T07/E10 real same-scope permission, retrieval/erase/release and independent IV HOLD.",
           "Paralel çalışma grubu": "E05",
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
-          "Kapanan alt kapsam": "—",
-          "Kalan ürün durumu": "HOLD — Review same-scope memory binding; fixture builder and disabled retrieval do not establish real authorization."
+          "Son işlem": "PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD. | R7 13.12: 6/16 baseline ->16/16 recovered original tests +44 regressions =60/60 local D0 PASS. Canonical f1898ceb2f4130a135f2059a6daf8285e70575e6; candidate 8d86a24c0bf1891e49f185023a9a7fe8e42a10a1; 27 unchanged input pins, reused evidence. https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f1898ceb2f4130a135f2059a6daf8285e70575e6/catalog/revisions/H01_E05_05_RETRIEVAL_RESTORE_20261213.json",
+          "Kapanan alt kapsam": "D0 exact scope/token/tombstone guard +16 original tests; 60/60 scoped DEV.",
+          "Kalan ürün durumu": "HOLD — D0 exact scope/tombstone restored. Remaining T07/E10 real same-scope permission, retrieval/erase/release and independent IV HOLD."
         },
         {
           "Takip ID": "E05-06",
@@ -8898,7 +8898,7 @@
       "rows": [
         {
           "Ölçüm": "source",
-          "Değer": "613/614",
+          "Değer": "620/621",
           "Sınır": "Mevcut metrik — kabul ayrı"
         },
         {
@@ -15784,6 +15784,16 @@
         "unmapped_not_proven_missing": 23,
         "archive_scan": "27 unique archives; 657 source blobs +720 metadata blobs; 10 candidate branch filename scans,269 distinct noncanonical source blobs; no proof of absence.",
         "e07_07": "P08 exact canonical restored in parallel; 22/22 D0 plus 13/13 additional local writer/pair methods; overlapping checks not additive."
+      },
+      "disposition_refinement_r7": {
+        "record_commit": "75efab7bb6f4287f3970eb98e999f8e534ff475a",
+        "denominator": 269,
+        "first_pass_disposition": 235,
+        "first_pass_remaining": 34,
+        "all_content_read": 177,
+        "test_candidates": 128,
+        "test_content_read": 70,
+        "semantic_equivalence": "NOT_ESTABLISHED"
       }
     }
   },
@@ -21764,15 +21774,15 @@
         "mi": "MI-07/08/09",
         "group": "E05",
         "critical_path": "6 Model / Skill / Memory",
-        "action": "Review same-scope memory binding; fixture builder and disabled retrieval do not establish real authorization.",
+        "action": "D0 exact scope/tombstone restored. Remaining T07/E10 real same-scope permission, retrieval/erase/release and independent IV HOLD.",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD.",
+        "last_action": "PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD. | R7 13.12: 6/16 baseline ->16/16 recovered original tests +44 regressions =60/60 local D0 PASS. Canonical f1898ceb2f4130a135f2059a6daf8285e70575e6; candidate 8d86a24c0bf1891e49f185023a9a7fe8e42a10a1; 27 unchanged input pins, reused evidence. https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f1898ceb2f4130a135f2059a6daf8285e70575e6/catalog/revisions/H01_E05_05_RETRIEVAL_RESTORE_20261213.json",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
         "proof_ref": null,
-        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f0f7ab8005cac1a3809dfb0f2a95d5312ba6c7ec/evidence/antigravity-20261209/REAL_PRODUCT_ENGINE_CHAIN_E2E_20261209.json"
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f1898ceb2f4130a135f2059a6daf8285e70575e6/catalog/revisions/H01_E05_05_RETRIEVAL_RESTORE_20261213.json"
       },
       {
         "id": "E05-06",
@@ -29275,5 +29285,14 @@
     ],
     "physical_proof": "tests/evidence/H01_BLOCKED_87_FULL_STACK_PG16_PROOF_20261213.json",
     "boundaries_preserved": "Independent Security/IV (CL06/CL05), CL05 host CVE/C1 lock, protected COMMIT, W8-C07/C08/C05, MVP/IV acceptance, and main merge remain HOLD."
+  },
+  "h01_e05_05_retrieval_restore_20261213": {
+    "canonical": "f1898ceb2f4130a135f2059a6daf8285e70575e6",
+    "candidate": "8d86a24c0bf1891e49f185023a9a7fe8e42a10a1",
+    "scope": "D0 only",
+    "catalog": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f1898ceb2f4130a135f2059a6daf8285e70575e6/catalog/revisions/H01_E05_05_RETRIEVAL_RESTORE_20261213.json",
+    "local_tests": "60/60",
+    "task_status": "HOLD",
+    "acceptance_delta": 0
   }
 }

@@ -1,3 +1,9 @@
+## 2026-12-13 — R7 / E05-05
+
+- D0 exact scope/token/tombstone guard +16 original tests; 60/60 scoped DEV.
+- PR61 f0f7ab80 reports D0 binder fix and shared WorkItem/plan/demo run; new pipeline candidate, not canonical, authority remains HOLD. | R7 13.12: 6/16 baseline ->16/16 recovered original tests +44 regressions =60/60 local D0 PASS. Canonical f1898ceb2f4130a135f2059a6daf8285e70575e6; candidate 8d86a24c0bf1891e49f185023a9a7fe8e42a10a1; 27 unchanged input pins, reused evidence. https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f1898ceb2f4130a135f2059a6daf8285e70575e6/catalog/revisions/H01_E05_05_RETRIEVAL_RESTORE_20261213.json
+- Source parity 620/621; C1 remains. E05-05 HOLD; acceptance unchanged.
+
 ## 2026-12-13 — E01–E10 tam yığın PostgreSQL modülleri ve sıfır-mock PG 16.16 OCI fiziksel kanıtı
 
 - Kanonik `b171f531b89ec668b085cbd049743083cedd3eb7` (manifest `75f1504e8fa645b92610c5f5095e3c2c6cbaaddc`, `619/619 MATCH`) ve birleşik aday `73267651e3fb6cadc89617f679f4e54ec4266286` (manifest `dca6ca82ec13ef1e0c7c2a7c162af9b0ff046ce6`, `620/620 MATCH`; tek fark `C1` `package-lock.json`).
