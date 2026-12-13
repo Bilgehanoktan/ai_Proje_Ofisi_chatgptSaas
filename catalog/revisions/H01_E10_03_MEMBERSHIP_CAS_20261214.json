@@ -63,5 +63,24 @@
     "syntax": "PASS",
     "execution": "NOT_RUN",
     "precondition": "existing immutable CL06 PG16 verified socket factory + disposable synthetic fixture DB and active ORG unit"
+  },
+  "physical_runner_continuation_20261214": {
+    "parent": "9a29bc76565f852369dc4035dd61c4e3e0212228",
+    "runner_blob": "9745451d05e7d88dd26b5febaccf005df470b295",
+    "runner_sha256": "af16cbe7f9317401ff9d652aa3de7e8f28bd36957f83f001c9dbf8bd1dc8546f",
+    "test_path": "tests/integration/cl06_d0/test_membership_race_runner.py",
+    "test_blob": "e9a304ddeee8f2a8098882a8169d381782e49e24",
+    "test_sha256": "42d096abeac6c63dd622b3d16a6e79a470ea30d40cd8c8c8a6a5439539279d38",
+    "raw_log": "tests/evidence/H01_E10_03_MEMBERSHIP_RACE_RUNNER_20261214.log",
+    "raw_log_sha256": "8f767aa44749945ec7008919b47efcffe9de85c82d9b2513b288e88a60be947c",
+    "command": "cd tests/integration/cl06_d0 && python -m unittest -v test_membership_race_runner",
+    "environment": "Python 3.13.5 Linux, offline; fake DBAPI guard tests only; temporary git fixture",
+    "result": "7/7 PASS (new runner checks only); py_compile/help PASS",
+    "product_source_changes": 0,
+    "manifest_changes": 0,
+    "physical_pg16": "NOT_RUN",
+    "original_product_regression": "NOT_RUN",
+    "maintenance": "Use existing owner-custodied isolated CL06 fixture with a seeded active ORG unit. CLI requires exact sources, approved lock, socket, disposable DB/role; validates direct login and FORCE RLS. Receipt requires distinct writer backend PIDs and winner/readback/retry digest. Unknown commit: reconcile before retry.",
+    "rollback": "Normal scoped revert of runner, test, log and catalog; no persisted revision rollback, DB migration or policy change."
   }
 }
