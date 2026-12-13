@@ -326,13 +326,18 @@ def activate_worktype_scope_binding(
 
 
 def persist_workitem_atomic(cursor: Any, cmd: T03WorkItemPersistCommand) -> T03PersistReceipt:
-    """E02-03 + E02-04 + T04: Atomically persist WorkItem HEAD/EVENT/OUTBOX/FENCE/AUDIT with idempotency fencing.
+    """E02-03 + E02-04 + E02-05 + T04: Atomically persist WorkItem HEAD/EVENT/OUTBOX/FENCE/AUDIT.
 
-    D0 isolated DEV persistence only; caller owns transaction/commit boundaries.
-    Protected production callers must use protected_persist_workitem (fail-closed HOLD).
+    Enforces:
+      - Mandatory direct-login non-superuser RLS context check at entry.
+      - Idempotent replay returning persisted event_id and version (rejecting tampered request/payload digest).
+      - FOR SHARE row locks on project_heads and worktype_scope_bindings against concurrent mutation.
+      - D0 isolated DEV persistence only; protected callers must use protected_persist_workitem (HOLD).
     """
     if type(cmd) is not T03WorkItemPersistCommand:
         raise T03StoreError("T03_WORKITEM_CMD_INVALID")
+    # 0. Mandatory E02-05 RLS direct-login non-superuser context check at persistence entry
+    verify_t03_rls_context(cursor)
     s = cmd.scope
 
     # 1. T04 Fencing & Idempotency check before any write
@@ -347,31 +352,54 @@ def persist_workitem_atomic(cursor: Any, cmd: T03WorkItemPersistCommand) -> T03P
         ex_req_digest, ex_fence_digest, ex_wid = existing_fence
         if ex_req_digest != cmd.request_digest or ex_fence_digest != cmd.fence_digest:
             raise T03IdempotencyConflictError("T03_IDEMPOTENCY_DIGEST_CONFLICT")
+        cursor.execute(
+            "SELECT version FROM t03_a1_candidate.workitem_heads "
+            "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
+            "AND project_id = %s AND workitem_id = %s",
+            (s.tenant_id, s.company_id, s.environment_id, cmd.project_id, ex_wid),
+        )
+        head_row = cursor.fetchone()
+        if head_row is None or type(head_row[0]) is not int or head_row[0] < 1:
+            raise T03StoreError("T03_IDEMPOTENCY_HEAD_MISSING")
+        cursor.execute(
+            "SELECT event_id, payload_digest FROM t03_a1_candidate.workitem_events "
+            "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
+            "AND project_id = %s AND workitem_id = %s AND seq_no = 1",
+            (s.tenant_id, s.company_id, s.environment_id, cmd.project_id, ex_wid),
+        )
+        evt_row = cursor.fetchone()
+        if evt_row is None:
+            raise T03StoreError("T03_IDEMPOTENCY_EVENT_MISSING")
+        persisted_event_id, persisted_payload_digest = evt_row
+        if persisted_payload_digest != cmd.payload_digest:
+            raise T03IdempotencyConflictError("T03_IDEMPOTENCY_EVENT_DIGEST_CONFLICT")
         return T03PersistReceipt(
             workitem_id=ex_wid,
-            event_id=cmd.event_id,
+            event_id=persisted_event_id,
             idempotency_key=cmd.idempotency_key,
             request_digest=ex_req_digest,
             fence_digest=ex_fence_digest,
-            version=1,
+            version=head_row[0],
             idempotent_replay=True,
         )
 
-    # 2. Verify active project head current_revision matches requested project_revision_no
+    # 2. Lock & verify active project head current_revision (FOR SHARE against concurrent revision advance)
     cursor.execute(
         "SELECT current_revision, status FROM t03_a1_candidate.project_heads "
-        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND project_id = %s",
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND project_id = %s "
+        "FOR SHARE",
         (s.tenant_id, s.company_id, s.environment_id, cmd.project_id),
     )
     proj_row = cursor.fetchone()
     if proj_row is None or proj_row[0] != cmd.project_revision_no or proj_row[1] != "ACTIVE":
         raise T03StoreConflictError("T03_PROJECT_HEAD_REVISION_OR_STATUS_HOLD")
 
-    # 3. Verify active ScopeBinding matches requested binding_revision/publish_ref/entitlement_ref
+    # 3. Lock & verify active ScopeBinding (FOR SHARE against concurrent supersession)
     cursor.execute(
         "SELECT binding_revision, publish_ref, entitlement_ref FROM t03_a1_candidate.worktype_scope_bindings "
         "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
-        "AND project_id = %s AND worktype_id = %s AND worktype_version = %s AND active IS TRUE",
+        "AND project_id = %s AND worktype_id = %s AND worktype_version = %s AND active IS TRUE "
+        "FOR SHARE",
         (s.tenant_id, s.company_id, s.environment_id, cmd.project_id, cmd.worktype_id, cmd.worktype_version),
     )
     bind_row = cursor.fetchone()
@@ -435,6 +463,41 @@ def persist_workitem_atomic(cursor: Any, cmd: T03WorkItemPersistCommand) -> T03P
         version=1,
         idempotent_replay=False,
     )
+
+
+def build_t03_pipeline_persist_hook(
+    connect: Any,
+    *,
+    command_builder: Any,
+) -> Any:
+    """Controlled D0 integration adapter between workitem_pipeline.pg_persist_hook and persist_workitem_atomic.
+
+    Uses canonical postgres_transaction(connect, mapping=None) so any partial write error rolls back atomically.
+    Never grants protected production COMMIT authority (remains HOLD).
+    """
+    from app.core.transaction.postgres_session import postgres_transaction
+
+    if not callable(connect) or not callable(command_builder):
+        raise T03StoreError("T03_PIPELINE_HOOK_ARGS_INVALID")
+
+    def _hook(payload: dict[str, Any]) -> dict[str, Any]:
+        cmd = command_builder(payload)
+        with postgres_transaction(connect, mapping=None) as sess:
+            receipt = persist_workitem_atomic(sess.cursor, cmd)
+        return {
+            "workitem_id": receipt.workitem_id,
+            "tenant_id": cmd.scope.tenant_id,
+            "company_id": cmd.scope.company_id,
+            "environment_id": cmd.scope.environment_id,
+            "project_ref": cmd.project_id,
+            "event_id": receipt.event_id,
+            "version": receipt.version,
+            "idempotent_replay": receipt.idempotent_replay,
+            "decision": receipt.decision,
+            "dispatch_allowed": receipt.dispatch_allowed,
+        }
+
+    return _hook
 
 
 def protected_persist_workitem(connect: Any, cmd: T03WorkItemPersistCommand) -> NoReturn:

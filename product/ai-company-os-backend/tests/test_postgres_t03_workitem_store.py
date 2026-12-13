@@ -152,38 +152,119 @@ class PostgresT03WorkItemStoreTests(unittest.TestCase):
 
     def test_e02_03_04_persist_workitem_atomic_replay_and_conflict(self) -> None:
         cmd = self._cmd()
-        # Fresh write: fence=None, project=(1, ACTIVE), binding matches
-        cur = _QueueCursor(fetchone_queue=[None, (1, "ACTIVE"), ("sb-rev-1", "pub-ref-1", "ent-ref-1")])
+        rls_ok = ("t03_run_a", "t03_run_a", False, False)
+        # Fresh write: rls_ok, fence=None, project=(1, ACTIVE), binding matches
+        cur = _QueueCursor(fetchone_queue=[rls_ok, None, (1, "ACTIVE"), ("sb-rev-1", "pub-ref-1", "ent-ref-1")])
         receipt = persist_workitem_atomic(cur, cmd)
         self.assertFalse(receipt.idempotent_replay)
         self.assertEqual(receipt.decision, "HOLD")
         self.assertFalse(receipt.dispatch_allowed)
         self.assertFalse(receipt.protected_commit_ratified)
-        # 3 SELECT checks + 5 atomic INSERTs (HEAD, EVENT, OUTBOX, FENCE, AUDIT)
-        self.assertEqual(len(cur.executed), 8)
-        self.assertIn("workitem_outbox", cur.executed[5][0])
-        self.assertIn("FALSE", cur.executed[5][0])
+        # 1 RLS SELECT + 3 SELECT checks (2 with FOR SHARE) + 5 atomic INSERTs
+        self.assertEqual(len(cur.executed), 9)
+        self.assertIn("FOR SHARE", cur.executed[2][0])
+        self.assertIn("FOR SHARE", cur.executed[3][0])
+        self.assertIn("workitem_outbox", cur.executed[6][0])
+        self.assertIn("FALSE", cur.executed[6][0])
 
-        # Idempotent replay with same request_digest & fence_digest
-        replay_cur = _QueueCursor(fetchone_queue=[(cmd.request_digest, cmd.fence_digest, cmd.workitem_id)])
-        replay = persist_workitem_atomic(replay_cur, cmd)
+        # Idempotent replay returns persisted event_id and version from DB (not caller cmd)
+        replay_cur = _QueueCursor(
+            fetchone_queue=[
+                rls_ok,
+                (cmd.request_digest, cmd.fence_digest, cmd.workitem_id),
+                (3,),
+                ("evt-persisted-orig", cmd.payload_digest),
+            ]
+        )
+        replay = persist_workitem_atomic(replay_cur, replace(cmd, event_id="evt-caller-new"))
         self.assertTrue(replay.idempotent_replay)
-        self.assertEqual(len(replay_cur.executed), 1)
+        self.assertEqual(replay.event_id, "evt-persisted-orig")
+        self.assertEqual(replay.version, 3)
+
+        # Replay with tampered event payload_digest rejected
+        bad_evt_cur = _QueueCursor(
+            fetchone_queue=[
+                rls_ok,
+                (cmd.request_digest, cmd.fence_digest, cmd.workitem_id),
+                (1,),
+                ("evt-persisted-orig", DIGEST_A),
+            ]
+        )
+        with self.assertRaisesRegex(T03IdempotencyConflictError, "T03_IDEMPOTENCY_EVENT_DIGEST_CONFLICT"):
+            persist_workitem_atomic(bad_evt_cur, cmd)
 
         # Conflict: same idempotency_key with different request_digest
-        conflict_cur = _QueueCursor(fetchone_queue=[(DIGEST_A, cmd.fence_digest, cmd.workitem_id)])
+        conflict_cur = _QueueCursor(fetchone_queue=[rls_ok, (DIGEST_A, cmd.fence_digest, cmd.workitem_id)])
         with self.assertRaisesRegex(T03IdempotencyConflictError, "T03_IDEMPOTENCY_DIGEST_CONFLICT"):
             persist_workitem_atomic(conflict_cur, cmd)
 
         # Stale project revision rejected
-        stale_cur = _QueueCursor(fetchone_queue=[None, (2, "ACTIVE")])
+        stale_cur = _QueueCursor(fetchone_queue=[rls_ok, None, (2, "ACTIVE")])
         with self.assertRaisesRegex(T03StoreConflictError, "T03_PROJECT_HEAD_REVISION_OR_STATUS_HOLD"):
             persist_workitem_atomic(stale_cur, cmd)
 
         # Mismatched active ScopeBinding rejected
-        bad_bind_cur = _QueueCursor(fetchone_queue=[None, (1, "ACTIVE"), ("sb-rev-99", "pub-ref-1", "ent-ref-1")])
+        bad_bind_cur = _QueueCursor(fetchone_queue=[rls_ok, None, (1, "ACTIVE"), ("sb-rev-99", "pub-ref-1", "ent-ref-1")])
         with self.assertRaisesRegex(T03StoreConflictError, "T03_ACTIVE_SCOPE_BINDING_MISMATCH_HOLD"):
             persist_workitem_atomic(bad_bind_cur, cmd)
+
+        # Superuser RLS context denied at entry before any fence/write query
+        super_cur = _QueueCursor(fetchone_queue=[("postgres", "postgres", True, True)])
+        with self.assertRaisesRegex(T03StoreError, "T03_RLS_NON_SUPERUSER_DIRECT_LOGIN_REQUIRED"):
+            persist_workitem_atomic(super_cur, cmd)
+        self.assertEqual(len(super_cur.executed), 1)
+
+    def test_pipeline_persist_hook_commits_on_success_and_rolls_back_on_partial_write(self) -> None:
+        from app.core.transaction.postgres_t03_workitem_store import build_t03_pipeline_persist_hook
+
+        cmd = self._cmd()
+        rls_ok = ("t03_run_a", "t03_run_a", False, False)
+
+        class _TxConn:
+            def __init__(self, cur):
+                self.autocommit = False
+                self._cur = cur
+                self.log: list[str] = []
+
+            def cursor(self):
+                class _Ctx:
+                    def __enter__(_s):
+                        return self._cur
+
+                    def __exit__(_s, *a):
+                        return False
+
+                return _Ctx()
+
+            def commit(self):
+                self.log.append("commit")
+
+            def rollback(self):
+                self.log.append("rollback")
+
+            def close(self):
+                self.log.append("close")
+
+        ok_conn = _TxConn(_QueueCursor(fetchone_queue=[rls_ok, None, (1, "ACTIVE"), ("sb-rev-1", "pub-ref-1", "ent-ref-1")]))
+        hook = build_t03_pipeline_persist_hook(lambda: ok_conn, command_builder=lambda _p: cmd)
+        out = hook({"workitem_id": cmd.workitem_id})
+        self.assertEqual(out["workitem_id"], cmd.workitem_id)
+        self.assertEqual(out["decision"], "HOLD")
+        self.assertFalse(out["dispatch_allowed"])
+        self.assertEqual(ok_conn.log, ["commit", "close"])
+
+        # Partial write failure during INSERT must rollback and close
+        class _FailOnInsertCursor(_QueueCursor):
+            def execute(self, sql: str, params=()):
+                super().execute(sql, params)
+                if "INSERT INTO t03_a1_candidate.workitem_outbox" in sql:
+                    raise RuntimeError("SIMULATED_PARTIAL_WRITE_FAILURE")
+
+        fail_conn = _TxConn(_FailOnInsertCursor(fetchone_queue=[rls_ok, None, (1, "ACTIVE"), ("sb-rev-1", "pub-ref-1", "ent-ref-1")]))
+        fail_hook = build_t03_pipeline_persist_hook(lambda: fail_conn, command_builder=lambda _p: cmd)
+        with self.assertRaisesRegex(RuntimeError, "SIMULATED_PARTIAL_WRITE_FAILURE"):
+            fail_hook({"workitem_id": cmd.workitem_id})
+        self.assertEqual(fail_conn.log, ["rollback", "close"])
 
     def test_e02_05_rls_context_and_t04_protected_commit_fail_closed(self) -> None:
         ok_cur = _QueueCursor(fetchone_queue=[("t03_run_a", "t03_run_a", False, False)])
