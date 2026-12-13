@@ -1,3 +1,11 @@
+## 2026-12-13 — E01–E10 sertleştirme, 61/61 PG birim test süiti ve canlı PG 16.16 OCI kimlikli tam yığın kanıtı
+
+- Kanonik `8bad6902d3da20ca867df0744b8790baa57d7cb0` (manifest `5e04dc8701d6770a60373f7da6659d04a1f5f671`, `621/621 MATCH`) ve birleşik aday `395f7ce922c2df9d6d15cb8cbeabcbc1f13a23ee` (manifest `b7d63563e07fc4323ef03ffaa937b0ee8874f462`, `622/622 MATCH`; tek fark `C1` `package-lock.json`).
+- E01–E10 PostgreSQL modülleri (`postgres_e01_e02_e10_domain_store.py`, `postgres_e03_e04_e09_execution_store.py`, `postgres_e05_e08_projection_qa_service.py`) plan supersede/stale doğrulaması, WorkType release record (`CANDIDATE_HOLD`), ScopeBinding revocation, outbox idempotency mismatch, result anchor replay/conflict, DAG self-cycle reddi, fenced `RUNNING` & lease revoke, QA→IV→H01 aşama sırası + görevler ayrılığı + QA FAIL remediation ve 9 bölümlü tam CEO/Office projection ile sertleştirildi.
+- Kalıcı birim/negatif sınır test süiti `tests/test_postgres_e01_e10_full_stack.py` eklendi; tüm `test_postgres_*.py` süiti **61/61 PASS**.
+- **Fiziksel kanıt:** Gerçek izole **PostgreSQL 16.16 OCI** (`16.16 (Debian 16.16-1.pgdg12+1)`, `listen_addresses=""`, `inet_server_addr=null`, `psycopg 3.3.2`, `libpq 180007`) üzerinde `verify_live_pg_runtime_identity()` + 5 şema / 27 tenant tablosunda `ENABLE+FORCE RLS` (`t02_run_a`/`t02_run_b`, sıfır mock) tam yığın **PASS** (`tests/evidence/H01_BLOCKED_87_FULL_STACK_PG16_PROOF_20261213.json`).
+- **Korunan sınırlar:** Bağımsız Security/IV kararları (`CL06`/`CL05`), `CL05` host CVE/`C1` kilidi, korumalı `COMMIT`, `W8-C07/C08/C05`, `MVP`/`IV` kabulü ve `main` merge `HOLD` korunur.
+
 ## 2026-12-13 — R7 / E05-05
 
 - D0 exact scope/token/tombstone guard +16 original tests; 60/60 scoped DEV.
