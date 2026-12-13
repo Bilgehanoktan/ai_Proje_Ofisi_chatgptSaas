@@ -1,0 +1,123 @@
+{
+  "date": "2026-12-13",
+  "status": "PASS",
+  "classification": "ISOLATED_DEV_PHYSICAL_PG16_OCI_FULL_STACK_E10_TO_E07_PROOF",
+  "live_pg_identity": null,
+  "rls_contexts": {
+    "tenant_a": {
+      "current_user": "t02_run_a",
+      "session_user": "t02_run_a",
+      "rolsuper": false,
+      "rolbypassrls": false
+    },
+    "tenant_b": {
+      "current_user": "t02_run_b",
+      "session_user": "t02_run_b",
+      "rolsuper": false,
+      "rolbypassrls": false
+    }
+  },
+  "e02_13_outbox_consumer": {
+    "first": {
+      "consumer_id": "cons-1",
+      "event_id": "ev-full-1",
+      "event_seq": 1,
+      "deduplicated": false
+    },
+    "dedup": {
+      "consumer_id": "cons-1",
+      "event_id": "ev-full-1",
+      "event_seq": 1,
+      "deduplicated": true
+    },
+    "gap_rejected": true
+  },
+  "e03_e04_e09_execution": {
+    "ready_before": [
+      "task-1"
+    ],
+    "predecessor_enforced": true,
+    "run1_admitted": {
+      "run_id": "run-1",
+      "task_id": "task-1",
+      "reserved_micro_usd": 600,
+      "state": "ADMITTED_HOLD",
+      "spend_allowed": false,
+      "dispatch_allowed": false
+    },
+    "lease_fence_enforced": true,
+    "run1_settled": {
+      "run_id": "run-1",
+      "terminal_state": "COMPLETED",
+      "released_micro_usd": 150,
+      "settled_micro_usd": 450
+    },
+    "ready_after": [
+      "task-2"
+    ]
+  },
+  "e05_skill_memory": {
+    "workitem_id": "wi-full-1",
+    "run_id": "run-1",
+    "skill_ref": "skill-web-review",
+    "retrieval_allowed": false,
+    "decision": "HOLD"
+  },
+  "e02_14_e08_result_verdicts": {
+    "result": {
+      "workitem_id": "wi-full-1",
+      "result_id": "res-1",
+      "terminal_anchor": "sha256:367be0d8af1954b7e670d978913f80931f15fc371a9feff71532f16b5756b60f",
+      "state": "PENDING_QA",
+      "release_allowed": false
+    },
+    "qa": {
+      "workitem_id": "wi-full-1",
+      "result_id": "res-1",
+      "review_stage": "QA",
+      "verdict": "PASS",
+      "release_allowed": false,
+      "remediation_required": false
+    },
+    "iv": {
+      "workitem_id": "wi-full-1",
+      "result_id": "res-1",
+      "review_stage": "IV",
+      "verdict": "HOLD",
+      "release_allowed": false,
+      "remediation_required": false
+    },
+    "h01": {
+      "workitem_id": "wi-full-1",
+      "result_id": "res-1",
+      "review_stage": "H01",
+      "verdict": "HOLD",
+      "release_allowed": false,
+      "remediation_required": false
+    }
+  },
+  "e06_e07_projection": {
+    "tenant_a_status": 200,
+    "tenant_a_decision": "HOLD",
+    "tenant_a_budget": {
+      "limit_micro_usd": 1000,
+      "reserved_micro_usd": 0,
+      "settled_micro_usd": 450,
+      "max_concurrent_runs": 1,
+      "active_runs": 0
+    },
+    "tenant_a_verdict_count": 3,
+    "tenant_b_status": 403,
+    "tenant_b_reason": "T02_AUTHZ_DENIED",
+    "tenant_b_visible_rows": {
+      "companies": 0,
+      "agent_runs": 0,
+      "review_verdicts": 0
+    }
+  },
+  "boundaries_preserved": {
+    "protected_commit_ratified": false,
+    "independent_security_iv_review": "PENDING_INDEPENDENT_REVIEW",
+    "cl05_native_build_and_c1_lock": "HOLD"
+  }
+}
