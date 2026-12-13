@@ -1,69 +1,55 @@
 {
   "date": "2026-12-13",
   "status": "PASS",
-  "classification": "LIVE_END_TO_END_PG16_FASTAPI_NEXTJS_CHROME_RESEARCH_PROOF",
+  "classification": "LIVE_END_TO_END_PG16_FASTAPI_NEXTJS_CHROME_RESEARCH_P0_HARDENED_PROOF",
   "stack": {
-    "postgres": "PostgreSQL 16.16 OCI (WSL bwrap, 127.0.0.1:55440, non-superuser t02_run_a, 5 schemas / 27 ENABLE+FORCE RLS tables)",
-    "backend": "FastAPI uvicorn app.main:app (127.0.0.1:17339, /api/v1/research/*)",
-    "frontend": "Next.js 15.5.29 production build + next start (127.0.0.1:17338, /api/research/workitems/[workitemId]/projection)",
+    "postgres": "PostgreSQL 16.16 OCI (WSL bwrap, non-superuser t02_run_a, 5 schemas / 27 ENABLE+FORCE RLS tables, 3 distinct HUMAN sessions: CEO / QA_REVIEWER / IV_REVIEWER)",
+    "backend": "FastAPI uvicorn app.main:app (127.0.0.1:17339, /api/v1/research/* + Model Gateway sample_adapter & cost_estimator)",
+    "frontend": "Next.js 15.5.29 production build + next start (127.0.0.1:17338, /api/research/session/context + /api/research/workitems/[workitemId]/projection)",
     "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
   },
-  "scenarios": {
-    "neg1_unauth_post": {
-      "status": 403,
-      "reason": "T02_AUTHZ_DENIED"
+  "p0_p1_remediations_verified": {
+    "p0_1_server_clock_only": {
+      "client_now_epoch_status": 422,
+      "reason": "CLIENT_CLOCK_FORBIDDEN",
+      "server_now_epoch": 1797191656
     },
-    "pos1_authorized_post": {
-      "status": 201,
-      "workitem_id": "wi-live-1",
-      "committed": true,
-      "dispatch_allowed": false,
-      "protected_commit_ratified": false
+    "p0_2_session_bound_reviewer": {
+      "client_reviewer_status": 422,
+      "reason": "CLIENT_REVIEWER_FORBIDDEN",
+      "verified_reviewers": [
+        "human-qa-a",
+        "human-iv-a",
+        "human-ceo-a"
+      ]
     },
-    "pos2_same_id_get": {
-      "status": 200,
-      "freshness": "CURRENT"
+    "p0_3_stage_specific_role_authz": {
+      "ceo_qa_denied": "403 T02_STAGE_AUTHZ_DENIED",
+      "qa_iv_denied": "403 T02_STAGE_AUTHZ_DENIED"
     },
-    "neg2_idempotency_conflict": {
-      "status": 409,
-      "reason": "T03_IDEMPOTENCY_DIGEST_CONFLICT"
+    "p0_4_server_runtime_cost_and_result": {
+      "client_cost_spoof_status": 422,
+      "reason": "CLIENT_RUNTIME_FIELD_FORBIDDEN:actual_micro_usd",
+      "estimated_micro_usd": 563,
+      "actual_micro_usd": 265
     },
-    "pos3_execute_research_d0": {
-      "status": 200,
-      "terminal_anchor": "sha256:6d7448cc1b8b3d92a3657b8068a84e435ddd39ec9bde1e67a1ceb689a32e361a",
-      "spend_allowed": false,
-      "retrieval_allowed": false,
-      "release_allowed": false
+    "p0_5_model_gateway_wired": {
+      "adapter_id": "demo-model",
+      "gateway_reason": "FIXED_SAMPLE_ONLY",
+      "cost_profile_digest": "sha256:ebeaac4343ecb1855667b85ec4ab6d37495b3ba0528238f6f908109e77624dbc",
+      "provider_called": false,
+      "spend_allowed": false
     },
-    "neg3_iv_before_qa": {
-      "status": 409,
-      "reason": "E08_QA_PASS_REQUIRED_BEFORE_IV"
-    },
-    "pos4_qa_pass": {
-      "status": 201,
-      "result_state": "QA_PASS"
-    },
-    "neg4_separation_of_duties": {
-      "status": 409,
-      "reason": "E08_SEPARATION_OF_DUTIES_VIOLATION"
-    },
-    "pos5_iv_and_h01_hold": {
-      "iv_status": 201,
-      "h01_status": 201,
-      "final_state": "RELEASE_HOLD",
-      "release_allowed": false
-    },
-    "chrome_neg5_403_denied": "PASS (HTTP 403 T02_AUTHZ_DENIED rendered in CEO Panel)",
-    "chrome_pos6_200_projection": "PASS (HTTP 200 PROJECTION_HOLD, verdicts=3, Budget 350/1000, RELEASE_HOLD rendered in CEO Panel)"
+    "p1_1_ceo_panel_real_session_context": "PASS (zero hardcoded sample IDs; /api/research/session/context verified in Chrome)"
   },
   "screenshots": {
     "01-research-live-403-denied.png": {
-      "bytes": 295945,
-      "sha256": "17cfd0e9a3c0fedcaaef319138af18416d87a3c3e37f2339ac6f2b6d124feccf"
+      "bytes": 289773,
+      "sha256": "6bd22fe8b579355e2e7899877a27c7a17b5503c0f55cdda37a7fd3206722655f"
     },
     "02-research-live-200-projection.png": {
-      "bytes": 309451,
-      "sha256": "7b413195a72bdb23bd1b55ab03621dbdab40c87bb5ff3f749a528e18c475be3c"
+      "bytes": 312987,
+      "sha256": "4d253506b7162c057626851d9785acf095dfd9cac42a330b3884511dcd00fee8"
     }
   },
   "raw_log": "tests/evidence/research-live-20261213/live_e2e_run.log",

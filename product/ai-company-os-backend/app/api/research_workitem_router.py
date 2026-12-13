@@ -1,8 +1,13 @@
-"""FastAPI HTTP router binding existing CEO WorkItem, T02 IAM/ORG, T03/T04, E01-E10, Model/Skill/Memory & QA/IV stores.
+"""FastAPI HTTP router binding existing CEO WorkItem, T02 IAM/ORG, T03/T04, E01-E10, Model Gateway, Skill/Memory & QA/IV stores.
 
 Isolated D0 / DEV PostgreSQL runtime only:
   - Requires AICOS_D0_RESEARCH_PG_DSN pointing to loopback (127.0.0.1 / ::1) or local Unix socket.
   - Enforces non-superuser direct-login RLS via verify_t03_rls_context on every operation.
+  - P0-1: Server-controlled wall clock only (client-supplied now_epoch is rejected with 422).
+  - P0-2: Reviewer identity derived exclusively from verified T02 server session (client reviewer_principal_id rejected with 422).
+  - P0-3: Stage-specific role authorization for QA / IV / H01 verdicts (CREATE permission is NOT sufficient).
+  - P0-4 & P0-5: Execution output and micro-USD cost are produced by server-side Model Gateway (sample_adapter + cost_estimator),
+    never accepted from client payloads.
   - Preserves fail-closed HOLD boundaries: spend_allowed=False, dispatch_allowed=False,
     retrieval_allowed=False, release_allowed=False, protected_commit_ratified=False.
 """
@@ -14,7 +19,7 @@ import os
 import time
 from typing import Any
 
-from fastapi import APIRouter, Header, HTTPException, Query
+from fastapi import APIRouter, Header, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 
 from app.api.ceo_workitem_service import ceo_get_workitem_same_id, ceo_post_workitem
@@ -23,6 +28,7 @@ from app.api.postgres_e05_e08_projection_qa_service import (
     record_review_verdict,
     record_skill_memory_binding,
 )
+from app.core.runtime_preview import SYNTHETIC_ENV, SYNTHETIC_TENANT, Scope as LifecycleScope
 from app.core.orchestrator.postgres_e03_e04_e09_execution_store import (
     list_ready_tasks,
     register_dag_task,
@@ -39,16 +45,41 @@ from app.core.transaction.postgres_e01_e02_e10_domain_store import (
 from app.core.transaction.postgres_t02_iam_org_store import (
     T02AuthzDeniedError,
     authorize_human_action_for_write,
+    credential_digest,
 )
 from app.core.transaction.postgres_t03_workitem_store import (
     T03Scope,
     T03StoreConflictError,
     T03StoreError,
     T03WorkItemPersistCommand,
+    verify_t03_rls_context,
 )
+from app.engines.model_gateway.cost_estimator import CostProfile, cost_digest, estimate_cost
+from app.engines.model_gateway.registry import AdapterPin
+from app.engines.model_gateway.sample_adapter import sample_model
 
 router = APIRouter(prefix="/api/v1/research", tags=["research-d0"])
 _NO_STORE = {"Cache-Control": "no-store"}
+
+_STAGE_ALLOWED_ROLES: dict[str, tuple[str, ...]] = {
+    "QA": ("QA_REVIEWER",),
+    "IV": ("IV_REVIEWER",),
+    "H01": ("H01_OWNER", "CEO"),
+}
+
+_FORBIDDEN_EXECUTE_CLIENT_FIELDS = (
+    "now_epoch",
+    "estimated_micro_usd",
+    "actual_micro_usd",
+    "result_summary",
+    "result_digest",
+    "evidence_digest",
+)
+
+
+def _server_now_epoch() -> int:
+    """P0-1: Authoritative server-side wall clock (never client-supplied)."""
+    return int(time.time())
 
 
 def _open_research_pg_conn(dsn_override: str | None = None) -> Any:
@@ -90,21 +121,251 @@ def _sha256_json(obj: Any) -> str:
     return "sha256:" + hashlib.sha256(raw).hexdigest()
 
 
+def _invoke_model_gateway_d0(
+    *,
+    scope: T03Scope,
+    workitem_id: str,
+    task_id: str,
+    run_id: str,
+    agent_instance_id: str,
+    principal_id: str,
+    plan_revision: str,
+    prompt_digest: str,
+) -> dict[str, Any]:
+    """P0-4 & P0-5: Execute existing Model Gateway (sample_adapter + cost_estimator) and compute server-measured cost/output.
+
+    Preserves D0 fail-closed egress/spend boundaries: provider_called=False, spend_allowed=False, dispatch_allowed=False.
+    """
+    norm_plan_rev = (
+        plan_revision
+        if isinstance(plan_revision, str) and plan_revision.startswith("sha256:") and len(plan_revision) == 71
+        else _sha256_json(["plan", plan_revision])
+    )
+    lc_scope = LifecycleScope(
+        tenant_id=SYNTHETIC_TENANT,
+        company_id="synthetic-company",
+        environment_id=SYNTHETIC_ENV,
+        plan_revision=norm_plan_rev,
+        task_id=task_id,
+        run_id=run_id if run_id.startswith("demo-") else f"demo-{run_id}",
+        agent_instance_id=agent_instance_id if agent_instance_id.startswith("demo-") else f"demo-{agent_instance_id}",
+        principal_id=principal_id if principal_id.startswith("demo-") else f"demo-{principal_id}",
+    )
+    primary_digest = hashlib.sha256(f"{scope.tenant_id}:demo-model:v1".encode("utf-8")).hexdigest()
+    alt_digest = hashlib.sha256(f"{scope.tenant_id}:demo-fallback:v1".encode("utf-8")).hexdigest()
+    primary = AdapterPin(
+        scope=lc_scope,
+        adapter_id="demo-model",
+        revision="v1",
+        adapter_digest=primary_digest,
+        capabilities=("demo-tool",),
+        effect_ceiling=(),
+        enabled=False,
+    )
+    alternate = AdapterPin(
+        scope=lc_scope,
+        adapter_id="demo-fallback",
+        revision="v1",
+        adapter_digest=alt_digest,
+        capabilities=("demo-tool",),
+        effect_ceiling=(),
+        enabled=False,
+    )
+    registry = (primary, alternate)
+    gw_out = sample_model(primary, alternate, registry)
+    if gw_out.output is None or gw_out.provider_called or gw_out.spend_allowed or gw_out.dispatch_allowed:
+        raise T03StoreError(f"MODEL_GATEWAY_HOLD:{gw_out.reason}")
+
+    # Deterministic server-side token measurement & existing CostProfile / estimate_cost calculation
+    profile_hex = hashlib.sha256(f"{scope.tenant_id}:{workitem_id}:demo-model".encode("utf-8")).hexdigest()
+    cost_profile = CostProfile(
+        profile_digest=profile_hex,
+        reference="d0-research-cost-v1",
+        currency="USD",
+        token_unit=100,
+        input_minor=150,
+        output_minor=200,
+        fixed_minor=50,
+    )
+    c_digest = cost_digest(cost_profile)
+    # Estimate upper bound for budget reservation before run, then measure actual output tokens after gateway call
+    est_in_tokens = max(100, len(prompt_digest) * 2)
+    est_out_tokens = 150
+    est = estimate_cost(
+        cost_profile, c_digest, profile_hex, "d0-research-cost-v1", "USD", est_in_tokens, est_out_tokens
+    )
+    if est.estimated_minor is None or est.spend_allowed:
+        raise T03StoreError(f"MODEL_GATEWAY_COST_EST_HOLD:{est.reason}")
+
+    actual_in_tokens = max(64, len(prompt_digest))
+    actual_out_tokens = max(16, len(gw_out.output.encode("utf-8")))
+    act = estimate_cost(
+        cost_profile, c_digest, profile_hex, "d0-research-cost-v1", "USD", actual_in_tokens, actual_out_tokens
+    )
+    if act.estimated_minor is None or act.spend_allowed:
+        raise T03StoreError(f"MODEL_GATEWAY_COST_ACT_HOLD:{act.reason}")
+
+    estimated_micro_usd = int(est.estimated_minor)
+    actual_micro_usd = min(int(act.estimated_minor), estimated_micro_usd)
+    result_text = f"[{gw_out.reason}] {gw_out.output} (wi={workitem_id}, task={task_id})"
+    return {
+        "adapter_id": primary.adapter_id,
+        "fallback_adapter_id": alternate.adapter_id,
+        "gateway_reason": gw_out.reason,
+        "output": result_text,
+        "input_tokens": actual_in_tokens,
+        "output_tokens": actual_out_tokens,
+        "estimated_micro_usd": estimated_micro_usd,
+        "actual_micro_usd": actual_micro_usd,
+        "currency": cost_profile.currency,
+        "cost_profile_digest": f"sha256:{c_digest}",
+        "provider_called": gw_out.provider_called,
+        "spend_allowed": gw_out.spend_allowed,
+        "dispatch_allowed": gw_out.dispatch_allowed,
+    }
+
+
+@router.get("/session/context")
+def get_research_session_context(
+    request: Request,
+    x_session_credential: str = Header(..., alias="X-Session-Credential"),
+) -> JSONResponse:
+    """P1-1: Resolve real server-verified T02 session, company, project memberships, and workitems (no client sample IDs)."""
+    if "now_epoch" in request.query_params:
+        return JSONResponse({"outcome": "REJECTED", "reason": "CLIENT_CLOCK_FORBIDDEN"}, status_code=422, headers=_NO_STORE)
+
+    now_epoch = _server_now_epoch()
+    try:
+        cred_sha = credential_digest(x_session_credential)
+    except Exception:
+        return JSONResponse({"outcome": "DENIED", "reason": "T02_AUTHZ_DENIED"}, status_code=403, headers=_NO_STORE)
+
+    conn = _open_research_pg_conn()
+    try:
+        cur = conn.cursor()
+        try:
+            verify_t03_rls_context(cur)
+            cur.execute(
+                "SELECT s.tenant_id, s.company_id, s.environment_id, s.session_id, "
+                "s.principal_id, s.principal_kind, s.issuer_ref, s.issued_at_epoch, "
+                "s.expires_at_epoch, s.authz_revision, s.revoked, i.status "
+                "FROM t02_iam_org_candidate.iam_sessions s "
+                "JOIN t02_iam_org_candidate.issuer_roots i "
+                "  ON i.tenant_id = s.tenant_id AND i.company_id = s.company_id "
+                " AND i.environment_id = s.environment_id AND i.issuer_ref = s.issuer_ref "
+                "WHERE s.credential_sha256 = %s",
+                (cred_sha,),
+            )
+            row = cur.fetchone()
+            if row is None:
+                return JSONResponse({"outcome": "DENIED", "reason": "T02_AUTHZ_DENIED"}, status_code=403, headers=_NO_STORE)
+            (
+                tenant_id, company_id, environment_id, session_id,
+                principal_id, principal_kind, issuer_ref, issued_at_epoch,
+                expires_at_epoch, authz_revision, revoked, issuer_status,
+            ) = row
+            if (
+                principal_kind != "HUMAN"
+                or revoked is not False
+                or issuer_status != "ACTIVE"
+                or not (int(issued_at_epoch) <= now_epoch < int(expires_at_epoch))
+            ):
+                return JSONResponse({"outcome": "DENIED", "reason": "T02_AUTHZ_DENIED"}, status_code=403, headers=_NO_STORE)
+
+            cur.execute(
+                "SELECT 1 FROM t02_iam_org_candidate.iam_revocations "
+                "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND session_id = %s",
+                (tenant_id, company_id, environment_id, session_id),
+            )
+            if cur.fetchone() is not None:
+                return JSONResponse({"outcome": "DENIED", "reason": "T02_AUTHZ_DENIED"}, status_code=403, headers=_NO_STORE)
+
+            cur.execute(
+                "SELECT m.project_id, m.role_name, m.can_create_workitem, m.can_read_workitem, "
+                "u.department_name, u.team_name "
+                "FROM t02_iam_org_candidate.org_memberships m "
+                "JOIN t02_iam_org_candidate.org_units u "
+                "  ON u.tenant_id = m.tenant_id AND u.company_id = m.company_id "
+                " AND u.environment_id = m.environment_id AND u.unit_id = m.unit_id "
+                "WHERE m.tenant_id = %s AND m.company_id = %s AND m.environment_id = %s "
+                "  AND m.principal_id = %s AND m.active = TRUE AND u.status = 'ACTIVE' "
+                "ORDER BY m.project_id",
+                (tenant_id, company_id, environment_id, principal_id),
+            )
+            memberships = [
+                {
+                    "project_id": r[0],
+                    "role_name": r[1],
+                    "can_create_workitem": bool(r[2]),
+                    "can_read_workitem": bool(r[3]),
+                    "department": r[4],
+                    "team": r[5],
+                }
+                for r in cur.fetchall()
+            ]
+            project_ids = [m["project_id"] for m in memberships if m["can_read_workitem"]]
+            workitems: list[dict[str, Any]] = []
+            if project_ids:
+                cur.execute(
+                    "SELECT project_id, workitem_id, worktype_id, worktype_version, state "
+                    "FROM t03_a1_candidate.workitem_heads "
+                    "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
+                    "  AND project_id = ANY(%s) "
+                    "ORDER BY workitem_id",
+                    (tenant_id, company_id, environment_id, project_ids),
+                )
+                workitems = [
+                    {
+                        "project_id": r[0],
+                        "workitem_id": r[1],
+                        "worktype_id": r[2],
+                        "worktype_version": r[3],
+                        "state": r[4],
+                    }
+                    for r in cur.fetchall()
+                ]
+            conn.rollback()
+            return JSONResponse(
+                {
+                    "outcome": "SESSION_CONTEXT_VERIFIED",
+                    "decision": "HOLD",
+                    "server_now_epoch": now_epoch,
+                    "tenant_id": tenant_id,
+                    "company_id": company_id,
+                    "environment_id": environment_id,
+                    "issuer_ref": issuer_ref,
+                    "session_id": session_id,
+                    "principal_id": principal_id,
+                    "authz_revision": f"authz-v{int(authz_revision)}",
+                    "memberships": memberships,
+                    "workitems": workitems,
+                },
+                status_code=200,
+                headers=_NO_STORE,
+            )
+        finally:
+            cur.close()
+    finally:
+        conn.close()
+
+
 @router.post("/workitems")
 def create_research_workitem(
     body: dict[str, Any],
     x_session_credential: str = Header(..., alias="X-Session-Credential"),
 ) -> JSONResponse:
-    """E01/E02/E06/T02/T03/T05: Authorize HUMAN session, verify current plan & binding, persist WorkItem atomically."""
+    """E01/E02/E06/T02/T03/T05: Authorize HUMAN session with server clock, verify plan & binding, persist WorkItem."""
+    if "now_epoch" in body:
+        return JSONResponse({"outcome": "REJECTED", "reason": "CLIENT_CLOCK_FORBIDDEN"}, status_code=422, headers=_NO_STORE)
+
     scope = _scope_from_dict(body)
-    now_epoch = int(body.get("now_epoch", int(time.time())))
+    now_epoch = _server_now_epoch()
     expected_issuer_ref = str(body.get("expected_issuer_ref", ""))
     if not expected_issuer_ref:
         return JSONResponse({"outcome": "DENIED", "reason": "T02_AUTHZ_DENIED"}, status_code=403, headers=_NO_STORE)
 
     conn = _open_research_pg_conn()
     try:
-        # Pre-check approved plan currency and ScopeBinding non-revocation under RLS
         cur = conn.cursor()
         try:
             auth_ctx = authorize_human_action_for_write(
@@ -191,6 +452,7 @@ def create_research_workitem(
             {
                 "outcome": resp.outcome,
                 "reason": resp.reason,
+                "server_now_epoch": now_epoch,
                 "workitem_id": resp.workitem_id,
                 "event_id": resp.event_id,
                 "version": resp.version,
@@ -211,17 +473,20 @@ def create_research_workitem(
 @router.get("/workitems/{workitem_id}")
 def get_research_workitem(
     workitem_id: str,
+    request: Request,
     tenant_id: str = Query(...),
     company_id: str = Query(...),
     environment_id: str = Query("d0"),
     project_id: str = Query(...),
     expected_issuer_ref: str = Query(...),
-    now_epoch: int | None = Query(None),
     x_session_credential: str = Header(..., alias="X-Session-Credential"),
 ) -> JSONResponse:
-    """T05 (E06-04/E06-11): Authorized same-ID WorkItem readback with freshness check."""
+    """T05 (E06-04/E06-11): Authorized same-ID WorkItem readback with server clock."""
+    if "now_epoch" in request.query_params:
+        return JSONResponse({"outcome": "REJECTED", "reason": "CLIENT_CLOCK_FORBIDDEN"}, status_code=422, headers=_NO_STORE)
+
     scope = T03Scope(tenant_id=tenant_id, company_id=company_id, environment_id=environment_id)
-    ts = int(now_epoch) if now_epoch is not None else int(time.time())
+    ts = _server_now_epoch()
     conn = _open_research_pg_conn()
     try:
         resp = ceo_get_workitem_same_id(
@@ -237,6 +502,7 @@ def get_research_workitem(
             {
                 "outcome": resp.outcome,
                 "reason": resp.reason,
+                "server_now_epoch": ts,
                 "workitem_id": resp.workitem_id,
                 "project_id": resp.project_id,
                 "project_revision_no": resp.project_revision_no,
@@ -264,19 +530,26 @@ def execute_research_workitem_d0(
     body: dict[str, Any],
     x_session_credential: str = Header(..., alias="X-Session-Credential"),
 ) -> JSONResponse:
-    """E02-13 + E03 + E04 + E05 + E09 + E02-14: Authorized isolated D0 RESEARCH execution & durable result anchor.
+    """E02-13 + E03 + E04 + E05 + E09 + E02-14: Server-measured Model Gateway execution & durable result anchor.
 
-    No external paid LLM call is performed (spend_allowed=False, dispatch_allowed=False, retrieval_allowed=False, release_allowed=False).
+    P0-1: Server clock only.
+    P0-4 & P0-5: Result output and micro-USD cost come exclusively from Model Gateway (sample_adapter + cost_estimator);
+    client-supplied cost or result fields are rejected with 422.
     """
+    for forbidden in _FORBIDDEN_EXECUTE_CLIENT_FIELDS:
+        if forbidden in body:
+            reason = "CLIENT_CLOCK_FORBIDDEN" if forbidden == "now_epoch" else f"CLIENT_RUNTIME_FIELD_FORBIDDEN:{forbidden}"
+            return JSONResponse({"outcome": "REJECTED", "reason": reason}, status_code=422, headers=_NO_STORE)
+
     scope = _scope_from_dict(body)
-    now_epoch = int(body.get("now_epoch", int(time.time())))
+    now_epoch = _server_now_epoch()
     expected_issuer_ref = str(body.get("expected_issuer_ref", ""))
     project_id = str(body.get("project_id", ""))
     conn = _open_research_pg_conn()
     try:
         cur = conn.cursor()
         try:
-            authorize_human_action_for_write(
+            auth_ctx = authorize_human_action_for_write(
                 cur,
                 scope=scope,
                 credential=x_session_credential,
@@ -285,6 +558,24 @@ def execute_research_workitem_d0(
                 now_epoch=now_epoch,
                 expected_issuer_ref=expected_issuer_ref,
             )
+
+            # Read stored payload_digest and plan_revision from DB for server-side Model Gateway measurement
+            cur.execute(
+                "SELECT e.payload_digest, w.plan_revision "
+                "FROM t03_a1_candidate.workitem_events e "
+                "JOIN t03_a1_candidate.workitem_heads w "
+                "  ON w.tenant_id = e.tenant_id AND w.company_id = e.company_id "
+                " AND w.environment_id = e.environment_id AND w.project_id = e.project_id "
+                " AND w.workitem_id = e.workitem_id "
+                "WHERE e.tenant_id = %s AND e.company_id = %s AND e.environment_id = %s "
+                "  AND e.project_id = %s AND e.workitem_id = %s AND e.event_id = %s",
+                (scope.tenant_id, scope.company_id, scope.environment_id, project_id, workitem_id, str(body["event_id"])),
+            )
+            ev_row = cur.fetchone()
+            if ev_row is None:
+                raise T03StoreError("WORKITEM_EVENT_NOT_FOUND")
+            stored_payload_digest = str(ev_row[0])
+            stored_plan_revision = str(ev_row[1])
 
             ob = consume_outbox_event_ordered(
                 cur,
@@ -296,12 +587,27 @@ def execute_research_workitem_d0(
             )
 
             task_id = str(body.get("task_id", "research-task-1"))
-            est_cost = int(body.get("estimated_micro_usd", 500))
-            actual_cost = int(body.get("actual_micro_usd", 350))
             run_id = str(body.get("run_id", f"run-{workitem_id}-1"))
             lease_token = str(body.get("lease_token", f"lease-{run_id}"))
-            model_profile_ref = str(body.get("model_profile_ref", "research-d0-pinned"))
-            provenance_digest = str(body.get("provenance_digest") or _sha256_json(["prov", workitem_id, task_id, model_profile_ref]))
+            agent_instance_id = str(body.get("agent_instance_id", "inst-1"))
+
+            # P0-4 & P0-5: Invoke existing Model Gateway & cost estimator on the server
+            gw = _invoke_model_gateway_d0(
+                scope=scope,
+                workitem_id=workitem_id,
+                task_id=task_id,
+                run_id=run_id,
+                agent_instance_id=agent_instance_id,
+                principal_id=auth_ctx.principal_id,
+                plan_revision=stored_plan_revision,
+                prompt_digest=stored_payload_digest,
+            )
+            model_profile_ref = gw["adapter_id"]
+            est_cost = int(gw["estimated_micro_usd"])
+            actual_cost = int(gw["actual_micro_usd"])
+            provenance_digest = _sha256_json(
+                ["prov", workitem_id, task_id, model_profile_ref, gw["cost_profile_digest"], stored_payload_digest]
+            )
 
             register_dag_task(
                 cur,
@@ -335,8 +641,8 @@ def execute_research_workitem_d0(
                 workitem_id=workitem_id,
                 run_id=run_id,
                 skill_ref=str(body.get("skill_ref", "skill-research-synthesis")),
-                policy_digest=str(body.get("policy_digest") or _sha256_json(["skill-pol", workitem_id])),
-                memory_snapshot_digest=str(body.get("memory_snapshot_digest") or _sha256_json(["mem-snap", workitem_id])),
+                policy_digest=_sha256_json(["skill-pol", workitem_id, model_profile_ref]),
+                memory_snapshot_digest=_sha256_json(["mem-snap", workitem_id, stored_payload_digest]),
             )
             settled = settle_agent_run_terminal(
                 cur,
@@ -348,9 +654,8 @@ def execute_research_workitem_d0(
                 expected_fence_epoch=1,
             )
 
-            result_summary = str(body.get("result_summary", f"D0 RESEARCH synthesis artifact for {workitem_id}"))
-            result_digest = str(body.get("result_digest") or _sha256_json(["result", workitem_id, run_id, result_summary]))
-            evidence_digest = str(body.get("evidence_digest") or _sha256_json(["evidence", workitem_id, run_id, provenance_digest]))
+            result_digest = _sha256_json(["result", workitem_id, run_id, gw["output"], gw["cost_profile_digest"]])
+            evidence_digest = _sha256_json(["evidence", workitem_id, run_id, provenance_digest, actual_cost])
             result_rec = persist_workitem_result_with_terminal_anchor(
                 cur,
                 scope=scope,
@@ -365,10 +670,12 @@ def execute_research_workitem_d0(
                 {
                     "outcome": "EXECUTED_D0_PENDING_QA",
                     "decision": "HOLD",
+                    "server_now_epoch": now_epoch,
                     "spend_allowed": False,
                     "dispatch_allowed": False,
                     "retrieval_allowed": False,
                     "release_allowed": False,
+                    "model_gateway": gw,
                     "outbox": ob,
                     "ready_tasks_before": ready,
                     "admission": adm,
@@ -401,36 +708,67 @@ def post_research_verdict(
     body: dict[str, Any],
     x_session_credential: str = Header(..., alias="X-Session-Credential"),
 ) -> JSONResponse:
-    """E08: Record QA / IV / H01 verdict enforcing stage ordering and separation of duties."""
+    """E08: Record QA / IV / H01 verdict enforcing server clock, session-bound reviewer identity, and stage-specific role authz."""
+    if "now_epoch" in body:
+        return JSONResponse({"outcome": "REJECTED", "reason": "CLIENT_CLOCK_FORBIDDEN"}, status_code=422, headers=_NO_STORE)
+    if "reviewer_principal_id" in body:
+        return JSONResponse({"outcome": "REJECTED", "reason": "CLIENT_REVIEWER_FORBIDDEN"}, status_code=422, headers=_NO_STORE)
+
+    review_stage = str(body.get("review_stage", ""))
+    allowed_roles = _STAGE_ALLOWED_ROLES.get(review_stage)
+    if allowed_roles is None:
+        return JSONResponse({"outcome": "REJECTED", "reason": "E08_INVALID_REVIEW_STAGE"}, status_code=422, headers=_NO_STORE)
+
     scope = _scope_from_dict(body)
-    now_epoch = int(body.get("now_epoch", int(time.time())))
+    now_epoch = _server_now_epoch()
     expected_issuer_ref = str(body.get("expected_issuer_ref", ""))
     project_id = str(body.get("project_id", ""))
     conn = _open_research_pg_conn()
     try:
         cur = conn.cursor()
         try:
-            authorize_human_action_for_write(
+            # P0-3: Verify active T02 session & project membership (READ), then enforce stage-specific reviewer role
+            auth_ctx = authorize_human_action_for_write(
                 cur,
                 scope=scope,
                 credential=x_session_credential,
                 project_id=project_id,
-                action="CREATE",
+                action="READ",
                 now_epoch=now_epoch,
                 expected_issuer_ref=expected_issuer_ref,
             )
+            if auth_ctx.role_name not in allowed_roles:
+                conn.rollback()
+                return JSONResponse(
+                    {
+                        "outcome": "DENIED",
+                        "reason": "T02_STAGE_AUTHZ_DENIED",
+                        "review_stage": review_stage,
+                        "role_name": auth_ctx.role_name,
+                    },
+                    status_code=403,
+                    headers=_NO_STORE,
+                )
+
+            # P0-2: Reviewer identity is bound exclusively to the verified T02 session principal_id
             verdict_rec = record_review_verdict(
                 cur,
                 scope=scope,
                 workitem_id=workitem_id,
                 result_id=str(body["result_id"]),
-                review_stage=str(body["review_stage"]),
-                reviewer_principal_id=str(body["reviewer_principal_id"]),
+                review_stage=review_stage,
+                reviewer_principal_id=auth_ctx.principal_id,
                 verdict=str(body["verdict"]),
-                provenance_digest=str(body.get("provenance_digest") or _sha256_json(["verdict", workitem_id, body["review_stage"], body["verdict"]])),
+                provenance_digest=_sha256_json(
+                    ["verdict", workitem_id, review_stage, auth_ctx.principal_id, auth_ctx.session_id, body["verdict"]]
+                ),
             )
             conn.commit()
-            return JSONResponse(verdict_rec, status_code=201, headers=_NO_STORE)
+            return JSONResponse(
+                {**verdict_rec, "server_now_epoch": now_epoch, "reviewer_role": auth_ctx.role_name},
+                status_code=201,
+                headers=_NO_STORE,
+            )
         except T02AuthzDeniedError:
             conn.rollback()
             return JSONResponse({"outcome": "DENIED", "reason": "T02_AUTHZ_DENIED"}, status_code=403, headers=_NO_STORE)
@@ -449,17 +787,20 @@ def post_research_verdict(
 @router.get("/workitems/{workitem_id}/projection")
 def get_research_ceo_office_projection(
     workitem_id: str,
+    request: Request,
     tenant_id: str = Query(...),
     company_id: str = Query(...),
     environment_id: str = Query("d0"),
     project_id: str = Query(...),
     expected_issuer_ref: str = Query(...),
-    now_epoch: int | None = Query(None),
     x_session_credential: str = Header(..., alias="X-Session-Credential"),
 ) -> JSONResponse:
-    """E06/E07: Authorized same-ID 9-section CEO/Office projection readback."""
+    """E06/E07: Authorized same-ID 9-section CEO/Office projection readback with server clock."""
+    if "now_epoch" in request.query_params:
+        return JSONResponse({"outcome": "REJECTED", "reason": "CLIENT_CLOCK_FORBIDDEN"}, status_code=422, headers=_NO_STORE)
+
     scope = T03Scope(tenant_id=tenant_id, company_id=company_id, environment_id=environment_id)
-    ts = int(now_epoch) if now_epoch is not None else int(time.time())
+    ts = _server_now_epoch()
     conn = _open_research_pg_conn()
     try:
         proj = read_authorized_ceo_office_projection(

@@ -19,8 +19,11 @@ export async function GET(
       return Response.json({outcome: 'DENIED', reason: 'T02_AUTHZ_DENIED'}, {status: 403, headers: NO_STORE});
     }
     const url = new URL(request.url);
+    if (url.searchParams.has('now_epoch')) {
+      return Response.json({outcome: 'REJECTED', reason: 'CLIENT_CLOCK_FORBIDDEN'}, {status: 422, headers: NO_STORE});
+    }
     const qs = new URLSearchParams();
-    for (const key of ['tenant_id', 'company_id', 'environment_id', 'project_id', 'expected_issuer_ref', 'now_epoch']) {
+    for (const key of ['tenant_id', 'company_id', 'environment_id', 'project_id', 'expected_issuer_ref']) {
       const val = url.searchParams.get(key);
       if (val !== null && val !== '') qs.set(key, val);
     }

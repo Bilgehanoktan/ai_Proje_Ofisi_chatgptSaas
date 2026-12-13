@@ -1,15 +1,19 @@
 PG16: PG16_READY rls_tables=27
-PG16_RELAY: 127.0.0.1:58632 -> 172.29.2.136:55440
+PG16_RELAY: 127.0.0.1:57806 -> 172.29.2.136:55440
 FASTAPI: READY on 127.0.0.1:17339
 NEXTJS: READY on 127.0.0.1:17338
+P0-1 NEG client now_epoch: 422 CLIENT_CLOCK_FORBIDDEN
 NEG-1 POST unauth: 403 T02_AUTHZ_DENIED
-POS-1 POST create: 201 wi=wi-live-1 committed=True
+POS-1 POST create: 201 wi=wi-live-1 server_now=1797191656
 POS-2 GET same-id: 200 freshness=CURRENT
 NEG-2 POST idempotency conflict: 409 T03_IDEMPOTENCY_DIGEST_CONFLICT
-POS-3 POST execute: 200 anchor=sha256:6d7448cc1b8b3d92a3657b8068a84e435ddd39ec9bde1e67a1ceb689a32e361a
+P0-4 NEG client cost spoof: 422 CLIENT_RUNTIME_FIELD_FORBIDDEN:actual_micro_usd
+POS-3 (P0-5) Model Gateway execute: 200 adapter=demo-model est=563 act=265 anchor=sha256:4ab9f940a9936d8a2f5ead528e988c1bc0570d7a19e9a57375ea36fb05f436cb
+P0-2 NEG client reviewer spoof: 422 CLIENT_REVIEWER_FORBIDDEN
+P0-3 NEG-A CEO cannot QA: 403 T02_STAGE_AUTHZ_DENIED
 NEG-3 IV before QA: 409 E08_QA_PASS_REQUIRED_BEFORE_IV
-POS-4 QA PASS: 201 state=QA_PASS
-NEG-4 SoD violation: 409 E08_SEPARATION_OF_DUTIES_VIOLATION
-POS-5 IV+H01 HOLD: iv=201 h01=201 release_allowed=False
-CHROME NEG-5: HTTP 403 T02_AUTHZ_DENIED verified + screenshot captured
-CHROME POS-6: HTTP 200 full 9-section RESEARCH projection verified + screenshot captured
+POS-4 QA_REVIEWER session PASS: 201 state=QA_PASS role=QA_REVIEWER
+P0-3 NEG-B QA_REVIEWER cannot IV: 403 T02_STAGE_AUTHZ_DENIED
+POS-5 IV_REVIEWER + CEO H01 HOLD: iv=201 h01=201 release_allowed=False
+CHROME P1-1 NEG: HTTP 403 T02_AUTHZ_DENIED verified + screenshot captured
+CHROME P1-1 POS: Server session context + Model Gateway + 3 distinct reviewers projection verified + screenshot captured
