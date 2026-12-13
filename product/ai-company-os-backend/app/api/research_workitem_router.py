@@ -222,6 +222,9 @@ def _invoke_model_gateway_d0(
         "provider_called": gw_out.provider_called,
         "spend_allowed": gw_out.spend_allowed,
         "dispatch_allowed": gw_out.dispatch_allowed,
+        "is_real_model_call": False,
+        "is_synthetic_output": True,
+        "real_provider_gate": "HOLD_NO_SPEND_AUTHORITY",
     }
 
 

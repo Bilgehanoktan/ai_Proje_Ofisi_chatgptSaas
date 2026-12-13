@@ -132,3 +132,7 @@ app.include_router(research_workitem_router)
 
 from app.api.planned_26_router import router as planned_26_router
 app.include_router(planned_26_router)
+
+
+from app.api.live_studios_router import router as live_studios_router
+app.include_router(live_studios_router)

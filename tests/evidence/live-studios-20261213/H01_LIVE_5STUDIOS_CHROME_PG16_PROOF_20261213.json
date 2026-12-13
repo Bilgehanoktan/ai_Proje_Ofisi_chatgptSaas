@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-13",
+  "status": "PASS",
+  "classification": "LIVE_5_BLOCKED_STUDIOS_PG16_FASTAPI_NEXTJS_CHROME_PROOF",
+  "scenarios": {
+    "e05_10_memory_positive": {
+      "status": 200,
+      "freshness": "CURRENT",
+      "retrieval_allowed": false,
+      "bindings": 1
+    },
+    "e07_10_project_positive": {
+      "status": 200,
+      "freshness": "CURRENT",
+      "historical_fixture_mixed": false
+    },
+    "e07_10_project_stale_revision_chrome": "PASS (HTTP 409 PLAN_REVISION_MISMATCH)",
+    "e07_12_organization_positive": {
+      "status": 200,
+      "units": 1,
+      "memberships": 3
+    },
+    "e07_13_agent_positive": {
+      "status": 200,
+      "static_template": false,
+      "instances": 1,
+      "runs": 1
+    },
+    "e07_16_finance_positive": {
+      "status": 200,
+      "ledger": {
+        "limit_micro_usd": 2000,
+        "reserved_micro_usd": 0,
+        "settled_micro_usd": 265,
+        "released_micro_usd": 298,
+        "available_micro_usd": 1735,
+        "active_runs": 0,
+        "max_concurrent_runs": 1,
+        "currency": "USD"
+      },
+      "spend_allowed": false
+    },
+    "e07_16_finance_unknown_chrome": "PASS (HTTP 200 LIVE_FINANCE_UNKNOWN_HOLD freshness=UNKNOWN)",
+    "cross_tenant_denied": {
+      "status": 403,
+      "reason": "T02_AUTHZ_DENIED"
+    },
+    "revoked_session_denied_chrome": "PASS (HTTP 403 T02_AUTHZ_DENIED)"
+  },
+  "screenshots": {
+    "01-live-studios-revoked-403.png": {
+      "bytes": 343532,
+      "sha256": "175a7ccb362c602eef130cfe7b947d1df380120858d52cd1f2857ae30c9c36c3"
+    },
+    "02-live-studios-stale-409.png": {
+      "bytes": 355397,
+      "sha256": "56d7869266967df5a7737c6e17027a7de90895bfe0ce00f88ca2506e28d3ac7d"
+    },
+    "03-live-studios-finance-200.png": {
+      "bytes": 358376,
+      "sha256": "5fdace005b5fb5fbacd88d683a959711f40b02a1005b9e441c3b19d50d75f0a8"
+    }
+  }
+}

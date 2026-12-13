@@ -5,6 +5,7 @@ Fail-closed boundaries preserved: prod_commit_ratified=False, release_allowed=Fa
 """
 from __future__ import annotations
 
+from datetime import datetime
 from decimal import Decimal, InvalidOperation
 import hashlib
 import io
@@ -155,6 +156,71 @@ def parse_locale_decimal(raw: str, *, locale: str = "tr-TR") -> Decimal:
         return Decimal(normalized)
     except InvalidOperation as exc:
         raise T03StoreError(f"XW1_04_INVALID_NUMBER:{raw}") from exc
+
+
+def parse_locale_date(raw: str, *, locale: str = "tr-TR") -> str:
+    """WT-XW1-04: Explicit locale date parsing returning canonical ISO YYYY-MM-DD."""
+    s = raw.strip()
+    fmt = "%d.%m.%Y" if locale in ("tr-TR", "de-DE") else "%m/%d/%Y" if locale == "en-US" else "%Y-%m-%d"
+    try:
+        return datetime.strptime(s, fmt).date().isoformat()
+    except ValueError as exc:
+        raise T03StoreError(f"XW1_04_INVALID_DATE:{raw}") from exc
+
+
+def detect_mapping_drift(
+    cur: Any,
+    *,
+    scope: T03Scope,
+    workbook_id: str,
+    observed_column_mapping: dict[str, str],
+    observed_formulas: dict[str, str],
+) -> dict[str, Any]:
+    """WT-XW1-02: Detect mapping/formula drift against approved mapping_digest."""
+    verify_t03_rls_context(cur)
+    cur.execute(
+        "SELECT mapping_digest FROM worktype_xw1_candidate.workbooks "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND workbook_id = %s",
+        (scope.tenant_id, scope.company_id, scope.environment_id, workbook_id),
+    )
+    row = cur.fetchone()
+    if row is None or not row[0]:
+        raise T03StoreError("XW1_02_MAPPING_NOT_FOUND")
+    graph = parse_formula_ast_and_check_cycles(observed_formulas)
+    obs_digest = _sha256_obj({"mapping": observed_column_mapping, "formulas": graph})
+    if obs_digest != row[0]:
+        raise T03StoreConflictError("XW1_02_MAPPING_DRIFT_DETECTED")
+    return {"workbook_id": workbook_id, "drift_detected": False, "mapping_digest": obs_digest}
+
+
+def restore_xw1_from_quarantine(
+    cur: Any,
+    *,
+    scope: T03Scope,
+    workbook_id: str,
+    iv_reviewer_id: str,
+) -> dict[str, Any]:
+    """WT-XW1-09: Restore a quarantined workbook to DELIVERY_HOLD under distinct IV reviewer (release_allowed=False)."""
+    verify_t03_rls_context(cur)
+    cur.execute(
+        "SELECT mapping_approved_by, state FROM worktype_xw1_candidate.workbooks "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND workbook_id = %s FOR UPDATE",
+        (scope.tenant_id, scope.company_id, scope.environment_id, workbook_id),
+    )
+    row = cur.fetchone()
+    if row is None or row[1] != "QUARANTINE_HOLD":
+        raise T03StoreConflictError("XW1_09_QUARANTINE_STATE_REQUIRED")
+    if row[0] == iv_reviewer_id:
+        raise T03StoreConflictError("XW1_09_SEPARATION_OF_DUTIES_VIOLATION")
+    cur.execute(
+        "UPDATE worktype_xw1_candidate.workbooks "
+        "SET state = 'DELIVERY_HOLD', iv_reviewer_id = %s, version = version + 1 "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND workbook_id = %s "
+        "RETURNING version",
+        (iv_reviewer_id, scope.tenant_id, scope.company_id, scope.environment_id, workbook_id),
+    )
+    new_ver = int(cur.fetchone()[0])
+    return {"workbook_id": workbook_id, "state": "DELIVERY_HOLD", "version": new_ver, "restored_from": "QUARANTINE_HOLD", "release_allowed": False}
 
 
 def ingest_ooxml_workbook(

@@ -10,9 +10,10 @@ import zipfile
 from fastapi.testclient import TestClient
 
 from app.core.transaction.postgres_t03_workitem_store import T03StoreConflictError, T03StoreError
-from app.engines.worktypes.postgres_obl_obligation_engine import compute_tzdb_deadline
+from app.engines.worktypes.postgres_obl_obligation_engine import compute_dst_aware_recurrence, compute_tzdb_deadline
 from app.engines.worktypes.postgres_xw1_excel_engine import (
     parse_formula_ast_and_check_cycles,
+    parse_locale_date,
     parse_locale_decimal,
     validate_ooxml_package_safe,
 )
@@ -73,6 +74,34 @@ class Planned26ModuleTests(unittest.TestCase):
 
         with self.assertRaises(T03StoreError):
             compute_tzdb_deadline("2026-12-13T18:00:00", "LOCAL")
+
+        # WT-OBL-03 mandatory negative tests: spring-forward gap & fall-back fold
+        with self.assertRaises(T03StoreError) as cm_gap:
+            compute_tzdb_deadline("2026-03-29T02:30:00", "Europe/Berlin")
+        self.assertEqual(str(cm_gap.exception), "ERR_TIMEZONE_GAP")
+
+        with self.assertRaises(T03StoreError) as cm_fold:
+            compute_tzdb_deadline("2026-10-25T02:30:00", "Europe/Berlin")
+        self.assertEqual(str(cm_fold.exception), "ERR_TIMEZONE_FOLD_AMBIGUOUS")
+
+        rec = compute_dst_aware_recurrence("2026-03-20T10:00:00", "Europe/Berlin", 15)
+        self.assertTrue(rec["dst_changed"])
+        self.assertEqual(rec["base"]["dst_offset_seconds"], 0)
+        self.assertEqual(rec["next"]["dst_offset_seconds"], 3600)
+
+    def test_xw1_locale_date_parsing_and_studios_clock_guard(self) -> None:
+        self.assertEqual(parse_locale_date("13.12.2026", locale="tr-TR"), "2026-12-13")
+        self.assertEqual(parse_locale_date("12/13/2026", locale="en-US"), "2026-12-13")
+        with self.assertRaises(T03StoreError):
+            parse_locale_date("31.02.2026", locale="tr-TR")
+
+        for dom in ("memory", "projects", "organization", "agents", "finance"):
+            r = self.client.get(
+                f"/api/v1/studios/{dom}?tenant_id=t&company_id=c&project_id=p&expected_issuer_ref=i&now_epoch=500",
+                headers={"X-Session-Credential": "dGVuYW50LWEtaHVtYW4tY2VvLXNlY3JldC0zMmJ5dGU"},
+            )
+            self.assertEqual(r.status_code, 422, dom)
+            self.assertEqual(r.json()["reason"], "CLIENT_CLOCK_FORBIDDEN")
 
     def test_fastapi_routes_xw1_and_obligation_http(self) -> None:
         b64 = base64.b64encode(_make_ooxml()).decode("ascii")

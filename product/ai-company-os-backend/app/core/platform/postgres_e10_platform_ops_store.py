@@ -367,6 +367,59 @@ def record_governed_team_project_provision(
     return {"provision_id": provision_id, "project_id": project_id, "unit_id": unit_id, "approved_by": approved_by_principal_id}
 
 
+def consume_monthly_quota_atomic(
+    cur: Any,
+    *,
+    scope: T03Scope,
+    subscription_id: str,
+    delta_micro_usd: int,
+) -> dict[str, Any]:
+    """E10-09: Atomic FOR UPDATE monthly quota deduction enforcing subscription max_monthly_micro_usd."""
+    verify_t03_rls_context(cur)
+    if delta_micro_usd < 0:
+        raise T03StoreError("E10_09_QUOTA_DELTA_INVALID")
+    cur.execute(
+        "SELECT max_monthly_micro_usd, status FROM platform_ops_candidate.subscriptions "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND subscription_id = %s FOR UPDATE",
+        (scope.tenant_id, scope.company_id, scope.environment_id, subscription_id),
+    )
+    row = cur.fetchone()
+    if row is None or row[1] != "ACTIVE":
+        raise T03StoreConflictError("E10_09_ACTIVE_SUBSCRIPTION_REQUIRED")
+    remaining = int(row[0])
+    if delta_micro_usd > remaining:
+        raise T03StoreConflictError("E10_09_MONTHLY_QUOTA_EXCEEDED")
+    new_rem = remaining - delta_micro_usd
+    cur.execute(
+        "UPDATE platform_ops_candidate.subscriptions SET max_monthly_micro_usd = %s "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND subscription_id = %s",
+        (new_rem, scope.tenant_id, scope.company_id, scope.environment_id, subscription_id),
+    )
+    return {"subscription_id": subscription_id, "consumed_micro_usd": delta_micro_usd, "remaining_micro_usd": new_rem}
+
+
+def verify_backup_restore_precheck(
+    cur: Any,
+    *,
+    scope: T03Scope,
+    backup_id: str,
+    expected_snapshot_sha256: str,
+) -> dict[str, Any]:
+    """E10-14: Verify backup manifest SHA-256 precheck before any restore (prod_restore_allowed=False)."""
+    verify_t03_rls_context(cur)
+    cur.execute(
+        "SELECT snapshot_sha256, table_count, verified_at_epoch FROM platform_ops_candidate.backup_manifests "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND backup_id = %s",
+        (scope.tenant_id, scope.company_id, scope.environment_id, backup_id),
+    )
+    row = cur.fetchone()
+    if row is None:
+        raise T03StoreError("E10_14_BACKUP_NOT_FOUND")
+    if row[0] != expected_snapshot_sha256:
+        raise T03StoreConflictError("E10_14_BACKUP_SHA256_MISMATCH")
+    return {"backup_id": backup_id, "verified": True, "table_count": int(row[1]), "prod_restore_allowed": False}
+
+
 def record_learning_feedback(
     cur: Any,
     *,

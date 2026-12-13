@@ -53,7 +53,12 @@ def _sha256_obj(obj: Any) -> str:
 
 
 def compute_tzdb_deadline(due_local_iso: str, tz_name: str) -> dict[str, Any]:
-    """WT-OBL-03: Compute authoritative UTC epoch and DST offset using IANA TZDB (zoneinfo)."""
+    """WT-OBL-03: Compute authoritative UTC epoch and DST offset using IANA TZDB (zoneinfo).
+
+    Explicitly rejects:
+      - Spring-forward non-existent local times with ERR_TIMEZONE_GAP.
+      - Fall-back ambiguous local times with ERR_TIMEZONE_FOLD_AMBIGUOUS.
+    """
     if not tz_name or tz_name.upper() in ("LOCAL", "SYSTEM"):
         raise T03StoreError("OBL_03_EXPLICIT_IANA_TZ_REQUIRED")
     try:
@@ -67,9 +72,16 @@ def compute_tzdb_deadline(due_local_iso: str, tz_name: str) -> dict[str, Any]:
     if naive.tzinfo is not None:
         raise T03StoreError("OBL_03_NAIVE_LOCAL_ISO_REQUIRED")
 
-    aware = naive.replace(tzinfo=tz)
-    utc_dt = aware.astimezone(timezone.utc)
-    dst_td = aware.dst()
+    dt0 = naive.replace(tzinfo=tz, fold=0)
+    dt1 = naive.replace(tzinfo=tz, fold=1)
+    roundtrip = dt0.astimezone(timezone.utc).astimezone(tz).replace(tzinfo=None)
+    if roundtrip != naive:
+        raise T03StoreError("ERR_TIMEZONE_GAP")
+    if dt0.utcoffset() != dt1.utcoffset():
+        raise T03StoreError("ERR_TIMEZONE_FOLD_AMBIGUOUS")
+
+    utc_dt = dt0.astimezone(timezone.utc)
+    dst_td = dt0.dst()
     dst_seconds = int(dst_td.total_seconds()) if dst_td is not None else 0
     return {
         "tz_name": tz_name,
@@ -78,6 +90,16 @@ def compute_tzdb_deadline(due_local_iso: str, tz_name: str) -> dict[str, Any]:
         "due_utc_epoch": int(utc_dt.timestamp()),
         "dst_offset_seconds": dst_seconds,
     }
+
+
+def compute_dst_aware_recurrence(due_local_iso: str, tz_name: str, recurrence_days: int) -> dict[str, Any]:
+    """WT-OBL-03/06: Preserve wall-clock local time across DST boundaries and validate target against gap/fold."""
+    if recurrence_days < 1:
+        raise T03StoreError("OBL_06_RECURRENCE_DAYS_INVALID")
+    base = compute_tzdb_deadline(due_local_iso, tz_name)
+    next_naive = datetime.fromisoformat(due_local_iso) + timedelta(days=recurrence_days)
+    nxt = compute_tzdb_deadline(next_naive.isoformat(), tz_name)
+    return {"base": base, "next": nxt, "dst_changed": base["dst_offset_seconds"] != nxt["dst_offset_seconds"]}
 
 
 def register_obligation_record(
