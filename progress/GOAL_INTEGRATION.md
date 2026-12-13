@@ -1,3 +1,10 @@
+## 2026-12-13 — Tarihsel kaynak uzlaştırması R3
+
+- R2 ana JSON ve 4 CSV görünümü atomik eşitlendi (`8663760a`); 141 kimlik, 113 kaynak ilişkisi, 5 kabul/güvenlik kapısı, 23 kesin eşleme açık.
+- Paralel E07-07 aktarımı `05567c23` / aday `ed1046ab` / governance `9678c336` doğrulandı. 22/22 scoped D0 kanıtına ek 13/13 yerel writer/paired yöntem PASS; 17 örtüşen yöntem ve 7 backend guard senaryosu ek başarı olarak sayılmadı. Tam Next HTTP, C50/R9, gerçek geometry ve IV açık. Yeni ürün yazımı yapılmadı.
+- 27 benzersiz iç içe ZIP, 657 kod + 720 metadata blobu salt okunur anahtar kelime taraması; WorkType için açık uygulama eşleşmesi yok, tasarım/sözleşme referansı mevcut. 10 tarihsel aday dalda 269 benzersiz kanonik dışı source blob; hedef dosya adı yok; içerik semantik incelemesi açık. 23 ID kesin eksik sayılmadı.
+- [R3 kaynak ve test kanıtı](HISTORICAL_SOURCE_RECONCILIATION_20261213.json) `disposition_refinement_r3`. Sabit görevler ve metrikler değişmedi; rollback scoped revert.
+
 ## 2026-12-13 — E07-07 P08 exact kaynak geri kazanımı
 
 Kanonik `05567c237d86b05ca85b30f69907d3fc43f89c62`, birleşik aday `ed1046ab4831a17edbc113e2d4b27385b79bc62f`. 12/12 kaynak pini; 0/5→5/5 yeni hedefli, 22/22 seçili D0 DEV test PASS; 613/613 ve 614/614 manifest yol/boyut. E07-07 kaynak/DEV alt kapsamı kapandı; gerçek geometry/T07/E10/IV HOLD, görev ve kabul delta 0. [Katalog](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/05567c237d86b05ca85b30f69907d3fc43f89c62/catalog/revisions/H01_E07_07_P08_RESTORE_20261213.json) · [Ham log](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/05567c237d86b05ca85b30f69907d3fc43f89c62/tests/evidence/H01_E07_07_P08_RESTORE_20261213.log). Tam byte rehash ve güncel writer/Next HTTP NOT_RUN.

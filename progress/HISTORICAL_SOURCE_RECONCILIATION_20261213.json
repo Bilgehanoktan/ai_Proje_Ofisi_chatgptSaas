@@ -7182,5 +7182,168 @@
       "GOAL_INTEGRATION JSON and CSV R2 propagation attempted but transport failed; do not claim main view synchronized. Use this evidence until atomically reconciled."
     ],
     "rollback": "Normal scoped revert; prior record immutable in Git."
+  },
+  "disposition_refinement_r3": {
+    "date": "2026-12-13",
+    "classification": "R3_EVIDENCE_AND_HISTORICAL_SOURCE_RECOVERY_NOT_ACCEPTANCE",
+    "governance_parent": "9678c3360e58d6ddca4fd66dffbc008657ad3331",
+    "canonical": "05567c237d86b05ca85b30f69907d3fc43f89c62",
+    "candidate": "ed1046ab4831a17edbc113e2d4b27385b79bc62f",
+    "prior_canonical": "91d1e6068cc08a71f92a37c23acf0e4e7269b8e9",
+    "r2_sync_commit": "8663760a09674d0c535b4971033f888b65dcf906",
+    "r2_sync_files": 7,
+    "stable_ids": 141,
+    "counts": {
+      "source_path_associated_including_partial": 113,
+      "non_function_gates": 5,
+      "unmapped_not_proven_missing": 23,
+      "proven_absent": "NOT_ESTABLISHED"
+    },
+    "source_recovery": {
+      "id": "E07-07",
+      "status": "EXACT_P08_CANONICAL_SOURCE_RECOVERED_D0_GEOMETRY_HOLD",
+      "parallel_product_commit": "05567c237d86b05ca85b30f69907d3fc43f89c62",
+      "parallel_candidate_commit": "ed1046ab4831a17edbc113e2d4b27385b79bc62f",
+      "governance_commit": "9678c3360e58d6ddca4fd66dffbc008657ad3331",
+      "source_path": "product/ai-company-os-backend/app/core/development_review/office_workbench.py",
+      "source_blob": "d370681092a192088d67aca908eb6b0d76e5eaef",
+      "source_sha256": "48fbb4cc23c5335bfc6e67cc7b26fe2948983e68b371175ea01d5aad6ede10fe",
+      "test_blob": "ffd15533cbe114ee150889ed9222ffa3bbab24ff",
+      "catalog_blob": "498f0c28750d2dbdf6f90ac4352ca6117fe75876",
+      "prior_parallel_tests": "22/22 D0 methods; 17 existing +5 new, raw log 66816254742a295d83fcce1ffa9951a138d8e86f",
+      "new_local_evidence": {
+        "classification": "ADDITIONAL_LOCAL_D0_NOT_APPROVED_C50_R9_OR_FULL_NEXT",
+        "environment": {
+          "python": "3.13.5",
+          "sqlite": "3.46.1",
+          "fastapi": "0.128.2",
+          "starlette": "0.50.0",
+          "httpx": "0.28.1",
+          "jsonschema": "4.26.0"
+        },
+        "input_archive": "4aad8af732eed690770beee137f0a8ed28c9fbee.zip; manually reconstructed exact 7 updated dependencies via GitHub compare and source SHA checks; no new package download",
+        "test_methods": [
+          {
+            "file": "tests/test_office_workbench_cli.py",
+            "blob": "c078100d8d43de660b91cdcb7a8d2e72f4a75e13",
+            "methods": [
+              "test_writer_projection"
+            ],
+            "result": "1/1 PASS"
+          },
+          {
+            "file": "tests/test_task_budget_integration.py",
+            "blob": "21f81967d9d908c8ffcbdafbda3ca75ec96c8e8f",
+            "methods": [
+              "test_pair_roundtrip_and_schema"
+            ],
+            "result": "1/1 PASS"
+          },
+          {
+            "file": "tests/test_task_budget_snapshot.py",
+            "blob": "eaaf65905b0822bc07f3205ff435dd944d9cba20",
+            "methods": [
+              "test_api_contract",
+              "test_change_between_collects",
+              "test_cross_pair",
+              "test_false_authority",
+              "test_invalid_version",
+              "test_legacy",
+              "test_marker_change_during_read",
+              "test_noninteger_pair_marker_id",
+              "test_pending",
+              "test_scope",
+              "test_stable_and_readonly"
+            ],
+            "result": "11/11 PASS"
+          }
+        ],
+        "command": "cd product/ai-company-os-backend; PYTHONDONTWRITEBYTECODE=1 python -B -m unittest discover -s tests -p <each of 3 exact test basenames> -v",
+        "result": "13/13 distinct additional methods PASS (writer 1, actual paired writer 1, fixture pair tests 11). Tool stdout observed in this conversation; no independently captured raw log file.",
+        "overlap": "17 existing Office methods passed locally, not counted again; P08 seven guard scenario groups passed via backend-only adapted harness (view/trigger/missing table, WAL/SHM/journal, authorizer), overlap with parallel 22; not additive. One earlier CLI test using older sample_adapter was not counted; current exact sample_adapter then ran PASS.",
+        "remaining": "Full current Next/React HTTP parity, approved dependency lock, real geometry/assignment, T07/E10 and IV HOLD; no actual provider, production or DB migration."
+      },
+      "manifest_comparison": {
+        "canonical_entries": 613,
+        "candidate_entries": 614,
+        "common_equal": 613,
+        "only_difference": "ai-company-os-frontend/package-lock.json",
+        "note": "Manifest values compared, not full byte rehash; parallel path/size readback preserved."
+      }
+    },
+    "local_archive_scan": {
+      "top_level_archives": 7,
+      "unique_zip_archives": 27,
+      "unique_text_source_and_contract_blobs": 1377,
+      "unique_source_blobs": 657,
+      "unique_metadata_blobs": 720,
+      "total_read_bytes": 309139328,
+      "skipped_or_errors": 0,
+      "report_sha256": "c045f023cc93cd49ce993c4bf7e6e967f36b319d537663f61a7d7eb6ca49e35c",
+      "report_size": 65994,
+      "scope": "Recursive read-only deduplicated source/schema pattern scan of uploaded archives, not a full semantic search; full report local only.",
+      "findings": [
+        "No strong EXCEL OOXML/formula/import or OBLIGATION implementation keyword hit in executable source; 5 metadata blobs with WorkType-related text; actual missing not established.",
+        "Historical Skill01 out_schema.json SHA256 13ee0d263f4eb571fcb4e4721cbaea987aa4a9c16c7dcfd94952d0f186dadcc1 has OBLIGATION_TRACKING enum; Skill05 in_schema.json SHA256 da55b2b59eadca687bfea1aae0d35aeea695342a8572b84d28f016eed2d70903 has mapping_approval_ref. Both in v11.6.35 D2 evidence, not WorkType implementation.",
+        "Canonical financeModel.ts c9526fc5be3330b043c05c9a45ff2755eb66794e readFinanceView is offline D0, all metrics null, quota disabled; related E10-08/09/10 evidence not actual subscription/quota/billing. No change to source-mapped count."
+      ]
+    },
+    "candidate_branch_filename_scan": {
+      "count": 10,
+      "unique_nonproduct_source_blobs_not_same_canonical": 269,
+      "matching_target_filenames": 0,
+      "scope": "10 highest unmatched-count historical branches, recursive tree non-product executable source path scan excluding generated dependency dirs. Not full content semantic review.",
+      "refs": [
+        [
+          "handover/20261125-runtime-skill-deliveries",
+          "25b68f14189b9c4e402b97dd81d7b850bdb5e811"
+        ],
+        [
+          "aios-deliveries/r6-local-verification-20261126",
+          "5d2fddb84502e0052afa75bac409a1f8aad8c1b5"
+        ],
+        [
+          "planning/0230-d5g9-exact-three-store-checkout",
+          "68ec99c673cceadffecf1d192371c10c328caa74"
+        ],
+        [
+          "workstream/mi03-gate02-assignment-lifecycle-d0",
+          "6efc6714757ebd698d27efd7022afc2c92af70d0"
+        ],
+        [
+          "planning/0230-d5g8-assignment-role-owner-handoff",
+          "247813150153e4ad1f1c9eb574b9b991095a7c5c"
+        ],
+        [
+          "workstream/0230-d5g7-core-org-readback-hardening",
+          "a59a15a94b9eaa2bb7687297e9057e286f297ede"
+        ],
+        [
+          "planning/0230-d5c-r8-transport-evidence",
+          "c818549bc143467798e9f508e1dc42e24be60bca"
+        ],
+        [
+          "planning/0230-d5c-r8-g5-t1-protected-integration",
+          "459c3eb16302375cd352140a0d6023fb1554d566"
+        ],
+        [
+          "planning/0230-d5c-r9-claim-fullchain-evidence",
+          "253128a2236ee706486e70acc97e472ededac26b"
+        ],
+        [
+          "workstream/0230-d5g6b-core-org-history-session-review",
+          "8cb8d6e3651122f1c1dc0b01a57c41a66be94394"
+        ]
+      ]
+    },
+    "limitations": [
+      "332 historical candidate branches still not fully semantically inspected; 10 branch filename scans do not prove absence.",
+      "No new product commit by this turn; parallel recovered source verified, no duplicate write.",
+      "23 unresolved IDs remain not proven absent; source recovery changes E07-07 sub-scope only, no task/acceptance denominator change.",
+      "Full C50/R9 or independent test not run."
+    ],
+    "next": "Deduplicate and content-inspect 269 distinct candidate blobs first; then remaining candidate roots and 23 unresolved requirement-level mappings. Use existing source before coding.",
+    "task_status_delta": 0,
+    "acceptance_delta": 0
   }
 }
