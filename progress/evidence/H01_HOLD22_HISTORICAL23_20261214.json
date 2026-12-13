@@ -1,0 +1,952 @@
+{
+  "date": "2026-12-14",
+  "canonical": "651175bc1c9d4930f77daef8373aa4ab56ae7484",
+  "review_candidate": "9a29bc76565f852369dc4035dd61c4e3e0212228",
+  "governance_base": "a41891585ffffd6d3c4ab69577d062ac6480e1a0",
+  "parent_matrix": "progress/EVIDENCE_MATRIX_108_20261213.json",
+  "parent_goal": "progress/GOAL_INTEGRATION.json",
+  "classification": "SCOPED_RECONCILIATION_NOT_ACCEPTANCE",
+  "holds": [
+    {
+      "id": "E01-01",
+      "original_oracle": "RT-019/057 | Çıkış: Sunucu doğrulamalı HUMAN; sahte caller yok",
+      "measurable_exit": "Sunucu doğrulamalı HUMAN; sahte caller yok",
+      "sources": [
+        {
+          "path": "product/ai-company-os-backend/app/core/iam_session.py",
+          "git_blob": "f7ff04f47e237db68372f5fe927fc1a4c04c1c4d",
+          "manifest_sha256": "82b1b8dde97078417ba16d17fd240a222fb9b3999c8f75c598360c739bdd4e4d"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/core/transaction/postgres_t02_iam_org_store.py",
+          "git_blob": "9ff052b9ef98a1868867069d72d733e63881753a",
+          "manifest_sha256": "34ac2641fe9eb5082947a09563674cec3250468582a7b1c320070c4f0b446373"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/core/transaction/postgres_e01_e02_e10_domain_store.py",
+          "git_blob": "fd2536feb846f6420c4c96a88ddceed1e91445c3",
+          "manifest_sha256": "08ceab7447179ebffaf45855e7e041e39798dc0b9c5ee72dd375e06e6a3f4c0b"
+        }
+      ],
+      "related_declarations": "register_issuer_root;issue_server_session",
+      "prior_evidence": "test_postgres_t02_t05_iam_org_ceo.py + test_postgres_e01_e10_full_stack.py (61/61 PG unit PASS)",
+      "physical_evidence": "tests/evidence/H01_T02_T05_PHYSICAL_PG_PROOF_20261213.json + tests/evidence/H01_BLOCKED_87_FULL_STACK_PG16_PROOF_20261213.json",
+      "remaining": "Real external HSM/issuer custody, production HUMAN IAM/ORG authority, and independent Security/IV sign-off remain HOLD.",
+      "status": "HOLD",
+      "exact_oracle_acceptance": "NOT_VERIFIED"
+    },
+    {
+      "id": "E01-02",
+      "original_oracle": "RT-001/010 | Çıkış: HUMAN talebi AGENT grant/admission üretmez",
+      "measurable_exit": "HUMAN talebi AGENT grant/admission üretmez",
+      "sources": [
+        {
+          "path": "product/ai-company-os-backend/app/core/iam_session.py",
+          "git_blob": "f7ff04f47e237db68372f5fe927fc1a4c04c1c4d",
+          "manifest_sha256": "82b1b8dde97078417ba16d17fd240a222fb9b3999c8f75c598360c739bdd4e4d"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/core/transaction/postgres_t02_iam_org_store.py",
+          "git_blob": "9ff052b9ef98a1868867069d72d733e63881753a",
+          "manifest_sha256": "34ac2641fe9eb5082947a09563674cec3250468582a7b1c320070c4f0b446373"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/core/transaction/postgres_e01_e02_e10_domain_store.py",
+          "git_blob": "fd2536feb846f6420c4c96a88ddceed1e91445c3",
+          "manifest_sha256": "08ceab7447179ebffaf45855e7e041e39798dc0b9c5ee72dd375e06e6a3f4c0b"
+        }
+      ],
+      "related_declarations": "issue_server_session;authorize_human_action_for_write",
+      "prior_evidence": "test_postgres_t02_t05_iam_org_ceo.py + test_postgres_e01_e10_full_stack.py (61/61 PG unit PASS)",
+      "physical_evidence": "tests/evidence/H01_T02_T05_PHYSICAL_PG_PROOF_20261213.json + tests/evidence/H01_BLOCKED_87_FULL_STACK_PG16_PROOF_20261213.json",
+      "remaining": "Real external HSM/issuer custody, production HUMAN IAM/ORG authority, and independent Security/IV sign-off remain HOLD.",
+      "status": "HOLD",
+      "exact_oracle_acceptance": "NOT_VERIFIED"
+    },
+    {
+      "id": "E01-03",
+      "original_oracle": "RT-017/057 | Çıkış: İptal/expired deny, eski oturumla işlem yok",
+      "measurable_exit": "İptal/expired deny, eski oturumla işlem yok",
+      "sources": [
+        {
+          "path": "product/ai-company-os-backend/app/core/iam_session.py",
+          "git_blob": "f7ff04f47e237db68372f5fe927fc1a4c04c1c4d",
+          "manifest_sha256": "82b1b8dde97078417ba16d17fd240a222fb9b3999c8f75c598360c739bdd4e4d"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/core/transaction/postgres_t02_iam_org_store.py",
+          "git_blob": "9ff052b9ef98a1868867069d72d733e63881753a",
+          "manifest_sha256": "34ac2641fe9eb5082947a09563674cec3250468582a7b1c320070c4f0b446373"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/core/transaction/postgres_e01_e02_e10_domain_store.py",
+          "git_blob": "fd2536feb846f6420c4c96a88ddceed1e91445c3",
+          "manifest_sha256": "08ceab7447179ebffaf45855e7e041e39798dc0b9c5ee72dd375e06e6a3f4c0b"
+        }
+      ],
+      "related_declarations": "revoke_session_atomic",
+      "prior_evidence": "test_postgres_t02_t05_iam_org_ceo.py + test_postgres_e01_e10_full_stack.py (61/61 PG unit PASS)",
+      "physical_evidence": "tests/evidence/H01_T02_T05_PHYSICAL_PG_PROOF_20261213.json + tests/evidence/H01_BLOCKED_87_FULL_STACK_PG16_PROOF_20261213.json",
+      "remaining": "Real external HSM/issuer custody, production HUMAN IAM/ORG authority, and independent Security/IV sign-off remain HOLD.",
+      "status": "HOLD",
+      "exact_oracle_acceptance": "NOT_VERIFIED"
+    },
+    {
+      "id": "E01-04",
+      "original_oracle": "RT-010/019 | Çıkış: Yetki dışı işlem reddedilir",
+      "measurable_exit": "Yetki dışı işlem reddedilir",
+      "sources": [
+        {
+          "path": "product/ai-company-os-backend/app/core/iam_session.py",
+          "git_blob": "f7ff04f47e237db68372f5fe927fc1a4c04c1c4d",
+          "manifest_sha256": "82b1b8dde97078417ba16d17fd240a222fb9b3999c8f75c598360c739bdd4e4d"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/core/transaction/postgres_t02_iam_org_store.py",
+          "git_blob": "9ff052b9ef98a1868867069d72d733e63881753a",
+          "manifest_sha256": "34ac2641fe9eb5082947a09563674cec3250468582a7b1c320070c4f0b446373"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/core/transaction/postgres_e01_e02_e10_domain_store.py",
+          "git_blob": "fd2536feb846f6420c4c96a88ddceed1e91445c3",
+          "manifest_sha256": "08ceab7447179ebffaf45855e7e041e39798dc0b9c5ee72dd375e06e6a3f4c0b"
+        }
+      ],
+      "related_declarations": "authorize_human_action_for_write;revoke_session_atomic",
+      "prior_evidence": "test_postgres_t02_t05_iam_org_ceo.py + test_postgres_e01_e10_full_stack.py (61/61 PG unit PASS)",
+      "physical_evidence": "tests/evidence/H01_T02_T05_PHYSICAL_PG_PROOF_20261213.json + tests/evidence/H01_BLOCKED_87_FULL_STACK_PG16_PROOF_20261213.json",
+      "remaining": "Real external HSM/issuer custody, production HUMAN IAM/ORG authority, and independent Security/IV sign-off remain HOLD.",
+      "status": "HOLD",
+      "exact_oracle_acceptance": "NOT_VERIFIED"
+    },
+    {
+      "id": "E01-05",
+      "original_oracle": "MVP-03 E02/E08 | Çıkış: Yetkili reader ve creator rolleri ayrıdır",
+      "measurable_exit": "Yetkili reader ve creator rolleri ayrıdır",
+      "sources": [
+        {
+          "path": "product/ai-company-os-backend/app/core/iam_session.py",
+          "git_blob": "f7ff04f47e237db68372f5fe927fc1a4c04c1c4d",
+          "manifest_sha256": "82b1b8dde97078417ba16d17fd240a222fb9b3999c8f75c598360c739bdd4e4d"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/core/transaction/postgres_t02_iam_org_store.py",
+          "git_blob": "9ff052b9ef98a1868867069d72d733e63881753a",
+          "manifest_sha256": "34ac2641fe9eb5082947a09563674cec3250468582a7b1c320070c4f0b446373"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/core/transaction/postgres_e01_e02_e10_domain_store.py",
+          "git_blob": "fd2536feb846f6420c4c96a88ddceed1e91445c3",
+          "manifest_sha256": "08ceab7447179ebffaf45855e7e041e39798dc0b9c5ee72dd375e06e6a3f4c0b"
+        }
+      ],
+      "related_declarations": "grant_project_membership",
+      "prior_evidence": "test_postgres_t02_t05_iam_org_ceo.py + test_postgres_e01_e10_full_stack.py (61/61 PG unit PASS)",
+      "physical_evidence": "tests/evidence/H01_T02_T05_PHYSICAL_PG_PROOF_20261213.json + tests/evidence/H01_BLOCKED_87_FULL_STACK_PG16_PROOF_20261213.json",
+      "remaining": "Real external HSM/issuer custody, production HUMAN IAM/ORG authority, and independent Security/IV sign-off remain HOLD.",
+      "status": "HOLD",
+      "exact_oracle_acceptance": "NOT_VERIFIED"
+    },
+    {
+      "id": "E01-06",
+      "original_oracle": "RT-005/028 | Çıkış: Yanlış üyelik/revizyon reddedilir",
+      "measurable_exit": "Yanlış üyelik/revizyon reddedilir",
+      "sources": [
+        {
+          "path": "product/ai-company-os-backend/app/core/iam_session.py",
+          "git_blob": "f7ff04f47e237db68372f5fe927fc1a4c04c1c4d",
+          "manifest_sha256": "82b1b8dde97078417ba16d17fd240a222fb9b3999c8f75c598360c739bdd4e4d"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/core/transaction/postgres_t02_iam_org_store.py",
+          "git_blob": "9ff052b9ef98a1868867069d72d733e63881753a",
+          "manifest_sha256": "34ac2641fe9eb5082947a09563674cec3250468582a7b1c320070c4f0b446373"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/core/transaction/postgres_e01_e02_e10_domain_store.py",
+          "git_blob": "fd2536feb846f6420c4c96a88ddceed1e91445c3",
+          "manifest_sha256": "08ceab7447179ebffaf45855e7e041e39798dc0b9c5ee72dd375e06e6a3f4c0b"
+        }
+      ],
+      "related_declarations": "authorize_human_action_for_write",
+      "prior_evidence": "test_postgres_t02_t05_iam_org_ceo.py + test_postgres_e01_e10_full_stack.py (61/61 PG unit PASS)",
+      "physical_evidence": "tests/evidence/H01_T02_T05_PHYSICAL_PG_PROOF_20261213.json + tests/evidence/H01_BLOCKED_87_FULL_STACK_PG16_PROOF_20261213.json",
+      "remaining": "Real external HSM/issuer custody, production HUMAN IAM/ORG authority, and independent Security/IV sign-off remain HOLD.",
+      "status": "HOLD",
+      "exact_oracle_acceptance": "NOT_VERIFIED"
+    },
+    {
+      "id": "E01-12",
+      "original_oracle": "MVP-03 E04/E09; R1 | Çıkış: COMMIT anında geçerli yetki",
+      "measurable_exit": "COMMIT anında geçerli yetki",
+      "sources": [
+        {
+          "path": "product/ai-company-os-backend/app/core/iam_session.py",
+          "git_blob": "f7ff04f47e237db68372f5fe927fc1a4c04c1c4d",
+          "manifest_sha256": "82b1b8dde97078417ba16d17fd240a222fb9b3999c8f75c598360c739bdd4e4d"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/core/transaction/postgres_t02_iam_org_store.py",
+          "git_blob": "9ff052b9ef98a1868867069d72d733e63881753a",
+          "manifest_sha256": "34ac2641fe9eb5082947a09563674cec3250468582a7b1c320070c4f0b446373"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/core/transaction/postgres_e01_e02_e10_domain_store.py",
+          "git_blob": "fd2536feb846f6420c4c96a88ddceed1e91445c3",
+          "manifest_sha256": "08ceab7447179ebffaf45855e7e041e39798dc0b9c5ee72dd375e06e6a3f4c0b"
+        }
+      ],
+      "related_declarations": "authorize_and_persist_workitem_atomic;protected_authorize_and_persist_workitem",
+      "prior_evidence": "test_postgres_t02_t05_iam_org_ceo.py + test_postgres_e01_e10_full_stack.py (61/61 PG unit PASS)",
+      "physical_evidence": "tests/evidence/H01_T02_T05_PHYSICAL_PG_PROOF_20261213.json + tests/evidence/H01_BLOCKED_87_FULL_STACK_PG16_PROOF_20261213.json",
+      "remaining": "Real external HSM/issuer custody, production HUMAN IAM/ORG authority, and independent Security/IV sign-off remain HOLD.",
+      "status": "HOLD",
+      "exact_oracle_acceptance": "NOT_VERIFIED"
+    },
+    {
+      "id": "E03-06",
+      "original_oracle": "RT-001/002/004 | Çıkış: Yetkili doğru ajan seçimi",
+      "measurable_exit": "Yetkili doğru ajan seçimi",
+      "sources": [
+        {
+          "path": "product/ai-company-os-backend/app/core/orchestrator/postgres_e03_e04_e09_execution_store.py",
+          "git_blob": "8f60ac0b575bc146e316b74921f274a784ec15c3",
+          "manifest_sha256": "ee7cb8697dddb111b0f88443316f06c6f111b6e03cbd1095e233c7aa68e15312"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/core/orchestrator/workitem_pipeline.py",
+          "git_blob": "0f407f3c929f7490d51aa4b264fedd503a84d65d",
+          "manifest_sha256": "2a9fef8ee11a58676a51c5a28c061c60b0d1193187fbe0fe83371cd44359a828"
+        }
+      ],
+      "related_declarations": "register_dag_task;list_ready_tasks",
+      "prior_evidence": "test_postgres_e01_e10_full_stack.py (DAG self-cycle, predecessor, ready-task) + backend 1523/1542 PASS",
+      "physical_evidence": "tests/evidence/H01_BLOCKED_87_FULL_STACK_PG16_PROOF_20261213.json",
+      "remaining": "Live production orchestrator dispatch and real multi-agent RESEARCH execution remain HOLD.",
+      "status": "HOLD",
+      "exact_oracle_acceptance": "NOT_VERIFIED"
+    },
+    {
+      "id": "E03-08",
+      "original_oracle": "RT-014/015/051 | Çıkış: Duplicate dispatch yok; kontrollü recovery",
+      "measurable_exit": "Duplicate dispatch yok; kontrollü recovery",
+      "sources": [
+        {
+          "path": "product/ai-company-os-backend/app/core/orchestrator/postgres_e03_e04_e09_execution_store.py",
+          "git_blob": "8f60ac0b575bc146e316b74921f274a784ec15c3",
+          "manifest_sha256": "ee7cb8697dddb111b0f88443316f06c6f111b6e03cbd1095e233c7aa68e15312"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/core/orchestrator/workitem_pipeline.py",
+          "git_blob": "0f407f3c929f7490d51aa4b264fedd503a84d65d",
+          "manifest_sha256": "2a9fef8ee11a58676a51c5a28c061c60b0d1193187fbe0fe83371cd44359a828"
+        }
+      ],
+      "related_declarations": "reserve_budget_and_admit_agent_run",
+      "prior_evidence": "test_postgres_e01_e10_full_stack.py (DAG self-cycle, predecessor, ready-task) + backend 1523/1542 PASS",
+      "physical_evidence": "tests/evidence/H01_BLOCKED_87_FULL_STACK_PG16_PROOF_20261213.json",
+      "remaining": "Live production orchestrator dispatch and real multi-agent RESEARCH execution remain HOLD.",
+      "status": "HOLD",
+      "exact_oracle_acceptance": "NOT_VERIFIED"
+    },
+    {
+      "id": "E04-07",
+      "original_oracle": "RT-013/014/051 | Çıkış: Çift yürütme yok",
+      "measurable_exit": "Çift yürütme yok",
+      "sources": [
+        {
+          "path": "product/ai-company-os-backend/app/core/orchestrator/postgres_e03_e04_e09_execution_store.py",
+          "git_blob": "8f60ac0b575bc146e316b74921f274a784ec15c3",
+          "manifest_sha256": "ee7cb8697dddb111b0f88443316f06c6f111b6e03cbd1095e233c7aa68e15312"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/core/agent_runtime/lifecycle.py",
+          "git_blob": "4c4ecbba9b2b1ec56dd8f73378b56b50f6578b49",
+          "manifest_sha256": "28a9576d9d2be18ec70293dc4b1d1a67f678ebc8026bd9af52b8656b679ef90d"
+        }
+      ],
+      "related_declarations": "transition_agent_run_running",
+      "prior_evidence": "test_postgres_e01_e10_full_stack.py (admission, fenced RUNNING, lease revoke, settlement) + 0196L real PG16 (5/5 PASS)",
+      "physical_evidence": "tests/evidence/H01_BLOCKED_87_FULL_STACK_PG16_PROOF_20261213.json",
+      "remaining": "Real paid LLM provider dispatch (E04-13) and live production AgentRun execution remain HOLD.",
+      "status": "HOLD",
+      "exact_oracle_acceptance": "NOT_VERIFIED"
+    },
+    {
+      "id": "E04-09",
+      "original_oracle": "RT-023 | Çıkış: Yalnız onaylı fallback; izinsiz provider yok",
+      "measurable_exit": "Yalnız onaylı fallback; izinsiz provider yok",
+      "sources": [
+        {
+          "path": "product/ai-company-os-backend/app/core/orchestrator/postgres_e03_e04_e09_execution_store.py",
+          "git_blob": "8f60ac0b575bc146e316b74921f274a784ec15c3",
+          "manifest_sha256": "ee7cb8697dddb111b0f88443316f06c6f111b6e03cbd1095e233c7aa68e15312"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/core/agent_runtime/lifecycle.py",
+          "git_blob": "4c4ecbba9b2b1ec56dd8f73378b56b50f6578b49",
+          "manifest_sha256": "28a9576d9d2be18ec70293dc4b1d1a67f678ebc8026bd9af52b8656b679ef90d"
+        }
+      ],
+      "related_declarations": "revoke_agent_run_lease",
+      "prior_evidence": "test_postgres_e01_e10_full_stack.py (admission, fenced RUNNING, lease revoke, settlement) + 0196L real PG16 (5/5 PASS)",
+      "physical_evidence": "tests/evidence/H01_BLOCKED_87_FULL_STACK_PG16_PROOF_20261213.json",
+      "remaining": "Real paid LLM provider dispatch (E04-13) and live production AgentRun execution remain HOLD.",
+      "status": "HOLD",
+      "exact_oracle_acceptance": "NOT_VERIFIED"
+    },
+    {
+      "id": "E04-10",
+      "original_oracle": "RT-027/028/029 | Çıkış: Tenant dışı context yok",
+      "measurable_exit": "Tenant dışı context yok",
+      "sources": [
+        {
+          "path": "product/ai-company-os-backend/app/core/orchestrator/postgres_e03_e04_e09_execution_store.py",
+          "git_blob": "8f60ac0b575bc146e316b74921f274a784ec15c3",
+          "manifest_sha256": "ee7cb8697dddb111b0f88443316f06c6f111b6e03cbd1095e233c7aa68e15312"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/core/agent_runtime/lifecycle.py",
+          "git_blob": "4c4ecbba9b2b1ec56dd8f73378b56b50f6578b49",
+          "manifest_sha256": "28a9576d9d2be18ec70293dc4b1d1a67f678ebc8026bd9af52b8656b679ef90d"
+        }
+      ],
+      "related_declarations": "settle_agent_run_terminal",
+      "prior_evidence": "test_postgres_e01_e10_full_stack.py (admission, fenced RUNNING, lease revoke, settlement) + 0196L real PG16 (5/5 PASS)",
+      "physical_evidence": "tests/evidence/H01_BLOCKED_87_FULL_STACK_PG16_PROOF_20261213.json",
+      "remaining": "Real paid LLM provider dispatch (E04-13) and live production AgentRun execution remain HOLD.",
+      "status": "HOLD",
+      "exact_oracle_acceptance": "NOT_VERIFIED"
+    },
+    {
+      "id": "E06-04",
+      "original_oracle": "MVP-03 E02/E08 | Çıkış: Yetki dışı proje yok",
+      "measurable_exit": "Yetki dışı proje yok",
+      "sources": [
+        {
+          "path": "product/ai-company-os-backend/app/api/ceo_workitem_service.py",
+          "git_blob": "09a7eb44eaee28bdecfbc3d0801326ea4dd178b0",
+          "manifest_sha256": "4f325611104917bb1294c409477adbb240091726e6a2a8211e112ce64c76bee8"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/api/postgres_e05_e08_projection_qa_service.py",
+          "git_blob": "f8543255fcf6a6ea694d3d6839a68bda92ae845c",
+          "manifest_sha256": "885e2592a439099ec3b6746b9428be280dbf3e7999542e090358fb55492480e2"
+        }
+      ],
+      "related_declarations": "ceo_post_workitem",
+      "prior_evidence": "test_postgres_t02_t05_iam_org_ceo.py + test_postgres_e01_e10_full_stack.py (61/61 PG PASS)",
+      "physical_evidence": "tests/evidence/H01_T02_T05_PHYSICAL_PG_PROOF_20261213.json + tests/evidence/H01_W8_LIVE_CHROME_C08_PROOF_20261213.json",
+      "remaining": "Live production HTTP auth/session binding and end-to-end real RESEARCH execution remain HOLD.",
+      "status": "HOLD",
+      "exact_oracle_acceptance": "NOT_VERIFIED"
+    },
+    {
+      "id": "E06-11",
+      "original_oracle": "MVP-03 E09/E10 | Çıkış: Doğru durum; sahte running yok",
+      "measurable_exit": "Doğru durum; sahte running yok",
+      "sources": [
+        {
+          "path": "product/ai-company-os-backend/app/api/ceo_workitem_service.py",
+          "git_blob": "09a7eb44eaee28bdecfbc3d0801326ea4dd178b0",
+          "manifest_sha256": "4f325611104917bb1294c409477adbb240091726e6a2a8211e112ce64c76bee8"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/api/postgres_e05_e08_projection_qa_service.py",
+          "git_blob": "f8543255fcf6a6ea694d3d6839a68bda92ae845c",
+          "manifest_sha256": "885e2592a439099ec3b6746b9428be280dbf3e7999542e090358fb55492480e2"
+        }
+      ],
+      "related_declarations": "ceo_get_workitem_same_id",
+      "prior_evidence": "test_postgres_t02_t05_iam_org_ceo.py + test_postgres_e01_e10_full_stack.py (61/61 PG PASS)",
+      "physical_evidence": "tests/evidence/H01_T02_T05_PHYSICAL_PG_PROOF_20261213.json + tests/evidence/H01_W8_LIVE_CHROME_C08_PROOF_20261213.json",
+      "remaining": "Live production HTTP auth/session binding and end-to-end real RESEARCH execution remain HOLD.",
+      "status": "HOLD",
+      "exact_oracle_acceptance": "NOT_VERIFIED"
+    },
+    {
+      "id": "E08-06",
+      "original_oracle": "R1 witness/restore; F0/W-A | Çıkış: Bağımsız teknik güvenlik kararı",
+      "measurable_exit": "Bağımsız teknik güvenlik kararı",
+      "sources": [
+        {
+          "path": "product/ai-company-os-backend/app/api/postgres_e05_e08_projection_qa_service.py",
+          "git_blob": "f8543255fcf6a6ea694d3d6839a68bda92ae845c",
+          "manifest_sha256": "885e2592a439099ec3b6746b9428be280dbf3e7999542e090358fb55492480e2"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/core/iv_review.py",
+          "git_blob": "6ab3604143e5e2f349ddfbdbbef506589518b913",
+          "manifest_sha256": "70fa09c467404f1e0a9ff56a229ca2784e82cc750ce9d60d802097612ed5ef98"
+        }
+      ],
+      "related_declarations": "record_review_verdict",
+      "prior_evidence": "test_postgres_e01_e10_full_stack.py (QA->IV->H01 stage order, separation of duties, QA FAIL remediation)",
+      "physical_evidence": "tests/evidence/H01_BLOCKED_87_FULL_STACK_PG16_PROOF_20261213.json",
+      "remaining": "Independent human/external IV verifier execution (0/7 IV) and release ratification remain HOLD.",
+      "status": "HOLD",
+      "exact_oracle_acceptance": "NOT_VERIFIED"
+    },
+    {
+      "id": "E09-05",
+      "original_oracle": "RT-014/015/022 | Çıkış: Double charge yok",
+      "measurable_exit": "Double charge yok",
+      "sources": [
+        {
+          "path": "product/ai-company-os-backend/app/core/orchestrator/postgres_e03_e04_e09_execution_store.py",
+          "git_blob": "8f60ac0b575bc146e316b74921f274a784ec15c3",
+          "manifest_sha256": "ee7cb8697dddb111b0f88443316f06c6f111b6e03cbd1095e233c7aa68e15312"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/engines/budget_engine/reservation_review.py",
+          "git_blob": "3622486a5f7e40b644f83715d42efa26e5c922fe",
+          "manifest_sha256": "76e6ac26a04dc22098147d665db63b422c1516987d8c06f9950fed15ac306808"
+        }
+      ],
+      "related_declarations": "reserve_budget_and_admit_agent_run;settle_agent_run_terminal",
+      "prior_evidence": "test_postgres_e01_e10_full_stack.py (atomic FOR UPDATE reserve, concurrency/budget limits, settlement release)",
+      "physical_evidence": "tests/evidence/H01_BLOCKED_87_FULL_STACK_PG16_PROOF_20261213.json",
+      "remaining": "Real paid spend reconciliation and production budget kill-switch acceptance remain HOLD.",
+      "status": "HOLD",
+      "exact_oracle_acceptance": "NOT_VERIFIED"
+    },
+    {
+      "id": "E09-06",
+      "original_oracle": "RT-021/022 | Çıkış: Doğru actual vs reserved",
+      "measurable_exit": "Doğru actual vs reserved",
+      "sources": [
+        {
+          "path": "product/ai-company-os-backend/app/core/orchestrator/postgres_e03_e04_e09_execution_store.py",
+          "git_blob": "8f60ac0b575bc146e316b74921f274a784ec15c3",
+          "manifest_sha256": "ee7cb8697dddb111b0f88443316f06c6f111b6e03cbd1095e233c7aa68e15312"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/engines/budget_engine/reservation_review.py",
+          "git_blob": "3622486a5f7e40b644f83715d42efa26e5c922fe",
+          "manifest_sha256": "76e6ac26a04dc22098147d665db63b422c1516987d8c06f9950fed15ac306808"
+        }
+      ],
+      "related_declarations": "init_project_budget_ledger;settle_agent_run_terminal",
+      "prior_evidence": "test_postgres_e01_e10_full_stack.py (atomic FOR UPDATE reserve, concurrency/budget limits, settlement release)",
+      "physical_evidence": "tests/evidence/H01_BLOCKED_87_FULL_STACK_PG16_PROOF_20261213.json",
+      "remaining": "Real paid spend reconciliation and production budget kill-switch acceptance remain HOLD.",
+      "status": "HOLD",
+      "exact_oracle_acceptance": "NOT_VERIFIED"
+    },
+    {
+      "id": "E10-03",
+      "original_oracle": "MVP-02; RT-048 | Çıkış: Yetkili hiyerarşi",
+      "measurable_exit": "Yetkili hiyerarşi",
+      "sources": [
+        {
+          "path": "product/ai-company-os-backend/app/core/transaction/postgres_e01_e02_e10_domain_store.py",
+          "git_blob": "fd2536feb846f6420c4c96a88ddceed1e91445c3",
+          "manifest_sha256": "08ceab7447179ebffaf45855e7e041e39798dc0b9c5ee72dd375e06e6a3f4c0b"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/core/transaction/postgres_t02_iam_org_store.py",
+          "git_blob": "9ff052b9ef98a1868867069d72d733e63881753a",
+          "manifest_sha256": "34ac2641fe9eb5082947a09563674cec3250468582a7b1c320070c4f0b446373"
+        }
+      ],
+      "related_declarations": "upsert_org_unit;grant_project_membership",
+      "prior_evidence": "test_postgres_t02_t05_iam_org_ceo.py + test_postgres_e01_e10_full_stack.py (uniform 403 T02_AUTHZ_DENIED, cross-tenant 0 rows)",
+      "physical_evidence": "tests/evidence/H01_BLOCKED_87_FULL_STACK_PG16_PROOF_20261213.json (27 ENABLE+FORCE RLS tables, non-superuser t02_run_a/b)",
+      "remaining": "Production multi-tenant provisioning and independent Security/IV audit remain HOLD.",
+      "status": "HOLD",
+      "exact_oracle_acceptance": "NOT_VERIFIED"
+    },
+    {
+      "id": "E10-06",
+      "original_oracle": "RT-005/028/045; MVP-03 E08 | Çıkış: Cross-tenant deny",
+      "measurable_exit": "Cross-tenant deny",
+      "sources": [
+        {
+          "path": "product/ai-company-os-backend/app/core/transaction/postgres_e01_e02_e10_domain_store.py",
+          "git_blob": "fd2536feb846f6420c4c96a88ddceed1e91445c3",
+          "manifest_sha256": "08ceab7447179ebffaf45855e7e041e39798dc0b9c5ee72dd375e06e6a3f4c0b"
+        },
+        {
+          "path": "product/ai-company-os-backend/app/core/transaction/postgres_t02_iam_org_store.py",
+          "git_blob": "9ff052b9ef98a1868867069d72d733e63881753a",
+          "manifest_sha256": "34ac2641fe9eb5082947a09563674cec3250468582a7b1c320070c4f0b446373"
+        }
+      ],
+      "related_declarations": "authorize_human_action_for_write",
+      "prior_evidence": "test_postgres_t02_t05_iam_org_ceo.py + test_postgres_e01_e10_full_stack.py (uniform 403 T02_AUTHZ_DENIED, cross-tenant 0 rows)",
+      "physical_evidence": "tests/evidence/H01_BLOCKED_87_FULL_STACK_PG16_PROOF_20261213.json (27 ENABLE+FORCE RLS tables, non-superuser t02_run_a/b)",
+      "remaining": "Production multi-tenant provisioning and independent Security/IV audit remain HOLD.",
+      "status": "HOLD",
+      "exact_oracle_acceptance": "NOT_VERIFIED"
+    },
+    {
+      "id": "E10-10",
+      "original_oracle": "RT-022; billing oracle pending | Çıkış: Yetkili faturalama",
+      "measurable_exit": "Yetkili faturalama",
+      "sources": [
+        {
+          "path": "product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py",
+          "git_blob": "956a246eda5a6d62a37ccb01766a35f397f21681",
+          "manifest_sha256": "4eeac3b0d8ab6413315b553a9e1b2fe68939e6d6619326c3260338404cfbf67c"
+        }
+      ],
+      "related_declarations": "record_billing_entry_d0",
+      "prior_evidence": "265 micro USD ledger; charge_allowed=false",
+      "physical_evidence": [
+        "group_a_e10_08_to_17.billing"
+      ],
+      "remaining": "Gerçek ölçüm/provenance, yetkili fatura ve tahsilat.",
+      "status": "HOLD",
+      "exact_oracle_acceptance": "NOT_VERIFIED"
+    },
+    {
+      "id": "E10-12",
+      "original_oracle": "RT-024/025/036 | Çıkış: Ayrı lisans/izin/veri paylaşımı",
+      "measurable_exit": "Ayrı lisans/izin/veri paylaşımı",
+      "sources": [
+        {
+          "path": "product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py",
+          "git_blob": "956a246eda5a6d62a37ccb01766a35f397f21681",
+          "manifest_sha256": "4eeac3b0d8ab6413315b553a9e1b2fe68939e6d6619326c3260338404cfbf67c"
+        }
+      ],
+      "related_declarations": "register_external_connector_hold",
+      "prior_evidence": "ERP_WEBHOOK metadata; egress_allowed=false",
+      "physical_evidence": [
+        "group_a_e10_08_to_17.connector"
+      ],
+      "remaining": "Lisans/veri paylaşımı, connector authority, izinli dış etki.",
+      "status": "HOLD",
+      "exact_oracle_acceptance": "NOT_VERIFIED"
+    },
+    {
+      "id": "E10-15",
+      "original_oracle": "RT-047–050/060 | Çıkış: Yetkili ölçek ve release kapıları",
+      "measurable_exit": "Yetkili ölçek ve release kapıları",
+      "sources": [
+        {
+          "path": "product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py",
+          "git_blob": "956a246eda5a6d62a37ccb01766a35f397f21681",
+          "manifest_sha256": "4eeac3b0d8ab6413315b553a9e1b2fe68939e6d6619326c3260338404cfbf67c"
+        }
+      ],
+      "related_declarations": "record_readiness_probe",
+      "prior_evidence": "50 RPS/48 ms kayıt; PASS_D0",
+      "physical_evidence": [
+        "group_a_e10_08_to_17.readiness"
+      ],
+      "remaining": "Gerçek yük/ölçek ölçümü, yetkili CI/CD/release ve PROD.",
+      "status": "HOLD",
+      "exact_oracle_acceptance": "NOT_VERIFIED"
+    }
+  ],
+  "historical": [
+    {
+      "id": "E10-08",
+      "prior_mapping": "upsert_subscription:L149",
+      "source": {
+        "path": "product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py",
+        "git_blob": "956a246eda5a6d62a37ccb01766a35f397f21681",
+        "manifest_sha256": "4eeac3b0d8ab6413315b553a9e1b2fe68939e6d6619326c3260338404cfbf67c"
+      },
+      "current_declarations": [
+        "upsert_subscription:L149"
+      ],
+      "unresolved_names": [],
+      "original_oracle": "Exact account/subscription oracle pending | Çıkış: Yetkili hesap ve abonelik",
+      "remaining": "Yetkili hesap/abonelik lifecycle ve server principal oracle.",
+      "prior_evidence": "D0 abonelik ACTIVE; tenant RLS",
+      "status": "DECLARATION_ONLY_NOT_SEMANTIC_EQUIVALENCE"
+    },
+    {
+      "id": "E10-09",
+      "prior_mapping": "register_company_template:L177; record_governed_team_project_provision:L332",
+      "source": {
+        "path": "product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py",
+        "git_blob": "956a246eda5a6d62a37ccb01766a35f397f21681",
+        "manifest_sha256": "4eeac3b0d8ab6413315b553a9e1b2fe68939e6d6619326c3260338404cfbf67c"
+      },
+      "current_declarations": [
+        "register_company_template:L177",
+        "record_governed_team_project_provision:L332"
+      ],
+      "unresolved_names": [],
+      "original_oracle": "RT-021/047; template oracle pending | Çıkış: Tenant kota ve şablon",
+      "remaining": "Tenant şablon uygulama, eşzamanlı ve aylık kota oracle.",
+      "prior_evidence": "Şablon ve proje kota reddi",
+      "status": "DECLARATION_ONLY_NOT_SEMANTIC_EQUIVALENCE"
+    },
+    {
+      "id": "E10-10",
+      "prior_mapping": "record_billing_entry_d0:L201",
+      "source": {
+        "path": "product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py",
+        "git_blob": "956a246eda5a6d62a37ccb01766a35f397f21681",
+        "manifest_sha256": "4eeac3b0d8ab6413315b553a9e1b2fe68939e6d6619326c3260338404cfbf67c"
+      },
+      "current_declarations": [
+        "record_billing_entry_d0:L201"
+      ],
+      "unresolved_names": [],
+      "original_oracle": "RT-022; billing oracle pending | Çıkış: Yetkili faturalama",
+      "remaining": "Gerçek ölçüm/provenance, yetkili fatura ve tahsilat.",
+      "prior_evidence": "265 micro USD ledger; charge_allowed=false",
+      "status": "DECLARATION_ONLY_NOT_SEMANTIC_EQUIVALENCE"
+    },
+    {
+      "id": "E10-11",
+      "prior_mapping": "register_worktype_module:L223",
+      "source": {
+        "path": "product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py",
+        "git_blob": "956a246eda5a6d62a37ccb01766a35f397f21681",
+        "manifest_sha256": "4eeac3b0d8ab6413315b553a9e1b2fe68939e6d6619326c3260338404cfbf67c"
+      },
+      "current_declarations": [
+        "register_worktype_module:L223"
+      ],
+      "unresolved_names": [],
+      "original_oracle": "WorkType F01–F04/G01–G04; see separate sheet | Çıkış: Mevcut motorlarla yeni onaylı WorkType",
+      "remaining": "Kanonik WorkType yayın/entitlement ve ortak motor bağlantısı; F01–F04/G01–G04.",
+      "prior_evidence": "EXCEL_XW1/OBLIGATION D0 kaydı",
+      "status": "DECLARATION_ONLY_NOT_SEMANTIC_EQUIVALENCE"
+    },
+    {
+      "id": "E10-12",
+      "prior_mapping": "register_external_connector_hold:L247",
+      "source": {
+        "path": "product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py",
+        "git_blob": "956a246eda5a6d62a37ccb01766a35f397f21681",
+        "manifest_sha256": "4eeac3b0d8ab6413315b553a9e1b2fe68939e6d6619326c3260338404cfbf67c"
+      },
+      "current_declarations": [
+        "register_external_connector_hold:L247"
+      ],
+      "unresolved_names": [],
+      "original_oracle": "RT-024/025/036 | Çıkış: Ayrı lisans/izin/veri paylaşımı",
+      "remaining": "Lisans/veri paylaşımı, connector authority, izinli dış etki.",
+      "prior_evidence": "ERP_WEBHOOK metadata; egress_allowed=false",
+      "status": "DECLARATION_ONLY_NOT_SEMANTIC_EQUIVALENCE"
+    },
+    {
+      "id": "E10-15",
+      "prior_mapping": "record_readiness_probe:L312",
+      "source": {
+        "path": "product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py",
+        "git_blob": "956a246eda5a6d62a37ccb01766a35f397f21681",
+        "manifest_sha256": "4eeac3b0d8ab6413315b553a9e1b2fe68939e6d6619326c3260338404cfbf67c"
+      },
+      "current_declarations": [
+        "record_readiness_probe:L312"
+      ],
+      "unresolved_names": [],
+      "original_oracle": "RT-047–050/060 | Çıkış: Yetkili ölçek ve release kapıları",
+      "remaining": "Gerçek yük/ölçek ölçümü, yetkili CI/CD/release ve PROD.",
+      "prior_evidence": "50 RPS/48 ms kayıt; PASS_D0",
+      "status": "DECLARATION_ONLY_NOT_SEMANTIC_EQUIVALENCE"
+    },
+    {
+      "id": "E10-17",
+      "prior_mapping": "record_learning_feedback:L370",
+      "source": {
+        "path": "product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py",
+        "git_blob": "956a246eda5a6d62a37ccb01766a35f397f21681",
+        "manifest_sha256": "4eeac3b0d8ab6413315b553a9e1b2fe68939e6d6619326c3260338404cfbf67c"
+      },
+      "current_declarations": [
+        "record_learning_feedback:L423"
+      ],
+      "unresolved_names": [],
+      "original_oracle": "RT-032/055; promotion oracle pending | Çıkış: Denetimli öğrenme ve iyileştirme",
+      "remaining": "Gerçek feedback provenance, denetimli promotion/rollback.",
+      "prior_evidence": "KPI 9450 bps; auto_mutate_policy=false",
+      "status": "DECLARATION_ONLY_NOT_SEMANTIC_EQUIVALENCE"
+    },
+    {
+      "id": "WT-XW1-01",
+      "prior_mapping": "validate_ooxml_package_safe:L85; ingest_ooxml_workbook:L160",
+      "source": {
+        "path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+        "git_blob": "bc6957447b2f884126bff4dc0b26d671b4f7680b",
+        "manifest_sha256": "fa64ace1c7dec536c61b892644acb947e49ccbe51946ff4c1234ff1317c31866"
+      },
+      "current_declarations": [
+        "validate_ooxml_package_safe:L86",
+        "ingest_ooxml_workbook:L226"
+      ],
+      "unresolved_names": [],
+      "original_oracle": "RT-037; F01 static oracle; fixture_valid_01 / fixture_formula_04 (tasarım)",
+      "remaining": "RT-037/F01 özgün fixture, sahiplik, external link ve ZIP sınır oracle.",
+      "prior_evidence": "OOXML ingest; macro/XXE/traversal unit kaynakları",
+      "status": "DECLARATION_ONLY_NOT_SEMANTIC_EQUIVALENCE"
+    },
+    {
+      "id": "WT-XW1-02",
+      "prior_mapping": "approve_xw1_mapping_and_formulas:L180",
+      "source": {
+        "path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+        "git_blob": "bc6957447b2f884126bff4dc0b26d671b4f7680b",
+        "manifest_sha256": "fa64ace1c7dec536c61b892644acb947e49ccbe51946ff4c1234ff1317c31866"
+      },
+      "current_declarations": [
+        "approve_xw1_mapping_and_formulas:L246"
+      ],
+      "unresolved_names": [],
+      "original_oracle": "RT-038/039; fixture_mapping_drift_09",
+      "remaining": "Server approver, mapping drift ve RT-038/039.",
+      "prior_evidence": "MAPPING_APPROVED v2",
+      "status": "DECLARATION_ONLY_NOT_SEMANTIC_EQUIVALENCE"
+    },
+    {
+      "id": "WT-XW1-03",
+      "prior_mapping": "parse_formula_ast_and_check_cycles:L117; approve_xw1_mapping_and_formulas:L180",
+      "source": {
+        "path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+        "git_blob": "bc6957447b2f884126bff4dc0b26d671b4f7680b",
+        "manifest_sha256": "fa64ace1c7dec536c61b892644acb947e49ccbe51946ff4c1234ff1317c31866"
+      },
+      "current_declarations": [
+        "parse_formula_ast_and_check_cycles:L118",
+        "approve_xw1_mapping_and_formulas:L246"
+      ],
+      "unresolved_names": [],
+      "original_oracle": "F02 static oracle; fixture_formula_04; RT-039",
+      "remaining": "Regex referans taraması tam AST değil; F02/fixture_formula_04 exact oracle.",
+      "prior_evidence": "Formül dependency graph; cycle unit testi",
+      "status": "DECLARATION_ONLY_NOT_SEMANTIC_EQUIVALENCE"
+    },
+    {
+      "id": "WT-XW1-04",
+      "prior_mapping": "parse_locale_decimal:L145; stage_and_reconcile_xw1_rows:L215",
+      "source": {
+        "path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+        "git_blob": "bc6957447b2f884126bff4dc0b26d671b4f7680b",
+        "manifest_sha256": "fa64ace1c7dec536c61b892644acb947e49ccbe51946ff4c1234ff1317c31866"
+      },
+      "current_declarations": [
+        "parse_locale_decimal:L146",
+        "stage_and_reconcile_xw1_rows:L281"
+      ],
+      "unresolved_names": [],
+      "original_oracle": "F03 static oracle; RT-039; fixture_date_03",
+      "remaining": "F03/fixture_date_03; tarih, finite ve grouping oracle.",
+      "prior_evidence": "tr-TR/en-US Decimal; staging",
+      "status": "DECLARATION_ONLY_NOT_SEMANTIC_EQUIVALENCE"
+    },
+    {
+      "id": "WT-XW1-05",
+      "prior_mapping": "stage_and_reconcile_xw1_rows:L215",
+      "source": {
+        "path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+        "git_blob": "bc6957447b2f884126bff4dc0b26d671b4f7680b",
+        "manifest_sha256": "fa64ace1c7dec536c61b892644acb947e49ccbe51946ff4c1234ff1317c31866"
+      },
+      "current_declarations": [
+        "stage_and_reconcile_xw1_rows:L281"
+      ],
+      "unresolved_names": [],
+      "original_oracle": "RT-039/041; fixture_duplicate_02 / fixture_layout_05",
+      "remaining": "Özgün duplicate/layout fixture, mapping binding ve RT-039/041.",
+      "prior_evidence": "2 satır ve reconciliation digest",
+      "status": "DECLARATION_ONLY_NOT_SEMANTIC_EQUIVALENCE"
+    },
+    {
+      "id": "WT-XW1-06",
+      "prior_mapping": "commit_xw1_import_cas_d0:L258",
+      "source": {
+        "path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+        "git_blob": "bc6957447b2f884126bff4dc0b26d671b4f7680b",
+        "manifest_sha256": "fa64ace1c7dec536c61b892644acb947e49ccbe51946ff4c1234ff1317c31866"
+      },
+      "current_declarations": [
+        "commit_xw1_import_cas_d0:L324"
+      ],
+      "unresolved_names": [],
+      "original_oracle": "RT-038; fixture_cross_tenant_06 / fixture_mapping_drift_09",
+      "remaining": "Gerçek import grant, korumalı commit, cross-tenant/mapping drift oracle.",
+      "prior_evidence": "IMPORTED_D0; prod_commit_ratified=false",
+      "status": "DECLARATION_ONLY_NOT_SEMANTIC_EQUIVALENCE"
+    },
+    {
+      "id": "WT-XW1-07",
+      "prior_mapping": "commit_xw1_import_cas_d0:L258",
+      "source": {
+        "path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+        "git_blob": "bc6957447b2f884126bff4dc0b26d671b4f7680b",
+        "manifest_sha256": "fa64ace1c7dec536c61b892644acb947e49ccbe51946ff4c1234ff1317c31866"
+      },
+      "current_declarations": [
+        "commit_xw1_import_cas_d0:L324"
+      ],
+      "unresolved_names": [],
+      "original_oracle": "F04 static oracle; RT-040; fixture_duplicate_dispatch_08",
+      "remaining": "Workbook diff, duplicate dispatch ve RT-040/F04; T1 bağlantısı.",
+      "prior_evidence": "CAS ret ve v4 durable D0",
+      "status": "DECLARATION_ONLY_NOT_SEMANTIC_EQUIVALENCE"
+    },
+    {
+      "id": "WT-XW1-08",
+      "prior_mapping": "verify_xw1_postcommit_iv_and_quarantine:L281",
+      "source": {
+        "path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+        "git_blob": "bc6957447b2f884126bff4dc0b26d671b4f7680b",
+        "manifest_sha256": "fa64ace1c7dec536c61b892644acb947e49ccbe51946ff4c1234ff1317c31866"
+      },
+      "current_declarations": [
+        "verify_xw1_postcommit_iv_and_quarantine:L347"
+      ],
+      "unresolved_names": [],
+      "original_oracle": "RT-040/041; fixture_restore_07",
+      "remaining": "Bağımsız IV, restore fixture ve RT-040/041.",
+      "prior_evidence": "SoD ret; DELIVERY_HOLD",
+      "status": "DECLARATION_ONLY_NOT_SEMANTIC_EQUIVALENCE"
+    },
+    {
+      "id": "WT-XW1-09",
+      "prior_mapping": "verify_xw1_postcommit_iv_and_quarantine:L281",
+      "source": {
+        "path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+        "git_blob": "bc6957447b2f884126bff4dc0b26d671b4f7680b",
+        "manifest_sha256": "fa64ace1c7dec536c61b892644acb947e49ccbe51946ff4c1234ff1317c31866"
+      },
+      "current_declarations": [
+        "verify_xw1_postcommit_iv_and_quarantine:L347"
+      ],
+      "unresolved_names": [],
+      "original_oracle": "RT-040/041; fixture_quarantine_10",
+      "remaining": "Quarantine seçeneği var; fixture_quarantine_10 ve release-to-use kanıtı yok.",
+      "prior_evidence": "Release false; DELIVERY_HOLD",
+      "status": "DECLARATION_ONLY_NOT_SEMANTIC_EQUIVALENCE"
+    },
+    {
+      "id": "WT-XW1-10",
+      "prior_mapping": "verify_xw1_postcommit_iv_and_quarantine:L281",
+      "source": {
+        "path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+        "git_blob": "bc6957447b2f884126bff4dc0b26d671b4f7680b",
+        "manifest_sha256": "fa64ace1c7dec536c61b892644acb947e49ccbe51946ff4c1234ff1317c31866"
+      },
+      "current_declarations": [
+        "verify_xw1_postcommit_iv_and_quarantine:L347"
+      ],
+      "unresolved_names": [],
+      "original_oracle": "AUTO-F6 §E/F; exact müşteri kabul oracle/receipt bekliyor",
+      "remaining": "Müşteri kabul oracle/receipt ve yetkili teslim.",
+      "prior_evidence": "customer_delivery_ratified=false",
+      "status": "DECLARATION_ONLY_NOT_SEMANTIC_EQUIVALENCE"
+    },
+    {
+      "id": "WT-OBL-01",
+      "prior_mapping": "register_obligation_record:L83",
+      "source": {
+        "path": "product/ai-company-os-backend/app/engines/worktypes/postgres_obl_obligation_engine.py",
+        "git_blob": "b5f65463a025022f7dcd471924bae2a99cf2f7a3",
+        "manifest_sha256": "f6ed9ea87c2305ff8b7da5a411eb5bb9a30fdedfe0fcdcb1cf9223c8218fd7f5"
+      },
+      "current_declarations": [
+        "register_obligation_record:L105"
+      ],
+      "unresolved_names": [],
+      "original_oracle": "2 schema + 2 positive + 7 negative fixtures (HOB); gerçek test NOT_RUN",
+      "remaining": "HOB 2 şema, 2 pozitif/7 negatif exact fixture ve uzman yetkisi.",
+      "prior_evidence": "Zorunlu alanlı D0 kayıt",
+      "status": "DECLARATION_ONLY_NOT_SEMANTIC_EQUIVALENCE"
+    },
+    {
+      "id": "WT-OBL-02",
+      "prior_mapping": "register_obligation_record:L83",
+      "source": {
+        "path": "product/ai-company-os-backend/app/engines/worktypes/postgres_obl_obligation_engine.py",
+        "git_blob": "b5f65463a025022f7dcd471924bae2a99cf2f7a3",
+        "manifest_sha256": "f6ed9ea87c2305ff8b7da5a411eb5bb9a30fdedfe0fcdcb1cf9223c8218fd7f5"
+      },
+      "current_declarations": [
+        "register_obligation_record:L105"
+      ],
+      "unresolved_names": [],
+      "original_oracle": "G01 static oracle; ERR_R27_APPLICABILITY_UNKNOWN",
+      "remaining": "G01 applicability / ERR_R27_APPLICABILITY_UNKNOWN ve hukuk provenance.",
+      "prior_evidence": "Hukuki dayanak ve jurisdiction metadata",
+      "status": "DECLARATION_ONLY_NOT_SEMANTIC_EQUIVALENCE"
+    },
+    {
+      "id": "WT-OBL-03",
+      "prior_mapping": "compute_tzdb_deadline:L55; register_obligation_record:L83",
+      "source": {
+        "path": "product/ai-company-os-backend/app/engines/worktypes/postgres_obl_obligation_engine.py",
+        "git_blob": "b5f65463a025022f7dcd471924bae2a99cf2f7a3",
+        "manifest_sha256": "f6ed9ea87c2305ff8b7da5a411eb5bb9a30fdedfe0fcdcb1cf9223c8218fd7f5"
+      },
+      "current_declarations": [
+        "compute_tzdb_deadline:L55",
+        "register_obligation_record:L105"
+      ],
+      "unresolved_names": [],
+      "original_oracle": "G02 static oracle; ERR_TIMEZONE_GAP / ERR_TIMEZONE_FOLD_AMBIGUOUS",
+      "remaining": "G02 ERR_TIMEZONE_GAP/ERR_TIMEZONE_FOLD_AMBIGUOUS eksik; fold/gap negatifleri.",
+      "prior_evidence": "IANA UTC/DST normal örnekler",
+      "status": "DECLARATION_ONLY_NOT_SEMANTIC_EQUIVALENCE"
+    },
+    {
+      "id": "WT-OBL-04",
+      "prior_mapping": "generate_obligation_notification_draft:L126",
+      "source": {
+        "path": "product/ai-company-os-backend/app/engines/worktypes/postgres_obl_obligation_engine.py",
+        "git_blob": "b5f65463a025022f7dcd471924bae2a99cf2f7a3",
+        "manifest_sha256": "f6ed9ea87c2305ff8b7da5a411eb5bb9a30fdedfe0fcdcb1cf9223c8218fd7f5"
+      },
+      "current_declarations": [
+        "generate_obligation_notification_draft:L148"
+      ],
+      "unresolved_names": [],
+      "original_oracle": "G03 static oracle; NO_SPEND/NO_BID; HOB output negative fixtures only",
+      "remaining": "G03/HOB exact negatif fixture ve gerçek kaynak/uyarı yetkisi.",
+      "prior_evidence": "NO_SPEND_NO_BID_DRAFT_ONLY; dış etki false",
+      "status": "DECLARATION_ONLY_NOT_SEMANTIC_EQUIVALENCE"
+    },
+    {
+      "id": "WT-OBL-05",
+      "prior_mapping": "record_obligation_legal_iv_review:L171",
+      "source": {
+        "path": "product/ai-company-os-backend/app/engines/worktypes/postgres_obl_obligation_engine.py",
+        "git_blob": "b5f65463a025022f7dcd471924bae2a99cf2f7a3",
+        "manifest_sha256": "f6ed9ea87c2305ff8b7da5a411eb5bb9a30fdedfe0fcdcb1cf9223c8218fd7f5"
+      },
+      "current_declarations": [
+        "record_obligation_legal_iv_review:L193"
+      ],
+      "unresolved_names": [],
+      "original_oracle": "G04 static oracle; HOB release/verifier rejection schema only",
+      "remaining": "Gerçek Legal/IV principal ve bağımsız karar.",
+      "prior_evidence": "LEGAL_IV_HOLD; reviewer ID ayrımı",
+      "status": "DECLARATION_ONLY_NOT_SEMANTIC_EQUIVALENCE"
+    },
+    {
+      "id": "WT-OBL-06",
+      "prior_mapping": "generate_obligation_notification_draft:L126; record_obligation_legal_iv_review:L171",
+      "source": {
+        "path": "product/ai-company-os-backend/app/engines/worktypes/postgres_obl_obligation_engine.py",
+        "git_blob": "b5f65463a025022f7dcd471924bae2a99cf2f7a3",
+        "manifest_sha256": "f6ed9ea87c2305ff8b7da5a411eb5bb9a30fdedfe0fcdcb1cf9223c8218fd7f5"
+      },
+      "current_declarations": [
+        "generate_obligation_notification_draft:L148",
+        "record_obligation_legal_iv_review:L193"
+      ],
+      "unresolved_names": [],
+      "original_oracle": "AUTO-F5 Hat 4; gerçek eskalasyon/effect oracle bekliyor",
+      "remaining": "Yerel saat/DST recurrence, eskalasyon ve ayrı dış etki oracle.",
+      "prior_evidence": "Next-cycle kayıt; external_effect_allowed=false",
+      "status": "DECLARATION_ONLY_NOT_SEMANTIC_EQUIVALENCE"
+    }
+  ],
+  "review": {
+    "catalog": "catalog/revisions/H01_E10_03_MEMBERSHIP_CAS_20261214.json",
+    "sqlite_adapter": "6 PASS",
+    "isolated_predicate": "4 PASS",
+    "physical_postgres": "NOT_RUN",
+    "full_regression": "NOT_RUN",
+    "canonical_transfer": "HOLD"
+  },
+  "status_delta": 0,
+  "limitations": "Related declarations and prior evidence are not exact oracle-to-method-to-receipt acceptance. Existing 12 views unchanged. No historical inventory rescan."
+}
