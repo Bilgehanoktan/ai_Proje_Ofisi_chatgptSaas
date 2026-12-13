@@ -19,6 +19,45 @@ from typing import Any, Callable
 _IDENT_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,62}$")
 PINNED_PSYCOPG_VERSION = "3.3.2"
 PINNED_LIBPQ_VERSION = 180007
+PINNED_PG_VERSION = "16.16-1.pgdg12+1"
+PINNED_OCI_TAR_SHA256 = "26f779c5f14daefe32b1bba52a7da9bd844f378491f76e1614a55190fc7a1665"
+PINNED_OCI_MANIFEST_DIGEST = "sha256:a83b371c10ea6aafaf247344cac7f404c5cf3bb6d0a46b4e53ac34c2f8ab1f7a"
+PINNED_ROOTFS_TREE_SHA256 = "3cecf247ca9373ff608bf81eb76fbdfe663073cc45ea45dd58d39bda9b5d4c67"
+PINNED_GOSU_SHA256 = "b1892636c281590f34bc63c1118f058cd9de66c4ea463772e3909672d8b302ac"
+
+
+def verify_cl06_runtime_lock(lock_data: dict[str, Any]) -> None:
+    """Fail-closed verification of immutable CL-06 PG 16.16 OCI/runtime lock metadata."""
+    if type(lock_data) is not dict:
+        raise ValueError("CL06_RUNTIME_LOCK_INVALID_TYPE")
+    pg = lock_data.get("postgresql")
+    oci = lock_data.get("raw_oci_artifact_delivery")
+    integ = lock_data.get("oci_integrity")
+    gosu = lock_data.get("gosu_and_runtime_proof")
+    if not all(type(x) is dict for x in (pg, oci, integ, gosu)):
+        raise ValueError("CL06_RUNTIME_LOCK_MISSING_SECTIONS")
+    if (
+        pg.get("version") != PINNED_PG_VERSION
+        or pg.get("socket_only") is not True
+        or pg.get("runtime_uid") != 999
+        or pg.get("runtime_gid") != 999
+        or pg.get("tcp_listeners_count") != 0
+        or pg.get("tcp6_listeners_count") != 0
+    ):
+        raise ValueError("CL06_RUNTIME_LOCK_PG_MISMATCH")
+    if (
+        oci.get("sha256") != PINNED_OCI_TAR_SHA256
+        or oci.get("rootfs_tree_sha256") != PINNED_ROOTFS_TREE_SHA256
+    ):
+        raise ValueError("CL06_RUNTIME_LOCK_OCI_MISMATCH")
+    if integ.get("patched_manifest_digest") != PINNED_OCI_MANIFEST_DIGEST:
+        raise ValueError("CL06_RUNTIME_LOCK_MANIFEST_MISMATCH")
+    if (
+        gosu.get("gosu_sha256") != PINNED_GOSU_SHA256
+        or gosu.get("gosu_chmod_0000_boot_verified") is not True
+        or gosu.get("gosu_invoked_at_runtime") is not False
+    ):
+        raise ValueError("CL06_RUNTIME_LOCK_GOSU_MISMATCH")
 
 
 def _validate_identifier(value: str, label: str) -> str:

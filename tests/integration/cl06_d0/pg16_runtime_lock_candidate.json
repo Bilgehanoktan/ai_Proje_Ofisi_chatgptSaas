@@ -1,0 +1,107 @@
+{
+  "schema_version": "cl06-pg16-runtime-lock-candidate/v1",
+  "date": "2026-12-09",
+  "classification": "ISOLATED_DEV_RUNTIME_LOCK_CANDIDATE_NOT_PROD_RATIFIED",
+  "branch": "antigravity/cl06-t03-closure-20261209",
+  "postgresql": {
+    "package": "postgresql-16",
+    "version": "16.16-1.pgdg12+1",
+    "binary_path": "/usr/lib/postgresql/16/bin/postgres",
+    "runtime_uid": 999,
+    "runtime_gid": 999,
+    "listen_addresses": "",
+    "socket_only": true,
+    "tcp_listeners_count": 0,
+    "tcp6_listeners_count": 0,
+    "pgdata_mode": "0700",
+    "socket_dir_mode": "3775",
+    "tmp_dir_mode": "0700"
+  },
+  "raw_oci_artifact_delivery": {
+    "filename": "postgres-16.16-cl06-patched-oci-only.tar",
+    "bytes": 163737600,
+    "sha256": "26f779c5f14daefe32b1bba52a7da9bd844f378491f76e1614a55190fc7a1665",
+    "github_release_tag": "cl06-pg16-oci-dev-20261209",
+    "github_release_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/releases/tag/cl06-pg16-oci-dev-20261209",
+    "github_asset_id": "RA_kwDOVuLqis4zFi4a",
+    "github_asset_rest_id": 857091610,
+    "github_asset_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/releases/download/cl06-pg16-oci-dev-20261209/postgres-16.16-cl06-patched-oci-only.tar",
+    "github_sha256_asset_id": "RA_kwDOVuLqis4zFi4c",
+    "github_sha256_asset_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/releases/download/cl06-pg16-oci-dev-20261209/postgres-16.16-cl06-patched-oci-only.tar.sha256",
+    "readback_verified": true,
+    "rootfs_tree_file_count": 8617,
+    "rootfs_tree_hash_scope": "all entry types, dir/file symlink targets, S_IMODE permissions, uid/gid, regular file SHA-256 (computed from clean OCI-only TAR extraction)",
+    "rootfs_tree_sha256": "3cecf247ca9373ff608bf81eb76fbdfe663073cc45ea45dd58d39bda9b5d4c67",
+    "oci_only_import_proof": "evidence/antigravity-20261209/CL06_OCI_ONLY_IMPORT_PROOF_20261209.json"
+  },
+  "historical_raw_oci_artifact_delivery": {
+    "filename": "postgres-16.16-cl06-patched-oci.tar",
+    "bytes": 163778560,
+    "sha256": "ce807dd6693269df79cd5eeb1dd0954757411c87aafa78cb9e6494f08dc83ea6",
+    "github_release_tag": "cl06-pg16-oci-dev-20261209",
+    "github_asset_id": "RA_kwDOVuLqis4zCeCB",
+    "github_asset_rest_id": 856285313,
+    "github_asset_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/releases/download/cl06-pg16-oci-dev-20261209/postgres-16.16-cl06-patched-oci.tar",
+    "github_sha256_asset_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/releases/download/cl06-pg16-oci-dev-20261209/postgres-16.16-cl06-patched-oci.tar.sha256",
+    "wsl_path": "/var/tmp/cl06-oci-20261209/postgres-16.16-cl06-patched-oci.tar",
+    "windows_staged_path": "C:\\AIOS\\CL06-OCI-DELIVERY-20261209\\postgres-16.16-cl06-patched-oci.tar",
+    "status": "PRESERVED_HISTORICAL"
+  },
+  "oci_integrity": {
+    "base_manifest_digest": "sha256:d755a91aff87574a57060f86ecc0d55f83ccb51ceec6ec6f904c1210d018d998",
+    "patched_manifest_digest": "sha256:a83b371c10ea6aafaf247344cac7f404c5cf3bb6d0a46b4e53ac34c2f8ab1f7a",
+    "patched_config_digest": "sha256:fca7e0f88c1af50893d1428872a8999cade368da1b6645bdd9ff7dcd62aa350f",
+    "patched_layer14_digest": "sha256:ed01d733edb30452837c6c7d7d0917254614b5ca782fdd291150e3d91c826854",
+    "patched_layer14_diff_id": "sha256:8e06899a1e9c17f7c5da5ff48fd58dbe265c3caa04e39a01c807f5ac7fdd89be",
+    "layers_count": 14,
+    "all_14_layers_verified": true,
+    "layer_audit_evidence": "evidence/antigravity-20261209/CL06_REVERIFY_UID999_OCI_AUDIT_20261209.json"
+  },
+  "package_inventory": {
+    "installed_packages_count": 155,
+    "inventory_sha256": "81ebc11d2f4d793515f9e8be23cdb2a651aee5886093118572ade71602982015",
+    "inventory_file": "evidence/antigravity-20261209/after-inventory.txt",
+    "dpkg_audit_clean": true,
+    "apt_get_check_clean": true,
+    "upgraded_packages": [
+      "libpam-modules",
+      "libpam-modules-bin",
+      "libpam-runtime",
+      "libpam0g",
+      "libzstd1",
+      "zstd",
+      "zlib1g"
+    ]
+  },
+  "gosu_and_runtime_proof": {
+    "gosu_path": "/usr/local/bin/gosu",
+    "gosu_sha256": "b1892636c281590f34bc63c1118f058cd9de66c4ea463772e3909672d8b302ac",
+    "gosu_go_version": "go1.24.6",
+    "gosu_chmod_0000_boot_verified": true,
+    "gosu_invoked_at_runtime": false,
+    "linked_runtime_libs_mapped": 40
+  },
+  "sql_adaptation_proof": {
+    "adapted_files": [
+      "00_roles.sql",
+      "01_schema.sql",
+      "02_policies.sql",
+      "seed_a.sql",
+      "seed_b.sql"
+    ],
+    "diff_scope": "Guard headers only (PG 17.12 loopback -> PG 16.16 socket-only); zero DDL/role/grant/policy/seed mutations.",
+    "diff_evidence": "evidence/antigravity-20261209/CL06_REVERIFY_UID999_OCI_AUDIT_20261209.json"
+  },
+  "preserved_test_baseline": {
+    "total_passed": 26,
+    "total_tests": 26,
+    "group_b_original_pg_tests": "13/13 PASS (0194: 5/5, 0196L: 5/5, 0200S: 3/3)",
+    "group_c_rls_tests": "10/10 PASS (16 ENABLE+FORCE RLS tables, 49 policies)",
+    "group_d_research_t1_tests": "3/3 PASS",
+    "evidence": "evidence/antigravity-20261209/CL06_PG_VERIFY_RESULT.json"
+  },
+  "canonical_connector": {
+    "module": "candidates/CL06-PG16/canonical_pg16_runtime_connector.py",
+    "proof_evidence": "evidence/antigravity-20261209/CL06_CANONICAL_PG16_CONNECTOR_PROOF_20261209.json"
+  }
+}
