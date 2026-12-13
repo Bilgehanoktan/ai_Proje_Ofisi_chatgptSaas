@@ -1,3 +1,11 @@
+## 2026-12-13 — CL06 factory zorunlu runtime_lock + canlı PG süreç kimliği, Security/IV değerlendirmesi ve T03/T04 (E02-01..05)
+
+- Kanonik `b5c99305495e614aea32c6329200ffbcce5f2f1b` (`611/611 MATCH`) ve birleşik aday `247fe359bfae70fb14e397643e8190f8a3db2af3` (`612/612 MATCH`; tek fark `C1` `package-lock.json`).
+- `build_cl06_psycopg_connect_factory()` içinde statik `verify_cl06_runtime_lock(runtime_lock)` zorunlu kılındı ve bundan ayrı olarak her bağlantıda çalışan PG sürecini doğrulayan `verify_live_pg_runtime_identity()` (`16.16`, `listen_addresses==''`, `inet_server_addr() IS NULL`; uyuşmazlıkta bağlantıyı kapatır) eklendi. WSL `psycopg 3.3.2` / `libpq.so.5.18` (`f990db40...`) üzerinde **8/8 PASS (0 skip)**.
+- `H01_CL06_SECURITY_IV_DECISION_BUNDLE_20261213.json` dosyasına (41/41 copyright envanteri korunarak) lisans yükümlülük değerlendirmesi, Go `1.24.6`/gosu `chmod 0000` güvenlik değerlendirmesi ve gerçek `libpq.so.5.18` binary provenance eklendi. Bağımsız Security/IV karar yetkisi korunur (`PENDING_INDEPENDENT_REVIEW`).
+- T03/T04 (`E02-01..05` ve korumalı T1 / fencing / idempotency / strict expiry): `test_postgres_*.py` **42/42 PASS**. Önceden tamamlanan C10 (`10/10`) ve D3 (`3/3`) fiziksel testleri tekrarlanmadı.
+- 179 sabit ID (delta 0, 12 görünüm eşitlendi): `45 DONE, 87 BLOCKED, 21 HOLD, 26 PLANNED, 0 READY`.
+
 ## 2026-12-13 — CL06 değişmez OCI/runtime kilidi, lisans/Go-gosu/istemci Security/IV karar paketi ve T03/T04 bağlantısı
 
 - Kanonik `9f49767020930631335570af3151d5d6f2681264` (`611/611 MATCH`) ve birleşik aday `1420ab0b3080d3142ebcfd54a30a4f1366b56c91` (`612/612 MATCH`; tek fark `C1` `package-lock.json`).
