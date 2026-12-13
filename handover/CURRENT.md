@@ -314,3 +314,7 @@ Hardened `run_connected_workitem_pipeline` to require exact `D0SessionResolver` 
 
 ## 2026-12-13 — E07-07 historical P08 reader restore
 Exact P08 source restored (d3706810); 12/12 input pins, 22/22 selected D0 local tests. Actual agent geometry/T07/E10, current writer/Next HTTP and independent acceptance remain HOLD/NOT_RUN. [Catalog](../catalog/revisions/H01_E07_07_P08_RESTORE_20261213.json) · [Raw log](../tests/evidence/H01_E07_07_P08_RESTORE_20261213.log). Scoped normal revert; no migration.
+
+
+## 2026-12-13 — E05-05 exact historical Memory retrieval boundary restore
+- Existing `retrieval.py` exact historical source and 16 test methods recovered. Baseline 6/16, final 60/60 selected local D0 (16 recovered +44 affected regression); 27/27 unchanged loaded input pins. [Catalog and maintenance](../catalog/revisions/H01_E05_05_RETRIEVAL_RESTORE_20261213.json). Real retrieval/erase/release and independent Security/IV remain HOLD. No API/schema/dependency change; normal scoped revert.
