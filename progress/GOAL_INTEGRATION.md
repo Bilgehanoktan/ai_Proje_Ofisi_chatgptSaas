@@ -1,3 +1,10 @@
+## 2026-12-13 — E01–E10 tam yığın PostgreSQL modülleri ve sıfır-mock PG 16.16 OCI fiziksel kanıtı
+
+- Kanonik `b171f531b89ec668b085cbd049743083cedd3eb7` (manifest `75f1504e8fa645b92610c5f5095e3c2c6cbaaddc`, `619/619 MATCH`) ve birleşik aday `73267651e3fb6cadc89617f679f4e54ec4266286` (manifest `dca6ca82ec13ef1e0c7c2a7c162af9b0ff046ce6`, `620/620 MATCH`; tek fark `C1` `package-lock.json`).
+- 87 `BLOCKED` işin izole DEV sunucu tarafı PostgreSQL karşılıkları 3 yeni modülde tamamlandı: `postgres_e01_e02_e10_domain_store.py` (tenant/company/agent/entitlement/approved-plan/ordered-outbox-consumer/result-terminal-anchor), `postgres_e03_e04_e09_execution_store.py` (DAG/predecessor/ready-tasks, atomic FOR UPDATE budget reserve + AgentRun admission/lease-fence/settlement), `postgres_e05_e08_projection_qa_service.py` (skill/memory HOLD binding, ayrı QA/IV/H01 karar kayıtları, yetkili same-ID CEO/Office projection).
+- **Fiziksel kanıt:** Gerçek izole **PostgreSQL 16.16 OCI** üzerinde 5 şemanın tamamında `ENABLE+FORCE RLS` (`t02_run_a`/`t02_run_b`, direct-login non-superuser, sıfır mock) `E10 -> E01 -> T02 -> T03/T04 -> T05 -> E02-13 -> E03 -> E09 -> E04 -> E05 -> E02-14 -> E08 -> E06/E07` uçtan uca **PASS** (`tests/evidence/H01_BLOCKED_87_FULL_STACK_PG16_PROOF_20261213.json`).
+- **Korunan sınırlar:** Bağımsız Security/IV kararları (`CL06`/`CL05`), `CL05` host CVE/`C1` kilidi, korumalı `COMMIT`, `W8-C07/C08/C05`, `MVP`/`IV` kabulü ve `main` merge `HOLD` korunur.
+
 ## 2026-12-13 — T02 PG IAM/ORG atomik write-fence, T05 CEO POST/same-ID GET ve fiziksel PG 16.16 OCI kanıtı
 
 - Kanonik `8bc1ce85f0d10aaf5e68c1e80d2abb4a77dbc3e4` (manifest `e95253f767f3dd1f60edabbe4ee2773907f78b34`, `616/616 MATCH`) ve birleşik aday `f030f8de95717b51927cdab56b44d25422a9578f` (manifest `af7dfb1ac7fceee73345dfb6b21220017ffdd7e0`, `617/617 MATCH`; tek fark `C1` `package-lock.json`).
