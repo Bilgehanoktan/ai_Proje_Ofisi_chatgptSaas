@@ -11032,5 +11032,644 @@
     "remaining": "Content read and compare bodies, review 23 unresolved requirements and remaining branch roots.",
     "task_status_delta": 0,
     "acceptance_delta": 0
+  },
+  "disposition_refinement_r5": {
+    "date": "2026-12-13",
+    "classification": "READ_ONLY_SOURCE_RECONCILIATION_NOT_PRODUCT_ACCEPTANCE",
+    "canonical": "05567c237d86b05ca85b30f69907d3fc43f89c62",
+    "governance_parent": "e102343e834bd8ac905733235dfc8f16673a5332",
+    "prior_record_blob": "90efb4e3dcaa3b4ace988f1a5a66e1baa59f9e15",
+    "prior_index": "disposition_refinement_r4_content_index",
+    "scope": "Continue 269 stable candidate SHA universe; preserve R4 snapshot, overlay R5 delta by exact SHA; no new task IDs. Original categories retained for comparable denominator.",
+    "summary": {
+      "candidate_count": 269,
+      "previous_content_read": 28,
+      "new_content_read": 39,
+      "cumulative_content_read": 67,
+      "remaining": 202,
+      "source_or_ddl_content_read": 67,
+      "source_or_ddl_remaining": 40,
+      "test_remaining": 128,
+      "diagnostic_or_tool_remaining": 34,
+      "dispositions": {
+        "KEEP_CANONICAL": 17,
+        "DISPOSABLE_SQL_ONLY": 8,
+        "HISTORICAL_TEST_ONLY": 4,
+        "HISTORICAL_TOOL_ONLY": 6,
+        "REVIEW_CONTRACT_HOLD": 2,
+        "REVIEW_EXPERIMENT_HOLD": 1,
+        "FALSE_BASENAME_MATCH_REVIEW_ONLY": 1
+      },
+      "paired_source_reviews": 18,
+      "product_transfer": 0,
+      "task_status_delta": 0,
+      "acceptance_delta": 0
+    },
+    "rows": [
+      {
+        "sha": "18b40307d069622be114b77de272aaa4adaa0f85",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-backend/app/core/development_review/task_budget_snapshot.py",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-backend/app/core/development_review/task_budget_snapshot.py",
+            "ff2a78617ca7afae0d569dc4346f2947510bff58"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_AND_DECLARATION_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "guarded_read and PAIR_TABLES replace direct SQLite connection; exact int marker.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "e3f94cab61a27c7d4c89d02516887146b2026eb3",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-backend/app/core/event_store/ledger.py",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-backend/app/core/event_store/ledger.py",
+            "95438f2d300f09242876893943ee250884ebdde6"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_AND_DECLARATION_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "Exact event_id, floor_id, kind and station_id types before membership.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "40bb09dfd9023739c4d0ed730f745d6e8688140e",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-backend/app/core/event_store/outbox_review.py",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-backend/app/core/event_store/outbox_review.py",
+            "ff98cbf9c844192482b97f4b6dafe57574ab9476"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_AND_DECLARATION_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "_exact_scope/_exact_lease; exact observation, lease, clock and string checks.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "b73cadf83c7e6dc55c5fc1aee3398e476dd598ec",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-backend/app/core/event_store/plan_history_review.py",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-backend/app/core/event_store/plan_history_review.py",
+            "37ed92fa5a43a4ac9a8d75853612dc95e9fd49a5"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_AND_DECLARATION_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "Exact RunHistoryPin/Scope types; per-budget settlement inventory rejects foreign settlements.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "f65a6a9c79c053a9fa7cc53cfde897b1453b982d",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-backend/app/core/event_store/retained_history.py",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-backend/app/core/event_store/retained_history.py",
+            "52926976fc82dd65201d18d4517d9d18151fb4de"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_AND_DECLARATION_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "_unique_body rejects malformed/duplicate restored rows; rechecks reference/store drift.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "f3c37428acd475e09c228bce47d534d6584cd944",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-backend/app/core/iam_session.py",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-backend/app/core/iam_session.py",
+            "f7ff04f47e237db68372f5fe927fc1a4c04c1c4d"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_AND_DECLARATION_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "_exact_d0_scope and SessionObservation primitive validation before durable claim.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "f7f70d1ae771d398f09d5abd92911f76c2add9a1",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-backend/app/core/orchestrator/readiness.py",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-backend/app/core/orchestrator/readiness.py",
+            "776692c82f272335940bb3e7c3e2e23a3cd2dac2"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_AND_DECLARATION_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "ready_tasks detaches plain dict and validates exact key/value types.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "8dc0bec51401650ca59a7dc8a1b490643f64b4fb",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-backend/app/core/policy/iv_review.py",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-backend/app/core/policy/iv_review.py",
+            "4fe2d0b54841d227bd158a1b6b74b622a2ddc38d"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_AND_DECLARATION_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "Exact ArtifactPin, Scope, TrustPlane and IVObservation validation.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "3f335a148519f3e79862745187f89cd2e5105747",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-backend/app/core/policy/receipt_review.py",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-backend/app/core/policy/receipt_review.py",
+            "40c23708575dc4622cbc1e107e5329fc34d38fcd"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_AND_DECLARATION_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "Exact ReceiptPin and signer/issuer/key/readback digest string validation.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "675615e04059280ec6aa99e9679b4388cd018c2d",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-backend/app/core/transaction/org_membership_review.py",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-backend/app/core/transaction/org_membership_review.py",
+            "14787a8c7e73e68f25d3ccc91b414e2c1b0d12ee"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_AND_DECLARATION_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "ProtectedOrgTransition and require_protected_org_commit present; preclaim HOLD, no execution.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "b0dde358be781b48e06b8901acc63ef31b013db0",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-backend/app/core/transaction/port.py",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-backend/app/core/transaction/port.py",
+            "759ca143c81fa4acecc6ef6a8c6bef89ef8985d6"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_AND_DECLARATION_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "for_protected_postgres and review_workitem_request; exact RunObservation and CommitReceipt.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "6c0995712bd368f72c239cb19cd3e85aa781c1b9",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-backend/app/core/transaction/postgres_session.py",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-backend/app/core/transaction/postgres_session.py",
+            "47c055710b751de376c34b4f66fc9162eacbe71d"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_AND_DECLARATION_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "BaseException during COMMIT and cleanup preserves unknown outcome and primary cause.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "bba032b058a8c9406e58fa90091b1894cd795190",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-backend/app/core/transaction/readback_review.py",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-backend/app/core/transaction/readback_review.py",
+            "48fc307df14fa14c9d73c5e124af24f68f1b1df3"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_AND_DECLARATION_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "Existing readback retained by line comparison; additional Direction A Project/WorkType/WorkItem pin contract.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "79b2b442f51bb5ea7706a33a5f9f1e7aed258cd4",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-backend/app/core/transaction/review.py",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-backend/app/core/transaction/review.py",
+            "0c544319b12d3780d8a59e3df60cddbf620be882"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_AND_DECLARATION_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "Additional WorkItemScopeDraft/WorkItemRequestDraft and inspect_workitem_request D0 validation.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "d4a72de7428f5f149087f9e8fa982043e8f58840",
+        "path": "candidates/D4-R2/00_roles.sql",
+        "ref": "68ec99c673cceadffecf1d192371c10c328caa74",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [],
+        "content_read": true,
+        "review_depth": "SOURCE_TEXT_ROLE_CLASSIFICATION_NOT_ACCEPTANCE",
+        "disposition": "DISPOSABLE_SQL_ONLY",
+        "note": "00_roles: guarded disposable PG17 cluster, D4 NOLOGIN roles and private database; not migration.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "7e80a633ce54e4eaf17603103c8c705a266e5be9",
+        "path": "candidates/D4-R2/01_schema.sql",
+        "ref": "68ec99c673cceadffecf1d192371c10c328caa74",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [],
+        "content_read": true,
+        "review_depth": "SOURCE_TEXT_ROLE_CLASSIFICATION_NOT_ACCEPTANCE",
+        "disposition": "DISPOSABLE_SQL_ONLY",
+        "note": "01_schema: concatenated seven D0 Core DDLs with fixture ownership and run_heads allowlist edits; canonical database/0192..0204C sources exist; exact DDL semantic parity not asserted.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "167a5c03bd939845a81be3c2e51cd9270c6ead53",
+        "path": "candidates/D4-R2/02_policies.sql",
+        "ref": "68ec99c673cceadffecf1d192371c10c328caa74",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [],
+        "content_read": true,
+        "review_depth": "SOURCE_TEXT_ROLE_CLASSIFICATION_NOT_ACCEPTANCE",
+        "disposition": "DISPOSABLE_SQL_ONLY",
+        "note": "02_policies: fixture role-based RLS ENABLE/FORCE and synthetic tenant/company/environment guards; never apply as production policy.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "b81a5bac6dde3773d35d64e1af8abb538c837bfc",
+        "path": "candidates/D4-R2/03_owner_probe.sql",
+        "ref": "68ec99c673cceadffecf1d192371c10c328caa74",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [],
+        "content_read": true,
+        "review_depth": "SOURCE_TEXT_ROLE_CLASSIFICATION_NOT_ACCEPTANCE",
+        "disposition": "DISPOSABLE_SQL_ONLY",
+        "note": "03_owner_probe: privileged disposable guard, FORCE RLS owner negative read/insert checks, rollback.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "ed8d1df6cd711d670012721b7ba34012f560c1c3",
+        "path": "candidates/D4-R2/seed_a.sql",
+        "ref": "68ec99c673cceadffecf1d192371c10c328caa74",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [],
+        "content_read": true,
+        "review_depth": "SOURCE_TEXT_ROLE_CLASSIFICATION_NOT_ACCEPTANCE",
+        "disposition": "DISPOSABLE_SQL_ONLY",
+        "note": "seed_a: synthetic baseline scope, extra same-scope project/run; policy rows not coherent T1 history.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "0fa3bce639ae77ceeefa6c7a054643f9cfa15741",
+        "path": "candidates/D4-R2/seed_b.sql",
+        "ref": "68ec99c673cceadffecf1d192371c10c328caa74",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [],
+        "content_read": true,
+        "review_depth": "SOURCE_TEXT_ROLE_CLASSIFICATION_NOT_ACCEPTANCE",
+        "disposition": "DISPOSABLE_SQL_ONLY",
+        "note": "seed_b: cross-tenant fixture plus foreign project/run; policy rows not coherent T1 history.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "a4bddfe5d344a91a5dd41d0d868cc2753822b2a4",
+        "path": "candidates/D4-R2/seed_c.sql",
+        "ref": "68ec99c673cceadffecf1d192371c10c328caa74",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [],
+        "content_read": true,
+        "review_depth": "SOURCE_TEXT_ROLE_CLASSIFICATION_NOT_ACCEPTANCE",
+        "disposition": "DISPOSABLE_SQL_ONLY",
+        "note": "seed_c: cross-company fixture; policy rows not coherent T1 history.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "d0c655bdf40a15618e44b48480ec21a33f3dac90",
+        "path": "candidates/D4-R2/seed_d.sql",
+        "ref": "68ec99c673cceadffecf1d192371c10c328caa74",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [],
+        "content_read": true,
+        "review_depth": "SOURCE_TEXT_ROLE_CLASSIFICATION_NOT_ACCEPTANCE",
+        "disposition": "DISPOSABLE_SQL_ONLY",
+        "note": "seed_d: cross-environment fixture; policy rows not coherent T1 history.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "a33db3180e3b2f077176ea504bb9dce8baa1b698",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_THREE_STORE_DEV_20261125/current_r4_three_store.py",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [],
+        "content_read": true,
+        "review_depth": "SOURCE_TEXT_ROLE_CLASSIFICATION_NOT_ACCEPTANCE",
+        "disposition": "HISTORICAL_TEST_ONLY",
+        "note": "CurrentR4ThreeStoreTests: six D0 writer/Core/ORG/IAM cases; not original G7 runner, no product wiring.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "8d15fedbf9fc8696769d096fac95aaa639ab6d98",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R6_MVP_PROXY_TRANSPORT_20261126/compile.cjs",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [],
+        "content_read": true,
+        "review_depth": "SOURCE_TEXT_ROLE_CLASSIFICATION_NOT_ACCEPTANCE",
+        "disposition": "HISTORICAL_TOOL_ONLY",
+        "note": "compile.cjs transpiles test source TS to CommonJS; not frontend product code.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "91795f61dde8c05fbcba58c64c85a028db183428",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R6_MVP_PROXY_20261126/operations/start_r6_local.py",
+        "ref": "5d2fddb84502e0052afa75bac409a1f8aad8c1b5",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [],
+        "content_read": true,
+        "review_depth": "SOURCE_TEXT_ROLE_CLASSIFICATION_NOT_ACCEPTANCE",
+        "disposition": "HISTORICAL_TOOL_ONLY",
+        "note": "start_r6_local: reviewed checkout manifest/port/process composition; not authority or permission.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "40b5b9c32647b095982856d247080cbf59d5b0c9",
+        "path": "candidates/D4-R1/scope_contract.py",
+        "ref": "68ec99c673cceadffecf1d192371c10c328caa74",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [],
+        "content_read": true,
+        "review_depth": "SOURCE_TEXT_ROLE_CLASSIFICATION_NOT_ACCEPTANCE",
+        "disposition": "REVIEW_CONTRACT_HOLD",
+        "note": "D4-R1 review_checkout/review_release: structural scope and session/release facts only; compare identity_binding before any promotion.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "4339b401c52329fe44e11115c3979f8dbf3f4e3d",
+        "path": "candidates/D4-R2/probe.py",
+        "ref": "68ec99c673cceadffecf1d192371c10c328caa74",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [],
+        "content_read": true,
+        "review_depth": "SOURCE_TEXT_ROLE_CLASSIFICATION_NOT_ACCEPTANCE",
+        "disposition": "HISTORICAL_TEST_ONLY",
+        "note": "D4-R2 probe: opt-in read/rollback physical RLS checks; no role/server provisioning.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "56022c945a37cc6e970c52bf5e15f120996c2c23",
+        "path": "candidates/D4-R3/company_pg.py",
+        "ref": "68ec99c673cceadffecf1d192371c10c328caa74",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [],
+        "content_read": true,
+        "review_depth": "SOURCE_TEXT_ROLE_CLASSIFICATION_NOT_ACCEPTANCE",
+        "disposition": "HISTORICAL_TEST_ONLY",
+        "note": "D4-R3 CompanyFixture/LostAck, race and lost ACK physical test harness; no product wiring.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "ff419ec40cfd49edd218b8c0a13fc06f193c50aa",
+        "path": "candidates/D4-R4/session_probe.py",
+        "ref": "68ec99c673cceadffecf1d192371c10c328caa74",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [],
+        "content_read": true,
+        "review_depth": "SOURCE_TEXT_ROLE_CLASSIFICATION_NOT_ACCEPTANCE",
+        "disposition": "REVIEW_CONTRACT_HOLD",
+        "note": "D4-R4 inspect_connection: read-only session role/identity/table facts, rollback; not T1 or issuer, exact current equivalent unresolved.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "c8b4e4d33381497a1fd05763990cd52b647dff84",
+        "path": "candidates/D4-R6/probe_inventory.py",
+        "ref": "68ec99c673cceadffecf1d192371c10c328caa74",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [],
+        "content_read": true,
+        "review_depth": "SOURCE_TEXT_ROLE_CLASSIFICATION_NOT_ACCEPTANCE",
+        "disposition": "HISTORICAL_TOOL_ONLY",
+        "note": "D4-R6 expected_ids/verify_check_set: exact R2 fixture inventory.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "898b678fa3f63a27f038351a1991992d93019e95",
+        "path": "candidates/D4-R6/probe_r2_corrected.py",
+        "ref": "68ec99c673cceadffecf1d192371c10c328caa74",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [],
+        "content_read": true,
+        "review_depth": "SOURCE_TEXT_ROLE_CLASSIFICATION_NOT_ACCEPTANCE",
+        "disposition": "HISTORICAL_TEST_ONLY",
+        "note": "D4-R6 corrected R2 probe with exact check inventory; no live provisioning.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "8e65e4575a77b11c38c2d2e62ec91fc89d75e23c",
+        "path": "candidates/D5-C-R3/postgres_session.original.py",
+        "ref": "68ec99c673cceadffecf1d192371c10c328caa74",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-backend/app/core/transaction/postgres_session.py",
+            "47c055710b751de376c34b4f66fc9162eacbe71d"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_AND_DECLARATION_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "Original transport compared despite .original.py suffix: no old-only declarations; current strict preclaim HOLD and unknown cancellation handling.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "51f3bca1325c4f3b2efaeeed1c0a349f20cd9890",
+        "path": "candidates/D5-C/build_probe.py",
+        "ref": "68ec99c673cceadffecf1d192371c10c328caa74",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [],
+        "content_read": true,
+        "review_depth": "SOURCE_TEXT_ROLE_CLASSIFICATION_NOT_ACCEPTANCE",
+        "disposition": "HISTORICAL_TOOL_ONLY",
+        "note": "build_probe generates test-only wrapper pinned to original authority; explicitly never install in product.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "9f2c60f86060562fee4f21f28f1393fe6a59286f",
+        "path": "candidates/D5-C/fence_probe.py",
+        "ref": "68ec99c673cceadffecf1d192371c10c328caa74",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [],
+        "content_read": true,
+        "review_depth": "SOURCE_TEXT_ROLE_CLASSIFICATION_NOT_ACCEPTANCE",
+        "disposition": "HISTORICAL_TOOL_ONLY",
+        "note": "fence_probe is D0 diagnostic insertion; preclaim and inside-fence HOLD; no route.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "fa47acd32adb309896f762ec50e47bf26641adbb",
+        "path": "candidates/D5-D/intent_authority.original.py",
+        "ref": "68ec99c673cceadffecf1d192371c10c328caa74",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-backend/app/core/transaction/intent_authority.py",
+            "d492c6d3ea99214e28c0fa4e772139169bd39a17"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_AND_DECLARATION_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "Original authority compared despite suffix: no old-only declarations; canonical IAM bootstrap/check and claim restrictions.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "118db973fe9378994496f8ba7fdf081b8f49f31a",
+        "path": "candidates/D5-E/derive_fixture.py",
+        "ref": "68ec99c673cceadffecf1d192371c10c328caa74",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [],
+        "content_read": true,
+        "review_depth": "SOURCE_TEXT_ROLE_CLASSIFICATION_NOT_ACCEPTANCE",
+        "disposition": "REVIEW_EXPERIMENT_HOLD",
+        "note": "D5-E derive_fixture generates pinned publication experiment; distinct publication controls to compare against canonical authority, no product install.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "4498cc07e398908dbf2b7104354bb6d466b81446",
+        "path": "candidates/D5-G3/recover_and_run.py",
+        "ref": "68ec99c673cceadffecf1d192371c10c328caa74",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [],
+        "content_read": true,
+        "review_depth": "SOURCE_TEXT_ROLE_CLASSIFICATION_NOT_ACCEPTANCE",
+        "disposition": "HISTORICAL_TOOL_ONLY",
+        "note": "D5-G3 exact original runner recovery with pins; no PG/migration/product activation.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "b28788f46a39c282d79d29c4abd817ed5fc9de99",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/source/product/ai-company-os-backend/app/core/transaction/intent_authority.py",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-backend/app/core/transaction/intent_authority.py",
+            "d492c6d3ea99214e28c0fa4e772139169bd39a17"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_AND_DECLARATION_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "Historical authority variant same declaration names; current wrapper binds server-owned session check to D0 intent and claim.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "07717b71009f88c867e0dc3c390ddabe21c81fd6",
+        "path": "candidates/D4-R6/readiness.py",
+        "ref": "68ec99c673cceadffecf1d192371c10c328caa74",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-backend/app/core/orchestrator/readiness.py",
+            "776692c82f272335940bb3e7c3e2e23a3cd2dac2"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_AND_DECLARATION_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "FALSE_BASENAME_MATCH_REVIEW_ONLY",
+        "note": "D4-R6 readiness Review/review_gates/scope_review/outcome_review is gate inventory, not canonical scheduler ready_tasks; preserve review-only, do not overwrite scheduler.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      }
+    ],
+    "limitations": [
+      "Text/line/declaration review, not AST semantic equivalence, full DDL parity, executable validation, actual IAM/ORG/T1 or independent acceptance.",
+      "R4 kinds path-based; some SOURCE_OR_DDL are test/diagnostic/fixture. No denominator changes.",
+      "Read through pinned GitHub blob identifiers; no independent full current checkout or full Design Master revalidation in this read-only round."
+    ],
+    "next": "Remaining 40 SOURCE_OR_DDL (primarily frontend). Review distinct D4 scope/session and D5 publication experiments against existing canonical contracts; preserve HOLD. Then reconcile 128 tests and 34 tools. Do not restart known valid tests.",
+    "rollback": "Revert only this governance JSON delta; product tree untouched."
   }
 }
