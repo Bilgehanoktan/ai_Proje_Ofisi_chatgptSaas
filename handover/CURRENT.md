@@ -310,3 +310,7 @@ Promoted verified official-pinned A10 (10 IAM/ORG/Authority files) and B2 (2 Mod
 
 ## 2026-12-13 — T02 pipeline exact D0SessionResolver & SessionObservation guard
 Hardened `run_connected_workitem_pipeline` to require exact `D0SessionResolver` and `SessionObservation` types plus `D0_SCOPE`, `agent_instance_id is None`, `decision=='HOLD'`, `grant_allowed is False`, `dispatch_allowed is False`. Added 3 negative/durable tests (duck-typed resolver, subclassed resolver, durable SQLite revocation during readback): 12/12 targeted PASS, canonical/candidate manifests 611/612 MATCH. Real HUMAN/ORG authority, protected COMMIT, CL05/C1, and independent IV remain HOLD.
+
+
+## 2026-12-13 — E07-07 historical P08 reader restore
+Exact P08 source restored (d3706810); 12/12 input pins, 22/22 selected D0 local tests. Actual agent geometry/T07/E10, current writer/Next HTTP and independent acceptance remain HOLD/NOT_RUN. [Catalog](../catalog/revisions/H01_E07_07_P08_RESTORE_20261213.json) · [Raw log](../tests/evidence/H01_E07_07_P08_RESTORE_20261213.log). Scoped normal revert; no migration.

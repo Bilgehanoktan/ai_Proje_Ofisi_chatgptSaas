@@ -109,3 +109,50 @@ class OfficeWorkbenchTests(TestCase):
         v=Draft202012Validator(json.loads((root/'contracts/source/office.workbench.projection.schema.json').read_text()))
         for c in json.loads((root/'tests/office_workbench_cases.json').read_text()):
             with self.subTest(c=c['name']): self.assertEqual(v.is_valid(c['body']),c['valid'])
+
+    def test_historical_p08_rejects_view_and_trigger(self):
+        for sql in ('ALTER TABLE sample_event RENAME TO event_original; CREATE VIEW sample_event AS SELECT * FROM event_original;',
+                    'CREATE TABLE unrelated(id); CREATE TRIGGER injected AFTER INSERT ON unrelated BEGIN SELECT 1; END;'):
+            with self.subTest(sql=sql):
+                self.path.unlink(missing_ok=True); seed(self.path,5)
+                with closing(sqlite3.connect(self.path)) as db, db: db.executescript(sql)
+                before=sha256(self.path.read_bytes()).hexdigest()
+                self.assertEqual(self.get().status_code,503)
+                self.assertEqual(sha256(self.path.read_bytes()).hexdigest(),before)
+
+    def test_historical_p08_rejects_sidecars(self):
+        seed(self.path,5)
+        for suffix in ('-wal','-shm','-journal'):
+            with self.subTest(suffix=suffix):
+                sidecar=Path(str(self.path)+suffix); sidecar.touch()
+                try:
+                    before=sha256(self.path.read_bytes()).hexdigest()
+                    self.assertEqual(self.get().status_code,503)
+                    self.assertTrue(sidecar.exists())
+                    self.assertEqual(sha256(self.path.read_bytes()).hexdigest(),before)
+                finally: sidecar.unlink(missing_ok=True)
+
+    def test_historical_p08_rejects_oversized_store(self):
+        seed(self.path,5)
+        with self.path.open('ab') as handle: handle.truncate(8*1024*1024+1)
+        with patch('app.core.development_review.office_workbench.sqlite3.connect') as connect:
+            self.assertEqual(self.get().status_code,503)
+            connect.assert_not_called()
+
+    def test_historical_p08_rejects_wal_mode(self):
+        seed(self.path,5)
+        with closing(sqlite3.connect(self.path)) as db:
+            self.assertEqual(db.execute('PRAGMA journal_mode=WAL').fetchone(),('wal',))
+        self.assertEqual(self.get().status_code,503)
+
+    def test_historical_p08_authorizer_and_pair_compatibility(self):
+        from app.core.development_review.office_workbench import _workbench_snapshot
+        seed(self.path,5)
+        with closing(sqlite3.connect(self.path)) as db,db:
+            db.execute('CREATE TABLE sample_pair(id INTEGER PRIMARY KEY)')
+        self.assertEqual(self.get().status_code,200)
+        before=sha256(self.path.read_bytes()).hexdigest()
+        with _workbench_snapshot(self.path) as db:
+            for sql in ('SELECT * FROM sample_pair','DELETE FROM sample_task','PRAGMA query_only=OFF','SELECT random()'):
+                with self.subTest(sql=sql), self.assertRaises(sqlite3.DatabaseError): db.execute(sql).fetchall()
+        self.assertEqual(sha256(self.path.read_bytes()).hexdigest(),before)
