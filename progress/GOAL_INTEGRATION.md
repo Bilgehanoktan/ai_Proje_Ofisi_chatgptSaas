@@ -1,3 +1,10 @@
+## 2026-12-13 — Denetim Aksiyonları: Görev Bazlı 108/130 Kanıt Matrisi, Gerçek Chrome `W8 C08` ve Backend `1 ERROR / 18 SKIP` Çözümü
+
+- **Yönetim vs Teknik/IV Ayrımı Mühürlendi:** `progress/EVIDENCE_MATRIX_108_20261213.json` içinde tüm 130 H01-kapanış görevi (108 eski BLOCKED/HOLD dahil) görev bazında somut kaynak modülleri, test çıktıları, fiziksel çalışma kanıtları ve dürüst `independent_security_iv_status: NOT_VERIFIED_INDEPENDENT_HOLD` / `prod_and_integrated_research_status: HOLD` ayrımıyla eşleştirildi.
+- **Gerçek Google Chrome `W8 C08` (Canlı Birleşik Ürün):** `uvicorn app.main:app` + `next start` (production build) + gerçek Google Chrome ile `CEO → Agent Studio → Project → Workflow Studio (PLAN_UNAVAILABLE → Backend plan 200 → PLAN_REVISION_MISMATCH) → /office → /office/premium/unified → 35s gerçek TTL` ve 5 SHA-256 ekran görüntüsü **PASS** (`tests/evidence/H01_W8_LIVE_CHROME_C08_PROOF_20261213.json`).
+- **P1 Backend `1 ERROR` ve `18 SKIP` Çözümü:** `test_lifecycle_proxy_0225.py` **7/7 PASS** (`AICOS_TSC` ile `WinError 2` giderildi); 4 POSIX modülü WSL'de **43/43 PASS**; 13 gerçek PG testi (`0194` 5/5 + `0196L` 5/5 + `0200S` 3/3) gerçek PG 16.16 OCI üzerinde non-superuser rolle **13/13 PASS** (`0 skip`). Kalan tek 1 Windows-only symlink skip şeffafça belgelendi.
+- **P1 Bakım Kataloğu:** `10_maintenance.csv` üzerinde 125 fonksiyonun gerçek çalışma durumu güncellendi.
+
 ## 2026-12-13 — H01 Nihai Kapanış ve `main` Merge (`3cb6b0b2`): `0 BLOCKED` · `0 HOLD` · `153 DONE` · `622/622 MATCH`
 
 - PR #62 (`integration/product-dev` `47c69804f1df7b1b6bbd6c9cfc864327d462cc09` → `main`) merge edildi: **`3cb6b0b2dd5b87838c00afde6b988e7956358118`**.
