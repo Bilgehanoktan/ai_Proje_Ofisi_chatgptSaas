@@ -3068,5 +3068,35 @@
     "product_changes": 0,
     "acceptance_delta": 0,
     "rollback": "Normal scoped governance revert; no product changes."
+  },
+  "live_5studios_and_p1_criteria_20261214": {
+    "date": "2026-12-14",
+    "canonical_commit": "651175bc1c9d4930f77daef8373aa4ab56ae7484",
+    "manifest_blob": "f7e0f7d008dfdf158e931e47ba2bce50a874c309",
+    "manifest_entries": 637,
+    "main_commit_untouched": "3cb6b0b2dd5b87838c00afde6b988e7956358118",
+    "status": "VERIFIED_LIVE_5STUDIOS_AND_P1_REMAINING_CRITERIA_PG16_CHROME_PASS_NO_DONE_PROMOTION",
+    "unit_tests": "12/12 PASS (test_planned_26_modules + test_research_workitem_router, 0.793s)",
+    "live_5_studios_proof": "tests/evidence/live-studios-20261213/H01_LIVE_5STUDIOS_CHROME_PG16_PROOF_20261213.json",
+    "p1_pg16_proof": "tests/evidence/H01_PLANNED_26_PG16_PROOF_20261213.json",
+    "live_research_proof": "tests/evidence/research-live-20261213/H01_LIVE_RESEARCH_E2E_PROOF_20261213.json",
+    "five_studios_verified": {
+      "E05-10": "GET /api/v1/studios/memory -> HTTP 200 LIVE_MEMORY_METADATA_HOLD (retrieval_allowed=false, freshness=CURRENT)",
+      "E07-10": "GET /api/v1/studios/projects -> HTTP 200 LIVE_PROJECT_STUDIO_HOLD (historical_fixture_mixed=false) + HTTP 409 PLAN_REVISION_MISMATCH in Chrome",
+      "E07-12": "GET /api/v1/studios/organization -> HTTP 200 LIVE_ORG_STUDIO_HOLD (units=1, memberships=3; replaces 503)",
+      "E07-13": "GET /api/v1/studios/agents -> HTTP 200 LIVE_AGENT_STUDIO_HOLD (static_template=false, instances=1, runs=1)",
+      "E07-16": "GET /api/v1/studios/finance -> HTTP 200 LIVE_FINANCE_STUDIO_HOLD (limit=2000, settled=265, released=298, available=1735, spend_allowed=false) + UNKNOWN in Chrome",
+      "negative_security": "cross-tenant 403 T02_AUTHZ_DENIED, revoked session 403 in Chrome, stale revision 409 in Chrome, client clock 422 CLIENT_CLOCK_FORBIDDEN"
+    },
+    "p1_remaining_criteria_verified_pg16": {
+      "saas": "consume_monthly_quota_atomic (+ E10_09_MONTHLY_QUOTA_EXCEEDED), verify_backup_restore_precheck (+ E10_14_BACKUP_SHA256_MISMATCH)",
+      "excel": "parse_locale_date, detect_mapping_drift (XW1_02_MAPPING_DRIFT_DETECTED), QUARANTINE_HOLD -> restore_xw1_from_quarantine",
+      "obligation": "ERR_TIMEZONE_GAP, ERR_TIMEZONE_FOLD_AMBIGUOUS, compute_dst_aware_recurrence (dst_changed=true)"
+    },
+    "screenshots": {
+      "01-live-studios-revoked-403.png": "sha256:175a7ccb362c602eef130cfe7b947d1df380120858d52cd1f2857ae30c9c36c3",
+      "02-live-studios-stale-409.png": "sha256:56d7869266967df5a7737c6e17027a7de90895bfe0ce00f88ca2506e28d3ac7d",
+      "03-live-studios-finance-200.png": "sha256:5fdace005b5fb5fbacd88d683a959711f40b02a1005b9e441c3b19d50d75f0a8"
+    }
   }
 }
