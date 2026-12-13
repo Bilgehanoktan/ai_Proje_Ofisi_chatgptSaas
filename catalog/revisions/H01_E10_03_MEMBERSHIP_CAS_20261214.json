@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-14",
+  "classification": "SCOPED_SOURCE_CANDIDATE_SQLITE_DIALECT_INTERLEAVING_AND_PREDICATE_DIAGNOSTICS_NOT_POSTGRESQL_ACCEPTANCE",
+  "base": "651175bc1c9d4930f77daef8373aa4ab56ae7484",
+  "governance": "a41891585ffffd6d3c4ab69577d062ac6480e1a0",
+  "tasks": [
+    "E10-03",
+    "E10-06",
+    "E01-05",
+    "E01-06",
+    "E01-12"
+  ],
+  "source": {
+    "path": "product/ai-company-os-backend/app/core/transaction/postgres_t02_iam_org_store.py",
+    "preimage_blob": "9ff052b9ef98a1868867069d72d733e63881753a",
+    "preimage": {
+      "sha": "34ac2641fe9eb5082947a09563674cec3250468582a7b1c320070c4f0b446373",
+      "len": 25574
+    },
+    "postimage": {
+      "sha": "d4c2cd7fe7c0879cca5dbc1a5c91a7f13b544588d0ba8bcc6715da510184d05a",
+      "len": 26018
+    }
+  },
+  "test": {
+    "path": "product/ai-company-os-backend/tests/test_postgres_t02_t05_iam_org_ceo.py",
+    "preimage_blob": "a6270be32ade8a3455b77c10a9173ecebed2385f",
+    "postimage": {
+      "sha": "02cde50bd5b48c7623b15343fe7ce891d593957912f44c506c8d9f6578ffc143",
+      "len": 25870
+    },
+    "original_product_suite": "NOT_RUN",
+    "new_methods": [
+      "test_e10_03_first_membership_race_cas_preserves_winner",
+      "test_e10_06_non_exact_action_uniformly_denied_before_sql"
+    ]
+  },
+  "manifest_entries": 637,
+  "local_diagnostics": {
+    "membership": "6/6 PASS; exact function fragments, two SQLite connections, explicit SQL dialect translation, deterministic interleaving; baseline reproduction passed",
+    "predicate": "4/4 PASS; isolated exact predicate; baseline TypeError/subclass acceptance reproduced",
+    "source_fragment_sha256": "de15258f7bec897a3d0673ee6937c525e83d158244fe872e2e308a2b28a5f931",
+    "digest_fragment_sha256": "c0c30ea06347508e7040207818c4be58f4f96f0778a7f843ff40af56629bb150",
+    "postimage_fragment_sha256": "5bace2ffe755d14faad6623909a495985fd021fbdad97dbdb2673e90df76f8ca"
+  },
+  "physical_pg16": "NOT_RUN",
+  "independent_security_iv": "HOLD",
+  "protected_commit": "HOLD",
+  "canonical_promotion": "HOLD_PENDING_EXACT_PRODUCT_REGRESSION_AND_PHYSICAL_RACE",
+  "root_cause": "SELECT FOR UPDATE locks no absent row; ON CONFLICT overwrote a concurrent first insert with the same revision.",
+  "fix": "CAS in ON CONFLICT DO UPDATE WHERE existing revision = proposed revision - 1; RETURNING checked. Explicit conflict; retry entire caller transaction only after rollback and revalidation. Exact action type before set membership.",
+  "maintenance": {
+    "symptom": "Same membership revision with different digest/role or unexpected malformed action error.",
+    "diagnosis": "Inspect scope tuple, membership revision, digest, current unit, and two transaction traces. Do not log credentials.",
+    "rollback": "Normal scoped revert of source/test/manifest; never downgrade persisted revisions or erase evidence."
+  },
+  "no_schema_api_dependency_or_authority_expansion": true
+}

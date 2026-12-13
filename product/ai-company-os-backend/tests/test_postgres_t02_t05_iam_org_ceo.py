@@ -133,7 +133,16 @@ class _FakeT02T05Cursor:
 
         if "INSERT INTO t02_iam_org_candidate.org_memberships" in sql:
             t, c, e, pid, pr, uid, role, can_c, can_r, act, rev, dig = params
-            self.memberships[(t, c, e, pid, pr)] = {
+            hook = getattr(self, "before_membership_insert", None)
+            if hook is not None:
+                self.before_membership_insert = None
+                hook()
+            key = (t, c, e, pid, pr)
+            current = self.memberships.get(key)
+            if "RETURNING membership_revision" in sql and current is not None:
+                if current["membership_revision"] != rev - 1:
+                    return
+            self.memberships[key] = {
                 "unit_id": uid,
                 "role_name": role,
                 "can_create_workitem": can_c,
@@ -142,6 +151,8 @@ class _FakeT02T05Cursor:
                 "membership_revision": rev,
                 "membership_digest": dig,
             }
+            if "RETURNING membership_revision" in sql:
+                self._result = (rev,)
             return
 
         if "FROM t02_iam_org_candidate.iam_sessions s" in sql:
@@ -365,6 +376,45 @@ class TestPostgresT02T05IamOrgCeo(unittest.TestCase):
             tx_id="tx-1",
             audit_digest=SHA_C,
         )
+
+    def test_e10_03_first_membership_race_cas_preserves_winner(self) -> None:
+        def grant(role):
+            return grant_project_membership(
+                self.cur, scope=self.scope, project_id="proj-race",
+                principal_id="human-ceo-1", unit_id="unit-exec", role_name=role,
+                can_create_workitem=True, can_read_workitem=True,
+            )
+
+        winner = []
+        self.cur.before_membership_insert = lambda: winner.append(grant("Reviewer"))
+        with self.assertRaisesRegex(T03StoreConflictError, "T02_MEMBERSHIP_REVISION_CAS_CONFLICT"):
+            grant("CEO")
+        key = ("t1", "c1", "d0", "proj-race", "human-ceo-1")
+        self.assertEqual(self.cur.memberships[key]["role_name"], "Reviewer")
+        self.assertEqual(self.cur.memberships[key]["membership_revision"], 1)
+        self.assertEqual(self.cur.memberships[key]["membership_digest"], winner[0]["org_membership_digest"])
+        retry = grant("CEO")
+        self.assertEqual(retry["membership_revision"], 2)
+        self.assertEqual(self.cur.memberships[key]["membership_digest"], retry["org_membership_digest"])
+
+    def test_e10_06_non_exact_action_uniformly_denied_before_sql(self) -> None:
+        class ForgedAction(str):
+            def __hash__(self):
+                return hash("READ")
+
+            def __eq__(self, other):
+                return other == "READ"
+
+        for action in ([], {}, None, ForgedAction("FORGED"), "UNKNOWN"):
+            with self.subTest(action=action):
+                before = len(self.cur.queries)
+                with self.assertRaisesRegex(T02AuthzDeniedError, "T02_AUTHZ_DENIED"):
+                    authorize_human_action_for_write(
+                        self.cur, scope=self.scope, credential=VALID_CRED,
+                        project_id="proj-1", action=action, now_epoch=1500,
+                        expected_issuer_ref="issuer-main",
+                    )
+                self.assertEqual(len(self.cur.queries), before)
 
     def test_e01_01_to_06_authorized_human_for_share_fence(self) -> None:
         ctx = authorize_human_action_for_write(
