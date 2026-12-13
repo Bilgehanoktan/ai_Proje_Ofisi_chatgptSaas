@@ -23,7 +23,17 @@ export async function GET(
       return Response.json({outcome: 'DENIED', reason: 'T02_AUTHZ_DENIED'}, {status: 403, headers: NO_STORE});
     }
     const qs = new URLSearchParams();
-    for (const key of ['tenant_id', 'company_id', 'environment_id', 'project_id', 'expected_issuer_ref', 'workitem_id', 'expected_plan_revision']) {
+    for (const key of [
+      'tenant_id',
+      'company_id',
+      'environment_id',
+      'project_id',
+      'expected_issuer_ref',
+      'workitem_id',
+      'expected_plan_revision',
+      'expected_provenance_digest',
+      'expected_membership_revision',
+    ]) {
       const val = url.searchParams.get(key);
       if (val !== null && val !== '') qs.set(key, val);
     }

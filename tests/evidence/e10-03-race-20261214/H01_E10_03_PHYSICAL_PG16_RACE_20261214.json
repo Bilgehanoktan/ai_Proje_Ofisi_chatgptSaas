@@ -1,0 +1,79 @@
+{
+  "classification": "ISOLATED_DEV_PHYSICAL_PG16_MEMBERSHIP_CAS",
+  "results": [
+    {
+      "outcome": "CONFLICT",
+      "role": "Reviewer",
+      "backend_pid": 587
+    },
+    {
+      "outcome": "COMMITTED",
+      "role": "Engineer",
+      "receipt": {
+        "project_id": "race-c264f2be049c4ec48dbb4450ab5fe41c",
+        "principal_id": "synthetic-cea3882a04764227b242335d67a12e26",
+        "unit_id": "unit-race-01",
+        "department_name": "Engineering",
+        "team_name": "Core",
+        "role_name": "Engineer",
+        "can_create_workitem": true,
+        "can_read_workitem": true,
+        "active": true,
+        "membership_revision": 1,
+        "org_membership_digest": "sha256:805c0bef103725eff16ff5633862a571b9e836003beaf749c733693f83966c6f"
+      },
+      "backend_pid": 588
+    }
+  ],
+  "before": [
+    "Engineer",
+    1,
+    "sha256:805c0bef103725eff16ff5633862a571b9e836003beaf749c733693f83966c6f"
+  ],
+  "after": [
+    "Reviewer",
+    2,
+    "sha256:88ee32d7f5d14b0bd29600c5532cd4a07281a315f706237a1cba699d083eb25a"
+  ],
+  "retry": {
+    "project_id": "race-c264f2be049c4ec48dbb4450ab5fe41c",
+    "principal_id": "synthetic-cea3882a04764227b242335d67a12e26",
+    "unit_id": "unit-race-01",
+    "department_name": "Engineering",
+    "team_name": "Core",
+    "role_name": "Reviewer",
+    "can_create_workitem": true,
+    "can_read_workitem": true,
+    "active": true,
+    "membership_revision": 2,
+    "org_membership_digest": "sha256:88ee32d7f5d14b0bd29600c5532cd4a07281a315f706237a1cba699d083eb25a"
+  },
+  "status": "PASS",
+  "reader_backend_pid": 589,
+  "project_id": "race-c264f2be049c4ec48dbb4450ab5fe41c",
+  "principal_id": "synthetic-cea3882a04764227b242335d67a12e26",
+  "distinct_writer_backends": true,
+  "source": {
+    "commit": "23937cdeffc13ee512d018776098edf9f023c607",
+    "runner_blob": "9745451d05e7d88dd26b5febaccf005df470b295",
+    "source_blobs": {
+      "product/ai-company-os-backend/app/core/transaction/postgres_t02_iam_org_store.py": "f864535051eecc16a5df5eb18e40dac9f713e5ab",
+      "product/ai-company-os-backend/tests/test_postgres_t02_t05_iam_org_ceo.py": "339cab7e378cc157ea17ed291b91ab1959577840",
+      "product/ai-company-os-backend/app/core/transaction/postgres_t03_workitem_store.py": "6782ea39c09c543f2313feb4388503ba0cc4290c",
+      "product/ai-company-os-backend/app/core/transaction/postgres_session.py": "47c055710b751de376c34b4f66fc9162eacbe71d",
+      "product/ai-company-os-backend/app/core/transaction/port.py": "759ca143c81fa4acecc6ef6a8c6bef89ef8985d6",
+      "product/ai-company-os-backend/app/core/iam_session.py": "f7ff04f47e237db68372f5fe927fc1a4c04c1c4d",
+      "product/SOURCE_MANIFEST.json": "39bd7c16e7dc79dd63e62fdd3116fbbc545b3ccd",
+      "tests/integration/cl06_d0/psycopg_connection_factory.py": "ad44a254aaf22dc0c703a0b80449a93ac26df022",
+      "tests/integration/cl06_d0/cl06_product_admission_snapshot_probe.py": "ef5d0c60e6797c7698f1dc1efc41b27de6a4a446"
+    }
+  },
+  "lock_sha256": "9ab1d70b2c200fd8b63fd4fb4e73b1b67ea89c79ce03221d49df330964ab9f97",
+  "database": "aicos_d0_race",
+  "role": "cl06_d0_runner",
+  "server_version_num": "160016",
+  "socket_only": true,
+  "forced_org_rls": true,
+  "protected_commit_ratified": false,
+  "independent_acceptance": "HOLD"
+}

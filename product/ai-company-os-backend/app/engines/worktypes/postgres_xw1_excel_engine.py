@@ -102,6 +102,8 @@ def validate_ooxml_package_safe(raw_bytes: bytes) -> dict[str, Any]:
             lower = name.lower()
             if any(lower.endswith(ext) for ext in _FORBIDDEN_OOXML_EXTS) or "vbaproject" in lower:
                 raise T03StoreError("XW1_01_MACRO_OR_BINARY_REJECTED")
+            if "externallinks/" in lower or lower.endswith("externallinks.xml"):
+                raise T03StoreError("XW1_01_EXTERNAL_LINK_REJECTED")
             total_uncompressed += info.file_size
             if total_uncompressed > _MAX_UNCOMPRESSED_BYTES:
                 raise T03StoreError("XW1_01_ZIP_BOMB_REJECTED")
@@ -109,20 +111,192 @@ def validate_ooxml_package_safe(raw_bytes: bytes) -> dict[str, Any]:
                 content = zf.read(name)
                 if b"<!DOCTYPE" in content or b"<!ENTITY" in content:
                     raise T03StoreError("XW1_01_XXE_DOCTYPE_REJECTED")
+                if lower.endswith(".rels") and b'TargetMode="External"' in content:
+                    raise T03StoreError("XW1_01_EXTERNAL_LINK_REJECTED")
             names.append(name)
     if "[Content_Types].xml" not in names:
         raise T03StoreError("XW1_01_MISSING_CONTENT_TYPES")
     return {"source_sha256": _sha256_bytes(raw_bytes), "member_count": len(names), "total_uncompressed_bytes": total_uncompressed}
 
 
+_FORBIDDEN_FORMULA_FUNCS = frozenset({"WEBSERVICE", "HYPERLINK", "IMPORTXML", "IMPORTDATA", "INDIRECT", "OFFSET", "EVAL"})
+_FORMULA_TOKEN_RE = re.compile(
+    r'\s*(?:'
+    r'(?P<STRING>"(?:""|[^"])*")'
+    r'|(?P<RANGE>\$?[A-Za-z]{1,3}\$?[1-9][0-9]{0,5}:\$?[A-Za-z]{1,3}\$?[1-9][0-9]{0,5})'
+    r'|(?P<NUMBER>(?:[0-9]+\.[0-9]+|[0-9]+)(?:[eE][+-]?[0-9]+)?)'
+    r'|(?P<IDENT>\$?[A-Za-z_][A-Za-z0-9_.$]*)'
+    r'|(?P<OP><>|<=|>=|[+\-*/^=<>])'
+    r'|(?P<LPAREN>\()'
+    r'|(?P<RPAREN>\))'
+    r'|(?P<COMMA>,)'
+    r'|(?P<BAD>.)'
+    r')'
+)
+_CELL_EXACT_RE = re.compile(r"^\$?([A-Z]{1,3})\$?([1-9][0-9]{0,5})$")
+_MAX_RANGE_CELLS = 1024
+
+
+def _col_to_num(col: str) -> int:
+    n = 0
+    for ch in col:
+        n = n * 26 + (ord(ch) - ord("A") + 1)
+    return n
+
+
+def _num_to_col(num: int) -> str:
+    out: list[str] = []
+    while num > 0:
+        num, rem = divmod(num - 1, 26)
+        out.append(chr(ord("A") + rem))
+    return "".join(reversed(out))
+
+
+def _expand_cell_range(rng: str) -> list[str]:
+    start_s, end_s = rng.upper().split(":", 1)
+    m1 = _CELL_EXACT_RE.match(start_s)
+    m2 = _CELL_EXACT_RE.match(end_s)
+    if not m1 or not m2:
+        raise T03StoreError(f"XW1_03_INVALID_RANGE:{rng}")
+    c1, r1 = _col_to_num(m1.group(1)), int(m1.group(2))
+    c2, r2 = _col_to_num(m2.group(1)), int(m2.group(2))
+    c_lo, c_hi = min(c1, c2), max(c1, c2)
+    r_lo, r_hi = min(r1, r2), max(r1, r2)
+    if (c_hi - c_lo + 1) * (r_hi - r_lo + 1) > _MAX_RANGE_CELLS:
+        raise T03StoreError(f"XW1_03_RANGE_TOO_LARGE:{rng}")
+    return [f"{_num_to_col(c)}{r}" for c in range(c_lo, c_hi + 1) for r in range(r_lo, r_hi + 1)]
+
+
+def parse_formula_ast(expr: str) -> dict[str, Any]:
+    """WT-XW1-03: True recursive-descent tokenizer & AST parser (strings never leak as cell refs)."""
+    if not isinstance(expr, str) or not expr.startswith("=") or len(expr.strip()) <= 1:
+        raise T03StoreError("XW1_03_INVALID_FORMULA")
+    tokens: list[tuple[str, str]] = []
+    pos = 1
+    body = expr
+    while pos < len(body):
+        m = _FORMULA_TOKEN_RE.match(body, pos)
+        if not m or m.end() == pos:
+            raise T03StoreError(f"XW1_03_FORMULA_SYNTAX_ERROR:pos={pos}")
+        kind = m.lastgroup or "BAD"
+        val = m.group(kind)
+        if kind == "BAD":
+            raise T03StoreError(f"XW1_03_FORMULA_SYNTAX_ERROR:char={val}")
+        tokens.append((kind, val))
+        pos = m.end()
+    if not tokens:
+        raise T03StoreError("XW1_03_FORMULA_SYNTAX_ERROR:empty")
+
+    idx = 0
+    deps: set[str] = set()
+
+    def peek() -> tuple[str, str] | None:
+        return tokens[idx] if idx < len(tokens) else None
+
+    def consume(expected: str | None = None) -> tuple[str, str]:
+        nonlocal idx
+        if idx >= len(tokens):
+            raise T03StoreError("XW1_03_FORMULA_SYNTAX_ERROR:unexpected_eof")
+        tok = tokens[idx]
+        if expected is not None and tok[0] != expected:
+            raise T03StoreError(f"XW1_03_FORMULA_SYNTAX_ERROR:expected={expected},got={tok[0]}")
+        idx += 1
+        return tok
+
+    def parse_cmp() -> dict[str, Any]:
+        node = parse_add()
+        while (t := peek()) is not None and t[0] == "OP" and t[1] in ("=", "<>", "<", "<=", ">", ">="):
+            op = consume()[1]
+            node = {"type": "binop", "op": op, "left": node, "right": parse_add()}
+        return node
+
+    def parse_add() -> dict[str, Any]:
+        node = parse_mul()
+        while (t := peek()) is not None and t[0] == "OP" and t[1] in ("+", "-"):
+            op = consume()[1]
+            node = {"type": "binop", "op": op, "left": node, "right": parse_mul()}
+        return node
+
+    def parse_mul() -> dict[str, Any]:
+        node = parse_pow()
+        while (t := peek()) is not None and t[0] == "OP" and t[1] in ("*", "/"):
+            op = consume()[1]
+            node = {"type": "binop", "op": op, "left": node, "right": parse_pow()}
+        return node
+
+    def parse_pow() -> dict[str, Any]:
+        node = parse_unary()
+        while (t := peek()) is not None and t[0] == "OP" and t[1] == "^":
+            op = consume()[1]
+            node = {"type": "binop", "op": op, "left": node, "right": parse_unary()}
+        return node
+
+    def parse_unary() -> dict[str, Any]:
+        if (t := peek()) is not None and t[0] == "OP" and t[1] in ("+", "-"):
+            op = consume()[1]
+            return {"type": "unary", "op": op, "operand": parse_unary()}
+        return parse_primary()
+
+    def parse_primary() -> dict[str, Any]:
+        t = peek()
+        if t is None:
+            raise T03StoreError("XW1_03_FORMULA_SYNTAX_ERROR:missing_operand")
+        kind, val = t
+        if kind == "NUMBER":
+            consume()
+            return {"type": "number", "value": val}
+        if kind == "STRING":
+            consume()
+            return {"type": "string", "value": val[1:-1].replace('""', '"')}
+        if kind == "RANGE":
+            consume()
+            cells = _expand_cell_range(val)
+            deps.update(cells)
+            return {"type": "range", "ref": val.upper().replace("$", ""), "cells": cells}
+        if kind == "LPAREN":
+            consume("LPAREN")
+            inner = parse_cmp()
+            consume("RPAREN")
+            return inner
+        if kind == "IDENT":
+            consume()
+            upper = val.upper()
+            if (nxt := peek()) is not None and nxt[0] == "LPAREN":
+                if upper in _FORBIDDEN_FORMULA_FUNCS:
+                    raise T03StoreError(f"XW1_03_FORBIDDEN_FORMULA_FUNCTION:{upper}")
+                consume("LPAREN")
+                args: list[dict[str, Any]] = []
+                if (p := peek()) is not None and p[0] != "RPAREN":
+                    args.append(parse_cmp())
+                    while (p2 := peek()) is not None and p2[0] == "COMMA":
+                        consume("COMMA")
+                        args.append(parse_cmp())
+                consume("RPAREN")
+                return {"type": "call", "func": upper, "args": args}
+            m_cell = _CELL_EXACT_RE.match(upper)
+            if m_cell:
+                ref = f"{m_cell.group(1)}{m_cell.group(2)}"
+                deps.add(ref)
+                return {"type": "cell", "ref": ref}
+            if upper in ("TRUE", "FALSE"):
+                return {"type": "bool", "value": upper == "TRUE"}
+            raise T03StoreError(f"XW1_03_FORMULA_SYNTAX_ERROR:unknown_ident={val}")
+        raise T03StoreError(f"XW1_03_FORMULA_SYNTAX_ERROR:unexpected={kind}")
+
+    ast_root = parse_cmp()
+    if idx != len(tokens):
+        raise T03StoreError(f"XW1_03_FORMULA_SYNTAX_ERROR:trailing={tokens[idx][1]}")
+    return {"ast": ast_root, "dependencies": sorted(deps)}
+
+
 def parse_formula_ast_and_check_cycles(formulas: dict[str, str]) -> dict[str, list[str]]:
-    """WT-XW1-03: Extract formula dependency graph and reject circular references deterministically."""
+    """WT-XW1-03: Parse formulas with true AST parser, extract dependency graph, and reject cycles deterministically."""
     graph: dict[str, list[str]] = {}
     for cell, expr in formulas.items():
-        if not expr.startswith("="):
+        if not isinstance(expr, str) or not expr.startswith("="):
             raise T03StoreError(f"XW1_03_INVALID_FORMULA:{cell}")
-        deps = sorted({m.group(1) for m in _CELL_REF_RE.finditer(expr[1:].upper())})
-        graph[cell.upper()] = deps
+        parsed = parse_formula_ast(expr)
+        graph[cell.upper()] = parsed["dependencies"]
 
     # Standard 3-color DFS cycle detection
     color: dict[str, int] = {}
@@ -144,18 +318,27 @@ def parse_formula_ast_and_check_cycles(formulas: dict[str, str]) -> dict[str, li
 
 
 def parse_locale_decimal(raw: str, *, locale: str = "tr-TR") -> Decimal:
-    """WT-XW1-04: Exact Decimal numeric parsing with explicit locale semantics (no float rounding)."""
+    """WT-XW1-04: Exact finite Decimal numeric parsing with explicit locale & grouping semantics (no float rounding)."""
     s = raw.strip()
+    if not s:
+        raise T03StoreError(f"XW1_04_INVALID_NUMBER:{raw}")
     if locale in ("tr-TR", "de-DE"):
+        if not re.fullmatch(r"[+-]?(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d+)?", s):
+            raise T03StoreError(f"XW1_04_INVALID_GROUPING_OR_NUMBER:{raw}")
         normalized = s.replace(".", "").replace(",", ".")
     elif locale in ("en-US", "en-GB"):
+        if not re.fullmatch(r"[+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?", s):
+            raise T03StoreError(f"XW1_04_INVALID_GROUPING_OR_NUMBER:{raw}")
         normalized = s.replace(",", "")
     else:
         raise T03StoreError(f"XW1_04_UNSUPPORTED_LOCALE:{locale}")
     try:
-        return Decimal(normalized)
+        val = Decimal(normalized)
     except InvalidOperation as exc:
         raise T03StoreError(f"XW1_04_INVALID_NUMBER:{raw}") from exc
+    if not val.is_finite():
+        raise T03StoreError(f"XW1_04_NON_FINITE_NUMBER:{raw}")
+    return val
 
 
 def parse_locale_date(raw: str, *, locale: str = "tr-TR") -> str:
@@ -382,3 +565,53 @@ def verify_xw1_postcommit_iv_and_quarantine(
         "release_allowed": False,
         "customer_delivery_ratified": False,
     }
+
+
+def detect_staging_duplicates_and_layout(
+    rows: list[dict[str, Any]],
+    *,
+    required_columns: tuple[str, ...],
+    key_column: str,
+) -> dict[str, Any]:
+    """WT-XW1-05: Validate staging row layout (required columns) and reject duplicate business keys."""
+    if not rows:
+        raise T03StoreError("XW1_05_EMPTY_STAGING_ROWS")
+    seen_keys: set[str] = set()
+    req_set = set(required_columns)
+    for idx, row in enumerate(rows):
+        if not isinstance(row, dict) or not req_set.issubset(row.keys()):
+            missing = sorted(req_set - set(row.keys())) if isinstance(row, dict) else list(required_columns)
+            raise T03StoreError(f"XW1_05_LAYOUT_MISMATCH:row={idx}:missing={','.join(missing)}")
+        key_val = str(row.get(key_column, "")).strip()
+        if not key_val:
+            raise T03StoreError(f"XW1_05_MISSING_KEY:row={idx}")
+        if key_val in seen_keys:
+            raise T03StoreConflictError(f"XW1_05_DUPLICATE_KEY_DETECTED:{key_val}")
+        seen_keys.add(key_val)
+    return {
+        "row_count": len(rows),
+        "unique_keys": len(seen_keys),
+        "layout_digest": _sha256_obj({"required_columns": sorted(required_columns), "row_count": len(rows)}),
+    }
+
+
+def compute_workbook_diff(
+    previous_rows: list[dict[str, Any]],
+    current_rows: list[dict[str, Any]],
+    *,
+    key_column: str,
+) -> dict[str, Any]:
+    """WT-XW1-07: Deterministic workbook row diff (added, removed, modified, unchanged_count, diff_digest)."""
+    prev_map = {str(r[key_column]): r for r in previous_rows}
+    curr_map = {str(r[key_column]): r for r in current_rows}
+    added = sorted(set(curr_map) - set(prev_map))
+    removed = sorted(set(prev_map) - set(curr_map))
+    modified = sorted(k for k in (set(curr_map) & set(prev_map)) if curr_map[k] != prev_map[k])
+    unchanged_count = len(set(curr_map) & set(prev_map)) - len(modified)
+    summary = {
+        "added": added,
+        "removed": removed,
+        "modified": modified,
+        "unchanged_count": unchanged_count,
+    }
+    return {**summary, "diff_digest": _sha256_obj(summary)}

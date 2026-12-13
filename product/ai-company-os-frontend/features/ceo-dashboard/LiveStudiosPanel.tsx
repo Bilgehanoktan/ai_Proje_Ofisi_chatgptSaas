@@ -28,6 +28,8 @@ export default function LiveStudiosPanel() {
   const [projectId, setProjectId] = useState('');
   const [domain, setDomain] = useState<DomainKey>('projects');
   const [expectedPlanRev, setExpectedPlanRev] = useState('');
+  const [expectedProvenance, setExpectedProvenance] = useState('');
+  const [expectedMembershipRev, setExpectedMembershipRev] = useState('');
   const [status, setStatus] = useState<number | null>(null);
   const [payload, setPayload] = useState<Record<string, unknown> | null>(null);
   const [loading, setLoading] = useState(false);
@@ -78,6 +80,12 @@ export default function LiveStudiosPanel() {
       if (targetDomain === 'projects' && expectedPlanRev.trim()) {
         qs.set('expected_plan_revision', expectedPlanRev.trim());
       }
+      if (targetDomain === 'memory' && expectedProvenance.trim()) {
+        qs.set('expected_provenance_digest', expectedProvenance.trim());
+      }
+      if (targetDomain === 'organization' && expectedMembershipRev.trim()) {
+        qs.set('expected_membership_revision', expectedMembershipRev.trim());
+      }
       const res = await fetch(`/api/studios/${targetDomain}?${qs.toString()}`, {
         method: 'GET',
         cache: 'no-store',
@@ -122,6 +130,18 @@ export default function LiveStudiosPanel() {
           <label htmlFor={`${id}-planrev`}>
             Beklenen Plan Revizyonu (opsiyonel)
             <input id={`${id}-planrev`} value={expectedPlanRev} onChange={e => setExpectedPlanRev(e.target.value)} placeholder="sha256:..." />
+          </label>
+        ) : null}
+        {ctx ? (
+          <label htmlFor={`${id}-prov`}>
+            Beklenen Memory Provenance (opsiyonel)
+            <input id={`${id}-prov`} value={expectedProvenance} onChange={e => setExpectedProvenance(e.target.value)} placeholder="sha256:..." />
+          </label>
+        ) : null}
+        {ctx ? (
+          <label htmlFor={`${id}-orgrev`}>
+            Beklenen ORG Üyelik Revizyonu (opsiyonel)
+            <input id={`${id}-orgrev`} value={expectedMembershipRev} onChange={e => setExpectedMembershipRev(e.target.value)} placeholder="1" />
           </label>
         ) : null}
       </div>

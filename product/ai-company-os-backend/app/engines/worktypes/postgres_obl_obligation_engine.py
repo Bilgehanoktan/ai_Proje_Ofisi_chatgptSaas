@@ -227,3 +227,49 @@ def record_obligation_legal_iv_review(
         "release_allowed": False,
         "external_effect_allowed": False,
     }
+
+
+def validate_obligation_applicability_r27(
+    *,
+    legal_basis_ref: str,
+    jurisdiction: str,
+    legal_source_provenance_sha256: str,
+    applicability_status: str,
+) -> dict[str, Any]:
+    """WT-OBL-02: Enforce R27 applicability & legal provenance (fail-closed ERR_R27_APPLICABILITY_UNKNOWN)."""
+    if (
+        not legal_basis_ref
+        or not jurisdiction
+        or not legal_source_provenance_sha256.startswith("sha256:")
+        or len(legal_source_provenance_sha256) != 71
+        or applicability_status != "APPLICABLE"
+    ):
+        raise T03StoreError("ERR_R27_APPLICABILITY_UNKNOWN")
+    return {
+        "legal_basis_ref": legal_basis_ref,
+        "jurisdiction": jurisdiction,
+        "legal_source_provenance_sha256": legal_source_provenance_sha256,
+        "applicability_status": "APPLICABLE",
+        "decision": "HOLD",
+        "external_effect_allowed": False,
+    }
+
+
+def validate_hob_expert_payload(payload: dict[str, Any]) -> dict[str, Any]:
+    """WT-OBL-01 & WT-OBL-04: Validate HOB expert input schema and enforce NO_SPEND / NO_BID boundary."""
+    required = ("obligation_id", "expert_principal_id", "legal_basis_ref", "jurisdiction", "tz_name", "due_local_iso")
+    for k in required:
+        v = payload.get(k)
+        if not isinstance(v, str) or not v.strip():
+            raise T03StoreError(f"OBL_01_HOB_SCHEMA_MISSING:{k}")
+    if payload.get("spend_allowed") is True or payload.get("bid_allowed") is True or payload.get("external_effect_allowed") is True:
+        raise T03StoreError("OBL_04_NO_SPEND_NO_BID_VIOLATION")
+    tz_check = compute_tzdb_deadline(payload["due_local_iso"], payload["tz_name"])
+    return {
+        "obligation_id": payload["obligation_id"],
+        "expert_principal_id": payload["expert_principal_id"],
+        "deadline": tz_check,
+        "spend_allowed": False,
+        "bid_allowed": False,
+        "external_effect_allowed": False,
+    }

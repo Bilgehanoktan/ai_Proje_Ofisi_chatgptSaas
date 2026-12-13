@@ -441,3 +441,42 @@ def record_learning_feedback(
         (scope.tenant_id, scope.company_id, scope.environment_id, feedback_id, workitem_id, kpi_name, score_bps, recommendation),
     )
     return {"feedback_id": feedback_id, "kpi_name": kpi_name, "score_bps": score_bps, "auto_mutate_policy": False}
+
+
+def evaluate_learning_promotion_and_rollback(
+    *,
+    feedback_provenance_sha256: str,
+    kpi_bps: int,
+    min_kpi_bps: int,
+    reviewer_principal_id: str,
+    author_principal_id: str,
+    rollback_target_version: str,
+) -> dict[str, Any]:
+    """E10-17: Governed learning promotion/rollback gate with provenance & SoD (auto_mutate_policy=False)."""
+    if not feedback_provenance_sha256.startswith("sha256:") or len(feedback_provenance_sha256) != 71:
+        raise T03StoreError("E10_17_PROVENANCE_INVALID")
+    if not (0 <= kpi_bps <= 10000) or not (0 <= min_kpi_bps <= 10000):
+        raise T03StoreError("E10_17_KPI_BPS_INVALID")
+    if not reviewer_principal_id or reviewer_principal_id == author_principal_id:
+        raise T03StoreConflictError("E10_17_SOD_REVIEWER_CONFLICT")
+    if not rollback_target_version:
+        raise T03StoreError("E10_17_ROLLBACK_TARGET_REQUIRED")
+
+    if kpi_bps < min_kpi_bps:
+        return {
+            "outcome": "ROLLBACK_REQUIRED",
+            "decision": "HOLD",
+            "rollback_target_version": rollback_target_version,
+            "kpi_bps": kpi_bps,
+            "min_kpi_bps": min_kpi_bps,
+            "auto_mutate_policy": False,
+        }
+    return {
+        "outcome": "PROMOTION_CANDIDATE_HOLD",
+        "decision": "HOLD",
+        "feedback_provenance_sha256": feedback_provenance_sha256,
+        "reviewer_principal_id": reviewer_principal_id,
+        "rollback_target_version": rollback_target_version,
+        "kpi_bps": kpi_bps,
+        "auto_mutate_policy": False,
+    }

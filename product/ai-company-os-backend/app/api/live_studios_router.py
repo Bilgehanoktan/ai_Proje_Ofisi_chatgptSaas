@@ -67,6 +67,7 @@ def get_live_memory_studio(
     project_id: str = Query(...),
     expected_issuer_ref: str = Query(...),
     workitem_id: str | None = Query(None),
+    expected_provenance_digest: str | None = Query(None),
     x_session_credential: str = Header(..., alias="X-Session-Credential"),
 ) -> JSONResponse:
     """E05-10: Authorized Memory/Knowledge metadata, snapshot revision, provenance & freshness (retrieval_allowed=False)."""
@@ -113,6 +114,22 @@ def get_live_memory_studio(
                 }
                 for r in cur.fetchall()
             ]
+            if expected_provenance_digest is not None:
+                if not expected_provenance_digest.startswith("sha256:") or not any(
+                    b["memory_snapshot_digest"] == expected_provenance_digest for b in bindings
+                ):
+                    conn.rollback()
+                    return JSONResponse(
+                        {
+                            "outcome": "CONFLICT",
+                            "reason": "PROVENANCE_DIGEST_MISMATCH",
+                            "expected_provenance_digest": expected_provenance_digest,
+                            "freshness": "TAMPERED_OR_STALE_PROVENANCE",
+                            "retrieval_allowed": False,
+                        },
+                        status_code=409,
+                        headers=_NO_STORE,
+                    )
             conn.rollback()
             return JSONResponse(
                 {
@@ -237,6 +254,7 @@ def get_live_organization_studio(
     environment_id: str = Query("d0"),
     project_id: str = Query(...),
     expected_issuer_ref: str = Query(...),
+    expected_membership_revision: int | None = Query(None),
     x_session_credential: str = Header(..., alias="X-Session-Credential"),
 ) -> JSONResponse:
     """E07-12: Authoritative PG Organization Studio (fixes 503 ORG readback with live RLS-scoped units, roles & memberships)."""
@@ -281,6 +299,19 @@ def get_live_organization_studio(
                 }
                 for r in cur.fetchall()
             ]
+            if expected_membership_revision is not None and auth.membership_revision != expected_membership_revision:
+                conn.rollback()
+                return JSONResponse(
+                    {
+                        "outcome": "CONFLICT",
+                        "reason": "ORG_MEMBERSHIP_REVISION_MISMATCH",
+                        "expected_membership_revision": expected_membership_revision,
+                        "current_membership_revision": auth.membership_revision,
+                        "freshness": "STALE_REVISION",
+                    },
+                    status_code=409,
+                    headers=_NO_STORE,
+                )
             conn.rollback()
             return JSONResponse(
                 {
