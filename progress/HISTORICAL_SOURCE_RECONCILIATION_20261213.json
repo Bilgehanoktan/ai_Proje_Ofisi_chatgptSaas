@@ -7354,8 +7354,8 @@
     "scope": "R3 exact ten refs; 269 unique noncanonical product source blobs. Path-based types and basename matches are tentative. No execution or acceptance. Raw content indexed for marked rows; lexical declarations and pattern lines, not function-level equivalence.",
     "summary": {
       "candidate_count": 269,
-      "content_read": 16,
-      "remaining": 253,
+      "content_read": 28,
+      "remaining": 241,
       "already_in_canonical_repository_outside_product": 101,
       "kind": {
         "SOURCE_OR_DDL": 107,
@@ -7366,7 +7366,16 @@
       "function_body_pair_compared": 8,
       "same_function_blocks": 27,
       "changed_function_blocks": 8,
-      "old_only_function_blocks": 0
+      "old_only_function_blocks": 0,
+      "targeted_canonical_content_pairs": 4,
+      "target_pattern_hits": {
+        "excel": 0,
+        "obligation": 0,
+        "saas": 0,
+        "external": 4,
+        "scale": 0,
+        "learning": 0
+      }
     },
     "rows": [
       {
@@ -8185,7 +8194,17 @@
             "product/ai-company-os-backend/app/engines/budget_engine/reservation_review.py",
             "3622486a5f7e40b644f83715d42efa26e5c922fe"
           ]
-        ]
+        ],
+        "content_read": true,
+        "symbols": [
+          "BudgetSnapshot",
+          "ReservationRequest",
+          "BudgetReview",
+          "valid_budget",
+          "inspect_reservation"
+        ],
+        "hits": {},
+        "content_summary": "\"\"\"R11: integer minor-unit reservation arithmetic, no ledger or spend.\"\"\"\nfrom dataclasses import dataclass\nfrom app.core.agent_runtime.lifecycle import Scope, valid_scope, token, uint\nfrom app.core.transaction.review import digest_ok\n"
       },
       {
         "sha": "7d710685366a55c117e49043a64f1eeabf5079cf",
@@ -8199,7 +8218,16 @@
             "product/ai-company-os-backend/app/engines/knowledge_engine/provenance.py",
             "759f42b9e87ad3f15f1e0cdc8c983a2ddf21f4a7"
           ]
-        ]
+        ],
+        "content_read": true,
+        "symbols": [
+          "SourceVersion",
+          "ClaimSpan",
+          "valid_source",
+          "inspect_span"
+        ],
+        "hits": {},
+        "content_summary": "\"\"\"R10: byte-range provenance; never grants retrieval or source authority.\"\"\"\nfrom dataclasses import dataclass\nfrom hashlib import sha256\nfrom ...core.runtime_preview import Scope, valid_scope, token, uint\nfrom ...core.t1_review import digest_ok"
       },
       {
         "sha": "b244e311574fd2fb31b7e30a7f4026095cbca8f2",
@@ -8213,7 +8241,17 @@
             "product/ai-company-os-backend/app/engines/model_gateway/cost_estimator.py",
             "7a56eaba9770a8ec65fa53a67b8c8ae30d3e00d2"
           ]
-        ]
+        ],
+        "content_read": true,
+        "symbols": [
+          "CostProfile",
+          "CostEstimate",
+          "valid_currency",
+          "cost_digest",
+          "estimate_cost"
+        ],
+        "hits": {},
+        "content_summary": "\"\"\"D0 bounded token cost estimate; not a quote, reservation or actual charge.\"\"\"\nfrom dataclasses import asdict, dataclass, field\nfrom hashlib import sha256\nimport json\nfrom app.core.agent_runtime.lifecycle import token, uint"
       },
       {
         "sha": "ec16d064a0ac12fe46c72230399e41c2c56e2a83",
@@ -8227,7 +8265,35 @@
             "product/ai-company-os-backend/app/engines/model_gateway/profile_registry.py",
             "918116851c3b9f8bcfd92c8c2e6ebdfe899ebb53"
           ]
-        ]
+        ],
+        "content_read": true,
+        "symbols": [
+          "ModelProfile",
+          "valid_profile",
+          "profile_digest",
+          "catalog_digest"
+        ],
+        "hits": {
+          "external": [
+            [
+              7,
+              "from .registry import AdapterPin, exact_pin, valid_set"
+            ],
+            [
+              12,
+              "adapter: AdapterPin"
+            ],
+            [
+              25,
+              "return (type(p) is ModelProfile and type(p.adapter) is AdapterPin"
+            ],
+            [
+              26,
+              "and exact_pin(p.adapter, registry) and not p.adapter.effect_ceiling"
+            ]
+          ]
+        },
+        "content_summary": "\"\"\"D30-05A: disabled, immutable D0 model profile metadata; no execution authority.\"\"\"\nfrom dataclasses import asdict, dataclass\nfrom hashlib import sha256\nimport json\nfrom app.core.agent_runtime.lifecycle import Scope, token, uint, valid_scope"
       },
       {
         "sha": "39b7b65eb55cb29530120d477a334543e0ba3dfe",
@@ -8241,7 +8307,67 @@
             "product/ai-company-os-backend/app/engines/model_gateway/sample_adapter.py",
             "87fa0d2028cd6fe4f804352ae23dcfb92f9667c6"
           ]
-        ]
+        ],
+        "content_read": true,
+        "symbols": [
+          "SampleOutput",
+          "sample_model",
+          "SampleCapabilityContext",
+          "sample_task_output",
+          "sample_task_output_with_recovered_memory"
+        ],
+        "hits": {
+          "external": [
+            [
+              1,
+              "\"\"\"Local fixed-output adapter; no prompt, SDK, credentials, provider or tool call.\"\"\""
+            ],
+            [
+              3,
+              "from .registry import AdapterPin, exact_pin"
+            ],
+            [
+              24,
+              "def sample_model(primary: AdapterPin, alternate: AdapterPin, registry: tuple[AdapterPin, ...]) -> SampleOutput:"
+            ],
+            [
+              26,
+              "return SampleOutput('ADAPTER_PIN_INVALID')"
+            ]
+          ]
+        },
+        "content_summary": "\"\"\"Local fixed-output adapter; no prompt, SDK, credentials, provider or tool call.\"\"\"\nfrom dataclasses import dataclass\nfrom .registry import AdapterPin, exact_pin\nfrom .fallback import inspect_fallback\nfrom .provider_contract import ProviderKind, ProviderRequest, inspect_provider_request",
+        "canonical_content_index": {
+          "symbols": [
+            "SampleOutput",
+            "sample_model",
+            "SampleCapabilityContext",
+            "sample_task_output",
+            "sample_task_output_with_recovered_memory"
+          ],
+          "hits": {
+            "external": [
+              [
+                1,
+                "\"\"\"Local fixed-output adapter; no prompt, SDK, credentials, provider or tool call.\"\"\""
+              ],
+              [
+                3,
+                "from .registry import AdapterPin, exact_pin"
+              ],
+              [
+                24,
+                "def sample_model(primary: AdapterPin, alternate: AdapterPin, registry: tuple[AdapterPin, ...]) -> SampleOutput:"
+              ],
+              [
+                26,
+                "return SampleOutput('ADAPTER_PIN_INVALID')"
+              ]
+            ]
+          },
+          "content_summary": "\"\"\"Local fixed-output adapter; no prompt, SDK, credentials, provider or tool call.\"\"\"\nfrom dataclasses import dataclass\nfrom .registry import AdapterPin, exact_pin\nfrom .fallback import inspect_fallback\nfrom .provider_contract import ProviderKind, ProviderRequest, inspect_provider_request",
+          "scope": "lexical symbol and content pattern comparison, not equivalence"
+        }
       },
       {
         "sha": "cf47623d303d21aed11eb5ee69b66a757c6a5d18",
@@ -8255,7 +8381,23 @@
             "product/ai-company-os-backend/app/engines/office_engine/layout.py",
             "4e637a46bcc1efbf0b6e5637e32b70398f70f1c2"
           ]
-        ]
+        ],
+        "content_read": true,
+        "symbols": [
+          "validate_layout"
+        ],
+        "hits": {},
+        "content_summary": "\"\"\"Pure layout validation for synthetic office preview; no placement writes.\"\"\"\ndef validate_layout(layout: dict) -> None:\n    w,h = layout[\"width\"],layout[\"height\"]\n    if (w,h)!=(6,6) or layout[\"revision\"]!=\"layout-d3-demo\":\n        raise ValueError(\"LAYOUT_SCOPE_INVALID\")",
+        "canonical_content_index": {
+          "symbols": [
+            "_rows",
+            "_id",
+            "validate_layout"
+          ],
+          "hits": {},
+          "content_summary": "\"\"\"Pure layout validation for synthetic office preview; no placement writes.\"\"\"\ndef _rows(value: object) -> bool:\n    return type(value) in (list, tuple)\n\n",
+          "scope": "lexical symbol and content pattern comparison, not equivalence"
+        }
       },
       {
         "sha": "26c4eea34bb938ae4e9a311d9331d3ccab77487d",
@@ -8269,7 +8411,16 @@
             "product/ai-company-os-backend/app/engines/skill_engine/manifest_review.py",
             "6594ff18628195c9e9fbde6826020934d6ae9301"
           ]
-        ]
+        ],
+        "content_read": true,
+        "symbols": [
+          "SkillManifestSample",
+          "SkillReview",
+          "valid_manifest",
+          "inspect_skill"
+        ],
+        "hits": {},
+        "content_summary": "\"\"\"R08 D08: disabled skill manifest review; no install, loader or capability grant.\"\"\"\nfrom dataclasses import dataclass\nfrom app.core.agent_runtime.lifecycle import Scope, valid_scope, token\nfrom app.core.transaction.review import digest_ok\n"
       },
       {
         "sha": "ad9206746f9bbd27dd3c44f30e801c06dace8bd7",
@@ -8465,7 +8616,29 @@
             "product/ai-company-os-frontend/features/finance/FinanceStudio.tsx",
             "f80bd6cbbd1a8adb55da482b793be493fe28c0a3"
           ]
-        ]
+        ],
+        "content_read": true,
+        "symbols": [
+          "tabs",
+          "Tab",
+          "FinanceStudio",
+          "view",
+          "detail"
+        ],
+        "hits": {},
+        "content_summary": "\"use client\";\nimport {useState} from 'react';\nimport {readFinanceView,financeMetricText} from './financeModel';\nimport ControlSourceInspector from '../evidence/ControlSourceInspector';\nimport styles from './FinanceStudio.module.css';",
+        "canonical_content_index": {
+          "symbols": [
+            "tabs",
+            "Tab",
+            "FinanceStudio",
+            "view",
+            "detail"
+          ],
+          "hits": {},
+          "content_summary": "\"use client\";\nimport {useState} from 'react';\nimport {readFinanceView,financeMetricText} from './financeModel';\nimport ControlSourceInspector from '../evidence/ControlSourceInspector';\nimport TaskBudgetPanel from '../mvp/TaskBudgetPanel';",
+          "scope": "lexical symbol and content pattern comparison, not equivalence"
+        }
       },
       {
         "sha": "1dce3b9f6d059d2302bebf3ac209a31db89f4d39",
@@ -8535,7 +8708,16 @@
             "product/ai-company-os-frontend/features/project-management/ProjectStudio.tsx",
             "0c7de57a2807cff116763348d1e4192d7fa11e8e"
           ]
-        ]
+        ],
+        "content_read": true,
+        "symbols": [
+          "ProjectStudio",
+          "searchId",
+          "rows",
+          "taskButton"
+        ],
+        "hits": {},
+        "content_summary": "\"use client\";\nimport {useId,useState} from 'react';\nimport {projectView,filterRows,projectContext,type ProjectRow} from './projectModel';\nimport {sortProjectRows} from '../evidence/evidenceModel';\nimport styles from './ProjectStudio.module.css';"
       },
       {
         "sha": "9ce6776fd2cda03f6f033cc47ad285d2b93e96cd",
@@ -8563,7 +8745,20 @@
             "product/ai-company-os-frontend/features/workflow/draftGraph.ts",
             "68bbacc4570bc7eeee3b03d8dab31d1a1042e537"
           ]
-        ]
+        ],
+        "content_read": true,
+        "symbols": [
+          "DraftTask",
+          "DraftEdge",
+          "DraftReview",
+          "reviewDraft",
+          "hold",
+          "ids",
+          "deps",
+          "remaining"
+        ],
+        "hits": {},
+        "content_summary": "/** Local design sandbox only. Never modifies the pinned plan or grants execution. */\nexport type DraftTask={id:string;depends_on:readonly string[]};\nexport type DraftEdge={from:string;to:string};\nexport type DraftReview={ok:true;waves:string[][]}|{ok:false;reason:string};\nexport function reviewDraft(tasks:readonly DraftTask[],added:readonly DraftEdge[]):DraftReview{"
       },
       {
         "sha": "45ec28be618cef649b3719ec0b95de828f88e368",
@@ -8927,7 +9122,33 @@
             "product/ai-company-os-backend/app/engines/memory_engine/retrieval.py",
             "c62c79bf9fa66d76505ca8e9e9195564e281cafe"
           ]
-        ]
+        ],
+        "content_read": true,
+        "symbols": [
+          "Node",
+          "TombstoneView",
+          "RetrievalReview",
+          "_exact_scope",
+          "_exact_token",
+          "valid_keys",
+          "valid_view",
+          "inspect_retrieval"
+        ],
+        "hits": {},
+        "content_summary": "\"\"\"R10: bounded lineage closure and current tombstone review; no retrieval IO.\"\"\"\nfrom dataclasses import dataclass, fields\nfrom ...core.runtime_preview import Scope, valid_scope, token, uint\nfrom ...core.t1_review import digest_ok\n",
+        "canonical_content_index": {
+          "symbols": [
+            "Node",
+            "TombstoneView",
+            "RetrievalReview",
+            "valid_keys",
+            "valid_view",
+            "inspect_retrieval"
+          ],
+          "hits": {},
+          "content_summary": "\"\"\"R10: bounded lineage closure and current tombstone review; no retrieval IO.\"\"\"\nfrom dataclasses import dataclass\nfrom ...core.runtime_preview import Scope, valid_scope, token, uint\nfrom ...core.t1_review import digest_ok\n",
+          "scope": "lexical symbol and content pattern comparison, not equivalence"
+        }
       },
       {
         "sha": "b28788f46a39c282d79d29c4abd817ed5fc9de99",
@@ -9067,7 +9288,17 @@
         "size": 4612,
         "alreadyRepo": false,
         "kind": "SOURCE_OR_DDL",
-        "canonical_matches": []
+        "canonical_matches": [],
+        "content_read": true,
+        "symbols": [
+          "OrgPin",
+          "Review",
+          "valid_pin",
+          "inspect_org",
+          "inspect_proposal"
+        ],
+        "hits": {},
+        "content_summary": "\"\"\"D4-R5 cross-contract review. No resolver, role grant, writes or scope alias.\"\"\"\nfrom dataclasses import dataclass, asdict, field\nfrom identity_binding import review_binding, digest, token, revision\nfrom staffing import Staffing\nfrom operations import ProjectTeam, Proposal, context, department, propose, digest as org_digest"
       },
       {
         "sha": "c8b4e4d33381497a1fd05763990cd52b647dff84",
