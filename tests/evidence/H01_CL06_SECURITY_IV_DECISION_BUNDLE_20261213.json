@@ -1,0 +1,898 @@
+{
+  "schema_version": "h01-cl06-security-iv-decision-bundle/v1",
+  "date": "2026-12-13",
+  "classification": "COMPLETE_EVIDENCE_BUNDLE_PENDING_INDEPENDENT_SECURITY_IV_DECISION",
+  "independent_security_iv_decision": "PENDING_INDEPENDENT_REVIEW",
+  "protected_t1_commit_authority": "HOLD",
+  "immutable_oci_lock": {
+    "filename": "postgres-16.16-cl06-patched-oci-only.tar",
+    "bytes": 163737600,
+    "sha256": "26f779c5f14daefe32b1bba52a7da9bd844f378491f76e1614a55190fc7a1665",
+    "github_release_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/releases/tag/cl06-pg16-oci-dev-20261209",
+    "github_asset_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/releases/download/cl06-pg16-oci-dev-20261209/postgres-16.16-cl06-patched-oci-only.tar",
+    "base_manifest_digest": "sha256:d755a91aff87574a57060f86ecc0d55f83ccb51ceec6ec6f904c1210d018d998",
+    "patched_manifest_digest": "sha256:a83b371c10ea6aafaf247344cac7f404c5cf3bb6d0a46b4e53ac34c2f8ab1f7a",
+    "patched_config_digest": "sha256:fca7e0f88c1af50893d1428872a8999cade368da1b6645bdd9ff7dcd62aa350f",
+    "patched_layer14_digest": "sha256:ed01d733edb30452837c6c7d7d0917254614b5ca782fdd291150e3d91c826854",
+    "patched_layer14_diff_id": "sha256:8e06899a1e9c17f7c5da5ff48fd58dbe265c3caa04e39a01c807f5ac7fdd89be",
+    "layers_count": 14,
+    "rootfs_tree_file_count": 8617,
+    "rootfs_tree_sha256": "3cecf247ca9373ff608bf81eb76fbdfe663073cc45ea45dd58d39bda9b5d4c67",
+    "installed_packages_count": 155,
+    "inventory_sha256": "81ebc11d2f4d793515f9e8be23cdb2a651aee5886093118572ade71602982015",
+    "postgresql_version": "16.16-1.pgdg12+1"
+  },
+  "gosu_and_nonroot_runtime": {
+    "gosu_path": "/usr/local/bin/gosu",
+    "gosu_sha256": "b1892636c281590f34bc63c1118f058cd9de66c4ea463772e3909672d8b302ac",
+    "gosu_go_version": "go1.24.6",
+    "gosu_chmod_0000_boot_verified": true,
+    "gosu_invoked_at_runtime": false,
+    "runtime_uid": 999,
+    "runtime_gid": 999,
+    "listen_addresses": "",
+    "socket_only": true,
+    "tcp_listeners_count": 0,
+    "tcp6_listeners_count": 0
+  },
+  "client_dependency_lock": {
+    "psycopg_version": "3.3.2",
+    "libpq_version": 180007,
+    "psycopg_license_metadata": "LGPL-3.0-only",
+    "psycopg_binary_version": "SYSTEM_LIBPQ_OR_C_EXTENSION",
+    "psycopg_binary_license_metadata": "PostgreSQL/LGPL-3.0-only",
+    "psycopg_init_path": "/usr/lib/python3/dist-packages/psycopg/__init__.py",
+    "psycopg_init_sha256": "5f1607a193cb63e60a0c5687209d2bd0e3029760b9559e9968f31d6b5d82c778",
+    "psycopg_pq_impl": "c",
+    "libpq_binary_path": "/usr/lib/x86_64-linux-gnu/libpq.so.5.18",
+    "libpq_binary_bytes": 391424,
+    "libpq_binary_sha256": "f990db40c3e46c885b90998af38ada542a8013586b3c268ef9dfdeb9c2770740"
+  },
+  "credential_custody_controls": {
+    "factory_module": "tests/integration/cl06_d0/psycopg_connection_factory.py",
+    "password_transport": "callable password_provider() only; no plaintext password attribute on CL06SocketConnectionSpec",
+    "authentication_method": "SCRAM-SHA-256 over Unix domain socket only (no trust, no md5, no TCP)",
+    "autocommit_enforced_false": true,
+    "protected_postgres_transaction_untouched": true
+  },
+  "preserved_physical_oracle_proofs_not_rerun": {
+    "original_c10_rls": "10/10 PASS (D0_RLS_FIXTURE_PASS)",
+    "original_d3_research": "3/3 PASS (D0_DIAGNOSTIC_PASS)",
+    "evidence_ref": "tests/evidence/H01_CL06_ORIGINAL_C10_D3_ORACLE_PROOF_20261211.json",
+    "raw_log_sha256": "1446af3f574dec9cdeb84e7f4e5c1186c8d366a25d38b93ce8b801bcf01a3ad1"
+  },
+  "license_audit": {
+    "rootfs_inspected": "/var/tmp/cl06-oci-only-import-20261209/rootfs",
+    "linked_and_core_packages_count": 41,
+    "all_copyright_files_present": true,
+    "upgraded_packages_count": 7,
+    "upgraded_packages": [
+      {
+        "package": "libpam-modules",
+        "version": "1.5.2-6+deb12u3",
+        "copyright_present": true,
+        "copyright_bytes": 9477,
+        "copyright_sha256": "9596b9028339d66c285422237728d6170e1e29d0b0d9adf0e9f1bda82e2391ce",
+        "licenses_detected": [
+          "BSD-3-clause or GPL",
+          "BSD-tcp_wrappers",
+          "Beerware",
+          "GPL-2",
+          "GPL-2+",
+          "GPL-3",
+          "GPL-3+ with Bison exception",
+          "LGPL-2+",
+          "public-domain"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libpam-modules-bin",
+        "version": "1.5.2-6+deb12u3",
+        "copyright_present": true,
+        "copyright_bytes": 9477,
+        "copyright_sha256": "9596b9028339d66c285422237728d6170e1e29d0b0d9adf0e9f1bda82e2391ce",
+        "licenses_detected": [
+          "BSD-3-clause or GPL",
+          "BSD-tcp_wrappers",
+          "Beerware",
+          "GPL-2",
+          "GPL-2+",
+          "GPL-3",
+          "GPL-3+ with Bison exception",
+          "LGPL-2+",
+          "public-domain"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libpam-runtime",
+        "version": "1.5.2-6+deb12u3",
+        "copyright_present": true,
+        "copyright_bytes": 9477,
+        "copyright_sha256": "9596b9028339d66c285422237728d6170e1e29d0b0d9adf0e9f1bda82e2391ce",
+        "licenses_detected": [
+          "BSD-3-clause or GPL",
+          "BSD-tcp_wrappers",
+          "Beerware",
+          "GPL-2",
+          "GPL-2+",
+          "GPL-3",
+          "GPL-3+ with Bison exception",
+          "LGPL-2+",
+          "public-domain"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libpam0g",
+        "version": "1.5.2-6+deb12u3",
+        "copyright_present": true,
+        "copyright_bytes": 9477,
+        "copyright_sha256": "9596b9028339d66c285422237728d6170e1e29d0b0d9adf0e9f1bda82e2391ce",
+        "licenses_detected": [
+          "BSD-3-clause or GPL",
+          "BSD-tcp_wrappers",
+          "Beerware",
+          "GPL-2",
+          "GPL-2+",
+          "GPL-3",
+          "GPL-3+ with Bison exception",
+          "LGPL-2+",
+          "public-domain"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libzstd1",
+        "version": "1.5.4+dfsg2-5+deb12u1",
+        "copyright_present": true,
+        "copyright_bytes": 5389,
+        "copyright_sha256": "35e85e8e9bbb71492c5f5dddf39ed65b68775a02ad8d710c25d097b497f06c49",
+        "licenses_detected": [
+          "BSD-3-clause",
+          "BSD-3-clause or GPL-2",
+          "Expat",
+          "GPL-2",
+          "zlib"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "zlib1g",
+        "version": "1:1.2.13.dfsg-1+deb12u1",
+        "copyright_present": true,
+        "copyright_bytes": 2927,
+        "copyright_sha256": "9e5b96d63773a5d177ba264254390f792be07e41748ebd94730981c6cac31cc6",
+        "licenses_detected": [
+          "Zlib"
+        ],
+        "contains_copyleft_notice": false
+      },
+      {
+        "package": "zstd",
+        "version": "1.5.4+dfsg2-5+deb12u1",
+        "copyright_present": true,
+        "copyright_bytes": 5389,
+        "copyright_sha256": "35e85e8e9bbb71492c5f5dddf39ed65b68775a02ad8d710c25d097b497f06c49",
+        "licenses_detected": [
+          "BSD-3-clause",
+          "BSD-3-clause or GPL-2",
+          "Expat",
+          "GPL-2",
+          "zlib"
+        ],
+        "contains_copyleft_notice": true
+      }
+    ],
+    "linked_and_core_packages": [
+      {
+        "package": "libaudit1",
+        "version": "1:3.0.9-1",
+        "copyright_present": true,
+        "copyright_bytes": 1596,
+        "copyright_sha256": "6c7011e93f643b112c4cc3622131e28a30477afad6c4f5efe466b13aa7f603cc",
+        "licenses_detected": [
+          "GPL-2",
+          "LGPL-2.1"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libc6",
+        "version": "2.36-9+deb12u14",
+        "copyright_present": true,
+        "copyright_bytes": 25467,
+        "copyright_sha256": "40c7e1f2118531f038ca22999bd976901254e1bc5cd1b0f0211bdd064c599987",
+        "licenses_detected": [
+          "BSD",
+          "GPL",
+          "GPL-2",
+          "ISC",
+          "LGPL",
+          "LGPL-2.1"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libcap-ng0",
+        "version": "0.8.3-1+b3",
+        "copyright_present": true,
+        "copyright_bytes": 2035,
+        "copyright_sha256": "49b5db19990a3e3cc1a9ed716aed231f6f3c1c217e58f62ae4dc2818c6d3e9cc",
+        "licenses_detected": [
+          "GPL-2+",
+          "GPL-3",
+          "LGPL-2.1+"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libcap2",
+        "version": "1:2.66-4+deb12u3+b1",
+        "copyright_present": true,
+        "copyright_bytes": 4631,
+        "copyright_sha256": "e60a5642e12e340060e4e519a65b2eb0330be2917854841c644e36268f607d54",
+        "licenses_detected": [
+          "BSD-3-clause",
+          "BSD-3-clause or GPL-2",
+          "BSD-3-clause or GPL-2+",
+          "GPL-2",
+          "GPL-2+"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libcom-err2",
+        "version": "1.47.0-2+b2",
+        "copyright_present": true,
+        "copyright_bytes": 15209,
+        "copyright_sha256": "1ca415a294c0e56958c4f795b3f1f69ea3479bca53d7811f5cdd020a258949db",
+        "licenses_detected": [
+          "Apache-2",
+          "BSD-3-Clause",
+          "GPL or MIT-US-export",
+          "GPL-2",
+          "GPL-2+ with Texinfo exception",
+          "ISC",
+          "Kazlib",
+          "LGPL-2",
+          "Latex2e"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libffi8",
+        "version": "3.4.4-1",
+        "copyright_present": true,
+        "copyright_bytes": 10165,
+        "copyright_sha256": "f83d2ecba1ea4d99957e81c50bebbd076a128194288a3ec22cc8ccdb77c43087",
+        "licenses_detected": [
+          "Expat",
+          "GPL",
+          "GPL-2+",
+          "GPL-3+",
+          "MPL-1.1 or GPL-2+ or LGPL-2.1+",
+          "X11",
+          "public-domain"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libgcc-s1",
+        "version": "12.2.0-14+deb12u1",
+        "copyright_present": true,
+        "copyright_bytes": 68194,
+        "copyright_sha256": "da8191658b3452ce9caf31638ba61dab31a38c619fa39df119812e050f592fd3",
+        "licenses_detected": [
+          "BSD-like",
+          "GPL",
+          "GPL-",
+          "GPL-2",
+          "GPL-3",
+          "GPL-3.0",
+          "LGPL",
+          "LGPL-2.1",
+          "Zlib"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libgcrypt20",
+        "version": "1.10.1-3+deb12u1",
+        "copyright_present": true,
+        "copyright_bytes": 24896,
+        "copyright_sha256": "95db2f9da663f2bfe2aabe9c72fce9d6c9ae767b912f397d7823f50bd55a1a7d",
+        "licenses_detected": [
+          "Most of the package is licensed under the GNU Lesser General Public"
+        ],
+        "contains_copyleft_notice": false
+      },
+      {
+        "package": "libgmp10",
+        "version": "2:6.2.1+dfsg1-1.1",
+        "copyright_present": true,
+        "copyright_bytes": 4153,
+        "copyright_sha256": "7d366aef5ba325150246de1d7820c4c9926cd27ca61a69948492b26cd3b61601",
+        "licenses_detected": [
+          "GPL-2+",
+          "GPL-2+ or LGPL-3+",
+          "GPL-3+",
+          "GPL-3+ with Bison exception",
+          "LGPL-3+"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libgnutls30",
+        "version": "3.7.9-2+deb12u7",
+        "copyright_present": true,
+        "copyright_bytes": 51588,
+        "copyright_sha256": "bb7e5c24b3e27bbba5671dd710d159a0066833bda4caa1d55d8027ffed539337",
+        "licenses_detected": [
+          "* Redistribution and use in source and binary forms, with or without",
+          "Apache-2.0",
+          "BSD-3-Clause",
+          "CC0 license",
+          "Expat",
+          "GPLv3+",
+          "LGPLv2.1+",
+          "LGPLv3+_or_GPLv2+",
+          "Public domain.",
+          "The main library is licensed under GNU Lesser",
+          "based on Russian standard GOST 28147-89"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libgpg-error0",
+        "version": "1.46-1",
+        "copyright_present": true,
+        "copyright_bytes": 4903,
+        "copyright_sha256": "8760fd36efa1d7186f8769d4e76a3e678045b94d54465bf6f2db5eb871c7c27f",
+        "licenses_detected": [
+          "BSD-3-clause",
+          "GPL-3+",
+          "LGPL-2.1+",
+          "LGPL-2.1+ or BSD-3-clause",
+          "g10-permissive"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libgssapi-krb5-2",
+        "version": "1.20.1-2+deb12u5",
+        "copyright_present": true,
+        "copyright_bytes": 63047,
+        "copyright_sha256": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816",
+        "licenses_detected": [
+          "BSD",
+          "GPL",
+          "GPL-2",
+          "MIT"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libhogweed6",
+        "version": "3.8.1-2",
+        "copyright_present": true,
+        "copyright_bytes": 24923,
+        "copyright_sha256": "ca2ca597320220c00ef6dc0fe5d0d82025548d6d4ba80e85615eb691f9021f93",
+        "licenses_detected": [
+          "Expat",
+          "GAP",
+          "GPL-2",
+          "GPL-2+",
+          "GPL-3+",
+          "GPL-3+ with Autoconf exception",
+          "LGPL-2+",
+          "LGPL-3+",
+          "LGPL-3+ or GPL-2+",
+          "public-domain"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libicu72",
+        "version": "72.1-3+deb12u1",
+        "copyright_present": true,
+        "copyright_bytes": 2214,
+        "copyright_sha256": "5bbff5f646ce750ac0a347e7f91793279b7422a1119820b5f75d98879c201c68",
+        "licenses_detected": [
+          "GPL-3",
+          "MIT"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libidn2-0",
+        "version": "2.3.3-1+b1",
+        "copyright_present": true,
+        "copyright_bytes": 5348,
+        "copyright_sha256": "41702469f28e8ff406345e3d1dd0c741f11bdfca319264f67036efd6aaa79e4b",
+        "licenses_detected": [
+          "GPL-2+",
+          "GPL-3+",
+          "LGPL-3+",
+          "LGPL-3+ or GPL-2+",
+          "Unicode"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libk5crypto3",
+        "version": "1.20.1-2+deb12u5",
+        "copyright_present": true,
+        "copyright_bytes": 63047,
+        "copyright_sha256": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816",
+        "licenses_detected": [
+          "BSD",
+          "GPL",
+          "GPL-2",
+          "MIT"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libkeyutils1",
+        "version": "1.6.3-2",
+        "copyright_present": true,
+        "copyright_bytes": 2104,
+        "copyright_sha256": "c62fe37d22203046611112bc10a9e03a39a7f73bec1b061e7c615326166d9ff5",
+        "licenses_detected": [
+          "GPL-2+",
+          "LGPL-2+"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libkrb5-3",
+        "version": "1.20.1-2+deb12u5",
+        "copyright_present": true,
+        "copyright_bytes": 63047,
+        "copyright_sha256": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816",
+        "licenses_detected": [
+          "BSD",
+          "GPL",
+          "GPL-2",
+          "MIT"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libkrb5support0",
+        "version": "1.20.1-2+deb12u5",
+        "copyright_present": true,
+        "copyright_bytes": 63047,
+        "copyright_sha256": "936728f4181718f42951b881c1e8f1386bf6b2723c4fbc533c374d6f42c71816",
+        "licenses_detected": [
+          "BSD",
+          "GPL",
+          "GPL-2",
+          "MIT"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libldap-2.5-0",
+        "version": "2.5.13+dfsg-5",
+        "copyright_present": true,
+        "copyright_bytes": 62837,
+        "copyright_sha256": "b4081907f0d9a4110736fa6540dc8ca9d7d60a20878b5d78f84916cc04907bdc",
+        "licenses_detected": [
+          "BSD-3-clause",
+          "BSD-3-clause-California",
+          "BSD-3-clause-variant",
+          "BSD-4-clause-California",
+          "Beerware",
+          "Expat",
+          "Expat-ISC",
+          "Expat-UNM",
+          "F5",
+          "FSF-unlimited",
+          "FSF-unlimited and GPL-2+ with Autoconf exception",
+          "FSF-unlimited and GPL-2+ with Libtool exception",
+          "FSF-unlimited and OpenLDAP-2.8",
+          "GPL-2+",
+          "GPL-2+ with Autoconf exception"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "liblz4-1",
+        "version": "1.9.4-1",
+        "copyright_present": true,
+        "copyright_bytes": 3275,
+        "copyright_sha256": "d3be0f43fe14da244f97c451bbae789c0acf868612598a69f5f22a289abeca40",
+        "licenses_detected": [
+          "BSD-2-clause",
+          "GPL-2+",
+          "GPL-2+ or BSD-2-clause"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "liblzma5",
+        "version": "5.4.1-1+deb12u2",
+        "copyright_present": true,
+        "copyright_bytes": 15465,
+        "copyright_sha256": "a2dc8fac0f496e1c58aff67018cf0c6b88336316afa5642f9335b71642e28aa8",
+        "licenses_detected": [
+          "Autoconf",
+          "Different licenses apply to different files in this package. Here",
+          "GPL-2",
+          "GPL-2+",
+          "LGPL-2.1+",
+          "PD",
+          "PD-debian",
+          "config-h",
+          "noderivs",
+          "none",
+          "permissive-fsf",
+          "permissive-nowarranty",
+          "probably-PD"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libnettle8",
+        "version": "3.8.1-2",
+        "copyright_present": true,
+        "copyright_bytes": 24923,
+        "copyright_sha256": "ca2ca597320220c00ef6dc0fe5d0d82025548d6d4ba80e85615eb691f9021f93",
+        "licenses_detected": [
+          "Expat",
+          "GAP",
+          "GPL-2",
+          "GPL-2+",
+          "GPL-3+",
+          "GPL-3+ with Autoconf exception",
+          "LGPL-2+",
+          "LGPL-3+",
+          "LGPL-3+ or GPL-2+",
+          "public-domain"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libp11-kit0",
+        "version": "0.24.1-2",
+        "copyright_present": true,
+        "copyright_bytes": 8646,
+        "copyright_sha256": "ed139379f7c874f0ee75f3ddcc2e01091dd828d84ee1a0bdff6a1c5673ee6e58",
+        "licenses_detected": [
+          "Apache-2.0",
+          "BSD-3-Clause",
+          "ISC",
+          "ISC+IBM",
+          "LGPL-2.1+",
+          "permissive-like-automake-output",
+          "same-as-rest-of-p11kit"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libpam-modules",
+        "version": "1.5.2-6+deb12u3",
+        "copyright_present": true,
+        "copyright_bytes": 9477,
+        "copyright_sha256": "9596b9028339d66c285422237728d6170e1e29d0b0d9adf0e9f1bda82e2391ce",
+        "licenses_detected": [
+          "BSD-3-clause or GPL",
+          "BSD-tcp_wrappers",
+          "Beerware",
+          "GPL-2",
+          "GPL-2+",
+          "GPL-3",
+          "GPL-3+ with Bison exception",
+          "LGPL-2+",
+          "public-domain"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libpam-modules-bin",
+        "version": "1.5.2-6+deb12u3",
+        "copyright_present": true,
+        "copyright_bytes": 9477,
+        "copyright_sha256": "9596b9028339d66c285422237728d6170e1e29d0b0d9adf0e9f1bda82e2391ce",
+        "licenses_detected": [
+          "BSD-3-clause or GPL",
+          "BSD-tcp_wrappers",
+          "Beerware",
+          "GPL-2",
+          "GPL-2+",
+          "GPL-3",
+          "GPL-3+ with Bison exception",
+          "LGPL-2+",
+          "public-domain"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libpam-runtime",
+        "version": "1.5.2-6+deb12u3",
+        "copyright_present": true,
+        "copyright_bytes": 9477,
+        "copyright_sha256": "9596b9028339d66c285422237728d6170e1e29d0b0d9adf0e9f1bda82e2391ce",
+        "licenses_detected": [
+          "BSD-3-clause or GPL",
+          "BSD-tcp_wrappers",
+          "Beerware",
+          "GPL-2",
+          "GPL-2+",
+          "GPL-3",
+          "GPL-3+ with Bison exception",
+          "LGPL-2+",
+          "public-domain"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libpam0g",
+        "version": "1.5.2-6+deb12u3",
+        "copyright_present": true,
+        "copyright_bytes": 9477,
+        "copyright_sha256": "9596b9028339d66c285422237728d6170e1e29d0b0d9adf0e9f1bda82e2391ce",
+        "licenses_detected": [
+          "BSD-3-clause or GPL",
+          "BSD-tcp_wrappers",
+          "Beerware",
+          "GPL-2",
+          "GPL-2+",
+          "GPL-3",
+          "GPL-3+ with Bison exception",
+          "LGPL-2+",
+          "public-domain"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libpq5",
+        "version": "19.0-2.pgdg12+1",
+        "copyright_present": true,
+        "copyright_bytes": 15437,
+        "copyright_sha256": "1b8c222691a2fdd7cd890b571f2ee199576d6dcb59bd837ef50dba37271fa0bf",
+        "licenses_detected": [
+          "APACHE-2-LLVM-EXCEPTIONS",
+          "Apache-2.0",
+          "Apache-2.0 or BSL-1.0",
+          "BSD-2-clause",
+          "BSD-3-Clause",
+          "BSD-3-clause",
+          "BSL-1.0",
+          "Custom-Unicode",
+          "Custom-Whitley",
+          "Custom-pg_dump",
+          "Custom-regex",
+          "PostgreSQL",
+          "PostgreSQL and Custom-regex and Tcl",
+          "Tcl",
+          "double-metaphone"
+        ],
+        "contains_copyleft_notice": false
+      },
+      {
+        "package": "libsasl2-2",
+        "version": "2.1.28+dfsg-10+deb12u1",
+        "copyright_present": true,
+        "copyright_bytes": 32354,
+        "copyright_sha256": "5e77ddcac7fb682d696bc4b034dc2869e5a9011e8c2ed3c570ab8db0f4506931",
+        "licenses_detected": [
+          "BSD-2-clause",
+          "BSD-2-clause and MIT-CMU",
+          "BSD-2.2-clause",
+          "BSD-3-clause",
+          "BSD-3-clause-JANET",
+          "BSD-3-clause-JANET and BSD-4-clause",
+          "BSD-3-clause-PADL",
+          "BSD-3-clause-PADL and MIT-OpenVision",
+          "BSD-4-clause",
+          "BSD-4-clause and BSD-4-clause-KTH",
+          "BSD-4-clause and IBM-as-is",
+          "BSD-4-clause and MIT-Export",
+          "BSD-4-clause-KTH",
+          "BSD-4-clause-UC",
+          "FSFULLR"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libssl3",
+        "version": "3.0.22-1~deb12u2",
+        "copyright_present": true,
+        "copyright_bytes": 2543,
+        "copyright_sha256": "6a7da622fe0637a334d2a8fc470852d2ffb77d9a2b2f930f854e32a41ad6ef35",
+        "licenses_detected": [
+          "Apache-2.0",
+          "Artistic",
+          "Artistic or GPL-1+",
+          "GPL-1+"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libstdc++6",
+        "version": "12.2.0-14+deb12u1",
+        "copyright_present": true,
+        "copyright_bytes": 68194,
+        "copyright_sha256": "da8191658b3452ce9caf31638ba61dab31a38c619fa39df119812e050f592fd3",
+        "licenses_detected": [
+          "BSD-like",
+          "GPL",
+          "GPL-",
+          "GPL-2",
+          "GPL-3",
+          "GPL-3.0",
+          "LGPL",
+          "LGPL-2.1",
+          "Zlib"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libsystemd0",
+        "version": "252.39-1~deb12u2",
+        "copyright_present": true,
+        "copyright_bytes": 12776,
+        "copyright_sha256": "a7d06854714a1ca99f6dbd1a1641dde5bcf28635be149f6554449618f8f427f3",
+        "licenses_detected": [
+          "CC0-1.0",
+          "Expat",
+          "GPL-2 with Linux-syscall-note exception",
+          "GPL-2+",
+          "LGPL-2.1+",
+          "public-domain"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libtasn1-6",
+        "version": "4.19.0-2+deb12u1",
+        "copyright_present": true,
+        "copyright_bytes": 3451,
+        "copyright_sha256": "572ad60ad184d8f52c6dc66d83a61a68f137db560b3452ce00588c9ecf128a65",
+        "licenses_detected": [
+          "GPL-3",
+          "LGPL",
+          "LGPL-2.1"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libunistring2",
+        "version": "1.0-2",
+        "copyright_present": true,
+        "copyright_bytes": 6068,
+        "copyright_sha256": "0035f89e5317f3cec389383e8727788521b0fde3e75cea881fa0e92e1d48cb57",
+        "licenses_detected": [
+          "FreeSoftware",
+          "GFDL-1.2+",
+          "GPL-2+",
+          "GPL-2+ with distribution exception",
+          "GPL-3+",
+          "GPL-3+ or GFDL-1.2+",
+          "LGPL-3+",
+          "LGPL-3+ or GPL-2+",
+          "MIT"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "libxml2",
+        "version": "2.9.14+dfsg-1.3~deb12u6",
+        "copyright_present": true,
+        "copyright_bytes": 3067,
+        "copyright_sha256": "ee746b96cfa5be73c3ea3e4cfb1285e9b315d4c9267f99b2ee9c5d911d9fe3f4",
+        "licenses_detected": [
+          "ISC",
+          "MIT-1"
+        ],
+        "contains_copyleft_notice": false
+      },
+      {
+        "package": "libzstd1",
+        "version": "1.5.4+dfsg2-5+deb12u1",
+        "copyright_present": true,
+        "copyright_bytes": 5389,
+        "copyright_sha256": "35e85e8e9bbb71492c5f5dddf39ed65b68775a02ad8d710c25d097b497f06c49",
+        "licenses_detected": [
+          "BSD-3-clause",
+          "BSD-3-clause or GPL-2",
+          "Expat",
+          "GPL-2",
+          "zlib"
+        ],
+        "contains_copyleft_notice": true
+      },
+      {
+        "package": "postgresql-16",
+        "version": "16.16-1.pgdg12+1",
+        "copyright_present": true,
+        "copyright_bytes": 12934,
+        "copyright_sha256": "afcc052a946b4117667527211b4ca303f07044f5585222f4c8f577e0764b2123",
+        "licenses_detected": [
+          "BSD-2-clause",
+          "BSD-3-Clause",
+          "BSD-3-clause",
+          "Custom-Unicode",
+          "Custom-pg_dump",
+          "Custom-regex",
+          "PostgreSQL",
+          "PostgreSQL and Custom-regex and Tcl",
+          "Tcl",
+          "double-metaphone",
+          "nagaysau-ishii"
+        ],
+        "contains_copyleft_notice": false
+      },
+      {
+        "package": "postgresql-client-16",
+        "version": "16.16-1.pgdg12+1",
+        "copyright_present": true,
+        "copyright_bytes": 12934,
+        "copyright_sha256": "afcc052a946b4117667527211b4ca303f07044f5585222f4c8f577e0764b2123",
+        "licenses_detected": [
+          "BSD-2-clause",
+          "BSD-3-Clause",
+          "BSD-3-clause",
+          "Custom-Unicode",
+          "Custom-pg_dump",
+          "Custom-regex",
+          "PostgreSQL",
+          "PostgreSQL and Custom-regex and Tcl",
+          "Tcl",
+          "double-metaphone",
+          "nagaysau-ishii"
+        ],
+        "contains_copyleft_notice": false
+      },
+      {
+        "package": "zlib1g",
+        "version": "1:1.2.13.dfsg-1+deb12u1",
+        "copyright_present": true,
+        "copyright_bytes": 2927,
+        "copyright_sha256": "9e5b96d63773a5d177ba264254390f792be07e41748ebd94730981c6cac31cc6",
+        "licenses_detected": [
+          "Zlib"
+        ],
+        "contains_copyleft_notice": false
+      },
+      {
+        "package": "zstd",
+        "version": "1.5.4+dfsg2-5+deb12u1",
+        "copyright_present": true,
+        "copyright_bytes": 5389,
+        "copyright_sha256": "35e85e8e9bbb71492c5f5dddf39ed65b68775a02ad8d710c25d097b497f06c49",
+        "licenses_detected": [
+          "BSD-3-clause",
+          "BSD-3-clause or GPL-2",
+          "Expat",
+          "GPL-2",
+          "zlib"
+        ],
+        "contains_copyleft_notice": true
+      }
+    ]
+  },
+  "security_and_license_evaluation": {
+    "independent_decision_authority": "PRESERVED_FOR_INDEPENDENT_SECURITY_IV_REVIEWER",
+    "license_obligations_assessment": {
+      "deployment_scope": "Server-side isolated runtime only (no external redistribution of modified PostgreSQL/libpq/Debian binaries).",
+      "copyleft_packages_handling": "GPL/LGPL runtime libraries (glibc, libpq5, libreadline8, libgnutls30, etc.) are dynamically linked unmodified Debian/PGDG packages; copyright notices preserved 41/41 in /usr/share/doc/<pkg>/copyright.",
+      "psycopg_client_license": "psycopg 3.3.2 is LGPL-3.0-only; dynamically imported by Python client without modifying psycopg source."
+    },
+    "gosu_security_assessment": {
+      "binary_sha256": "b1892636c281590f34bc63c1118f058cd9de66c4ea463772e3909672d8b302ac",
+      "go_toolchain_version": "go1.24.6",
+      "execution_surface": "ZERO_AT_RUNTIME (chmod 0000 verified on boot; postgres starts directly under uid=999/gid=999 without invoking gosu).",
+      "recommendation": "Remove /usr/local/bin/gosu completely in next immutable OCI image revision to eliminate dormant binary footprint."
+    },
+    "factory_runtime_binding_separation": {
+      "static_lock_gate": "verify_cl06_runtime_lock(runtime_lock) mandatory in build_cl06_psycopg_connect_factory()",
+      "live_process_gate": "verify_live_pg_runtime_identity(conn) verifies server_version starts with 16.16, listen_addresses=='', inet_server_addr() IS NULL on every connection and closes connection on mismatch.",
+      "verification": "8/8 PASS on WSL psycopg 3.3.2 / libpq 180007 (0 skip)."
+    }
+  }
+}

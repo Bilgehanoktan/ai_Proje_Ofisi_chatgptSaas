@@ -1,0 +1,79 @@
+{
+  "classification": "H01_APPROVED_D0_SOURCE_TRANSFER_NOT_ACCEPTANCE",
+  "base": "26de0947757e063526753caf2a9d096090fb1af3",
+  "review": "aee43b5254f0cbba1cd7aa4d9b3ac87380c21182",
+  "governance": "10c2eb0e4cc424dd654f87c2879b2738b4c5a1e9",
+  "prior_manifest": "da899dbb43e3ed3e51a957f6bc937ae367af5052",
+  "review_manifest": "f53d743e0f1f984ef8c1d66394a345761a6b8b5b",
+  "pipeline_blob": "a2c131e8195cb74d7a93a56ef3be99791ab4ce7c",
+  "binder_blob": "0a05e52fa4e2da2b00a6bcf08122f4d97f31d446",
+  "test_blob": "8cf10e4453e351b2afbadb53f9a878a19aa75164",
+  "source_delta": "2 source modules + 6 tests, 5 replacements / 3 additions; no SQL or PG reader",
+  "previous_evidence": "55/55, 5/5, 4/4 separate local D0 scopes; 25/25 and 12/12 separately retained",
+  "source_audit": "596/596 and 598/598 tree path/size; all unchanged Git blobs equal; 48/48 previous input manifest pins before patch; postimage exact blob",
+  "authority": "real IAM/ORG, protected COMMIT and independent acceptance HOLD",
+  "rollback": "Normal scoped revert; keep default deny active in any rollback; never enable old binder fallback.",
+  "manifest_entries": 599,
+  "manifest_blob": "10ea2a0d2f98caeeaae4e555c532752f7b4a1de4",
+  "changed": [
+    {
+      "path": "product/ai-company-os-backend/app/core/orchestrator/research_command_review.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a05e52fa4e2da2b00a6bcf08122f4d97f31d446"
+    },
+    {
+      "path": "product/ai-company-os-backend/app/core/orchestrator/workitem_pipeline.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a2c131e8195cb74d7a93a56ef3be99791ab4ce7c"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_research_command_review_mvp03.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8d3b71ff87d949d3ecde1a5c3a5d2f4f84a84a7"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_research_company_snapshot_0224.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3d958121603a959de51a17f1d1390f9b5e3e202b"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_t034_exact_boundary_20261208.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5af27eba777c7eed57934b73401929c418459adc"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_workitem_pipeline_e2e.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1770089452e6d648d6036b9a3de2d290a5864564"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_workitem_readback_mvp03.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74761ac9a7b57f7e308ab46b31087362c6d57801"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_t02_pipeline_binder_version.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8cf10e4453e351b2afbadb53f9a878a19aa75164"
+    },
+    {
+      "path": "product/SOURCE_MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10ea2a0d2f98caeeaae4e555c532752f7b4a1de4"
+    }
+  ],
+  "source_manifest_before_count": 596,
+  "review_manifest_count": 598,
+  "full_checkout_byte_rehash": false,
+  "new_test_runs": 0,
+  "notes": "H01 approval removes exclusive-writer wait; existing tested patch exact postimage retained. No migration or CI expansion. Scope D0 only; no new authority. No full archive."
+}

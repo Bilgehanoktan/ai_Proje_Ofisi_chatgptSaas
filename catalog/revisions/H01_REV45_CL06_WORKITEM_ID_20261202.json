@@ -1,0 +1,89 @@
+{
+  "date": "2026-12-02",
+  "scope": "CL-06 independent D0 WorkItem source correction; existing MI03/04 and RESEARCH-first",
+  "classification": "COMMON_PRODUCT_D0_REFERENCE_GRAMMAR_FIX_NOT_AUTHORITY_OR_ACCEPTANCE",
+  "parent": "b32392397b0dc8bd1578d4b7168555fcb9697497",
+  "old_manifest": "a317615a51bb6be450b860daacf3e2bec3e5674f",
+  "new_manifest": "30a9407bad83a86c68df5863a46678fd06ebf96a",
+  "payloads": 586,
+  "unchanged_payloads": 584,
+  "changes": [
+    {
+      "path": "ai-company-os-backend/app/core/transaction/review.py",
+      "before": {
+        "bytes": 7708,
+        "sha256": "8d8827f2ce5feee65fff22c4912f8e95fb2ab01eb5262e09209bfb8615a0cb8d",
+        "blob": "18ee9a28365d876ba53076be0abed888e93e38db"
+      },
+      "after": {
+        "bytes": 7785,
+        "sha256": "4c5e7bad6932d0447c39a86d95f578fa375305d818a22435614e2d2ca0d816c6",
+        "blob": "0b26009f55a98f5fd85fa33fcda7d94ee038a33c"
+      }
+    },
+    {
+      "path": "ai-company-os-backend/tests/test_workitem_readback_mvp03.py",
+      "before": {
+        "bytes": 15952,
+        "sha256": "87ece6d4e3d11a780b61a5f90c24842d2b868cccc019723b58159d1300ad7e8a",
+        "blob": "46882cda26a9ee14c273888a81bfd4d8f3eb764c"
+      },
+      "after": {
+        "bytes": 17480,
+        "sha256": "dc90218474342c75e40bc093870cbdd45b0c62f8e313353ca850c79159dfd135",
+        "blob": "1103bd48524837a443952f50d99c5955a713d8a5"
+      }
+    }
+  ],
+  "architecture": {
+    "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+    "reference": "existing D07/D14/T1 and Rev43 RESEARCH handoff; reuse existing task_engine.dag.valid_id on project_ref and plan_ref, no normative change",
+    "technical_owner": "H01 central MI source writer; exact common files, no signed A/B, native C, SQL6 or W8 runner changes"
+  },
+  "evidence": {
+    "python": "3.13.5 -I -S -B",
+    "environment": "isolated historical archive with exact current dependency source pins and Rev43 command handoff reconstituted; no third-party imports",
+    "baseline": "15 existing methods passed; new method reproduced 4 failing subcases",
+    "after": "16/16 PASS; one new method, 15 existing rerun due to change",
+    "new_test": "test_direct_workitem_rejects_noncanonical_project_and_plan_ids",
+    "logs": [
+      {
+        "path": "tests/evidence/H01_REV45_CL06_WORKITEM_ID_BEFORE_20261202.log",
+        "blob": "d87a1fdd9d9cf90826974c7f7df358c19184fef8",
+        "sha256": "78258ea6205cd0f13b531fa36d4637662c05d89b652e336e38d1973387f48518"
+      },
+      {
+        "path": "tests/evidence/H01_REV45_CL06_WORKITEM_ID_AFTER_20261202.log",
+        "blob": "fbfc93647341d05d9c4467f00331923859c03803",
+        "sha256": "1a0b1bc4739b92aa25bfe8a08a30d85152d444123a4456ab1320486d04a46027"
+      }
+    ],
+    "scope_limits": "Structural D0 review and readback only; transaction factory not called. Full checkout/build/Windows/browser/PG/independent acceptance NOT_RUN/HOLD."
+  },
+  "metrics": {
+    "source_reconciliation": "581/594 unchanged when both branches aligned",
+    "remaining": 13,
+    "core": "12/16",
+    "ui": "21/40",
+    "w8": "3/8",
+    "mvp": "0/11",
+    "iv": "0/7",
+    "weighted": "HESAPLANAMADI",
+    "acceptance_delta_pp": 0,
+    "ordinal_delta": 0
+  },
+  "gates": "CL-01/02 signed dependency chain, CL-03/04 source transfer and CL-05 native lock unchanged HOLD; CL-06 full chain HOLD",
+  "rollback": "ordinary revert of this scoped commit; preserve prior W8 fix and other sources",
+  "next": "CL-05 exact physical native artifact and lock technical review; CL-06 critical independent existing integration gaps; CL-01/02 Codex exact build evidence.",
+  "parallel_preserved": [
+    {
+      "path": "tests/integration/test_w8_unified.py",
+      "blob": "8b33627b8538e9896ca630e26a40a788e7bfc3f2"
+    },
+    {
+      "path": "tests/integration/test_w8_local.py",
+      "blob": "002c39f5ed49be15a19e425cd7876d144f6cffb6"
+    }
+  ],
+  "candidate_source_commit": "01bb9de32e05bec1eb595ba9b20a3cbe4669e9db"
+}

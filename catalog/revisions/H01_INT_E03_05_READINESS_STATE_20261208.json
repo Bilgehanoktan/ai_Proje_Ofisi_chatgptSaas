@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-08",
+  "classification": "COMMON_D0_READINESS_SOURCE_FIX_NOT_SIGNED_PROMOTION_OR_LIVE_ACCEPTANCE",
+  "task": "E03-05",
+  "mi": "MI-02/04",
+  "canonical_parent": "67f8ed7dbe2e24213dff8246c753939588e6cb50",
+  "candidate_parent": "8ad4a04215684489b887db2678e5363e07c7f0f9",
+  "governance": "4270f5eefcc5232dbeda26741ca565094731d17f",
+  "authority": "CEO-0174/0179=B; WORKING_STANDARD §0.5/0.10/0.20; same scoped common D0 transfer boundary as Rev43. No signed candidate or independent gate promotion.",
+  "architecture": {
+    "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+    "sections": "DEC-30 §§5–7, lines 93727–93826",
+    "normative_change": false
+  },
+  "changes": [
+    {
+      "path": "ai-company-os-backend/app/core/orchestrator/readiness.py",
+      "pre": "f7f70d1ae771d398f09d5abd92911f76c2add9a1",
+      "pre_sha256": "b945e08de12a3141c6a1185afffb389c457f67196b0710e856b0170dbb77c482",
+      "blob": "776692c82f272335940bb3e7c3e2e23a3cd2dac2",
+      "bytes": 1027,
+      "sha256": "954b2b251e5d4561c5dfced7e7cf153bbbf4cf2b192db3648bdc022d9842a544"
+    },
+    {
+      "path": "ai-company-os-backend/tests/test_readiness_exact_state_20261208.py",
+      "pre": null,
+      "blob": "217a17df6e26d017301418ab4413c68d019c0567",
+      "bytes": 2204,
+      "sha256": "10f6cc1535fc2861d223b910509484927451148b32033629a2e1be964c5c82cd"
+    }
+  ],
+  "root_cause": "ready_tasks previously validated state keys/values independently from lookups on custom mappings; inconsistent lookups could yield forged predecessor success, aliases accepted, malformed containers could throw uncontrolled exceptions.",
+  "fix": "Require exact plain dict with matching cardinality, copy once, validate exact str keys and RunState values, then use the detached snapshot and enum identity. Existing graph, dependency and human/IV role exclusions unchanged.",
+  "tests": {
+    "environment": "Python 3.13.5 -I -S -B, standard library only",
+    "command": "python -I -S -B run.py (scoped runner in local evidence ZIP)",
+    "modules": [
+      "test_pinned_schedule_0220",
+      "test_plan_projection",
+      "test_plan_text_boundary",
+      "test_readiness_exact_state_20261208"
+    ],
+    "baseline": "33/36 methods PASS; 2 failed assertions, 2 error subchecks across 3 methods",
+    "fixed": "36/36 PASS; 31 original, 5 new; exit 0",
+    "baseline_log_sha256": "ed62a7f7a9b30156c099746626548fd08dd4fe198ed91ddc9f4a8c106c810175",
+    "fixed_log_sha256": "34b941a60b2c8fb843c196584ed54cb05f036461d15452d54d05ba560199c9f0",
+    "archive_sha256": "e804d3f44a82f4d1abf1500f77ccad05e2d35a483673ccf3bcda3b5a36aa51de",
+    "archive_bytes": 22013,
+    "archive_crc": "24/24 PASS; local only; full product archive NOT_CREATED",
+    "sql6_signed": "NOT_RUN",
+    "full_build": "NOT_RUN"
+  },
+  "ownership": "45 open PR file lists inspected; zero target path overlaps; current 18/18 exact input byte/manifest/Git blob pins on both parents. Rev43 common D0 scheduler predecessor precedent; Rev55-R1 signed candidate, A10/B2/C1 and signed tests not promoted. Uncommitted local work not observable.",
+  "maintenance": {
+    "symptom": "Incorrect D0 ready set or uncontrolled exception with malformed state map; synthetic defect, not real incident.",
+    "diagnosis": "Inspect state container type, exact keys/enum values and DAG predecessor states; compare one detached observation.",
+    "rollback": "Normal scoped revert on both development branches; no data migration."
+  },
+  "limits": "T05/T07, SQL6 and signed consumers, actual protected PG, W8 and IV remain HOLD/NOT_RUN. No API/DB/event/dependency/authority changes; no CI/main/PROD."
+}

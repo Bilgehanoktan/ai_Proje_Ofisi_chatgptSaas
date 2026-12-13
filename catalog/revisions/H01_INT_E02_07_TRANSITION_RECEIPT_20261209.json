@@ -1,0 +1,110 @@
+{
+  "date": "2026-12-09",
+  "classification": "E02_07_D0_TRANSACTION_READBACK_AND_RECEIPT_FIX_NO_PHYSICAL_ACCEPTANCE",
+  "stable_task": "E02-07",
+  "integration": "INT-E02/T04; MI-02/04",
+  "base": "042ad8736142094b9f27a0e307d8782650e8af77",
+  "parent_manifest": "bd34fbb3b981a8932f76b5dc270a94f55acaec81",
+  "governance": "5e0e4ba53819b3df9165d3967fbc2f50e2074a1a",
+  "authority": "CEO-0174 and CEO-0179=B; controlled isolated local TEST and canonical source transfer without changing strict authority.",
+  "ownership": {
+    "reviewed_open_pr_file_lists": 47,
+    "pr56": "Both preimages equal canonical, no divergent active edit.",
+    "pr61": "Both preimages equal canonical; product paths owned by candidate do not overlap.",
+    "pr62": "Canonical review-only draft, not a separate writer.",
+    "historical_prs_2_and_3": "Older 750-byte module with no transition coordinator; untouched."
+  },
+  "architecture": {
+    "source": "docs/architecture/DESIGN_MASTER.md",
+    "normative_change": false
+  },
+  "changes": [
+    {
+      "path": "ai-company-os-backend/app/core/transaction/port.py",
+      "pre_blob": "fe7e471405f49fd3e118b44df72e472e7ef02315",
+      "pre_sha256": "7710c6e917ef6a01dc3c078d621f41db47bdfb2141bc2f9c7eca26ee795a2b97",
+      "blob": "759ca143c81fa4acecc6ef6a8c6bef89ef8985d6",
+      "bytes": 5148,
+      "sha256": "c52f2df6b5966f399e17a996032b337720a05465cd6a22a00d026fcd9e0a8c3e"
+    },
+    {
+      "path": "ai-company-os-backend/tests/test_transition_transaction_0193.py",
+      "pre_blob": "13b679db71409e9fddb0fda6c61eeecadcb73b8d",
+      "pre_sha256": "411d57ebb21645ce8ff7c3c8ed94f90d85b6cf3d20c186043aeb43a42fe48ecb",
+      "blob": "9cee9da7d230361299df2e51a085f5f4435c5acd",
+      "bytes": 11164,
+      "sha256": "034850a83ecf4537062f10b571063d32b943c5e8a345c930abfe71b636290146"
+    }
+  ],
+  "functions": [
+    {
+      "symbol": "LogicalT1Coordinator._commit",
+      "inputs": "LogicalIntent, optional RunObservation/RunState transition, delegated TransactionSession",
+      "output": "CommitReceipt or transaction rollback on after-state/receipt mismatch",
+      "consumers": "commit_transition and existing transaction session",
+      "dependencies": "existing lifecycle token/uint and exact dataclasses; no new runtime dependency",
+      "status": "D0 tested and source integrated; physical DDL/authority remains open",
+      "maintenance": {
+        "symptom": "A noncanonical persisted state or receipt can compare equal and pass before commit.",
+        "diagnosis": "Use amended test_transition_transaction_0193.py against the exact manifest and check rollback/no commit on negative cases.",
+        "repair": "Validate postimage runtime types and receipt identity before equality/commit.",
+        "rollback": "Scoped revert of this commit; no migration, authority or retry policy change."
+      }
+    }
+  ],
+  "tests": {
+    "environment": "Python 3.12.16 Linux; stdlib-only in-memory source loader and unittest; mock connection/mapping through commit_transition and postgres_transaction.",
+    "baseline": "2 methods, 6 negative subcases failed (ValueError not raised), 0 errors/skips.",
+    "after": "27/27 PASS, 0 errors/skips (25 existing + 2 changed-scope regressions).",
+    "log": "tests/evidence/H01_INT_E02_07_TRANSITION_RECEIPT_20261209.log",
+    "verified_manifest_pins": {
+      "app/core/transaction/port.py": {
+        "bytes": 4924,
+        "sha256": "7710c6e917ef6a01dc3c078d621f41db47bdfb2141bc2f9c7eca26ee795a2b97"
+      },
+      "tests/test_transition_transaction_0193.py": {
+        "bytes": 9667,
+        "sha256": "411d57ebb21645ce8ff7c3c8ed94f90d85b6cf3d20c186043aeb43a42fe48ecb"
+      },
+      "app/core/transaction/review.py": {
+        "bytes": 8563,
+        "sha256": "5e0c8ef00907a7d96996d8e3267ea3e0ef68f652bdfdf935c482b22102ec2b67"
+      },
+      "app/core/transaction/postgres_session.py": {
+        "bytes": 3936,
+        "sha256": "0f5752efa60f254abf571fc86a9b39f868e5ed404836819dabfe830c12e48e6f"
+      },
+      "app/core/agent_runtime/lifecycle.py": {
+        "bytes": 7251,
+        "sha256": "28a9576d9d2be18ec70293dc4b1d1a67f678ebc8026bd9af52b8656b679ef90d"
+      },
+      "app/core/agent_runtime/transition_command.py": {
+        "bytes": 1698,
+        "sha256": "35cb245bce423a4edebae97099fb578cf8ab9ce3a4a0bf7b495b9565cc247e24"
+      },
+      "app/core/agent_runtime/postgres_run.py": {
+        "bytes": 2994,
+        "sha256": "79f664d2de14a90846dbfcc4a2dd6e99913a0ef1644b009480e25b4d3b188967"
+      },
+      "app/core/task_engine/dag.py": {
+        "bytes": 3542,
+        "sha256": "23e86ebf365d48889a1cf64b4a2a410728164542abfe8fb7dc6ed7765783d051"
+      },
+      "tests/test_postgres_strict_expiry_d5c_r6.py": {
+        "bytes": 6387,
+        "sha256": "5121861d8b307e856c38a647732ede8b5da2d33534d300c58f1d920bba396b33"
+      }
+    },
+    "full_product": "NOT_RUN",
+    "physical_pg": "NOT_RUN",
+    "strict_expiry_additional_suite": "6/6 selected StrictRoute PASS, 0 errors/skips; guard denies before connect; no real server or additional SQLite suite"
+  },
+  "acceptance_delta": 0,
+  "task_status_delta": 0,
+  "remaining": [
+    "Exact T03 A1 physical mappings and owner receipts",
+    "T02 real issuer and ORG grant/authority",
+    "CL06 approved physical PostgreSQL lock/import binding",
+    "Protected E02-07 physical write/readback/rollback and independent IV"
+  ]
+}

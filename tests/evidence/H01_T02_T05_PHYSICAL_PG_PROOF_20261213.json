@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-13",
+  "status": "PASS",
+  "classification": "ISOLATED_DEV_PHYSICAL_PG16_OCI_T02_T03_T04_T05_PROOF",
+  "live_pg_identity": null,
+  "rls_contexts": {
+    "tenant_a": {
+      "current_user": "t02_run_a",
+      "session_user": "t02_run_a",
+      "rolsuper": false,
+      "rolbypassrls": false
+    },
+    "tenant_b": {
+      "current_user": "t02_run_b",
+      "session_user": "t02_run_b",
+      "rolsuper": false,
+      "rolbypassrls": false
+    }
+  },
+  "t02_iam_org": {
+    "agent_denied_code": "T02_AUTHZ_DENIED",
+    "expired_denied_code": "T02_AUTHZ_DENIED",
+    "nonexistent_project_denied_code": "T02_AUTHZ_DENIED",
+    "uniform_existence_leak_guard": true,
+    "cas_revocation_new_revision": 2,
+    "post_revocation_get_status": 403,
+    "post_revocation_get_reason": "T02_AUTHZ_DENIED"
+  },
+  "t03_t04_t05_ceo_flow": {
+    "post_create_status": 201,
+    "post_create_outcome": "CREATED_HOLD",
+    "post_create_decision": "HOLD",
+    "post_replay_status": 200,
+    "post_replay_flag": true,
+    "post_conflict_status": 409,
+    "post_conflict_outcome": "CONFLICT",
+    "same_id_get_current": {
+      "status": 200,
+      "freshness": "CURRENT",
+      "outbox_dispatched": false
+    },
+    "same_id_get_stale": {
+      "status": 200,
+      "freshness": "STALE_REVISION",
+      "current_project_revision_no": 2
+    }
+  },
+  "cross_tenant_rls_isolation": {
+    "tenant_b_visible_sessions": 0,
+    "tenant_b_visible_memberships": 0,
+    "tenant_b_visible_workitems": 0,
+    "tenant_b_get_probe_status": 403,
+    "tenant_b_get_probe_reason": "T02_AUTHZ_DENIED"
+  },
+  "boundaries_preserved": {
+    "protected_commit_ratified": false,
+    "independent_security_iv_review": "PENDING_INDEPENDENT_REVIEW"
+  }
+}

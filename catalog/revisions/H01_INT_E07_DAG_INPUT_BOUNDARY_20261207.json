@@ -1,0 +1,74 @@
+{
+  "date": "2026-12-07",
+  "classification": "D0_EXISTING_DAG_INPUT_GUARD_SOURCE_FIX_NOT_REAL_PLAN_OR_ACCEPTANCE",
+  "task": "E07-11",
+  "package": "INT-E07",
+  "mi": "MI-02/05/06",
+  "authority": "CEO-0174, CEO-0179=B, H01 central writer; no expansion",
+  "canonical_parent": "3ee809241c8649c57c3e54939e35bb715cd4e092",
+  "candidate_parent": "3bc3737f237c3d32f2eaff2de56fb1a6a8880a56",
+  "parent_trees": [
+    "8df270b206e505e3849ff4ce50208e6853e35050",
+    "b76b21cc198cd536b243d7c9f964ea20412044af"
+  ],
+  "parent_manifest_blobs": [
+    "9ece496a66e551cf7ec39211622b2a100615cf88",
+    "e6c67b910eb4ec72903c51bfc477165b48beef0f"
+  ],
+  "ownership": "45 open PR filename lists checked; no collision on two product paths. No claim of visibility into uncommitted work.",
+  "architecture": "Existing reviewDraft, draftHistory, draftInspector and WorkflowDraftInspector; P10J20 and Design Master draft/server distinction. No new motor, schema, API, DB, event, dependency or normative change.",
+  "defect": "Non-string task identity accepted through regex coercion; malformed/sparse collections, task/edge and dependency envelopes could throw rather than return DRAFT_LIMIT/TASK_ID/BASE_EDGE/EDGE_ENDPOINT.",
+  "fix": "Validate actual arrays, task envelopes, plain string IDs and dependency endpoints before graph construction; bound dependency count by task count; preserve cycle/duplicate/wave behavior and original HOLD boundary.",
+  "changes": [
+    {
+      "path": "ai-company-os-frontend/features/workflow/draftGraph.ts",
+      "old_blob": "1ed12b2c77cd4f50264bfd2ddaec14c85c129954",
+      "old_sha256": "7a37730b3bcd2d5326061a41c8a8dedd3888540e64cc4ff3d216c03c694b5d0f",
+      "old_bytes": 1365,
+      "blob": "68bbacc4570bc7eeee3b03d8dab31d1a1042e537",
+      "sha256": "3915bdbf928c705dd0cf7d766402ebd1817238aafe9ff8143f7db0df9953a908",
+      "bytes": 1671
+    },
+    {
+      "path": "ai-company-os-frontend/tests/workflow-draft.test.cjs",
+      "old_blob": "5a6f41a986f455cdc3f9644de2300a89e89c59b3",
+      "old_sha256": "689421443053a4fbf70bb7f094eace3b024c8309f93ff4c8d75bc308f8cdca6b",
+      "old_bytes": 1445,
+      "blob": "09da905dd301d8d37557c47e6a50b1108b6f7e97",
+      "sha256": "4cfab9f6bdb104fe2af91fe56a3852abc408d9122640d36528c4e9e676121b22",
+      "bytes": 2392
+    }
+  ],
+  "tests": {
+    "environment": "Node 22.16.0, TypeScript 5.8.3; no install; local synthetic",
+    "input_pins": "Six current source/test paths byte/SHA-256 matched both manifests",
+    "baseline": "11/16 PASS, 5 FAIL",
+    "after": "16/16 PASS",
+    "inspector": "16/16 PASS",
+    "strict_compile": "PASS before and after for draftGraph/draftHistory/draftInspector",
+    "new_methods": 5,
+    "raw_logs_sha256": {
+      "before": "5335f3abe88814d9751be08b55604f0204c195a0fa7a69ad451a71fb58e6f2d4",
+      "after": "de567fca0bdbf0ee8b91e67ac1699673aea74ecd5f5429d8f2a310c165800497",
+      "inspector": "68945437dd1f7a706e54e69b6d8daec409bb120933e0ba902d88d31e7d4dca23"
+    },
+    "full_build_browser": "NOT_RUN"
+  },
+  "delivery": {
+    "scoped_zip": "AIOS_INT_E07_DAG_FIX_20261207.zip",
+    "sha256": "ee1a04e02c42d2846d9b93c669e5161edfb5ff66ed708d2fc26341fdb8874891",
+    "bytes": 12857,
+    "crc": "12/12 PASS",
+    "location": "Conversation scoped package; raw logs not binary-uploaded to repository",
+    "full_source_zip": "HOLD: exact current full binary archive unavailable; do not mislabel scoped ZIP."
+  },
+  "gates": {
+    "E07_11": "BLOCKED for live T06/T11, no task completion change",
+    "full_runtime": "NOT_RUN",
+    "acceptance": "HOLD",
+    "source_difference": "13 A10/B2/C1 differences must remain unchanged"
+  },
+  "maintenance": "Reproduce with malformed arrays/IDs in workflow-draft.test.cjs; run strict TS and existing inspector suite; actual authorized plan readback separate.",
+  "rollback": "Normal scoped revert on both branches, preserving all previous source and gate history.",
+  "next": "CL06 exact physical OCI and remaining security/license evidence; T03 physical A1/current publication provenance and T02 real issuer; E07-11 authorized plan revision/digest and DAG readback only after prerequisites."
+}

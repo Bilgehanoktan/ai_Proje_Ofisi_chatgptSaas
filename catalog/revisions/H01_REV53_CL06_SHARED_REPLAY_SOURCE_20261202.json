@@ -1,0 +1,73 @@
+{
+  "revision": "H01-REV53-CL06-SHARED-REPLAY-SOURCE-20261202",
+  "classification": "EXACT_COMMON_D0_REPLAY_SERIALIZATION_FIX_NO_ACCEPTANCE",
+  "task": "CL-06 / MI-05/06 existing historical CEO/Office source",
+  "parents": [
+    "f951abb2f0c4f7b94212c401625c1dfc03802782",
+    "c792640852472abf0617c7471bb2ae8183dc87e0"
+  ],
+  "ownership": "45 open PR filename lists screened; no exact source/test path overlap. CL01/02 separate Codex. Uncommitted local changes not observable.",
+  "architecture": {
+    "master_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+    "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+    "sections": [
+      "21114-21145",
+      "21201-21232",
+      "21319-21330"
+    ],
+    "u2_blob": "f5cbcdc93efb127efcaeae868cc757db2b08992b",
+    "impact": "No normative change. Existing D0 read-only finite SSE profile and null Project/World retained. Use canonical reconstructed prefix exclusively after comparing caller serialization. No new API/DB/events/runtime/grant."
+  },
+  "source": [
+    {
+      "path": "product/ai-company-os-backend/app/core/development_review/shared_snapshot.py",
+      "old": "54b3ff7bf96ecd032fa72851183fe671e69a6418",
+      "blob": "887b32b419be8b71266fbfaf45ea569fbee50eee",
+      "bytes": 1556,
+      "sha256": "68a259ae11e1350332519bddf29ff45d7b0f1f63673a97f2b434cb55ea8c1bdd",
+      "old_sha256": "714ce68e7fea401e30c42381a3b883ece9ac2a92f3af9dc47478cb5fc002cce2",
+      "old_bytes": 1369
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_shared_snapshot_0222.py",
+      "old": "6cf54bde13d8b9ca5a03ea1f48fbf32c8d7aaa44",
+      "blob": "4a41aa19668ad44b9beff62e92f73685d0d2e041",
+      "bytes": 3081,
+      "sha256": "25682d067c7448070bd3ab90cb5c1c3b05c9db9c0c2a56b65fecaa148d829774",
+      "old_sha256": "b41e3a3f721e41dbcfcec4ce3c84508ef0097c7f9bc1929d1334c4aaca783a50",
+      "old_bytes": 2221
+    }
+  ],
+  "validation": {
+    "command": "python -I -S -B; unittest test_shared_snapshot_0222 (sys.path app root + tests)",
+    "python": "3.13.5",
+    "baseline": "6/8, 2 new failures",
+    "after": "8/8, 6 original + 2 new",
+    "source_test_pins": 6,
+    "route_blob": "3c3b81bb50c7def3de83446c7f9ec0cb2efa3822",
+    "raw_before_sha256": "3ec2e67f27e4848bb8d3d3b8d8b99c7e2607e12b78142f58101333feb723b2da",
+    "raw_after_sha256": "17e9d4369f1d6d3a9dfcb2ab61e3ee76b20a799f62735cb7fd02cbea638fdef9",
+    "raw_storage": "Local scoped evidence bundle; not uploaded as raw logs here",
+    "actual_fastapi_db_browser": "NOT_RUN",
+    "full_build": "NOT_RUN",
+    "pg": "NOT_RUN"
+  },
+  "metrics": {
+    "manifest_counts": [
+      586,
+      594
+    ],
+    "source_parity": "581/594 unchanged expected",
+    "core": "12/16",
+    "ui": "21/40",
+    "w8": "3/8",
+    "mvp": "0/11",
+    "iv": "0/7",
+    "weighted": "HESAPLANAMADI",
+    "acceptance_delta_pp": 0
+  },
+  "gates": "No real authority, signature, WorkItem persistence, provider calls, independent acceptance, CI, main or PROD change. CL03/04 signed and CL05 native gate remain HOLD.",
+  "diagnosis": "Unexpected caller mutation must not affect replay bytes; compare canonical digest and timeline; no real dispatch or resume.",
+  "rollback": "Normal scoped revert, preserve historical source and parallel changes.",
+  "next": "Approved CL02 signed evidence, CL05 native artifact review, existing protected WorkItem/result/QA links."
+}

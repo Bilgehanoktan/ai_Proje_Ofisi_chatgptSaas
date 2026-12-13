@@ -1,0 +1,34 @@
+{
+  "task": "E03-10",
+  "scope": "D0 read-only plan history only",
+  "date": "2026-12-08",
+  "base_heads": [
+    "4b3a20f50f5436a02a98a5c3cde4dd8add454e17",
+    "3ae1fedfd978ac177b81f9561d59062711397b4e"
+  ],
+  "source": {
+    "path": "product/ai-company-os-backend/app/core/event_store/plan_history_review.py",
+    "pre_blob": "3a14f57e756617fb0b5c611b51a28d2f133de2ba",
+    "post_blob": "37ed92fa5a43a4ac9a8d75853612dc95e9fd49a5",
+    "sha256": "d3a0d24ef66a03b309739e4def562eb673e6a33ac95d7c1ccbb5fdc25041379a"
+  },
+  "test": {
+    "path": "product/ai-company-os-backend/tests/test_plan_history_exact_scope_20261208.py",
+    "blob": "5a7c95cb384a0ec1bed37ee62294ea822cc0dd0e",
+    "sha256": "6f1c3b0ba4c43f5a5fb81eaeeadf5ed745f869a87d297eb1aef56d7ffa88b026"
+  },
+  "results": {
+    "before": "2/7 PASS; 5 failing methods",
+    "after": "7/7 PASS",
+    "original": "27/27 PASS",
+    "selected_total": "34/34 PASS",
+    "environment": "Python 3.13.5, disposable SQLite, SQL dialect adapter; no external writes",
+    "before_log_sha256": "8321c25e853e0ec39a12cb6b0d4b023b8144c01566437178c4a1074ef9c20c74",
+    "after_log_sha256": "25bcb7939c00d1d68f8a0ad061604b2a258285b2705cfe4f0a327eee81a40770",
+    "original_log_sha256": "e01c8564f2b88cb0a6b340fb1833bf5aa7e6d43700f76a87d23ae8f7d39bd9cb"
+  },
+  "pins": "33 existing source/test manifest hashes and five SQL Git blobs match both parents; 45 open PR path scans, only shared candidate PR56 overlaps exact target; PR54 scheduler dependency unchanged",
+  "architecture": "DEC-30 sections 5-7 (lines 93727-93826) and E03-10 existing requirement; no normative change",
+  "limits": "HOLD T06/T07; PostgreSQL, real IAM, admission, release, independent acceptance NOT_RUN",
+  "rollback": "normal scoped revert including manifest and new regression; no schema/data migration"
+}

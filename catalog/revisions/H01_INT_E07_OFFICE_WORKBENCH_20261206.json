@@ -1,0 +1,116 @@
+{
+  "classification": "INT_E07_CONTROLLED_D0_SOURCE_TRANSFER",
+  "date": "2026-12-06",
+  "assignment": "1bec220bd80328a69766fff2c2e07612717ea1a9",
+  "base": "4c4589c18f9c2386b03296ce398f4027574a06c3",
+  "canonical_parent": "c5e904d568a03b592575645158b3f452731a0b1a",
+  "local_commit": "bd246f62ad971d79f075c32efcfdffdc3854ba4a",
+  "local_commit_object": "NOT_REMOTE; exact ZIP postimages verified, no local commit-object verification",
+  "archive": {
+    "name": "INT-E07-Office-20261206.zip",
+    "sha256": "2b92c41efa353a88f8bb60dba5efa6c5958c71b3c5518d317a9ba39c7982a5d3",
+    "bytes": 6524,
+    "crc": "9/9",
+    "manifest": "8/8",
+    "patch_sha256": "22b189af584d88a4e0a5e85b9ed2a794681653a781d6c6dcd19ab6102374d40d",
+    "pre_post_hash": "2/2",
+    "forward_reverse": "git apply --check/apply/-R --check/-R; exact original and resulting bytes 2/2 PASS"
+  },
+  "changes": [
+    {
+      "path": "ai-company-os-frontend/app/office/premium/unified/page.tsx",
+      "old": "fb6cf1fe045f216df1ad4a24cb72eb6d42f3219f",
+      "blob": "0692cf4920a9882fdc41267eaa117c520de1aa15",
+      "oldsha": "6774c6ee4ea014816e5479cbd5fd50950fd6f3fc7eb24ed3fbe02f5e9c850303",
+      "sha256": "024465584bf71b2473d99d5934f97353a5345a75cee0e5b47febd1daef5d7c9f",
+      "bytes": 1079
+    },
+    {
+      "path": "ai-company-os-frontend/tests/unified-office-preview.test.cjs",
+      "old": "a9ed8f9200ad136464e9ff491ce2b2d5b334c241",
+      "blob": "14f0594f370ecc6a6fc9a7d78d7a8c914988ab6e",
+      "oldsha": "fae656229c129f706748372f13f0da8dcbc9cd9a6ab1e14de758be83bbc2daa0",
+      "sha256": "2d7641bf1084c2584a83224e5000be93d68255e2ad9967f047b77d3b39f138e5",
+      "bytes": 2806
+    }
+  ],
+  "architecture": {
+    "master_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+    "ranges": [
+      [
+        2104,
+        2125
+      ],
+      [
+        51975,
+        51992
+      ],
+      [
+        93992,
+        94018
+      ],
+      [
+        102893,
+        102911
+      ]
+    ],
+    "effect": "D13 existing historical D0 components composed separately; no normative change, real identity or layout join"
+  },
+  "test": {
+    "type": "Codex local raw logs from verified ZIP; centrally not rerun",
+    "compiler": "TypeScript 5.9.3",
+    "compile_exit": 0,
+    "node_exit": 0,
+    "passed": 6,
+    "failed": 0,
+    "existing": 5,
+    "new": 1,
+    "scope": "strict fixture compilation, five fixture cases and one static route composition case; not full TSX typecheck",
+    "native": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "real_runtime": "NOT_RUN",
+    "raw_logs": [
+      {
+        "path": "tests/evidence/int-e07-office-workbench-20261206/typescript-version.log",
+        "sha256": "150530a709f8e85071ae8b5e388c2c167381270598bb295467c83598d3fe6a3c"
+      },
+      {
+        "path": "tests/evidence/int-e07-office-workbench-20261206/u1-compile.raw.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "tests/evidence/int-e07-office-workbench-20261206/u1-node-test.raw.log",
+        "sha256": "b8e56cc6a1b4257594d687b11b857d33b7b3c30d045a2dd9d84a9c9cffebcc0d"
+      },
+      {
+        "path": "tests/evidence/int-e07-office-workbench-20261206/test-exit.log",
+        "sha256": "b01be9e0a47ecf9c011e1554694b7c6a813f718b3fd7af219e3fe2789ceafd47"
+      }
+    ],
+    "compile_command": "node existing-typescript-5.9.3/bin/tsc --strict --target ES2020 --module commonjs --outDir <isolated-u1-output> office/engine/unifiedOfficePreview.ts",
+    "node_command": "U1_BUILD=<isolated-u1-output> node --test tests/unified-office-preview.test.cjs"
+  },
+  "dependencies": "Existing Workbench panel, task-budget panel, fixed GET, shared snapshot and decorative preview unchanged. No new API/DB/event/asset/package/license/lock.",
+  "conflict": "45 previously checked PR paths no overlap; current same PR list and updates before assignment; HEAD and preimages unchanged",
+  "security": "Technical source review PASS for D0 composition only; JOIN_HOLD, live execution DENY, IV and H01 acceptance HOLD. No main/CI/PROD expansion.",
+  "rollback": "Normal scoped revert; exact reverse patch verified",
+  "metrics": {
+    "manifest_entries": 586,
+    "candidate_entries": 594,
+    "matching": 581,
+    "remaining": 13,
+    "plan": "55/170",
+    "core": "12/16",
+    "ui": "21/40",
+    "cl06": "4/10",
+    "w8": "3/8",
+    "mvp": "0/11",
+    "iv": "0/7",
+    "weighted": "HESAPLANAMADI",
+    "acceptance_delta": 0
+  },
+  "candidate_review_commit": "4c5d6fa15a8a64974468a3cef0d18b5a2bbb7fc9",
+  "candidate_manifest": "9567d9b09fce64a57044923bd33a0928a2f8e6b9",
+  "previous_canonical_manifest": "f735d2f7cb75b9b4000c4d8d31214896dbec91b6",
+  "next": "CL02 approved signed environment and 159 original CL03/04 methods; CL05 native security/license lock; CL06 immutable updated PG image; actual Office projection still HOLD. Source assignment complete upon commit readback."
+}

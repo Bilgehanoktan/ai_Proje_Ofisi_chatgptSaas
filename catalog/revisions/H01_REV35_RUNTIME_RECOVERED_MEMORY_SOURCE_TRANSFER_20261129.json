@@ -1,0 +1,82 @@
+{
+  "revision": 35,
+  "date": "2026-11-29",
+  "parent": "8d773ec7fc9eceb19cc9bde6f99e2149a7b4b7cc",
+  "candidate": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+  "governance": "0697af3024b19c8f2e897816cfca19d10dfe2ee1",
+  "classification": "D0_DIAGNOSTIC_SOURCE_TRANSFER_NOT_SIGNED_RUNTIME_OR_ACCEPTANCE",
+  "architecture": {
+    "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+    "master_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+    "read_ranges": [
+      "105040-105076",
+      "106397-106422",
+      "112900-112928",
+      "119607-119626"
+    ],
+    "addenda": [
+      "docs/0207/ARCHITECTURE_AND_CATALOG.md@4d9bb9f435f1e2904beb568d2e6cd2c37e43a08d",
+      "docs/implementation_plan/INTEGRATION_SEQUENCE_0218_0225.md@1dc69f572cac48a0a9ae0da2a1a5cf95eb1141da"
+    ],
+    "decision": "CEO-0179=B / working standard 0.5 and 0.8; no normative change"
+  },
+  "source": [
+    {
+      "path": "product/ai-company-os-backend/app/engines/model_gateway/runtime_model_review.py",
+      "preimage": "6e25b4d3429f821bb1b55e0bc2bdcf7dc98a5bf1",
+      "postimage": "bd8df4e1ed65f83ca2b34ea01fca825cc14932af",
+      "bytes": 3836,
+      "sha256": "510aed92aefd9807e2d26581ca73feb45e543e6d5efe7b992e35748146ca897a"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_runtime_recovered_memory_link.py",
+      "preimage": null,
+      "postimage": "449fc4eb642016162a8fc0fcdcc414b3cc1d8661",
+      "bytes": 5444,
+      "sha256": "90aacef08befa13b6203e08cd769d2238b628547c42e31661501ed5a2ed7b04b"
+    }
+  ],
+  "technical_review": {
+    "scope": "Existing ordinary inspect_runtime_model source is an exact byte prefix; additive diagnostic entry only, lazy signed import. No new dependency, provider, persistence, wire, schema, grant, dispatch, retry or spend. Prior Rev27 blanket group HOLD narrowed only for isolated mock-verified source seam; actual MEM-05E signed review and sample adapter/consumer remain HOLD. No active canonical sample consumer, no new production call site. Missing dependency raises, no fallback.",
+    "existing_memory_gateway_blob": "9674f346ae0a009afa86d2bf884762806c2d89f1",
+    "existing_memory_recovery_blob": "2ab7b9a18a15e5115f63ff6f659d605d3d1d897d",
+    "sample_adapter_held": "86ddb2771c881dd3da6bc2b5845bf98f3577c713",
+    "pr56": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+    "pr55": "65ddae6a33d94593ed686b53698a6d8ad48919b4",
+    "pr53": "00dc79796748a6aa84c0c787092fcb087b44e7c8",
+    "pr54": "41dc540b43546854b9e0b6e2d855bffe5fdd965a",
+    "open_prs": 45,
+    "ownership": "H01 central source writer; no branch merges; no assertion about other uncommitted work"
+  },
+  "tests": {
+    "python": "3.13.5 -I -S -B",
+    "methods": 7,
+    "pass": 7,
+    "fail": 0,
+    "new_methods": 0,
+    "classification": "existing isolated mock seam, exact current closure 28/28 (26 shared imports, 2 transferred sources); Rev27 prior 7/7 not double counted; no cryptography loaded (guard active), no signed witness, real recovery/provider/persistence",
+    "log": "tests/evidence/H01_REV35_RUNTIME_RECOVERED_MEMORY_SEAM_20261129.log",
+    "sha256": "76571715fab049178b78d1e24f368c8813f8217b181bfdea6708c46a33133190",
+    "signed_sample_consumer": "NOT_RUN_HOLD",
+    "scheduler_sql": "NOT_RUN_HOLD",
+    "full_build": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "independent": "HOLD"
+  },
+  "manifest": {
+    "before": 582,
+    "after": 583,
+    "unchanged": 581,
+    "candidate": 593,
+    "exact_same_before": 576,
+    "exact_same_after": 578,
+    "differences_before": 17,
+    "differences_after": 15,
+    "remaining_iam_org_t1": 12,
+    "remaining_runtime_model_memory": 2,
+    "remaining_frontend_lock": 1
+  },
+  "acceptance_delta_pp": 0,
+  "rollback": "normal revert; no branch force/delete",
+  "next": "Signed sample consumer and IAM/T1 only after mandatory exact dependency approvals; independently resolve other source groups, no unapproved execution. Existing scheduler quarantine requires SQL6, do not repeat patch."
+}

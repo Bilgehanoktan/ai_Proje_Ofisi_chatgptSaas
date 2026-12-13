@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-08",
+  "classification": "SCOPED_EXISTING_D0_MODEL_VALUE_BOUNDARY_FIX_NOT_LIVE_ACCEPTANCE",
+  "governance": "612e30fce0c52ba7f2fd924a530f3857231de11d",
+  "canonical_parent": "f2e029a6da83bc11327dc970a8c2e1af8533679a",
+  "candidate_parent": "889bab154924d00587682bbafd43ad31e6d8f24b",
+  "function_ids": [
+    "E04-08",
+    "E04-11"
+  ],
+  "mi": "MI-07",
+  "changes": [
+    {
+      "path": "ai-company-os-backend/app/engines/model_gateway/cost_estimator.py",
+      "previous_blob": "b244e311574fd2fb31b7e30a7f4026095cbca8f2",
+      "blob": "7a56eaba9770a8ec65fa53a67b8c8ae30d3e00d2",
+      "bytes": 2701,
+      "sha256": "3faa827478c1af5ba925881a7e7e4d73776aa5e218b5c70f3e7575793f038574"
+    },
+    {
+      "path": "ai-company-os-backend/app/engines/model_gateway/profile_registry.py",
+      "previous_blob": "ec16d064a0ac12fe46c72230399e41c2c56e2a83",
+      "blob": "918116851c3b9f8bcfd92c8c2e6ebdfe899ebb53",
+      "bytes": 2608,
+      "sha256": "ba707e82bae8a6e52d44f212549300dc5da3403872f9655a7254904e46993b81"
+    },
+    {
+      "path": "ai-company-os-backend/tests/test_router_cost_review.py",
+      "previous_blob": "82d0760ce5f4fc17deb5e16350428c67b1acc3f2",
+      "blob": "d500bba5b5a2392898c3fcf0735de453e138b2d4",
+      "bytes": 8648,
+      "sha256": "125a05932446deaae74e3f22a819e3b2c5b0007bdd0c2d434a0c8d8280f52928"
+    }
+  ],
+  "root_cause": "Python str subclasses can override equality; direct cost estimate accepted mismatched reference/profile/currency; profile/cost digest allowed non-plain values. Enforce exact str before equality and digest; keep normal digest schema and existing HOLD authority.",
+  "symbols": [
+    "valid_profile",
+    "profile_digest",
+    "cost_digest",
+    "estimate_cost"
+  ],
+  "architecture": {
+    "v135_sha256": "01e2258cb71a97f60a7a48aaef8a3282c905c32443cf3bd5d61a78ee5b93d0f9",
+    "relevant": "D30-05 design boundary, estimated/reserved/actual/reconciled distinct; no normative change",
+    "master_0158_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+    "sections": "L93145-93229 / D30-05, 0196-MA exact 1536ee100131fc9cf3f3f9fe3fb84f595e72e213; full later addenda reconciliation not claimed"
+  },
+  "tests": {
+    "environment": "Python 3.13.5 Linux stdlib; no install",
+    "command": "python -B -m unittest discover -s tests -p 'test_router*.py' -v",
+    "baseline": "15/18 PASS, 3 methods fail, 9 failing subtests",
+    "fixed": "18/18 PASS (15 regression + 3 new)",
+    "baseline_sha256": "d55e39987a5fdcb335ac507fdd5b45e135d8662eeea1648ab4eabb45f9ef491c",
+    "fixed_sha256": "fed4f91a2ab5060ca30f28b6c914f906764a9a0d6af4b707b3339623213d77f1",
+    "fixed_log": "tests/evidence/H01_INT_E04_MODEL_COST_EXACT_VALUE_20261208.log",
+    "closure": "22 local imported/test files; exact 19 unchanged tree blobs and 3 tested postimages; no full suite/build"
+  },
+  "maintenance": {
+    "symptom": "Cost estimate or profile digest accepts object with overloaded equality rather than exact reference",
+    "diagnosis": "Run test_router*.py and compare profile/cost digest and input types",
+    "repair": "Exact plain str checks in existing validators; do not normalize or convert unknown objects; no authority changes",
+    "rollback": "Normal scoped revert of both branch commits and central evidence; retain historical logs"
+  },
+  "limits": "D0 only. No provider, paid call, grant, settlement, selection, DB/event/API change, CI, main or PROD. E04-08/11 live gates and overall acceptance unchanged. Full current archive not available; scoped local package only."
+}

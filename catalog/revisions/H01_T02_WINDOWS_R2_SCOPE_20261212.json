@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-12",
+  "classification": "EXACT_WINDOWS_TESTED_D0_SCOPE_PATCH_NOT_REAL_AUTHORITY_OR_INDEPENDENT_ACCEPTANCE",
+  "canonical_parent": "b58f425e9ae083286566d86a4ef1e43bb75da91d",
+  "research_parent": "c8a0a96b9a738d5902c956697e8cddb23ce255fd",
+  "governance": "6ec54d7da126d2cc3c8815273661b5e933214712",
+  "task_ids": [
+    "E01-02",
+    "E01-03"
+  ],
+  "patch_blob": "9083298ef0855d52b216bb8ae1fe4772eec6c624",
+  "patch_sha256": "a7e595a73798b4326159b2359825f65ca4d1aa1b418cbea436dd6e738f724084",
+  "files": [
+    {
+      "path": "product/ai-company-os-backend/app/core/iam_session.py",
+      "before_bytes": 15424,
+      "after_bytes": 15549,
+      "before_sha256": "f2850117721cad5d8b5f0d981a8562da8f81359fae9aa9b28c46b63b8b3193e3",
+      "after_sha256": "90a83f1246850d6e83719cf6996a3658d394a997088eab0606634b87e61b8c0f",
+      "before_blob": "f3c37428acd475e09c228bce47d534d6584cd944",
+      "after_blob": "2f803a0c10fc40ae95d60de606396caa9cc3e9c2"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_iam_session_d5g1.py",
+      "before_bytes": 4691,
+      "after_bytes": 5827,
+      "before_sha256": "9f5361d9da2b2757a35bb0cdce9aeb1f5804483a0468f60c69abdc0235072ecc",
+      "after_sha256": "0399f9b370805e43ac8ccd2a8513a818fdb8e400a0f7002f4880d21493ce9f7d",
+      "before_blob": "6be21cfdcaf7408d7d17b5848966bb7f6772581e",
+      "after_blob": "1c2c1521b18e3ebb85258fe090ed2190a58e0452"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_iam_authority_d5g2.py",
+      "before_bytes": 11216,
+      "after_bytes": 11667,
+      "before_sha256": "d3ee505241afee5255080ce046bd078d76e9e12dce8c1c438f1cf228b2f1f043",
+      "after_sha256": "36a11b0a6925937d8e7f44a58652e11aaaba863885a6c5ccc2d89153f59e8dff",
+      "before_blob": "16bfc7013ae77cdcf437227b9fb6ac8a9a69d08c",
+      "after_blob": "2cfa33d3f68103bec8654e231ac5b45c4e408130"
+    }
+  ],
+  "symbols": [
+    "_exact_d0_scope",
+    "D0SessionResolver.__init__",
+    "D0SessionResolver.resolve",
+    "D0SessionResolver._read_durable"
+  ],
+  "fix": "Require exact tuple scope, exact str elements and exact str kind before equality; reject overloaded equality. No API/DB change.",
+  "evidence": {
+    "result_sha256": "ba7d486c333998c22ca7939610ed6e80b458d073f1d5f6f5dffd7809a7b86cb6",
+    "result_bytes": 5222,
+    "console_sha256": "b418875c5ef5c9e64021f86dca84691ebf4ed2f847fc82c99d3b0d38841d8836",
+    "r2_zip_sha256": "9373116e96ff0d16382da0cd4118b866a0350c016557d7b1f186d49ddef69ed3",
+    "base_archive_sha256": "fd3779c3ce4f53a62c55344a9c0591a5d91cd3055f82b2774251dd6e986f3f50",
+    "new_pass": 90,
+    "reused_pass": 17,
+    "total": 107,
+    "errors": 0,
+    "exit_code": 0,
+    "python": "3.13.17",
+    "sqlite": "3.50.4",
+    "openssl_crypto": "4.0.4",
+    "native_pins": 21,
+    "wheels": 25,
+    "record_payloads": 808,
+    "lock_blob": "2234e26c1688a315f0eaeb77a16b44745baa08c1",
+    "raw_logs": "Console and result supplied; individual raw files not supplied, runner hashes retained; no rerun.",
+    "suites": [
+      [
+        "test_iam_session_d5g1",
+        17,
+        "3bfb07628e08eb45286b1412a3ba70121bcb784a57c27d193595d61c6b90e609"
+      ],
+      [
+        "test_iam_authority_d5g2",
+        20,
+        "20b1dc476f6aed25e16617ee7e5ee53ba5307875cde97e51127f357a6e4e9005"
+      ],
+      [
+        "test_iam_identity_d5g4",
+        14,
+        "26d38e3abb47c724a2777ec5c189585b63dec0d7480907ed80f1931e02e1feb4"
+      ],
+      [
+        "test_authority_wrapper_0213",
+        12,
+        "df485f6e60e9ddffaaeb774d74e80701fa372c14066e09a014d2753b38c67c76"
+      ],
+      [
+        "test_iam_org_d5g5",
+        12,
+        "9646262155f5789a5d1f8bc0b89747e95fac543620569a2e95a5f67111e8a185"
+      ],
+      [
+        "test_core_org_session_sqlite_d5g7",
+        19,
+        "9f7d70240c784be18c6f026c7529a9fc66fa82411e3ca2210db4141ca7e0ef07"
+      ],
+      [
+        "test_workitem_pipeline_e2e",
+        8,
+        "d3b6e6537f68b654b237dba0274a38eef62dbac92173c551868fbc193b0860a3"
+      ],
+      [
+        "test_t02_pipeline_authority_binding",
+        5,
+        "85b9fb9ee2a9afefaeb46a9b0af59fc34f02b5fd15be3c8e414cdd7277f575fb"
+      ]
+    ]
+  },
+  "root_cause": "Windows 8.3 short TEMP path resolves to long path, resolution_equal=false, suffix_ok=true, symlink=false, junction=false. R2 isolated fixture path accepted; guard d492c6d3 unchanged.",
+  "diagnosis": "Check exact scope types and absolute/resolved fixture path, never weaken guard.",
+  "remaining": "Real issuer/HUMAN principal, actual ORG create/read, protected COMMIT, independent Security/IV HOLD. OpenSSL legacy-provider warning separate. No new task closure or acceptance.",
+  "rollback": "Scoped revert; no migration or external effects."
+}

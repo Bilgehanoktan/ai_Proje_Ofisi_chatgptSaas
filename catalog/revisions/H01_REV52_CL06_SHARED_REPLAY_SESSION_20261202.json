@@ -1,0 +1,75 @@
+{
+  "revision": "H01-REV52-CL06-SHARED-REPLAY-SESSION-20261202",
+  "classification": "EXACT_COMMON_D0_UI_SOURCE_FIX_NO_ACCEPTANCE",
+  "date": "2026-12-02",
+  "scope": {
+    "task": "CL-06 / MI-05/06 existing CEO/Office shared historical replay",
+    "owner": "H01 central writer; CL-01/02 remain Codex; PR56 existing common candidate",
+    "parents": {
+      "canonical": "a5a318be127f69f996bc848637bbbd0f0f12c2c0",
+      "candidate": "389389dd5d00cb7e02ec42c399dd77217bc5f391",
+      "governance": "331aeec379614363744259691803f2cccd8bb92f"
+    },
+    "open_prs_screened": 45,
+    "conflicts": "only existing PR56 scope, no other exact source/test path hits; cannot observe uncommitted local changes"
+  },
+  "architecture": {
+    "master": "v11.6.135-rc1 SHA256 01e2258cb71a97f60a7a48aaef8a3282c905c32443cf3bd5d61a78ee5b93d0f9",
+    "sections": "98978-98984 D30-07A; 101241-101249; 112822-112829 ADR-11; 113829-113836",
+    "u2": "docs/UNIFIED-U2/ARCHITECTURE_AND_PLAN.md blob f5cbcdc93efb127efcaeae868cc757db2b08992b",
+    "impact": "Preserve historical-only D0 profile, immutable snapshot, fixed 4s read deadline and 30s display TTL; no API/DB/event schema, live runtime, provider or authority change."
+  },
+  "source": {
+    "path": "product/ai-company-os-frontend/features/data/sharedReplaySession.ts",
+    "before_blob": "be179af385600f691b88f2bad3b7823e33d199ba",
+    "after_blob": "677316932b6c15da0a40910e5af60238a985ff7d",
+    "sha256": "7d894db55c103075d1231162db415779a88b75c109fc9a45ecd072d88b153890",
+    "bytes": 3605,
+    "symbols": [
+      "createSharedReplaySession",
+      "retire",
+      "read",
+      "cancel",
+      "reset",
+      "invalidate"
+    ],
+    "change": "Detach old controller and timers before synchronous cancellation callbacks; protect publications by generation; check hidden state before transport and display; schedule remaining absolute deadline and discard stale timer handles."
+  },
+  "test": {
+    "path": "product/ai-company-os-frontend/tests/unified-shared-session.test.cjs",
+    "before_blob": "f69fd170a78794ee99846c82ca9d516956508ad5",
+    "after_blob": "582a5fed77155a4ed6d1d7bbbcf8c260d44a49d4",
+    "sha256": "36a88a93203186f34fef550b5547c00a0b147dd65a673274d573dbc466a76a54",
+    "bytes": 10711,
+    "baseline": "0/3 PASS",
+    "targeted": "3/3 PASS",
+    "fixture_suite": "26/26 PASS (23 existing and 3 new)",
+    "parser_suite": "24/24 PASS",
+    "unique_after": "50/50 PASS; no double count",
+    "source_pins": 17,
+    "environment": "Python 3.13.5 stdlib, Node 22.16.0, TS 5.8.3 strict targeted compile",
+    "limit": "Original TS route GETs and original Python wire builder with a stdlib loopback fixture server substituting for actual FastAPI, no database, no real browser; original FastAPI harness and full pinned Next build NOT_RUN",
+    "raw_path": "tests/evidence/rev52-cl06-shared-replay-20261202/RUN.json.gz",
+    "raw_blob": "49a48b77aa4ddc98a36ab08735beaf9c8b5f40ca",
+    "raw_sha256": "4015ddecd8d9d89f0d5aae0debc8f1adc257a20547643d6dee0e23480058575d"
+  },
+  "metrics": {
+    "manifest_counts": [
+      586,
+      594
+    ],
+    "source_parity_before": "581/594",
+    "source_parity_expected_after": "581/594",
+    "weighted": "HESAPLANAMADI",
+    "core": "12/16",
+    "ui": "21/40",
+    "w8": "3/8",
+    "mvp": "0/11",
+    "iv": "0/7",
+    "acceptance_delta_pp": 0,
+    "ordinal_delta": 0
+  },
+  "diagnosis": "HOLD indicates hidden, expired, canceled or invalid historical read. Inspect actual route and digest independently; no retries, no live authority.",
+  "rollback": "Scoped normal revert of exact commits on both branches; preserve parallel work and history.",
+  "next": "CL-05 actual patched native artifact; CL-02 approved signed evidence for CL-03/04 and Rev50; independently review real RESEARCH/QA/Office connections without synthetic persistence bypass."
+}

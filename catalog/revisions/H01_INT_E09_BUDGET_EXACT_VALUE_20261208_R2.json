@@ -1,0 +1,134 @@
+{
+  "classification": "CONTROLLED_D0_SOURCE_TRANSFER_NOT_RUNTIME_OR_ACCEPTANCE",
+  "date": "2026-12-08",
+  "stable_id": "E09-01",
+  "related": [
+    "E09-03"
+  ],
+  "governance": "5c93512d2f287305a015953696d634d9c86c90f8",
+  "parents": {
+    "canonical": "92dd463c54cc6a900cf54f115c3d49bb9ec600e8",
+    "candidate": "0fa8c056822cd77ded16ef8a11b31442073dd79c"
+  },
+  "authority": "WORKING_STANDARD §0.5 H01 designated ChatGPT as central technical source owner/writer; §0.8/0.15/0.18 and CEO-0174/0179=B. Prior generic owner HOLD resolved for this exact D0 source transfer only; no independent approval.",
+  "owner_source_refs": [
+    [
+      "MI02",
+      "4fb39a5b2a41866b10ba836d1a6974e258d8217f"
+    ],
+    [
+      "MI04",
+      "253128a2236ee706486e70acc97e472ededac26b"
+    ],
+    [
+      "MI05",
+      "6941a73e5b1b63b1ada7b912d375efb07a7599b1"
+    ],
+    [
+      "MI07",
+      "12d5149ef891b69a909162f8eecfe5847858e8b4"
+    ]
+  ],
+  "owner_preimages": "4/4 identical original budget blob; no open PR updated since prior 45-path-scope review; no claim of uncommitted work",
+  "architecture": {
+    "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+    "lines": "93904–93939",
+    "section": "DEC-30 §§9.6/10; budget hard-stop",
+    "normative_change": false
+  },
+  "changes": [
+    {
+      "path": "ai-company-os-backend/app/engines/budget_engine/reservation_review.py",
+      "previous_blob": "b1d7ee6a08604b7726e1b0ec98d00723e7d75961",
+      "blob": "3622486a5f7e40b644f83715d42efa26e5c922fe",
+      "bytes": 3260,
+      "sha256": "76e6ac26a04dc22098147d665db63b422c1516987d8c06f9950fed15ac306808"
+    },
+    {
+      "path": "ai-company-os-backend/tests/test_budget_exact_value_boundary.py",
+      "previous_blob": null,
+      "blob": "20bee2c0bec2ada31d9964e3fe551df3ad545f2d",
+      "bytes": 3317,
+      "sha256": "33516e00d6c84cab6cdf37b7d8e7eaa0a8e2434cdf21ae1747fe8b91712a90a2"
+    }
+  ],
+  "exact_current_parent_pins": {
+    "app/core/transaction/review.py": "36f1033abeb8dcfa81849f34a7f597309c90d078bddd1bb97e8b7884ba4f34bb",
+    "app/core/transaction/readback_review.py": "31ddea345abd1fc11c62476a281ea8528b4026766a4945ea1811d595b733b39f",
+    "app/core/agent_runtime/lifecycle.py": "28a9576d9d2be18ec70293dc4b1d1a67f678ebc8026bd9af52b8656b679ef90d",
+    "app/core/task_engine/dag.py": "23e86ebf365d48889a1cf64b4a2a410728164542abfe8fb7dc6ed7765783d051",
+    "app/core/policy/iv_review.py": "6e6a01484323949d6dca8cf6be77c7d5854145e53c6556157fdd14c13dc9651d",
+    "app/core/policy/receipt_review.py": "ac92e284c291593557cd07e6bb5bee6f750ea4dd0a8dc3022506e59be8117036",
+    "app/engines/budget_engine/reservation_review.py": "92a7ea399f2b18b463397911631206e7c09ac775e94f809fe736aa3e5494e1a1",
+    "app/engines/office_engine/freshness.py": "1ac4a749c5152b43625faa5491960199e2eaa1f4537b6e782275e211309907ee",
+    "app/observability/finance_projection.py": "e8826ce6c67bfaa2f55ec930fc55fc91833e69f3fb4ae226dae41c5069af5d6c",
+    "tests/test_review_0161.py": "fb4f1944f0d83dd48970298364f639244d15a6c93b1e59d466112b9c20c1aa7c",
+    "app/core/__init__.py": "967386f3247a32fddf49b7a671cb0355f6dfd384a856d587486f89364c43d920",
+    "app/core/agent_runtime/__init__.py": "c7026b133d77cf305584108cf30743db8884c2f2f4bc96c1e6a8d1c1ecd8cefe",
+    "app/core/policy/__init__.py": "c7026b133d77cf305584108cf30743db8884c2f2f4bc96c1e6a8d1c1ecd8cefe",
+    "app/core/transaction/__init__.py": "c7026b133d77cf305584108cf30743db8884c2f2f4bc96c1e6a8d1c1ecd8cefe",
+    "app/core/task_engine/__init__.py": "c7026b133d77cf305584108cf30743db8884c2f2f4bc96c1e6a8d1c1ecd8cefe",
+    "app/engines/__init__.py": "c20195c4fd1449df4233719e0a99a2f8fc5c573e1cc2be3ff2c74591f1ef1635",
+    "app/engines/budget_engine/__init__.py": "8fe2b04756e71c23a436bcd26e82ddf6259959509153127d903c4b8ab9d22b01",
+    "app/engines/office_engine/__init__.py": "c7026b133d77cf305584108cf30743db8884c2f2f4bc96c1e6a8d1c1ecd8cefe",
+    "app/observability/__init__.py": "6209629e46bfd700a394a9a439c71749eb2ca07f0c0944dea824db6205c55c77",
+    "tests/test_admission_bundle.py": "7d2e7d74f8633dd93aa21fac85e0111accfc3dd2a89ac0f11a41feb4d12d676c",
+    "app/core/policy/witness_review.py": "3c658e59711007436f797d34c248d3ab1546e404d9715bf17bd72395bc6d4ff0",
+    "app/core/transaction/admission_bundle.py": "91dcfea9b9f04aa39eab12702ca128677fa636ef839343d641de77b1a8e5c224",
+    "app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "tests": {
+    "environment": "Python 3.13.5 Linux stdlib; isolated local checkout reconstructed from pinned archive and two exact current files, no install or network",
+    "commands": [
+      "PYTHONDONTWRITEBYTECODE=1 python -B -m unittest discover -s tests -p 'test_review_0161.py' -v",
+      "PYTHONDONTWRITEBYTECODE=1 python -B -m unittest discover -s tests -p 'test_budget_exact_value_boundary.py' -v",
+      "PYTHONDONTWRITEBYTECODE=1 python -B -m unittest discover -s tests -p 'test_admission_bundle.py' -v"
+    ],
+    "original": 17,
+    "target": 6,
+    "admission": 11,
+    "unique_selected": 34,
+    "failed": 0,
+    "skipped": 0,
+    "exit_codes": [
+      0,
+      0,
+      0
+    ],
+    "new_test_methods_previous_delivery": 6,
+    "new_test_methods_this_round": 0,
+    "logs": [
+      {
+        "path": "tests/evidence/h01-int-e09-budget-20261208/original_current.log",
+        "blob": "a56c28015ab0e52a792853870a84b1a3cc82117f",
+        "sha256": "1e694ce1987fcc557e2116cc53a7aaf8d38da4549d08c449d4491cad527b93f6"
+      },
+      {
+        "path": "tests/evidence/h01-int-e09-budget-20261208/target_current.log",
+        "blob": "14a3adfc2008f2233c0638a38b4d85fcac2463a9",
+        "sha256": "44dc8be7a09223031dfa22c1802c56c2e4e49af7f32226403323271d9d64d3ae"
+      },
+      {
+        "path": "tests/evidence/h01-int-e09-budget-20261208/admission_current.log",
+        "blob": "cde09b4508ca99febc67804da46a74f19f5a5c25",
+        "sha256": "011c08f1bebf126d9c0306ce1cb4499d2377a1b189d18d2faaed1a7610c65009"
+      }
+    ]
+  },
+  "technical_disposition": "PASS exact D0 source transfer; no new dependency/API/DB/event; signed consumers, actual reservation/ledger, T07, protected COMMIT, PG, build/browser and independent acceptance NOT_RUN/HOLD. 13 source divergences remain",
+  "maintenance": {
+    "symptom": "Non-plain fields or subclass equality can create incorrect diagnostic match",
+    "root_cause": "Nonexact string/scope/request/snapshot subclasses accepted before comparisons",
+    "repair": "Exact types before comparison in existing module; preserve arithmetic and all false authority flags",
+    "symbols": [
+      "_exact_scope",
+      "valid_budget",
+      "inspect_reservation"
+    ],
+    "verification": "Six targeted tests + original 17 + admission 11",
+    "rollback": "Scoped normal revert including manifest/test; no persisted data touched"
+  },
+  "acceptance_delta": 0,
+  "task_status_delta": 0,
+  "full_current_archive": "NOT_AVAILABLE; scoped evidence only"
+}

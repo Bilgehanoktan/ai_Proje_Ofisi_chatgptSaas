@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-09",
+  "classification": "COMMON_D0_IV_RECEIPT_EXACT_BOUNDARY_FIX_NOT_INDEPENDENT_ACCEPTANCE",
+  "task": "E08-08",
+  "related": [
+    "E08-02",
+    "E08-05"
+  ],
+  "mi": "MI-10 technical source only",
+  "canonical_parent": "8f06e3980b1474f5ec10367a23c0584edab42e35",
+  "candidate_parent": "2829314038e8dd9ac2ddcda670c1a86cec86c7bc",
+  "governance": "ef80a129c29e6150014717aa6a8fae08ab0b7bb4",
+  "authority": "CEO-0174/0179=B; WORKING_STANDARD 0.5; no independent approval",
+  "architecture": {
+    "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+    "sections": "R07 Independent Verifier / release CAS lines 247–261; §05.5 lines 30944–30972",
+    "normative_change": false
+  },
+  "changes": [
+    {
+      "path": "ai-company-os-backend/app/core/policy/iv_review.py",
+      "pre": "8dc0bec51401650ca59a7dc8a1b490643f64b4fb",
+      "pre_sha256": "6e6a01484323949d6dca8cf6be77c7d5854145e53c6556157fdd14c13dc9651d",
+      "blob": "4fe2d0b54841d227bd158a1b6b74b622a2ddc38d",
+      "bytes": 2418,
+      "sha256": "b25ece906a7719e680f35a581d545e661c9cf249c73c62f0aae4193658bbad9d"
+    },
+    {
+      "path": "ai-company-os-backend/app/core/policy/receipt_review.py",
+      "pre": "3f335a148519f3e79862745187f89cd2e5105747",
+      "pre_sha256": "ac92e284c291593557cd07e6bb5bee6f750ea4dd0a8dc3022506e59be8117036",
+      "blob": "40c23708575dc4622cbc1e107e5329fc34d38fcd",
+      "bytes": 2458,
+      "sha256": "1261e30db9e8793c35346057f208c0524040978406aadeb664b98423272bfd4d"
+    },
+    {
+      "path": "ai-company-os-backend/tests/test_iv_receipt_exact_boundary_20261209.py",
+      "pre": null,
+      "blob": "4e21548dd51fa123b3119e4b661c839e32db78f4",
+      "bytes": 4204,
+      "sha256": "21f62db8906427220654e4a8efcf15262eef12a76276acd2ce0108bc2d4eb336"
+    }
+  ],
+  "functions": [
+    "valid_pin",
+    "valid_plane",
+    "inspect_iv",
+    "valid_receipt",
+    "inspect_receipt (existing consumer, unchanged algorithm)"
+  ],
+  "root_cause": "Subclassed Python strings and dataclasses could alter comparison before exact artifact, scope, trust-plane or receipt identity validation, returning structural match for nonmatching values. D0 structural match only; never issued a real receipt or release.",
+  "fix": "Require exact records and plain strings before existing scope/token/hash/equality checks; preserve all existing INCONCLUSIVE/no-receipt/no-release decisions.",
+  "tests": {
+    "environment": "Python 3.13.5, isolated standard-library test slice, PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:tests",
+    "command": "python -m unittest -v test_iv_receipt_exact_boundary_20261209 test_security_review_0158",
+    "original_input_pins": "23/23 Git blobs match both pinned trees; exact tested new blobs",
+    "baseline": "1/6 methods PASS, 14 failures across 5 methods, exit 1",
+    "fixed": "15/15 PASS (6 new + 9 original), exit 0",
+    "baseline_log_sha256": "5fdc8774975e378af4de35b0e562505c96f2d787a43a71598485624b5c1c648c",
+    "fixed_log_sha256": "a4b12f7f747709c77f1c8dad588b958440325c7ab70a38b43f1232daf74ff239",
+    "fixed_log_blob": "d05776cd8c5e8ea5da2d3206ec2e297dd2c05e2d",
+    "fixed_log_path": "tests/evidence/H01_INT_E08_IV_RECEIPT_EXACT_20261209.log",
+    "full_suite": "NOT_RUN"
+  },
+  "ownership": "46 open PR change lists checked excluding main draft #62; #1–3 historical exact preimages, #56 and #61 no target changes; no observable competing writer. Uncommitted work not observable.",
+  "maintenance": {
+    "symptom": "Invalid synthetic IV artifact/receipt or trust-plane identity returns local structural match (reproduced in synthetic test, not production incident).",
+    "diagnosis": "Verify exact ArtifactPin/Scope/TrustPlane/IVObservation/ReceiptPin and string fields; rerun pinned tests.",
+    "rollback": "Normal scoped revert, no DB/API/event/dependency change."
+  },
+  "limits": "Actual source/model/tool provenance, QA verdict, independent root/key custody and signed receipt, real IAM/T1, CL/W8, provider, release and MVP remain HOLD. No CI/main/PROD."
+}

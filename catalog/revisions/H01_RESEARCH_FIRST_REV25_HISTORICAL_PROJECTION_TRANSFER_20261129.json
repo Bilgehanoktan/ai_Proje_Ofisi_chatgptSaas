@@ -1,0 +1,127 @@
+{
+  "task": "H01-RESEARCH-FIRST-REV25-HISTORICAL-AND-PROJECTION",
+  "base": "24413ed012993a74784cd2f8a1d1f6e3a1b0ef10",
+  "candidate": "6f7235f0878c58fd87cc8a1020ab5f53a01d2626",
+  "classification": "D0_SOURCE_ONLY_SCOPED_TRANSPORT",
+  "sources": [
+    {
+      "path": "ai-company-os-backend/app/core/development_review/research_slice.py",
+      "before": "720044a4e4954820b8d298f73b6b75f2189b4f94",
+      "after": "51f48cbfc0ae1b776927d7733dcbf3a3b0506fc7",
+      "bytes": 12525,
+      "sha256": "48348d9745985a1555fdbe855a038a9eabddf8bbc77545925392f5aec451e37d"
+    },
+    {
+      "path": "ai-company-os-backend/tests/test_canonical_research_0224.py",
+      "before": "ff879639270a6015ff62ccc2744c585a21f43c4b",
+      "after": "abb77d69cd01f078201a837cd4cf37c86063adaa",
+      "bytes": 12222,
+      "sha256": "f59ffcfdb062013e4fd58fa0f3fdd316be34815ae0ef5672a2cb83cf58bcf8b6"
+    },
+    {
+      "path": "ai-company-os-frontend/features/data/projectionRead.ts",
+      "before": "58e1085b1804c8b83f17f0e8c836feee84706164",
+      "after": "27630c21d6d5985663f9eca935639b02d6d4dbe2",
+      "bytes": 4224,
+      "sha256": "032559533022203b43fbd7c511f8bfea63571b4eb0c4c5411ab743aab820fb5e"
+    },
+    {
+      "path": "ai-company-os-frontend/features/mvp/readBoundedD0Json.ts",
+      "before": "4b740d7a012d6daa17a8e1b2fc168ab0c26ce54c",
+      "after": "31610d326ea0b9c9c02308a7250cc443ebb668da",
+      "bytes": 2581,
+      "sha256": "33cfad2eb22f465a998a72bf4686ca5b20071dc39d8353ba4fbc82b629484029"
+    },
+    {
+      "path": "ai-company-os-frontend/tests/projection-read.test.cjs",
+      "before": "226e0e9721677235184547b8d79e91b2e6c541fb",
+      "after": "70e8858965467a26d809430e2f0be1d178a8c6cd",
+      "bytes": 4998,
+      "sha256": "c380175b9b4e253dd169d5d92a7b2f2816617e227129cfce43a8901624a4dcc3"
+    },
+    {
+      "path": "ai-company-os-frontend/tests/d0-proxy-wallclock.test.cjs",
+      "before": null,
+      "after": "bc714ec16a144cba403c214bd1497525e5114821",
+      "bytes": 2510,
+      "sha256": "46ce8369ff26a479dcf6e03df17fa593aa0af1c53f10ed2babb1c5d9e3013140"
+    }
+  ],
+  "manifest": {
+    "before": "eb23689e4b52cbee95b7177f2ae96fccbc74db89",
+    "after": "8dc76f87ffe469d0d1797b61dd6b7099785e1f7f",
+    "entries_before": 580,
+    "entries_after": 581,
+    "local_payload_verification": "581/581"
+  },
+  "architecture": {
+    "v135_sha256": "01e2258cb71a97f60a7a48aaef8a3282c905c32443cf3bd5d61a78ee5b93d0f9",
+    "lines": [
+      "106330-106343",
+      "106397-106422",
+      "116785-116800"
+    ],
+    "rev0158_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+    "rev0158_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+    "rev0158_lines": [
+      "112900-112928",
+      "119607-119626"
+    ],
+    "normative_change": false
+  },
+  "owner_review": {
+    "authority": "H01 B central technical writer; scoped PR, not direct write",
+    "overlaps": "PR26/29/31 wallclock exact identical bc714ec1; PR51 older permissive charset parser replaced by stricter canonical MIME predicate; PR48/49 TTL/visibility/STALE retained; PR56 intended source; no other product path overlap found.",
+    "boundary": "read-only D0 historical result archive/journal separation and re-observation, explicit absent request link; strict shared UTF8 JSON transport, fixed endpoints/deadline/caps preserved; no grant/dispatch/DB migration/new dependency."
+  },
+  "tests": {
+    "environment": "Python 3.13.5, Node 22.16.0, tsc 5.8.3 preinstalled unpinned; no install; reconstructed exact Rev24 product payloads from original archive + Rev23 paired read overlay, then six source paths",
+    "research": {
+      "pass": 10,
+      "total": 10,
+      "exit": 0,
+      "sha256": "def68b508f663bd766bd5cb979f74b55127af0c8688213ed7ca601cb9e4af412"
+    },
+    "typescript": {
+      "exit": 0,
+      "scope": "strict targeted compilation; minimal process env declaration; not Next build"
+    },
+    "node": {
+      "pass": 76,
+      "total": 76,
+      "exit": 0,
+      "runner": "node --test-force-exit <original suite> <compiled path>; first projection run interrupted while TTL timers remained; force-exit scoped re-run complete",
+      "logs": [
+        [
+          "projection-read.test.cjs",
+          15,
+          "eed3b9987063df8a88ac8332cb4b907ee206eaeded90e958781c834301497c05"
+        ],
+        [
+          "d0-proxy-deadline.test.cjs",
+          27,
+          "42b8a90ed41fc450ec9228e5009d3cc45ca7d8fd3fc2c7043496519d5c9cdef1"
+        ],
+        [
+          "four-proxy-mime-integration.cjs",
+          20,
+          "57c65c5efbae8e8461fabe59fd17e4c4b8752e46e3a1c2810a9b894e8ac413b4"
+        ],
+        [
+          "office-workbench-deadline.test.cjs",
+          9,
+          "61986e181b6e55ec844c868d85c2480a59b75b429ab0fe73856dd1bb6c922aaf"
+        ],
+        [
+          "d0-proxy-wallclock.test.cjs",
+          5,
+          "dac296d64d241660030eb8c1e7e73e03f07be0aeb30dcbf1fa2f8361e3458b66"
+        ]
+      ]
+    },
+    "raw_logs": "conversation delivery AI_Company_OS_Rev25_Test_Kanitlari.zip; hashes recorded; not uploaded as raw GitHub blobs"
+  },
+  "hold": "C50/R9, signed IAM/T1, PG, full build/browser, independent IV and real task execution remain HOLD/NOT_RUN.",
+  "rollback": "normal revert scoped merge; no force or history rewrite",
+  "acceptance_delta_pp": 0
+}

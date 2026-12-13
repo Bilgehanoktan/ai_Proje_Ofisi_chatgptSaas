@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-13",
+  "classification": "D0_LOCAL_SYNTHETIC_SQLITE_REGRESSION_NOT_REAL_IAM_OR_ACCEPTANCE",
+  "canonical_parent": "fd2ce5552dd4e612b810df9af90eca376f30e77b",
+  "research_parent": "aa668c2bfc2fc15b46b245434e4738bd3db192e0",
+  "governance": "fe738d86d143b442f1c898d9d0467780b9dbadf6",
+  "task_ids": [
+    "E01-02",
+    "E01-03"
+  ],
+  "files": [
+    {
+      "path": "product/ai-company-os-backend/app/core/iam_session.py",
+      "before_blob": "2f803a0c10fc40ae95d60de606396caa9cc3e9c2",
+      "before_sha256": "90a83f1246850d6e83719cf6996a3658d394a997088eab0606634b87e61b8c0f",
+      "before_bytes": 15549,
+      "after_blob": "f7ff04f47e237db68372f5fe927fc1a4c04c1c4d",
+      "after_sha256": "82b1b8dde97078417ba16d17fd240a222fb9b3999c8f75c598360c739bdd4e4d",
+      "after_bytes": 16338
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_iam_authority_d5g2.py",
+      "before_blob": "2cfa33d3f68103bec8654e231ac5b45c4e408130",
+      "before_sha256": "36a11b0a6925937d8e7f44a58652e11aaaba863885a6c5ccc2d89153f59e8dff",
+      "before_bytes": 11667,
+      "after_blob": "828772bd5b49ea47a7bd281c1a359ab5ed68e123",
+      "after_sha256": "ee1b7b53d4cc7f4ca7ac6ec8914f54fbee2fcbdda634086c1fe646f4f4ab7254",
+      "after_bytes": 14220
+    }
+  ],
+  "unchanged_direct_inputs": [
+    {
+      "path": "product/ai-company-os-backend/app/core/transaction/intent_authority.py",
+      "blob": "d492c6d3ea99214e28c0fa4e772139169bd39a17",
+      "sha256": "c1d0cef446a374885054d6cda8852c273297c05f92eed3debcde42e4c5127125"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_iam_session_d5g1.py",
+      "blob": "1c2c1521b18e3ebb85258fe090ed2190a58e0452",
+      "sha256": "0399f9b370805e43ac8ccd2a8513a818fdb8e400a0f7002f4880d21493ce9f7d"
+    }
+  ],
+  "function": {
+    "symbol": "SessionClaimCheck.inspect",
+    "input": "Internal D0 durable resolver, SessionObservation, canonical scope/principal/agent, SQLite authority transaction",
+    "output": "Existing SHA256 claim pin for exact valid AGENT observation, ValueError IAM_CLAIM_HOLD for malformed references",
+    "root_cause": "Outer dataclass type checked but nested fields compared using Python overloaded equality or bool/int equivalence before canonical validation",
+    "fix": "Exact primitive types and D0 scope; canonical identifiers and AGENT/HOLD; expiry/revision strict integer; grant/dispatch strictly false before equality/claim",
+    "maintenance": "If malformed reference reaches fence or a scope is consumed on rejection, inspect SessionClaimCheck.inspect and claim_and_fence order, run exact negative tests; do not reset spent scope",
+    "rollback": "Normal scoped revert, no schema or policy changes, no data reset"
+  },
+  "tests": {
+    "baseline_methods": 3,
+    "baseline_failed_subchecks": 13,
+    "baseline_pass_methods": 0,
+    "fixed_pass": 40,
+    "fixed_fail": 0,
+    "fixed_error": 0,
+    "new_methods": 3,
+    "existing_regression_methods": 37,
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=tests python -B -S -m unittest -v test_iam_authority_d5g2 test_iam_session_d5g1",
+    "seconds": 0.372,
+    "archive": "evidence/h01-t02-claim-exact-20261213/evidence.zip",
+    "archive_blob": "e267a6ab1d6ceb2fa5a73a8ef199878c312d0f8c",
+    "archive_sha256": "c2a740d6ab37f033a8c951c5f304881450d39312d6bafd159a122592e13ba48a",
+    "archive_bytes": 3307,
+    "baseline_log_sha256": "7351b4d63778fde72a77acc021cf36e69855ac97e24d47f7a4b4ea18d898fd48",
+    "fixed_log_sha256": "1f0de4e6605fc9e01087bd62fa93df5d19983750ab9e4f3e8ffcecf27de83609"
+  },
+  "limits": "Selected exact source regression on Linux local stdlib SQLite; not Windows C50/R9, real HUMAN issuer, physical PG, protected COMMIT, independent acceptance or full product suite. No normative/API/DB/event/dependency change; no new task, task status or acceptance credit. PR61 changed paths do not overlap the two changed sources."
+}

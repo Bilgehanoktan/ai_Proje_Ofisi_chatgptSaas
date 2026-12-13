@@ -1,0 +1,93 @@
+{
+  "revision": 38,
+  "classification": "ISOLATED_D0_SHARED_READ_TRANSPORT_FIX_NOT_ACCEPTANCE",
+  "parent": "2800aa0546f62c726f040b070897f39b4087704f",
+  "candidate_parent": "4aad8af732eed690770beee137f0a8ed28c9fbee",
+  "governance": "5b7e6a139cf062203fc6b6b234af000b0aa80ae0",
+  "task": "MI05/06 existing CEO/Office shared historical replay",
+  "owner": "H01 0.5 central technical source owner; not independent IV",
+  "architecture": {
+    "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+    "master_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+    "review_lines": "315-340, D30-07A; D0 only",
+    "normative_change": false
+  },
+  "scope": [
+    {
+      "path": "ai-company-os-frontend/features/data/sharedSnapshot.ts",
+      "old": "69b78a32b7e18686f3052d507119c4057f1761b0",
+      "blob": "d52dd8183d8dd8789f136c05a500a9d3740d43d5",
+      "before": {
+        "bytes": 3392,
+        "sha256": "2da2930a156d6444fca1e26a072e3aee972d61219a2e35e1e43f3cbbaf0e1019"
+      },
+      "after": {
+        "bytes": 3610,
+        "sha256": "4d92898eea320032d35d13c09939e1f8acbd2feef0d89d3378191a70d9ac9f15"
+      }
+    },
+    {
+      "path": "ai-company-os-frontend/tests/shared-snapshot-0222.test.cjs",
+      "old": "16b8070f809c590d0d4b2796adc6db186cd23f29",
+      "blob": "54773264ce05ebc009a10dc72a2f6e7e058fea3c",
+      "before": {
+        "bytes": 2462,
+        "sha256": "ceba1eb2c2403b9a9b0ba08e9b61ef23eabca856a82715f5de5cc82064561d32"
+      },
+      "after": {
+        "bytes": 3338,
+        "sha256": "9fee5b718713e0afc0a028e23c24c3a7128e1409ec39b1aa5e31ab088d361497"
+      }
+    }
+  ],
+  "symbols": [
+    "readSharedText",
+    "isD0SseMediaType"
+  ],
+  "effect": "Exact finite D0 SSE MIME/UTF-8 profile; rejects unsupported/duplicate charset and unknown parameters before read, cancels body, existing 503/HOLD and shared display invalidation; no API/schema/DB/event/dependency/grant changes.",
+  "conflicts": "45 open PR changed path inventories checked; no target overlap. PR56 has separate consumer test, not modified. Both exact parent trees and 9 closure blob/manifest pins checked.",
+  "validation": {
+    "environment": "Node 22.16.0; TypeScript 5.8.3; Python 3.13.5 stdlib exact prefix generator; isolated TS compile, mocked fetch/no external dependency install. Ambient process.env declaration for proxy compile only.",
+    "baseline": "23/24 PASS, 1 FAIL",
+    "fixed": "24/24 PASS (22 original, 2 added)",
+    "consumer": "3/3 PASS (injected fetch, actual compiled proxy and session; not real HTTP/backend/browser)",
+    "baseline_log_sha256": "15ec597c321ce268d75c691e6443e9699554ddc98f81aa6a08b2533f1b7cff57",
+    "fixed_log_sha256": "67a5359ed9f55f1137ed7a9d0d4da414868d524cd58e90973f13f351ce2cb30b",
+    "consumer_log_sha256": "1452eb2db77f86708f37c50830e3a4e3aee7e6a591f20ce18366a9f57990cbd3",
+    "consumer_runner_sha256": "580b3d48cef1ebd3c73a66f63d571d3e451b6a83f2890f3aadc30af013a3eaee",
+    "raw_storage": "local delivery evidence ZIP; hashes above",
+    "closure_git_blobs": [
+      "69b78a32b7e18686f3052d507119c4057f1761b0",
+      "16b8070f809c590d0d4b2796adc6db186cd23f29",
+      "be179af385600f691b88f2bad3b7823e33d199ba",
+      "1b0265e47f4df4948ea35781a7bda0cb054b3c3c",
+      "acb56f2219e637e8ebc3b17216caf53016f83d31",
+      "9231711d7efb18dd18b68e3322f62337a6477484",
+      "a1fc55f2221a378324ac2d34f31016adef1c29b4",
+      "54b3ff7bf96ecd032fa72851183fe671e69a6418",
+      "d9f2137d1afe3596d49f10fb4ada99b946416a99"
+    ],
+    "full_build": "NOT_RUN",
+    "browser": "NOT_RUN",
+    "original_U2_HTTP_harness": "NOT_RUN"
+  },
+  "planned_alignment": {
+    "canonical_entries": 584,
+    "candidate_entries": 593,
+    "exact_same": 580,
+    "remaining": 13,
+    "groups": {
+      "iam_org_t1": 10,
+      "runtime_model_memory": 2,
+      "frontend_lock": 1
+    }
+  },
+  "gates": {
+    "signed": "HOLD",
+    "protected_commit": "HOLD",
+    "pr52": "DO NOT INSTALL",
+    "independent": "HOLD"
+  },
+  "acceptance_delta": 0,
+  "rollback": "Normal revert scoped change on both branches, no history rewrite; diagnose SSE response Content-Type and exact finite profile; never weaken live gate."
+}

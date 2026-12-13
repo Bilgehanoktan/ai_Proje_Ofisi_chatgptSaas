@@ -1,0 +1,100 @@
+{
+  "task": "H01-RESEARCH-FIRST-REV26-CEO-FINANCE-WORKITEM",
+  "base": "50c1efdaf9536ef5a107da2bd21e29996ef5d4f9",
+  "candidate": "662bbab6903205abc61efa33593202c00b18969a",
+  "classification": "D0_SOURCE_ONLY_SCOPED_TRANSPORT",
+  "sources": [
+    {
+      "path": "ai-company-os-backend/app/core/transaction/readback_review.py",
+      "before": "5fc916112129a15cddc16b41bdebee7f0417c7ea",
+      "after": "19b9b55ae54871bd8cac5f0be9cbb2c6cee0bbc7",
+      "bytes": 12431,
+      "sha256": "cda31f6483966f7e92ef0d306937cfb1c8e99e1054893bf7cd824e2e35bb6268"
+    },
+    {
+      "path": "ai-company-os-backend/tests/test_workitem_readback_mvp03.py",
+      "before": "5d64b54f65b04a1d40fd03791b524c2efe2fa4c5",
+      "after": "46882cda26a9ee14c273888a81bfd4d8f3eb764c",
+      "bytes": 15952,
+      "sha256": "87ece6d4e3d11a780b61a5f90c24842d2b868cccc019723b58159d1300ad7e8a"
+    },
+    {
+      "path": "ai-company-os-frontend/features/ceo-dashboard/Dashboard.tsx",
+      "before": "3cf52a0fa79cdae441c5124d537f20b051d01f28",
+      "after": "c2d4e7a2d2598f92dbd536177bdcf47a144426bb",
+      "bytes": 12532,
+      "sha256": "39ea7506c317fd1859fc7a9dd9409e5406a534b55e47c79323263eaf3aff9969"
+    },
+    {
+      "path": "ai-company-os-frontend/features/ceo-dashboard/ResearchRequestPanel.tsx",
+      "before": null,
+      "after": "660a756e345023151117cdd8f69382052dad2bc6",
+      "bytes": 4147,
+      "sha256": "6d1a6796c3c50f3dab80e9d292ca59dfdb4adc550bee1ecc17ef4b7d394c08c7"
+    },
+    {
+      "path": "ai-company-os-frontend/features/finance/FinanceStudio.tsx",
+      "before": "2cb581420c2c06be4bf7161b41b682974466fa7f",
+      "after": "f80bd6cbbd1a8adb55da482b793be493fe28c0a3",
+      "bytes": 3028,
+      "sha256": "58c1f6d340918d8a4b1d241060aae3dbec7bd2617649115c4d1b5a7980c035a4"
+    }
+  ],
+  "manifest": {
+    "before": "8dc76f87ffe469d0d1797b61dd6b7099785e1f7f",
+    "after": "5c0e0d5a9d075dad3c5f4d8af31f0fdd40ac402c",
+    "entries_before": 581,
+    "entries_after": 582,
+    "local_payload_verification": "582/582",
+    "base_reconstructed_tree": "82cdc71f949dc7ac160ca31a10a91401ed4c6601",
+    "candidate_reconstructed_tree": "bffc15d14e5c2fff15f60036b5177bbbb5eddedf"
+  },
+  "architecture": {
+    "v135_sha256": "01e2258cb71a97f60a7a48aaef8a3282c905c32443cf3bd5d61a78ee5b93d0f9",
+    "lines": [
+      "105040-105076",
+      "107470-107510",
+      "116785-116827"
+    ],
+    "rev0158_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+    "rev0158_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+    "rev0158_lines": [
+      "114216-114239",
+      "118239-118269",
+      "118815-118836"
+    ],
+    "addenda": [
+      "docs/architecture/H01_MVP03_PROTECTED_WORKITEM_MAPPING_REVIEW_20261127.md@59fcaeea32aa96f9b0978457e606debdc6fcbeab",
+      "docs/0188/ARCHITECTURE_AND_CATALOG.md@ba33e7f4da436d2c865d25c81f68a899a9e919f6"
+    ],
+    "normative_change": false
+  },
+  "review": {
+    "authority": "H01 B central writer; scoped PR",
+    "overlap": "All 44 currently open PR lists checked; historical PR2/3 overlap Dashboard and readback; PR56 intended current source. No other overlap found.",
+    "boundaries": "Research panel reuses shared plan reader; selection observation identity only, submit and persistent read disabled. Finance mounts existing historical task budget panel only. Readback content digest equality without changing authority/commit flags. No API, DB, event, dependency, live grant or dispatch change."
+  },
+  "tests": {
+    "python": "3.13.5 existing local interpreter",
+    "node": "22.16.0, TypeScript 5.8.3 preinstalled unpinned",
+    "workitem": {
+      "pass": 15,
+      "total": 15,
+      "exit": 0,
+      "sha256": "bce1ce6c1eb0662a17c82bebc7c8770b384694746359cae088e05e956f39e0e0"
+    },
+    "ui": {
+      "pass": 6,
+      "total": 6,
+      "scope": "new scoped non-product harness TSX transpile, mock hooks, real plan parser, static dashboard mount; not React/browser/full typecheck",
+      "sha256": "1aff4283c6e1fef02daf40bb9e0284b4fca4e868185bbf6bfc38df6b5dd477c1",
+      "harness_sha256": "b9fe855dcbe79a82b6dc19cf00a15e9948ce5956a2a18ed5efaf6134bd42fe6f",
+      "initial_runner": "node --test with positional directory failed runner argument handling; direct node invocation passed six cases"
+    },
+    "archive_sha256": "05f2497695b5598f3d01982437afc4209ec7a5de490d89b24e9fb7f9012a1c9e",
+    "raw": "conversation ZIP; raw logs not separately GitHub uploaded"
+  },
+  "hold": "C50/R9, real IAM/T1/PG, signed Runtime recovered-memory, full build/browser/IV",
+  "rollback": "normal revert scoped merge",
+  "acceptance_delta_pp": 0
+}

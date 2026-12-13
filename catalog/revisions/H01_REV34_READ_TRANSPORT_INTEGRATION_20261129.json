@@ -1,0 +1,166 @@
+{
+  "id": "H01-REV34-READ-TRANSPORT",
+  "date": "2026-11-29",
+  "parent": "538cce2676dc774e8fd344fd07afe79256dc9ae3",
+  "paired_candidate_base": "cb05f22d696ce82fdd4b5560c9df29f311a212a3",
+  "governance": "6a13b2d1a584a4f24be3a2a794fd90b700a9d72e",
+  "classification": "CANONICAL_DEVELOPMENT_SOURCE_ONLY_NOT_ACCEPTANCE",
+  "architecture": {
+    "master_blob": "cc6b04ac4a1d34722b845518663095a804e4dba0",
+    "master_sha256": "90877583bae5a13c1815d104f0742e4bc015c76570341c44a7baaa040412db01",
+    "master_lines": [
+      "60088-60100",
+      "100625-100632",
+      "112900-112928",
+      "114394-114415",
+      "119607-119626"
+    ],
+    "unified_u2": "f5cbcdc93efb127efcaeae868cc757db2b08992b",
+    "invariant": "Server owned projection; historical only, no dispatch or authority; existing 4s read, 30s display TTL, 2.5s proxy preserved"
+  },
+  "changes": [
+    {
+      "path": "product/ai-company-os-frontend/features/mvp/readBoundedD0Json.ts",
+      "preimage": "31610d326ea0b9c9c02308a7250cc443ebb668da",
+      "postimage": "acb56f2219e637e8ebc3b17216caf53016f83d31",
+      "sha256": "0b6b98f95fde46b24bbf92ee876535f526411035d40cda9bf6b8aef95b509788",
+      "bytes": 2790
+    },
+    {
+      "path": "product/ai-company-os-frontend/app/api/demo/lifecycle/route.ts",
+      "preimage": "1a0cbd9a7f01093659e5e968a28be1cbcfe7f214",
+      "postimage": "e8bcd08d64fca42d6da5eb6903c6c0518f5eb879",
+      "sha256": "3ffe05ee9fddd66b64a929f6291a6baca08867141a13c4a582fb0c3c2e8d052b",
+      "bytes": 660
+    },
+    {
+      "path": "product/ai-company-os-frontend/app/api/demo/lifecycle-prefix/route.ts",
+      "preimage": "ad9206746f9bbd27dd3c44f30e801c06dace8bd7",
+      "postimage": "d46fced2d27a08463d9dea132a9f89e010794d00",
+      "sha256": "ce37dd87824507fed87ee97fb72aa092bc53b72aac34a9e44ce113fc2bb845b4",
+      "bytes": 644
+    },
+    {
+      "path": "product/ai-company-os-frontend/app/api/demo/shared-snapshot/route.ts",
+      "preimage": "b176d3d7fe5336b174f394a9e0121cdb4f4457aa",
+      "postimage": "a1fc55f2221a378324ac2d34f31016adef1c29b4",
+      "sha256": "8d1ec265baf0209ef84abaa8550ca83d30212cfbe68e772dcad57ca3d5c76eee",
+      "bytes": 1262
+    },
+    {
+      "path": "product/ai-company-os-frontend/features/data/sharedReplaySession.ts",
+      "preimage": "59e35748a53037cb96971f7d011efe82184acb5d",
+      "postimage": "be179af385600f691b88f2bad3b7823e33d199ba",
+      "sha256": "a39301501b5183dc4fbdea2655d1b9f3916c350650a7c6d31b980523a283ba5e",
+      "bytes": 3032
+    },
+    {
+      "path": "product/ai-company-os-frontend/tests/projection-read.test.cjs",
+      "preimage": "de01da5073f187462e07ee0657d630aaf056a128",
+      "postimage": "5a26a59aebee64ae61b7648bbaffb80ae4bc4b1c",
+      "sha256": "71f39e355623eee62bfebb6fdf06ef154f209453a6d1878f827d433170b9cd55",
+      "bytes": 6720
+    },
+    {
+      "path": "product/ai-company-os-frontend/tests/unified-shared-session.test.cjs",
+      "preimage": "0de40e28d6fead7bd13d9958c73edd1c2df2f1ca",
+      "postimage": "f69fd170a78794ee99846c82ca9d516956508ad5",
+      "sha256": "951531cb5c10ba682fffa7348ed428d17ec7e62bb403e314f07f3e5e5a8425f5",
+      "bytes": 9116
+    }
+  ],
+  "scope": {
+    "source_modules": 5,
+    "existing_test_files": 2,
+    "json_routes_before": 6,
+    "json_routes_after": 8,
+    "api_paths_and_wire_unchanged": true,
+    "db_event_authority_dependencies_unchanged": true,
+    "skill_pr55": "Current resolver exact blob 0c6829a006f28f283e39d7aca62a8de1c3683949 is stricter than PR55; no downgrade or merge",
+    "signed_runtime_and_iam": "HOLD; no promotion",
+    "org_proxy": "not changed; server-only credential seam separately reviewed later"
+  },
+  "validation": {
+    "frontend_compile_inputs": 34,
+    "strict_typescript": "PASS 5.8.3, diagnostic process.env declaration; pinned 5.9.3 full typecheck NOT_RUN",
+    "node": "22.16.0",
+    "python": "3.13.5",
+    "fastapi": "0.128.2",
+    "uvicorn": "0.48.0",
+    "pydantic": "2.13.5",
+    "suite_results": [
+      {
+        "suite": "shared",
+        "tests": 23,
+        "pass": 23,
+        "skip": 0,
+        "fail": 0,
+        "raw_sha256": "0382a95b76ec1ebf2d74544138043a2053a584ee15a0f458529cd31f75446fdb"
+      },
+      {
+        "suite": "projection",
+        "tests": 19,
+        "pass": 19,
+        "skip": 0,
+        "fail": 0,
+        "raw_sha256": "bbcd01b2f2f747496122f89b27739d7a5890505b8c53136ed9b244ffdc6213e6"
+      },
+      {
+        "suite": "proxy",
+        "tests": 27,
+        "pass": 27,
+        "skip": 0,
+        "fail": 0,
+        "raw_sha256": "d1be0eca75d6ed8c486623f92d309955f10010924f1111e210492a69a57f76d6"
+      },
+      {
+        "suite": "office",
+        "tests": 9,
+        "pass": 9,
+        "skip": 0,
+        "fail": 0,
+        "raw_sha256": "4f36caac014fe76ca39a4b520876e1bd7b3ec071332a5fceebf6d75df2fa662c"
+      },
+      {
+        "suite": "mime",
+        "tests": 20,
+        "pass": 20,
+        "skip": 0,
+        "fail": 0,
+        "raw_sha256": "6a7418773613638dc76b5250bb5ca63aae36c5f9414352e8c6275946f39dcdc5"
+      },
+      {
+        "suite": "plan",
+        "tests": 8,
+        "pass": 8,
+        "skip": 0,
+        "fail": 0,
+        "raw_sha256": "f41a2658e10577968d9154954c765a2a8d0c465d193af0bd64f91f75855fa5de"
+      },
+      {
+        "suite": "mvp",
+        "tests": 9,
+        "pass": 8,
+        "skip": 1,
+        "fail": 0,
+        "raw_sha256": "9deda5526bf0c53b4bdda0023aef088e408282d083d1319f60bff993e1a07084"
+      }
+    ],
+    "total": 115,
+    "pass": 114,
+    "skip": 1,
+    "new_methods": 11,
+    "existing_pass": 103,
+    "scope": "D0 synthetic, existing fixture-backed FastAPI router + loopback TS proxy for U2; persisted reader stub; plan fixture existing exact JSON not fresh compiler output; MVP real local backend skipped. Projection tests use --test-force-exit; no process-liveness proof. Initial compile omitted JSON flags, corrected. Initial two test command invocations mispassed arguments using --test, corrected; no code failures in final runs. No approved full build/Chromium/PG/IV/signed chain.",
+    "artifact": {
+      "name": "AI_Company_OS_Rev34_Kaynak_Delta_ve_Kanit.zip",
+      "sha256": "5a0eabc764d716c9ec34b574a7e6f70a48e6451633be4e5497e130c533f48e9d",
+      "classification": "LOCAL_DELTA_AND_RAW_LOGS_NOT_FULL_SOURCE_ZIP"
+    }
+  },
+  "source_manifest_entries": 582,
+  "unchanged_payloads": 575,
+  "rollback": "ordinary revert of this commit, paired candidate separately; no force push",
+  "next": "MI01/10 native and C50 supplier closure; MI03/07/08/09 review safe separable Runtime/Model/Memory plus signed gates; MI05/06 next shared authorized read-model connection; full build and IV separately",
+  "acceptance_delta_pp": 0
+}

@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-13",
+  "classification": "EXACT_HISTORICAL_D0_RETRIEVAL_SOURCE_RESTORE_NOT_LIVE_RETRIEVAL_OR_ACCEPTANCE",
+  "id": "E05-05",
+  "function": "Memory scope / retrieval",
+  "owner": "MI-08 / central integration",
+  "parent": "b171f531b89ec668b085cbd049743083cedd3eb7",
+  "prior_manifest": "75f1504e8fa645b92610c5f5095e3c2c6cbaaddc",
+  "historical_ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+  "changes": [
+    {
+      "path": "product/ai-company-os-backend/app/engines/memory_engine/retrieval.py",
+      "previous_blob": "c62c79bf9fa66d76505ca8e9e9195564e281cafe",
+      "blob": "7b12226e93c07b58d8c9a3a4b4728569a890fc0b",
+      "bytes": 3231,
+      "sha256": "7aa8ebf859cd7a56ca39b59b9f5c1708bb4745840cf401f5beaa7760c745b68e"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_retrieval_exact_boundary.py",
+      "previous_blob": null,
+      "blob": "0f48ef470db902be579090980cd43197b98096ad",
+      "bytes": 4565,
+      "sha256": "f1a36a360b42cdd661004eab95b05cb71abac16c3b6ae85755249c3f4d1da0b2"
+    }
+  ],
+  "root_cause": "isinstance accepted custom equality/hash and tuple subclasses in lineage and tombstone reference review; exact historical source rejects noncanonical types before equality, hashing or graph traversal.",
+  "symbols": [
+    "valid_keys",
+    "valid_view",
+    "inspect_retrieval",
+    "_exact_scope",
+    "_exact_token"
+  ],
+  "maintenance": {
+    "symptom": "Invalid lineage/tombstone observations can incorrectly report structural D0 match.",
+    "diagnosis": "Run exact regression test_retrieval_exact_boundary; inspect Scope and TombstoneView value checks.",
+    "repair": "Restore pinned existing historical implementation; keep D0 deny flags and bounded graph.",
+    "rollback": "Scoped normal revert of this source/test/manifest/catalog delta; no DB rollback."
+  },
+  "tests": {
+    "classification": "LOCAL_D0_SYNTHETIC_DEV",
+    "python": "3.13.5",
+    "sqlite": "3.46.1",
+    "before": {
+      "run": 16,
+      "pass": 6,
+      "fail": 10,
+      "exit": 1
+    },
+    "after": {
+      "run": 60,
+      "pass": 60,
+      "fail": 0,
+      "exit": 0
+    },
+    "suites": {
+      "test_retrieval_exact_boundary": 16,
+      "test_memory_access_0194": 17,
+      "test_memory_store_0196": 15,
+      "test_engines_0159b": 12
+    },
+    "input_pins": {
+      "product/ai-company-os-backend/app/__init__.py": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "product/ai-company-os-backend/app/core/__init__.py": "9d457472970b7f581687ba142d1bf99ba91c7388",
+      "product/ai-company-os-backend/app/core/agent_runtime/__init__.py": "5b19819cd7070302e874ecee80170a3921ce8fb0",
+      "product/ai-company-os-backend/app/core/agent_runtime/lifecycle.py": "4c4ecbba9b2b1ec56dd8f73378b56b50f6578b49",
+      "product/ai-company-os-backend/app/core/runtime_preview.py": "341cf800c070da5e6afcc0a5c8a75e57c2396eb9",
+      "product/ai-company-os-backend/app/core/skill_review.py": "4e6a6846d746b7b33bca2d9f0f529cfc01a14cd3",
+      "product/ai-company-os-backend/app/core/t1_review.py": "7a526ed4a0fb3ac6931b7c3ab50d3498a4ea068c",
+      "product/ai-company-os-backend/app/core/task_engine/__init__.py": "5b19819cd7070302e874ecee80170a3921ce8fb0",
+      "product/ai-company-os-backend/app/core/task_engine/dag.py": "6e389fe77252eecb29e4f152760f1dd7ffe07bc1",
+      "product/ai-company-os-backend/app/core/transaction/__init__.py": "5b19819cd7070302e874ecee80170a3921ce8fb0",
+      "product/ai-company-os-backend/app/core/transaction/review.py": "0c544319b12d3780d8a59e3df60cddbf620be882",
+      "product/ai-company-os-backend/app/engines/__init__.py": "30a8f8f99c47f5c7acae166c57006ef927f3ea73",
+      "product/ai-company-os-backend/app/engines/knowledge_engine/__init__.py": "30a8f8f99c47f5c7acae166c57006ef927f3ea73",
+      "product/ai-company-os-backend/app/engines/knowledge_engine/provenance.py": "759f42b9e87ad3f15f1e0cdc8c983a2ddf21f4a7",
+      "product/ai-company-os-backend/app/engines/memory_engine/__init__.py": "30a8f8f99c47f5c7acae166c57006ef927f3ea73",
+      "product/ai-company-os-backend/app/engines/memory_engine/runtime_binding.py": "b24c782973ec8731f8dbea17d0379ae5abe897f0",
+      "product/ai-company-os-backend/app/engines/memory_engine/snapshot_store.py": "bc8cd58a5e58a9043d5bf188af11521b1641b9c7",
+      "product/ai-company-os-backend/app/engines/model_gateway/__init__.py": "30a8f8f99c47f5c7acae166c57006ef927f3ea73",
+      "product/ai-company-os-backend/app/engines/model_gateway/fallback.py": "5f8ce7c7e2afd94399fc42cc7eed7b133f6d339a",
+      "product/ai-company-os-backend/app/engines/model_gateway/gateway.py": "d9ef74951acb8daa57e9b8339fb8f8152369d932",
+      "product/ai-company-os-backend/app/engines/model_gateway/registry.py": "d805516dd2da0f88e6207f31f2c377f2fefaf493",
+      "product/ai-company-os-backend/app/engines/skill_engine/__init__.py": "30a8f8f99c47f5c7acae166c57006ef927f3ea73",
+      "product/ai-company-os-backend/app/engines/skill_engine/manifest_review.py": "6594ff18628195c9e9fbde6826020934d6ae9301",
+      "product/ai-company-os-backend/app/engines/skill_engine/resolver.py": "0c6829a006f28f283e39d7aca62a8de1c3683949",
+      "product/ai-company-os-backend/tests/test_engines_0159b.py": "9d3c5385fa72565c3cd6d24fd91eec7e71c9c803",
+      "product/ai-company-os-backend/tests/test_memory_access_0194.py": "a792abc90b7a09fb703982f6efd1cd4f648b073c",
+      "product/ai-company-os-backend/tests/test_memory_store_0196.py": "02743dead991906a120e3f3ef627d0e60e8e09c3"
+    },
+    "input_match": "27/27 unchanged loaded source/test blobs plus 2 restored exact historical blobs",
+    "baseline_failed": [
+      "test_graph_tuple_subclass",
+      "test_node_digest_subclass",
+      "test_node_subclass",
+      "test_parent_subclass",
+      "test_requested_scope_subclass",
+      "test_scope_field_cannot_cross_principal",
+      "test_scope_subclass_cannot_cross_tenant",
+      "test_target_subclass",
+      "test_tombstone_key_subclass",
+      "test_view_subclass_cannot_hide_new_tombstone"
+    ],
+    "commands": [
+      "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:tests python -m unittest -v test_retrieval_exact_boundary",
+      "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=.:tests python -m unittest -v test_retrieval_exact_boundary test_memory_access_0194 test_memory_store_0196 test_engines_0159b"
+    ],
+    "raw_log_sha256": {
+      "before": "c6932422592b29c866bd2b39199d716c9fe7d1b74b16ba7d507bc6c3c796e0d4",
+      "after": "7aacb7b0b24d51a0afce23d95b5d5e6b6c22476d8cd232890ec84bb80bc70a34"
+    },
+    "scoped_local_archive": {
+      "bytes": 7169,
+      "sha256": "50646646fbca264234dce25b67d05ba6cc2ac5c74679c607ee4f2a6eb5ecb2e5",
+      "full_repo": false,
+      "github_raw_upload": "NOT_YET"
+    }
+  },
+  "boundaries": "No retrieval IO, real data, deletion receipt, release, IAM grant, independent IV, API/schema/dependency change. Full build and signed runtime NOT_RUN. Task acceptance unchanged.",
+  "manifest": {
+    "before": 619,
+    "after": 620,
+    "verification": "prior full path/size and unchanged tree; 2 new payload hashes measured locally; full byte rehash NOT_RUN"
+  }
+}

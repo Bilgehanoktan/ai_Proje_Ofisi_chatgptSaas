@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-13",
+  "id": "E07-07",
+  "classification": "EXACT_HISTORICAL_SOURCE_RECOVERY_D0_LOCAL_NOT_REAL_GEOMETRY_OR_ACCEPTANCE",
+  "parent": "91d1e6068cc08a71f92a37c23acf0e4e7269b8e9",
+  "historical": "cf8d86c2a840a50c50bf58cbb823d7b7d45d1e76",
+  "paths": [
+    {
+      "path": "product/ai-company-os-backend/app/core/development_review/office_workbench.py",
+      "preimage": "9a0f053482c0783f453b9afc3972aab97c3881ea",
+      "postimage": "d370681092a192088d67aca908eb6b0d76e5eaef",
+      "bytes": 6127,
+      "sha256": "48fbb4cc23c5335bfc6e67cc7b26fe2948983e68b371175ea01d5aad6ede10fe"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_office_workbench.py",
+      "preimage": "8d9677064f658d6513dc7a8d55ab32118840a2d5",
+      "postimage": "ffd15533cbe114ee150889ed9222ffa3bbab24ff",
+      "bytes": 10107,
+      "sha256": "16d5d1afb6d94a3f0e84ab00982cf452fe6ba6615fa60fe1c71b8bda11495c17"
+    }
+  ],
+  "symbols": [
+    "read_office_workbench",
+    "_workbench_snapshot",
+    "_authorizer"
+  ],
+  "api": "GET /demo/v1/office/workbench-projection",
+  "root_cause": "P08 read-only protections absent from canonical source; malformed views/triggers/sidecars/WAL mode returned HTTP 200 in baseline.",
+  "maintenance": "Check path, <=8MiB, sidecars, DELETE journal mode, ordinary tables, trusted_schema=OFF, SQLite authorizer and VM step cap. HTTP 503 HOLD, never bypass or delete sidecars to obtain PASS.",
+  "tests": {
+    "source_input_pins": "12/12 exact current source blobs",
+    "command": "PYTHONDONTWRITEBYTECODE=1 python -m unittest discover -s tests -p test_office_workbench.py -v",
+    "environment": "Python 3.13.5, SQLite 3.46.1, FastAPI 0.128.2, Starlette 0.50.0, httpx 0.28.1, jsonschema 4.26.0; diagnostic dependencies not approved C50/R9",
+    "baseline": "0/5 methods; 7 failed assertions + 1 error; baseline SHA256 ee1db239e8deff02fb25438fac12442173df5f7c945d5820c9212317e69d626b (local raw only)",
+    "final": "22/22 PASS (17 existing +5 new)",
+    "raw_log": "tests/evidence/H01_E07_07_P08_RESTORE_20261213.log",
+    "raw_sha256": "bfe0cd262bca993893b1e29aae31fbc12fbbfe0ad132ea3bb3ff5b83a96ee368",
+    "raw_blob": "66816254742a295d83fcce1ffa9951a138d8e86f",
+    "writer_and_next_http": "NOT_RUN current changed dependencies; historic 26/26 not recounted"
+  },
+  "acceptance": "HOLD real agent geometry, T07/E10, independent IV; no new task completion",
+  "rollback": "normal scoped revert of two product files, manifest and evidence; no data migration"
+}

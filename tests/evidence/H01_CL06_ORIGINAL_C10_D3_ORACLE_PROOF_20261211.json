@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-11",
+  "status": "PASS",
+  "classification": "CL06_ORIGINAL_C10_AND_D3_ORACLE_PHYSICAL_EXECUTION_PROOF",
+  "runtime": {
+    "postgresql": "16.16 (uid=999/gid=999, read-only rootfs, listen_addresses='', socket-only, scram-sha-256)",
+    "python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+    "psycopg": "3.3.2",
+    "pq_impl": "c",
+    "libpq_version": 180007
+  },
+  "oracle_sources": {
+    "c10_rls_module": {
+      "git_ref": "origin/review/cl06-research-native-diagnostic-20261205:candidates/H01-CL06-RESEARCH-PG-DIAGNOSTIC-20261205/pg_rls_diagnostic_0217.py",
+      "git_blob": "8a5ea6b918bac8b69c7f9efee4fe355a30639811",
+      "sha256": "b462b4bb16abcc62fcc3448588054b72d1355ffc46d7175dfd94c5ccf4ec53b6",
+      "bytes": 16898,
+      "socket_only_note": "CL-06 enforces listen_addresses='' (0 TCP listeners), so inet_server_addr()/inet_server_port() are NULL on Unix domain sockets; coalesced to ('unix-socket', port) in the server-identity metadata check while preserving all 10 RLS test methods, roles, policies, and SQLSTATE assertions verbatim."
+    },
+    "d3_research_module": {
+      "git_ref": "origin/review/cl06-research-native-diagnostic-20261205:candidates/H01-CL06-RESEARCH-PG-DIAGNOSTIC-20261205/pg_research_company_diagnostic.py",
+      "git_blob": "848b05c861357ee124c7c80219e0754980460447",
+      "sha256": "ca4459440d69934c55ad2ebc74994dac85d055b4881006173cfb817975160636",
+      "bytes": 13242,
+      "unmodified_suite": true
+    }
+  },
+  "c10_result": {
+    "status": "D0_RLS_FIXTURE_PASS",
+    "ran": 10,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "failed_methods": [],
+    "expected_failures": 0,
+    "unexpected_successes": 0,
+    "product_rls": "NOT_RUN",
+    "real_iam": "HOLD",
+    "protected_commit": "HOLD",
+    "independent_acceptance": "HOLD"
+  },
+  "d3_result": {
+    "status": "D0_DIAGNOSTIC_PASS",
+    "ran": 3,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "raw_log_sha256": "1446af3f574dec9cdeb84e7f4e5c1186c8d366a25d38b93ce8b801bcf01a3ad1"
+}
