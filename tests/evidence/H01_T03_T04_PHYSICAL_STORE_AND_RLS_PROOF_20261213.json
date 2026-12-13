@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-13",
+  "status": "PASS",
+  "classification": "ISOLATED_DEV_PHYSICAL_T03_T04_STORE_AND_RLS_PROOF",
+  "rls_contexts": {
+    "tenant_a": {
+      "current_user": "t03_run_a",
+      "session_user": "t03_run_a",
+      "rolsuper": false,
+      "rolbypassrls": false
+    },
+    "tenant_b": {
+      "current_user": "t03_run_b",
+      "session_user": "t03_run_b",
+      "rolsuper": false,
+      "rolbypassrls": false
+    }
+  },
+  "e02_01_project_cas": {
+    "initial": {
+      "project_id": "proj-1",
+      "current_revision": 1,
+      "revision_ref": "project-v1",
+      "version": 1
+    },
+    "advanced": {
+      "project_id": "proj-1",
+      "current_revision": 2,
+      "revision_ref": "project-v2",
+      "version": 2
+    }
+  },
+  "e02_02_worktype_and_scope_binding": {
+    "published": {
+      "worktype_id": "RESEARCH",
+      "worktype_version": "1.0.0",
+      "content_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "publish_ref": "pub-1",
+      "status": "PUBLISHED"
+    },
+    "superseded_to": {
+      "project_id": "proj-1",
+      "worktype_id": "RESEARCH",
+      "worktype_version": "1.0.0",
+      "binding_revision": "sb-v2",
+      "active": true
+    }
+  },
+  "e02_03_04_workitem_and_fencing": {
+    "first_write_replay": false,
+    "second_write_replay": true,
+    "idempotency_digest_conflict_rejected": true,
+    "decision": "HOLD",
+    "dispatch_allowed": false
+  },
+  "e02_05_cross_tenant_rls_isolation": {
+    "tenant_b_visible_projects": 0,
+    "tenant_b_visible_workitems": 0,
+    "tenant_b_visible_outbox": 0
+  }
+}
