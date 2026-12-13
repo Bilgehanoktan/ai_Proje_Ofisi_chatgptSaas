@@ -1,3 +1,7 @@
+## 2026-12-13 — Fonksiyon envanteri ayrıştırması R2 (kanıt eki)
+
+141 stable ID: 113 kaynak yolu ilişkili (E10-16 yeni kısmi D0 eşleme), 5 tekil ürün fonksiyonu olmayan kabul/güvenlik kapısı, 23 kesin eşlenmemiş (16 WorkType + 7 diğer). Gerçek eksik sayısı henüz kanıtlanmadı. E10-16 staffing ORG-05R3 ile exact blob; gerçek yetki/otonom ekip ve proje oluşturma HOLD. 15 tarihsel-only varyant ayrıştırıldı; 2 exact relocation, 3 güncel halef, 5 eski test, 2 eski UI, 2 D0 readback, 1 dependency lock. [R2 ID ve exact kaynak kanıtı](HISTORICAL_SOURCE_RECONCILIATION_20261213.json) `disposition_refinement_r2`. Ana GOAL JSON/CSV satırlarına atomik eşitleme taşıma hatası nedeniyle yapılmadı; bu ek yeni görev/kabul/ürün/test değildir. Önceki tablolar korunur.
+
 ## 2026-12-13 — Tarihsel dal uzlaştırması (343/343 tree; 246 kod blobu)
 
 - İlk ürün snapshot `b5c99305495e614aea32c6329200ffbcce5f2f1b`; güncel doğrulama `91d1e6068cc08a71f92a37c23acf0e4e7269b8e9` (71/71 eşlenmiş yol aynı blob); T03 store/test sonradan eklenen exact eşleme E02-01..05.
