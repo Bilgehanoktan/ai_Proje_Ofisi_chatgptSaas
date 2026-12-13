@@ -20,7 +20,7 @@ from typing import Any, Callable
 
 from app.core.agent_runtime.lifecycle import RunObservation, RunState, Scope
 from app.core.agent_runtime.scheduler_review import inspect_schedule
-from app.core.iam_session import D0_SCOPE, D0SessionResolver
+from app.core.iam_session import D0_SCOPE, D0SessionResolver, SessionObservation
 from app.core.orchestrator.engine import canonical_plan
 from app.core.orchestrator.readiness import ready_tasks
 from app.core.orchestrator.research_command_review import (
@@ -117,8 +117,18 @@ def run_connected_workitem_pipeline(
 ) -> ConnectedWorkItemResult:
     """Execute all 6 product engine stages over ONE shared WorkItem identity."""
     # --- Stage 1 (E06-04/08): Synthetic HUMAN session + D0 Research command + Publication Draft ---
+    if type(session_resolver) is not D0SessionResolver:
+        raise PermissionError("WORKITEM_PIPELINE_HUMAN_SESSION_DENIED")
     iam_obs = session_resolver.resolve(human_secret, expected_scope=D0_SCOPE)
-    if iam_obs is None or iam_obs.kind != "HUMAN":
+    if (
+        type(iam_obs) is not SessionObservation
+        or iam_obs.kind != "HUMAN"
+        or iam_obs.scope != D0_SCOPE
+        or iam_obs.agent_instance_id is not None
+        or iam_obs.decision != "HOLD"
+        or iam_obs.grant_allowed is not False
+        or iam_obs.dispatch_allowed is not False
+    ):
         raise PermissionError("WORKITEM_PIPELINE_HUMAN_SESSION_DENIED")
 
     # A legacy binder must never silently reopen the command review path.
