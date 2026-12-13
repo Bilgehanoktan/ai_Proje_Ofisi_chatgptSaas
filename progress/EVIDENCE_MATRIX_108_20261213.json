@@ -2215,5 +2215,587 @@
       "01-research-live-403-denied.png": "sha256:6bd22fe8b579355e2e7899877a27c7a17b5503c0f55cdda37a7fd3206722655f",
       "02-research-live-200-projection.png": "sha256:4d253506b7162c057626851d9785acf095dfd9cac42a330b3884511dcd00fee8"
     }
+  },
+  "planned26_exact_reconciliation": {
+    "date": "2026-12-13",
+    "classification": "SOURCE_SYMBOL_AND_REPORTED_DEV_PROOF_RECONCILIATION_NOT_PRODUCT_CLOSURE",
+    "canonical": "6ec4ff0a3654f35ec0284b8c86294e70f14a4309",
+    "manifest_blob": "6dc06083f7cf682fbf47d4951d73e33ddbd2664b",
+    "manifest_entries": 634,
+    "governance_parent": "2e6a4fb9d6e8f64f1ad6777f8b5ec2853266846f",
+    "goal_preimage_blob": "d1cbfcc6ecef92d8f948266478ad842a2a0c7e9e",
+    "derive_blob": "fa4df84d392095636e744ccd61eab1d091eba9ec",
+    "proof_blob": "f98cf2a76f56238d369adb7bca49d9cc674694cc",
+    "proof_path": "tests/evidence/H01_PLANNED_26_PG16_PROOF_20261213.json",
+    "proof_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6ec4ff0a3654f35ec0284b8c86294e70f14a4309/tests/evidence/H01_PLANNED_26_PG16_PROOF_20261213.json",
+    "snapshot": "2026-12-13-planned26-evidence-reconciled-634-6ec4ff0a",
+    "previous_snapshot": "2026-12-13-h01-final-closure-622-622",
+    "source_mapped": 26,
+    "reported_dev_done": 20,
+    "external_hold_reported": 6,
+    "original_product_done_promoted": 0,
+    "new_product_tests": 0,
+    "acceptance_delta": 0,
+    "application_status": "MAPPING_COMMITTED_SYNC_REQUIRES_LOCAL_APPLY",
+    "limits": "Original product oracles and authority remain HOLD. Evidence report read, source symbols pinned; no physical test rerun, full Design Master or raw PG harness revalidation. No prior 122 DONE or 26 gate acceptance re-certification.",
+    "tasks": [
+      {
+        "id": "E10-08",
+        "source_path": "product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py",
+        "source_blob": "febcfa9a2a7c28a1753b71868ee5a28f776e5aa8",
+        "source_symbols": "upsert_subscription:L149",
+        "proof_fields": [
+          "group_a_e10_08_to_17.subscription"
+        ],
+        "reported_dev_scope": "D0 abonelik ACTIVE; tenant RLS",
+        "previous_claim": {
+          "completion_verified": true,
+          "proof_verified": true,
+          "proof_snapshot": "2026-12-13-planned-26-pg16-rls-6ec4ff0a",
+          "authority_hold": false
+        },
+        "original_oracle": "Exact account/subscription oracle pending | Çıkış: Yetkili hesap ve abonelik",
+        "remaining_criterion": "Yetkili hesap/abonelik lifecycle ve server principal oracle.",
+        "product_action": "HOLD",
+        "independent_acceptance": "NOT_VERIFIED"
+      },
+      {
+        "id": "E10-09",
+        "source_path": "product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py",
+        "source_blob": "febcfa9a2a7c28a1753b71868ee5a28f776e5aa8",
+        "source_symbols": "register_company_template:L177; record_governed_team_project_provision:L332",
+        "proof_fields": [
+          "group_a_e10_08_to_17.template",
+          "group_a_e10_08_to_17.quota_exceeded_blocked"
+        ],
+        "reported_dev_scope": "Şablon ve proje kota reddi",
+        "previous_claim": {
+          "completion_verified": true,
+          "proof_verified": true,
+          "proof_snapshot": "2026-12-13-planned-26-pg16-rls-6ec4ff0a",
+          "authority_hold": false
+        },
+        "original_oracle": "RT-021/047; template oracle pending | Çıkış: Tenant kota ve şablon",
+        "remaining_criterion": "Tenant şablon uygulama, eşzamanlı ve aylık kota oracle.",
+        "product_action": "HOLD",
+        "independent_acceptance": "NOT_VERIFIED"
+      },
+      {
+        "id": "E10-10",
+        "source_path": "product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py",
+        "source_blob": "febcfa9a2a7c28a1753b71868ee5a28f776e5aa8",
+        "source_symbols": "record_billing_entry_d0:L201",
+        "proof_fields": [
+          "group_a_e10_08_to_17.billing"
+        ],
+        "reported_dev_scope": "265 micro USD ledger; charge_allowed=false",
+        "previous_claim": {
+          "completion_verified": false,
+          "proof_verified": false,
+          "proof_snapshot": "2026-12-13-planned-26-external-hold-6ec4ff0a",
+          "authority_hold": true
+        },
+        "original_oracle": "RT-022; billing oracle pending | Çıkış: Yetkili faturalama",
+        "remaining_criterion": "Gerçek ölçüm/provenance, yetkili fatura ve tahsilat.",
+        "product_action": "HOLD",
+        "independent_acceptance": "NOT_VERIFIED"
+      },
+      {
+        "id": "E10-11",
+        "source_path": "product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py",
+        "source_blob": "febcfa9a2a7c28a1753b71868ee5a28f776e5aa8",
+        "source_symbols": "register_worktype_module:L223",
+        "proof_fields": [
+          "group_a_e10_08_to_17.worktypes"
+        ],
+        "reported_dev_scope": "EXCEL_XW1/OBLIGATION D0 kaydı",
+        "previous_claim": {
+          "completion_verified": true,
+          "proof_verified": true,
+          "proof_snapshot": "2026-12-13-planned-26-pg16-rls-6ec4ff0a",
+          "authority_hold": false
+        },
+        "original_oracle": "WorkType F01–F04/G01–G04; see separate sheet | Çıkış: Mevcut motorlarla yeni onaylı WorkType",
+        "remaining_criterion": "Kanonik WorkType yayın/entitlement ve ortak motor bağlantısı; F01–F04/G01–G04.",
+        "product_action": "HOLD",
+        "independent_acceptance": "NOT_VERIFIED"
+      },
+      {
+        "id": "E10-12",
+        "source_path": "product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py",
+        "source_blob": "febcfa9a2a7c28a1753b71868ee5a28f776e5aa8",
+        "source_symbols": "register_external_connector_hold:L247",
+        "proof_fields": [
+          "group_a_e10_08_to_17.connector"
+        ],
+        "reported_dev_scope": "ERP_WEBHOOK metadata; egress_allowed=false",
+        "previous_claim": {
+          "completion_verified": false,
+          "proof_verified": false,
+          "proof_snapshot": "2026-12-13-planned-26-external-hold-6ec4ff0a",
+          "authority_hold": true
+        },
+        "original_oracle": "RT-024/025/036 | Çıkış: Ayrı lisans/izin/veri paylaşımı",
+        "remaining_criterion": "Lisans/veri paylaşımı, connector authority, izinli dış etki.",
+        "product_action": "HOLD",
+        "independent_acceptance": "NOT_VERIFIED"
+      },
+      {
+        "id": "E10-13",
+        "source_path": "product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py",
+        "source_blob": "febcfa9a2a7c28a1753b71868ee5a28f776e5aa8",
+        "source_symbols": "record_observability_metric:L269",
+        "proof_fields": [
+          "group_a_e10_08_to_17.observability"
+        ],
+        "reported_dev_scope": "p95 metriği kaydı",
+        "previous_claim": {
+          "completion_verified": true,
+          "proof_verified": true,
+          "proof_snapshot": "2026-12-13-planned-26-pg16-rls-6ec4ff0a",
+          "authority_hold": false
+        },
+        "original_oracle": "RT-051/054/059; operations oracle pending | Çıkış: Yetkili telemetry ve izleme",
+        "remaining_criterion": "Gerçek telemetry ölçümü, yetkili read/alert ve RT-051/054/059.",
+        "product_action": "HOLD",
+        "independent_acceptance": "NOT_VERIFIED"
+      },
+      {
+        "id": "E10-14",
+        "source_path": "product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py",
+        "source_blob": "febcfa9a2a7c28a1753b71868ee5a28f776e5aa8",
+        "source_symbols": "record_backup_dr_manifest:L290",
+        "proof_fields": [
+          "group_a_e10_08_to_17.backup_dr"
+        ],
+        "reported_dev_scope": "Metadata hash, 14 tablo; restore false",
+        "previous_claim": {
+          "completion_verified": true,
+          "proof_verified": true,
+          "proof_snapshot": "2026-12-13-planned-26-pg16-rls-6ec4ff0a",
+          "authority_hold": false
+        },
+        "original_oracle": "RT-051/055/058; restore oracle pending | Çıkış: Restore ve recovery kanıtı",
+        "remaining_criterion": "Gerçek backup bytes, restore/recovery, RPO/RTO ve RT-051/055/058.",
+        "product_action": "HOLD",
+        "independent_acceptance": "NOT_VERIFIED"
+      },
+      {
+        "id": "E10-15",
+        "source_path": "product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py",
+        "source_blob": "febcfa9a2a7c28a1753b71868ee5a28f776e5aa8",
+        "source_symbols": "record_readiness_probe:L312",
+        "proof_fields": [
+          "group_a_e10_08_to_17.readiness"
+        ],
+        "reported_dev_scope": "50 RPS/48 ms kayıt; PASS_D0",
+        "previous_claim": {
+          "completion_verified": false,
+          "proof_verified": false,
+          "proof_snapshot": "2026-12-13-planned-26-external-hold-6ec4ff0a",
+          "authority_hold": true
+        },
+        "original_oracle": "RT-047–050/060 | Çıkış: Yetkili ölçek ve release kapıları",
+        "remaining_criterion": "Gerçek yük/ölçek ölçümü, yetkili CI/CD/release ve PROD.",
+        "product_action": "HOLD",
+        "independent_acceptance": "NOT_VERIFIED"
+      },
+      {
+        "id": "E10-16",
+        "source_path": "product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py",
+        "source_blob": "febcfa9a2a7c28a1753b71868ee5a28f776e5aa8",
+        "source_symbols": "record_governed_team_project_provision:L332",
+        "proof_fields": [
+          "group_a_e10_08_to_17.governed_provision",
+          "group_a_e10_08_to_17.quota_exceeded_blocked"
+        ],
+        "reported_dev_scope": "Provision audit ve kota ret",
+        "previous_claim": {
+          "completion_verified": true,
+          "proof_verified": true,
+          "proof_snapshot": "2026-12-13-planned-26-pg16-rls-6ec4ff0a",
+          "authority_hold": false
+        },
+        "original_oracle": "RT-001/008/010; future controlled goal oracle pending | Çıkış: H01 kontrollü ekip/proje",
+        "remaining_criterion": "Doğrulanmış H01/T02 principal, atomik kota fence ve gerçek ORG/project provisioning.",
+        "product_action": "HOLD",
+        "independent_acceptance": "NOT_VERIFIED"
+      },
+      {
+        "id": "E10-17",
+        "source_path": "product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py",
+        "source_blob": "febcfa9a2a7c28a1753b71868ee5a28f776e5aa8",
+        "source_symbols": "record_learning_feedback:L370",
+        "proof_fields": [
+          "group_a_e10_08_to_17.learning_feedback"
+        ],
+        "reported_dev_scope": "KPI 9450 bps; auto_mutate_policy=false",
+        "previous_claim": {
+          "completion_verified": true,
+          "proof_verified": true,
+          "proof_snapshot": "2026-12-13-planned-26-pg16-rls-6ec4ff0a",
+          "authority_hold": false
+        },
+        "original_oracle": "RT-032/055; promotion oracle pending | Çıkış: Denetimli öğrenme ve iyileştirme",
+        "remaining_criterion": "Gerçek feedback provenance, denetimli promotion/rollback.",
+        "product_action": "HOLD",
+        "independent_acceptance": "NOT_VERIFIED"
+      },
+      {
+        "id": "WT-XW1-01",
+        "source_path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+        "source_blob": "697953799afa568567f67ef1324f2d4eac6c6ea6",
+        "source_symbols": "validate_ooxml_package_safe:L85; ingest_ooxml_workbook:L160",
+        "proof_fields": [
+          "group_b_xw1_01_to_10.ingested"
+        ],
+        "reported_dev_scope": "OOXML ingest; macro/XXE/traversal unit kaynakları",
+        "previous_claim": {
+          "completion_verified": true,
+          "proof_verified": true,
+          "proof_snapshot": "2026-12-13-planned-26-pg16-rls-6ec4ff0a",
+          "authority_hold": false
+        },
+        "original_oracle": "RT-037; F01 static oracle; fixture_valid_01 / fixture_formula_04 (tasarım)",
+        "remaining_criterion": "RT-037/F01 özgün fixture, sahiplik, external link ve ZIP sınır oracle.",
+        "product_action": "HOLD",
+        "independent_acceptance": "NOT_VERIFIED"
+      },
+      {
+        "id": "WT-XW1-02",
+        "source_path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+        "source_blob": "697953799afa568567f67ef1324f2d4eac6c6ea6",
+        "source_symbols": "approve_xw1_mapping_and_formulas:L180",
+        "proof_fields": [
+          "group_b_xw1_01_to_10.mapping"
+        ],
+        "reported_dev_scope": "MAPPING_APPROVED v2",
+        "previous_claim": {
+          "completion_verified": true,
+          "proof_verified": true,
+          "proof_snapshot": "2026-12-13-planned-26-pg16-rls-6ec4ff0a",
+          "authority_hold": false
+        },
+        "original_oracle": "RT-038/039; fixture_mapping_drift_09",
+        "remaining_criterion": "Server approver, mapping drift ve RT-038/039.",
+        "product_action": "HOLD",
+        "independent_acceptance": "NOT_VERIFIED"
+      },
+      {
+        "id": "WT-XW1-03",
+        "source_path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+        "source_blob": "697953799afa568567f67ef1324f2d4eac6c6ea6",
+        "source_symbols": "parse_formula_ast_and_check_cycles:L117; approve_xw1_mapping_and_formulas:L180",
+        "proof_fields": [
+          "group_b_xw1_01_to_10.mapping"
+        ],
+        "reported_dev_scope": "Formül dependency graph; cycle unit testi",
+        "previous_claim": {
+          "completion_verified": true,
+          "proof_verified": true,
+          "proof_snapshot": "2026-12-13-planned-26-pg16-rls-6ec4ff0a",
+          "authority_hold": false
+        },
+        "original_oracle": "F02 static oracle; fixture_formula_04; RT-039",
+        "remaining_criterion": "Regex referans taraması tam AST değil; F02/fixture_formula_04 exact oracle.",
+        "product_action": "HOLD",
+        "independent_acceptance": "NOT_VERIFIED"
+      },
+      {
+        "id": "WT-XW1-04",
+        "source_path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+        "source_blob": "697953799afa568567f67ef1324f2d4eac6c6ea6",
+        "source_symbols": "parse_locale_decimal:L145; stage_and_reconcile_xw1_rows:L215",
+        "proof_fields": [
+          "group_b_xw1_01_to_10.staged"
+        ],
+        "reported_dev_scope": "tr-TR/en-US Decimal; staging",
+        "previous_claim": {
+          "completion_verified": true,
+          "proof_verified": true,
+          "proof_snapshot": "2026-12-13-planned-26-pg16-rls-6ec4ff0a",
+          "authority_hold": false
+        },
+        "original_oracle": "F03 static oracle; RT-039; fixture_date_03",
+        "remaining_criterion": "F03/fixture_date_03; tarih, finite ve grouping oracle.",
+        "product_action": "HOLD",
+        "independent_acceptance": "NOT_VERIFIED"
+      },
+      {
+        "id": "WT-XW1-05",
+        "source_path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+        "source_blob": "697953799afa568567f67ef1324f2d4eac6c6ea6",
+        "source_symbols": "stage_and_reconcile_xw1_rows:L215",
+        "proof_fields": [
+          "group_b_xw1_01_to_10.staged"
+        ],
+        "reported_dev_scope": "2 satır ve reconciliation digest",
+        "previous_claim": {
+          "completion_verified": true,
+          "proof_verified": true,
+          "proof_snapshot": "2026-12-13-planned-26-pg16-rls-6ec4ff0a",
+          "authority_hold": false
+        },
+        "original_oracle": "RT-039/041; fixture_duplicate_02 / fixture_layout_05",
+        "remaining_criterion": "Özgün duplicate/layout fixture, mapping binding ve RT-039/041.",
+        "product_action": "HOLD",
+        "independent_acceptance": "NOT_VERIFIED"
+      },
+      {
+        "id": "WT-XW1-06",
+        "source_path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+        "source_blob": "697953799afa568567f67ef1324f2d4eac6c6ea6",
+        "source_symbols": "commit_xw1_import_cas_d0:L258",
+        "proof_fields": [
+          "group_b_xw1_01_to_10.committed_d0"
+        ],
+        "reported_dev_scope": "IMPORTED_D0; prod_commit_ratified=false",
+        "previous_claim": {
+          "completion_verified": false,
+          "proof_verified": false,
+          "proof_snapshot": "2026-12-13-planned-26-external-hold-6ec4ff0a",
+          "authority_hold": true
+        },
+        "original_oracle": "RT-038; fixture_cross_tenant_06 / fixture_mapping_drift_09",
+        "remaining_criterion": "Gerçek import grant, korumalı commit, cross-tenant/mapping drift oracle.",
+        "product_action": "HOLD",
+        "independent_acceptance": "NOT_VERIFIED"
+      },
+      {
+        "id": "WT-XW1-07",
+        "source_path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+        "source_blob": "697953799afa568567f67ef1324f2d4eac6c6ea6",
+        "source_symbols": "commit_xw1_import_cas_d0:L258",
+        "proof_fields": [
+          "group_b_xw1_01_to_10.committed_d0",
+          "group_b_xw1_01_to_10.cas_conflict_blocked"
+        ],
+        "reported_dev_scope": "CAS ret ve v4 durable D0",
+        "previous_claim": {
+          "completion_verified": true,
+          "proof_verified": true,
+          "proof_snapshot": "2026-12-13-planned-26-pg16-rls-6ec4ff0a",
+          "authority_hold": false
+        },
+        "original_oracle": "F04 static oracle; RT-040; fixture_duplicate_dispatch_08",
+        "remaining_criterion": "Workbook diff, duplicate dispatch ve RT-040/F04; T1 bağlantısı.",
+        "product_action": "HOLD",
+        "independent_acceptance": "NOT_VERIFIED"
+      },
+      {
+        "id": "WT-XW1-08",
+        "source_path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+        "source_blob": "697953799afa568567f67ef1324f2d4eac6c6ea6",
+        "source_symbols": "verify_xw1_postcommit_iv_and_quarantine:L281",
+        "proof_fields": [
+          "group_b_xw1_01_to_10.postcommit_iv",
+          "group_b_xw1_01_to_10.sod_blocked"
+        ],
+        "reported_dev_scope": "SoD ret; DELIVERY_HOLD",
+        "previous_claim": {
+          "completion_verified": true,
+          "proof_verified": true,
+          "proof_snapshot": "2026-12-13-planned-26-pg16-rls-6ec4ff0a",
+          "authority_hold": false
+        },
+        "original_oracle": "RT-040/041; fixture_restore_07",
+        "remaining_criterion": "Bağımsız IV, restore fixture ve RT-040/041.",
+        "product_action": "HOLD",
+        "independent_acceptance": "NOT_VERIFIED"
+      },
+      {
+        "id": "WT-XW1-09",
+        "source_path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+        "source_blob": "697953799afa568567f67ef1324f2d4eac6c6ea6",
+        "source_symbols": "verify_xw1_postcommit_iv_and_quarantine:L281",
+        "proof_fields": [
+          "group_b_xw1_01_to_10.postcommit_iv"
+        ],
+        "reported_dev_scope": "Release false; DELIVERY_HOLD",
+        "previous_claim": {
+          "completion_verified": true,
+          "proof_verified": true,
+          "proof_snapshot": "2026-12-13-planned-26-pg16-rls-6ec4ff0a",
+          "authority_hold": false
+        },
+        "original_oracle": "RT-040/041; fixture_quarantine_10",
+        "remaining_criterion": "Quarantine seçeneği var; fixture_quarantine_10 ve release-to-use kanıtı yok.",
+        "product_action": "HOLD",
+        "independent_acceptance": "NOT_VERIFIED"
+      },
+      {
+        "id": "WT-XW1-10",
+        "source_path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+        "source_blob": "697953799afa568567f67ef1324f2d4eac6c6ea6",
+        "source_symbols": "verify_xw1_postcommit_iv_and_quarantine:L281",
+        "proof_fields": [
+          "group_b_xw1_01_to_10.postcommit_iv"
+        ],
+        "reported_dev_scope": "customer_delivery_ratified=false",
+        "previous_claim": {
+          "completion_verified": false,
+          "proof_verified": false,
+          "proof_snapshot": "2026-12-13-planned-26-external-hold-6ec4ff0a",
+          "authority_hold": true
+        },
+        "original_oracle": "AUTO-F6 §E/F; exact müşteri kabul oracle/receipt bekliyor",
+        "remaining_criterion": "Müşteri kabul oracle/receipt ve yetkili teslim.",
+        "product_action": "HOLD",
+        "independent_acceptance": "NOT_VERIFIED"
+      },
+      {
+        "id": "WT-OBL-01",
+        "source_path": "product/ai-company-os-backend/app/engines/worktypes/postgres_obl_obligation_engine.py",
+        "source_blob": "d748dc5a229209b30cd3d688cfeb4088fc8ac16a",
+        "source_symbols": "register_obligation_record:L83",
+        "proof_fields": [
+          "group_c_obl_01_to_06.recorded"
+        ],
+        "reported_dev_scope": "Zorunlu alanlı D0 kayıt",
+        "previous_claim": {
+          "completion_verified": true,
+          "proof_verified": true,
+          "proof_snapshot": "2026-12-13-planned-26-pg16-rls-6ec4ff0a",
+          "authority_hold": false
+        },
+        "original_oracle": "2 schema + 2 positive + 7 negative fixtures (HOB); gerçek test NOT_RUN",
+        "remaining_criterion": "HOB 2 şema, 2 pozitif/7 negatif exact fixture ve uzman yetkisi.",
+        "product_action": "HOLD",
+        "independent_acceptance": "NOT_VERIFIED"
+      },
+      {
+        "id": "WT-OBL-02",
+        "source_path": "product/ai-company-os-backend/app/engines/worktypes/postgres_obl_obligation_engine.py",
+        "source_blob": "d748dc5a229209b30cd3d688cfeb4088fc8ac16a",
+        "source_symbols": "register_obligation_record:L83",
+        "proof_fields": [
+          "group_c_obl_01_to_06.recorded"
+        ],
+        "reported_dev_scope": "Hukuki dayanak ve jurisdiction metadata",
+        "previous_claim": {
+          "completion_verified": true,
+          "proof_verified": true,
+          "proof_snapshot": "2026-12-13-planned-26-pg16-rls-6ec4ff0a",
+          "authority_hold": false
+        },
+        "original_oracle": "G01 static oracle; ERR_R27_APPLICABILITY_UNKNOWN",
+        "remaining_criterion": "G01 applicability / ERR_R27_APPLICABILITY_UNKNOWN ve hukuk provenance.",
+        "product_action": "HOLD",
+        "independent_acceptance": "NOT_VERIFIED"
+      },
+      {
+        "id": "WT-OBL-03",
+        "source_path": "product/ai-company-os-backend/app/engines/worktypes/postgres_obl_obligation_engine.py",
+        "source_blob": "d748dc5a229209b30cd3d688cfeb4088fc8ac16a",
+        "source_symbols": "compute_tzdb_deadline:L55; register_obligation_record:L83",
+        "proof_fields": [
+          "group_c_obl_01_to_06.recorded"
+        ],
+        "reported_dev_scope": "IANA UTC/DST normal örnekler",
+        "previous_claim": {
+          "completion_verified": true,
+          "proof_verified": true,
+          "proof_snapshot": "2026-12-13-planned-26-pg16-rls-6ec4ff0a",
+          "authority_hold": false
+        },
+        "original_oracle": "G02 static oracle; ERR_TIMEZONE_GAP / ERR_TIMEZONE_FOLD_AMBIGUOUS",
+        "remaining_criterion": "G02 ERR_TIMEZONE_GAP/ERR_TIMEZONE_FOLD_AMBIGUOUS eksik; fold/gap negatifleri.",
+        "product_action": "HOLD",
+        "independent_acceptance": "NOT_VERIFIED"
+      },
+      {
+        "id": "WT-OBL-04",
+        "source_path": "product/ai-company-os-backend/app/engines/worktypes/postgres_obl_obligation_engine.py",
+        "source_blob": "d748dc5a229209b30cd3d688cfeb4088fc8ac16a",
+        "source_symbols": "generate_obligation_notification_draft:L126",
+        "proof_fields": [
+          "group_c_obl_01_to_06.draft"
+        ],
+        "reported_dev_scope": "NO_SPEND_NO_BID_DRAFT_ONLY; dış etki false",
+        "previous_claim": {
+          "completion_verified": true,
+          "proof_verified": true,
+          "proof_snapshot": "2026-12-13-planned-26-pg16-rls-6ec4ff0a",
+          "authority_hold": false
+        },
+        "original_oracle": "G03 static oracle; NO_SPEND/NO_BID; HOB output negative fixtures only",
+        "remaining_criterion": "G03/HOB exact negatif fixture ve gerçek kaynak/uyarı yetkisi.",
+        "product_action": "HOLD",
+        "independent_acceptance": "NOT_VERIFIED"
+      },
+      {
+        "id": "WT-OBL-05",
+        "source_path": "product/ai-company-os-backend/app/engines/worktypes/postgres_obl_obligation_engine.py",
+        "source_blob": "d748dc5a229209b30cd3d688cfeb4088fc8ac16a",
+        "source_symbols": "record_obligation_legal_iv_review:L171",
+        "proof_fields": [
+          "group_c_obl_01_to_06.legal_iv_review",
+          "group_c_obl_01_to_06.sod_blocked"
+        ],
+        "reported_dev_scope": "LEGAL_IV_HOLD; reviewer ID ayrımı",
+        "previous_claim": {
+          "completion_verified": false,
+          "proof_verified": false,
+          "proof_snapshot": "2026-12-13-planned-26-external-hold-6ec4ff0a",
+          "authority_hold": true
+        },
+        "original_oracle": "G04 static oracle; HOB release/verifier rejection schema only",
+        "remaining_criterion": "Gerçek Legal/IV principal ve bağımsız karar.",
+        "product_action": "HOLD",
+        "independent_acceptance": "NOT_VERIFIED"
+      },
+      {
+        "id": "WT-OBL-06",
+        "source_path": "product/ai-company-os-backend/app/engines/worktypes/postgres_obl_obligation_engine.py",
+        "source_blob": "d748dc5a229209b30cd3d688cfeb4088fc8ac16a",
+        "source_symbols": "generate_obligation_notification_draft:L126; record_obligation_legal_iv_review:L171",
+        "proof_fields": [
+          "group_c_obl_01_to_06.draft",
+          "group_c_obl_01_to_06.legal_iv_review"
+        ],
+        "reported_dev_scope": "Next-cycle kayıt; external_effect_allowed=false",
+        "previous_claim": {
+          "completion_verified": true,
+          "proof_verified": true,
+          "proof_snapshot": "2026-12-13-planned-26-pg16-rls-6ec4ff0a",
+          "authority_hold": false
+        },
+        "original_oracle": "AUTO-F5 Hat 4; gerçek eskalasyon/effect oracle bekliyor",
+        "remaining_criterion": "Yerel saat/DST recurrence, eskalasyon ve ayrı dış etki oracle.",
+        "product_action": "HOLD",
+        "independent_acceptance": "NOT_VERIFIED"
+      }
+    ],
+    "connector_validation": {
+      "engine_blob": "fa4df84d392095636e744ccd61eab1d091eba9ec",
+      "actual_baseline_reconciled_in_memory": true,
+      "stable_ids": 179,
+      "functions": 141,
+      "views": 12,
+      "queue_before": {
+        "READY": 0,
+        "IN_PROGRESS": 0,
+        "PARTIAL": 0,
+        "BLOCKED": 5,
+        "HOLD": 52,
+        "DONE": 122,
+        "NOT_RUN": 0,
+        "PLANNED": 0
+      },
+      "queue_after": {
+        "READY": 0,
+        "IN_PROGRESS": 0,
+        "PARTIAL": 0,
+        "BLOCKED": 5,
+        "HOLD": 52,
+        "DONE": 122,
+        "NOT_RUN": 0,
+        "PLANNED": 0
+      },
+      "stale_snapshot_rejected": true,
+      "product_tests": 0,
+      "acceptance_delta": 0,
+      "transport": "Two large GOAL blob attempts failed with HTTP/2 body transport error; no ref change. Local apply requires exact preimage and current product head."
+    }
   }
 }

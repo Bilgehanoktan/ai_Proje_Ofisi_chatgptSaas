@@ -1,3 +1,9 @@
+## 2026-12-13 — 26 görev kaynak/DEV kanıtı eşlendi; ana snapshot aktarımı bekliyor
+
+- Kanonik 6ec4ff0a3654f35ec0284b8c86294e70f14a4309; 26/26 stable ID exact kaynak sembol/blob ve rapor alanı `EVIDENCE_MATRIX_108_20261213.json#planned26_exact_reconciliation` bölümünde. 20 DEV beyanı, 6 external HOLD; özgün ürün oracle'ları açık, DONE artışı yok.
+- Resmî `derive_next_tasks.cjs` üzerinden bellek içi doğrulama: 179 ID, 141 fonksiyon, 12 görünüm; 122 DONE / 52 HOLD / 5 BLOCKED / 0 PLANNED korunur. Eski snapshot reddedilir.
+- Büyük ana JSON GitHub blob aktarımı iki kez bağlantı hatası verdi. Ana JSON/CSV henüz değiştirilmedi. Exact preimage korumalı yerel araç: `node scripts/governance/reconcile_planned26_evidence_20261213.cjs` (check), temiz güncel governance checkout üzerinde `--apply` (yerel JSON/12 CSV). Ürün testi ve kabul artışı yok; main/product değişmez.
+
 ## 2026-12-13 — Denetim Aksiyonları: Görev Bazlı 108/130 Kanıt Matrisi, Gerçek Chrome `W8 C08` ve Backend `1 ERROR / 18 SKIP` Çözümü
 
 - **Yönetim vs Teknik/IV Ayrımı Mühürlendi:** `progress/EVIDENCE_MATRIX_108_20261213.json` içinde tüm 130 H01-kapanış görevi (108 eski BLOCKED/HOLD dahil) görev bazında somut kaynak modülleri, test çıktıları, fiziksel çalışma kanıtları ve dürüst `independent_security_iv_status: NOT_VERIFIED_INDEPENDENT_HOLD` / `prod_and_integrated_research_status: HOLD` ayrımıyla eşleştirildi.
