@@ -137,6 +137,7 @@ class _FakeT02T05Cursor:
             if hook is not None:
                 self.before_membership_insert = None
                 hook()
+                self._result = None
             key = (t, c, e, pid, pr)
             current = self.memberships.get(key)
             if "RETURNING membership_revision" in sql and current is not None:

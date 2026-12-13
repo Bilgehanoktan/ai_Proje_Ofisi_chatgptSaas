@@ -26,14 +26,15 @@
     "path": "product/ai-company-os-backend/tests/test_postgres_t02_t05_iam_org_ceo.py",
     "preimage_blob": "a6270be32ade8a3455b77c10a9173ecebed2385f",
     "postimage": {
-      "sha": "02cde50bd5b48c7623b15343fe7ce891d593957912f44c506c8d9f6578ffc143",
-      "len": 25870
+      "sha": "befd3fa88e53704523b59524dad0096e24ab1064055cd57eacb57e4a5039be05",
+      "len": 25906
     },
     "original_product_suite": "NOT_RUN",
     "new_methods": [
       "test_e10_03_first_membership_race_cas_preserves_winner",
       "test_e10_06_non_exact_action_uniformly_denied_before_sql"
-    ]
+    ],
+    "fake_cursor_fixture": "Reentrant hook result cleared; isolated cursor contract 1/1 PASS; full product suite NOT_RUN"
   },
   "manifest_entries": 637,
   "local_diagnostics": {
@@ -41,7 +42,8 @@
     "predicate": "4/4 PASS; isolated exact predicate; baseline TypeError/subclass acceptance reproduced",
     "source_fragment_sha256": "de15258f7bec897a3d0673ee6937c525e83d158244fe872e2e308a2b28a5f931",
     "digest_fragment_sha256": "c0c30ea06347508e7040207818c4be58f4f96f0778a7f843ff40af56629bb150",
-    "postimage_fragment_sha256": "5bace2ffe755d14faad6623909a495985fd021fbdad97dbdb2673e90df76f8ca"
+    "postimage_fragment_sha256": "5bace2ffe755d14faad6623909a495985fd021fbdad97dbdb2673e90df76f8ca",
+    "fake_cursor_contract": "1/1 helper PASS; not additional product test"
   },
   "physical_pg16": "NOT_RUN",
   "independent_security_iv": "HOLD",
@@ -54,5 +56,12 @@
     "diagnosis": "Inspect scope tuple, membership revision, digest, current unit, and two transaction traces. Do not log credentials.",
     "rollback": "Normal scoped revert of source/test/manifest; never downgrade persisted revisions or erase evidence."
   },
-  "no_schema_api_dependency_or_authority_expansion": true
+  "no_schema_api_dependency_or_authority_expansion": true,
+  "physical_runner": {
+    "path": "tests/integration/cl06_d0/postgres_t02_membership_race.py",
+    "sha256": "f3581840f453fdd013cc2407f077d33dc1672e5a8c90810ed2f55a9f319451a6",
+    "syntax": "PASS",
+    "execution": "NOT_RUN",
+    "precondition": "existing immutable CL06 PG16 verified socket factory + disposable synthetic fixture DB and active ORG unit"
+  }
 }
