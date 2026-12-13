@@ -7351,11 +7351,11 @@
     "classification": "PARTIAL_READ_ONLY_CANDIDATE_INVENTORY_NOT_SEMANTIC_ACCEPTANCE",
     "canonical": "05567c237d86b05ca85b30f69907d3fc43f89c62",
     "governance_parent": "6c6970b6f42a183d68429712cd05edf1a973598b",
-    "scope": "R3 exact ten refs; 269 unique noncanonical product source blobs. Path-based types and basename matches are tentative. No execution or acceptance.",
+    "scope": "R3 exact ten refs; 269 unique noncanonical product source blobs. Path-based types and basename matches are tentative. No execution or acceptance. Raw content indexed for marked rows; lexical declarations and pattern lines, not function-level equivalence.",
     "summary": {
       "candidate_count": 269,
-      "content_read": 0,
-      "remaining": 269,
+      "content_read": 16,
+      "remaining": 253,
       "already_in_canonical_repository_outside_product": 101,
       "kind": {
         "SOURCE_OR_DDL": 107,
@@ -7377,7 +7377,16 @@
             "product/ai-company-os-backend/app/core/transaction/identity_fence_review.py",
             "7dcf5ce03df531f369b1705b8aacfe9c1d61385d"
           ]
-        ]
+        ],
+        "content_read": true,
+        "symbols": [
+          "IdentityReadback",
+          "_review",
+          "readback_digest",
+          "inspect_at_fence"
+        ],
+        "hits": {},
+        "content_summary": "\"\"\"D5-B D0 readback composition; not an authentication or commit boundary.\nCall only inside the existing authority fence in a reviewed owner integration.\nThis module cannot establish that a lock is held and never claims or writes."
       },
       {
         "sha": "fbdc75920bbcc698fb726190d52aa2e37e06a818",
@@ -7391,7 +7400,26 @@
             "product/ai-company-os-backend/app/core/transaction/intent_identity.py",
             "472b2a5fd935b59cec22a248853cd5b0f301a8e9"
           ]
-        ]
+        ],
+        "content_read": true,
+        "symbols": [
+          "full_intent_digest",
+          "derive_request",
+          "review_bound_intent"
+        ],
+        "hits": {
+          "external": [
+            [
+              3,
+              "Internal D0 adapter only. Inputs are owner-supplied readbacks, not HTTP claims."
+            ],
+            [
+              54,
+              "protected commit is established by this adapter."
+            ]
+          ]
+        },
+        "content_summary": "\"\"\"D5: derive the D4 identity request from the original Core intent and member.\n\nInternal D0 adapter only. Inputs are owner-supplied readbacks, not HTTP claims."
       },
       {
         "sha": "43ed448c02904ab44b3cf8665f4aeafb0a38f10a",
@@ -7405,7 +7433,27 @@
             "product/ai-company-os-backend/durable_ops.py",
             "619fe224c05d7f7f7efe998583e4730cb2cb4d3e"
           ]
-        ]
+        ],
+        "content_read": true,
+        "symbols": [
+          "initialize_ops",
+          "TaskPin",
+          "HistoryPin",
+          "OfficePin",
+          "check_pin",
+          "OperationsStore",
+          "_current",
+          "_team",
+          "create_team",
+          "_history",
+          "append_proposal",
+          "history",
+          "combined",
+          "ReadSession",
+          "studio_read"
+        ],
+        "hits": {},
+        "content_summary": "\"\"\"D0 durable proposals only. No authenticated product API, dispatch or event publication.\"\"\"\nfrom dataclasses import dataclass, asdict\nfrom pathlib import Path"
       },
       {
         "sha": "6e4780bf9f267c0926b40d582d5afdbd6faa543c",
@@ -7414,7 +7462,15 @@
         "size": 1346,
         "alreadyRepo": true,
         "kind": "SOURCE_OR_DDL",
-        "canonical_matches": []
+        "canonical_matches": [],
+        "content_read": true,
+        "symbols": [
+          "t1_candidate.events",
+          "t1_candidate.outbox",
+          "t1_candidate.fences"
+        ],
+        "hits": {},
+        "content_summary": "-- 0192 candidate only; do not apply to production. R03 mapping HOLD.\nCREATE SCHEMA t1_candidate;\nCREATE TABLE t1_candidate.events ("
       },
       {
         "sha": "180924e97ee1f31fa27332941a41e37fdf73017e",
@@ -7423,7 +7479,13 @@
         "size": 878,
         "alreadyRepo": true,
         "kind": "SOURCE_OR_DDL",
-        "canonical_matches": []
+        "canonical_matches": [],
+        "content_read": true,
+        "symbols": [
+          "t1_candidate.run_heads"
+        ],
+        "hits": {},
+        "content_summary": "-- 0193 D0 candidate only. Apply only in a disposable isolated schema after review.\n-- Depends on 0192 t1_candidate schema; not canonical R03 mapping, no automatic migration.\nCREATE TABLE t1_candidate.run_heads ("
       },
       {
         "sha": "7b5d374bb7973b283e4fcfa0d796ed6128ef9d27",
@@ -7432,7 +7494,15 @@
         "size": 2437,
         "alreadyRepo": true,
         "kind": "SOURCE_OR_DDL",
-        "canonical_matches": []
+        "canonical_matches": [],
+        "content_read": true,
+        "symbols": [
+          "t1_candidate.run_leases",
+          "t1_candidate.run_mutations",
+          "t1_candidate.run_audit"
+        ],
+        "hits": {},
+        "content_summary": "-- D0 only; apply after 0192 and 0193 candidates in a disposable isolated database.\n-- No authority, RLS, migration, admission, renewal or budget mapping is established.\nCREATE TABLE t1_candidate.run_leases ("
       },
       {
         "sha": "d5dc6abc045da14ef42e88b4e85e50e9062a1b27",
@@ -7441,7 +7511,15 @@
         "size": 2134,
         "alreadyRepo": true,
         "kind": "SOURCE_OR_DDL",
-        "canonical_matches": []
+        "canonical_matches": [],
+        "content_read": true,
+        "symbols": [
+          "t1_candidate.sample_budgets",
+          "t1_candidate.run_admissions",
+          "t1_candidate.sample_reservations"
+        ],
+        "hits": {},
+        "content_summary": "-- D0 disposable candidate only, after 0192/0193/0194. No canonical grant or spend.\nCREATE UNIQUE INDEX d0_unique_plan_task ON t1_candidate.run_heads(tenant_id,company_id,environment_id,plan_revision,task_id);\nCREATE TABLE t1_candidate.sample_budgets"
       },
       {
         "sha": "e4c9a84ff705c39486579c393b1f3aaef9e34da9",
@@ -7450,7 +7528,14 @@
         "size": 1751,
         "alreadyRepo": true,
         "kind": "SOURCE_OR_DDL",
-        "canonical_matches": []
+        "canonical_matches": [],
+        "content_read": true,
+        "symbols": [
+          "t1_candidate.run_lease_renewals",
+          "t1_candidate.sample_settlements"
+        ],
+        "hits": {},
+        "content_summary": "-- D0 disposable only; after 0192–0195. R03 HOLD. No production migration.\nCREATE TABLE t1_candidate.run_lease_renewals (\n tenant_id text NOT NULL, company_id text NOT NULL, environment_id text NOT NULL,"
       },
       {
         "sha": "0b5f9725f4020e4f41ec1a0090efa9cddc8a050f",
@@ -7459,7 +7544,13 @@
         "size": 1031,
         "alreadyRepo": true,
         "kind": "SOURCE_OR_DDL",
-        "canonical_matches": []
+        "canonical_matches": [],
+        "content_read": true,
+        "symbols": [
+          "t1_candidate.terminal_command_anchors"
+        ],
+        "hits": {},
+        "content_summary": "-- D0 disposable candidate only, after 0196-L; canonical R03/ownership HOLD.\n-- Apply outside T1 before isolated tests. No backfill and no production migration.\nCREATE TABLE t1_candidate.terminal_command_anchors ("
       },
       {
         "sha": "edb2ef263204b89f88f172000ecb031428a027e4",
@@ -7468,7 +7559,15 @@
         "size": 1808,
         "alreadyRepo": true,
         "kind": "SOURCE_OR_DDL",
-        "canonical_matches": []
+        "canonical_matches": [],
+        "content_read": true,
+        "symbols": [
+          "t1_candidate.company_run_membership",
+          "t1_candidate.company_stream_heads",
+          "t1_candidate.company_event_order"
+        ],
+        "hits": {},
+        "content_summary": "-- D0 disposable candidate, after 0196-L. R03/ownership/RLS HOLD. No production migration.\nCREATE TABLE t1_candidate.company_run_membership (\n tenant_id text NOT NULL, company_id text NOT NULL, environment_id text NOT NULL,"
       },
       {
         "sha": "8e6b4a4e886459be74ae575becd5917c5f070fab",
@@ -7477,7 +7576,17 @@
         "size": 2915,
         "alreadyRepo": true,
         "kind": "SOURCE_OR_DDL",
-        "canonical_matches": []
+        "canonical_matches": [],
+        "content_read": true,
+        "symbols": [
+          "aicos_d0_candidate.head",
+          "aicos_d0_candidate.lease",
+          "aicos_d0_candidate.event",
+          "aicos_d0_candidate.audit",
+          "aicos_d0_candidate.outbox"
+        ],
+        "hits": {},
+        "content_summary": "-- DESIGN ONLY / DO NOT APPLY. R03 owner mapping and independent acceptance HOLD.\n-- PostgreSQL isolated D0 candidate, not a canonical T1 migration or production role grant.\nBEGIN;"
       },
       {
         "sha": "eb3e283e3406996254283595e14711e90b2bca8c",
@@ -7491,7 +7600,15 @@
             "product/ai-company-os-backend/app/core/agent_runtime/scheduler_review.py",
             "a61383e8aa89a577604f32ca9ec3801f5a5e83d9"
           ]
-        ]
+        ],
+        "content_read": true,
+        "symbols": [
+          "SchedulerReview",
+          "inspect_schedule",
+          "inspect_pinned_schedule"
+        ],
+        "hits": {},
+        "content_summary": "\"\"\"Canonical plan-bound D0 scheduling review. No worker claim or dispatch.\nThis is an observation of dependency readiness, not admission or lease issuance.\n\"\"\""
       },
       {
         "sha": "a697188c51173e23d645fac95abf99c282f939b3",
@@ -7505,7 +7622,28 @@
             "product/ai-company-os-backend/app/core/development_review/admission_sample.py",
             "a530d415f5fb1f7e7eff79c1aa1bda3c36057859"
           ]
-        ]
+        ],
+        "content_read": true,
+        "symbols": [
+          "meta",
+          "membership",
+          "sample_budget",
+          "sample_event",
+          "sample_admission",
+          "sample_audit",
+          "sample_outbox",
+          "fixed_bundle",
+          "_path",
+          "_state",
+          "_open",
+          "AdmissionSample",
+          "__init__",
+          "create",
+          "apply",
+          "read_admission"
+        ],
+        "hits": {},
+        "content_summary": "\"\"\"Isolated D0 admission/reservation/settlement lab, never a canonical writer.\"\"\"\nfrom contextlib import closing, contextmanager\nfrom pathlib import Path"
       },
       {
         "sha": "9a0f053482c0783f453b9afc3972aab97c3881ea",
@@ -7519,7 +7657,22 @@
             "product/ai-company-os-backend/app/core/development_review/office_workbench.py",
             "d370681092a192088d67aca908eb6b0d76e5eaef"
           ]
-        ]
+        ],
+        "content_read": true,
+        "symbols": [
+          "_digest",
+          "_fixture",
+          "read_office_workbench"
+        ],
+        "hits": {
+          "external": [
+            [
+              45,
+              "output = _digest('Synthetic adapter review output; not a model response.')"
+            ]
+          ]
+        },
+        "content_summary": "\"\"\"Read-only projection of the exact D0 CLI workbench prefix into office role templates.\"\"\"\nfrom contextlib import closing\nfrom hashlib import sha256"
       },
       {
         "sha": "720044a4e4954820b8d298f73b6b75f2189b4f94",
@@ -7533,7 +7686,18 @@
             "product/ai-company-os-backend/app/core/development_review/research_slice.py",
             "133014384a775c37a86b04d986822524f3ef7906"
           ]
-        ]
+        ],
+        "content_read": true,
+        "symbols": [
+          "ResearchRosterReview",
+          "review_research_roster",
+          "inspect_research_company_roster",
+          "ResearchResultEvidence",
+          "ResearchSliceReview",
+          "inspect_research_slice"
+        ],
+        "hits": {},
+        "content_summary": "\"\"\"0224 fixed Research vertical slice: read-only D0 evidence, never a second engine.\nCaller owns one consistent read-only T1 snapshot and separately retained fixture\npins. The local archive/journal are separate stores, not an atomic cross-store"
       },
       {
         "sha": "54b3ff7bf96ecd032fa72851183fe671e69a6418",
@@ -7547,7 +7711,15 @@
             "product/ai-company-os-backend/app/core/development_review/shared_snapshot.py",
             "887b32b419be8b71266fbfaf45ea569fbee50eee"
           ]
-        ]
+        ],
+        "content_read": true,
+        "symbols": [
+          "canonical",
+          "build_shared_replay",
+          "frame"
+        ],
+        "hits": {},
+        "content_summary": "\"\"\"Finite historical replay of one verified D0 prefix; never a live event stream.\"\"\"\nimport hashlib\nimport json"
       },
       {
         "sha": "18b40307d069622be114b77de272aaa4adaa0f85",
