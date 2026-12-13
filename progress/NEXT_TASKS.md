@@ -1,3 +1,10 @@
+## 2026-12-13 — CL06 canlı OCI factory probe (sıfır mock) ve T03/T04 (E02-01..05) fiziksel ürün mağazası
+
+- Kanonik `f1a4419a826c05b12841088360272f4e2c6d11bf` (`613/613 MATCH`) ve birleşik aday `ee05159dd67eecec96f50688c805932a15178220` (`614/614 MATCH`; tek fark `C1` `package-lock.json`).
+- **CL06 canlı probe:** `cl06_product_admission_snapshot_probe.py` gerçek izole PG 16.16 OCI üzerinde varsayılan `psycopg 3.3.2`/`libpq 180007` ve canlı `verify_live_pg_runtime_identity()` ile sıfır mock **PASS** (`H01_CL06_LIVE_FACTORY_PROBE_20261213.json`); probe sırasında yakalanan `autocommit=False` transaction başlangıcı `conn.rollback()` ile kalıcı olarak giderildi.
+- **T03/T04 ürün geliştirmesi (`postgres_t03_workitem_store.py`):** `E02-01` (Project + CAS revizyon), `E02-02` (WorkType immutable yayın + tek-aktif ScopeBinding supersession), `E02-03/E02-04` (5 tablo atomik WorkItem + idempotency replay/digest conflict + outbox `dispatched=FALSE`), `E02-05` (direct-login non-superuser RLS bağlamı) ve `T04` (`protected_persist_workitem` fail-closed `require_strict_postgres_commit()`) eklendi. `test_postgres_*.py` **46/46 PASS** + gerçek PG 16.16 OCI `ENABLE+FORCE RLS` fiziksel kanıtı **PASS** (`H01_T03_T04_PHYSICAL_STORE_AND_RLS_PROOF_20261213.json`, `t03_run_b`: `0` görünür satır).
+- 179 sabit ID (delta 0, 12 görünüm eşitlendi): `45 DONE, 87 BLOCKED, 21 HOLD, 26 PLANNED, 0 READY` (bağımsız Security/IV, gerçek HUMAN/ORG yetkisi ve korumalı T1 COMMIT HOLD korunur).
+
 ## 2026-12-13 — CL06 factory zorunlu runtime_lock + canlı PG süreç kimliği, Security/IV değerlendirmesi ve T03/T04 (E02-01..05)
 
 - Kanonik `b5c99305495e614aea32c6329200ffbcce5f2f1b` (`611/611 MATCH`) ve birleşik aday `247fe359bfae70fb14e397643e8190f8a3db2af3` (`612/612 MATCH`; tek fark `C1` `package-lock.json`).

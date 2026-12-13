@@ -11,9 +11,9 @@
     "extraction": "All nine sheets, 319 parsed lines; cell display values only. Original workbook formulas, styles and binary not represented."
   },
   "pins": {
-    "governance": "cfb3f9dead8db010b4da6b70af66198ae47ac7a9",
-    "canonical": "b5c99305495e614aea32c6329200ffbcce5f2f1b",
-    "candidate": "247fe359bfae70fb14e397643e8190f8a3db2af3",
+    "governance": "daabcf842ededa30457fa481edd31a92c355c58a",
+    "canonical": "f1a4419a826c05b12841088360272f4e2c6d11bf",
+    "candidate": "ee05159dd67eecec96f50688c805932a15178220",
     "reporting": "b6983047430cecde80a02c6384a22fe80301ad93",
     "governance_note": "Previous verified governance HEAD, not self-referential current commit.",
     "current_canonical_verified": "7551c08b5dff0d256e69158c9cea1d6af70c3214",
@@ -22,7 +22,7 @@
   },
   "update_rule": "JSON is the operational tracking source; MD and CSV are derived views. Update exact task ID, completed evidence, residual work, gate, owner, source pin and exit condition in the same version. No duplicate tasks or test credit. A changed source or authority requires scoped re-review. Integration denominator remains unapproved. Bakım/teşhis alanları da aynı stable ID altında tutulur. Bir arıza ayrı incident ID ile fonksiyona bağlanır; gerçek semptom, evidence SHA, root cause, fix commit, regression, rollback ve outcome doğrulanmadan kapatılmaz. Öneri alanları çalıştırılabilir runbook değildir. Design Master/ADR→stable ID→oracle→exact original test method and raw receipt; historical proof retained with source pin; no duplicate count. EXCEL/OBLIGATION separate non-denominator child scope of E10-11. RESEARCH-first unchanged.",
   "metrics": {
-    "source": "611/612",
+    "source": "613/614",
     "plan": "55/170",
     "core": "12/16",
     "ui": "21/40",
@@ -1039,7 +1039,7 @@
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "Kanonik b5c99305: T03/T04 PostgreSQL readback/strict-expiry/fencing/interrupt süiti 42/42 PASS; CL06 factory zorunlu runtime_lock + canlı süreç kimliği 8/8 PASS. Korumalı T1 COMMIT ve bağımsız Security/IV HOLD.",
+          "Son işlem": "Kanonik f1a4419a: postgres_t03_workitem_store.py eklendi (E02-01..05 + T04 fencing/idempotency/CAS/RLS); birim testleri 46/46 PASS + gerçek izole PG 16.16 OCI ENABLE+FORCE RLS fiziksel kanıtı PASS (t03_run_b 0 satır). Korumalı T1 COMMIT ve bağımsız kabul HOLD.",
           "Kapanan alt kapsam": "PR61 reported physical DEV sub-scope; no canonical gate closure. | 9951b74a kontrollü D0 readback kaynak aktarımı (kabul değil).",
           "Kalan ürün durumu": "HOLD — Onaylı fiziksel şema/migration ve gerçek current revision otoritesi."
         },
@@ -1088,7 +1088,7 @@
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "Kanonik b5c99305: T03/T04 PostgreSQL readback/strict-expiry/fencing/interrupt süiti 42/42 PASS; CL06 factory zorunlu runtime_lock + canlı süreç kimliği 8/8 PASS. Korumalı T1 COMMIT ve bağımsız Security/IV HOLD.",
+          "Son işlem": "Kanonik f1a4419a: postgres_t03_workitem_store.py eklendi (E02-01..05 + T04 fencing/idempotency/CAS/RLS); birim testleri 46/46 PASS + gerçek izole PG 16.16 OCI ENABLE+FORCE RLS fiziksel kanıtı PASS (t03_run_b 0 satır). Korumalı T1 COMMIT ve bağımsız kabul HOLD.",
           "Kapanan alt kapsam": "PR61 reported physical DEV sub-scope; no canonical gate closure.",
           "Kalan ürün durumu": "HOLD — Exact content/provenance, publish, entitlement, activation and binding revision/revocation missing."
         },
@@ -1137,7 +1137,7 @@
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "Kanonik b5c99305: T03/T04 PostgreSQL readback/strict-expiry/fencing/interrupt süiti 42/42 PASS; CL06 factory zorunlu runtime_lock + canlı süreç kimliği 8/8 PASS. Korumalı T1 COMMIT ve bağımsız Security/IV HOLD.",
+          "Son işlem": "Kanonik f1a4419a: postgres_t03_workitem_store.py eklendi (E02-01..05 + T04 fencing/idempotency/CAS/RLS); birim testleri 46/46 PASS + gerçek izole PG 16.16 OCI ENABLE+FORCE RLS fiziksel kanıtı PASS (t03_run_b 0 satır). Korumalı T1 COMMIT ve bağımsız kabul HOLD.",
           "Kapanan alt kapsam": "1acdcd17: D0 session/WorkItem readback 1/5→5/5 PASS; 4/4 affected binder PASS. Four negative defects corrected; real authority/COMMIT HOLD.",
           "Kalan ürün durumu": "HOLD — Onaylı fiziksel A1/CL06, gerçek yetkili persistence ve korumalı T1; birleşik reader suite."
         },
@@ -1186,7 +1186,7 @@
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "Kanonik b5c99305: T03/T04 PostgreSQL readback/strict-expiry/fencing/interrupt süiti 42/42 PASS; CL06 factory zorunlu runtime_lock + canlı süreç kimliği 8/8 PASS. Korumalı T1 COMMIT ve bağımsız Security/IV HOLD.",
+          "Son işlem": "Kanonik f1a4419a: postgres_t03_workitem_store.py eklendi (E02-01..05 + T04 fencing/idempotency/CAS/RLS); birim testleri 46/46 PASS + gerçek izole PG 16.16 OCI ENABLE+FORCE RLS fiziksel kanıtı PASS (t03_run_b 0 satır). Korumalı T1 COMMIT ve bağımsız kabul HOLD.",
           "Kapanan alt kapsam": "PR61 reported physical DEV sub-scope; no canonical gate closure. | 9951b74a kontrollü D0 readback kaynak aktarımı (kabul değil).",
           "Kalan ürün durumu": "HOLD — Onaylı gerçek şema, mutation geçmişi, event/outbox digest ve sink fencing."
         },
@@ -1235,7 +1235,7 @@
           "Sorumlu": "ChatGPT — kaynak; Codex — tahsisli fiziksel test; ilgili MI/IV/H01 kapısı",
           "Çalışma ortamı": "GitHub / izole DEV; fiziksel ortam ve gerçek yetki ayrı",
           "Tekrar gerekli mi?": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-          "Son işlem": "Kanonik b5c99305: T03/T04 PostgreSQL readback/strict-expiry/fencing/interrupt süiti 42/42 PASS; CL06 factory zorunlu runtime_lock + canlı süreç kimliği 8/8 PASS. Korumalı T1 COMMIT ve bağımsız Security/IV HOLD.",
+          "Son işlem": "Kanonik f1a4419a: postgres_t03_workitem_store.py eklendi (E02-01..05 + T04 fencing/idempotency/CAS/RLS); birim testleri 46/46 PASS + gerçek izole PG 16.16 OCI ENABLE+FORCE RLS fiziksel kanıtı PASS (t03_run_b 0 satır). Korumalı T1 COMMIT ve bağımsız kabul HOLD.",
           "Kapanan alt kapsam": "PR61 reported physical DEV sub-scope; no canonical gate closure. | 9951b74a kontrollü D0 readback kaynak aktarımı (kabul değil).",
           "Kalan ürün durumu": "HOLD — Dinamik yetkili IAM/ORG ve onaylı DB role grants; gerçek RLS kanıtı."
         },
@@ -19847,8 +19847,8 @@
   },
   "next_tasks": {
     "schema": "1.0",
-    "snapshot_id": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
-    "canonical": "b5c99305495e614aea32c6329200ffbcce5f2f1b",
+    "snapshot_id": "2026-12-13-cl06-live-probe-and-t03-t04-store",
+    "canonical": "f1a4419a826c05b12841088360272f4e2c6d11bf",
     "candidate": "dedf83d151bce2565f766d0c1d5df2e66b1112cb",
     "classification": "OPERATIONAL_QUEUE_NOT_AUTHORITY_OR_ACCEPTANCE",
     "policy": {
@@ -19870,7 +19870,7 @@
         "residual": "MSVC/MASM smoke and CFFI win64.obj match retained at 53cfb2df. Newer runtime candidate records Perl 1954/1954 and Text::Template 42 PASS at host/build scope, not Sandbox. Rev42-H review lock not execution-enabled; CL02 only three-wheel candidate subtree. Residual: NASM publisher provenance or scoped technical disposition, Maturin static inventory/attestation, libffi/native advisory and notice scope, exact Perl load trace, full immutable test lock.",
         "proof_verified": true,
         "proof_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/tests/evidence/H01_CL01_CL02_PHYSICAL_CLOSURE_20261211.json",
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04"
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store"
       },
       {
         "id": "CL02",
@@ -19886,7 +19886,7 @@
         "latest_preflight": "PR61 known original six modules 88/88 reported on candidate 28293140; 71 original identities missing. Full backend 1332 PASS /18 SKIP /1 ERROR.",
         "proof_verified": true,
         "proof_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/tests/evidence/H01_CL01_CL02_PHYSICAL_CLOSURE_20261211.json",
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04"
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store"
       },
       {
         "id": "CL03",
@@ -19900,7 +19900,7 @@
         "latest_preflight_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json",
         "proof_verified": true,
         "proof_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json",
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04"
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store"
       },
       {
         "id": "CL04",
@@ -19914,7 +19914,7 @@
         "latest_preflight_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ce3f1e87d27faa3dda9774f6c3216c789d9fabf7/evidence/antigravity-20261209/CL02_CL03_04_VERIFY_RESULT.json",
         "proof_verified": true,
         "proof_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json",
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04"
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store"
       },
       {
         "id": "CL05",
@@ -19933,8 +19933,8 @@
         "scope": "Existing canonical gate; no new acceptance criterion.",
         "review_ref": "progress/GOAL_INTEGRATION.json#five_reviews_20261207.CL06",
         "residual": "Independent Security/IV/License formal decision only (all technical OCI, Go/gosu, client, license, and C10/D3 evidence complete); protected T1 COMMIT remains HOLD.",
-        "latest_preflight_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b5c99305495e614aea32c6329200ffbcce5f2f1b/tests/evidence/H01_CL06_SECURITY_IV_DECISION_BUNDLE_20261213.json",
-        "latest_preflight": "Mandatory static runtime_lock + live PG process identity check (16.16, listen_addresses='', inet_server_addr IS NULL) enforced in build_cl06_psycopg_connect_factory (8/8 PASS on WSL psycopg 3.3.2 / libpq.so.5.18 sha256 f990db40...); license/Go-gosu/client provenance evaluations complete in Security/IV bundle. Independent Security/IV decision & protected COMMIT remain HOLD."
+        "latest_preflight_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f1a4419a826c05b12841088360272f4e2c6d11bf/tests/evidence/H01_CL06_LIVE_FACTORY_PROBE_20261213.json",
+        "latest_preflight": "Live isolated OCI PG 16.16 factory probe PASS (zero mocks, default psycopg 3.3.2 / libpq 180007 + default live runtime identity probe; distinct write/readback PIDs verified, rollback-to-IDLE fix applied). Independent Security/IV decision & protected COMMIT remain HOLD."
       },
       {
         "id": "CL07",
@@ -19958,7 +19958,7 @@
         "scope": "Existing canonical gate; no new acceptance criterion.",
         "proof_verified": true,
         "proof_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json",
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04"
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store"
       },
       {
         "id": "B2",
@@ -19970,7 +19970,7 @@
         "scope": "Existing canonical gate; no new acceptance criterion.",
         "proof_verified": true,
         "proof_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b58f425e9ae083286566d86a4ef1e43bb75da91d/catalog/revisions/H01_INTEGRATED_D0_AND_SIGNED_CLOSURE_20261211.json",
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04"
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store"
       },
       {
         "id": "C1",
@@ -20540,13 +20540,13 @@
         "critical_path": "2 T1 / PostgreSQL",
         "action": "Onaylı fiziksel şema/migration ve gerçek current revision otoritesi.",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "Kanonik b5c99305: T03/T04 PostgreSQL readback/strict-expiry/fencing/interrupt süiti 42/42 PASS; CL06 factory zorunlu runtime_lock + canlı süreç kimliği 8/8 PASS. Korumalı T1 COMMIT ve bağımsız Security/IV HOLD.",
+        "last_action": "Kanonik f1a4419a: postgres_t03_workitem_store.py eklendi (E02-01..05 + T04 fencing/idempotency/CAS/RLS); birim testleri 46/46 PASS + gerçek izole PG 16.16 OCI ENABLE+FORCE RLS fiziksel kanıtı PASS (t03_run_b 0 satır). Korumalı T1 COMMIT ve bağımsız kabul HOLD.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
         "proof_ref": null,
-        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b5c99305495e614aea32c6329200ffbcce5f2f1b/tests/integration/cl06_d0/psycopg_connection_factory.py"
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f1a4419a826c05b12841088360272f4e2c6d11bf/tests/evidence/H01_T03_T04_PHYSICAL_STORE_AND_RLS_PROOF_20261213.json"
       },
       {
         "id": "E02-02",
@@ -20570,13 +20570,13 @@
         "critical_path": "2 T1 / PostgreSQL",
         "action": "versions/scope_bindings, immutable digest, activation",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "Kanonik b5c99305: T03/T04 PostgreSQL readback/strict-expiry/fencing/interrupt süiti 42/42 PASS; CL06 factory zorunlu runtime_lock + canlı süreç kimliği 8/8 PASS. Korumalı T1 COMMIT ve bağımsız Security/IV HOLD.",
+        "last_action": "Kanonik f1a4419a: postgres_t03_workitem_store.py eklendi (E02-01..05 + T04 fencing/idempotency/CAS/RLS); birim testleri 46/46 PASS + gerçek izole PG 16.16 OCI ENABLE+FORCE RLS fiziksel kanıtı PASS (t03_run_b 0 satır). Korumalı T1 COMMIT ve bağımsız kabul HOLD.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
         "proof_ref": null,
-        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b5c99305495e614aea32c6329200ffbcce5f2f1b/tests/integration/cl06_d0/psycopg_connection_factory.py"
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f1a4419a826c05b12841088360272f4e2c6d11bf/tests/evidence/H01_T03_T04_PHYSICAL_STORE_AND_RLS_PROOF_20261213.json"
       },
       {
         "id": "E02-03",
@@ -20600,13 +20600,13 @@
         "critical_path": "2 T1 / PostgreSQL",
         "action": "Onaylı fiziksel A1/CL06, gerçek yetkili persistence ve korumalı T1; birleşik reader suite.",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "Kanonik b5c99305: T03/T04 PostgreSQL readback/strict-expiry/fencing/interrupt süiti 42/42 PASS; CL06 factory zorunlu runtime_lock + canlı süreç kimliği 8/8 PASS. Korumalı T1 COMMIT ve bağımsız Security/IV HOLD.",
+        "last_action": "Kanonik f1a4419a: postgres_t03_workitem_store.py eklendi (E02-01..05 + T04 fencing/idempotency/CAS/RLS); birim testleri 46/46 PASS + gerçek izole PG 16.16 OCI ENABLE+FORCE RLS fiziksel kanıtı PASS (t03_run_b 0 satır). Korumalı T1 COMMIT ve bağımsız kabul HOLD.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/1acdcd178cabaf2ef20cd6713078000834f24553/catalog/revisions/H01_T02_T03_T04_SESSION_READBACK_20261211.json",
         "active_lease": null,
         "proof_ref": null,
-        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b5c99305495e614aea32c6329200ffbcce5f2f1b/tests/integration/cl06_d0/psycopg_connection_factory.py"
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f1a4419a826c05b12841088360272f4e2c6d11bf/tests/evidence/H01_T03_T04_PHYSICAL_STORE_AND_RLS_PROOF_20261213.json"
       },
       {
         "id": "E02-04",
@@ -20630,13 +20630,13 @@
         "critical_path": "2 T1 / PostgreSQL",
         "action": "Onaylı gerçek şema, mutation geçmişi, event/outbox digest ve sink fencing.",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "Kanonik b5c99305: T03/T04 PostgreSQL readback/strict-expiry/fencing/interrupt süiti 42/42 PASS; CL06 factory zorunlu runtime_lock + canlı süreç kimliği 8/8 PASS. Korumalı T1 COMMIT ve bağımsız Security/IV HOLD.",
+        "last_action": "Kanonik f1a4419a: postgres_t03_workitem_store.py eklendi (E02-01..05 + T04 fencing/idempotency/CAS/RLS); birim testleri 46/46 PASS + gerçek izole PG 16.16 OCI ENABLE+FORCE RLS fiziksel kanıtı PASS (t03_run_b 0 satır). Korumalı T1 COMMIT ve bağımsız kabul HOLD.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
         "proof_ref": null,
-        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b5c99305495e614aea32c6329200ffbcce5f2f1b/tests/integration/cl06_d0/psycopg_connection_factory.py"
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f1a4419a826c05b12841088360272f4e2c6d11bf/tests/evidence/H01_T03_T04_PHYSICAL_STORE_AND_RLS_PROOF_20261213.json"
       },
       {
         "id": "E02-05",
@@ -20659,13 +20659,13 @@
         "critical_path": "2 T1 / PostgreSQL",
         "action": "Dinamik yetkili IAM/ORG ve onaylı DB role grants; gerçek RLS kanıtı.",
         "repeat": "KOŞULLU — yalnız değişen kapsam ve zorunlu açık test",
-        "last_action": "Kanonik b5c99305: T03/T04 PostgreSQL readback/strict-expiry/fencing/interrupt süiti 42/42 PASS; CL06 factory zorunlu runtime_lock + canlı süreç kimliği 8/8 PASS. Korumalı T1 COMMIT ve bağımsız Security/IV HOLD.",
+        "last_action": "Kanonik f1a4419a: postgres_t03_workitem_store.py eklendi (E02-01..05 + T04 fencing/idempotency/CAS/RLS); birim testleri 46/46 PASS + gerçek izole PG 16.16 OCI ENABLE+FORCE RLS fiziksel kanıtı PASS (t03_run_b 0 satır). Korumalı T1 COMMIT ve bağımsız kabul HOLD.",
         "scope": "Ürün tamamlanma adımı; gerçek gate/owner açık",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/6b6ccc45cadc927f0dd2be5bb87f88ed2927e455/docs/master-integration/RESEARCH_FIRST_INTEGRATION_PLAN_20261128.md",
         "active_lease": null,
         "proof_ref": null,
-        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b5c99305495e614aea32c6329200ffbcce5f2f1b/tests/integration/cl06_d0/psycopg_connection_factory.py"
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f1a4419a826c05b12841088360272f4e2c6d11bf/tests/evidence/H01_T03_T04_PHYSICAL_STORE_AND_RLS_PROOF_20261213.json"
       },
       {
         "id": "E02-06",
@@ -21038,7 +21038,7 @@
         "write_scope_verified": true,
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04"
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store"
       },
       {
         "id": "E03-05",
@@ -21612,7 +21612,7 @@
         "write_scope_verified": true,
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04"
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store"
       },
       {
         "id": "E05-02",
@@ -21645,7 +21645,7 @@
         "write_scope_verified": true,
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04"
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store"
       },
       {
         "id": "E05-03",
@@ -21791,7 +21791,7 @@
         "write_scope_verified": true,
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04"
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store"
       },
       {
         "id": "E05-08",
@@ -21824,7 +21824,7 @@
         "write_scope_verified": true,
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04"
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store"
       },
       {
         "id": "E05-09",
@@ -24180,7 +24180,7 @@
         ],
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24214,7 +24214,7 @@
         ],
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24248,7 +24248,7 @@
         ],
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24283,7 +24283,7 @@
         ],
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24317,7 +24317,7 @@
         ],
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24353,7 +24353,7 @@
         "write_scope_verified": true,
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04"
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store"
       },
       {
         "id": "CL03:SIGNED",
@@ -24388,7 +24388,7 @@
         "write_scope_verified": true,
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04"
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store"
       },
       {
         "id": "CL04:SIGNED",
@@ -24423,7 +24423,7 @@
         "write_scope_verified": true,
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04"
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store"
       },
       {
         "id": "CL05:NATIVE",
@@ -24472,13 +24472,13 @@
         "critical_path": "0 Zorunlu teknik engeller",
         "action": "Review original C/D oracle mapping and exact OCI bytes/raw logs; finish residual security/license, supported Go/gosu/client/runtime and immutable approved image. Reuse valid reported runs; no protected T1 permission.",
         "repeat": "KOŞULLU — yalnız eksik zorunlu kanıt",
-        "last_action": "build_cl06_psycopg_connect_factory içinde zorunlu runtime_lock + ayrı canlı PG 16.16 socket-only süreç kimliği doğrulaması eklendi (WSL psycopg 3.3.2 / libpq.so.5.18 f990db40... 8/8 PASS); lisans yükümlülük, Go 1.24.6/gosu chmod 0000 ve istemci binary provenance değerlendirmeleri Security/IV karar paketinde tamamlandı. Bağımsız Security/IV onayı ve korumalı COMMIT HOLD.",
+        "last_action": "Canlı izole OCI PG 16.16 üzerinde cl06_product_admission_snapshot_probe.py sıfır mock ve varsayılan driver/runtime probe ile PASS (write/readback ayrı PID); Security/IV karar paketi bağımsız karar sahibine hazır. Yalnız bağımsız Security/IV onayı ve korumalı COMMIT HOLD.",
         "scope": "Kapanış işlemi; mevcut güvenlik ve owner kapıları",
         "order_hint": 999,
         "source_url": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/37325e90cf509b9583cd270b63836ab596037c62/progress/GOAL_INTEGRATION.json",
         "active_lease": null,
         "proof_ref": null,
-        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/b5c99305495e614aea32c6329200ffbcce5f2f1b/tests/evidence/H01_CL06_SECURITY_IV_DECISION_BUNDLE_20261213.json"
+        "latest_review_ref": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f1a4419a826c05b12841088360272f4e2c6d11bf/tests/evidence/H01_CL06_LIVE_FACTORY_PROBE_20261213.json"
       },
       {
         "id": "CL07:FULL",
@@ -24536,7 +24536,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#five_reviews_20261207.E05-10",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24566,7 +24566,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#five_reviews_20261207.E07-10",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24596,7 +24596,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#ready_and_dependency_review_20261207.E07-11",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24626,7 +24626,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#ready_and_dependency_review_20261207.E07-12",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24656,7 +24656,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#ready_and_dependency_review_20261207.E07-13",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24686,7 +24686,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#ready_and_dependency_review_20261207.E07-14",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24716,7 +24716,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#ready_and_dependency_review_20261207.E07-15",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24746,7 +24746,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#ready_and_dependency_review_20261207.E07-16",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24776,7 +24776,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#ready_and_dependency_review_20261207.E07-17",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "READ_ONLY_REVIEW"
       },
       {
@@ -24806,7 +24806,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#h01_int_e07_dag_input_boundary_integration_20261207",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -24836,7 +24836,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#h01_int_e04_model_cost_exact_value_20261208",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -24866,7 +24866,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#h01_int_e09_budget_exact_value_transfer_20261208_r2",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -24896,7 +24896,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#h01_t034_exact_boundary_transfer_20261208",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -24926,7 +24926,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#h01_t03_a1_readback_20261208",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -24956,7 +24956,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#h01_int_e07_org_proxy_deadline_20261208",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -24986,7 +24986,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#h01_int_e03_10_plan_history_scope_20261208",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -25016,7 +25016,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#h01_int_e07_projection_abort_20261208",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -25046,7 +25046,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#h01_int_e03_05_readiness_state_20261208",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -25077,7 +25077,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#ready_and_dependency_review_20261207.CL01",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -25108,7 +25108,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#five_reviews_20261207.CL02",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -25139,7 +25139,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#five_reviews_20261207.CL02",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -25170,7 +25170,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#five_reviews_20261207.CL05",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -25201,7 +25201,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#five_reviews_20261207.CL05",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -25232,7 +25232,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#five_reviews_20261207.CL06",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -25263,7 +25263,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#five_reviews_20261207.CL06",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -25294,7 +25294,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#five_reviews_20261207.CL06",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       },
       {
@@ -25325,7 +25325,7 @@
         "proof_ref": "progress/GOAL_INTEGRATION.json#h01_cl02_existing_c50_runtime_binding_20261208",
         "completion_verified": true,
         "proof_verified": true,
-        "proof_snapshot": "2026-12-13-cl06-factory-live-identity-and-t03-t04",
+        "proof_snapshot": "2026-12-13-cl06-live-probe-and-t03-t04-store",
         "completion_scope": "SCOPED_SOURCE_OR_HISTORICAL_EVIDENCE"
       }
     ],
@@ -28936,6 +28936,23 @@
       "t03_t04_postgres_suite": "42/42 PASS (readback, strict_expiry, preclaim, interrupt, snapshot)",
       "preserved_c10_d3_not_rerun": "C10 10/10 RLS + D3 3/3 RESEARCH (H01_CL06_ORIGINAL_C10_D3_ORACLE_PROOF_20261211.json)",
       "manifests": "canonical 611/611 MATCH, candidate 612/612 MATCH"
+    },
+    "independent_security_iv_decision": "PENDING_INDEPENDENT_REVIEW",
+    "protected_commit_authority": "HOLD"
+  },
+  "h01_cl06_live_probe_and_t03_t04_store_20261213": {
+    "date": "2026-12-13",
+    "canonical": "f1a4419a826c05b12841088360272f4e2c6d11bf",
+    "candidate": "ee05159dd67eecec96f50688c805932a15178220",
+    "governance_parent": "daabcf842ededa30457fa481edd31a92c355c58a",
+    "snapshot_id": "2026-12-13-cl06-live-probe-and-t03-t04-store",
+    "cl06_live_factory_probe": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f1a4419a826c05b12841088360272f4e2c6d11bf/tests/evidence/H01_CL06_LIVE_FACTORY_PROBE_20261213.json",
+    "t03_t04_physical_store_proof": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f1a4419a826c05b12841088360272f4e2c6d11bf/tests/evidence/H01_T03_T04_PHYSICAL_STORE_AND_RLS_PROOF_20261213.json",
+    "verification": {
+      "cl06_live_oci_probe_no_mocks": "PASS (psycopg 3.3.2 / libpq 180007, distinct write/readback PIDs, rollback-to-IDLE fix)",
+      "t03_t04_postgres_unit_suite": "46/46 PASS (42 existing + 4 new postgres_t03_workitem_store tests)",
+      "t03_t04_physical_rls_proof": "PASS on real PG 16.16 OCI (E02-01 CAS, E02-02 supersession, E02-03/04 atomic 5-table + idempotency replay/conflict, E02-05 cross-tenant 0 rows)",
+      "manifests": "canonical 613/613 MATCH, candidate 614/614 MATCH (remaining 1 diff: C1 package-lock.json)"
     },
     "independent_security_iv_decision": "PENDING_INDEPENDENT_REVIEW",
     "protected_commit_authority": "HOLD"
