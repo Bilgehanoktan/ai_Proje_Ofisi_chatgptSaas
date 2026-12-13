@@ -11671,5 +11671,789 @@
     ],
     "next": "Remaining 40 SOURCE_OR_DDL (primarily frontend). Review distinct D4 scope/session and D5 publication experiments against existing canonical contracts; preserve HOLD. Then reconcile 128 tests and 34 tools. Do not restart known valid tests.",
     "rollback": "Revert only this governance JSON delta; product tree untouched."
+  },
+  "disposition_refinement_r6": {
+    "date": "2026-12-13",
+    "classification": "READ_ONLY_SOURCE_RECONCILIATION_NOT_PRODUCT_ACCEPTANCE",
+    "canonical": "05567c237d86b05ca85b30f69907d3fc43f89c62",
+    "governance_parent": "d4250babbd5fa4fd84f4e955b67b24c0f77b537d",
+    "prior_record_blob": "3a91311ac19d2303bbb97f189f034beb1868fbd3",
+    "prior_index": [
+      "disposition_refinement_r4_content_index",
+      "disposition_refinement_r5"
+    ],
+    "scope": "Complete source-text review of all 107 original SOURCE_OR_DDL category candidates, preserve previous index and deltas keyed by SHA; no semantic equivalence or acceptance claim.",
+    "summary": {
+      "candidate_count": 269,
+      "previous_content_read": 67,
+      "new_content_read": 40,
+      "cumulative_content_read": 107,
+      "remaining": 162,
+      "source_or_ddl_content_read": 107,
+      "source_or_ddl_remaining": 0,
+      "test_remaining": 128,
+      "diagnostic_or_tool_remaining": 34,
+      "dispositions": {
+        "KEEP_CANONICAL": 39,
+        "REVIEW_UI_CONTRACT_HOLD": 1
+      },
+      "paired_source_reviews": 40,
+      "product_transfer": 0,
+      "task_status_delta": 0,
+      "acceptance_delta": 0
+    },
+    "rows": [
+      {
+        "sha": "ad9206746f9bbd27dd3c44f30e801c06dace8bd7",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-frontend/app/api/demo/lifecycle-prefix/route.ts",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/app/api/demo/lifecycle-prefix/route.ts",
+            "d46fced2d27a08463d9dea132a9f89e010794d00"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "Lifecycle prefix GET delegates to shared bounded JSON reader with 8192 byte cap and parser.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "1a0cbd9a7f01093659e5e968a28be1cbcfe7f214",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-frontend/app/api/demo/lifecycle/route.ts",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/app/api/demo/lifecycle/route.ts",
+            "e8bcd08d64fca42d6da5eb6903c6c0518f5eb879"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "Lifecycle GET delegates to shared bounded reader, 8192 byte cap.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "199877a68ada2f98bc94c5b3ab5bbab7386d5afb",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-frontend/app/api/demo/mvp/route.ts",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/app/api/demo/mvp/route.ts",
+            "0bd58c204a805027e166f61fc5d5f889eb70ab7d"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "MVP diagnostics GET delegates to shared bounded reader, 16384 byte cap; 503 HOLD retained.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "75691925ab0cd294b878831a3210f101630320ca",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-frontend/app/api/demo/office-workbench/route.ts",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/app/api/demo/office-workbench/route.ts",
+            "57df02ba951f0a40c8b5525974a9a6555b67c60d"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "Office workbench inline deadline/read replaced with shared bounded reader, 4096 byte cap; common helper separately read.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "b18b8f31e8739f6cc0df5cb0189c91b31740b8f0",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-frontend/app/api/demo/plan/route.ts",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/app/api/demo/plan/route.ts",
+            "8caeb19d92478d307e234880fb9828e414759235"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "Plan GET uses shared bounded reader, 16384 byte cap. parsePlanProjection requires exact fixed projection (object key/array equality); current helper returns validated raw body rather than parser reference.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "1e2bbdd6d992a291bc510c3fbca85c98dc4733a6",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-frontend/app/api/demo/shared-snapshot/route.ts",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/app/api/demo/shared-snapshot/route.ts",
+            "a1fc55f2221a378324ac2d34f31016adef1c29b4"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "SSE snapshot proxy adds monotonic deadline, cancellation of late response and bounded parse/replay.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "fb6cf1fe045f216df1ad4a24cb72eb6d42f3219f",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-frontend/app/office/premium/unified/page.tsx",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/app/office/premium/unified/page.tsx",
+            "0692cf4920a9882fdc41267eaa117c520de1aa15"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "Unified premium page adds OfficeWorkbenchPanel historical read surface, separate decorative preview.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "3cf52a0fa79cdae441c5124d537f20b051d01f28",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-frontend/features/ceo-dashboard/Dashboard.tsx",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/features/ceo-dashboard/Dashboard.tsx",
+            "7f147b7ab73f3b698db7c0edb2114e8a5a81e16c"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "CEO dashboard adds ResearchRequestPanel and audit SharedSnapshotPanel in CEO and Work sections.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "f55cd91fd00ae5ff6868dfcd1607b5b94a166a4c",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-frontend/features/data/SharedSnapshotPanel.tsx",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/features/data/SharedSnapshotPanel.tsx",
+            "9da06090273c6ba847d3baf9ef7c22c63abf0aec"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "Shared panel adds independent shared ORG reader and audit timeline; QA/IV/release remain HOLD.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "2085382bf5cd514a95d3e246ead6a00b47aa75bf",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-frontend/features/data/SharedSnapshotProvider.tsx",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/features/data/SharedSnapshotProvider.tsx",
+            "3b02873f6f645fe1d9f698ce966727d70e696220"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "Shared provider adds shared independent organizationRead; explicitly not an atomic join.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "4cbdcedff13166a6f4228fafd260b2ebf5add90a",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-frontend/features/data/projectionRead.ts",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/features/data/projectionRead.ts",
+            "051fac34977185fbd4379c15c7af995b4bce56e1"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "projectionRead adds bounded transport/read, exact MIME, generation retirement and monotonic deadline.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "90dcd080c6ed53c4a8ff8e2aad1978509725515e",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-frontend/features/data/sharedReplaySession.ts",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/features/data/sharedReplaySession.ts",
+            "677316932b6c15da0a40910e5af60238a985ff7d"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "sharedReplaySession retires old generation before callback, bounds replay/transport, checks monotonic expiry and late response.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "9abf25315e79ba54b071702ca5b74b9656f3bbbc",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-frontend/features/data/sharedSnapshot.ts",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/features/data/sharedSnapshot.ts",
+            "d52dd8183d8dd8789f136c05a500a9d3740d43d5"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "sharedSnapshot checks exact UTF-8 SSE MIME and bounded reads/cancellation.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "1dce3b9f6d059d2302bebf3ac209a31db89f4d39",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-frontend/features/mvp/StudioContextPanel.tsx",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/features/mvp/StudioContextPanel.tsx",
+            "84790dfad205c0b280c66b759d594e86ddccfcf0"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "StudioContext reads only historical phases, adds independent ORG status and reset; no runtime/role join.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "b19455b413e4cf706ba8c15b5d065def91b0537b",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-frontend/features/mvp/readBoundedD0Json.ts",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/features/mvp/readBoundedD0Json.ts",
+            "acb56f2219e637e8ebc3b17216caf53016f83d31"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "readBoundedD0Json exports shared helpers, late response cleanup, exact MIME, redirect rejection and absolute deadline.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "990b06ee2b5adc115547615719610ccc02a66061",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-frontend/features/organization/OrganizationReadback.tsx",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/features/organization/OrganizationReadback.tsx",
+            "ba5c811246dac69677f618c0d5568f2ca0701006"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "OrganizationReadback shares provider reader, exposes scope/revision without runtime binding, phase-gated data.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "f257f77ca5887b2477bdf3fc3f68e2b37c735eff",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-frontend/features/organization/organizationProxy.ts",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/features/organization/organizationProxy.ts",
+            "3bb2aa328e378386ec8901349689c33e8a039c0b"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "OrganizationProxy bounds credentials/transport/stream with monotonic deadline, exact MIME, nonblocking cancellation.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "9ce6776fd2cda03f6f033cc47ad285d2b93e96cd",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/product/ai-company-os-frontend/features/workflow/WorkflowDraft.tsx",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/features/workflow/WorkflowDraft.tsx",
+            "fa720e2e7f022fd8053cdc0e4ae5434ef384f1ef"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "WorkflowDraft reads independent historical plan from provider; fallback reference/real execution boundary explicit.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "45ec28be618cef649b3719ec0b95de828f88e368",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/quarantine/0173/EvidencePanel.tsx",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/design-system/EvidencePanel.tsx",
+            "21ffd43b585e4e53f95ffae10cea0d14c9cc96a1"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "REVIEW_UI_CONTRACT_HOLD",
+        "note": "Old EvidencePanel took arbitrary typed rows, current no-prop static authorization/independent acceptance display. Distinct generic UI contract; verify requirement and consumers before any recovery, not product proof.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "b74a2a53a87ef65206c2ba54b7b61bd1a2f784c7",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/quarantine/0173/MetricCards.tsx",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/design-system/MetricCards.tsx",
+            "20ba4e7a32d03dac612bb3ff293d64dfabcff4b0"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "Old metric display used synthetic numbers/strings. Current explicitly hides unverified KPI values; keep HOLD presentation.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "1f5734f64b02f296f9befed5a45a1f5edfffa298",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/quarantine/0173/Navigation.tsx",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/design-system/Navigation.tsx",
+            "3399dd5bbdc805e9d6793fb0d693db1c1a197aa7"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "Current grouped navigation adds search, compact/mobile interaction and accessible keyboard shortcut.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "beca4d58cd00be240dcbe43f13a52b9abda14b78",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/quarantine/0173/OfficeControls.tsx",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/design-system/OfficeControls.tsx",
+            "39cccf3020426365918127e6a003ded300c2f55d"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "OfficeControls split into FloorControls and DisplayControls with children; current controls retain local floor/display switching.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "d1c7bfdc959f8fb6fc68869b37d5046be5b2c4ab",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/quarantine/0173/ThemeFrame.tsx",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/design-system/ThemeFrame.tsx",
+            "b24fbf9a3a341bb0160f143618f62c35e2332e03"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "ThemeFrame adds context, ThemeToggle, local preference persistence with safe fallback.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "98d5b41ca575dbf58bc3c1054776c26c29e98633",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/quarantine/0173/WorkflowProjection.tsx",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/design-system/WorkflowProjection.tsx",
+            "faee00939e584b7339729a2b1a072af8cd8d0df1"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "WorkflowProjection adds graph/list modes, layout validation, selected dependency context and HOLD display.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "ba4cb5b81def3aefd93be62d163f0d5aa503e35f",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/quarantine/0177/frontend/app/layout.tsx",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/app/layout.tsx",
+            "29f15f7920c11b64db7526e0b53721e9ce60022a"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "App layout includes SharedSnapshotProvider inside ThemeFrame.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "e648eff2dfdaeb4d420b629fed285e66578c3ff5",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/quarantine/0177/frontend/components/dashboard/AgentDetail.tsx",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/components/dashboard/AgentDetail.tsx",
+            "e7feeb6dffab3408cbe7afce836afded5ad42229"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "AgentDetail adds role portraits, typed tab rows and StudioContextPanel; no real instance/grant/QA.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "a4cb541fad00e550ab254f8210a321b26b0be708",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/quarantine/0177/frontend/components/dashboard/DevelopmentReviewPanel.tsx",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/components/dashboard/DevelopmentReviewPanel.tsx",
+            "0de1a4ddd21fa7a54f97e0fbdb2f5a151f05f376"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "DevelopmentReviewPanel adds ProjectStudio, TaskBudgetPanel and separates static scenario from RESEARCH.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "cb6a64382be1e11e75fdecf827874f03e6f6a72b",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/quarantine/0177/frontend/components/dashboard/OfficePanel.tsx",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/components/dashboard/OfficePanel.tsx",
+            "eacb81100fb34a8e74f619a5a8e2283a97337253"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "OfficePanel adds historical SharedSnapshot, verified demo illustration, premium links and historical OfficeWorkbench read surface.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "8d6e5f9790ac7908178b262562de6afc206cd301",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/quarantine/0177/frontend/components/dashboard/SnapshotStrip.tsx",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/components/dashboard/SnapshotStrip.tsx",
+            "6118c9d5a57f7991094e72ef9903fa65a5e6c724"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "SnapshotStrip marks static geometry fixture explicitly, retains scope/revision fields.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "8d857f05d1aca962525f95d9f5c8e4bb67a37836",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/quarantine/0177/frontend/design-system/MetricCards.tsx",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/design-system/MetricCards.tsx",
+            "20ba4e7a32d03dac612bb3ff293d64dfabcff4b0"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "Old MetricCards rendered synthetic metric values; canonical hides unverified values with HOLD.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "9b72b1dd1a33d1a0475ef3da2dc60f1491050394",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/quarantine/0177/frontend/design-system/Navigation.tsx",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/design-system/Navigation.tsx",
+            "3399dd5bbdc805e9d6793fb0d693db1c1a197aa7"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "Navigation adds grouped search, compact/mobile controls and keyboard handling.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "c36adf84d5eb2a86e1741391331117c72886d701",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/quarantine/0177/frontend/design-system/ThemeFrame.tsx",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/design-system/ThemeFrame.tsx",
+            "b24fbf9a3a341bb0160f143618f62c35e2332e03"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "ThemeFrame adds guarded localStorage load/save without making rendering depend on it.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "7c812b387d82f5a638294d8ddcc5570eb4c94f1d",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/quarantine/0177/frontend/design-system/WorkflowProjection.tsx",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/design-system/WorkflowProjection.tsx",
+            "faee00939e584b7339729a2b1a072af8cd8d0df1"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "WorkflowProjection adds validated graph layout, graph/list, selection context and D0 HOLD.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "98654db604bf845b4e190a6c176155999a5f56ee",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/quarantine/0177/frontend/features/ceo-dashboard/Dashboard.tsx",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/features/Dashboard.tsx",
+            "9c6782b6909298d9b33660d25c5f566a2367d2b7"
+          ],
+          [
+            "product/ai-company-os-frontend/features/ceo-dashboard/Dashboard.tsx",
+            "7f147b7ab73f3b698db7c0edb2114e8a5a81e16c"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "Both matches read: root Dashboard.tsx is compatibility re-export, real ceo-dashboard/Dashboard.tsx contains expanded RESEARCH/Finance/Security/projections; no facade overwrite.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "772b5ce660f368e05ac96a3c1472ba611ee2e693",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/quarantine/0177/frontend/features/core-review/CorePreview.tsx",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/features/CorePreview.tsx",
+            "5535e29dc083a276d02944b2a8e56cb611e53a8b"
+          ],
+          [
+            "product/ai-company-os-frontend/features/core-review/CorePreview.tsx",
+            "1cde40d7c912ef389a562e687676d03cc09b40bb"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "Both matches read: root CorePreview is compatibility re-export; real core-review/CorePreview adds shared historical plan and StudioContextPanel.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "2981fd4fbff4c7f3215a8b59b1a5ff58e7eb1830",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/quarantine/0177/frontend/features/core-review/planProjection.ts",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/features/core-review/planProjection.ts",
+            "e337a8da904e31b027f02d5876ab451d8da1d699"
+          ],
+          [
+            "product/ai-company-os-frontend/features/planProjection.ts",
+            "5191a090961a163a461914333f4425ff3f5c7c1e"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "Both matches read: root planProjection is compatibility re-export; real core-review parser preserves prior source lines and adds exact fixed-plan wire parser.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "edc39bfc6814e1cff97233fc525dc04366f48866",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/quarantine/0177/frontend/office/scenes/OfficeScene.tsx",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/office/OfficeScene.tsx",
+            "a737eabaf8a090b90a28f31dffddbfc7b5d84ae6"
+          ],
+          [
+            "product/ai-company-os-frontend/office/scenes/OfficeScene.tsx",
+            "1dbddc3be56941c317d1b9dba067c4eac2cd70e8"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "Both matches read: root OfficeScene is compatibility re-export; real scenes/OfficeScene adds pan/zoom/drag input and local station selection.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "9a6d7a13572183cffcbb1319b2880edb786f8ec1",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/quarantine/0178/frontend/features/ceo-dashboard/Dashboard.tsx",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/features/Dashboard.tsx",
+            "9c6782b6909298d9b33660d25c5f566a2367d2b7"
+          ],
+          [
+            "product/ai-company-os-frontend/features/ceo-dashboard/Dashboard.tsx",
+            "7f147b7ab73f3b698db7c0edb2114e8a5a81e16c"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "Both matches read: root Dashboard is facade; real CEO dashboard adds Finance/Security/Research/projection components.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "38cc1aa3852aa9bfea8f402726196da64e627152",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R4_PR46_REVIEW_20261125/source/quarantine/0178/frontend/features/core-review/CorePreview.tsx",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/features/CorePreview.tsx",
+            "5535e29dc083a276d02944b2a8e56cb611e53a8b"
+          ],
+          [
+            "product/ai-company-os-frontend/features/core-review/CorePreview.tsx",
+            "1cde40d7c912ef389a562e687676d03cc09b40bb"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "Both matches read: root CorePreview is facade; real component adds shared plan and context while retaining selected task guard.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      },
+      {
+        "sha": "b27c4734962c1832db45e55cdcade9cca5f2e4b5",
+        "path": "candidates/H01-LOCAL-DELIVERY-20261125/INTEGRATED-REVIEW/R6_READER_CLEANUP_20261126/candidate/readBoundedD0Json.ts",
+        "ref": "25b68f14189b9c4e402b97dd81d7b850bdb5e811",
+        "previous_kind": "SOURCE_OR_DDL",
+        "canonical_matches": [
+          [
+            "product/ai-company-os-frontend/features/mvp/readBoundedD0Json.ts",
+            "acb56f2219e637e8ebc3b17216caf53016f83d31"
+          ]
+        ],
+        "content_read": true,
+        "review_depth": "PAIRED_SOURCE_LINE_REVIEW_NOT_SEMANTIC_EQUIVALENCE",
+        "disposition": "KEEP_CANONICAL",
+        "note": "R6 reader cleanup source retained in common readBoundedD0Json; canonical exports cleanup helpers and adds monotonic expiry/redirect guards.",
+        "product_transfer": false,
+        "test_status": "NOT_RUN"
+      }
+    ],
+    "limits": [
+      "Read all candidate/paired source text via pinned GitHub blobs; line membership differences and declarations, not proof of semantic equivalence or full product behavior. Some prior path classifications are fixtures/tools; preserve stable denominator.",
+      "R5 scope/session/publication review-only contracts and R6 dynamic EvidencePanel contract remain open; no confirmed missing production functionality from these comparisons.",
+      "No product test/build, manifest modification, real grant or independent acceptance."
+    ],
+    "next": "Reconcile original 128 test blobs and 34 diagnostic/tool blobs by exact SHA, test case identity, dependencies and historical evidence; examine D4/D5 and EvidencePanel review-only contract gaps separately. Do not rerun unchanged tests.",
+    "rollback": "Revert only this governance record delta; product unchanged."
   }
 }
