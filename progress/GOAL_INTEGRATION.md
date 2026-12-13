@@ -1,3 +1,7 @@
+## 2026-12-13 — 26 görev kaynak/DEV kanıt uzlaştırması
+
+26/26 source symbol + report field mapped; 20 prior DEV claims retained separately; 6 external HOLD. Original oracles unresolved, no DONE promotion. 122 DONE / 52 HOLD / 5 BLOCKED / 0 PLANNED; 179 IDs; 12 views. No product test, no acceptance delta. Snapshot: 2026-12-13-planned26-evidence-reconciled-634-6ec4ff0a.
+
 ## 2026-12-13 — 26 görev kaynak/DEV kanıtı eşlendi; ana snapshot aktarımı bekliyor
 
 - Kanonik 6ec4ff0a3654f35ec0284b8c86294e70f14a4309; 26/26 stable ID exact kaynak sembol/blob ve rapor alanı `EVIDENCE_MATRIX_108_20261213.json#planned26_exact_reconciliation` bölümünde. 20 DEV beyanı, 6 external HOLD; özgün ürün oracle'ları açık, DONE artışı yok.
