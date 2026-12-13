@@ -1,3 +1,10 @@
+## 2026-12-13 — Temiz 613/614 manifest bütünlüğü ve T03/T04 store sıkılaştırması
+
+- Kanonik `91d1e6068cc08a71f92a37c23acf0e4e7269b8e9` (manifest `9d7d863087e39b204f1edc4ced1f73f330107cf7`, `613/613 MATCH` — 11 `__pycache__/*.pyc` temizlendi) ve birleşik aday `8793a0d8f1762350ecd8cb578e19bde40b7a3f0f` (manifest `a9b30f48bfc37e7953f8daae4923e098ac0e72bc`, `614/614 MATCH`; tek fark `C1` `package-lock.json`).
+- `postgres_t03_workitem_store.py` içinde zorunlu giriş RLS kontrolü (`verify_t03_rls_context`), `project_heads`/`worktype_scope_bindings` üzerinde `FOR SHARE` kilidi, kalıcı `event_id`/`version` replay geri okuması (`T03_IDEMPOTENCY_EVENT_DIGEST_CONFLICT` reddi) ve `workitem_pipeline.pg_persist_hook` için `build_t03_pipeline_persist_hook()` (kısmi yazımda otomatik rollback) tamamlandı.
+- Doğrulama: `test_postgres_*.py` **47/47 PASS**, `test_t02_pipeline_*.py` **12/12 PASS**, `test_workitem_pipeline_*.py` **11/11 PASS**. CL06 fiziksel PASS kanıtı tekrarlanmadan korundu.
+- `GOAL_INTEGRATION.json` (`current_canonical_verified`, `current_canonical_manifest`, `current_canonical_manifest_entries`, `next_tasks.candidate`) ve 12 türetilmiş görünüm eşitlendi (179 sabit ID, delta 0: `45 DONE, 87 BLOCKED, 21 HOLD, 26 PLANNED, 0 READY`).
+
 ## 2026-12-13 — CL06 canlı OCI factory probe (sıfır mock) ve T03/T04 (E02-01..05) fiziksel ürün mağazası
 
 - Kanonik `f1a4419a826c05b12841088360272f4e2c6d11bf` (`613/613 MATCH`) ve birleşik aday `ee05159dd67eecec96f50688c805932a15178220` (`614/614 MATCH`; tek fark `C1` `package-lock.json`).

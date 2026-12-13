@@ -33856,5 +33856,28 @@
     },
     "independent_security_iv_decision": "PENDING_INDEPENDENT_REVIEW",
     "protected_commit_authority": "HOLD"
+  },
+  "h01_t03_t04_store_hardened_and_clean_manifest_20261213": {
+    "date": "2026-12-13",
+    "canonical": "91d1e6068cc08a71f92a37c23acf0e4e7269b8e9",
+    "candidate": "8793a0d8f1762350ecd8cb578e19bde40b7a3f0f",
+    "canonical_manifest_blob": "9d7d863087e39b204f1edc4ced1f73f330107cf7",
+    "candidate_manifest_blob": "a9b30f48bfc37e7953f8daae4923e098ac0e72bc",
+    "canonical_manifest_entries": 613,
+    "candidate_manifest_entries": 614,
+    "governance_parent": "bbdd6f864436e130069d2c214cccfab0dc115133",
+    "snapshot_id": "2026-12-13-t03-t04-store-hardened-clean-613-614",
+    "manifest_cleanup": "Removed 11 accidental __pycache__/*.pyc entries from canonical product/SOURCE_MANIFEST.json; permanently excluded __pycache__, *.pyc, *.pyo, tsconfig.tsbuildinfo; verified 613/613 canonical and 614/614 candidate MATCH (single diff: C1 package-lock.json).",
+    "t03_t04_hardening": {
+      "module": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/91d1e6068cc08a71f92a37c23acf0e4e7269b8e9/product/ai-company-os-backend/app/core/transaction/postgres_t03_workitem_store.py",
+      "changes": [
+        "Mandatory verify_t03_rls_context(cursor) at persist_workitem_atomic entry",
+        "FOR SHARE row locks on project_heads and worktype_scope_bindings against concurrent mutation",
+        "Idempotent replay returns persisted event_id and version from workitem_heads/workitem_events and rejects tampered payload_digest",
+        "build_t03_pipeline_persist_hook() integrates with workitem_pipeline.pg_persist_hook via postgres_transaction with atomic rollback on partial write"
+      ],
+      "tests": "47/47 test_postgres_*.py + 12/12 test_t02_pipeline_*.py + 11/11 test_workitem_pipeline_*.py PASS"
+    },
+    "cl06_preserved": "Live OCI factory probe PASS & Security/IV decision bundle preserved without rerun; independent Security/IV decision & protected COMMIT remain HOLD."
   }
 }
