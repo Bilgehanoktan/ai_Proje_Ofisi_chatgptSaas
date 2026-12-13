@@ -124,3 +124,7 @@ app.include_router(lifecycle_projection_router)
 
 from app.api.lifecycle_prefix_projection import router as lifecycle_prefix_projection_router
 app.include_router(lifecycle_prefix_projection_router)
+
+
+from app.api.research_workitem_router import router as research_workitem_router
+app.include_router(research_workitem_router)

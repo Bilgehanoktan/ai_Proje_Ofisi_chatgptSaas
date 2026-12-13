@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-13",
+  "status": "PASS",
+  "classification": "LIVE_END_TO_END_PG16_FASTAPI_NEXTJS_CHROME_RESEARCH_PROOF",
+  "stack": {
+    "postgres": "PostgreSQL 16.16 OCI (WSL bwrap, 127.0.0.1:55440, non-superuser t02_run_a, 5 schemas / 27 ENABLE+FORCE RLS tables)",
+    "backend": "FastAPI uvicorn app.main:app (127.0.0.1:17339, /api/v1/research/*)",
+    "frontend": "Next.js 15.5.29 production build + next start (127.0.0.1:17338, /api/research/workitems/[workitemId]/projection)",
+    "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+  },
+  "scenarios": {
+    "neg1_unauth_post": {
+      "status": 403,
+      "reason": "T02_AUTHZ_DENIED"
+    },
+    "pos1_authorized_post": {
+      "status": 201,
+      "workitem_id": "wi-live-1",
+      "committed": true,
+      "dispatch_allowed": false,
+      "protected_commit_ratified": false
+    },
+    "pos2_same_id_get": {
+      "status": 200,
+      "freshness": "CURRENT"
+    },
+    "neg2_idempotency_conflict": {
+      "status": 409,
+      "reason": "T03_IDEMPOTENCY_DIGEST_CONFLICT"
+    },
+    "pos3_execute_research_d0": {
+      "status": 200,
+      "terminal_anchor": "sha256:6d7448cc1b8b3d92a3657b8068a84e435ddd39ec9bde1e67a1ceb689a32e361a",
+      "spend_allowed": false,
+      "retrieval_allowed": false,
+      "release_allowed": false
+    },
+    "neg3_iv_before_qa": {
+      "status": 409,
+      "reason": "E08_QA_PASS_REQUIRED_BEFORE_IV"
+    },
+    "pos4_qa_pass": {
+      "status": 201,
+      "result_state": "QA_PASS"
+    },
+    "neg4_separation_of_duties": {
+      "status": 409,
+      "reason": "E08_SEPARATION_OF_DUTIES_VIOLATION"
+    },
+    "pos5_iv_and_h01_hold": {
+      "iv_status": 201,
+      "h01_status": 201,
+      "final_state": "RELEASE_HOLD",
+      "release_allowed": false
+    },
+    "chrome_neg5_403_denied": "PASS (HTTP 403 T02_AUTHZ_DENIED rendered in CEO Panel)",
+    "chrome_pos6_200_projection": "PASS (HTTP 200 PROJECTION_HOLD, verdicts=3, Budget 350/1000, RELEASE_HOLD rendered in CEO Panel)"
+  },
+  "screenshots": {
+    "01-research-live-403-denied.png": {
+      "bytes": 295945,
+      "sha256": "17cfd0e9a3c0fedcaaef319138af18416d87a3c3e37f2339ac6f2b6d124feccf"
+    },
+    "02-research-live-200-projection.png": {
+      "bytes": 309451,
+      "sha256": "7b413195a72bdb23bd1b55ab03621dbdab40c87bb5ff3f749a528e18c475be3c"
+    }
+  },
+  "raw_log": "tests/evidence/research-live-20261213/live_e2e_run.log",
+  "boundaries_preserved": {
+    "independent_security_iv_ratified": false,
+    "real_external_issuer_custody": "HOLD",
+    "real_provider_spend_allowed": false,
+    "protected_prod_commit_ratified": false,
+    "main_branch_untouched": true
+  }
+}
