@@ -174,7 +174,8 @@ def run(args, spec, password):
                 (Allocation(project_id, budget.limit_minor),))
     initial_pins = tuple(RunHistoryPin(r, None, ()) for r in initials)
     post_pins = tuple(RunHistoryPin(r, binding if r.scope.task_id == "plan" else None, ()) for r in initials)
-    connect = build_cl06_psycopg_connect_factory(spec, password_provider=lambda: password)
+    lock_data = json.loads((Path(__file__).with_name("pg16_runtime_lock_candidate.json")).read_text(encoding="utf-8"))
+    connect = build_cl06_psycopg_connect_factory(spec, password_provider=lambda: password, runtime_lock=lock_data)
     seed_fixture(connect, spec, initials, members, budget, SCOPE)
 
     connections, pids = [], []

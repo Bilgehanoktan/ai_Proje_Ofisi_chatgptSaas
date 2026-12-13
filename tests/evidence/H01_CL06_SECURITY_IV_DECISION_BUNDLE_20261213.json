@@ -40,7 +40,13 @@
     "libpq_version": 180007,
     "psycopg_license_metadata": "LGPL-3.0-only",
     "psycopg_binary_version": "SYSTEM_LIBPQ_OR_C_EXTENSION",
-    "psycopg_binary_license_metadata": "PostgreSQL/LGPL-3.0-only"
+    "psycopg_binary_license_metadata": "PostgreSQL/LGPL-3.0-only",
+    "psycopg_init_path": "/usr/lib/python3/dist-packages/psycopg/__init__.py",
+    "psycopg_init_sha256": "5f1607a193cb63e60a0c5687209d2bd0e3029760b9559e9968f31d6b5d82c778",
+    "psycopg_pq_impl": "c",
+    "libpq_binary_path": "/usr/lib/x86_64-linux-gnu/libpq.so.5.18",
+    "libpq_binary_bytes": 391424,
+    "libpq_binary_sha256": "f990db40c3e46c885b90998af38ada542a8013586b3c268ef9dfdeb9c2770740"
   },
   "credential_custody_controls": {
     "factory_module": "tests/integration/cl06_d0/psycopg_connection_factory.py",
@@ -869,5 +875,24 @@
         "contains_copyleft_notice": true
       }
     ]
+  },
+  "security_and_license_evaluation": {
+    "independent_decision_authority": "PRESERVED_FOR_INDEPENDENT_SECURITY_IV_REVIEWER",
+    "license_obligations_assessment": {
+      "deployment_scope": "Server-side isolated runtime only (no external redistribution of modified PostgreSQL/libpq/Debian binaries).",
+      "copyleft_packages_handling": "GPL/LGPL runtime libraries (glibc, libpq5, libreadline8, libgnutls30, etc.) are dynamically linked unmodified Debian/PGDG packages; copyright notices preserved 41/41 in /usr/share/doc/<pkg>/copyright.",
+      "psycopg_client_license": "psycopg 3.3.2 is LGPL-3.0-only; dynamically imported by Python client without modifying psycopg source."
+    },
+    "gosu_security_assessment": {
+      "binary_sha256": "b1892636c281590f34bc63c1118f058cd9de66c4ea463772e3909672d8b302ac",
+      "go_toolchain_version": "go1.24.6",
+      "execution_surface": "ZERO_AT_RUNTIME (chmod 0000 verified on boot; postgres starts directly under uid=999/gid=999 without invoking gosu).",
+      "recommendation": "Remove /usr/local/bin/gosu completely in next immutable OCI image revision to eliminate dormant binary footprint."
+    },
+    "factory_runtime_binding_separation": {
+      "static_lock_gate": "verify_cl06_runtime_lock(runtime_lock) mandatory in build_cl06_psycopg_connect_factory()",
+      "live_process_gate": "verify_live_pg_runtime_identity(conn) verifies server_version starts with 16.16, listen_addresses=='', inet_server_addr() IS NULL on every connection and closes connection on mismatch.",
+      "verification": "8/8 PASS on WSL psycopg 3.3.2 / libpq 180007 (0 skip)."
+    }
   }
 }

@@ -117,18 +117,61 @@ def _default_driver_connect(**kwargs: Any) -> Any:
     return psycopg.connect(**kwargs)
 
 
+def _default_live_runtime_identity_probe(conn: Any) -> tuple[str, str, Any]:
+    """Query live PostgreSQL process runtime identity (distinct from static JSON lock metadata)."""
+    with conn.cursor() as cur:
+        cur.execute(
+            "SELECT current_setting('server_version'), current_setting('listen_addresses'), inet_server_addr()"
+        )
+        row = cur.fetchone()
+    if not isinstance(row, tuple) or len(row) != 3:
+        raise RuntimeError("CL06_LIVE_RUNTIME_IDENTITY_UNAVAILABLE")
+    return row
+
+
+def verify_live_pg_runtime_identity(
+    conn: Any,
+    *,
+    probe: Callable[[Any], tuple[str, str, Any]] | None = None,
+) -> None:
+    """Verify the running PostgreSQL process matches immutable PG 16.16 socket-only identity."""
+    fn = probe or _default_live_runtime_identity_probe
+    server_version, listen_addresses, inet_addr = fn(conn)
+    if (
+        type(server_version) is not str
+        or not server_version.startswith("16.16")
+        or type(listen_addresses) is not str
+        or listen_addresses != ""
+        or inet_addr is not None
+    ):
+        raise RuntimeError(
+            f"CL06_LIVE_RUNTIME_IDENTITY_MISMATCH:version={server_version!r},listen={listen_addresses!r},inet={inet_addr!r}"
+        )
+
+
 def build_cl06_psycopg_connect_factory(
     spec: CL06SocketConnectionSpec,
     *,
     password_provider: Callable[[], str],
+    runtime_lock: dict[str, Any],
     driver_connect: Callable[..., Any] | None = None,
+    runtime_identity_probe: Callable[[Any], tuple[str, str, Any]] | None = None,
 ) -> Callable[[], Any]:
     """Return a zero-arg connect() callable compatible with postgres_transaction(connect, mapping).
 
-    Each invocation opens a fresh dedicated DB-API connection with autocommit=False.
+    Mandatory fail-closed gates:
+      1. Static immutable OCI/runtime lock JSON metadata verified via verify_cl06_runtime_lock().
+      2. Live PostgreSQL process identity (16.16, listen_addresses='', inet_server_addr IS NULL)
+         verified on every connection via verify_live_pg_runtime_identity().
     """
+    if type(spec) is not CL06SocketConnectionSpec:
+        raise TypeError("CL06_INVALID_SPEC_TYPE")
     if not callable(password_provider):
         raise TypeError("CL06_PASSWORD_PROVIDER_NOT_CALLABLE")
+    # Mandatory static lock verification before returning any connection factory.
+    verify_cl06_runtime_lock(runtime_lock)
+    if runtime_identity_probe is not None and not callable(runtime_identity_probe):
+        raise TypeError("CL06_RUNTIME_IDENTITY_PROBE_NOT_CALLABLE")
     connector = driver_connect or _default_driver_connect
 
     def _connect() -> Any:
@@ -153,6 +196,13 @@ def build_cl06_psycopg_connect_factory(
                 conn.close()
             finally:
                 raise ValueError("CL06_AUTOCOMMIT_MUST_BE_FALSE")
+        try:
+            verify_live_pg_runtime_identity(conn, probe=runtime_identity_probe)
+        except BaseException:
+            try:
+                conn.close()
+            finally:
+                raise
         return conn
 
     return _connect
