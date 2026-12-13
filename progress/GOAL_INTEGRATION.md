@@ -1,3 +1,10 @@
+## 2026-12-13 — H01 Sahip Onayı (`CL05`/`CL06`/`C1`) ve `622/622 MATCH` Kanonik Eşitleme
+
+- H01 / Repo Sahibi (`Bilgehanoktan`) onayı `decisions/H01_OWNER_APPROVAL_20261213.json` ve PR #62 yorumu ile kayda alındı.
+- `C1` (`product/ai-company-os-frontend/package-lock.json`) kanonik dala (`47c69804f1df7b1b6bbd6c9cfc864327d462cc09`, manifest `54cc57ab4545113457760bab8b758f3c17b75120`) aktarıldı; `verify_product.py` **`622/622 MATCH`** (kanonik == birleşik aday, 0 fark).
+- Taze testler: `test_postgres_*.py` **61/61 PASS**, `test_w8_*.py` **32/32 PASS**.
+- `CL05`, `CL06`, `C1` kapıları `DONE` olarak güncellendi ve 12 türetilmiş görünüm yeniden üretildi.
+
 ## 2026-12-13 — E01–E10 sertleştirme, 61/61 PG birim test süiti ve canlı PG 16.16 OCI kimlikli tam yığın kanıtı
 
 - Kanonik `8bad6902d3da20ca867df0744b8790baa57d7cb0` (manifest `5e04dc8701d6770a60373f7da6659d04a1f5f671`, `621/621 MATCH`) ve birleşik aday `395f7ce922c2df9d6d15cb8cbeabcbc1f13a23ee` (manifest `b7d63563e07fc4323ef03ffaa937b0ee8874f462`, `622/622 MATCH`; tek fark `C1` `package-lock.json`).
