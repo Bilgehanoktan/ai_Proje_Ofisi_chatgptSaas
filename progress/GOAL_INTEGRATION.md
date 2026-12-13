@@ -1,3 +1,7 @@
+## 2026-12-13 — R2 ana JSON ve CSV eşitlemesi
+
+R2 kayıtları ana GOAL JSON içindeki 125 RESEARCH-first + 16 WorkType kimliğine işlendi; 113 kaynak ilişkisi (E10-16 kısmi D0), 5 güvenlik/kabul kapısı, 23 kesin eşleme bekleyen kayıt. Ana fonksiyon CSV, 08_functions, 10_maintenance ve 11_architecture aynı snapshot ile eşitlendi. Görev kuyruğu ve metrikler değiştirilmedi. Önceki aktarım hatası bu kapsamda giderildi; 332 aday dalın tam semantik incelemesi ve gerçek eksik sayısı açık. Normal scoped revert.
+
 ## 2026-12-13 — Fonksiyon envanteri ayrıştırması R2 (kanıt eki)
 
 141 stable ID: 113 kaynak yolu ilişkili (E10-16 yeni kısmi D0 eşleme), 5 tekil ürün fonksiyonu olmayan kabul/güvenlik kapısı, 23 kesin eşlenmemiş (16 WorkType + 7 diğer). Gerçek eksik sayısı henüz kanıtlanmadı. E10-16 staffing ORG-05R3 ile exact blob; gerçek yetki/otonom ekip ve proje oluşturma HOLD. 15 tarihsel-only varyant ayrıştırıldı; 2 exact relocation, 3 güncel halef, 5 eski test, 2 eski UI, 2 D0 readback, 1 dependency lock. [R2 ID ve exact kaynak kanıtı](HISTORICAL_SOURCE_RECONCILIATION_20261213.json) `disposition_refinement_r2`. Ana GOAL JSON/CSV satırlarına atomik eşitleme taşıma hatası nedeniyle yapılmadı; bu ek yeni görev/kabul/ürün/test değildir. Önceki tablolar korunur.
