@@ -1,3 +1,11 @@
+## 2026-12-13 — CL06 değişmez OCI/runtime kilidi, lisans/Go-gosu/istemci Security/IV karar paketi ve T03/T04 bağlantısı
+
+- Kanonik `9f49767020930631335570af3151d5d6f2681264` (`611/611 MATCH`) ve birleşik aday `1420ab0b3080d3142ebcfd54a30a4f1366b56c91` (`612/612 MATCH`; tek fark `C1` `package-lock.json`).
+- `tests/integration/cl06_d0/psycopg_connection_factory.py` içine değişmez OCI/runtime lock doğrulaması (`verify_cl06_runtime_lock`: PG `16.16-1.pgdg12+1`, OCI tar `26f779c5...`, manifest `a83b371c...`, rootfs tree `3cecf247...`, `gosu` `b1892636...` `chmod 0000`, zero-TCP) eklendi ve `pg16_runtime_lock_candidate.json` ile `test_psycopg_connection_factory.py` kanonik/aday dallara aktarıldı.
+- Doğrulama: WSL `psycopg 3.3.2` / `libpq 180007` üzerinde `test_psycopg_connection_factory.py` **7/7 PASS (0 skip)**; T03/T04 `test_postgres_workitem_readback.py` **8/8 PASS**. Önceden tamamlanan fiziksel C10 `10/10` RLS ve D3 `3/3` RESEARCH oracle testleri tekrarlanmadan korundu.
+- Bağımsız Security/IV karar paketi (`tests/evidence/H01_CL06_SECURITY_IV_DECISION_BUNDLE_20261213.json`): yamalı OCI rootfs'ten `41/41` kütüphane/çekirdek ve `7/7` güncellenmiş paket copyright/SHA-256/lisans envanteri, `gosu` (`go1.24.6`, `chmod 0000`), `psycopg 3.3.2` (`LGPL-3.0-only`) ve kimlik bilgisi muhafazası tamamlandı. **Bağımsız Security/IV onayı verilmedi (`PENDING_INDEPENDENT_REVIEW`); `CL06` `HOLD` (`4/10`) ve korumalı `COMMIT` `HOLD` korunur.**
+- 179 sabit ID (delta 0, 12 görünüm eşitlendi): `45 DONE, 87 BLOCKED, 21 HOLD, 26 PLANNED, 0 READY`.
+
 ## 2026-12-13 — T02 pipeline exact session/observation koruması ve 12 türetilmiş görünüm uzlaştırması
 
 - Kanonik `a9ad4c763d85129bbb3f9989e843d955306445c7` (ağaç `bbc96a1adcf1ee6411d6321b3fb4fd8a587f0beb`, manifest `3432057e8e79371822d615b4ad77bc676fd015e5`, `611/611 MATCH`) ve birleşik aday `9b7f0ed52b903144488338cab5d9df25019d520d` (ağaç `59ced8fb13436c346ca75d07aa82645161976550`, manifest `c1a5e168085a09fc1f4cd44fdae6ea7ba4ce3f9c`, `612/612 MATCH`; tek fark `C1` `package-lock.json`).
