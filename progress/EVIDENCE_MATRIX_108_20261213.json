@@ -2797,5 +2797,276 @@
       "acceptance_delta": 0,
       "transport": "Two large GOAL blob attempts failed with HTTP/2 body transport error; no ref change. Local apply requires exact preimage and current product head."
     }
+  },
+  "blocked5_exact_root_and_consumer_reconciliation_20261213": {
+    "classification": "ROOT_AND_CONSUMER_EVIDENCE_RECONCILIATION_NO_QUEUE_MUTATION",
+    "date": "2026-12-13",
+    "canonical": "6ec4ff0a3654f35ec0284b8c86294e70f14a4309",
+    "governance_parent": "365fb55e320923a13eba72d36a03560160588220",
+    "goal_preimage_blob": "d1cbfcc6ecef92d8f948266478ad842a2a0c7e9e",
+    "source_manifest_blob": "6dc06083f7cf682fbf47d4951d73e33ddbd2664b",
+    "source_refs": {
+      "iam": [
+        "product/ai-company-os-backend/app/core/transaction/postgres_t02_iam_org_store.py",
+        "9ff052b9ef98a1868867069d72d733e63881753a"
+      ],
+      "domain": [
+        "product/ai-company-os-backend/app/core/transaction/postgres_e01_e02_e10_domain_store.py",
+        "fd2536feb846f6420c4c96a88ddceed1e91445c3"
+      ],
+      "budget": [
+        "product/ai-company-os-backend/app/core/orchestrator/postgres_e03_e04_e09_execution_store.py",
+        "8f60ac0b575bc146e316b74921f274a784ec15c3"
+      ],
+      "projection": [
+        "product/ai-company-os-backend/app/api/postgres_e05_e08_projection_qa_service.py",
+        "f8543255fcf6a6ea694d3d6839a68bda92ae845c"
+      ],
+      "studio": [
+        "product/ai-company-os-frontend/features/mvp/StudioContextPanel.tsx",
+        "84790dfad205c0b280c66b759d594e86ddccfcf0"
+      ],
+      "project": [
+        "product/ai-company-os-frontend/features/project-management/ProjectStudio.tsx",
+        "0c7de57a2807cff116763348d1e4192d7fa11e8e"
+      ],
+      "org": [
+        "product/ai-company-os-frontend/features/organization/OrganizationReadback.tsx",
+        "ba5c811246dac69677f618c0d5568f2ca0701006"
+      ],
+      "agent": [
+        "product/ai-company-os-frontend/features/evidence/AgentDirectory.tsx",
+        "c99262af504d8e7b16362e6a023e10d8b02d69f7"
+      ],
+      "finance": [
+        "product/ai-company-os-frontend/features/finance/FinanceStudio.tsx",
+        "f80bd6cbbd1a8adb55da482b793be493fe28c0a3"
+      ],
+      "test1": [
+        "product/ai-company-os-backend/tests/test_postgres_t02_t05_iam_org_ceo.py",
+        "a6270be32ade8a3455b77c10a9173ecebed2385f"
+      ],
+      "test2": [
+        "product/ai-company-os-backend/tests/test_postgres_e01_e10_full_stack.py",
+        "d2f393c6462024b011f531c41ff50ce74aada429"
+      ]
+    },
+    "evidence_refs": {
+      "pg": [
+        "tests/evidence/H01_BLOCKED_87_FULL_STACK_PG16_PROOF_20261213.json",
+        "52736ca864716b5740ddd59f837e2615573dffc4"
+      ],
+      "t02": [
+        "tests/evidence/H01_T02_T05_PHYSICAL_PG_PROOF_20261213.json",
+        "d112a7ad53b222bab66a4a6d23c531ceea9738af"
+      ],
+      "chrome": [
+        "tests/evidence/H01_W8_LIVE_CHROME_C08_PROOF_20261213.json",
+        "235e0a57b22f8c7b7f46c55ace568e0fe8c8c934"
+      ]
+    },
+    "rows": [
+      {
+        "id": "E10-03",
+        "state": "HOLD",
+        "prerequisites": [],
+        "oracle": "MVP-02; RT-048",
+        "symbols": [
+          "iam:upsert_org_unit L341; grant_project_membership L380",
+          "domain:register_agent_definition_and_instance L217",
+          "org:OrganizationReadback L5"
+        ],
+        "proof_fields": [
+          "pg:e10_e01_domain.agent_instance",
+          "t02:cross_tenant_rls_isolation"
+        ],
+        "remaining": "ORG hierarchy, parent/revision and project-authorized hierarchy readback not demonstrated by agent-instance record; independent approval open.",
+        "dependent_ids": [
+          "E07-12",
+          "E07-13"
+        ],
+        "proposed_coordination": "ChatGPT / Codex",
+        "classification": "STATIC_SOURCE_AND_REPORTED_DEV_FIELD_MAPPING_NOT_NEW_TEST_OR_ACCEPTANCE"
+      },
+      {
+        "id": "E10-06",
+        "state": "HOLD",
+        "prerequisites": [],
+        "oracle": "RT-005/028/045; MVP-03 E08",
+        "symbols": [
+          "iam:authorize_human_action_for_write L464; revoke_session_atomic L300",
+          "projection:read_authorized_ceo_office_projection L197-249",
+          "test1:test_e10_06_uniform_denial_no_existence_leak_and_superuser_rejected L467"
+        ],
+        "proof_fields": [
+          "t02:t02_iam_org.uniform_existence_leak_guard; post_revocation_get_status; cross_tenant_rls_isolation",
+          "pg:e06_e07_projection.tenant_b_status; tenant_b_visible_rows"
+        ],
+        "remaining": "Scoped physical report shows 403 and zero visible rows; T02 physical report live_pg_identity null. Need exact positive/negative read, write, existence-leak scope and independent authority/lock; protected commit remains HOLD.",
+        "dependent_ids": [
+          "E05-10",
+          "E07-10"
+        ],
+        "proposed_coordination": "Codex / ChatGPT",
+        "classification": "STATIC_SOURCE_AND_REPORTED_DEV_FIELD_MAPPING_NOT_NEW_TEST_OR_ACCEPTANCE"
+      },
+      {
+        "id": "E09-05",
+        "state": "HOLD",
+        "prerequisites": [],
+        "oracle": "RT-014/015/022",
+        "symbols": [
+          "budget:reserve_budget_and_admit_agent_run L182; revoke_agent_run_lease L342; settle_agent_run_terminal L397",
+          "test2:test_e03_e04_e09_dag_budget_lease_running_revoke_and_settlement L523"
+        ],
+        "proof_fields": [
+          "pg:e03_e04_e09_execution.run1_settled; run3_revoked; stale_epoch_rejected"
+        ],
+        "remaining": "Real duplicate economic event/replay, UNKNOWN recovery and double-charge oracle not demonstrated; no spend authorization.",
+        "dependent_ids": [
+          "E07-16"
+        ],
+        "proposed_coordination": "Codex",
+        "classification": "STATIC_SOURCE_AND_REPORTED_DEV_FIELD_MAPPING_NOT_NEW_TEST_OR_ACCEPTANCE"
+      },
+      {
+        "id": "E09-06",
+        "state": "HOLD",
+        "prerequisites": [],
+        "oracle": "RT-021/022",
+        "symbols": [
+          "budget:init_project_budget_ledger L92; reserve_budget_and_admit_agent_run L182; settle_agent_run_terminal L397",
+          "projection:read_authorized_ceo_office_projection L279-292",
+          "test2:test_e03_e04_e09_dag_budget_lease_running_revoke_and_settlement L523"
+        ],
+        "proof_fields": [
+          "pg:e03_e04_e09_execution.capacity_rejected; run1_admitted; run1_settled",
+          "pg:e06_e07_projection.tenant_a_budget"
+        ],
+        "remaining": "DEV reserved 600, settled 450, released 150; final ledger reserved 0 and settled 450; provider-cost provenance, unknown-cost and kill-switch oracle remain.",
+        "dependent_ids": [
+          "E07-16"
+        ],
+        "proposed_coordination": "Codex / Antigravity",
+        "classification": "STATIC_SOURCE_AND_REPORTED_DEV_FIELD_MAPPING_NOT_NEW_TEST_OR_ACCEPTANCE"
+      },
+      {
+        "id": "E05-10",
+        "state": "BLOCKED",
+        "prerequisites": [
+          "E10-06"
+        ],
+        "oracle": "RT-029/030/031",
+        "symbols": [
+          "projection:record_skill_memory_binding L76; read_authorized_ceo_office_projection L330-343"
+        ],
+        "proof_fields": [
+          "pg:e05_skill_memory"
+        ],
+        "remaining": "Metadata binding only; retrieval_allowed=false, decision HOLD; live authorized metadata freshness/provenance UI and scoped denial not proven.",
+        "dependent_ids": [],
+        "proposed_coordination": "Antigravity / ChatGPT",
+        "classification": "STATIC_SOURCE_AND_REPORTED_DEV_FIELD_MAPPING_NOT_NEW_TEST_OR_ACCEPTANCE"
+      },
+      {
+        "id": "E07-10",
+        "state": "BLOCKED",
+        "prerequisites": [
+          "E10-06"
+        ],
+        "oracle": "RT-008; studio-specific oracle pending",
+        "symbols": [
+          "domain:register_approved_plan L254; verify_approved_plan_current L289",
+          "projection:read_authorized_ceo_office_projection L238-249; L306-316",
+          "project:ProjectStudio L12-24",
+          "studio:StudioContextPanel L6-20"
+        ],
+        "proof_fields": [
+          "pg:e10_e01_domain.current_plan; stale_plan_rejected; e06_e07_projection.tenant_a_approved_plans_count",
+          "chrome:checks.after_live_plan_read"
+        ],
+        "remaining": "PG backend records current/stale plan; Chrome reports PLAN_REVISION_MISMATCH, UI uses historical D0. Same project/plan live binding not proven.",
+        "dependent_ids": [],
+        "proposed_coordination": "Antigravity",
+        "classification": "STATIC_SOURCE_AND_REPORTED_DEV_FIELD_MAPPING_NOT_NEW_TEST_OR_ACCEPTANCE"
+      },
+      {
+        "id": "E07-12",
+        "state": "BLOCKED",
+        "prerequisites": [
+          "E10-03"
+        ],
+        "oracle": "RT-048; studio-specific oracle pending",
+        "symbols": [
+          "iam:upsert_org_unit L341; grant_project_membership L380",
+          "org:OrganizationReadback L5-12",
+          "studio:StudioContextPanel L18"
+        ],
+        "proof_fields": [
+          "chrome:checks.live_org_http_status"
+        ],
+        "remaining": "Chrome ORG GET 503, historical panel only; authorized current hierarchy with revocation/staleness negatives remains.",
+        "dependent_ids": [],
+        "proposed_coordination": "Antigravity",
+        "classification": "STATIC_SOURCE_AND_REPORTED_DEV_FIELD_MAPPING_NOT_NEW_TEST_OR_ACCEPTANCE"
+      },
+      {
+        "id": "E07-13",
+        "state": "BLOCKED",
+        "prerequisites": [
+          "E10-03"
+        ],
+        "oracle": "RT-001/002; studio-specific oracle pending",
+        "symbols": [
+          "domain:register_agent_definition_and_instance L217",
+          "projection:read_authorized_ceo_office_projection L251-277; L345-358",
+          "agent:AgentDirectory L14-30"
+        ],
+        "proof_fields": [
+          "pg:e10_e01_domain.agent_instance; e06_e07_projection.tenant_a_agent_instances_count"
+        ],
+        "remaining": "Backend instance exists in DEV; AgentDirectory remains static, real role/capability/assignment grant not verified.",
+        "dependent_ids": [],
+        "proposed_coordination": "Antigravity",
+        "classification": "STATIC_SOURCE_AND_REPORTED_DEV_FIELD_MAPPING_NOT_NEW_TEST_OR_ACCEPTANCE"
+      },
+      {
+        "id": "E07-16",
+        "state": "BLOCKED",
+        "prerequisites": [
+          "E09-05",
+          "E09-06"
+        ],
+        "oracle": "RT-021/022; studio-specific oracle pending",
+        "symbols": [
+          "projection:read_authorized_ceo_office_projection L263-292",
+          "finance:FinanceStudio L9-18"
+        ],
+        "proof_fields": [
+          "pg:e06_e07_projection.tenant_a_budget"
+        ],
+        "remaining": "Backend DEV ledger readback exists; FinanceStudio uses unverified readFinanceView; actual/reserved/current scope live UI and duplicate/UNKNOWN negatives open.",
+        "dependent_ids": [],
+        "proposed_coordination": "Antigravity / Codex",
+        "classification": "STATIC_SOURCE_AND_REPORTED_DEV_FIELD_MAPPING_NOT_NEW_TEST_OR_ACCEPTANCE"
+      }
+    ],
+    "root_count": 4,
+    "blocked_consumers": 5,
+    "original_oracles_promoted": 0,
+    "unit_test_classification": "Both named test modules use fake cursors; not physical PG tests. Physical JSON reports distinct; raw harness/lock not rerun.",
+    "chrome_boundary": "Browser PASS is fail-closed D0; ORG 503, PLAN_REVISION_MISMATCH, TTL HOLD. No live studio acceptance.",
+    "gate_discrepancy": "GOAL next_tasks.gates 26 entries marked DONE/proof_verified true; distinct from 26 task-ID HOLD reconciliations in matrix. Do not equate or re-certify technical gates on H01 management approval; separate independent acceptance review required.",
+    "sync_attempt": "Exact existing 26 reconciliation produced 179 tasks, 141 functions and 12 views in memory; 4,883,883-character GOAL blob upload failed HTTP/2 body error. No snapshot/CSV write. Existing pinned local apply remains required; this append does not modify its preimages.",
+    "stats": {
+      "DONE": 122,
+      "HOLD": 52,
+      "BLOCKED": 5,
+      "PLANNED": 0
+    },
+    "new_product_tests": 0,
+    "product_changes": 0,
+    "acceptance_delta": 0,
+    "rollback": "Normal scoped governance revert; no product changes."
   }
 }
