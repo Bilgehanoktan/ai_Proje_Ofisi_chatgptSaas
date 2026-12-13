@@ -63,6 +63,14 @@ class CL06PsycopgFactoryTests(unittest.TestCase):
             user="postgres",
         )
 
+    def _lock(self) -> dict:
+        import json
+        return json.loads(Path(__file__).with_name("pg16_runtime_lock_candidate.json").read_text(encoding="utf-8"))
+
+    @staticmethod
+    def _ok_probe(_conn):
+        return ("16.16 (Debian 16.16-1.pgdg12+1)", "", None)
+
     def test_valid_spec_and_postgres_transaction_commit_and_close(self) -> None:
         seen_kwargs: list[dict] = []
         conns: list[_FakeConn] = []
@@ -76,7 +84,9 @@ class CL06PsycopgFactoryTests(unittest.TestCase):
         connect = build_cl06_psycopg_connect_factory(
             self._spec(),
             password_provider=lambda: "scram-fixture-secret",
+            runtime_lock=self._lock(),
             driver_connect=fake_driver,
+            runtime_identity_probe=self._ok_probe,
         )
         with postgres_transaction(connect, mapping=object()) as sess:
             sess.cursor.execute("SELECT 1")
@@ -91,7 +101,9 @@ class CL06PsycopgFactoryTests(unittest.TestCase):
         connect = build_cl06_psycopg_connect_factory(
             self._spec(),
             password_provider=lambda: "scram-fixture-secret",
+            runtime_lock=self._lock(),
             driver_connect=lambda **kw: bad_conn,
+            runtime_identity_probe=self._ok_probe,
         )
         with self.assertRaisesRegex(ValueError, "CL06_AUTOCOMMIT_MUST_BE_FALSE"):
             connect()
@@ -102,7 +114,9 @@ class CL06PsycopgFactoryTests(unittest.TestCase):
         connect = build_cl06_psycopg_connect_factory(
             self._spec(),
             password_provider=lambda: "scram-fixture-secret",
+            runtime_lock=self._lock(),
             driver_connect=lambda **kw: conn,
+            runtime_identity_probe=self._ok_probe,
         )
         with self.assertRaises(CommitOutcomeUnknown):
             with postgres_transaction(connect, mapping=object()):
@@ -123,7 +137,9 @@ class CL06PsycopgFactoryTests(unittest.TestCase):
         connect = build_cl06_psycopg_connect_factory(
             self._spec(),
             password_provider=lambda: "scram-fixture-secret",
+            runtime_lock=self._lock(),
             driver_connect=lambda **kw: _FakeConn(),
+            runtime_identity_probe=self._ok_probe,
         )
         with self.assertRaisesRegex(PermissionError, "T1_STRICT_COMMIT_EXPIRY_UNPROVEN_HOLD"):
             protected_postgres_transaction(connect, mapping=object())
@@ -143,6 +159,8 @@ class CL06PsycopgFactoryTests(unittest.TestCase):
         connect = build_cl06_psycopg_connect_factory(
             self._spec(),
             password_provider=lambda: "scram-fixture-secret",
+            runtime_lock=self._lock(),
+            runtime_identity_probe=self._ok_probe,
         )
         with patch.object(psycopg, "connect", return_value=fake_conn) as m_conn:
             with postgres_transaction(connect, mapping=object()) as sess:
@@ -153,6 +171,49 @@ class CL06PsycopgFactoryTests(unittest.TestCase):
         with patch.object(psycopg, "__version__", "3.0.0"):
             with self.assertRaisesRegex(RuntimeError, "CL06_PSYCOPG_VERSION_MISMATCH"):
                 connect()
+
+    def test_factory_rejects_missing_or_tampered_runtime_lock_and_wrong_live_identity(self) -> None:
+        import copy
+
+        with self.assertRaisesRegex(ValueError, "CL06_RUNTIME_LOCK_INVALID_TYPE"):
+            build_cl06_psycopg_connect_factory(
+                self._spec(),
+                password_provider=lambda: "scram-fixture-secret",
+                runtime_lock=None,  # type: ignore[arg-type]
+            )
+
+        bad_lock = copy.deepcopy(self._lock())
+        bad_lock["raw_oci_artifact_delivery"]["sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "CL06_RUNTIME_LOCK_OCI_MISMATCH"):
+            build_cl06_psycopg_connect_factory(
+                self._spec(),
+                password_provider=lambda: "scram-fixture-secret",
+                runtime_lock=bad_lock,
+            )
+
+        wrong_ver_conn = _FakeConn(autocommit=False)
+        connect_wrong_ver = build_cl06_psycopg_connect_factory(
+            self._spec(),
+            password_provider=lambda: "scram-fixture-secret",
+            runtime_lock=self._lock(),
+            driver_connect=lambda **kw: wrong_ver_conn,
+            runtime_identity_probe=lambda _c: ("15.8", "", None),
+        )
+        with self.assertRaisesRegex(RuntimeError, "CL06_LIVE_RUNTIME_IDENTITY_MISMATCH"):
+            connect_wrong_ver()
+        self.assertIn("close", wrong_ver_conn.log)
+
+        tcp_conn = _FakeConn(autocommit=False)
+        connect_tcp = build_cl06_psycopg_connect_factory(
+            self._spec(),
+            password_provider=lambda: "scram-fixture-secret",
+            runtime_lock=self._lock(),
+            driver_connect=lambda **kw: tcp_conn,
+            runtime_identity_probe=lambda _c: ("16.16", "127.0.0.1", "127.0.0.1"),
+        )
+        with self.assertRaisesRegex(RuntimeError, "CL06_LIVE_RUNTIME_IDENTITY_MISMATCH"):
+            connect_tcp()
+        self.assertIn("close", tcp_conn.log)
 
     def test_verify_cl06_runtime_lock_matches_pinned_candidate_and_rejects_tamper(self):
         import copy
