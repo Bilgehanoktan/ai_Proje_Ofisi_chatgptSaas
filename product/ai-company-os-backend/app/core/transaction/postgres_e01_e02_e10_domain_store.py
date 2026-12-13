@@ -90,6 +90,32 @@ CREATE TABLE IF NOT EXISTS domain_core_candidate.approved_plans (
     PRIMARY KEY (tenant_id, company_id, environment_id, project_id, plan_ref, plan_revision)
 );
 
+CREATE TABLE IF NOT EXISTS domain_core_candidate.worktype_release_records (
+    tenant_id TEXT NOT NULL,
+    company_id TEXT NOT NULL,
+    environment_id TEXT NOT NULL,
+    worktype_id TEXT NOT NULL,
+    worktype_version TEXT NOT NULL,
+    release_digest TEXT NOT NULL,
+    owner_principal_id TEXT NOT NULL,
+    release_allowed BOOLEAN NOT NULL DEFAULT FALSE CHECK (release_allowed = FALSE),
+    status TEXT NOT NULL CHECK (status IN ('CANDIDATE_HOLD', 'REVOKED')),
+    recorded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (tenant_id, company_id, environment_id, worktype_id, worktype_version)
+);
+
+CREATE TABLE IF NOT EXISTS domain_core_candidate.scope_binding_revocations (
+    tenant_id TEXT NOT NULL,
+    company_id TEXT NOT NULL,
+    environment_id TEXT NOT NULL,
+    project_id TEXT NOT NULL,
+    binding_revision TEXT NOT NULL,
+    revoked_by TEXT NOT NULL,
+    reason_code TEXT NOT NULL,
+    revoked_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+    PRIMARY KEY (tenant_id, company_id, environment_id, project_id, binding_revision)
+);
+
 CREATE TABLE IF NOT EXISTS domain_core_candidate.outbox_consumptions (
     tenant_id TEXT NOT NULL,
     company_id TEXT NOT NULL,
@@ -235,7 +261,7 @@ def register_approved_plan(
     dag_digest: str,
     approved_by: str,
 ) -> dict[str, Any]:
-    """E01-08: Persist immutable approved plan revision."""
+    """E01-08: Persist immutable approved plan revision (superseding prior APPROVED revisions)."""
     if type(scope) is not T03Scope:
         raise T03StoreError("E01_SCOPE_INVALID")
     _req_tok(project_id, "E01_PROJECT_ID_INVALID")
@@ -245,12 +271,133 @@ def register_approved_plan(
     _req_tok(approved_by, "E01_APPROVED_BY_INVALID")
     verify_t03_rls_context(cursor)
     cursor.execute(
+        "UPDATE domain_core_candidate.approved_plans "
+        "SET status = 'SUPERSEDED' "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
+        "  AND project_id = %s AND plan_ref = %s AND status = 'APPROVED' AND plan_revision <> %s",
+        (scope.tenant_id, scope.company_id, scope.environment_id, project_id, plan_ref, plan_revision),
+    )
+    cursor.execute(
         "INSERT INTO domain_core_candidate.approved_plans "
         "(tenant_id, company_id, environment_id, project_id, plan_ref, plan_revision, dag_digest, approved_by, status) "
         "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, 'APPROVED')",
         (scope.tenant_id, scope.company_id, scope.environment_id, project_id, plan_ref, plan_revision, dag_digest, approved_by),
     )
     return {"project_id": project_id, "plan_ref": plan_ref, "plan_revision": plan_revision, "status": "APPROVED"}
+
+
+def verify_approved_plan_current(
+    cursor: Any,
+    *,
+    scope: T03Scope,
+    project_id: str,
+    plan_ref: str,
+    plan_revision: str,
+) -> dict[str, Any]:
+    """E01-08: Verify plan revision is currently APPROVED (reject stale/SUPERSEDED revisions)."""
+    if type(scope) is not T03Scope:
+        raise T03StoreError("E01_SCOPE_INVALID")
+    _req_tok(project_id, "E01_PROJECT_ID_INVALID")
+    _req_tok(plan_ref, "E01_PLAN_REF_INVALID")
+    _req_sha(plan_revision, "E01_PLAN_REVISION_INVALID")
+    verify_t03_rls_context(cursor)
+    cursor.execute(
+        "SELECT status, dag_digest FROM domain_core_candidate.approved_plans "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
+        "  AND project_id = %s AND plan_ref = %s AND plan_revision = %s",
+        (scope.tenant_id, scope.company_id, scope.environment_id, project_id, plan_ref, plan_revision),
+    )
+    row = cursor.fetchone()
+    if row is None:
+        raise T03StoreError("E01_APPROVED_PLAN_NOT_FOUND")
+    if row[0] != "APPROVED":
+        raise T03StoreConflictError(f"E01_APPROVED_PLAN_STALE:{row[0]}")
+    return {"project_id": project_id, "plan_ref": plan_ref, "plan_revision": plan_revision, "dag_digest": row[1], "status": "APPROVED"}
+
+
+def register_worktype_release_record(
+    cursor: Any,
+    *,
+    scope: T03Scope,
+    worktype_id: str,
+    worktype_version: str,
+    release_digest: str,
+    owner_principal_id: str,
+) -> dict[str, Any]:
+    """E01-09: Persist exact-version WorkType release candidate record (release_allowed=False HOLD)."""
+    if type(scope) is not T03Scope:
+        raise T03StoreError("E01_SCOPE_INVALID")
+    _req_tok(worktype_id, "E01_WORKTYPE_ID_INVALID")
+    _req_tok(worktype_version, "E01_WORKTYPE_VERSION_INVALID")
+    _req_sha(release_digest, "E01_RELEASE_DIGEST_INVALID")
+    _req_tok(owner_principal_id, "E01_OWNER_INVALID")
+    verify_t03_rls_context(cursor)
+    cursor.execute(
+        "INSERT INTO domain_core_candidate.worktype_release_records "
+        "(tenant_id, company_id, environment_id, worktype_id, worktype_version, "
+        "release_digest, owner_principal_id, release_allowed, status) "
+        "VALUES (%s, %s, %s, %s, %s, %s, %s, FALSE, 'CANDIDATE_HOLD')",
+        (scope.tenant_id, scope.company_id, scope.environment_id, worktype_id, worktype_version, release_digest, owner_principal_id),
+    )
+    return {
+        "worktype_id": worktype_id,
+        "worktype_version": worktype_version,
+        "release_digest": release_digest,
+        "release_allowed": False,
+        "status": "CANDIDATE_HOLD",
+    }
+
+
+def revoke_scope_binding(
+    cursor: Any,
+    *,
+    scope: T03Scope,
+    project_id: str,
+    binding_revision: str,
+    revoked_by: str,
+    reason_code: str,
+) -> dict[str, Any]:
+    """E01-10: Persist durable ScopeBinding revocation for fail-closed enforcement."""
+    if type(scope) is not T03Scope:
+        raise T03StoreError("E01_SCOPE_INVALID")
+    _req_tok(project_id, "E01_PROJECT_ID_INVALID")
+    _req_sha(binding_revision, "E01_BINDING_REVISION_INVALID")
+    _req_tok(revoked_by, "E01_REVOKED_BY_INVALID")
+    _req_tok(reason_code, "E01_REASON_CODE_INVALID")
+    verify_t03_rls_context(cursor)
+    cursor.execute(
+        "INSERT INTO domain_core_candidate.scope_binding_revocations "
+        "(tenant_id, company_id, environment_id, project_id, binding_revision, revoked_by, reason_code) "
+        "VALUES (%s, %s, %s, %s, %s, %s, %s) "
+        "ON CONFLICT (tenant_id, company_id, environment_id, project_id, binding_revision) DO NOTHING",
+        (scope.tenant_id, scope.company_id, scope.environment_id, project_id, binding_revision, revoked_by, reason_code),
+    )
+    return {"project_id": project_id, "binding_revision": binding_revision, "revoked": True, "reason_code": reason_code}
+
+
+def assert_scope_binding_not_revoked(
+    cursor: Any,
+    *,
+    scope: T03Scope,
+    project_id: str,
+    binding_revision: str,
+) -> bool:
+    """E01-10: Raise conflict if ScopeBinding revision has been revoked."""
+    if type(scope) is not T03Scope:
+        raise T03StoreError("E01_SCOPE_INVALID")
+    _req_tok(project_id, "E01_PROJECT_ID_INVALID")
+    _req_sha(binding_revision, "E01_BINDING_REVISION_INVALID")
+    verify_t03_rls_context(cursor)
+    cursor.execute(
+        "SELECT reason_code FROM domain_core_candidate.scope_binding_revocations "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
+        "  AND project_id = %s AND binding_revision = %s",
+        (scope.tenant_id, scope.company_id, scope.environment_id, project_id, binding_revision),
+    )
+    row = cursor.fetchone()
+    if row is not None:
+        raise T03StoreConflictError(f"E01_SCOPE_BINDING_REVOKED:{row[0]}")
+    return True
 
 
 def consume_outbox_event_ordered(
@@ -273,14 +420,16 @@ def consume_outbox_event_ordered(
     verify_t03_rls_context(cursor)
 
     cursor.execute(
-        "SELECT event_seq FROM domain_core_candidate.outbox_consumptions "
+        "SELECT workitem_id, event_seq FROM domain_core_candidate.outbox_consumptions "
         "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
         "  AND consumer_id = %s AND event_id = %s",
         (scope.tenant_id, scope.company_id, scope.environment_id, consumer_id, event_id),
     )
     existing = cursor.fetchone()
     if existing is not None:
-        return {"consumer_id": consumer_id, "event_id": event_id, "event_seq": int(existing[0]), "deduplicated": True}
+        if existing[0] != workitem_id or int(existing[1]) != event_seq:
+            raise T03StoreConflictError("E02_OUTBOX_IDEMPOTENCY_MISMATCH")
+        return {"consumer_id": consumer_id, "event_id": event_id, "event_seq": int(existing[1]), "deduplicated": True}
 
     cursor.execute(
         "SELECT COALESCE(MAX(event_seq), 0) FROM domain_core_candidate.outbox_consumptions "
@@ -311,7 +460,7 @@ def persist_workitem_result_with_terminal_anchor(
     result_digest: str,
     evidence_digest: str,
 ) -> dict[str, Any]:
-    """E02-14: Persist durable Result/Evidence with deterministic terminal anchor (PENDING_QA)."""
+    """E02-14: Persist durable Result/Evidence with deterministic terminal anchor (idempotent replay / conflict)."""
     if type(scope) is not T03Scope:
         raise T03StoreError("E02_SCOPE_INVALID")
     _req_tok(project_id, "E02_PROJECT_ID_INVALID")
@@ -329,6 +478,31 @@ def persist_workitem_result_with_terminal_anchor(
     terminal_anchor = "sha256:" + hashlib.sha256(anchor_payload).hexdigest()
 
     cursor.execute(
+        "SELECT project_id, result_digest, evidence_digest, terminal_anchor, state "
+        "FROM domain_core_candidate.workitem_results "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
+        "  AND workitem_id = %s AND result_id = %s",
+        (scope.tenant_id, scope.company_id, scope.environment_id, workitem_id, result_id),
+    )
+    existing = cursor.fetchone()
+    if existing is not None:
+        if (
+            existing[0] != project_id
+            or existing[1] != result_digest
+            or existing[2] != evidence_digest
+            or existing[3] != terminal_anchor
+        ):
+            raise T03StoreConflictError("E02_RESULT_ANCHOR_CONFLICT")
+        return {
+            "workitem_id": workitem_id,
+            "result_id": result_id,
+            "terminal_anchor": existing[3],
+            "state": existing[4],
+            "idempotent_replay": True,
+            "release_allowed": False,
+        }
+
+    cursor.execute(
         "INSERT INTO domain_core_candidate.workitem_results "
         "(tenant_id, company_id, environment_id, project_id, workitem_id, result_id, "
         "result_digest, evidence_digest, terminal_anchor, state) "
@@ -343,5 +517,6 @@ def persist_workitem_result_with_terminal_anchor(
         "result_id": result_id,
         "terminal_anchor": terminal_anchor,
         "state": "PENDING_QA",
+        "idempotent_replay": False,
         "release_allowed": False,
     }

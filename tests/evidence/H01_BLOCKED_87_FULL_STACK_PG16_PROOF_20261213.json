@@ -2,7 +2,15 @@
   "date": "2026-12-13",
   "status": "PASS",
   "classification": "ISOLATED_DEV_PHYSICAL_PG16_OCI_FULL_STACK_E10_TO_E07_PROOF",
-  "live_pg_identity": null,
+  "live_pg_identity": {
+    "verified": true,
+    "server_version": "16.16 (Debian 16.16-1.pgdg12+1)",
+    "listen_addresses": "",
+    "inet_server_addr": null,
+    "psycopg_version": "3.3.2",
+    "libpq_version": 180007
+  },
+  "rls_enforced_tables_count": 27,
   "rls_contexts": {
     "tenant_a": {
       "current_user": "t02_run_a",
@@ -17,6 +25,46 @@
       "rolbypassrls": false
     }
   },
+  "e10_e01_domain": {
+    "company": {
+      "company_id": "comp-a",
+      "company_name": "Acme Research",
+      "status": "ACTIVE",
+      "version": 1
+    },
+    "entitlement_revisions": [
+      1,
+      2
+    ],
+    "agent_instance": {
+      "agent_def_id": "def-res",
+      "agent_instance_id": "inst-1",
+      "workstation_ref": "desk-01",
+      "status": "IDLE"
+    },
+    "stale_plan_rejected": "E01_APPROVED_PLAN_STALE:SUPERSEDED",
+    "current_plan": {
+      "project_id": "proj-1",
+      "plan_ref": "plan-1",
+      "plan_revision": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+      "dag_digest": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+      "status": "APPROVED"
+    },
+    "worktype_release_record": {
+      "worktype_id": "RESEARCH",
+      "worktype_version": "1.0.0",
+      "release_digest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+      "release_allowed": false,
+      "status": "CANDIDATE_HOLD"
+    },
+    "scope_binding_revoked_rejected": "E01_SCOPE_BINDING_REVOKED:BINDING_ROTATED"
+  },
+  "t05_ceo_post_get": {
+    "post_status": 201,
+    "post_committed": true,
+    "get_status": 200,
+    "get_freshness": "CURRENT"
+  },
   "e02_13_outbox_consumer": {
     "first": {
       "consumer_id": "cons-1",
@@ -30,13 +78,16 @@
       "event_seq": 1,
       "deduplicated": true
     },
-    "gap_rejected": true
+    "mismatch_rejected": "E02_OUTBOX_IDEMPOTENCY_MISMATCH",
+    "gap_rejected": "E02_OUTBOX_ORDER_GAP:expected=2:got=3"
   },
   "e03_e04_e09_execution": {
+    "self_cycle_rejected": "E03_SELF_PREDECESSOR_FORBIDDEN",
     "ready_before": [
-      "task-1"
+      "task-1",
+      "task-3"
     ],
-    "predecessor_enforced": true,
+    "predecessor_rejected": "E03_PREDECESSOR_NOT_COMPLETED",
     "run1_admitted": {
       "run_id": "run-1",
       "task_id": "task-1",
@@ -45,7 +96,16 @@
       "spend_allowed": false,
       "dispatch_allowed": false
     },
-    "lease_fence_enforced": true,
+    "capacity_rejected": "E09_CAPACITY_EXCEEDED",
+    "run1_running": {
+      "run_id": "run-1",
+      "task_id": "task-1",
+      "state": "RUNNING",
+      "fence_epoch": 1,
+      "spend_allowed": false,
+      "dispatch_allowed": false
+    },
+    "lease_fence_rejected": "E04_LEASE_FENCE_MISMATCH",
     "run1_settled": {
       "run_id": "run-1",
       "terminal_state": "COMPLETED",
@@ -53,8 +113,17 @@
       "settled_micro_usd": 450
     },
     "ready_after": [
-      "task-2"
-    ]
+      "task-2",
+      "task-3"
+    ],
+    "run3_revoked": {
+      "run_id": "run-3",
+      "state": "REVOKED",
+      "fence_epoch": 2,
+      "released_micro_usd": 300,
+      "reason_code": "HUMAN_STOP"
+    },
+    "stale_epoch_rejected": "E04_FENCE_EPOCH_MISMATCH"
   },
   "e05_skill_memory": {
     "workitem_id": "wi-full-1",
@@ -64,26 +133,33 @@
     "decision": "HOLD"
   },
   "e02_14_e08_result_verdicts": {
-    "result": {
+    "result_first": {
       "workitem_id": "wi-full-1",
       "result_id": "res-1",
-      "terminal_anchor": "sha256:367be0d8af1954b7e670d978913f80931f15fc371a9feff71532f16b5756b60f",
+      "terminal_anchor": "sha256:21e348ea9e0e37b69af9e712dd44df476f198c7dbcb18105aa5e613ff590014b",
       "state": "PENDING_QA",
+      "idempotent_replay": false,
       "release_allowed": false
     },
+    "result_replay_idempotent": true,
+    "result_conflict_rejected": "E02_RESULT_ANCHOR_CONFLICT",
+    "iv_before_qa_rejected": "E08_QA_PASS_REQUIRED_BEFORE_IV",
     "qa": {
       "workitem_id": "wi-full-1",
       "result_id": "res-1",
       "review_stage": "QA",
       "verdict": "PASS",
+      "result_state": "QA_PASS",
       "release_allowed": false,
       "remediation_required": false
     },
+    "sod_iv_rejected": "E08_SEPARATION_OF_DUTIES_VIOLATION",
     "iv": {
       "workitem_id": "wi-full-1",
       "result_id": "res-1",
       "review_stage": "IV",
       "verdict": "HOLD",
+      "result_state": "IV_HOLD",
       "release_allowed": false,
       "remediation_required": false
     },
@@ -92,8 +168,18 @@
       "result_id": "res-1",
       "review_stage": "H01",
       "verdict": "HOLD",
+      "result_state": "RELEASE_HOLD",
       "release_allowed": false,
       "remediation_required": false
+    },
+    "qa_fail_remediation": {
+      "workitem_id": "wi-full-1",
+      "result_id": "res-fail",
+      "review_stage": "QA",
+      "verdict": "FAIL",
+      "result_state": "QA_FAIL",
+      "release_allowed": false,
+      "remediation_required": true
     }
   },
   "e06_e07_projection": {
@@ -106,11 +192,19 @@
       "max_concurrent_runs": 1,
       "active_runs": 0
     },
-    "tenant_a_verdict_count": 3,
+    "tenant_a_approved_plans_count": 2,
+    "tenant_a_agent_instances_count": 1,
+    "tenant_a_skill_bindings_count": 1,
+    "tenant_a_outbox_consumptions_count": 1,
+    "tenant_a_results_count": 2,
+    "tenant_a_verdict_count": 4,
     "tenant_b_status": 403,
     "tenant_b_reason": "T02_AUTHZ_DENIED",
     "tenant_b_visible_rows": {
       "companies": 0,
+      "approved_plans": 0,
+      "workitem_results": 0,
+      "dag_tasks": 0,
       "agent_runs": 0,
       "review_verdicts": 0
     }
