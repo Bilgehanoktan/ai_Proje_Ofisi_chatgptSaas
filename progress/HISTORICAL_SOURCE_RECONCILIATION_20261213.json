@@ -7362,7 +7362,11 @@
         "DIAGNOSTIC_OR_TOOL": 34,
         "TEST": 128
       },
-      "canonical_path_or_basename_candidates": 111
+      "canonical_path_or_basename_candidates": 111,
+      "function_body_pair_compared": 8,
+      "same_function_blocks": 27,
+      "changed_function_blocks": 8,
+      "old_only_function_blocks": 0
     },
     "rows": [
       {
@@ -7386,7 +7390,24 @@
           "inspect_at_fence"
         ],
         "hits": {},
-        "content_summary": "\"\"\"D5-B D0 readback composition; not an authentication or commit boundary.\nCall only inside the existing authority fence in a reviewed owner integration.\nThis module cannot establish that a lock is held and never claims or writes."
+        "content_summary": "\"\"\"D5-B D0 readback composition; not an authentication or commit boundary.\nCall only inside the existing authority fence in a reviewed owner integration.\nThis module cannot establish that a lock is held and never claims or writes.",
+        "function_compare": {
+          "method": "qualified Python def block exact text ignoring blank/comment-only lines; diff excerpts, not AST or execution; class-level changes not covered",
+          "same": [
+            "_review",
+            "readback_digest",
+            "inspect_at_fence"
+          ],
+          "changed": [],
+          "old_only": [],
+          "current_only": [
+            "session_reference_digest",
+            "_require_resolver",
+            "_sample_session",
+            "capture_session_reference",
+            "inspect_session_reference"
+          ]
+        }
       },
       {
         "sha": "fbdc75920bbcc698fb726190d52aa2e37e06a818",
@@ -7419,7 +7440,18 @@
             ]
           ]
         },
-        "content_summary": "\"\"\"D5: derive the D4 identity request from the original Core intent and member.\n\nInternal D0 adapter only. Inputs are owner-supplied readbacks, not HTTP claims."
+        "content_summary": "\"\"\"D5: derive the D4 identity request from the original Core intent and member.\n\nInternal D0 adapter only. Inputs are owner-supplied readbacks, not HTTP claims.",
+        "function_compare": {
+          "method": "qualified Python def block exact text ignoring blank/comment-only lines; diff excerpts, not AST or execution; class-level changes not covered",
+          "same": [
+            "full_intent_digest",
+            "derive_request",
+            "review_bound_intent"
+          ],
+          "changed": [],
+          "old_only": [],
+          "current_only": []
+        }
       },
       {
         "sha": "43ed448c02904ab44b3cf8665f4aeafb0a38f10a",
@@ -7453,7 +7485,29 @@
           "studio_read"
         ],
         "hits": {},
-        "content_summary": "\"\"\"D0 durable proposals only. No authenticated product API, dispatch or event publication.\"\"\"\nfrom dataclasses import dataclass, asdict\nfrom pathlib import Path"
+        "content_summary": "\"\"\"D0 durable proposals only. No authenticated product API, dispatch or event publication.\"\"\"\nfrom dataclasses import dataclass, asdict\nfrom pathlib import Path",
+        "function_compare": {
+          "method": "qualified Python def block exact text ignoring blank/comment-only lines; diff excerpts, not AST or execution; class-level changes not covered",
+          "same": [
+            "initialize_ops",
+            "check_pin",
+            "OperationsStore._current",
+            "OperationsStore._team",
+            "OperationsStore.create_team",
+            "OperationsStore._history",
+            "OperationsStore.append_proposal",
+            "OperationsStore.history",
+            "OperationsStore.combined",
+            "studio_read"
+          ],
+          "changed": [],
+          "old_only": [],
+          "current_only": [
+            "initialize_assignment_ops",
+            "OperationsStore.record_assignment_review",
+            "OperationsStore.assignment_review"
+          ]
+        }
       },
       {
         "sha": "6e4780bf9f267c0926b40d582d5afdbd6faa543c",
@@ -7608,7 +7662,42 @@
           "inspect_pinned_schedule"
         ],
         "hits": {},
-        "content_summary": "\"\"\"Canonical plan-bound D0 scheduling review. No worker claim or dispatch.\nThis is an observation of dependency readiness, not admission or lease issuance.\n\"\"\""
+        "content_summary": "\"\"\"Canonical plan-bound D0 scheduling review. No worker claim or dispatch.\nThis is an observation of dependency readiness, not admission or lease issuance.\n\"\"\"",
+        "function_compare": {
+          "method": "qualified Python def block exact text ignoring blank/comment-only lines; diff excerpts, not AST or execution; class-level changes not covered",
+          "same": [],
+          "changed": [
+            {
+              "symbol": "inspect_schedule",
+              "old_line": 19,
+              "current_line": 19,
+              "removed": [
+                "    return SchedulerReview('D0_READY_ONLY_ADMISSION_AND_LEASE_REQUIRED', ready_tasks(plan, states))"
+              ],
+              "added": [
+                "    ready = tuple(k for k in ready_tasks(plan, states) if by_id[k].version < 2**63 - 1)",
+                "    return SchedulerReview('D0_READY_ONLY_ADMISSION_AND_LEASE_REQUIRED', ready)"
+              ]
+            },
+            {
+              "symbol": "inspect_pinned_schedule",
+              "old_line": 47,
+              "current_line": 61,
+              "removed": [],
+              "added": [
+                "        if (current.state is RunState.CREATED",
+                "                or (current.state is RunState.QUEUED and current.version != pin.version)):",
+                "            raise ValueError('D0_SCHEDULE_QUEUE_REENTRY_HOLD')",
+                "        minimum = _minimum_state_distance(pin.state, current.state)",
+                "        if minimum is None or current.version - pin.version < minimum:"
+              ]
+            }
+          ],
+          "old_only": [],
+          "current_only": [
+            "_minimum_state_distance"
+          ]
+        }
       },
       {
         "sha": "a697188c51173e23d645fac95abf99c282f939b3",
@@ -7643,7 +7732,54 @@
           "read_admission"
         ],
         "hits": {},
-        "content_summary": "\"\"\"Isolated D0 admission/reservation/settlement lab, never a canonical writer.\"\"\"\nfrom contextlib import closing, contextmanager\nfrom pathlib import Path"
+        "content_summary": "\"\"\"Isolated D0 admission/reservation/settlement lab, never a canonical writer.\"\"\"\nfrom contextlib import closing, contextmanager\nfrom pathlib import Path",
+        "function_compare": {
+          "method": "qualified Python def block exact text ignoring blank/comment-only lines; diff excerpts, not AST or execution; class-level changes not covered",
+          "same": [
+            "fixed_bundle",
+            "_path",
+            "AdmissionSample.__init__",
+            "AdmissionSample.create",
+            "AdmissionSample.apply",
+            "read_admission"
+          ],
+          "changed": [
+            {
+              "symbol": "_state",
+              "old_line": 56,
+              "current_line": 57,
+              "removed": [
+                "    row=db.execute('SELECT version,phase,reserved,observed FROM sample_budget WHERE id=1').fetchone()",
+                "    if not row or row[1] not in STATES:"
+              ],
+              "added": [
+                "    rows=db.execute('SELECT id,version,phase,reserved,observed FROM sample_budget LIMIT 2').fetchall()",
+                "    if len(rows)!=1 or type(rows[0][0]) is not int or rows[0][0]!=1:",
+                "    row=rows[0][1:]",
+                "    if any(type(row[i]) is not int for i in (0,2,3)) or row[1] not in STATES:"
+              ]
+            },
+            {
+              "symbol": "_open",
+              "old_line": 76,
+              "current_line": 80,
+              "removed": [
+                "    with closing(sqlite3.connect(p.resolve().as_uri()+('?mode=ro' if readonly else '?mode=rw'),uri=True,timeout=2)) as db:",
+                "        if readonly: db.execute('PRAGMA query_only=ON')",
+                "            db.execute('BEGIN' if readonly else 'BEGIN IMMEDIATE')"
+              ],
+              "added": [
+                "    if readonly:",
+                "        with guarded_read(p,'.admission.d0.sqlite',ADMISSION_TABLES) as db:",
+                "        return",
+                "    with closing(sqlite3.connect(p.resolve().as_uri()+'?mode=rw',uri=True,timeout=2)) as db:",
+                "            db.execute('BEGIN IMMEDIATE')"
+              ]
+            }
+          ],
+          "old_only": [],
+          "current_only": []
+        }
       },
       {
         "sha": "9a0f053482c0783f453b9afc3972aab97c3881ea",
@@ -7672,7 +7808,51 @@
             ]
           ]
         },
-        "content_summary": "\"\"\"Read-only projection of the exact D0 CLI workbench prefix into office role templates.\"\"\"\nfrom contextlib import closing\nfrom hashlib import sha256"
+        "content_summary": "\"\"\"Read-only projection of the exact D0 CLI workbench prefix into office role templates.\"\"\"\nfrom contextlib import closing\nfrom hashlib import sha256",
+        "function_compare": {
+          "method": "qualified Python def block exact text ignoring blank/comment-only lines; diff excerpts, not AST or execution; class-level changes not covered",
+          "same": [
+            "_digest",
+            "_fixture"
+          ],
+          "changed": [
+            {
+              "symbol": "read_office_workbench",
+              "old_line": 27,
+              "current_line": 84,
+              "removed": [
+                "    p = Path(path)",
+                "    if not p.name.endswith('.d0.sqlite') or p.is_symlink() or not p.is_file():",
+                "        raise ValueError('OFFICE_WORKBENCH_PATH_HOLD')",
+                "    with closing(sqlite3.connect(p.resolve().as_uri()+'?mode=ro',uri=True,timeout=2)) as db:",
+                "        db.execute('PRAGMA query_only=ON')",
+                "        with db:",
+                "            db.execute('BEGIN')",
+                "            if db.execute('SELECT profile,tenant,company,plan_digest FROM meta LIMIT 2').fetchall() != [('D0_WORKBENCH_0182','synthetic-tenant','synthetic-company',PLAN_DIGEST)]:",
+                "                raise ValueError('OFFICE_WORKBENCH_SCOPE_HOLD')",
+                "            events = db.execute('SELECT seq,command_id,request_sha,task_id,fence,tick,output_sha FROM sample_event ORDER BY seq LIMIT 6').fetchall()"
+              ],
+              "added": [
+                "    with _workbench_snapshot(path) as db:",
+                "        if db.execute('SELECT profile,tenant,company,plan_digest FROM meta LIMIT 2').fetchall() != [('D0_WORKBENCH_0182','synthetic-tenant','synthetic-company',PLAN_DIGEST)]:",
+                "            raise ValueError('OFFICE_WORKBENCH_SCOPE_HOLD')",
+                "        events = db.execute('SELECT seq,command_id,request_sha,task_id,fence,tick,output_sha FROM sample_event ORDER BY seq LIMIT 6').fetchall()",
+                "        if len(events)>5:",
+                "            raise ValueError('OFFICE_WORKBENCH_EVENT_HOLD')",
+                "        observed = ORDER[:len(events)]",
+                "        output = _digest('Synthetic adapter review output; not a model response.')",
+                "        required_events = [(i,'demo-command-'+t,_digest([PLAN_DIGEST,t,'demo-holder',1,i]),t,1,i,output) for i,t in enumerate(observed,1)]",
+                "        if events != required_events:"
+              ]
+            }
+          ],
+          "old_only": [],
+          "current_only": [
+            "_authorizer",
+            "_workbench_snapshot",
+            "progress"
+          ]
+        }
       },
       {
         "sha": "720044a4e4954820b8d298f73b6b75f2189b4f94",
@@ -7697,7 +7877,58 @@
           "inspect_research_slice"
         ],
         "hits": {},
-        "content_summary": "\"\"\"0224 fixed Research vertical slice: read-only D0 evidence, never a second engine.\nCaller owns one consistent read-only T1 snapshot and separately retained fixture\npins. The local archive/journal are separate stores, not an atomic cross-store"
+        "content_summary": "\"\"\"0224 fixed Research vertical slice: read-only D0 evidence, never a second engine.\nCaller owns one consistent read-only T1 snapshot and separately retained fixture\npins. The local archive/journal are separate stores, not an atomic cross-store",
+        "function_compare": {
+          "method": "qualified Python def block exact text ignoring blank/comment-only lines; diff excerpts, not AST or execution; class-level changes not covered",
+          "same": [
+            "inspect_research_company_roster"
+          ],
+          "changed": [
+            {
+              "symbol": "review_research_roster",
+              "old_line": 27,
+              "current_line": 39,
+              "removed": [
+                "                or not token(project_id) or not project_id.startswith('demo-')):"
+              ],
+              "added": [
+                "        if (type(expected_revision) is not str or type(project_id) is not str",
+                "                or not _plain_roster(initial) or not _plain_roster(observations)):",
+                "            raise ValueError('D0_RESEARCH_ROSTER_RECORD_HOLD')",
+                "                or not valid_d0_research_project_ref(project_id)):"
+              ]
+            },
+            {
+              "symbol": "inspect_research_slice",
+              "old_line": 115,
+              "current_line": 133,
+              "removed": [
+                "        D0IntentJournal, resolve_result_binding, intent_pin)",
+                "            binding = resolve_result_binding(last.intent, evidence.context, evidence.registry,",
+                "                evidence.witness, evidence.witness_binding, c, evidence.company_binding,",
+                "                evidence.result, evidence.result_reader, evidence.clock, evidence.raw)",
+                "            receipt = evidence.journal.inspect(last.intent, intent_pin(last.intent, binding))"
+              ],
+              "added": [
+                "        D0IntentJournal, resolve_result_binding, intent_pin, check_result_store_separation)",
+                "            check_result_store_separation(evidence.result_reader, (evidence.journal.path,))",
+                "            def observe_binding():",
+                "                return resolve_result_binding(last.intent, evidence.context, evidence.registry,",
+                "                    evidence.witness, evidence.witness_binding, c, evidence.company_binding,",
+                "                    evidence.result, evidence.result_reader, evidence.clock, evidence.raw)",
+                "            binding = observe_binding()",
+                "            pin = intent_pin(last.intent, binding)",
+                "            receipt = evidence.journal.inspect(last.intent, pin)",
+                "            check_result_store_separation(evidence.result_reader, (evidence.journal.path,))"
+              ]
+            }
+          ],
+          "old_only": [],
+          "current_only": [
+            "_plain_roster",
+            "observe_binding"
+          ]
+        }
       },
       {
         "sha": "54b3ff7bf96ecd032fa72851183fe671e69a6418",
@@ -7719,7 +7950,32 @@
           "frame"
         ],
         "hits": {},
-        "content_summary": "\"\"\"Finite historical replay of one verified D0 prefix; never a live event stream.\"\"\"\nimport hashlib\nimport json"
+        "content_summary": "\"\"\"Finite historical replay of one verified D0 prefix; never a live event stream.\"\"\"\nimport hashlib\nimport json",
+        "function_compare": {
+          "method": "qualified Python def block exact text ignoring blank/comment-only lines; diff excerpts, not AST or execution; class-level changes not covered",
+          "same": [
+            "canonical",
+            "frame"
+          ],
+          "changed": [
+            {
+              "symbol": "build_shared_replay",
+              "old_line": 14,
+              "current_line": 14,
+              "removed": [
+                "    if not isinstance(wire, dict) or canonical(wire) != canonical(prefix_wire(wire.get('head_version'))):"
+              ],
+              "added": [
+                "    if not isinstance(wire, dict):",
+                "    validated = prefix_wire(wire.get('head_version'))",
+                "    if canonical(wire) != canonical(validated):",
+                "    wire = validated"
+              ]
+            }
+          ],
+          "old_only": [],
+          "current_only": []
+        }
       },
       {
         "sha": "18b40307d069622be114b77de272aaa4adaa0f85",
