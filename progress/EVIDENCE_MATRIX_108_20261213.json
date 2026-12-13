@@ -2122,5 +2122,47 @@
       "physical_runtime_evidence": "tests/evidence/H01_W8_LIVE_CHROME_C08_PROOF_20261213.json (real Google Chrome, 5 screenshots, 35s TTL, /office/premium/unified)",
       "remaining_gap": "Live production backend-backed RESEARCH UI state (beyond D0 historical replay) and independent IV remain HOLD."
     }
-  ]
+  ],
+  "live_research_e2e_and_wsl_symlink_20261213": {
+    "date": "2026-12-13",
+    "canonical_commit": "e57c99db34baeff8841b0ac92060a32819bbb086",
+    "manifest_blob": "01df932c8d27f49b691a5ec3383bf8a4b2f015f3",
+    "manifest_entries": 626,
+    "main_commit_untouched": "3cb6b0b2dd5b87838c00afde6b988e7956358118",
+    "status": "VERIFIED_LIVE_D0_E2E_PASS_WITH_HOLD_BOUNDARIES_PRESERVED",
+    "new_product_files": [
+      "product/ai-company-os-backend/app/api/research_workitem_router.py",
+      "product/ai-company-os-backend/tests/test_research_workitem_router.py",
+      "product/ai-company-os-frontend/app/api/research/workitems/[workitemId]/projection/route.ts",
+      "product/ai-company-os-frontend/features/ceo-dashboard/ResearchWorkItemProjectionPanel.tsx"
+    ],
+    "modified_product_files": [
+      "product/ai-company-os-backend/app/api/demo.py",
+      "product/ai-company-os-frontend/features/ceo-dashboard/Dashboard.tsx"
+    ],
+    "router_unit_tests": "3/3 PASS (0.110s)",
+    "nextjs_build_and_tsc": "PASS (Next.js 15.5.29 production build + tsc --noEmit exit 0)",
+    "wsl_symlink_test": {
+      "suite": "test_office_workbench (WSL clean ephemeral venv)",
+      "result": "22/22 PASS (0.709s, 0 skip, test_symlink=PASS)",
+      "raw_log": "tests/evidence/research-live-20261213/wsl_office_workbench_symlink.log"
+    },
+    "live_e2e_proof": {
+      "json": "tests/evidence/research-live-20261213/H01_LIVE_RESEARCH_E2E_PROOF_20261213.json",
+      "raw_log": "tests/evidence/research-live-20261213/live_e2e_run.log",
+      "stack": "PostgreSQL 16.16 OCI (WSL bwrap, 5 schemas / 27 ENABLE+FORCE RLS tables, non-superuser t02_run_a) + FastAPI uvicorn + Next.js 15.5.29 + Google Chrome",
+      "scenarios_passed": "11/11 (NEG-1 403 T02_AUTHZ_DENIED, POS-1 201 CREATED, POS-2 200 CURRENT, NEG-2 409 T03_IDEMPOTENCY_DIGEST_CONFLICT, POS-3 200 execute + terminal_anchor, NEG-3 409 E08_QA_PASS_REQUIRED_BEFORE_IV, POS-4 201 QA_PASS, NEG-4 409 E08_SEPARATION_OF_DUTIES_VIOLATION, POS-5 201 IV_HOLD+H01_HOLD -> RELEASE_HOLD, CHROME NEG-5 403 CEO Panel, CHROME POS-6 200 PROJECTION_HOLD CEO Panel)",
+      "screenshots": {
+        "01-research-live-403-denied.png": "sha256:17cfd0e9a3c0fedcaaef319138af18416d87a3c3e37f2339ac6f2b6d124feccf",
+        "02-research-live-200-projection.png": "sha256:7b413195a72bdb23bd1b55ab03621dbdab40c87bb5ff3f749a528e18c475be3c"
+      }
+    },
+    "boundaries_preserved": {
+      "independent_security_iv_ratified": false,
+      "real_external_issuer_custody": "HOLD",
+      "real_provider_spend_allowed": false,
+      "protected_prod_commit_ratified": false,
+      "main_branch_untouched": true
+    }
+  }
 }
