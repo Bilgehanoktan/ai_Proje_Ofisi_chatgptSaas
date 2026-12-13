@@ -302,3 +302,7 @@ Hardened `run_connected_workitem_pipeline` to require exact `D0SessionResolver` 
 
 ## 2026-12-13 — E07-07 historical P08 reader restore
 Same two exact product blobs as canonical 05567c237d86b05ca85b30f69907d3fc43f89c62; 22/22 selected D0 local test proof carried forward, no duplicate execution. Actual geometry/T07/E10, writer/Next HTTP and IV remain HOLD/NOT_RUN. [Catalog](../catalog/revisions/H01_E07_07_P08_RESTORE_20261213.json).
+
+
+## 2026-12-13 — E05-05 historical retrieval parity
+- Canonical f1898ceb2f4130a135f2059a6daf8285e70575e6: exact historical retrieval source and original test transferred; 27/27 unchanged tested input pins identical, 60/60 local D0 reused; no candidate rerun. [Catalog](../catalog/revisions/H01_E05_05_RETRIEVAL_RESTORE_20261213.json). No real retrieval, grant, release or independent acceptance. Scoped revert.
