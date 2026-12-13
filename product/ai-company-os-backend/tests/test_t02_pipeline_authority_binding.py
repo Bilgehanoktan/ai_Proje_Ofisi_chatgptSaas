@@ -77,6 +77,61 @@ class PipelineAuthorityBindingTests(unittest.TestCase):
         self.assertEqual(result.workitem_id, result.stages['E06_iam_ceo_command']['authority_readback_workitem_id'])
         self.assertFalse(result.stages['E06_iam_ceo_command']['commit_allowed'])
 
+    def test_duck_typed_session_resolver_denied(self):
+        class FakeObs:
+            principal_id = 'demo-person'
+            kind = 'HUMAN'
+            scope = ('synthetic-tenant', 'synthetic-company', 'A0_SAMPLE_ONLY')
+            agent_instance_id = None
+            session_id = 'demo-session'
+            expires = 500
+            revision = 1
+            decision = 'HOLD'
+            grant_allowed = False
+            dispatch_allowed = False
+
+        fake_obs = FakeObs()
+
+        class FakeResolver:
+            def resolve(self, credential, *, expected_scope):
+                return fake_obs
+
+        self.kwargs['session_resolver'] = FakeResolver()
+        self.kwargs['pg_persist_hook'] = self._unexpected
+        with self.assertRaisesRegex(PermissionError, '^WORKITEM_PIPELINE_HUMAN_SESSION_DENIED$'):
+            pipeline.run_connected_workitem_pipeline(**self.kwargs)
+        self.assertFalse(self.kwargs['memory_db_path'].exists())
+
+    def test_subclassed_session_resolver_denied(self):
+        from app.core.iam_session import D0SessionResolver
+
+        class SubResolver(D0SessionResolver):
+            pass
+
+        sub = SubResolver(tuple(self.resolver._records.values()), clock=lambda: 150)
+        self.kwargs['session_resolver'] = sub
+        self.kwargs['pg_persist_hook'] = self._unexpected
+        with self.assertRaisesRegex(PermissionError, '^WORKITEM_PIPELINE_HUMAN_SESSION_DENIED$'):
+            pipeline.run_connected_workitem_pipeline(**self.kwargs)
+        self.assertFalse(self.kwargs['memory_db_path'].exists())
+
+    def test_durable_session_resolver_revoked_during_readback_denied(self):
+        from app.core.iam_session import D0SessionResolver
+        from app.core.transaction.intent_authority import RootPin
+
+        auth_db = self.kwargs['memory_db_path'].parent / 'iam_durable.authority.sqlite'
+        root = RootPin('a' * 64, 'b' * 64, 1)
+        durable = D0SessionResolver.bootstrap_durable(
+            auth_db,
+            root,
+            tuple(self.resolver._records.values()),
+            domain='demo-iam-domain',
+            clock=lambda: 150,
+        )
+        self.resolver = durable
+        self.kwargs['session_resolver'] = durable
+        self._denied(PermissionError, '^WORKITEM_PIPELINE_HUMAN_SESSION_CHANGED_HOLD$', revoke=True)
+
 
 if __name__ == '__main__':
     def audit(event, args):

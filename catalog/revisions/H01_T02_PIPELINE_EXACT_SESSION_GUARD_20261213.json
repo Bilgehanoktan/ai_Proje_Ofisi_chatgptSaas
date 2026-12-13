@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-13",
+  "classification": "CANONICAL_T02_PIPELINE_EXACT_SESSION_GUARD_NOT_ACCEPTANCE",
+  "canonical_base": "7551c08b5dff0d256e69158c9cea1d6af70c3214",
+  "candidate_base": "dedf83d151bce2565f766d0c1d5df2e66b1112cb",
+  "changed_files": [
+    {
+      "path": "product/ai-company-os-backend/app/core/orchestrator/workitem_pipeline.py",
+      "bytes": 19215,
+      "sha256": "2a9fef8ee11a58676a51c5a28c061c60b0d1193187fbe0fe83371cd44359a828"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_t02_pipeline_authority_binding.py",
+      "bytes": 6936,
+      "sha256": "8e987289730a0d9483fbb81549c86d6a789ce4cbc3be8232cd299bcd7c9a35c9"
+    }
+  ],
+  "summary": "Enforce exact D0SessionResolver and SessionObservation types plus HOLD/no-grant/no-dispatch/D0_SCOPE invariants in run_connected_workitem_pipeline; verify durable SQLite authority revocation before persistence hook.",
+  "tdd_verification": {
+    "before_fix": "test_subclassed_session_resolver_denied reached downstream pg_persist_hook; test_duck_typed_session_resolver_denied bypassed Stage 1 check",
+    "after_fix": "12/12 test_t02_pipeline_*.py PASS + 11/11 test_workitem_pipeline_*.py PASS"
+  },
+  "manifest_entries": {
+    "canonical": 611,
+    "candidate": 612
+  },
+  "gates_preserved_hold": [
+    "Real server HUMAN IAM issuer/session/revocation and current ORG membership/role/entitlement",
+    "Protected PostgreSQL T1 COMMIT",
+    "CL05 / C1 native frontend lock",
+    "Independent Security/IV/License acceptance"
+  ],
+  "rollback": "Normal scoped revert to 7551c08b5dff0d256e69158c9cea1d6af70c3214 (canonical) and dedf83d151bce2565f766d0c1d5df2e66b1112cb (candidate)."
+}
