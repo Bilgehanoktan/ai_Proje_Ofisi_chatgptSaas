@@ -6,9 +6,9 @@ from app.core.transaction.postgres_t03_workitem_store import T03Scope, T03StoreE
 from app.engines.worktypes import postgres_obl_obligation_engine as o
 
 class Cur:
-    def __init__(self,row=None): self.row=row; self.calls=[]
+    def __init__(self,row=None,clock=(1773997200,),write=("DRAFT_READY_HOLD",)): self.rows=iter((row,clock,write)); self.calls=[]
     def execute(self,sql,params): self.calls.append((sql,params))
-    def fetchone(self): return self.row
+    def fetchone(self): return next(self.rows)
 
 class OblBoundary(unittest.TestCase):
     scope=T03Scope("t","c","d")
@@ -17,13 +17,29 @@ class OblBoundary(unittest.TestCase):
         p=patch.object(o,"verify_t03_rls_context",return_value={"current_user":"d0"})
         p.start(); self.addCleanup(p.stop)
     def row(self,delta=0,days=0):
-        return ('basis','TR',self.zone,self.local,o.compute_tzdb_deadline(self.local,self.zone)['due_utc_epoch']+delta,days)
+        return ('basis','TR',self.zone,self.local,o.compute_tzdb_deadline(self.local,self.zone)['due_utc_epoch']+delta,days,'RECORDED')
     def test_nonrecurring_drift_no_write(self):
         cur=Cur(self.row(delta=1))
         with self.assertRaisesRegex(T03StoreConflictError,'STORED_DEADLINE_DRIFT'): o.generate_obligation_notification_draft(cur,scope=self.scope,obligation_id='o')
         self.assertEqual(len(cur.calls),1)
     def test_nonrecurring_valid(self):
-        cur=Cur(self.row()); out=o.generate_obligation_notification_draft(cur,scope=self.scope,obligation_id='o'); self.assertEqual(len(cur.calls),2); self.assertIsNone(out['next_cycle_utc_epoch']); self.assertFalse(out['external_effect_allowed'])
+        due=self.row()[4]
+        for delta,level in ((0,'CRITICAL_OVERDUE_HOLD'),(1,'HIGH_24H_HOLD'),(86400,'HIGH_24H_HOLD'),(86401,'MEDIUM_72H_HOLD'),(259200,'MEDIUM_72H_HOLD'),(259201,'NORMAL_MONITOR_HOLD')):
+            cur=Cur(self.row(),clock=(due-delta,)); out=o.generate_obligation_notification_draft(cur,scope=self.scope,obligation_id='o')
+            self.assertEqual(len(cur.calls),3); self.assertIsNone(out['next_cycle_utc_epoch']); self.assertFalse(out['external_effect_allowed'])
+            self.assertIn('FOR UPDATE',cur.calls[0][0]); self.assertIn('clock_timestamp()',cur.calls[1][0]); self.assertIn('RETURNING state',cur.calls[2][0])
+            self.assertEqual(out['escalation']['escalation_level'],level); self.assertEqual(out['server_now_epoch'],due-delta)
+            self.assertFalse(out['escalation']['external_notification_allowed']); self.assertFalse(out['escalation']['legal_decision_ratified'])
+        for clock in (None, (True,), (0,), ('1',)):
+            cur=Cur(self.row(),clock=clock)
+            with self.assertRaisesRegex(T03StoreConflictError,'SERVER_CLOCK_HOLD'): o.generate_obligation_notification_draft(cur,scope=self.scope,obligation_id='o')
+            self.assertEqual(len(cur.calls),2)
+        cur=Cur(self.row()[:-1]+('LEGAL_IV_HOLD',))
+        with self.assertRaisesRegex(T03StoreConflictError,'DRAFT_STATE_HOLD'): o.generate_obligation_notification_draft(cur,scope=self.scope,obligation_id='o')
+        self.assertEqual(len(cur.calls),1)
+        cur=Cur(self.row(),write=None)
+        with self.assertRaisesRegex(T03StoreConflictError,'DRAFT_WRITE_HOLD'): o.generate_obligation_notification_draft(cur,scope=self.scope,obligation_id='o')
+        self.assertEqual(len(cur.calls),3)
     def test_recurring_drift_no_write(self):
         cur=Cur(self.row(delta=1,days=15))
         with self.assertRaisesRegex(T03StoreConflictError,'STORED_DEADLINE_DRIFT'): o.generate_obligation_notification_draft(cur,scope=self.scope,obligation_id='o')

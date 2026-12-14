@@ -64,7 +64,8 @@ class Regression(unittest.TestCase):
         cur = Mock()
         scope = T03Scope("t", "c", "e")
         base = compute_tzdb_deadline(local, "Europe/Berlin")["due_utc_epoch"]
-        cur.fetchone.return_value = ("norm", "DE", "Europe/Berlin", local, base + stored_delta, days)
+        cur.fetchone.side_effect = [("norm", "DE", "Europe/Berlin", local, base + stored_delta, days, "RECORDED"),
+                                    (base - 3600,), ("DRAFT_READY_HOLD",)]
         return cur, scope
 
     def test_draft_spring(self):

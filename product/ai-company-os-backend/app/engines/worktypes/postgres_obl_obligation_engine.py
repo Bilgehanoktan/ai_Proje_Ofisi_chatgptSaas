@@ -158,10 +158,12 @@ def generate_obligation_notification_draft(
     scope: T03Scope,
     obligation_id: str,
 ) -> dict[str, Any]:
-    """WT-OBL-04: Generate fail-closed notification draft enforcing NO_SPEND / NO_BID / NO_EXTERNAL_EFFECT."""
+    """WT-OBL-04/06: Draft and classify against the database clock; no dispatch or review authority."""
     verify_t03_rls_context(cur)
+    if getattr(getattr(cur, "connection", None), "autocommit", False) is True:
+        raise T03StoreError("OBL_04_TRANSACTION_REQUIRED")
     cur.execute(
-        "SELECT legal_basis_ref, jurisdiction, tz_name, due_local_iso, due_utc_epoch, recurrence_days "
+        "SELECT legal_basis_ref, jurisdiction, tz_name, due_local_iso, due_utc_epoch, recurrence_days, state "
         "FROM worktype_obl_candidate.obligations "
         "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND obligation_id = %s FOR UPDATE",
         (scope.tenant_id, scope.company_id, scope.environment_id, obligation_id),
@@ -169,7 +171,9 @@ def generate_obligation_notification_draft(
     row = cur.fetchone()
     if row is None:
         raise T03StoreError("OBL_04_NOT_FOUND")
-    legal_basis, jur, tz_name, due_local, due_utc_epoch, rec_days = row
+    legal_basis, jur, tz_name, due_local, due_utc_epoch, rec_days, state = row
+    if state not in ("RECORDED", "DRAFT_READY_HOLD"):
+        raise T03StoreConflictError("OBL_04_DRAFT_STATE_HOLD")
     if type(rec_days) is not int or rec_days < 0 or type(due_utc_epoch) is not int:
         raise T03StoreError("OBL_06_STORED_DEADLINE_INVALID")
     current_deadline = compute_tzdb_deadline(due_local, tz_name)
@@ -179,6 +183,16 @@ def generate_obligation_notification_draft(
     if rec_days > 0:
         recurrence = compute_dst_aware_recurrence(due_local, tz_name, rec_days)
         next_cycle_utc = recurrence["next"]["due_utc_epoch"]
+    # Sample the database clock after the scoped row lock and deadline validation.
+    cur.execute("SELECT floor(extract(epoch FROM clock_timestamp()))::bigint", ())
+    clock_row = cur.fetchone()
+    if type(clock_row) is not tuple or len(clock_row) != 1 or type(clock_row[0]) is not int or clock_row[0] <= 0:
+        raise T03StoreConflictError("OBL_06_SERVER_CLOCK_HOLD")
+    # A persisted draft state or reviewer ID alone is not verified legal/QA authority.
+    escalation = evaluate_obligation_escalation(
+        obligation_id=obligation_id, due_utc_epoch=due_utc_epoch,
+        server_now_epoch=clock_row[0], legal_iv_completed=False,
+    )
     draft_payload = {
         "obligation_id": obligation_id,
         "legal_basis_ref": legal_basis,
@@ -191,11 +205,16 @@ def generate_obligation_notification_draft(
     draft_digest = _sha256_obj(draft_payload)
     cur.execute(
         "UPDATE worktype_obl_candidate.obligations SET state = 'DRAFT_READY_HOLD', draft_digest = %s "
-        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND obligation_id = %s",
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND obligation_id = %s "
+        "AND state IN ('RECORDED', 'DRAFT_READY_HOLD') RETURNING state",
         (draft_digest, scope.tenant_id, scope.company_id, scope.environment_id, obligation_id),
     )
+    if cur.fetchone() != ("DRAFT_READY_HOLD",):
+        raise T03StoreConflictError("OBL_04_DRAFT_WRITE_HOLD")
     return {
         **draft_payload,
+        "escalation": escalation,
+        "server_now_epoch": clock_row[0],
         "draft_digest": draft_digest,
         "state": "DRAFT_READY_HOLD",
         "spend_allowed": False,
