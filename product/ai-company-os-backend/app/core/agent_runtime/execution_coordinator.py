@@ -18,6 +18,15 @@ import json
 from typing import Any
 
 from app.core.agent_runtime.lifecycle import TERMINAL, RunState
+from app.core.orchestrator.postgres_e03_e04_e09_execution_store import (
+    list_ready_tasks as pg_list_ready_tasks,
+    register_dag_task as pg_register_dag_task,
+    reserve_budget_and_admit_agent_run as pg_reserve_budget_and_admit_agent_run,
+    revoke_agent_run_lease as pg_revoke_agent_run_lease,
+    settle_agent_run_terminal as pg_settle_agent_run_terminal,
+    transition_agent_run_running as pg_transition_agent_run_running,
+)
+from app.core.transaction.postgres_t03_workitem_store import T03Scope
 from app.engines.model_gateway.provider_contract import ProviderKind
 
 
@@ -481,4 +490,113 @@ class AgentRunExecutionCoordinator:
                 "state": rec.state.value,
                 "extra": extra or {},
             }
+        )
+
+
+class PostgresExecutionBridge:
+    """E03-06/08 & E04-07/09/10: Server-owned PG bridge delegating directly to postgres_e03_e04_e09_execution_store."""
+
+    def __init__(self, *, scope: T03Scope, project_id: str) -> None:
+        self.scope = scope
+        self.project_id = project_id
+
+    def register_task(
+        self,
+        cursor: Any,
+        *,
+        workitem_id: str,
+        task_id: str,
+        predecessor_task_id: str | None,
+        required_role: str,
+        estimated_micro_usd: int,
+    ) -> dict[str, Any]:
+        return pg_register_dag_task(
+            cursor,
+            scope=self.scope,
+            project_id=self.project_id,
+            workitem_id=workitem_id,
+            task_id=task_id,
+            predecessor_task_id=predecessor_task_id,
+            required_role=required_role,
+            estimated_micro_usd=estimated_micro_usd,
+        )
+
+    def ready_tasks(self, cursor: Any, *, workitem_id: str) -> list[dict[str, Any]]:
+        return pg_list_ready_tasks(cursor, scope=self.scope, workitem_id=workitem_id)
+
+    def admit_and_reserve(
+        self,
+        cursor: Any,
+        *,
+        workitem_id: str,
+        task_id: str,
+        run_id: str,
+        agent_instance_id: str,
+        lease_token: str,
+        model_profile_ref: str,
+        provenance_digest: str,
+    ) -> dict[str, Any]:
+        return pg_reserve_budget_and_admit_agent_run(
+            cursor,
+            scope=self.scope,
+            project_id=self.project_id,
+            workitem_id=workitem_id,
+            task_id=task_id,
+            run_id=run_id,
+            agent_instance_id=agent_instance_id,
+            lease_token=lease_token,
+            model_profile_ref=model_profile_ref,
+            provenance_digest=provenance_digest,
+        )
+
+    def start_running(
+        self,
+        cursor: Any,
+        *,
+        run_id: str,
+        lease_token: str,
+        expected_fence_epoch: int,
+    ) -> dict[str, Any]:
+        return pg_transition_agent_run_running(
+            cursor,
+            scope=self.scope,
+            run_id=run_id,
+            lease_token=lease_token,
+            expected_fence_epoch=expected_fence_epoch,
+        )
+
+    def revoke_lease(
+        self,
+        cursor: Any,
+        *,
+        run_id: str,
+        expected_fence_epoch: int,
+        reason: str,
+    ) -> dict[str, Any]:
+        return pg_revoke_agent_run_lease(
+            cursor,
+            scope=self.scope,
+            run_id=run_id,
+            expected_fence_epoch=expected_fence_epoch,
+            reason=reason,
+        )
+
+    def settle_terminal(
+        self,
+        cursor: Any,
+        *,
+        run_id: str,
+        lease_token: str,
+        terminal_state: str,
+        actual_micro_usd: int,
+        expected_fence_epoch: int | None = None,
+    ) -> dict[str, Any]:
+        return pg_settle_agent_run_terminal(
+            cursor,
+            scope=self.scope,
+            run_id=run_id,
+            lease_token=lease_token,
+            terminal_state=terminal_state,
+            actual_micro_usd=actual_micro_usd,
+            expected_fence_epoch=expected_fence_epoch,
         )

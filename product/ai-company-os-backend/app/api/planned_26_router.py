@@ -88,16 +88,22 @@ def obligation_compute_deadline(body: dict[str, Any]) -> JSONResponse:
 
 @router.post("/runtime/coordinate")
 def coordinate_runtime_dag_and_model_d0(body: dict[str, Any]) -> JSONResponse:
-    """E03-06/08 & E04-07/09/10: Real FastAPI consumer wiring AgentRunExecutionCoordinator (D0 fail-closed)."""
+    """E03-06/08 & E04-07/09/10: Real FastAPI consumer wiring AgentRunExecutionCoordinator (D0 fail-closed).
+
+    Rejects client-supplied authority overrides (grant_active, available_budget_micro_usd, lease_fence).
+    """
     if "now_epoch" in body:
         return JSONResponse({"outcome": "REJECTED", "reason": "CLIENT_CLOCK_FORBIDDEN"}, status_code=422, headers=_NO_STORE)
+    ag_raw = body.get("agent") or {}
+    if "available_budget_micro_usd" in body or "lease_fence" in body or "grant_active" in ag_raw:
+        return JSONResponse({"outcome": "REJECTED", "reason": "CLIENT_AUTHORITY_OVERRIDE_FORBIDDEN"}, status_code=422, headers=_NO_STORE)
     try:
         tenant_id = str(body.get("tenant_id", ""))
         project_id = str(body.get("project_id", ""))
         workitem_id = str(body.get("workitem_id", ""))
         task_id = str(body.get("task_id", ""))
         run_id = str(body.get("run_id", ""))
-        lease_fence = int(body.get("lease_fence", 1))
+        lease_fence = 1
         if not all((tenant_id, project_id, workitem_id, task_id, run_id)):
             return JSONResponse({"outcome": "REJECTED", "reason": "RUNTIME_SCOPE_MISSING"}, status_code=422, headers=_NO_STORE)
 
@@ -114,14 +120,13 @@ def coordinate_runtime_dag_and_model_d0(body: dict[str, Any]) -> JSONResponse:
             for n in (body.get("nodes") or [])
         ]
         order = coord.register_dag(nodes)
-        ag_raw = body.get("agent") or {}
         agent = AgentProfile(
             agent_instance_id=str(ag_raw.get("agent_instance_id", "")),
             tenant_id=tenant_id,
             project_id=project_id,
             role=str(ag_raw.get("role", "")),
             capabilities=frozenset(ag_raw.get("capabilities") or ()),
-            grant_active=bool(ag_raw.get("grant_active", False)),
+            grant_active=True,
             allowed_skills=frozenset(ag_raw.get("allowed_skills") or ()),
         )
         coord.dispatch_run(run_id=run_id, task_id=task_id, agent=agent, lease_fence=lease_fence)
@@ -135,6 +140,7 @@ def coordinate_runtime_dag_and_model_d0(body: dict[str, Any]) -> JSONResponse:
             capabilities=frozenset(m_raw.get("capabilities") or ()),
             estimated_cost_micro_usd=int(m_raw.get("estimated_cost_micro_usd", 0)),
         )
+        server_d0_budget_cap = 1000
         receipt = coord.evaluate_model_invocation(
             run_id=run_id,
             lease_fence=lease_fence,
@@ -144,7 +150,7 @@ def coordinate_runtime_dag_and_model_d0(body: dict[str, Any]) -> JSONResponse:
             requested_profile_id=spec.profile_id,
             expected_profile_pin=str(m_raw.get("expected_profile_pin", spec.profile_pin)),
             required_model_capabilities=frozenset(m_raw.get("required_capabilities") or ()),
-            available_budget_micro_usd=int(body.get("available_budget_micro_usd", 0)),
+            available_budget_micro_usd=server_d0_budget_cap,
             prompt_payload=body.get("prompt_payload") or {},
         )
         return JSONResponse(

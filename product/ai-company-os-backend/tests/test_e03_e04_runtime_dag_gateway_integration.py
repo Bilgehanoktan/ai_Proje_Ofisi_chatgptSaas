@@ -309,7 +309,6 @@ class E03E04RuntimeDagGatewayTests(unittest.TestCase):
             "workitem_id": "wi-200",
             "task_id": "t1",
             "run_id": "run-http-1",
-            "lease_fence": 1,
             "nodes": [
                 {
                     "task_id": "t1",
@@ -322,7 +321,6 @@ class E03E04RuntimeDagGatewayTests(unittest.TestCase):
                 "agent_instance_id": "ag-1",
                 "role": "research",
                 "capabilities": ["web_synthesis"],
-                "grant_active": True,
             },
             "model": {
                 "profile_id": "sample-v1",
@@ -333,7 +331,6 @@ class E03E04RuntimeDagGatewayTests(unittest.TestCase):
                 "required_capabilities": ["reasoning"],
                 "estimated_cost_micro_usd": 200,
             },
-            "available_budget_micro_usd": 500,
             "prompt_payload": {"q": "status"},
         }
         r = client.post("/api/v1/worktypes/runtime/coordinate", json=payload)
@@ -343,9 +340,16 @@ class E03E04RuntimeDagGatewayTests(unittest.TestCase):
         self.assertTrue(body["invocation_receipt"]["synthetic_output"])
         self.assertFalse(body["invocation_receipt"]["authoritative_real_output"])
 
-        # Insufficient budget -> 409 HOLD
-        payload["available_budget_micro_usd"] = 50
-        r_hold = client.post("/api/v1/worktypes/runtime/coordinate", json=payload)
+        # Client-supplied authority override -> 422
+        bad_auth = dict(payload, available_budget_micro_usd=999999)
+        r_bad = client.post("/api/v1/worktypes/runtime/coordinate", json=bad_auth)
+        self.assertEqual(r_bad.status_code, 422)
+        self.assertEqual(r_bad.json()["reason"], "CLIENT_AUTHORITY_OVERRIDE_FORBIDDEN")
+
+        # Server-side budget cap (1000) exceeded -> 409 HOLD
+        over_budget = dict(payload)
+        over_budget["model"] = dict(payload["model"], estimated_cost_micro_usd=2500)
+        r_hold = client.post("/api/v1/worktypes/runtime/coordinate", json=over_budget)
         self.assertEqual(r_hold.status_code, 409)
         self.assertEqual(r_hold.json()["reason"], "INSUFFICIENT_BUDGET_HOLD")
 
