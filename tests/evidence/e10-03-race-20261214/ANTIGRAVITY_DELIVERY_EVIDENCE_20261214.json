@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-14",
+  "owner": "Antigravity",
+  "branch": "integration/product-dev-20261211",
+  "base_commit": "651175bc1c9d4930f77daef8373aa4ab56ae7484",
+  "delivery_commit": "f8f2a724871436e159ad77e0a602cb0316ec9e06",
+  "manifest_delta": {
+    "previous_file_count": 637,
+    "added_files": 4,
+    "updated_files": 6,
+    "new_file_count": 641
+  },
+  "environment": {
+    "os": "Windows + WSL2 Ubuntu-E",
+    "python_backend_tests": "C:\\Python314\\python.exe (Python 3.14.3, pytest 9.0.2, fastapi 0.135.1, psycopg 3.3.4, tzdata 2025.3)",
+    "pg16_physical_race": "PostgreSQL 16.16-1.pgdg12+1 (/var/tmp/cl06-oci-only-import-20261209/rootfs, socket-only, scram-sha-256, ENABLE+FORCE RLS)",
+    "typescript_check": "NOT_RUN (node_modules absent in clean checkout)"
+  },
+  "e10_03_physical_pg16_race": {
+    "candidate_commit": "23937cdeffc13ee512d018776098edf9f023c607",
+    "runner": "tests/integration/cl06_d0/postgres_t02_membership_race.py",
+    "runner_blob": "9745451d05e7d88dd26b5febaccf005df470b295",
+    "lock_sha256": "9ab1d70b2c200fd8b63fd4fb4e73b1b67ea89c79ce03221d49df330964ab9f97",
+    "raw_receipt_file": "tests/evidence/e10-03-race-20261214/H01_E10_03_PHYSICAL_PG16_RACE_20261214.json",
+    "raw_receipt_sha256": "029e01c70e18ae244d6ea344420ed56d3a91dbf4eae8bb4ff373c07ff7a9c776",
+    "unit_tests": {
+      "test_membership_race_runner.py": "7/7 PASS",
+      "test_postgres_t02_t05_iam_org_ceo.py": "8/8 PASS"
+    }
+  },
+  "backend_pytest_suite": {
+    "command": "C:\\Python314\\python.exe -m pytest -q test_e03_e04_runtime_dag_gateway_integration.py test_live_studios_negative_matrix.py test_xw1_obl_saas_oracles.py test_planned_26_modules.py test_postgres_e01_e10_full_stack.py test_research_workitem_router.py test_pinned_schedule_0220.py test_scheduled_admission_0220.py",
+    "result": "63 passed, 26 subtests passed in 1.55s",
+    "raw_summary": "............................................................... [100%]\n63 passed, 26 subtests passed in 1.55s"
+  },
+  "gates_preserved_hold": [
+    "Independent Security/IV",
+    "Real external issuer/provider",
+    "PROD COMMIT",
+    "Codex E09-05/E09-06 postgres_e03_e04_e09_execution_store.py untouched"
+  ]
+}
