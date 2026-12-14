@@ -73,6 +73,8 @@ def compute_tzdb_deadline(due_local_iso: str, tz_name: str) -> dict[str, Any]:
         raise T03StoreError("OBL_03_INVALID_ISO_DATETIME") from exc
     if naive.tzinfo is not None:
         raise T03StoreError("OBL_03_NAIVE_LOCAL_ISO_REQUIRED")
+    if naive.microsecond != 0:
+        raise T03StoreError("OBL_03_SUBSECOND_UNSUPPORTED")
 
     dt0 = naive.replace(tzinfo=tz, fold=0)
     dt1 = naive.replace(tzinfo=tz, fold=1)
@@ -123,7 +125,7 @@ def register_obligation_record(
     verify_t03_rls_context(cur)
     if not obligation_id.strip() or not legal_basis_ref.strip() or not jurisdiction.strip():
         raise T03StoreError("OBL_01_SCHEMA_INVALID")
-    if recurrence_days < 0:
+    if type(recurrence_days) is not int or not 0 <= recurrence_days <= 2**31 - 1:
         raise T03StoreError("OBL_06_RECURRENCE_INVALID")
     dl = compute_tzdb_deadline(due_local_iso, tz_name)
     cur.execute(
@@ -168,11 +170,14 @@ def generate_obligation_notification_draft(
     if row is None:
         raise T03StoreError("OBL_04_NOT_FOUND")
     legal_basis, jur, tz_name, due_local, due_utc_epoch, rec_days = row
+    if type(rec_days) is not int or rec_days < 0 or type(due_utc_epoch) is not int:
+        raise T03StoreError("OBL_06_STORED_DEADLINE_INVALID")
+    current_deadline = compute_tzdb_deadline(due_local, tz_name)
+    if current_deadline["due_utc_epoch"] != due_utc_epoch:
+        raise T03StoreConflictError("OBL_06_STORED_DEADLINE_DRIFT")
     next_cycle_utc = None
-    if int(rec_days) > 0:
-        recurrence = compute_dst_aware_recurrence(due_local, tz_name, int(rec_days))
-        if recurrence["base"]["due_utc_epoch"] != int(due_utc_epoch):
-            raise T03StoreConflictError("OBL_06_STORED_DEADLINE_DRIFT")
+    if rec_days > 0:
+        recurrence = compute_dst_aware_recurrence(due_local, tz_name, rec_days)
         next_cycle_utc = recurrence["next"]["due_utc_epoch"]
     draft_payload = {
         "obligation_id": obligation_id,

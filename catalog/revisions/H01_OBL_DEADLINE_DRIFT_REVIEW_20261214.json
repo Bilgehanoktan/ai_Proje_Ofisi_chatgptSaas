@@ -1,0 +1,36 @@
+{
+  "classification": "D0_EXACT_FRAGMENT_TESTS_REVIEW_ONLY",
+  "task_ids": [
+    "WT-OBL-03",
+    "WT-OBL-06"
+  ],
+  "base": "fd4576d7db7904dc0d54298ae62e658c3501a9e4",
+  "review_parent": "d3c8c1fc64630f62b0c27423ef6f53197e34f90f",
+  "source_before_blob": "df35d8cf9e11453653777299e1cba44d5a03e79f",
+  "source_after_blob": "b267d23e6245ab5870cf66911d1d7efe4b832362",
+  "source_sha256": "bd1c2e2a3607d44415389d90244114f0fc3cd1cd56a46b63dfce3e6aaaaf8bfb",
+  "fragment_blob": "11162d3045b1afb2af44d8b80c365ba90fb83c06",
+  "fragment_sha256": "87d646ed8e198f330a5c9b609c130b235fa2154944dd5be9ce7dc69a76f91619",
+  "fragment_result": "9/9 PASS",
+  "ast_fragment_result": "14/14 PASS",
+  "logs": [
+    {
+      "path": "tests/evidence/H01_XW1_AST_FRAGMENT_20261214.log",
+      "sha256": "ea1f0933f7b84089a69718d8a19f338a4d05548c4ad356c7c0933dc1acbe967a"
+    },
+    {
+      "path": "tests/evidence/H01_OBL_DEADLINE_DRIFT_FRAGMENT_20261214.log",
+      "sha256": "8f008ef037d4180bfda743dcf792c179d7c53724685b89492b5a4e8b81448bf9"
+    }
+  ],
+  "python": "3.13.5",
+  "tzdb_host": "2025b",
+  "tzdb_berlin_sha256": "5ee475f71a0fc1a32faeb849f8c39c6e7aa66d6d41ec742b97b3a7436b3b0701",
+  "limits": "Exact extracted source fragments; exception/scope/cursor/RLS doubles, no original G02, full module, PG or production TZDB approval. No real clock/escalation authority, no notification effect. Both tasks HOLD.",
+  "test_command": "python -B -m unittest discover -s tests -p test_h01_obl_deadline_drift_20261214.py -v",
+  "test_file_status": "NOT_RUN full imported module",
+  "maintenance": {
+    "diagnosis": "Compare civil datetime and UTC epoch even for recurrence_days=0; check actual TZDB version and source.",
+    "rollback": "Normal scoped revert, preserve existing records; no migration or data reset."
+  }
+}
