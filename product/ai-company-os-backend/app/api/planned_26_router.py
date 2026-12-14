@@ -10,7 +10,15 @@ from typing import Any
 from fastapi import APIRouter
 from fastapi.responses import JSONResponse
 
+from app.core.agent_runtime.execution_coordinator import (
+    AgentProfile,
+    AgentRunExecutionCoordinator,
+    DagTaskNode,
+    ExecutionCoordinatorError,
+    ModelProfileSpec,
+)
 from app.core.transaction.postgres_t03_workitem_store import T03StoreConflictError, T03StoreError
+from app.engines.model_gateway.provider_contract import ProviderKind
 from app.engines.worktypes.postgres_obl_obligation_engine import compute_tzdb_deadline
 from app.engines.worktypes.postgres_xw1_excel_engine import (
     parse_formula_ast_and_check_cycles,
@@ -75,4 +83,82 @@ def obligation_compute_deadline(body: dict[str, Any]) -> JSONResponse:
             headers=_NO_STORE,
         )
     except T03StoreError as exc:
+        return JSONResponse({"outcome": "REJECTED", "reason": str(exc)}, status_code=422, headers=_NO_STORE)
+
+
+@router.post("/runtime/coordinate")
+def coordinate_runtime_dag_and_model_d0(body: dict[str, Any]) -> JSONResponse:
+    """E03-06/08 & E04-07/09/10: Real FastAPI consumer wiring AgentRunExecutionCoordinator (D0 fail-closed)."""
+    if "now_epoch" in body:
+        return JSONResponse({"outcome": "REJECTED", "reason": "CLIENT_CLOCK_FORBIDDEN"}, status_code=422, headers=_NO_STORE)
+    try:
+        tenant_id = str(body.get("tenant_id", ""))
+        project_id = str(body.get("project_id", ""))
+        workitem_id = str(body.get("workitem_id", ""))
+        task_id = str(body.get("task_id", ""))
+        run_id = str(body.get("run_id", ""))
+        lease_fence = int(body.get("lease_fence", 1))
+        if not all((tenant_id, project_id, workitem_id, task_id, run_id)):
+            return JSONResponse({"outcome": "REJECTED", "reason": "RUNTIME_SCOPE_MISSING"}, status_code=422, headers=_NO_STORE)
+
+        coord = AgentRunExecutionCoordinator(tenant_id=tenant_id, project_id=project_id)
+        nodes = [
+            DagTaskNode(
+                task_id=str(n["task_id"]),
+                workitem_id=workitem_id,
+                required_role=str(n["required_role"]),
+                required_capabilities=frozenset(n.get("required_capabilities") or ()),
+                depends_on=tuple(n.get("depends_on") or ()),
+                allowed_skills=frozenset(n.get("allowed_skills") or ()),
+            )
+            for n in (body.get("nodes") or [])
+        ]
+        order = coord.register_dag(nodes)
+        ag_raw = body.get("agent") or {}
+        agent = AgentProfile(
+            agent_instance_id=str(ag_raw.get("agent_instance_id", "")),
+            tenant_id=tenant_id,
+            project_id=project_id,
+            role=str(ag_raw.get("role", "")),
+            capabilities=frozenset(ag_raw.get("capabilities") or ()),
+            grant_active=bool(ag_raw.get("grant_active", False)),
+            allowed_skills=frozenset(ag_raw.get("allowed_skills") or ()),
+        )
+        coord.dispatch_run(run_id=run_id, task_id=task_id, agent=agent, lease_fence=lease_fence)
+        coord.start_run(run_id=run_id, lease_fence=lease_fence)
+
+        m_raw = body.get("model") or {}
+        spec = ModelProfileSpec(
+            profile_id=str(m_raw.get("profile_id", "")),
+            profile_pin=str(m_raw.get("profile_pin", "")),
+            provider=ProviderKind(str(m_raw.get("provider", "SAMPLE"))),
+            capabilities=frozenset(m_raw.get("capabilities") or ()),
+            estimated_cost_micro_usd=int(m_raw.get("estimated_cost_micro_usd", 0)),
+        )
+        receipt = coord.evaluate_model_invocation(
+            run_id=run_id,
+            lease_fence=lease_fence,
+            idempotency_key=str(body.get("idempotency_key", run_id)),
+            agent=agent,
+            model_registry={spec.profile_id: spec},
+            requested_profile_id=spec.profile_id,
+            expected_profile_pin=str(m_raw.get("expected_profile_pin", spec.profile_pin)),
+            required_model_capabilities=frozenset(m_raw.get("required_capabilities") or ()),
+            available_budget_micro_usd=int(body.get("available_budget_micro_usd", 0)),
+            prompt_payload=body.get("prompt_payload") or {},
+        )
+        return JSONResponse(
+            {
+                "outcome": "RUNTIME_COORDINATED_D0",
+                "decision": "HOLD",
+                "dag_order": order,
+                "invocation_receipt": receipt,
+            },
+            status_code=200,
+            headers=_NO_STORE,
+        )
+    except ExecutionCoordinatorError as exc:
+        code = 409 if exc.decision == "HOLD" else 403
+        return JSONResponse({"outcome": exc.decision, "reason": exc.code}, status_code=code, headers=_NO_STORE)
+    except (ValueError, KeyError, TypeError) as exc:
         return JSONResponse({"outcome": "REJECTED", "reason": str(exc)}, status_code=422, headers=_NO_STORE)

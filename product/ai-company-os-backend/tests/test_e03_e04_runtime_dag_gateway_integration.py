@@ -12,6 +12,8 @@ from __future__ import annotations
 
 import unittest
 
+from fastapi.testclient import TestClient
+
 from app.core.agent_runtime.execution_coordinator import (
     AgentProfile,
     AgentRunExecutionCoordinator,
@@ -21,6 +23,7 @@ from app.core.agent_runtime.execution_coordinator import (
 )
 from app.core.agent_runtime.lifecycle import RunState
 from app.engines.model_gateway.provider_contract import ProviderKind
+from app.main import app
 
 
 class E03E04RuntimeDagGatewayTests(unittest.TestCase):
@@ -296,6 +299,55 @@ class E03E04RuntimeDagGatewayTests(unittest.TestCase):
         with self.assertRaises(ExecutionCoordinatorError) as cm_unk:
             self.coord.retry_run(run_id="run-neg-r2", new_run_id="run-neg-r3", agent=self.research_agent, new_lease_fence=3)
         self.assertEqual(cm_unk.exception.code, "UNKNOWN_AUTO_RETRY_FORBIDDEN")
+
+    def test_fastapi_runtime_coordinate_consumer_wiring(self) -> None:
+        client = TestClient(app)
+        pin = "sha256:" + "a" * 64
+        payload = {
+            "tenant_id": "tenant-a",
+            "project_id": "proj-1",
+            "workitem_id": "wi-200",
+            "task_id": "t1",
+            "run_id": "run-http-1",
+            "lease_fence": 1,
+            "nodes": [
+                {
+                    "task_id": "t1",
+                    "required_role": "research",
+                    "required_capabilities": ["web_synthesis"],
+                    "depends_on": [],
+                }
+            ],
+            "agent": {
+                "agent_instance_id": "ag-1",
+                "role": "research",
+                "capabilities": ["web_synthesis"],
+                "grant_active": True,
+            },
+            "model": {
+                "profile_id": "sample-v1",
+                "profile_pin": pin,
+                "expected_profile_pin": pin,
+                "provider": "SAMPLE",
+                "capabilities": ["reasoning"],
+                "required_capabilities": ["reasoning"],
+                "estimated_cost_micro_usd": 200,
+            },
+            "available_budget_micro_usd": 500,
+            "prompt_payload": {"q": "status"},
+        }
+        r = client.post("/api/v1/worktypes/runtime/coordinate", json=payload)
+        self.assertEqual(r.status_code, 200)
+        body = r.json()
+        self.assertEqual(body["outcome"], "RUNTIME_COORDINATED_D0")
+        self.assertTrue(body["invocation_receipt"]["synthetic_output"])
+        self.assertFalse(body["invocation_receipt"]["authoritative_real_output"])
+
+        # Insufficient budget -> 409 HOLD
+        payload["available_budget_micro_usd"] = 50
+        r_hold = client.post("/api/v1/worktypes/runtime/coordinate", json=payload)
+        self.assertEqual(r_hold.status_code, 409)
+        self.assertEqual(r_hold.json()["reason"], "INSUFFICIENT_BUDGET_HOLD")
 
 
 if __name__ == "__main__":
