@@ -1,0 +1,104 @@
+{
+  "date": "2026-12-14",
+  "classification": "SCOPED_SOURCE_CANDIDATE_SQLITE_DIALECT_INTERLEAVING_AND_PREDICATE_DIAGNOSTICS_NOT_POSTGRESQL_ACCEPTANCE",
+  "base": "651175bc1c9d4930f77daef8373aa4ab56ae7484",
+  "governance": "a41891585ffffd6d3c4ab69577d062ac6480e1a0",
+  "tasks": [
+    "E10-03",
+    "E10-06",
+    "E01-05",
+    "E01-06",
+    "E01-12"
+  ],
+  "source": {
+    "path": "product/ai-company-os-backend/app/core/transaction/postgres_t02_iam_org_store.py",
+    "preimage_blob": "9ff052b9ef98a1868867069d72d733e63881753a",
+    "preimage": {
+      "sha": "34ac2641fe9eb5082947a09563674cec3250468582a7b1c320070c4f0b446373",
+      "len": 25574
+    },
+    "postimage": {
+      "sha": "d4c2cd7fe7c0879cca5dbc1a5c91a7f13b544588d0ba8bcc6715da510184d05a",
+      "len": 26018
+    }
+  },
+  "test": {
+    "path": "product/ai-company-os-backend/tests/test_postgres_t02_t05_iam_org_ceo.py",
+    "preimage_blob": "a6270be32ade8a3455b77c10a9173ecebed2385f",
+    "postimage": {
+      "sha": "befd3fa88e53704523b59524dad0096e24ab1064055cd57eacb57e4a5039be05",
+      "len": 25906
+    },
+    "original_product_suite": "NOT_RUN",
+    "new_methods": [
+      "test_e10_03_first_membership_race_cas_preserves_winner",
+      "test_e10_06_non_exact_action_uniformly_denied_before_sql"
+    ],
+    "fake_cursor_fixture": "Reentrant hook result cleared; isolated cursor contract 1/1 PASS; full product suite NOT_RUN"
+  },
+  "manifest_entries": 637,
+  "local_diagnostics": {
+    "membership": "6/6 PASS; exact function fragments, two SQLite connections, explicit SQL dialect translation, deterministic interleaving; baseline reproduction passed",
+    "predicate": "4/4 PASS; isolated exact predicate; baseline TypeError/subclass acceptance reproduced",
+    "source_fragment_sha256": "de15258f7bec897a3d0673ee6937c525e83d158244fe872e2e308a2b28a5f931",
+    "digest_fragment_sha256": "c0c30ea06347508e7040207818c4be58f4f96f0778a7f843ff40af56629bb150",
+    "postimage_fragment_sha256": "5bace2ffe755d14faad6623909a495985fd021fbdad97dbdb2673e90df76f8ca",
+    "fake_cursor_contract": "1/1 helper PASS; not additional product test"
+  },
+  "physical_pg16": "NOT_RUN",
+  "independent_security_iv": "HOLD",
+  "protected_commit": "HOLD",
+  "canonical_promotion": "HOLD_PENDING_EXACT_PRODUCT_REGRESSION_AND_PHYSICAL_RACE",
+  "root_cause": "SELECT FOR UPDATE locks no absent row; ON CONFLICT overwrote a concurrent first insert with the same revision.",
+  "fix": "CAS in ON CONFLICT DO UPDATE WHERE existing revision = proposed revision - 1; RETURNING checked. Explicit conflict; retry entire caller transaction only after rollback and revalidation. Exact action type before set membership.",
+  "maintenance": {
+    "symptom": "Same membership revision with different digest/role or unexpected malformed action error.",
+    "diagnosis": "Inspect scope tuple, membership revision, digest, current unit, and two transaction traces. Do not log credentials.",
+    "rollback": "Normal scoped revert of source/test/manifest; never downgrade persisted revisions or erase evidence."
+  },
+  "no_schema_api_dependency_or_authority_expansion": true,
+  "physical_runner": {
+    "path": "tests/integration/cl06_d0/postgres_t02_membership_race.py",
+    "sha256": "f3581840f453fdd013cc2407f077d33dc1672e5a8c90810ed2f55a9f319451a6",
+    "syntax": "PASS",
+    "execution": "NOT_RUN",
+    "precondition": "existing immutable CL06 PG16 verified socket factory + disposable synthetic fixture DB and active ORG unit"
+  },
+  "physical_runner_continuation_20261214": {
+    "parent": "9a29bc76565f852369dc4035dd61c4e3e0212228",
+    "runner_blob": "9745451d05e7d88dd26b5febaccf005df470b295",
+    "runner_sha256": "af16cbe7f9317401ff9d652aa3de7e8f28bd36957f83f001c9dbf8bd1dc8546f",
+    "test_path": "tests/integration/cl06_d0/test_membership_race_runner.py",
+    "test_blob": "e9a304ddeee8f2a8098882a8169d381782e49e24",
+    "test_sha256": "42d096abeac6c63dd622b3d16a6e79a470ea30d40cd8c8c8a6a5439539279d38",
+    "raw_log": "tests/evidence/H01_E10_03_MEMBERSHIP_RACE_RUNNER_20261214.log",
+    "raw_log_sha256": "8f767aa44749945ec7008919b47efcffe9de85c82d9b2513b288e88a60be947c",
+    "command": "cd tests/integration/cl06_d0 && python -m unittest -v test_membership_race_runner",
+    "environment": "Python 3.13.5 Linux, offline; fake DBAPI guard tests only; temporary git fixture",
+    "result": "7/7 PASS (new runner checks only); py_compile/help PASS",
+    "product_source_changes": 0,
+    "manifest_changes": 0,
+    "physical_pg16": "NOT_RUN",
+    "original_product_regression": "NOT_RUN",
+    "maintenance": "Use existing owner-custodied isolated CL06 fixture with a seeded active ORG unit. CLI requires exact sources, approved lock, socket, disposable DB/role; validates direct login and FORCE RLS. Receipt requires distinct writer backend PIDs and winner/readback/retry digest. Unknown commit: reconcile before retry.",
+    "rollback": "Normal scoped revert of runner, test, log and catalog; no persisted revision rollback, DB migration or policy change."
+  },
+  "physical_pg16_controlled_transfer_20261214": {
+    "classification": "EXACT_SOURCE_TRANSFER_ISOLATED_DEV_PHYSICAL_RECEIPT_NOT_INDEPENDENT_OR_PRODUCT_ACCEPTANCE",
+    "base": "651175bc1c9d4930f77daef8373aa4ab56ae7484",
+    "candidate": "23937cdeffc13ee512d018776098edf9f023c607",
+    "delivery": "a20f8629e9a84a12086983169d66bb944b3101ac",
+    "governance": "644ce38c9e09119c1e0f566ef24b4ce5f6ee1260",
+    "physical_receipt_path": "tests/evidence/e10-03-race-20261214/H01_E10_03_PHYSICAL_PG16_RACE_20261214.json",
+    "physical_receipt_blob": "078abb94e82fbffe170f2e8590f0578066296d90",
+    "physical_receipt_sha256": "029e01c70e18ae244d6ea344420ed56d3a91dbf4eae8bb4ff373c07ff7a9c776",
+    "source_pin_verification": "9/9 exact candidate source blobs and runner; changed product source/test SHA256 and byte counts match candidate manifest",
+    "physical_result": "PASS (reported run, immutable receipt hash verified; writer PIDs 587 conflict and 588 commit rev1, reader PID 589 retry rev2; synthetic principals; no protected commit)",
+    "unit_tests": "7/7 runner recorded on candidate; 8/8 product regression reported in Antigravity delivery record; original product raw test log not separately archived; no tests rerun in transfer",
+    "delivery_report": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/a20f8629e9a84a12086983169d66bb944b3101ac/tests/evidence/e10-03-race-20261214/ANTIGRAVITY_DELIVERY_EVIDENCE_20261214.json",
+    "technical_subgate": "MEMBERSHIP_FIRST_INSERT_CAS_PHYSICAL_DEV_PASS",
+    "source_transfer": "SCOPED_CANONICAL_SOURCE_TRANSFER",
+    "remaining": "E10-03 real ORG hierarchy/current membership and E10-06 full real read/write/existence leak/scope oracle, actual issuer/root/custody and protected commit, Security/IV HOLD; no DONE promotion",
+    "rollback": "Normal scoped revert; never downgrade persisted revisions or erase evidence."
+  }
+}

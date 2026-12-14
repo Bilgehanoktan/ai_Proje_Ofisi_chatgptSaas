@@ -439,13 +439,20 @@ def grant_project_membership(
         "SET unit_id = EXCLUDED.unit_id, role_name = EXCLUDED.role_name, "
         "can_create_workitem = EXCLUDED.can_create_workitem, can_read_workitem = EXCLUDED.can_read_workitem, "
         "active = EXCLUDED.active, membership_revision = EXCLUDED.membership_revision, "
-        "membership_digest = EXCLUDED.membership_digest, updated_at = now()",
+        "membership_digest = EXCLUDED.membership_digest, updated_at = now() "
+        "WHERE t02_iam_org_candidate.org_memberships.membership_revision = EXCLUDED.membership_revision - 1 "
+        "RETURNING membership_revision",
         (
             scope.tenant_id, scope.company_id, scope.environment_id,
             project_id, principal_id, unit_id, role_name,
             can_create_workitem, can_read_workitem, active, next_rev, digest,
         ),
     )
+    written = cursor.fetchone()
+    if written is None:
+        raise T03StoreConflictError("T02_MEMBERSHIP_REVISION_CAS_CONFLICT")
+    if type(written[0]) is not int or written[0] != next_rev:
+        raise T02StoreError("T02_MEMBERSHIP_REVISION_READBACK_INVALID")
     return {
         "project_id": project_id,
         "principal_id": principal_id,
@@ -477,7 +484,7 @@ def authorize_human_action_for_write(
     so cross-tenant, cross-project, missing-project, expired, or revoked probes
     cannot distinguish resource existence.
     """
-    if type(scope) is not T03Scope or action not in _VALID_ACTIONS:
+    if type(scope) is not T03Scope or type(action) is not str or action not in _VALID_ACTIONS:
         raise T02AuthzDeniedError("T02_AUTHZ_DENIED")
     if type(project_id) is not str or not _SAFE_TOKEN_RE.fullmatch(project_id):
         raise T02AuthzDeniedError("T02_AUTHZ_DENIED")
