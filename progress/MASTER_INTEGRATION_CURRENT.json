@@ -34242,5 +34242,86 @@
     "goal_md": "UPDATED",
     "queue": "122 DONE, 52 HOLD, 5 BLOCKED, 179 unchanged",
     "rollback": "Normal scoped revert; historical baseline retained"
+  },
+  "h01_e10_03_cas_physical_canonical_transfer_20261214": {
+    "date": "2026-12-14",
+    "classification": "SCOPED_CANONICAL_SOURCE_TRANSFER_AND_CANDIDATE_REVIEW_NOT_FINAL_ACCEPTANCE",
+    "canonical_previous": "651175bc1c9d4930f77daef8373aa4ab56ae7484",
+    "canonical": "fdebe074cc47a6bc1afb017b22abb2725f42f22c",
+    "manifest_blob": "39bd7c16e7dc79dd63e62fdd3116fbbc545b3ccd",
+    "manifest_entries": 637,
+    "governance_parent": "644ce38c9e09119c1e0f566ef24b4ce5f6ee1260",
+    "source_candidate": "23937cdeffc13ee512d018776098edf9f023c607",
+    "antigravity_candidate": "a20f8629e9a84a12086983169d66bb944b3101ac",
+    "physical_cas": {
+      "task_ids": [
+        "E10-03",
+        "E10-06"
+      ],
+      "source_pin_count": "9/9 + runner",
+      "receipt_blob": "078abb94e82fbffe170f2e8590f0578066296d90",
+      "receipt_sha256": "029e01c70e18ae244d6ea344420ed56d3a91dbf4eae8bb4ff373c07ff7a9c776",
+      "state": "PHYSICAL_DEV_PASS_SOURCE_TRANSFERRED",
+      "unit_runner": "7/7 recorded",
+      "product_regression": "8/8 reported, raw test log not separately archived",
+      "remaining": "real IAM/ORG and read/write/existence leak scope; independent acceptance remains HOLD"
+    },
+    "candidate_review": {
+      "runtime": {
+        "ids": [
+          "E03-06",
+          "E03-08",
+          "E04-07",
+          "E04-09",
+          "E04-10"
+        ],
+        "status": "HOLD_SOURCE_RECONCILIATION",
+        "reason": "new per-request coordinator with local dictionaries and client-supplied authority/lease/budget/profile; reuse existing postgres_e03_e04_e09_execution_store.py; prove durable, server-owned authority and replay across requests"
+      },
+      "studios": {
+        "ids": [
+          "E05-10",
+          "E07-10",
+          "E07-12",
+          "E07-13",
+          "E07-16"
+        ],
+        "status": "HOLD_COMBINED_REGRESSION",
+        "reason": "5/5 candidate tests reported; frontend typecheck NOT_RUN; exact post-CAS source review, same-scope provenance/revision and Chrome needed"
+      },
+      "atomic": {
+        "ids": [
+          "E09-05",
+          "E09-06",
+          "E01-01",
+          "E01-02",
+          "E01-03",
+          "E01-04",
+          "E01-05",
+          "E01-06",
+          "E01-12",
+          "E08-06"
+        ],
+        "receipt_blob": "835001b5d7f2317de5f7092529f04e9bb55eb337",
+        "status": "REPORTED_PHYSICAL_DEV_PASS_PIN_AND_RAW_PROOF_INCOMPLETE",
+        "reason": "summary lacks exact commit/source/lock pin and raw harness/receipt/dump custody; sequential revoke does not by itself prove concurrent write fence or real issuer; restore does not prove root custody"
+      },
+      "worktypes": {
+        "ids": "WT-XW1-01..10, WT-OBL-01..06, E10-17",
+        "status": "HOLD_SOURCE_RECONCILIATION",
+        "reason": "OOXML external mode checks exact double-quote bytes only; formula recursion/resource bounds; hash hex and typed flags for legal/feedback; duplicate key/diff checks; bind existing consumers and original fixtures"
+      },
+      "w8": {
+        "id": "CL07:FULL",
+        "status": "HOLD",
+        "reason": "preflight failed, tsc NOT_RUN, missing native/Windows Chromium and PG, C07→C08→C05 not complete"
+      }
+    },
+    "queue": "122 DONE / 52 HOLD / 5 BLOCKED, 179 stable IDs",
+    "new_product_tests_this_turn": 0,
+    "acceptance_delta": 0,
+    "goal_json_preimage_blob": "c619b70be102e53c762bd5b14f8e6b2c511032e2",
+    "goal_json_mirror": "HOLD: existing oversized transport limitation; existing status counts unchanged; current source pin and scoped evidence in this record and GOAL_INTEGRATION.md",
+    "rollback": "Normal scoped revert on product/governance; no main/PROD or persisted revision reset"
   }
 }
