@@ -157,7 +157,7 @@
     "status": "SOURCE_TRANSFER_ONLY"
   },
   "doc_revision": "MI03-GATE03-SQL-REGRESSION-R1",
-  "file_count": 640,
+  "file_count": 641,
   "files": {
     "AI_Company_OS_Offline_Demo.html": {
       "bytes": 70327,
@@ -860,8 +860,8 @@
       "sha256": "db02c682abc25d738aeb0c93fcd16487e519fb069171be9bcbdf3b44247354cd"
     },
     "ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py": {
-      "bytes": 19352,
-      "sha256": "a7876c1bb48244b07d9ec4cbbe4cc461f53d4a51d95be7873c3adda9fdf71214"
+      "bytes": 26945,
+      "sha256": "f04f6c942fbac6777912e6fe49bb848030aec9875a520d2a070582b5659380a5"
     },
     "ai-company-os-backend/app/main.py": {
       "bytes": 565,
@@ -2718,6 +2718,10 @@
     "ai-company-os-frontend/tsconfig.json": {
       "bytes": 608,
       "sha256": "299053a646112831337334bf467678a4ce01ee365e06d68b6654af111d975e1e"
+    },
+    "ai-company-os-backend/tests/test_h01_xw1_formula_ast_20261214.py": {
+      "bytes": 3142,
+      "sha256": "81d2272d72959d68aec4dbc93b5e2d38b435ae18bad38ac88ea0c4347e1f58d0"
     }
   },
   "h01_e05_05_retrieval_restore_20261213": {
@@ -3400,5 +3404,15 @@
     "compatibility": "Existing endpoints and positive response unchanged unless optional dates supplied; exact string maps required, numeric JSON values formerly coerced now rejected; date optional explicit epoch 1900/1904. No new endpoint, schema, grant, release or external effect.",
     "candidate_overlap": "Antigravity fec32f04 router has separate runtime coordinator; not imported or overwritten; candidate branch remains intact.",
     "rollback": "Normal scoped revert; no persisted data change."
+  },
+  "h01_xw1_ast_review_20261214": {
+    "classification": "SCOPED_REVIEW_ONLY_NOT_CANONICAL_ACCEPTANCE",
+    "base": "fd4576d7db7904dc0d54298ae62e658c3501a9e4",
+    "antigravity_source": "fec32f04cc82bb9267fd62fff01b7942801950f9",
+    "tested_fragment_blob": "db2d49322a805e26bbe685fdec79c6e666e1500e",
+    "tested_fragment_sha256": "4178777579d9e2fab788011c909bfe727b86742bd6a4d74b409562c8ee094e75",
+    "fragment_tests": "14/14 PASS Python 3.13.5; exception doubles; full module and mapping consumer changes NOT_RUN",
+    "original_F02": "NOT_RUN",
+    "previous_manifest_blob": "6d6dd7afc33f4e9499a3d6df3b69d68c769d0c70"
   }
 }

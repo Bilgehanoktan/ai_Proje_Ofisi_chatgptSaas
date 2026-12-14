@@ -1,0 +1,31 @@
+{
+  "task_id": "WT-XW1-03",
+  "status": "HOLD",
+  "base": "fd4576d7db7904dc0d54298ae62e658c3501a9e4",
+  "source_candidate": "fec32f04cc82bb9267fd62fff01b7942801950f9",
+  "source_preimage_blob": "77dc096ab75275996484c287df9c72a34dfdd95f",
+  "source_after_sha256": "f04f6c942fbac6777912e6fe49bb848030aec9875a520d2a070582b5659380a5",
+  "source_after_bytes": 26945,
+  "fragment_blob": "db2d49322a805e26bbe685fdec79c6e666e1500e",
+  "fragment_sha256": "4178777579d9e2fab788011c909bfe727b86742bd6a4d74b409562c8ee094e75",
+  "fragment_log_sha256": "ea1f0933f7b84089a69718d8a19f338a4d05548c4ad356c7c0933dc1acbe967a",
+  "fragment_pass": 14,
+  "fragment_total": 14,
+  "environment": "Python 3.13.5; source fragment exact Git blob; exception doubles",
+  "test_path": "product/ai-company-os-backend/tests/test_h01_xw1_formula_ast_20261214.py",
+  "test_sha256": "81d2272d72959d68aec4dbc93b5e2d38b435ae18bad38ac88ea0c4347e1f58d0",
+  "full_module_test": "NOT_RUN",
+  "command": "cd product/ai-company-os-backend && python -B -m unittest discover -s tests -p test_h01_xw1_formula_ast_20261214.py -v",
+  "additional_changes": "Mapping consumers normalize cell keys after validated graph; not exercised in fragment test.",
+  "limitations": [
+    "No original F02 executable fixture",
+    "Tarjan SCC output absent (iterative DFS rejects cycles only)",
+    "No actual Excel recalculation/readback",
+    "No physical DB or canonical promotion",
+    "D0 parser resource cap 4096 chars/128 tokens, range cap retained 1024; not normative scope"
+  ],
+  "maintenance": {
+    "diagnosis": "Check unsupported function, formula syntax, normalized cell key or dependency cycle; compare formula_text and mapping_digest.",
+    "rollback": "Normal scoped revert, no persisted data reset; re-evaluate mappings with changed dependency graph."
+  }
+}
