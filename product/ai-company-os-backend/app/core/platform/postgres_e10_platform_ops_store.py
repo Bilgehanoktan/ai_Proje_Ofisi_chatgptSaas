@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from typing import Any
 
 from app.core.transaction.postgres_t03_workitem_store import (
@@ -160,7 +161,8 @@ def upsert_subscription(
     verify_t03_rls_context(cur)
     if tier not in ("D0_SANDBOX", "PILOT", "ENTERPRISE") or status not in ("ACTIVE", "SUSPENDED", "HOLD"):
         raise T03StoreError("E10_08_SUBSCRIPTION_INVALID")
-    if max_projects < 1 or max_monthly_micro_usd < 0:
+    if (type(max_projects) is not int or not 1 <= max_projects <= 2**31 - 1
+            or type(max_monthly_micro_usd) is not int or not 0 <= max_monthly_micro_usd <= 2**63 - 1):
         raise T03StoreError("E10_08_QUOTA_INVALID")
     cur.execute(
         "INSERT INTO platform_ops_candidate.subscriptions "
@@ -185,7 +187,9 @@ def register_company_template(
 ) -> dict[str, Any]:
     """E10-09: Register company template and quota cap."""
     verify_t03_rls_context(cur)
-    if not default_worktypes or quota_cap_micro_usd < 0:
+    if (type(default_worktypes) is not list or not default_worktypes
+            or any(type(w) is not str or not w.strip() for w in default_worktypes)
+            or type(quota_cap_micro_usd) is not int or not 0 <= quota_cap_micro_usd <= 2**63 - 1):
         raise T03StoreError("E10_09_TEMPLATE_INVALID")
     cur.execute(
         "INSERT INTO platform_ops_candidate.company_templates "
@@ -294,19 +298,31 @@ def record_backup_dr_manifest(
     backup_id: str,
     table_count: int,
     verified_at_epoch: int,
+    snapshot_bytes: bytes | None = None,
 ) -> dict[str, Any]:
-    """E10-14: Record backup/DR integrity manifest (prod_restore_allowed=False)."""
+    """E10-14: Record metadata or a server-supplied artifact byte digest; not restore proof."""
     verify_t03_rls_context(cur)
-    if table_count < 1:
+    if type(table_count) is not int or not 1 <= table_count <= 2**31 - 1:
         raise T03StoreError("E10_14_TABLE_COUNT_INVALID")
-    snap_sha = _sha256_obj(["backup", scope.tenant_id, backup_id, table_count, verified_at_epoch])
+    if type(verified_at_epoch) is not int or not 0 <= verified_at_epoch <= 2**63 - 1:
+        raise T03StoreError("E10_14_EPOCH_INVALID")
+    metadata_sha = _sha256_obj(["backup", scope.tenant_id, backup_id, table_count, verified_at_epoch])
+    snap_sha = metadata_sha
+    if snapshot_bytes is not None:
+        if type(snapshot_bytes) is not bytes or not snapshot_bytes:
+            raise T03StoreError("E10_14_BACKUP_BYTES_INVALID")
+        snap_sha = "sha256:" + hashlib.sha256(snapshot_bytes).hexdigest()
+        if snap_sha == metadata_sha:
+            raise T03StoreConflictError("E10_14_METADATA_NOT_BACKUP_BYTES")
     cur.execute(
         "INSERT INTO platform_ops_candidate.backup_manifests "
         "(tenant_id, company_id, environment_id, backup_id, snapshot_sha256, table_count, verified_at_epoch, prod_restore_allowed) "
         "VALUES (%s, %s, %s, %s, %s, %s, %s, FALSE)",
         (scope.tenant_id, scope.company_id, scope.environment_id, backup_id, snap_sha, table_count, verified_at_epoch),
     )
-    return {"backup_id": backup_id, "snapshot_sha256": snap_sha, "table_count": table_count, "prod_restore_allowed": False}
+    return {"backup_id": backup_id, "snapshot_sha256": snap_sha, "table_count": table_count,
+            "artifact_digest_recorded": snapshot_bytes is not None, "restore_verified": False,
+            "prod_restore_allowed": False}
 
 
 def record_readiness_probe(
@@ -376,7 +392,7 @@ def consume_monthly_quota_atomic(
 ) -> dict[str, Any]:
     """E10-09: Atomic FOR UPDATE monthly quota deduction enforcing subscription max_monthly_micro_usd."""
     verify_t03_rls_context(cur)
-    if delta_micro_usd < 0:
+    if type(delta_micro_usd) is not int or not 0 <= delta_micro_usd <= 2**63 - 1:
         raise T03StoreError("E10_09_QUOTA_DELTA_INVALID")
     cur.execute(
         "SELECT max_monthly_micro_usd, status FROM platform_ops_candidate.subscriptions "
@@ -404,9 +420,12 @@ def verify_backup_restore_precheck(
     scope: T03Scope,
     backup_id: str,
     expected_snapshot_sha256: str,
+    snapshot_bytes: bytes | None = None,
 ) -> dict[str, Any]:
-    """E10-14: Verify backup manifest SHA-256 precheck before any restore (prod_restore_allowed=False)."""
+    """E10-14: Compare metadata or exact artifact bytes; physical restore remains HOLD."""
     verify_t03_rls_context(cur)
+    if type(expected_snapshot_sha256) is not str or not re.fullmatch(r"sha256:[a-f0-9]{64}", expected_snapshot_sha256):
+        raise T03StoreError("E10_14_BACKUP_SHA256_INVALID")
     cur.execute(
         "SELECT snapshot_sha256, table_count, verified_at_epoch FROM platform_ops_candidate.backup_manifests "
         "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND backup_id = %s",
@@ -417,7 +436,19 @@ def verify_backup_restore_precheck(
         raise T03StoreError("E10_14_BACKUP_NOT_FOUND")
     if row[0] != expected_snapshot_sha256:
         raise T03StoreConflictError("E10_14_BACKUP_SHA256_MISMATCH")
-    return {"backup_id": backup_id, "verified": True, "table_count": int(row[1]), "prod_restore_allowed": False}
+    metadata_sha = _sha256_obj(["backup", scope.tenant_id, backup_id, int(row[1]), int(row[2])])
+    metadata_only = row[0] == metadata_sha
+    if metadata_only:
+        if snapshot_bytes is not None:
+            raise T03StoreConflictError("E10_14_METADATA_NOT_BACKUP_BYTES")
+    else:
+        if type(snapshot_bytes) is not bytes or not snapshot_bytes:
+            raise T03StoreError("E10_14_BACKUP_BYTES_REQUIRED")
+        if "sha256:" + hashlib.sha256(snapshot_bytes).hexdigest() != row[0]:
+            raise T03StoreConflictError("E10_14_BACKUP_SHA256_MISMATCH")
+    return {"backup_id": backup_id, "verified": True, "table_count": int(row[1]),
+            "metadata_only": metadata_only, "backup_bytes_verified": not metadata_only,
+            "restore_verified": False, "prod_restore_allowed": False}
 
 
 def record_learning_feedback(

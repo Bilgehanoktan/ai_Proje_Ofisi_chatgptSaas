@@ -5,7 +5,7 @@ Fail-closed boundaries preserved: prod_commit_ratified=False, release_allowed=Fa
 """
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from decimal import Decimal, InvalidOperation
 import hashlib
 import io
@@ -166,13 +166,36 @@ def parse_locale_decimal(raw: str, *, locale: str = "tr-TR") -> Decimal:
     return value
 
 
-def parse_locale_date(raw: str, *, locale: str = "tr-TR") -> str:
-    """WT-XW1-04: Explicit locale date parsing returning canonical ISO YYYY-MM-DD."""
+def parse_locale_date(raw: str, *, locale: str = "tr-TR", excel_epoch: str | None = None) -> str:
+    """WT-XW1-04: Explicit locale or date-only Excel serial with a pinned epoch."""
     if type(raw) is not str or type(locale) is not str:
         raise T03StoreError("XW1_04_INVALID_DATE_TYPE")
     if locale not in ("tr-TR", "de-DE", "en-US", "en-GB"):
         raise T03StoreError(f"XW1_04_UNSUPPORTED_LOCALE:{locale}")
+    if excel_epoch is not None and (type(excel_epoch) is not str or excel_epoch not in ("1900", "1904")):
+        raise T03StoreError("XW1_04_INVALID_EXCEL_EPOCH")
     s = raw.strip()
+    if re.fullmatch(r"[0-9]+", s):
+        if excel_epoch is None:
+            raise T03StoreError("XW1_04_EXCEL_EPOCH_REQUIRED")
+        if len(s) > 7:
+            raise T03StoreError("XW1_04_EXCEL_SERIAL_OUT_OF_RANGE")
+        serial = int(s)
+        if excel_epoch == "1900":
+            # Excel's fictitious leap day cannot be represented as a real date.
+            if serial == 60:
+                raise T03StoreError("XW1_04_EXCEL_PHANTOM_DATE")
+            if serial == 0:
+                raise T03StoreError("XW1_04_EXCEL_SERIAL_OUT_OF_RANGE")
+            origin = date(1899, 12, 31)
+            offset = serial - (serial > 60)
+        else:
+            origin = date(1904, 1, 1)
+            offset = serial
+        try:
+            return (origin + timedelta(days=offset)).isoformat()
+        except OverflowError as exc:
+            raise T03StoreError("XW1_04_EXCEL_SERIAL_OUT_OF_RANGE") from exc
     fmt = "%d.%m.%Y" if locale in ("tr-TR", "de-DE") else "%m/%d/%Y" if locale == "en-US" else "%Y-%m-%d"
     try:
         return datetime.strptime(s, fmt).date().isoformat()
@@ -220,7 +243,9 @@ def restore_xw1_from_quarantine(
     workbook_id: str,
     iv_reviewer_id: str,
 ) -> dict[str, Any]:
-    """WT-XW1-09: Restore a quarantined workbook to DELIVERY_HOLD under distinct IV reviewer (release_allowed=False)."""
+    """WT-XW1-09: Restore to DELIVERY_HOLD only; review identity is not a release grant."""
+    if type(iv_reviewer_id) is not str or not iv_reviewer_id.strip():
+        raise T03StoreError("XW1_09_REVIEWER_ID_INVALID")
     verify_t03_rls_context(cur)
     cur.execute(
         "SELECT mapping_approved_by, state FROM worktype_xw1_candidate.workbooks "
@@ -274,6 +299,8 @@ def approve_xw1_mapping_and_formulas(
 ) -> dict[str, Any]:
     """WT-XW1-02 & WT-XW1-03: Approve mapping and persist cycle-free formula dependency graph."""
     verify_t03_rls_context(cur)
+    if type(approver_principal_id) is not str or not approver_principal_id.strip():
+        raise T03StoreError("XW1_02_APPROVER_ID_INVALID")
     if not column_mapping:
         raise T03StoreError("XW1_02_EMPTY_MAPPING")
     graph = parse_formula_ast_and_check_cycles(formulas)
@@ -306,17 +333,30 @@ def stage_and_reconcile_xw1_rows(
     rows: list[dict[str, str]],
     numeric_columns: list[str],
     locale: str = "tr-TR",
+    date_columns: tuple[str, ...] = (),
+    excel_date_epoch: str | None = None,
 ) -> dict[str, Any]:
-    """WT-XW1-04 & WT-XW1-05: Locale-aware Decimal normalization, staging, and row-count/checksum reconciliation."""
+    """WT-XW1-04/05: Normalize declared numeric/date columns before staging any rows."""
     verify_t03_rls_context(cur)
     if not rows:
         raise T03StoreError("XW1_05_EMPTY_ROWS")
+    if set(numeric_columns) & set(date_columns):
+        raise T03StoreError("XW1_04_COLUMN_TYPE_CONFLICT")
+    if excel_date_epoch is not None and (type(excel_date_epoch) is not str or excel_date_epoch not in ("1900", "1904")):
+        raise T03StoreError("XW1_04_INVALID_EXCEL_EPOCH")
     normalized_rows: list[dict[str, str]] = []
-    for idx, r in enumerate(rows, 1):
+    for r in rows:
         norm = dict(r)
         for col in numeric_columns:
             if col in norm:
                 norm[col] = str(parse_locale_decimal(norm[col], locale=locale))
+        for col in date_columns:
+            if col not in norm:
+                raise T03StoreError("XW1_04_DATE_COLUMN_MISSING")
+            norm[col] = parse_locale_date(norm[col], locale=locale, excel_epoch=excel_date_epoch)
+        normalized_rows.append(norm)
+
+    for idx, norm in enumerate(normalized_rows, 1):
         row_json = json.dumps(norm, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
         row_sha = _sha256_bytes(row_json.encode("ascii"))
         cur.execute(
@@ -325,7 +365,6 @@ def stage_and_reconcile_xw1_rows(
             "VALUES (%s, %s, %s, %s, %s, %s, %s)",
             (scope.tenant_id, scope.company_id, scope.environment_id, workbook_id, idx, row_json, row_sha),
         )
-        normalized_rows.append(norm)
 
     recon_digest = _sha256_obj({"row_count": len(normalized_rows), "rows": normalized_rows})
     cur.execute(

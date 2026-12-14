@@ -59,12 +59,14 @@ def compute_tzdb_deadline(due_local_iso: str, tz_name: str) -> dict[str, Any]:
       - Spring-forward non-existent local times with ERR_TIMEZONE_GAP.
       - Fall-back ambiguous local times with ERR_TIMEZONE_FOLD_AMBIGUOUS.
     """
-    if not tz_name or tz_name.upper() in ("LOCAL", "SYSTEM"):
+    if type(tz_name) is not str or not tz_name or tz_name.upper() in ("LOCAL", "SYSTEM"):
         raise T03StoreError("OBL_03_EXPLICIT_IANA_TZ_REQUIRED")
     try:
         tz = ZoneInfo(tz_name)
-    except ZoneInfoNotFoundError as exc:
+    except (ZoneInfoNotFoundError, ValueError) as exc:
         raise T03StoreError(f"OBL_03_INVALID_IANA_TZ:{tz_name}") from exc
+    if type(due_local_iso) is not str or "T" not in due_local_iso and " " not in due_local_iso:
+        raise T03StoreError("OBL_03_INVALID_ISO_DATETIME")
     try:
         naive = datetime.fromisoformat(due_local_iso)
     except ValueError as exc:
@@ -94,10 +96,13 @@ def compute_tzdb_deadline(due_local_iso: str, tz_name: str) -> dict[str, Any]:
 
 def compute_dst_aware_recurrence(due_local_iso: str, tz_name: str, recurrence_days: int) -> dict[str, Any]:
     """WT-OBL-03/06: Preserve wall-clock local time across DST boundaries and validate target against gap/fold."""
-    if recurrence_days < 1:
+    if type(recurrence_days) is not int or recurrence_days < 1:
         raise T03StoreError("OBL_06_RECURRENCE_DAYS_INVALID")
     base = compute_tzdb_deadline(due_local_iso, tz_name)
-    next_naive = datetime.fromisoformat(due_local_iso) + timedelta(days=recurrence_days)
+    try:
+        next_naive = datetime.fromisoformat(due_local_iso) + timedelta(days=recurrence_days)
+    except OverflowError as exc:
+        raise T03StoreError("OBL_06_RECURRENCE_DAYS_INVALID") from exc
     nxt = compute_tzdb_deadline(next_naive.isoformat(), tz_name)
     return {"base": base, "next": nxt, "dst_changed": base["dst_offset_seconds"] != nxt["dst_offset_seconds"]}
 
@@ -231,4 +236,46 @@ def record_obligation_legal_iv_review(
         "state": "LEGAL_IV_HOLD",
         "release_allowed": False,
         "external_effect_allowed": False,
+    }
+
+
+def evaluate_obligation_escalation(
+    *,
+    obligation_id: str,
+    due_utc_epoch: int,
+    server_now_epoch: int,
+    legal_iv_completed: bool,
+) -> dict[str, Any]:
+    """WT-OBL-06: Internal D0 escalation classification; no review or dispatch authority.
+
+    The historical legal_iv_completed parameter means an already established legal/QA
+    review status; it does not require a separate IV role or issue an approval.
+    Only a server-side caller may supply its trusted clock/review context.
+    """
+    if type(obligation_id) is not str or not obligation_id.strip():
+        raise T03StoreError("OBL_06_ID_INVALID")
+    if (type(due_utc_epoch) is not int or type(server_now_epoch) is not int
+            or due_utc_epoch <= 0 or server_now_epoch <= 0):
+        raise T03StoreError("OBL_06_EPOCH_INVALID")
+    if type(legal_iv_completed) is not bool:
+        raise T03StoreError("OBL_06_REVIEW_STATUS_INVALID")
+    remaining_seconds = due_utc_epoch - server_now_epoch
+    if legal_iv_completed:
+        level = "NONE_REVIEWED_HOLD"
+    elif remaining_seconds <= 0:
+        level = "CRITICAL_OVERDUE_HOLD"
+    elif remaining_seconds <= 24 * 3600:
+        level = "HIGH_24H_HOLD"
+    elif remaining_seconds <= 72 * 3600:
+        level = "MEDIUM_72H_HOLD"
+    else:
+        level = "NORMAL_MONITOR_HOLD"
+    return {
+        "obligation_id": obligation_id,
+        "remaining_seconds": remaining_seconds,
+        "escalation_level": level,
+        "legal_decision_ratified": False,
+        "external_notification_allowed": False,
+        "spend_allowed": False,
+        "bid_allowed": False,
     }

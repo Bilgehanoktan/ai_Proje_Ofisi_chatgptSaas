@@ -157,7 +157,7 @@
     "status": "SOURCE_TRANSFER_ONLY"
   },
   "doc_revision": "MI03-GATE03-SQL-REGRESSION-R1",
-  "file_count": 638,
+  "file_count": 639,
   "files": {
     "AI_Company_OS_Offline_Demo.html": {
       "bytes": 70327,
@@ -540,8 +540,8 @@
       "sha256": "ce51eb8e4882323f53ab43bd0a88470a7d83f081ef9b59f668803b70dfff9e12"
     },
     "ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py": {
-      "bytes": 19058,
-      "sha256": "4eeac3b0d8ab6413315b553a9e1b2fe68939e6d6619326c3260338404cfbf67c"
+      "bytes": 21075,
+      "sha256": "596785fd781571200a062566483f98bb61bf1c46a74c288ac6b3d08c6d869ca1"
     },
     "ai-company-os-backend/app/core/policy/__init__.py": {
       "bytes": 49,
@@ -856,12 +856,12 @@
       "sha256": "98f343a78f36ba09344ef81b496a48ce882325b45d701c0459fc8d5c396ebd1c"
     },
     "ai-company-os-backend/app/engines/worktypes/postgres_obl_obligation_engine.py": {
-      "bytes": 9770,
-      "sha256": "f02a1547748d5ff8983f50196e1ac63bb51e472bd135f90cb36555265e1e5bbf"
+      "bytes": 11726,
+      "sha256": "db02c682abc25d738aeb0c93fcd16487e519fb069171be9bcbdf3b44247354cd"
     },
     "ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py": {
-      "bytes": 17388,
-      "sha256": "e8bf5221c38a4dcd392f4eaa6e439e9d4011bc4acd80d257fe044b272a405859"
+      "bytes": 19352,
+      "sha256": "a7876c1bb48244b07d9ec4cbbe4cc461f53d4a51d95be7873c3adda9fdf71214"
     },
     "ai-company-os-backend/app/main.py": {
       "bytes": 565,
@@ -1130,6 +1130,10 @@
     "ai-company-os-backend/tests/test_fenced_transition_0210.py": {
       "bytes": 9144,
       "sha256": "5ba5f253bf3df39e2cf0daa7781c9d4ac91550cec9bc20a3355cfaf5153b95ac"
+    },
+    "ai-company-os-backend/tests/test_h01_residual_boundaries_20261214.py": {
+      "bytes": 9803,
+      "sha256": "d777b426315bd3a918c190529925b2db04979c47d7849659fbca2810fb2a4543"
     },
     "ai-company-os-backend/tests/test_h01_xw1_obl_boundaries_20261214.py": {
       "bytes": 5137,
@@ -3317,5 +3321,29 @@
       "log_blob": "f9f95698ba9a86134ac35de4a2fa29124db48b2e",
       "scope": "canonical source integration only; physical PG and product acceptance HOLD"
     }
+  },
+  "h01_xw1_obl_residual_20261214": {
+    "classification": "CANONICAL_D0_SOURCE_AND_TARGETED_REGRESSION_NOT_PRODUCT_ACCEPTANCE",
+    "parent": "47673b9f0fb3e5d7dc571771dfb3599676cca0cc",
+    "paths": [
+      "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+      "product/ai-company-os-backend/app/engines/worktypes/postgres_obl_obligation_engine.py",
+      "product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py",
+      "product/ai-company-os-backend/tests/test_h01_residual_boundaries_20261214.py"
+    ],
+    "test": {
+      "methods": 24,
+      "pass": 24,
+      "new_methods": 14,
+      "revalidated_methods": 10,
+      "python": "3.13.5",
+      "tzdb": "2025b",
+      "command": "python -B -m unittest discover -s tests -p 'test_h01*20261214.py' -v",
+      "log": "tests/evidence/H01_RESIDUAL_BOUNDARIES_20261214.log",
+      "log_sha256": "e30def6be3ce0881e037db488eabca509c51e970f2644dbe2b53ba1465ec1fa3",
+      "log_blob": "165351c58ff8ea937ad592927a0613bafdbf8661",
+      "limits": "Exact source imports; mock cursor and RLS; no physical PostgreSQL, pg_dump, pg_restore or full application test."
+    },
+    "acceptance_delta": 0
   }
 }

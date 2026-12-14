@@ -168,5 +168,62 @@
     "other_branch": "44 open PR path checks no overlap; Antigravity fec32f04 contains AST/external link/grouping and OBL escalation additions, preserved separately; overlapping locale semantics and untested additions not imported; merge only after exact targeted test",
     "task_status": "all seven HOLD at formal acceptance; no status promotion",
     "rollback": "Normal scoped revert of source commit and related evidence/manifest records; no data reset"
+  },
+  "canonical_residual_transfer_20261214": {
+    "classification": "CANONICAL_D0_SOURCE_AND_TARGETED_REGRESSION_NOT_PRODUCT_ACCEPTANCE",
+    "parent": "47673b9f0fb3e5d7dc571771dfb3599676cca0cc",
+    "antigravity_source": "fec32f04cc82bb9267fd62fff01b7942801950f9",
+    "source_pins": [
+      {
+        "path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+        "bytes": 19352,
+        "sha256": "a7876c1bb48244b07d9ec4cbbe4cc461f53d4a51d95be7873c3adda9fdf71214",
+        "git_blob": "77dc096ab75275996484c287df9c72a34dfdd95f"
+      },
+      {
+        "path": "product/ai-company-os-backend/app/engines/worktypes/postgres_obl_obligation_engine.py",
+        "bytes": 11726,
+        "sha256": "db02c682abc25d738aeb0c93fcd16487e519fb069171be9bcbdf3b44247354cd",
+        "git_blob": "df35d8cf9e11453653777299e1cba44d5a03e79f"
+      },
+      {
+        "path": "product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py",
+        "bytes": 21075,
+        "sha256": "596785fd781571200a062566483f98bb61bf1c46a74c288ac6b3d08c6d869ca1",
+        "git_blob": "972417a66b84443240efd9bd1771a3b8ec468aef"
+      },
+      {
+        "path": "product/ai-company-os-backend/tests/test_h01_residual_boundaries_20261214.py",
+        "bytes": 9803,
+        "sha256": "d777b426315bd3a918c190529925b2db04979c47d7849659fbca2810fb2a4543",
+        "git_blob": "0d26cc3381b918023fbbf723e6e563ea01853331"
+      }
+    ],
+    "test": {
+      "methods": 24,
+      "pass": 24,
+      "new_methods": 14,
+      "revalidated_methods": 10,
+      "python": "3.13.5",
+      "tzdb": "2025b",
+      "command": "python -B -m unittest discover -s tests -p 'test_h01*20261214.py' -v",
+      "log": "tests/evidence/H01_RESIDUAL_BOUNDARIES_20261214.log",
+      "log_sha256": "e30def6be3ce0881e037db488eabca509c51e970f2644dbe2b53ba1465ec1fa3",
+      "log_blob": "165351c58ff8ea937ad592927a0613bafdbf8661",
+      "limits": "Exact source imports; mock cursor and RLS; no physical PostgreSQL, pg_dump, pg_restore or full application test."
+    },
+    "task_effects": {
+      "E10-09": "D0 exact integer and range guards, existing atomic quota SELECT FOR UPDATE retained; physical concurrent proof, immutable monthly cap versus balance, rollover/period and server-owned tenant template application HOLD.",
+      "E10-14": "Synthetic artifact bytes hash verified separately from historical metadata-only hash; restore_verified always false; physical PostgreSQL dump/restore, provenance, RPO/RTO HOLD.",
+      "WT-XW1-02": "Canonical exact formula-text drift and mapping approver ID validation; server-backed mapping grant and original RT-038/039 HOLD.",
+      "WT-XW1-04": "Finite/grouping locale and explicit 1900/1904 serial epoch; reject phantom date; date column normalization before row writes. Original F03 oracle fixture and precision acceptance remain HOLD.",
+      "WT-XW1-09": "Reviewer ID validation and separation of duties; restoration only DELIVERY_HOLD. Actual authorized release-to-use, technical oracle and H01 final decision HOLD.",
+      "WT-OBL-03": "Existing gap/fold guards retained; explicit local datetime/IANA input and recurrence integer guard; G02 exact original fixture and production TZDB pin HOLD.",
+      "WT-OBL-06": "DST draft recurrence and reused Antigravity escalation thresholds with exact input validation, external notification/spend/bid/legal approval all false. Trusted clock/review wiring and external-effect authority HOLD."
+    },
+    "manifest_files": 639,
+    "acceptance_delta": 0,
+    "limits": "No schema or migration, no real IAM grant, release-to-use or external effect, no main/CI/PROD. Separate AST candidate preserved. Original executable oracle fixtures unavailable. No task DONE promotion.",
+    "rollback": "Scoped normal revert; no persisted data reset."
   }
 }
