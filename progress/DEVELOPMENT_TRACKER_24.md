@@ -1,3 +1,14 @@
+# 14.12.2026 — Güncel tüm tablolar / kaynak uzlaştırması
+
+- Kanonik `a0eff7ed1836ba84a94a24436acbfe2345279811` 637/637 path/size; RESEARCH `395f7ce922c2df9d6d15cb8cbeabcbc1f13a23ee` 622 kayıt, 618 aynı / 19 fark; Antigravity `fec32f04cc82bb9267fd62fff01b7942801950f9` 641 kayıt, 630 aynı / 11 fark. 30 karşılaştırma satırı; tam byte rehash NOT_RUN.
+- 179 stable ID: 122 DONE, 52 HOLD, 5 BLOCKED; 141 fonksiyon, 38 teknik işlem, 24 ordinal alan. 23 ana sheet ve 12 türetilmiş CSV; eski 13 fark arşivi korunur. Görev, test ve kabul delta 0.
+- Ana JSON blob `757f682b708c273ee798b15f48feeeb3bd1e1375`; 57 açık görevin kayıtları incelendi, dokuz ID'ye kayıtlı DEV kanıtı ve kalan şartlar bağlandı. 26 operasyonel kapı ve eski 122 DONE, gerçek ürün kabulü olarak yeniden sertifikalandırılmadı. Bağımsız IV N/A; QA/teknik kanıt, gerçek Security ve H01 korunur.
+- Kabul: Core 12/16, UI 21/40, CL06 4/10, W8 3/8, MVP 0/11; geliştirme HESAPLANAMADI. Tam doğrulama/geri dönüş: [TABLE_REFRESH_20261214.json](TABLE_REFRESH_20261214.json).
+
+---
+
+## Önceki sürümlü kayıtlar (tarihsel)
+
 # 24 Teknik Alan — H01 IV politikası eşitlemesi | 14.12.2026
 
 Normatif [H01 kararı](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/a0eff7ed1836ba84a94a24436acbfe2345279811/decisions/CEO/H01_IV_REQUIREMENT_REMOVAL_20261214.md). 24/24 alan; önceki ordinal inceleme ve fiziksel DEV kanıtları korunur. Bağımsız IV kabul metriği N/A (tarihsel 0/7). Kaynak ordinal ortalaması 64.58 / 100; tasarım ordinal ortalaması 71.88 / 100. Bu değerler tamamlanma oranı değildir. Yeni test veya kabul yok. GOAL blob: `ba2ac56e522c4b475215803fc54a6a6b929ddb20`.
