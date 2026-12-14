@@ -561,14 +561,14 @@
     },
     {
       "id": 15,
-      "alan": "Independent Verifier",
+      "alan": "QA / Teknik kanıt doğrulaması (tarihsel IV)",
       "hat": "W6",
       "domain": "D11,D14,D15",
       "tasarim": 75,
       "kaynak": 50,
       "gercek_test": "REPORTED_SCOPED_DEV_EVIDENCE_NOT_RERUN",
       "kanit": "Fiziksel D0 QA→IV sırası ve SoD reddi, IV/H01 HOLD; gerçek bağımsız otorite yok.",
-      "sonraki": "Bağımsız anahtar/custody, C05 ve IV 7 kriteri.",
+      "sonraki": "Mevcut QA/verdict/receipt/release teknik bağlantıları; H01 nihai karar. Ayrı IV onayı kaldırıldı; Security, custody ve C05 teknik şartları korunur.",
       "onceki_tasarim": 75,
       "onceki_kaynak": 25,
       "tasarim_delta": 0,
@@ -595,6 +595,15 @@
         "date": "2026-12-14",
         "basis": "Partial source implementation; area integration residual",
         "design": "Prior rubric design score retained; no new design ratification"
+      },
+      "h01_policy_revision": {
+        "decision": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/a0eff7ed1836ba84a94a24436acbfe2345279811/decisions/CEO/H01_IV_REQUIREMENT_REMOVAL_20261214.md",
+        "independent_iv_required": false,
+        "technical_implementation": "OPEN",
+        "historical_label": "Independent Verifier",
+        "historical_acceptance": "0/7",
+        "active_independent_iv_acceptance": "N/A",
+        "ordinal_score_changed": false
       }
     },
     {
@@ -1116,6 +1125,12 @@
       "previous_blob": "c619b70be102e53c762bd5b14f8e6b2c511032e2",
       "reason": "Both full and compact 4.27M-character JSON write requests failed with h2 transport error. 24-area canonical tracker updated separately; operational queue and acceptance unchanged.",
       "authority": "For ordinal scores use DEVELOPMENT_TRACKER_24.json; GOAL JSON 24 Alan sheet is stale until exact sync."
+    },
+    "iv_policy_revision": {
+      "decision": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/a0eff7ed1836ba84a94a24436acbfe2345279811/decisions/CEO/H01_IV_REQUIREMENT_REMOVAL_20261214.md",
+      "active_metric": "N/A",
+      "legacy_metric": "0/7",
+      "no_score_or_acceptance_delta": true
     }
   },
   "previous_current_snapshot": {
@@ -1161,5 +1176,18 @@
     "acceptance_delta": 0,
     "tests_new": 0,
     "rollback": "Normal scoped revert of governance commit; historical scores remain in Git."
+  },
+  "h01_iv_policy_revision": {
+    "independent_iv_required": false,
+    "qa_technical_evidence_required": true,
+    "final_acceptance_owner": "H01",
+    "independent_security_authority_changed": false,
+    "technical_safety_controls_changed": false,
+    "legacy_receipts": "retain; no fabricated proof",
+    "independent_iv_metric": {
+      "historical": "0/7",
+      "active": "N/A",
+      "reason": "requirement retired, not PASS"
+    }
   }
 }

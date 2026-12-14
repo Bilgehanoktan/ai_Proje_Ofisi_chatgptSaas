@@ -1,0 +1,101 @@
+{
+  "schema": "h01.iv_policy_revision.v1",
+  "date": "2026-12-14",
+  "status": "H01_APPROVED_NORMATIVE_POLICY_RUNTIME_IMPLEMENTATION_OPEN",
+  "decision": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/a0eff7ed1836ba84a94a24436acbfe2345279811/decisions/CEO/H01_IV_REQUIREMENT_REMOVAL_20261214.md",
+  "canonical_before": "fdebe074cc47a6bc1afb017b22abb2725f42f22c",
+  "canonical": "a0eff7ed1836ba84a94a24436acbfe2345279811",
+  "governance_parent": "2ee39fe732fc346ed77a26b48c6a8143f41e0550",
+  "goal_preimage_blob": "c619b70be102e53c762bd5b14f8e6b2c511032e2",
+  "policy": {
+    "independent_iv_required": false,
+    "qa_technical_evidence_required": true,
+    "final_acceptance_owner": "H01",
+    "independent_security_authority_changed": false,
+    "technical_safety_controls_changed": false,
+    "legacy_receipts": "retain; no fabricated proof",
+    "independent_iv_metric": {
+      "historical": "0/7",
+      "active": "N/A",
+      "reason": "requirement retired, not PASS"
+    }
+  },
+  "stable_ids": {
+    "T10": {
+      "name": "Technical evidence verification / H01",
+      "prerequisites": [
+        "T09"
+      ],
+      "preserve_status": true
+    },
+    "W8-C05": {
+      "name": "C05 technical closure / Security-license conditions / H01",
+      "prerequisites": [
+        "W8-C08"
+      ],
+      "preserve_status": true
+    },
+    "E08-05": {
+      "action": "Technical reviewer / exact PR and evidence review; no mandatory independent IV reviewer",
+      "preserve_status": true
+    },
+    "E08-08": {
+      "action": "Exact result/provenance/budget PASS/FAIL/HOLD evidence validation",
+      "preserve_status": true
+    },
+    "E08-09": {
+      "action": "H01 final verdict; no release for adverse decision",
+      "preserve_status": true
+    },
+    "E08-13": {
+      "action": "C08 then C05 technical closure and H01; preserve Security/license",
+      "preserve_status": true
+    },
+    "CL07:FULL": {
+      "action": "Owner/preflight → C07 → C08 → C05 technical closure and H01",
+      "preserve_status": true
+    },
+    "E07-09": {
+      "prerequisites": [
+        "T09",
+        "T10"
+      ],
+      "preserve_status": true
+    },
+    "E07-17": {
+      "prerequisites": [
+        "T09",
+        "T10",
+        "T11"
+      ],
+      "preserve_status": true
+    },
+    "MI-10": {
+      "role": "Technical evidence and independent Security coordination; separate IV sign-off retired"
+    },
+    "TECH-15": {
+      "name": "QA / technical evidence verification (historical IV)",
+      "preserve_score": true
+    }
+  },
+  "snapshot": {
+    "stable_ids": 179,
+    "functions": 141,
+    "counts": {
+      "DONE": 122,
+      "HOLD": 52,
+      "BLOCKED": 5,
+      "READY": 0
+    },
+    "status_delta": 0,
+    "acceptance_delta": 0,
+    "tests_this_round": 0,
+    "source_manifest_entries": 637
+  },
+  "migration": {
+    "goal_and_master_json": "PENDING_FULL_SYNC_LARGE_FILE_TRANSPORT; apply this explicit active scope overlay; do not alter historic proof or statuses",
+    "derived_views": "PENDING_GENERATION",
+    "runtime": "NOT_RUN; existing E08, QA, verdict, receipt, release, DB and UI controls need exact code/test migration"
+  },
+  "rollback": "Scoped normal revert of linked commits; no runtime schema changes."
+}
