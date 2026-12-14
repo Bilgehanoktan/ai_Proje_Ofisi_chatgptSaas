@@ -318,3 +318,8 @@ Exact P08 source restored (d3706810); 12/12 input pins, 22/22 selected D0 local 
 
 ## 2026-12-13 — E05-05 exact historical Memory retrieval boundary restore
 - Existing `retrieval.py` exact historical source and 16 test methods recovered. Baseline 6/16, final 60/60 selected local D0 (16 recovered +44 affected regression); 27/27 unchanged loaded input pins. [Catalog and maintenance](../catalog/revisions/H01_E05_05_RETRIEVAL_RESTORE_20261213.json). Real retrieval/erase/release and independent Security/IV remain HOLD. No API/schema/dependency change; normal scoped revert.
+
+
+## 2026-12-14 — E10-03/E10-06 exact CAS source transfer
+- Exact candidate `23937cdeffc13ee512d018776098edf9f023c607` scoped source, product regression, manifest and physical runner transferred. [Physical PG16 DEV receipt](../tests/evidence/e10-03-race-20261214/H01_E10_03_PHYSICAL_PG16_RACE_20261214.json) SHA-256 `029e01c70e18ae244d6ea344420ed56d3a91dbf4eae8bb4ff373c07ff7a9c776`; 9/9 source pins + runner verified; physical conflict/winner/readback/retry rev2. 7/7 runner evidence and reported 8/8 original product regression preserved; no new execution. [Catalog and maintenance](../catalog/revisions/H01_E10_03_MEMBERSHIP_CAS_20261214.json).
+- No schema/API/dependency change, real issuer/grant, protected COMMIT, independent Security/IV or task DONE promotion. Next: verify actual issuer/current ORG and combined E10-06 scope negatives; do not repeat unchanged CAS physical proof. Normal scoped revert; no persisted revision reset.
