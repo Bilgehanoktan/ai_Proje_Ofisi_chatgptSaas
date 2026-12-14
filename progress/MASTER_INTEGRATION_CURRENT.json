@@ -34919,5 +34919,130 @@
       }
     },
     "rollback": "Normal scoped governance revert; no product or data changes."
+  },
+  "h01_xw1_obl_fragment_review_20261214": {
+    "date": "2026-12-14",
+    "canonical": "fd4576d7db7904dc0d54298ae62e658c3501a9e4",
+    "canonical_manifest": 640,
+    "review_commit": "d64ef657053d5ceab9cf96c1909baec3ec0f007f",
+    "review_manifest": 642,
+    "classification": "ISOLATED_REVIEW_FRAGMENT_TESTS_NOT_CANONICAL_NOT_ACCEPTANCE",
+    "tasks": [
+      {
+        "id": "WT-XW1-03",
+        "remaining": "Aday AST tam modül + HTTP regresyonu; 1500 düğüm HTTP sınır sözleşmesini uzlaştır; özgün F02/Tarjan SCC/Excel parity.",
+        "status": "HOLD",
+        "candidate": {
+          "note": "14.12 review: AST kaynak parçası 14/14 PASS; tam modül ve HTTP NOT_RUN; Tarjan SCC ve özgün F02 açık.",
+          "catalog": "catalog/revisions/H01_WT_XW1_03_AST_REVIEW_20261214.json",
+          "log": "tests/evidence/H01_XW1_AST_FRAGMENT_20261214.log",
+          "blob": "46ac60353366bb484aeeb4f385a2c451b03940ec",
+          "canonical": "77dc096ab75275996484c287df9c72a34dfdd95f"
+        }
+      },
+      {
+        "id": "WT-OBL-03",
+        "remaining": "Aday tam modül regresyonu; özgün G02 oracle, üretim TZDB pin ve fiziksel PostgreSQL termin kaydı.",
+        "status": "HOLD",
+        "candidate": {
+          "note": "14.12 review: OBL ortak kaynak parçası 9/9 PASS; host TZDB 2025b; üretim pini ve fiziksel G02 NOT_RUN.",
+          "catalog": "catalog/revisions/H01_OBL_DEADLINE_DRIFT_REVIEW_20261214.json",
+          "log": "tests/evidence/H01_OBL_DEADLINE_DRIFT_FRAGMENT_20261214.log",
+          "blob": "b267d23e6245ab5870cf66911d1d7efe4b832362",
+          "canonical": "df35d8cf9e11453653777299e1cba44d5a03e79f"
+        }
+      },
+      {
+        "id": "WT-OBL-06",
+        "remaining": "Aday tam modül regresyonu; yetkili sunucu saati, gerçek eskalasyon/effect oracle ve kalıcı bağlantı.",
+        "status": "HOLD",
+        "candidate": {
+          "note": "14.12 review: aynı OBL 9/9 ortak kanıt; tek seferlik UTC drift ve recurrence doğrulaması; gerçek saat/eskalasyon NOT_RUN.",
+          "catalog": "catalog/revisions/H01_OBL_DEADLINE_DRIFT_REVIEW_20261214.json",
+          "log": "tests/evidence/H01_OBL_DEADLINE_DRIFT_FRAGMENT_20261214.log",
+          "blob": "b267d23e6245ab5870cf66911d1d7efe4b832362",
+          "canonical": "df35d8cf9e11453653777299e1cba44d5a03e79f"
+        }
+      },
+      {
+        "id": "WT-XW1-04",
+        "remaining": "Özgün F03: kaynağa bağlı locale, belirsiz sayı HOLD, hassasiyet ve Excel tarih sistemi/parity; fiziksel staging.",
+        "status": "HOLD",
+        "candidate": null
+      },
+      {
+        "id": "E10-09",
+        "remaining": "Aylık limit/bakiye/dönemi ayrı kalıcı alanlarda tut; mevcut eksilmiş limitten cap tahmin etme; atomik eşzamanlı PG/RLS ve tenant şablonu yetkisi.",
+        "status": "HOLD",
+        "candidate": null
+      },
+      {
+        "id": "E10-14",
+        "remaining": "İzinli izole fiziksel PG dump/restore/recovery; gerçek backup bytes, provenance, RPO/RTO ve RT-051/055/058.",
+        "status": "HOLD",
+        "candidate": null
+      },
+      {
+        "id": "E01-01",
+        "remaining": "Gerçek issuer/root/custody ve H01 kimliği; mevcut DEV kanıtı gerçek grant değil.",
+        "status": "HOLD",
+        "candidate": null
+      },
+      {
+        "id": "E01-02",
+        "remaining": "Gerçek HUMAN/AGENT oturum ve işlem türü ayrımı.",
+        "status": "HOLD",
+        "candidate": null
+      },
+      {
+        "id": "E01-03",
+        "remaining": "Gerçek issuer, kalıcı expiry/revoke ve atomik COMMIT/GET yetki zinciri.",
+        "status": "HOLD",
+        "candidate": null
+      },
+      {
+        "id": "E01-04",
+        "remaining": "Gerçek issuer, revocation, güncel ORG üyelik/rol/izin ve atomik write fence.",
+        "status": "HOLD",
+        "candidate": null
+      },
+      {
+        "id": "E01-05",
+        "remaining": "Güncel gerçek üyelikle create/read yetki bağlantısı.",
+        "status": "HOLD",
+        "candidate": null
+      },
+      {
+        "id": "E01-06",
+        "remaining": "Gerçek ORG üyelik/rol/izin/revizyon ve kalıcı revocation/write fence.",
+        "status": "HOLD",
+        "candidate": null
+      },
+      {
+        "id": "E01-12",
+        "remaining": "Gerçek F0/W-A, root/sink fence, revoke/expiry ve korumalı fiziksel COMMIT.",
+        "status": "HOLD",
+        "candidate": null
+      }
+    ],
+    "tests": {
+      "ast_fragment": "14/14 PASS",
+      "obl_shared_fragment": "9/9 PASS counted once",
+      "full_module": "NOT_RUN",
+      "http": "NOT_RUN",
+      "original_oracles": "NOT_RUN",
+      "physical_postgres": "NOT_RUN",
+      "tzdb_host": "2025b",
+      "production_tzdb": "HOLD"
+    },
+    "counts": {
+      "total": 179,
+      "done": 126,
+      "hold": 48,
+      "blocked": 5,
+      "delta_done": 0
+    },
+    "iv": "N/A as independent approval; technical QA/security and H01 remain",
+    "rollback": "normal scoped revert; no data changes"
   }
 }

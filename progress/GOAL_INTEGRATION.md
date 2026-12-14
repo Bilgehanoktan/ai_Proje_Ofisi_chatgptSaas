@@ -1,3 +1,11 @@
+# 14.12.2026 — H01 sekiz grup / 13 kimlik, XW1 ve OBL inceleme adayı
+
+- Kanonik `fd4576d7db7904dc0d54298ae62e658c3501a9e4` / 640 manifest değişmedi. Review `d64ef657053d5ceab9cf96c1909baec3ec0f007f` / 642 manifest: AST 14/14 ve ortak OBL 9/9 kaynak parçası PASS (23 toplam, tam modül/HTTP/fiziksel/özgün oracle NOT_RUN). [AST](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/d64ef657053d5ceab9cf96c1909baec3ec0f007f/catalog/revisions/H01_WT_XW1_03_AST_REVIEW_20261214.json) · [OBL](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/d64ef657053d5ceab9cf96c1909baec3ec0f007f/catalog/revisions/H01_OBL_DEADLINE_DRIFT_REVIEW_20261214.json).
+- 13 kimliğin kalan işleri ana JSON ve görünümlere eşlendi; 179 takip: 126 DONE, 48 HOLD, 5 BLOCKED; delta DONE 0. Gerçek IAM/ORG, T1, aylık kota, backup/restore, özgün F02/F03/G02 ve güvenilir eskalasyon açık. Ayrı IV kabulü N/A; teknik QA/Security/H01 korunur.
+- AST HTTP uzun grafik sınırı ve gerçek Excel parity; OBL fiziksel termin ve TZDB pini açık. Aday kanonik kabul değildir. Normal scoped revert.
+
+---
+
 # 14.12.2026 — İnceleme kapsamı düzeltmesi ve HTTP kaynak eşitlemesi
 
 - CL01/02/05/06:REVIEW özgün tamamlanan salt okunur inceleme kayıtları 12/12 Git blob eşleşmesiyle doğrulandı; kapsamı yanlışlıkla PRODUCT_ACTION/HOLD yapılan dört mevcut ID yalnız inceleme olarak DONE. Ürün, Security, gerçek yetki ve kapı durumları değişmedi; hiçbir bağımlılık açılmadı.
