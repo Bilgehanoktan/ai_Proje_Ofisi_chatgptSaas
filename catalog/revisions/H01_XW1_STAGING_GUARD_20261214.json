@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-14",
+  "tasks": [
+    "WT-XW1-04",
+    "WT-XW1-05"
+  ],
+  "classification": "SCOPED_D0_SOURCE_TRANSFER_EXACT_CHANGED_FRAGMENT_TESTS_NOT_ACCEPTANCE",
+  "base": "fd7f512acc00ad155b1f815c52659791042a7cb5",
+  "governance": "d74cbe16b37d2a456962f2a2245924f432240bfe",
+  "source": {
+    "path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+    "preimage": "7d28839f16579b2d1f1a74f59b62e29df003356b",
+    "blob": "df37a73fbdaebe71741e7f9f1910b318ff43fbdb",
+    "sha256": "5a0063e4ff0076bd9021ad6b527a82b3a16106e217ea685707288ea0ee9d9c70",
+    "bytes": 29056,
+    "changed_symbol": "stage_and_reconcile_xw1_rows",
+    "exact_tested_fragment_blob": "9b25d81bcdea01656fe7b2f774ecb675abf25ce1",
+    "exact_helper_fragment_blob": "f82f779fb25d1a1844ea423fcfb7636364bbf3e3"
+  },
+  "tests": {
+    "path": "product/ai-company-os-backend/tests/test_h01_residual_boundaries_20261214.py",
+    "blob": "a4afe0eb2ca4d50fb3a97d9540bddda2d9c0cd65",
+    "sha256": "3f2a788324a35f2348571af2cde0ad4e3bd18ebf43dfd85949f80a7fe644d278",
+    "tested_methods_blob": "eabce8908bc6ede2052f3325e6b55cd86af6514b",
+    "existing_methods_revalidated": 2,
+    "new_test_methods": 0,
+    "pass": 2,
+    "total": 2,
+    "baseline": "adapted tests against original source: 1 failure event, 3 error events; not a distinct test count",
+    "environment": "Python 3.13.5 local exact function/helper fragment with T03 and RLS/cursor doubles; full module import/whole suite NOT_RUN",
+    "log": "tests/evidence/H01_XW1_STAGING_GUARD_20261214.log",
+    "log_blob": "16a811d8b32a90ad38205705a90501b44176210b",
+    "log_sha256": "20d51a1a2bb77bf96fe48fad68d48c263b83245d0ba7531075a9008c29c1725b"
+  },
+  "manifest": {
+    "blob": "9758ce5ace664a4d6e72c05b253c9c9242302473",
+    "count": 643,
+    "changed_entries": 2
+  },
+  "changes": [
+    "reject missing numeric columns, duplicate declarations, invalid locale and non-text row shape before SQL",
+    "reject explicitly autocommit connection",
+    "CAS MAPPING_APPROVED -> STAGED before inserts, existing caller transaction must rollback on SQL error",
+    "preserve exact Decimal and date parsing, row hash, reconciliation digest, scope and release/COMMIT boundaries"
+  ],
+  "limits": [
+    "physical PostgreSQL and Excel parity NOT_RUN",
+    "original F03 / RT-039 / duplicate-layout fixture NOT_RUN",
+    "approved full app/lock NOT_RUN",
+    "No migration, real authority, PROD, CI, external effect or acceptance",
+    "E10-09 review has same shared test file with disjoint method edit; reconcile exact test methods before any transfer."
+  ],
+  "rollback": "Normal scoped revert of source/test/manifest/receipt/handover; no migration or data mutation in this transfer."
+}

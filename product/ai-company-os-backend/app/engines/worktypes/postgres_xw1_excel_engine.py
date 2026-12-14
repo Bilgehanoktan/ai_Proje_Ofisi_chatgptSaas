@@ -547,35 +547,37 @@ def stage_and_reconcile_xw1_rows(
     date_columns: tuple[str, ...] = (),
     excel_date_epoch: str | None = None,
 ) -> dict[str, Any]:
-    """WT-XW1-04/05: Normalize declared numeric/date columns before staging any rows."""
+    """WT-XW1-04/05: Normalize all declared cells; claim staging state before inserting rows. Caller owns the transaction."""
     verify_t03_rls_context(cur)
-    if not rows:
+    if type(rows) is not list or not rows:
         raise T03StoreError("XW1_05_EMPTY_ROWS")
+    if type(locale) is not str or locale not in ("tr-TR", "de-DE", "en-US", "en-GB"):
+        raise T03StoreError("XW1_04_UNSUPPORTED_LOCALE")
+    if (type(numeric_columns) is not list or type(date_columns) not in (tuple, list)
+            or any(type(col) is not str or not col.strip() for col in (*numeric_columns, *date_columns))):
+        raise T03StoreError("XW1_04_COLUMN_SCHEMA_INVALID")
+    if len(set(numeric_columns)) != len(numeric_columns) or len(set(date_columns)) != len(date_columns):
+        raise T03StoreError("XW1_04_DUPLICATE_COLUMN")
     if set(numeric_columns) & set(date_columns):
         raise T03StoreError("XW1_04_COLUMN_TYPE_CONFLICT")
     if excel_date_epoch is not None and (type(excel_date_epoch) is not str or excel_date_epoch not in ("1900", "1904")):
         raise T03StoreError("XW1_04_INVALID_EXCEL_EPOCH")
+    if getattr(getattr(cur, "connection", None), "autocommit", False) is True:
+        raise T03StoreError("XW1_05_TRANSACTION_REQUIRED")
     normalized_rows: list[dict[str, str]] = []
     for r in rows:
+        if type(r) is not dict or any(type(k) is not str or not k.strip() or type(v) is not str for k, v in r.items()):
+            raise T03StoreError("XW1_05_ROW_SCHEMA_INVALID")
         norm = dict(r)
         for col in numeric_columns:
-            if col in norm:
-                norm[col] = str(parse_locale_decimal(norm[col], locale=locale))
+            if col not in norm:
+                raise T03StoreError("XW1_04_NUMERIC_COLUMN_MISSING")
+            norm[col] = str(parse_locale_decimal(norm[col], locale=locale))
         for col in date_columns:
             if col not in norm:
                 raise T03StoreError("XW1_04_DATE_COLUMN_MISSING")
             norm[col] = parse_locale_date(norm[col], locale=locale, excel_epoch=excel_date_epoch)
         normalized_rows.append(norm)
-
-    for idx, norm in enumerate(normalized_rows, 1):
-        row_json = json.dumps(norm, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
-        row_sha = _sha256_bytes(row_json.encode("ascii"))
-        cur.execute(
-            "INSERT INTO worktype_xw1_candidate.staged_rows "
-            "(tenant_id, company_id, environment_id, workbook_id, row_index, canonical_json, row_sha256) "
-            "VALUES (%s, %s, %s, %s, %s, %s, %s)",
-            (scope.tenant_id, scope.company_id, scope.environment_id, workbook_id, idx, row_json, row_sha),
-        )
 
     recon_digest = _sha256_obj({"row_count": len(normalized_rows), "rows": normalized_rows})
     cur.execute(
@@ -588,6 +590,16 @@ def stage_and_reconcile_xw1_rows(
     row = cur.fetchone()
     if row is None:
         raise T03StoreConflictError("XW1_05_INVALID_STATE_FOR_STAGING")
+    for idx, norm in enumerate(normalized_rows, 1):
+        row_json = json.dumps(norm, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+        row_sha = _sha256_bytes(row_json.encode("ascii"))
+        cur.execute(
+            "INSERT INTO worktype_xw1_candidate.staged_rows "
+            "(tenant_id, company_id, environment_id, workbook_id, row_index, canonical_json, row_sha256) "
+            "VALUES (%s, %s, %s, %s, %s, %s, %s)",
+            (scope.tenant_id, scope.company_id, scope.environment_id, workbook_id, idx, row_json, row_sha),
+        )
+
     return {"workbook_id": workbook_id, "state": "STAGED", "version": int(row[0]), "staged_row_count": len(normalized_rows), "reconciliation_digest": recon_digest}
 
 

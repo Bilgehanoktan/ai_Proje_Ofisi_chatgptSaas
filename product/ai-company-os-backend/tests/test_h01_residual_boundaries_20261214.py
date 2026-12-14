@@ -41,20 +41,44 @@ class Residual(unittest.TestCase):
         out = x.stage_and_reconcile_xw1_rows(cur, scope=self.scope, workbook_id="w",
                 rows=[{"date": "61", "amount": "1.234,50"}], numeric_columns=["amount"],
                 date_columns=("date",), excel_date_epoch="1900")
-        args = cur.execute.call_args_list[0].args[1]
+        self.assertIn("AND state = 'MAPPING_APPROVED'", cur.execute.call_args_list[0].args[0])
+        self.assertIn("INSERT INTO", cur.execute.call_args_list[1].args[0])
+        args = cur.execute.call_args_list[1].args[1]
         self.assertEqual(json.loads(args[5]), {"date": "1900-03-01", "amount": "1234.50"})
         self.assertEqual(args[6], x._sha256_bytes(args[5].encode("ascii")))
         self.assertEqual(out["state"], "STAGED")
+        self.assertEqual(out["staged_row_count"], 1)
+        self.assertEqual(out["reconciliation_digest"], x._sha256_obj({"row_count": 1, "rows": [json.loads(args[5])]}))
 
     def test_staging_invalid_later_row_no_write(self):
         for rows, numeric, dates in (([{"d": "61"}, {"d": "60"}], [], ("d",)),
                                     ([{"d": "61"}, {}], [], ("d",)),
-                                    ([{"d": "61"}], ["d"], ("d",))):
+                                    ([{"d": "61"}], ["d"], ("d",)),
+                                    ([{"n": "1,25"}, {}], ["n"], ()),
+                                    ([{"n": "1,25"}, {"n": 2}], ["n"], ()),
+                                    ([{"n": "1,25"}, [("n", "2")]], ["n"], ()),
+                                    ([{"n": "1,25"}], ["n", "n"], ())):
             cur = Mock()
-            with self.assertRaises(T03StoreError):
-                x.stage_and_reconcile_xw1_rows(cur, scope=self.scope, workbook_id="w", rows=rows,
-                        numeric_columns=numeric, date_columns=dates, excel_date_epoch="1900")
-            cur.execute.assert_not_called()
+            with self.subTest(rows=rows, numeric=numeric, dates=dates):
+                with self.assertRaises(T03StoreError):
+                    x.stage_and_reconcile_xw1_rows(cur, scope=self.scope, workbook_id="w", rows=rows,
+                            numeric_columns=numeric, date_columns=dates, excel_date_epoch="1900")
+                cur.execute.assert_not_called()
+        cur = Mock()
+        with self.assertRaises(T03StoreError):
+            x.stage_and_reconcile_xw1_rows(cur, scope=self.scope, workbook_id="w", rows=[{"n": "1"}],
+                    numeric_columns=[], locale="unknown")
+        cur.execute.assert_not_called()
+        cur.connection.autocommit = True
+        with self.assertRaisesRegex(T03StoreError, "TRANSACTION_REQUIRED"):
+            x.stage_and_reconcile_xw1_rows(cur, scope=self.scope, workbook_id="w", rows=[{"n": "1"}], numeric_columns=["n"])
+        cur.execute.assert_not_called()
+        cur = Mock()
+        cur.fetchone.return_value = None
+        with self.assertRaisesRegex(T03StoreConflictError, "INVALID_STATE_FOR_STAGING"):
+            x.stage_and_reconcile_xw1_rows(cur, scope=self.scope, workbook_id="w", rows=[{"n": "1"}], numeric_columns=["n"])
+        self.assertEqual(cur.execute.call_count, 1)
+        self.assertNotIn("INSERT INTO", cur.execute.call_args.args[0])
 
     def test_mapping_and_restore_reject_bad_id(self):
         for ident in (None, "", "  ", True):
