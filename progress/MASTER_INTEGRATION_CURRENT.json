@@ -35158,5 +35158,77 @@
     "new_product_tests_this_sync": 0,
     "product_code_change_this_sync": false,
     "scope": "Existing E10-09 evidence and residual work synchronized; no acceptance or gate change."
+  },
+  "h01_xw1_staging_obl_server_clock_20261214": {
+    "date": "2026-12-14",
+    "canonical_parent": "fd7f512acc00ad155b1f815c52659791042a7cb5",
+    "canonical": "74bda9a1d4769884940c5fad3514fbff2875b9a3",
+    "tree": "856ef0e2f300325ee54aa35e230f9608553ee935",
+    "manifest": "b8515c4af4e0a2b1c31d4a2c1e75172348c3145f",
+    "manifest_count": 643,
+    "classification": "CANONICAL_SCOPED_D0_SOURCE_NOT_ACCEPTANCE",
+    "transfers": [
+      {
+        "ids": [
+          "WT-XW1-04",
+          "WT-XW1-05"
+        ],
+        "source_path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+        "source_blob": "df37a73fbdaebe71741e7f9f1910b318ff43fbdb",
+        "symbol": "stage_and_reconcile_xw1_rows",
+        "canonical": "3e9fd5840ab9f8eac49e8b3e912acadabffc7bf5",
+        "receipt": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/74bda9a1d4769884940c5fad3514fbff2875b9a3/catalog/revisions/H01_XW1_STAGING_GUARD_20261214.json",
+        "logs": [
+          "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/3e9fd5840ab9f8eac49e8b3e912acadabffc7bf5/tests/evidence/H01_XW1_STAGING_GUARD_20261214.log"
+        ],
+        "methods": 2,
+        "classification": "SCOPED_EXACT_SOURCE_FRAGMENT_D0_PASS_NOT_ACCEPTANCE",
+        "remaining": {
+          "WT-XW1-04": "Kanonik staging satır/sayı/tarih ve CAS koruması hazır; özgün F03/fixture_date_03, fiziksel PG staging/rollback/tenant, sayısal ve Excel parity oracle.",
+          "WT-XW1-05": "Kanonik staging state claim ve satır/digest koruması hazır; özgün duplicate/layout fixture, mapping binding, fiziksel mutabakat/rollback ve RT-039/041."
+        }
+      },
+      {
+        "ids": [
+          "WT-OBL-04",
+          "WT-OBL-06"
+        ],
+        "source_path": "product/ai-company-os-backend/app/engines/worktypes/postgres_obl_obligation_engine.py",
+        "source_blob": "7ac73c4991990d13995be6aaf52a0fa0db62b2b0",
+        "symbol": "generate_obligation_notification_draft; evaluate_obligation_escalation",
+        "canonical": "57b82561beef2c1b1fb24566c7bd2a78a9db9e88",
+        "receipt": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/57b82561beef2c1b1fb24566c7bd2a78a9db9e88/catalog/revisions/H01_OBL_SERVER_CLOCK_20261214.json",
+        "logs": [
+          "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/57b82561beef2c1b1fb24566c7bd2a78a9db9e88/tests/evidence/H01_OBL_SERVER_CLOCK_20261214.log",
+          "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/57b82561beef2c1b1fb24566c7bd2a78a9db9e88/tests/evidence/H01_OBL_SERVER_CLOCK_MIXED_20261214.log"
+        ],
+        "methods": 14,
+        "classification": "SCOPED_EXACT_FULL_OBL_MODULE_D0_PASS_NOT_ACCEPTANCE",
+        "remaining": {
+          "WT-OBL-04": "Kanonik taslak durum ve saat/readback koruması hazır; G03/HOB özgün negatif fixture, gerçek hukuk provenance/uyarı yetkisi ve kalıcı fiziksel oracle.",
+          "WT-OBL-06": "Kanonik DB saatinden eskalasyon taslak readout bağlantısı hazır; fiziksel PG güvenilir saat/üretim TZDB, gerçek Legal/QA yetkisi ve kalıcı yetkili eskalasyon/effect oracle."
+        }
+      }
+    ],
+    "counts": {
+      "total": 179,
+      "done": 126,
+      "hold": 48,
+      "blocked": 5,
+      "delta_done": 0
+    },
+    "tests": {
+      "existing_methods_revalidated": 16,
+      "new_methods": 0,
+      "passed": 16,
+      "scope": "2 exact XW1 source fragment methods; 14 full OBL module methods with T03/RLS/cursor doubles",
+      "physical_pg": "NOT_RUN",
+      "original_oracles": "NOT_RUN",
+      "full_app": "NOT_RUN"
+    },
+    "e10_review": "Old base; preserve both disjoint shared test method edits; no transfer or acceptance",
+    "source_diff_rows": 42,
+    "source_diff_changed_rows": 10,
+    "rollback": "Normal scoped revert; no migration or data mutation"
   }
 }

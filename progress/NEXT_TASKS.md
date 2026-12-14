@@ -1,3 +1,11 @@
+## 2026-12-14 — XW1 staging ve OBL sunucu saati kanonik aktarımı
+
+- Kanonik `74bda9a1d4769884940c5fad3514fbff2875b9a3`, manifest 643/643 path/size; XW1 `3e9fd5840ab9f8eac49e8b3e912acadabffc7bf5`, OBL `57b82561beef2c1b1fb24566c7bd2a78a9db9e88`; UTF-8 byte count receipt düzeltmesi kaynak/test değiştirmedi. 5 ürün dosyası değişti, 16/16 mevcut test metodu PASS (2 exact kaynak parçası + 14 tam OBL modülü; T03/RLS/cursor doubles), yeni metot 0. Tam uygulama/physical PG/özgün oracle NOT_RUN.
+- WT-XW1-04/05: eksik sayı/satır/locale ve transaction/state guard; WT-OBL-04/06: DB clock ve mevcut eskalasyon, state/readback guard. 4 stable ID HOLD; 179 görev / 126 DONE / 48 HOLD / 5 BLOCKED, kabul artışı yok.
+- E10-09 izole aday eski tabanda; ortak test dosyasındaki ayrık metotlar korunarak dar uzlaştırma gerekir. Fiziksel migration, idempotency, template authority ve eşzamanlı PG açık. [XW1](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/74bda9a1d4769884940c5fad3514fbff2875b9a3/catalog/revisions/H01_XW1_STAGING_GUARD_20261214.json) · [OBL](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/57b82561beef2c1b1fb24566c7bd2a78a9db9e88/catalog/revisions/H01_OBL_SERVER_CLOCK_20261214.json). Normal scoped revert, main/CI/PROD yok.
+
+---
+
 ## 2026-12-14 — E10-09 izole kota adayı / tablo eşitlemesi
 
 - Kanonik `fd7f512acc00ad155b1f815c52659791042a7cb5` 643; izole aday `66321ba3acb04a9a9a7be9257ffe7af23a4839f4` 644/644 path/size. 14/14 kayıtlı cursor/T03/RLS double birim PASS, 1/1 uyarlanmış metot önceki replay; yeni test bu eşitlemede yok.
