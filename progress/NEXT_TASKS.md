@@ -1,3 +1,20 @@
+# Güncel iş kuyruğu — H01 IV revizyonu | 14.12.2026
+
+- [Normatif karar](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/a0eff7ed1836ba84a94a24436acbfe2345279811/decisions/CEO/H01_IV_REQUIREMENT_REMOVAL_20261214.md); bağımsız IV zorunluluğu kaldırıldı; QA/teknik kanıt ve H01, gerçek Security/otorite şartları korunur.
+- Kanonik `a0eff7ed1836ba84a94a24436acbfe2345279811`; Antigravity doküman eşitlemesi `fec32f04cc82bb9267fd62fff01b7942801950f9`; kaynak manifestleri değişmedi (637/641). Bu, ürün kodu birleşimi değildir.
+- Ana GOAL blob `ba2ac56e522c4b475215803fc54a6a6b929ddb20`; 179 sabit iş, 141 fonksiyon, 24 alan, 12 yeniden türetilmiş görünüm. 126 işin aktif çalışma metni eşitlendi. 122 DONE, 52 HOLD, 5 BLOCKED, 0 READY, 0 IN_PROGRESS; değişen statü/bağımlılık yok. IV metriği N/A, tarihsel 0/7 korunur. MVP 0/11, Core 12/16, UI 21/40, CL06 4/10, W8 3/8 değişmedi. Fiziksel ürün testi veya kabul artışı yok.
+- GOAL JSON'da `sheets` tam veridir. `next_tasks.workbook_views` aynı veriyi tekrarlayan önbellek yerine JSON Pointer alias kullanır; `derive_next_tasks.cjs --views` 12/12 tabloyu aynen türetir. Eski okuyucu doğrudan `workbook_views.*.rows` bekliyorsa `sheets` veya türetme çıktısına geçmelidir.
+- Ana fonksiyon, bakım, mimari ve 12 CSV görünümü aynı JSON'dan türetildi. Excel üretimi: mevcut `scripts/governance/export_next_tasks.py` ile `--xlsx`; bu tur gerçek XLSX export edilmedi.
+- Ürün E08/QA/verdict/receipt/release davranışındaki IV sıra/rol değişikliği ve testler hâlâ açık. Teknik HOLD kendiliğinden kalkmaz.
+
+---
+
+READY: 0. Mevcut 57 açık iş için `views/06_blocked.csv`, tam fonksiyonlar için `views/08_functions.csv`, bakım için `views/10_maintenance.csv`. Yeni ayrı IV onayı talep edilmez; eksik gerçek teknik koşullar kanıtla çözülür.
+
+---
+
+## Tarihsel önceki kayıtlar
+
 ## 2026-12-13 — Temiz 613/614 manifest bütünlüğü ve T03/T04 store sıkılaştırması
 
 - Kanonik `91d1e6068cc08a71f92a37c23acf0e4e7269b8e9` (manifest `9d7d863087e39b204f1edc4ced1f73f330107cf7`, `613/613 MATCH` — 11 `__pycache__/*.pyc` temizlendi) ve birleşik aday `8793a0d8f1762350ecd8cb578e19bde40b7a3f0f` (manifest `a9b30f48bfc37e7953f8daae4923e098ac0e72bc`, `614/614 MATCH`; tek fark `C1` `package-lock.json`).

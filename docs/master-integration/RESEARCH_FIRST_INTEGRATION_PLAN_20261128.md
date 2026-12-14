@@ -1,3 +1,11 @@
+# Güncel H01 IV kabul politikası — 14.12.2026
+
+[Normatif karar](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/a0eff7ed1836ba84a94a24436acbfe2345279811/decisions/CEO/H01_IV_REQUIREMENT_REMOVAL_20261214.md). Aşağıdaki önceki planın ayrı IV onayı, IV reviewer zorunluluğu ve bağımsız IV kabul metriği hükümleri bu kararla değişmiştir. Güncel kritik zincir: kalıcı sonuç → QA/teknik kanıt → H01 kararı. T10, E08, MI-10 ve C05 stable ID korunur; Security, root custody, gerçek IAM/ORG, T1, C07, gerçek C08, C05 teknik şartları ve lisans korunur. Tarihsel 0/7 IV metriği N/A; eski kanıtlar korunur. Ürün davranışı değişikliği ve testleri ayrıca gerçekleştirilmelidir.
+
+---
+
+## Önceki plan (tarihsel metin)
+
 # AI COMPANY OS — Detaylı ana entegrasyon ve geliştirme planı | 28.11.2026
 Durum: H01'in planı kaydetme talebiyle sürümlenen uygulama planı. Yeni normatif mimari, yürütme izni, kabul, atama veya CI izni değildir. 21 alan, 63 alt modül, 24 teknik alan, 3 WorkType, 8 faz, özgün 8 hat, A–G ve MI-01–MI-10 korunur. Aşağıdaki 40 başlık ve T01–T12 yalnız plan içi takip etiketleridir; kanonik görev/kapı ID'lerini değiştirmez. Mevcut CEO/ADR/security kuralları üstündür.
  

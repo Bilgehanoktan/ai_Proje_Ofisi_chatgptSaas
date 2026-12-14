@@ -46,3 +46,7 @@ Her projede mevcut takip dosyası varsa genişlet; yoksa progress/FUNCTION_REGIS
 ```
 
 AI Company OS: preserve INT-E01–10, T01–12, CL01–07, 125 operational function IDs and existing acceptance denominators. Initial maintenance text is proposed diagnostic guidance. Exact symbol/API/DB/event and test command binding remain incomplete, so not yet an executable repair catalog.
+
+
+## AI Company OS özel H01 IV revizyonu (14.12.2026)
+[Normatif karar](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/a0eff7ed1836ba84a94a24436acbfe2345279811/decisions/CEO/H01_IV_REQUIREMENT_REMOVAL_20261214.md). Bu projede ayrı IV onayı artık zorunlu değildir. Teknik kanıt ve QA/H01; gerçek Security, lisans, root custody, IAM/ORG, tenant/fencing/T1, rollback ve negatif doğrulama korunur. Aktif envanter 141 stable function ID, 179 iş ID. GOAL JSON tek ana kayıt; tüm 12 görünüm `sheets` altında, nested workbook_views JSON Pointer alias. Excel/CSV mevcut türetme motorundan üretilir. Diğer projelere otomatik kabul politikası değişikliği yok.

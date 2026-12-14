@@ -93,9 +93,37 @@
     "source_manifest_entries": 637
   },
   "migration": {
-    "goal_and_master_json": "PENDING_FULL_SYNC_LARGE_FILE_TRANSPORT; apply this explicit active scope overlay; do not alter historic proof or statuses",
-    "derived_views": "PENDING_GENERATION",
-    "runtime": "NOT_RUN; existing E08, QA, verdict, receipt, release, DB and UI controls need exact code/test migration"
+    "goal_and_master_json": "SYNCHRONIZED_POLICY_AND_ACTIVE_VIEWS",
+    "derived_views": "12/12 RECOMPUTED, CSV BLOBS PREPARED; publication atomic with GOAL",
+    "runtime": "NOT_RUN; product E08/QA/verdict/receipt/release/DB/UI policy implementation open",
+    "workbook": "No tracked XLSX in governance tree; existing export_next_tasks.py produces 12-view XLSX from current GOAL. Actual XLSX not exported in this turn."
   },
-  "rollback": "Scoped normal revert of linked commits; no runtime schema changes."
+  "rollback": "Scoped normal revert of linked commits; no runtime schema changes.",
+  "synchronization": {
+    "goal_blob": "ba2ac56e522c4b475215803fc54a6a6b929ddb20",
+    "prior_goal_blob": "c619b70be102e53c762bd5b14f8e6b2c511032e2",
+    "master_policy_commit": "7b2bb99a72cd67c24db8334ebb3d92947a0b04e4",
+    "candidate_document_commit": "fec32f04cc82bb9267fd62fff01b7942801950f9",
+    "reporting_commit": "09a1b214a8a9fbc2c8644f77d7ae0ddcedf40463",
+    "tracker_blob": "c34b9fab74d1385bc94e4e172def647923a78c52",
+    "functions_csv": "1d56ddf96f6e0e956d3f8f5fc262483d4a5c2fbe",
+    "maintenance_csv": "2a924093ec197e6d4aeb8c654bd234afe7a1457f",
+    "source_scope": "Policy and governance only; product manifests unchanged",
+    "view_storage": "12 top-level sheets carry full data; next_tasks.workbook_views uses JSON Pointer aliases. Original derive engine reconstructs 12/12 exactly; consumers must resolve alias or use --views.",
+    "counts": {
+      "tasks": 179,
+      "functions": 141,
+      "views": 12,
+      "areas": 24,
+      "changed_task_texts": 126,
+      "DONE": 122,
+      "HOLD": 52,
+      "BLOCKED": 5,
+      "READY": 0
+    },
+    "status_delta": 0,
+    "acceptance_delta": 0,
+    "product_tests": 0,
+    "full_original_json_transport": "FAILED_H2; compact duplicate-cache-free JSON succeeded"
+  }
 }

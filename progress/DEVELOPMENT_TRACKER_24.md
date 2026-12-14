@@ -1,6 +1,6 @@
-# 24 Teknik Alan — TRACK-20261214-ORDINAL-REVIEW
+# 24 Teknik Alan — H01 IV politikası eşitlemesi | 14.12.2026
 
-14 Aralık 2026 · Kanonik `651175bc1c9d4930f77daef8373aa4ab56ae7484` · Governance ebeveyni `a85b93a5b0405ad20035065871e6659ed4788c69`. 24/24 alan değerlendirildi, 22 kaynak puanı değişti, tasarım puanları değişmedi. Mevcut rubric 0/25/50/75/100 korunur. Puanlar tamamlanma yüzdesi değildir; yeni ürün kabulü veya görev kapanışı yok. Fiziksel DEV kanıtları yeniden koşulmadı.
+Normatif [H01 kararı](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/a0eff7ed1836ba84a94a24436acbfe2345279811/decisions/CEO/H01_IV_REQUIREMENT_REMOVAL_20261214.md). 24/24 alan; önceki ordinal inceleme ve fiziksel DEV kanıtları korunur. Bağımsız IV kabul metriği N/A (tarihsel 0/7). Kaynak ordinal ortalaması 64.58 / 100; tasarım ordinal ortalaması 71.88 / 100. Bu değerler tamamlanma oranı değildir. Yeni test veya kabul yok. GOAL blob: `ba2ac56e522c4b475215803fc54a6a6b929ddb20`.
 
 | ID | Alan | Tasarım (önceki → güncel) | Kaynak (önceki → güncel) | Δ kaynak | Güncel kanıt kapsamı | Kalan |
 |---:|---|---:|---:|---:|---|---|
@@ -18,22 +18,16 @@
 | 12 | Event Store & Messaging | 75 → 75 | 50 → 75 | +25 | Fiziksel PG16 outbox first/dedup, idempotency mismatch ve order gap reddi; result replay/anchor conflict. | Yetkili gerçek event consumer/replay ve kalıcı korumalı işlem kabulü. |
 | 13 | Memory & Knowledge | 75 → 75 | 25 → 50 | +25 | Kanonik retrieval restore 60/60 yerel D0; Memory Studio fiziksel HTTP 200 CURRENT, retrieval_allowed=false. | Gerçek yetkili retrieval, provenance, ACL ve runtime tüketimi. |
 | 14 | Security & IAM | 75 → 75 | 25 → 75 | +50 | PG16 session/ORG ve RLS, Chrome iptal edilmiş oturum 403, cross-tenant 403, rol ayrımı ve client clock/reviewer reddi. | Gerçek dış issuer/custody, atomik ORG üyelik revizyonu, bağımsız Security/IV ve gerçek T1. |
-| 15 | Independent Verifier | 75 → 75 | 25 → 50 | +25 | Fiziksel D0 QA→IV sırası ve SoD reddi, IV/H01 HOLD; gerçek bağımsız otorite yok. | Bağımsız anahtar/custody, C05 ve IV 7 kriteri. |
+| 15 | QA / Teknik kanıt doğrulaması (tarihsel IV) | 75 → 75 | 25 → 50 | +25 | Fiziksel D0 QA→IV sırası ve SoD reddi, IV/H01 HOLD; gerçek bağımsız otorite yok. \| Ayrı IV şartı kaldırıldı; teknik uygulama ve gerçek Security açık. | Mevcut QA/verdict/receipt/release teknik bağlantıları; H01 nihai karar. Ayrı IV onayı kaldırıldı; Security, custody ve C05 teknik şartları korunur. |
 | 16 | SaaS & Multi-Tenant | 75 → 75 | 25 → 75 | +50 | PG16 tenant izolasyonu, abonelik/template/quota/provision ve negatif quota; Organization Studio canlı readback. | Gerçek IAM/ORG, yetkili lifecycle, müşteri kullanımı ve SaaS kabulü. |
 | 17 | Ürün ve iş modülleri | 75 → 75 | 25 → 75 | +50 | RESEARCH D0 uçtan uca; EXCEL_XW1 ingest/mapping/stage/import HOLD ve OBL DST/taslak fiziksel PG16. | Üç WorkType gerçek yayın/teslim ve her özgün oracle/IV/H01. |
 | 18 | Dış sistem entegrasyonları | 75 → 75 | 0 → 25 | +25 | ERP_WEBHOOK connector metadata fiziksel DEV kaydı mevcut; egress_allowed=false. | Gerçek güvenli connector, yetki, lisans, ağ ve dış etki kabulü. |
 | 19 | Finans & Billing | 75 → 75 | 25 → 75 | +50 | PG16 reserve/settle/release/capacity ve Finance Studio 200; billing charge_allowed=false; ledger readback fiziksel. | E09-05/06 atomik bütçe kriterleri, gerçek provider receipt, billing/harcama yetkisi. |
-| 20 | Test & QA | 75 → 75 | 25 → 75 | +50 | Kayıtlı 159/159 signed roster, 61/61 PG, 32/32 W8; Chrome ve fiziksel PG16 QA/SoD; 12/12 son hedefli. | Son HEAD tam resmî regresyon, W8 C07/C08/C05 ve bağımsız kabul; test sayıları toplanmaz. |
+| 20 | Test & QA | 75 → 75 | 25 → 75 | +50 | Kayıtlı 159/159 signed roster, 61/61 PG, 32/32 W8; Chrome ve fiziksel PG16 QA/SoD; 12/12 son hedefli. | Son HEAD tam resmî regresyon, W8 C07/C08/C05 teknik şartları, Security ve H01 kabulü; test sayıları toplanmaz. |
 | 21 | DevOps & Infrastructure | 75 → 75 | 25 → 75 | +50 | DEV PG16 OCI WSL, native/lock kayıtları, Next production build ve Chrome çalışma ortamı; PROD deploy kapalı. | CL05/CL06 kalan bağımsız güvenlik/lisans/native/lock ve resmî W8 zinciri; PROD yok. |
 | 22 | Monitoring & Observability | 50 → 50 | 25 → 50 | +25 | PG16 observability event p95_latency_ms ve readiness D0 kaydı; canlı studio freshness/UNKNOWN. | Gerçek metrik toplama, alerting/tracing, operasyonel SLO ve kabul. |
 | 23 | Backup & Disaster Recovery | 75 → 75 | 25 → 50 | +25 | PG16 backup metadata ve verify_backup_restore_precheck, yanlış SHA reddi; EXCEL quarantine restore ayrı DEV kapsamı. | Gerçek yedek geri yükleme, RPO/RTO, disaster recovery ve yetkili restore. |
 | 24 | Teknik katalog & dokümantasyon | 75 → 75 | 75 → 75 | 0 | 141 sabit fonksiyon, 179 takip ID, 12 türetilmiş görünüm; kanonik 637 manifest girdisi ve mevcut bakım kayıtları. | Exact oracle/katalog/kanıt boşluklarını kapat; tasarım ve artefakt kabulü ayrı. |
-
-**Eşitleme sınırı:** `GOAL_INTEGRATION.json` içindeki `24 Alan` kopyası büyük dosya aktarımı bağlantı hatası nedeniyle henüz güncellenemedi (`HOLD`). Güncel 24 alanın kaynağı `DEVELOPMENT_TRACKER_24.json` / `.md` / `.csv` dosyalarıdır. Görev kuyruğu ve kabul kayıtları değiştirilmedi.
-
-Exact kanıt referansları: [JSON](DEVELOPMENT_TRACKER_24.json) · [Excel uyumlu CSV](DEVELOPMENT_TRACKER_24.csv). Formal kabul metrikleri ve kuyruk değişmedi.
-
----
 
 ## Tarihsel TRACK-0227 (değiştirilmedi)
 

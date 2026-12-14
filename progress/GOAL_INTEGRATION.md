@@ -1,3 +1,16 @@
+# 14.12.2026 — H01 IV revizyonu / güncel eşitlenmiş görünüm
+
+- [Normatif karar](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/a0eff7ed1836ba84a94a24436acbfe2345279811/decisions/CEO/H01_IV_REQUIREMENT_REMOVAL_20261214.md); bağımsız IV zorunluluğu kaldırıldı; QA/teknik kanıt ve H01, gerçek Security/otorite şartları korunur.
+- Kanonik `a0eff7ed1836ba84a94a24436acbfe2345279811`; Antigravity doküman eşitlemesi `fec32f04cc82bb9267fd62fff01b7942801950f9`; kaynak manifestleri değişmedi (637/641). Bu, ürün kodu birleşimi değildir.
+- Ana GOAL blob `ba2ac56e522c4b475215803fc54a6a6b929ddb20`; 179 sabit iş, 141 fonksiyon, 24 alan, 12 yeniden türetilmiş görünüm. 126 işin aktif çalışma metni eşitlendi. 122 DONE, 52 HOLD, 5 BLOCKED, 0 READY, 0 IN_PROGRESS; değişen statü/bağımlılık yok. IV metriği N/A, tarihsel 0/7 korunur. MVP 0/11, Core 12/16, UI 21/40, CL06 4/10, W8 3/8 değişmedi. Fiziksel ürün testi veya kabul artışı yok.
+- GOAL JSON'da `sheets` tam veridir. `next_tasks.workbook_views` aynı veriyi tekrarlayan önbellek yerine JSON Pointer alias kullanır; `derive_next_tasks.cjs --views` 12/12 tabloyu aynen türetir. Eski okuyucu doğrudan `workbook_views.*.rows` bekliyorsa `sheets` veya türetme çıktısına geçmelidir.
+- Ana fonksiyon, bakım, mimari ve 12 CSV görünümü aynı JSON'dan türetildi. Excel üretimi: mevcut `scripts/governance/export_next_tasks.py` ile `--xlsx`; bu tur gerçek XLSX export edilmedi.
+- Ürün E08/QA/verdict/receipt/release davranışındaki IV sıra/rol değişikliği ve testler hâlâ açık. Teknik HOLD kendiliğinden kalkmaz.
+
+---
+
+## Tarihsel önceki kayıtlar (değiştirilmeden saklanmıştır)
+
 ## 2026-12-13 — 26 görev kaynak/DEV kanıt uzlaştırması
 
 26/26 source symbol + report field mapped; 20 prior DEV claims retained separately; 6 external HOLD. Original oracles unresolved, no DONE promotion. 122 DONE / 52 HOLD / 5 BLOCKED / 0 PLANNED; 179 IDs; 12 views. No product test, no acceptance delta. Snapshot: 2026-12-13-planned26-evidence-reconciled-634-6ec4ff0a.

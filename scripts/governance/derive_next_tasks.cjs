@@ -40,5 +40,19 @@ function deriveViews(c){
  const project=name=>({...c.sheets[name],rows:rows.map(x=>Object.fromEntries(c.sheets[name].columns.map(k=>[k,x[k]])))});
  return {...d,views:{"Yönetim Paneli":{title:"Yönetim Paneli",columns:["Ölçüm","Değer","Sınır"],rows:dash},"Sıradaki İşler":view("READY only",d.ready),"Aktif İşler":view("IN_PROGRESS — verified lease",d.tasks.filter(x=>x.execution_state==="IN_PROGRESS")),"Kritik Yol":{...c.sheets["Kritik Yol"],rows:c.sheets["Kritik Yol"].rows.map(row=>({...row,"İlgili iş ID":d.tasks.filter(x=>x.critical_path.startsWith(row["Aşama"]+" ")&&x.execution_state!=="DONE").map(x=>x.id).join("; "),"Tamamlanan iş ID":d.tasks.filter(x=>x.critical_path.startsWith(row["Aşama"]+" ")&&x.execution_state==="DONE").map(x=>x.id).join("; ")}))},"Paralel İşler":view("Independent READY actions — no shared writer authority",d.ready),"Engellenen İşler":view("BLOCKED/HOLD/PARTIAL/NOT_RUN",d.tasks.filter(x=>["HOLD","BLOCKED","PARTIAL","NOT_RUN"].includes(x.execution_state))),"Tamamlanan İşler":view("DONE — only scoped proof",d.tasks.filter(x=>x.execution_state==="DONE")),"Ana Fonksiyonlar":{title:"Ana Fonksiyonlar",columns:cols,rows},"Geçmiş Testler":c.sheets["Geçmiş PASS İncelemesi"],"Arıza ve Bakım":project("Arıza ve Bakım"),"Mimari Eşleme":project("Mimari Eşleme"),"Kaynak Farkları":c.sheets["13 Kaynak Farkı"]}};
 }
-module.exports={deriveQueue,deriveViews};
-if(require.main===module){const fs=require('node:fs');const args=process.argv.slice(2);const path=args.find(x=>!x.startsWith('--'))||'progress/GOAL_INTEGRATION.json';const j=JSON.parse(fs.readFileSync(path,'utf8'));const d=deriveViews(j);console.log(JSON.stringify(args.includes('--views')?d.views:{snapshot:j.next_tasks.snapshot_id,stats:d.stats,ready:d.ready},null,2));}
+function materializeWorkbookViews(c){
+ const v=deriveViews(c).views;
+ if(c.next_tasks.workbook_views_storage?.format==="JSON_POINTER_ALIAS_V1"){
+  const aliases=c.next_tasks.workbook_views;
+  if(Object.keys(v).length!==Object.keys(aliases).length)throw Error("VIEW_ALIAS_COUNT_MISMATCH");
+  for(const [k,view] of Object.entries(v)){
+   const alias=aliases[k],expected="#/sheets/"+k.replace(/~/g,"~0").replace(/\//g,"~1");
+   if(alias?.$ref!==expected||alias?.row_count!==view.rows.length||JSON.stringify(c.sheets[k])!==JSON.stringify(view))throw Error("VIEW_ALIAS_MISMATCH:"+k);
+  }
+ }
+ const result={...c,next_tasks:{...c.next_tasks,workbook_views:v}};
+ delete result.next_tasks.workbook_views_storage;
+ return result;
+}
+module.exports={deriveQueue,deriveViews,materializeWorkbookViews};
+if(require.main===module){const fs=require('node:fs');const args=process.argv.slice(2);const path=args.find(x=>!x.startsWith('--'))||'progress/GOAL_INTEGRATION.json';const j=JSON.parse(fs.readFileSync(path,'utf8'));const d=deriveViews(j);console.log(JSON.stringify(args.includes('--materialize')?materializeWorkbookViews(j):args.includes('--views')?d.views:{snapshot:j.next_tasks.snapshot_id,stats:d.stats,ready:d.ready},null,2));}
