@@ -1,3 +1,11 @@
+# 14.12.2026 — Yedi kalan görev: kanonik D0 kaynak entegrasyonu
+
+- Kanonik `fe4d62b5705be541fd6797b8137d63c7f7c22285`; 639/639 manifest path/size; 24/24 hedefli D0 unit PASS (14 yeni, 10 yeniden doğrulama); fiziksel PG NOT_RUN. [Katalog ve kalan şartlar](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/fe4d62b5705be541fd6797b8137d63c7f7c22285/catalog/revisions/H01_XW1_OBL_BOUNDARIES_20261214.json) · [Ham test](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/fe4d62b5705be541fd6797b8137d63c7f7c22285/tests/evidence/H01_RESIDUAL_BOUNDARIES_20261214.log).
+- E10-09, E10-14, WT-XW1-02/04/09, WT-OBL-03/06 için kaynak ve kanıt işlendi; gerçek kabul HOLD. 179 takip: 122 DONE, 52 HOLD, 5 BLOCKED; kabul delta 0. Aylık kota dönemi, gerçek backup/restore, server-backed mapping/release yetkisi, özgün oracle ve güvenilir eskalasyon bağlamı açık.
+- Ana JSON blob `18418844b8ee1f703667e00511adc10cf82dc309`; etkilenen CSV görünümleri eşitlendi. RESEARCH 622 kayıt (21 fark); Antigravity 641 (13 fark); 34 karşılaştırma satırı. Ayrı IV onayı N/A, teknik/QA/Security ve H01 şartları korunur. Tam byte rehash/Excel binary export NOT_RUN.
+
+---
+
 # 14.12.2026 — Güncel tüm tablolar / kaynak uzlaştırması
 
 - Kanonik `a0eff7ed1836ba84a94a24436acbfe2345279811` 637/637 path/size; RESEARCH `395f7ce922c2df9d6d15cb8cbeabcbc1f13a23ee` 622 kayıt, 618 aynı / 19 fark; Antigravity `fec32f04cc82bb9267fd62fff01b7942801950f9` 641 kayıt, 630 aynı / 11 fark. 30 karşılaştırma satırı; tam byte rehash NOT_RUN.
