@@ -354,3 +354,7 @@ Cancellation during/after commit is classified as UNKNOWN; cleanup cannot mask t
 
 ## 2026-12-09 — E02-07 transaction postimage and receipt boundary
 Existing T1 coordinator rejects noncanonical persisted run state, counters and commit receipts before committing. Two affected negative methods reproduce six baseline failures; 27/27 selected D0 tests pass with the fix. [Function, maintenance, rollback and evidence](../../catalog/revisions/H01_INT_E02_07_TRANSITION_RECEIPT_20261209.json). No normative/API/schema/dependency change, actual protected commit or independent acceptance.
+
+
+## H01 — IV zorunluluğu revizyonu (14.12.2026)
+[Normatif H01 kararı](../../decisions/CEO/H01_IV_REQUIREMENT_REMOVAL_20261214.md) önceki ayrı IV onay/bekleme hükümlerinden üstündür. QA ve teknik kanıt doğrulaması → H01 nihai karar; Security, gerçek otorite, T1, build, test ve lisans şartları korunur. Tarihsel IV kanıtları ve stable ID'ler korunur; IV onayı N/A, otomatik PASS/DONE yok. Ürün kodu ve kabul koşullarının teknik uygulaması ayrıca kanıtlanır.

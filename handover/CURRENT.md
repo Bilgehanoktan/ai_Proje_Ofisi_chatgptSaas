@@ -323,3 +323,7 @@ Exact P08 source restored (d3706810); 12/12 input pins, 22/22 selected D0 local 
 ## 2026-12-14 — E10-03/E10-06 exact CAS source transfer
 - Exact candidate `23937cdeffc13ee512d018776098edf9f023c607` scoped source, product regression, manifest and physical runner transferred. [Physical PG16 DEV receipt](../tests/evidence/e10-03-race-20261214/H01_E10_03_PHYSICAL_PG16_RACE_20261214.json) SHA-256 `029e01c70e18ae244d6ea344420ed56d3a91dbf4eae8bb4ff373c07ff7a9c776`; 9/9 source pins + runner verified; physical conflict/winner/readback/retry rev2. 7/7 runner evidence and reported 8/8 original product regression preserved; no new execution. [Catalog and maintenance](../catalog/revisions/H01_E10_03_MEMBERSHIP_CAS_20261214.json).
 - No schema/API/dependency change, real issuer/grant, protected COMMIT, independent Security/IV or task DONE promotion. Next: verify actual issuer/current ORG and combined E10-06 scope negatives; do not repeat unchanged CAS physical proof. Normal scoped revert; no persisted revision reset.
+
+
+## H01 — IV zorunluluğu revizyonu (14.12.2026)
+[Normatif H01 kararı](../decisions/CEO/H01_IV_REQUIREMENT_REMOVAL_20261214.md) önceki ayrı IV onay/bekleme hükümlerinden üstündür. QA ve teknik kanıt doğrulaması → H01 nihai karar; Security, gerçek otorite, T1, build, test ve lisans şartları korunur. Tarihsel IV kanıtları ve stable ID'ler korunur; IV onayı N/A, otomatik PASS/DONE yok. Ürün kodu ve kabul koşullarının teknik uygulaması ayrıca kanıtlanır.
