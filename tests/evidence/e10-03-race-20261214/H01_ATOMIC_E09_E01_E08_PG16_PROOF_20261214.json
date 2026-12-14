@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-14",
+  "status": "PASS",
+  "pg_version": "16.16-1.pgdg12+1",
+  "socket_only": true,
+  "forced_rls": true,
+  "paket_a_e09_05_06": {
+    "concurrent_reservation_race": [
+      {
+        "outcome": "CONFLICT",
+        "run_id": "run-race-1",
+        "backend_pid": 509,
+        "reason": "E09_CAPACITY_EXCEEDED"
+      },
+      {
+        "outcome": "COMMITTED",
+        "run_id": "run-race-2",
+        "backend_pid": 510,
+        "fence": 1
+      }
+    ],
+    "distinct_writer_backends": true,
+    "double_settlement_blocked": true,
+    "double_settlement_reason": "E04_RUN_ALREADY_TERMINAL",
+    "e07_16_finance_readback": {
+      "limit": 1000,
+      "reserved": 0,
+      "settled": 265,
+      "active_runs": 0
+    }
+  },
+  "paket_b_e01_iam_org": {
+    "authorized_create_principal": "human-ceo-a",
+    "atomic_revoke_blocks_subsequent_write": true,
+    "tenant_b_rls_visible_rows": 0
+  },
+  "paket_d_e08_06_backup_restore": {
+    "backup_bytes": 24375,
+    "backup_sha256": "144a0f17377ff9623d5f1e597c7cbaef227e5cc38ae53c50973cc235da7f6fb4",
+    "restored_db": "aicos_d0_restore",
+    "restored_ledger_matches": true,
+    "restored_tenant_b_visible_rows": 0
+  },
+  "independent_security_iv": "HOLD",
+  "prod_commit_ratified": false
+}

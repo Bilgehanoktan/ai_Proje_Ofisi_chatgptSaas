@@ -12,6 +12,7 @@ from app.core.transaction.postgres_t03_workitem_store import T03Scope, T03StoreC
 from app.engines.worktypes.postgres_obl_obligation_engine import (
     compute_dst_aware_recurrence,
     compute_tzdb_deadline,
+    evaluate_obligation_escalation,
     validate_hob_expert_payload,
     validate_obligation_applicability_r27,
 )
@@ -148,6 +149,19 @@ class Xw1OblSaasOracleTests(unittest.TestCase):
         self.assertEqual(str(cm_gap.exception), "ERR_TIMEZONE_GAP")
         rec = compute_dst_aware_recurrence("2026-03-20T10:00:00", "Europe/Berlin", 15)
         self.assertTrue(rec["dst_changed"])
+
+        # WT-OBL-06: escalation boundaries (external notification & legal decision always False)
+        esc_hi = evaluate_obligation_escalation(
+            obligation_id="obl-1", due_utc_epoch=1700010000, server_now_epoch=1700000000, legal_iv_completed=False
+        )
+        self.assertEqual(esc_hi["escalation_level"], "HIGH_24H_HOLD")
+        self.assertFalse(esc_hi["external_notification_allowed"])
+        self.assertFalse(esc_hi["legal_decision_ratified"])
+
+        esc_over = evaluate_obligation_escalation(
+            obligation_id="obl-1", due_utc_epoch=1700000000, server_now_epoch=1700000500, legal_iv_completed=False
+        )
+        self.assertEqual(esc_over["escalation_level"], "CRITICAL_OVERDUE_HOLD")
 
     def test_e10_09_and_e10_14_atomic_quota_and_corrupt_backup_hash(self) -> None:
         scope = T03Scope("t1", "c1", "d0")

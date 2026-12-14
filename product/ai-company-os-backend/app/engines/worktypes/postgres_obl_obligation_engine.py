@@ -273,3 +273,35 @@ def validate_hob_expert_payload(payload: dict[str, Any]) -> dict[str, Any]:
         "bid_allowed": False,
         "external_effect_allowed": False,
     }
+
+
+def evaluate_obligation_escalation(
+    *,
+    obligation_id: str,
+    due_utc_epoch: int,
+    server_now_epoch: int,
+    legal_iv_completed: bool,
+) -> dict[str, Any]:
+    """WT-OBL-06: Deterministic escalation level without external dispatch or legal decision authority."""
+    if due_utc_epoch <= 0 or server_now_epoch <= 0:
+        raise T03StoreError("OBL_06_EPOCH_INVALID")
+    remaining_seconds = due_utc_epoch - server_now_epoch
+    if legal_iv_completed:
+        level = "NONE_REVIEWED_HOLD"
+    elif remaining_seconds <= 0:
+        level = "CRITICAL_OVERDUE_HOLD"
+    elif remaining_seconds <= 24 * 3600:
+        level = "HIGH_24H_HOLD"
+    elif remaining_seconds <= 72 * 3600:
+        level = "MEDIUM_72H_HOLD"
+    else:
+        level = "NORMAL_MONITOR_HOLD"
+    return {
+        "obligation_id": obligation_id,
+        "remaining_seconds": remaining_seconds,
+        "escalation_level": level,
+        "legal_decision_ratified": False,
+        "external_notification_allowed": False,
+        "spend_allowed": False,
+        "bid_allowed": False,
+    }
