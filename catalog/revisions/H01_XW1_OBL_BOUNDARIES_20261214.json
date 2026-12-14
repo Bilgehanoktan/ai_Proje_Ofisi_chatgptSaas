@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-14",
+  "classification": "SCOPED_D0_REVIEW_CANDIDATE_NOT_CANONICAL_OR_ACCEPTANCE",
+  "base": "a0eff7ed1836ba84a94a24436acbfe2345279811",
+  "governance": "70212b5cc0adce845d32eee654c39b01d3699153",
+  "approval": "H01 requested seven residual tasks and approved development; no runtime grants or external effects",
+  "product_source": [
+    {
+      "path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+      "sha256": "e8bf5221c38a4dcd392f4eaa6e439e9d4011bc4acd80d257fe044b272a405859",
+      "bytes": 17388
+    },
+    {
+      "path": "product/ai-company-os-backend/app/engines/worktypes/postgres_obl_obligation_engine.py",
+      "sha256": "f02a1547748d5ff8983f50196e1ac63bb51e472bd135f90cb36555265e1e5bbf",
+      "bytes": 9770
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_h01_xw1_obl_boundaries_20261214.py",
+      "sha256": "8f070ccad47b2f39ff8fb72f293368684dd4b2264b557a38e8c80a33a5d6d782",
+      "bytes": 5137
+    }
+  ],
+  "local_fragment_evidence": {
+    "environment": "Python 3.13.5 / host zoneinfo; extracted source functions; cursor and RLS test doubles, simplified formula graph dependency; no physical DB",
+    "old_methods": 10,
+    "old_pass": 2,
+    "old_failed": 8,
+    "old_failed_assertions": 17,
+    "new_pass": 10,
+    "old_log_sha256": "3417df834759853cf111297b6420182517d6f3ffa834e4e368007eaf569c144c",
+    "new_log_sha256": "103ef2e38539cef407c5bdb1c15c5bb68f76e371ac1fab12a742f5adc7504dae",
+    "function_pre_post_sha256_verified": true,
+    "actual_candidate_imported_module_tests": "NOT_RUN",
+    "physical_postgres": "NOT_RUN",
+    "command": "cd product/ai-company-os-backend && python -m unittest -v tests.test_h01_xw1_obl_boundaries_20261214"
+  },
+  "task_effects": {
+    "WT-XW1-02": "Additional exact persisted formula text comparison; same graph but different operator now conflicts. Real server approver and RT-038/039 HOLD.",
+    "WT-XW1-04": "Finite and grouping-safe decimal; unknown locale rejects instead of ISO fallback. F03 Excel serial-date, precision bound, staging, original fixtures HOLD.",
+    "WT-OBL-03": "Existing gap/fold functions unchanged; exact G02/TZDB evidence HOLD.",
+    "WT-OBL-06": "Draft uses existing DST-aware recurrence and rejects stored UTC epoch drift; escalation/external effects remain HOLD.",
+    "E10-09": "Existing FOR UPDATE deduction; monthly reset/cap separation, real concurrent test and authorized template application remain HOLD.",
+    "E10-14": "Existing metadata hash only; actual backup bytes/restore and RPO/RTO HOLD.",
+    "WT-XW1-09": "Existing quarantine restoration does not authorize release-to-use; real entitlement, technical proof and H01 decision HOLD."
+  },
+  "limits": "No schema, external effect, real grant, release, CI, main, PROD or policy change; no original acceptance promotion. Technical review required before canonical transfer.",
+  "maintenance": {
+    "symptoms": "Invalid grouping or nonfinite value parsed, same dependency graph hides formula change, recurrence shifts local hour.",
+    "diagnosis": "Inspect exact parser/approved formula text/draft due_local vs due_utc; use scoped test command and original PG evidence.",
+    "rollback": "Normal scoped revert on review branch; canonical parent unchanged; no persisted data reset."
+  }
+}

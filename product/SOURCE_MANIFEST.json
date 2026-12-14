@@ -157,7 +157,7 @@
     "status": "SOURCE_TRANSFER_ONLY"
   },
   "doc_revision": "MI03-GATE03-SQL-REGRESSION-R1",
-  "file_count": 637,
+  "file_count": 638,
   "files": {
     "AI_Company_OS_Offline_Demo.html": {
       "bytes": 70327,
@@ -856,12 +856,12 @@
       "sha256": "98f343a78f36ba09344ef81b496a48ce882325b45d701c0459fc8d5c396ebd1c"
     },
     "ai-company-os-backend/app/engines/worktypes/postgres_obl_obligation_engine.py": {
-      "bytes": 9593,
-      "sha256": "f6ed9ea87c2305ff8b7da5a411eb5bb9a30fdedfe0fcdcb1cf9223c8218fd7f5"
+      "bytes": 9770,
+      "sha256": "f02a1547748d5ff8983f50196e1ac63bb51e472bd135f90cb36555265e1e5bbf"
     },
     "ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py": {
-      "bytes": 16275,
-      "sha256": "fa64ace1c7dec536c61b892644acb947e49ccbe51946ff4c1234ff1317c31866"
+      "bytes": 17388,
+      "sha256": "e8bf5221c38a4dcd392f4eaa6e439e9d4011bc4acd80d257fe044b272a405859"
     },
     "ai-company-os-backend/app/main.py": {
       "bytes": 565,
@@ -1130,6 +1130,10 @@
     "ai-company-os-backend/tests/test_fenced_transition_0210.py": {
       "bytes": 9144,
       "sha256": "5ba5f253bf3df39e2cf0daa7781c9d4ac91550cec9bc20a3355cfaf5153b95ac"
+    },
+    "ai-company-os-backend/tests/test_h01_xw1_obl_boundaries_20261214.py": {
+      "bytes": 5137,
+      "sha256": "8f070ccad47b2f39ff8fb72f293368684dd4b2264b557a38e8c80a33a5d6d782"
     },
     "ai-company-os-backend/tests/test_history_readback_0198.py": {
       "bytes": 6541,
@@ -3295,5 +3299,16 @@
     "ORG_ORG06": "a59a15a94b9eaa2bb7687297e9057e286f297ede",
     "SKILL": "cc8bae72ef0f5f47b62b9a9f2fae7fdfb2382603"
   },
-  "version": "0.1.0-draft.6-recovery-r11-task-budget-dev"
+  "version": "0.1.0-draft.6-recovery-r11-task-budget-dev",
+  "h01_xw1_obl_boundaries_20261214": {
+    "classification": "SCOPED_D0_REVIEW_CANDIDATE_NOT_CANONICAL_OR_ACCEPTANCE",
+    "parent": "a0eff7ed1836ba84a94a24436acbfe2345279811",
+    "previous_manifest_blob": "39bd7c16e7dc79dd63e62fdd3116fbbc545b3ccd",
+    "paths": [
+      "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+      "product/ai-company-os-backend/app/engines/worktypes/postgres_obl_obligation_engine.py",
+      "product/ai-company-os-backend/tests/test_h01_xw1_obl_boundaries_20261214.py"
+    ],
+    "local_fragment_test": "10/10 PASS; full repository test NOT_RUN"
+  }
 }

@@ -144,22 +144,34 @@ def parse_formula_ast_and_check_cycles(formulas: dict[str, str]) -> dict[str, li
 
 
 def parse_locale_decimal(raw: str, *, locale: str = "tr-TR") -> Decimal:
-    """WT-XW1-04: Exact Decimal numeric parsing with explicit locale semantics (no float rounding)."""
+    """WT-XW1-04: Exact finite Decimal; reject malformed or ambiguous grouping."""
+    if type(raw) is not str or type(locale) is not str:
+        raise T03StoreError("XW1_04_INVALID_NUMBER_TYPE")
     s = raw.strip()
     if locale in ("tr-TR", "de-DE"):
-        normalized = s.replace(".", "").replace(",", ".")
+        group, decimal = ".", ","
     elif locale in ("en-US", "en-GB"):
-        normalized = s.replace(",", "")
+        group, decimal = ",", "."
     else:
         raise T03StoreError(f"XW1_04_UNSUPPORTED_LOCALE:{locale}")
+    g, d = re.escape(group), re.escape(decimal)
+    if not re.fullmatch(rf"[+-]?(?:[0-9]+|[0-9]{{1,3}}(?:{g}[0-9]{{3}})+)(?:{d}[0-9]+)?", s):
+        raise T03StoreError(f"XW1_04_INVALID_NUMBER:{raw}")
     try:
-        return Decimal(normalized)
+        value = Decimal(s.replace(group, "").replace(decimal, "."))
     except InvalidOperation as exc:
         raise T03StoreError(f"XW1_04_INVALID_NUMBER:{raw}") from exc
+    if not value.is_finite():
+        raise T03StoreError(f"XW1_04_INVALID_NUMBER:{raw}")
+    return value
 
 
 def parse_locale_date(raw: str, *, locale: str = "tr-TR") -> str:
     """WT-XW1-04: Explicit locale date parsing returning canonical ISO YYYY-MM-DD."""
+    if type(raw) is not str or type(locale) is not str:
+        raise T03StoreError("XW1_04_INVALID_DATE_TYPE")
+    if locale not in ("tr-TR", "de-DE", "en-US", "en-GB"):
+        raise T03StoreError(f"XW1_04_UNSUPPORTED_LOCALE:{locale}")
     s = raw.strip()
     fmt = "%d.%m.%Y" if locale in ("tr-TR", "de-DE") else "%m/%d/%Y" if locale == "en-US" else "%Y-%m-%d"
     try:
@@ -189,6 +201,14 @@ def detect_mapping_drift(
     graph = parse_formula_ast_and_check_cycles(observed_formulas)
     obs_digest = _sha256_obj({"mapping": observed_column_mapping, "formulas": graph})
     if obs_digest != row[0]:
+        raise T03StoreConflictError("XW1_02_MAPPING_DRIFT_DETECTED")
+    # Equal dependency graphs do not prove equal formula contents.
+    cur.execute(
+        "SELECT cell_ref, formula_text FROM worktype_xw1_candidate.formula_graph "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND workbook_id = %s",
+        (scope.tenant_id, scope.company_id, scope.environment_id, workbook_id),
+    )
+    if dict(cur.fetchall()) != observed_formulas:
         raise T03StoreConflictError("XW1_02_MAPPING_DRIFT_DETECTED")
     return {"workbook_id": workbook_id, "drift_detected": False, "mapping_digest": obs_digest}
 

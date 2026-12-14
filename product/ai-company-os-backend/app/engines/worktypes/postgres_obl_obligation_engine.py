@@ -163,7 +163,12 @@ def generate_obligation_notification_draft(
     if row is None:
         raise T03StoreError("OBL_04_NOT_FOUND")
     legal_basis, jur, tz_name, due_local, due_utc_epoch, rec_days = row
-    next_cycle_utc = int((datetime.fromtimestamp(int(due_utc_epoch), tz=timezone.utc) + timedelta(days=int(rec_days))).timestamp()) if int(rec_days) > 0 else None
+    next_cycle_utc = None
+    if int(rec_days) > 0:
+        recurrence = compute_dst_aware_recurrence(due_local, tz_name, int(rec_days))
+        if recurrence["base"]["due_utc_epoch"] != int(due_utc_epoch):
+            raise T03StoreConflictError("OBL_06_STORED_DEADLINE_DRIFT")
+        next_cycle_utc = recurrence["next"]["due_utc_epoch"]
     draft_payload = {
         "obligation_id": obligation_id,
         "legal_basis_ref": legal_basis,
