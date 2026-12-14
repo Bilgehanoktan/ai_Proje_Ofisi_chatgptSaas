@@ -35123,5 +35123,40 @@
     },
     "acceptance_delta": 0,
     "rollback": "Scoped normal revert; no migration/external effect."
+  },
+  "h01_e10_09_monthly_quota_review_20261214": {
+    "date": "2026-12-14",
+    "classification": "ISOLATED_REVIEW_D0_UNIT_NOT_CANONICAL_OR_ACCEPTANCE",
+    "canonical": "fd7f512acc00ad155b1f815c52659791042a7cb5",
+    "canonical_source_blob": "972417a66b84443240efd9bd1771a3b8ec468aef",
+    "review": "66321ba3acb04a9a9a7be9257ffe7af23a4839f4",
+    "review_tree": "f7f4c217e0b934313de836a2312cf5107044700f",
+    "review_manifest": "249d562261f8998a9e2de5a865a9cc459c6b3377",
+    "manifest_count": 644,
+    "source_path": "product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py",
+    "source_blob": "9a498ff1ea52d6a27f01c6bac318872b3b27078f",
+    "source_sha256": "e8de23110d8b7a6d8270b1f981d566a01693d3658882d0a09d2bdda980c15e92",
+    "test_log": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/66321ba3acb04a9a9a7be9257ffe7af23a4839f4/tests/evidence/H01_E10_09_MONTHLY_QUOTA_UNIT_20261214.log",
+    "receipt": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/66321ba3acb04a9a9a7be9257ffe7af23a4839f4/catalog/revisions/H01_E10_09_MONTHLY_QUOTA_REVIEW_20261214.json",
+    "rollback": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/66321ba3acb04a9a9a7be9257ffe7af23a4839f4/docs/implementation_plan/H01_E10_09_LEGACY_SCHEMA_REVIEW_20261214.md",
+    "unit_pass": 14,
+    "unit_total": 14,
+    "adapted_method_replay": "1/1 reported prior evidence; not full original module",
+    "physical_pg": "NOT_RUN",
+    "legacy_migration": "HOLD",
+    "canonical_transfer": "HOLD",
+    "acceptance": "HOLD",
+    "historical_pg": "Existing 2026-12-13 template + project quota rejection retained; no monthly concurrent consumption proof.",
+    "remaining": "İzole kota adayı mevcut; yetkili legacy cap/usage uzlaştırma ve sürümlü migration, dönem geçmişi/otoritesi, korumalı idempotent tüketim, mevcut RT-021/047 ve eşzamanlı fiziksel PG/RLS oracle, tenant şablonu yetkisi; yalnız geçerli kanıtı eksik kapsamı doğrula ve dar aktar.",
+    "counts": {
+      "total": 179,
+      "done": 126,
+      "hold": 48,
+      "blocked": 5,
+      "delta_done": 0
+    },
+    "new_product_tests_this_sync": 0,
+    "product_code_change_this_sync": false,
+    "scope": "Existing E10-09 evidence and residual work synchronized; no acceptance or gate change."
   }
 }

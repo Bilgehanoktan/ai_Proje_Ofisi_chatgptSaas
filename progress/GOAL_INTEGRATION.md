@@ -1,3 +1,11 @@
+## 2026-12-14 — E10-09 izole kota adayı / tablo eşitlemesi
+
+- Kanonik `fd7f512acc00ad155b1f815c52659791042a7cb5` 643; izole aday `66321ba3acb04a9a9a7be9257ffe7af23a4839f4` 644/644 path/size. 14/14 kayıtlı cursor/T03/RLS double birim PASS, 1/1 uyarlanmış metot önceki replay; yeni test bu eşitlemede yok.
+- Limit, dönem, tüketim ayrı; fiziksel PG/migration, idempotency, dönem geçmişi ve tenant şablonu yetkisi HOLD. Önceki şablon ve proje kota reddi PG kanıtı korunur. İzole kota adayı mevcut; yetkili legacy cap/usage uzlaştırma ve sürümlü migration, dönem geçmişi/otoritesi, korumalı idempotent tüketim, mevcut RT-021/047 ve eşzamanlı fiziksel PG/RLS oracle, tenant şablonu yetkisi; yalnız geçerli kanıtı eksik kapsamı doğrula ve dar aktar.
+- 179 stable ID, 126 DONE / 48 HOLD / 5 BLOCKED; kabul artışı yok; kanonik ürün değişmedi. [Katalog](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/66321ba3acb04a9a9a7be9257ffe7af23a4839f4/catalog/revisions/H01_E10_09_MONTHLY_QUOTA_REVIEW_20261214.json) · [Ham log](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/66321ba3acb04a9a9a7be9257ffe7af23a4839f4/tests/evidence/H01_E10_09_MONTHLY_QUOTA_UNIT_20261214.log) · [Migration/rollback](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/66321ba3acb04a9a9a7be9257ffe7af23a4839f4/docs/implementation_plan/H01_E10_09_LEGACY_SCHEMA_REVIEW_20261214.md).
+
+---
+
 ## 2026-12-14 — XW1/OBL kontrollü kanonik entegrasyon
 
 - Ürün SHA: `fd7f512acc00ad155b1f815c52659791042a7cb5`; manifest 643/643 (path/size); 22/22 exact test source pins. AST/Tarjan SCC, mapping key normalizasyonu ve OBL UTC drift guard kanonik kaynakta; HTTP D0 1024 formül sınırı korunuyor.
