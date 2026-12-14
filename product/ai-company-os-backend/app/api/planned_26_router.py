@@ -21,6 +21,8 @@ from app.engines.worktypes.postgres_xw1_excel_engine import (
 
 router = APIRouter(prefix="/api/v1/worktypes", tags=["planned-26-d0"])
 _NO_STORE = {"Cache-Control": "no-store"}
+# Explicit D0 HTTP workload limit; engine-internal DAG traversal stays iterative.
+_MAX_HTTP_FORMULAS = 1024
 
 
 def _exact_text_map(body: dict[str, Any], name: str) -> dict[str, str]:
@@ -46,6 +48,8 @@ def xw1_validate_ooxml_and_formulas(body: dict[str, Any]) -> JSONResponse:
         if "excel_date_epoch" in body and (type(excel_epoch) is not str or excel_epoch not in ("1900", "1904")):
             raise T03StoreError("XW1_04_INVALID_EXCEL_EPOCH")
         formulas = _exact_text_map(body, "formulas")
+        if len(formulas) > _MAX_HTTP_FORMULAS:
+            raise T03StoreError("XW1_03_FORMULA_GRAPH_TOO_DEEP")
         numbers = _exact_text_map(body, "numbers")
         dates = _exact_text_map(body, "dates")
         raw_bytes = base64.b64decode(raw_b64.encode("ascii"), validate=True) if raw_b64 else b""

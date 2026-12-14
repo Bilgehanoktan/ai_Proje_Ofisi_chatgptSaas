@@ -115,31 +115,240 @@ def validate_ooxml_package_safe(raw_bytes: bytes) -> dict[str, Any]:
     return {"source_sha256": _sha256_bytes(raw_bytes), "member_count": len(names), "total_uncompressed_bytes": total_uncompressed}
 
 
+_FORBIDDEN_FORMULA_FUNCS = frozenset({"WEBSERVICE", "HYPERLINK", "IMPORTXML", "IMPORTDATA", "INDIRECT", "OFFSET", "EVAL"})
+_ALLOWED_FORMULA_FUNCS = frozenset({"SUM", "MIN", "MAX", "COUNT", "IF", "ABS", "ROUND"})
+_FORMULA_TOKEN_RE = re.compile(
+    r'\s*(?:'
+    r'(?P<STRING>"(?:""|[^"])*")'
+    r'|(?P<RANGE>\$?[A-Za-z]{1,3}\$?[1-9][0-9]{0,5}:\$?[A-Za-z]{1,3}\$?[1-9][0-9]{0,5})'
+    r'|(?P<NUMBER>(?:[0-9]+\.[0-9]+|[0-9]+)(?:[eE][+-]?[0-9]+)?)'
+    r'|(?P<IDENT>\$?[A-Za-z_][A-Za-z0-9_.$]*)'
+    r'|(?P<OP><>|<=|>=|[+\-*/=<>])'
+    r'|(?P<LPAREN>\()'
+    r'|(?P<RPAREN>\))'
+    r'|(?P<COMMA>,)'
+    r'|(?P<BAD>.)'
+    r')'
+)
+_CELL_EXACT_RE = re.compile(r"^\$?([A-Z]{1,3})\$?([1-9][0-9]{0,5})$")
+_MAX_RANGE_CELLS = 1024
+
+
+def _col_to_num(col: str) -> int:
+    n = 0
+    for ch in col:
+        n = n * 26 + (ord(ch) - ord("A") + 1)
+    return n
+
+
+def _num_to_col(num: int) -> str:
+    out: list[str] = []
+    while num > 0:
+        num, rem = divmod(num - 1, 26)
+        out.append(chr(ord("A") + rem))
+    return "".join(reversed(out))
+
+
+def _expand_cell_range(rng: str) -> list[str]:
+    start_s, end_s = rng.upper().split(":", 1)
+    m1 = _CELL_EXACT_RE.match(start_s)
+    m2 = _CELL_EXACT_RE.match(end_s)
+    if not m1 or not m2:
+        raise T03StoreError(f"XW1_03_INVALID_RANGE:{rng}")
+    c1, r1 = _col_to_num(m1.group(1)), int(m1.group(2))
+    c2, r2 = _col_to_num(m2.group(1)), int(m2.group(2))
+    c_lo, c_hi = min(c1, c2), max(c1, c2)
+    r_lo, r_hi = min(r1, r2), max(r1, r2)
+    if c_hi > 16384:
+        raise T03StoreError(f"XW1_03_INVALID_RANGE:{rng}")
+    if (c_hi - c_lo + 1) * (r_hi - r_lo + 1) > _MAX_RANGE_CELLS:
+        raise T03StoreError(f"XW1_03_RANGE_TOO_LARGE:{rng}")
+    return [f"{_num_to_col(c)}{r}" for c in range(c_lo, c_hi + 1) for r in range(r_lo, r_hi + 1)]
+
+
+def parse_formula_ast(expr: str) -> dict[str, Any]:
+    """WT-XW1-03: True recursive-descent tokenizer & AST parser (strings never leak as cell refs)."""
+    if type(expr) is not str or not expr.startswith("=") or len(expr.strip()) <= 1 or len(expr) > 4096:
+        raise T03StoreError("XW1_03_INVALID_FORMULA")
+    tokens: list[tuple[str, str]] = []
+    pos = 1
+    body = expr.rstrip()
+    while pos < len(body):
+        m = _FORMULA_TOKEN_RE.match(body, pos)
+        if not m or m.end() == pos:
+            raise T03StoreError(f"XW1_03_FORMULA_SYNTAX_ERROR:pos={pos}")
+        kind = m.lastgroup or "BAD"
+        val = m.group(kind)
+        if kind == "BAD":
+            raise T03StoreError(f"XW1_03_FORMULA_SYNTAX_ERROR:char={val}")
+        tokens.append((kind, val))
+        if len(tokens) > 128:
+            raise T03StoreError("XW1_03_FORMULA_SYNTAX_ERROR:token_limit")
+        pos = m.end()
+    if not tokens:
+        raise T03StoreError("XW1_03_FORMULA_SYNTAX_ERROR:empty")
+
+    idx = 0
+    deps: set[str] = set()
+
+    def peek() -> tuple[str, str] | None:
+        return tokens[idx] if idx < len(tokens) else None
+
+    def consume(expected: str | None = None) -> tuple[str, str]:
+        nonlocal idx
+        if idx >= len(tokens):
+            raise T03StoreError("XW1_03_FORMULA_SYNTAX_ERROR:unexpected_eof")
+        tok = tokens[idx]
+        if expected is not None and tok[0] != expected:
+            raise T03StoreError(f"XW1_03_FORMULA_SYNTAX_ERROR:expected={expected},got={tok[0]}")
+        idx += 1
+        return tok
+
+    def parse_cmp() -> dict[str, Any]:
+        node = parse_add()
+        while (t := peek()) is not None and t[0] == "OP" and t[1] in ("=", "<>", "<", "<=", ">", ">="):
+            op = consume()[1]
+            node = {"type": "binop", "op": op, "left": node, "right": parse_add()}
+        return node
+
+    def parse_add() -> dict[str, Any]:
+        node = parse_mul()
+        while (t := peek()) is not None and t[0] == "OP" and t[1] in ("+", "-"):
+            op = consume()[1]
+            node = {"type": "binop", "op": op, "left": node, "right": parse_mul()}
+        return node
+
+    def parse_mul() -> dict[str, Any]:
+        node = parse_unary()
+        while (t := peek()) is not None and t[0] == "OP" and t[1] in ("*", "/"):
+            op = consume()[1]
+            node = {"type": "binop", "op": op, "left": node, "right": parse_unary()}
+        return node
+
+    def parse_unary() -> dict[str, Any]:
+        if (t := peek()) is not None and t[0] == "OP" and t[1] in ("+", "-"):
+            op = consume()[1]
+            return {"type": "unary", "op": op, "operand": parse_unary()}
+        return parse_primary()
+
+    def parse_primary() -> dict[str, Any]:
+        t = peek()
+        if t is None:
+            raise T03StoreError("XW1_03_FORMULA_SYNTAX_ERROR:missing_operand")
+        kind, val = t
+        if kind == "NUMBER":
+            consume()
+            return {"type": "number", "value": val}
+        if kind == "STRING":
+            consume()
+            return {"type": "string", "value": val[1:-1].replace('""', '"')}
+        if kind == "RANGE":
+            consume()
+            cells = _expand_cell_range(val)
+            deps.update(cells)
+            return {"type": "range", "ref": val.upper().replace("$", ""), "cells": cells}
+        if kind == "LPAREN":
+            consume("LPAREN")
+            inner = parse_cmp()
+            consume("RPAREN")
+            return inner
+        if kind == "IDENT":
+            consume()
+            upper = val.upper()
+            if (nxt := peek()) is not None and nxt[0] == "LPAREN":
+                if upper in _FORBIDDEN_FORMULA_FUNCS:
+                    raise T03StoreError(f"XW1_03_FORBIDDEN_FORMULA_FUNCTION:{upper}")
+                if upper not in _ALLOWED_FORMULA_FUNCS:
+                    raise T03StoreError(f"XW1_03_FORMULA_UNSUPPORTED:{upper}")
+                consume("LPAREN")
+                args: list[dict[str, Any]] = []
+                if (p := peek()) is not None and p[0] != "RPAREN":
+                    args.append(parse_cmp())
+                    while (p2 := peek()) is not None and p2[0] == "COMMA":
+                        consume("COMMA")
+                        args.append(parse_cmp())
+                consume("RPAREN")
+                return {"type": "call", "func": upper, "args": args}
+            m_cell = _CELL_EXACT_RE.match(upper)
+            if m_cell and _col_to_num(m_cell.group(1)) <= 16384:
+                ref = f"{m_cell.group(1)}{m_cell.group(2)}"
+                deps.add(ref)
+                return {"type": "cell", "ref": ref}
+            if upper in ("TRUE", "FALSE"):
+                return {"type": "bool", "value": upper == "TRUE"}
+            raise T03StoreError(f"XW1_03_FORMULA_SYNTAX_ERROR:unknown_ident={val}")
+        raise T03StoreError(f"XW1_03_FORMULA_SYNTAX_ERROR:unexpected={kind}")
+
+    ast_root = parse_cmp()
+    if idx != len(tokens):
+        raise T03StoreError(f"XW1_03_FORMULA_SYNTAX_ERROR:trailing={tokens[idx][1]}")
+    return {"ast": ast_root, "dependencies": sorted(deps)}
+
+
+def formula_strongly_connected_components(graph: dict[str, list[str]]) -> list[list[str]]:
+    """Iterative Tarjan SCC over formula cells; non-formula references are leaves."""
+    index: dict[str, int] = {}
+    low: dict[str, int] = {}
+    active: list[str] = []
+    on_stack: set[str] = set()
+    components: list[list[str]] = []
+
+    def enter(node: str) -> None:
+        index[node] = low[node] = len(index)
+        active.append(node)
+        on_stack.add(node)
+
+    for root in sorted(graph):
+        if root in index:
+            continue
+        enter(root)
+        frames = [(root, iter(graph[root]))]
+        while frames:
+            node, edges = frames[-1]
+            dep = next(edges, None)
+            if dep is not None:
+                if dep not in graph:
+                    continue
+                if dep not in index:
+                    enter(dep)
+                    frames.append((dep, iter(graph[dep])))
+                elif dep in on_stack:
+                    low[node] = min(low[node], index[dep])
+                continue
+            frames.pop()
+            if frames:
+                parent = frames[-1][0]
+                low[parent] = min(low[parent], low[node])
+            if low[node] == index[node]:
+                component: list[str] = []
+                while True:
+                    member = active.pop()
+                    on_stack.remove(member)
+                    component.append(member)
+                    if member == node:
+                        break
+                components.append(sorted(component))
+    return sorted(components)
+
+
 def parse_formula_ast_and_check_cycles(formulas: dict[str, str]) -> dict[str, list[str]]:
-    """WT-XW1-03: Extract formula dependency graph and reject circular references deterministically."""
+    """WT-XW1-03: Parse formulas with true AST parser, extract dependency graph, and reject cycles deterministically."""
+    if type(formulas) is not dict:
+        raise T03StoreError("XW1_03_INVALID_FORMULA_MAP")
     graph: dict[str, list[str]] = {}
     for cell, expr in formulas.items():
-        if not expr.startswith("="):
-            raise T03StoreError(f"XW1_03_INVALID_FORMULA:{cell}")
-        deps = sorted({m.group(1) for m in _CELL_REF_RE.finditer(expr[1:].upper())})
-        graph[cell.upper()] = deps
+        match = _CELL_EXACT_RE.fullmatch(cell.upper()) if type(cell) is str else None
+        if not match or _col_to_num(match.group(1)) > 16384:
+            raise T03StoreError("XW1_03_INVALID_FORMULA_CELL")
+        ref = f"{match.group(1)}{match.group(2)}"
+        if ref in graph:
+            raise T03StoreConflictError(f"XW1_03_DUPLICATE_FORMULA_CELL:{ref}")
+        parsed = parse_formula_ast(expr)
+        graph[ref] = parsed["dependencies"]
 
-    # Standard 3-color DFS cycle detection
-    color: dict[str, int] = {}
-
-    def _dfs(node: str) -> None:
-        color[node] = 1
-        for dep in graph.get(node, ()):
-            st = color.get(dep, 0)
-            if st == 1:
-                raise T03StoreConflictError(f"XW1_03_FORMULA_CYCLE_DETECTED:{node}->{dep}")
-            if st == 0 and dep in graph:
-                _dfs(dep)
-        color[node] = 2
-
-    for cell in sorted(graph):
-        if color.get(cell, 0) == 0:
-            _dfs(cell)
+    for component in formula_strongly_connected_components(graph):
+        if len(component) > 1 or component[0] in graph[component[0]]:
+            raise T03StoreConflictError("XW1_03_FORMULA_CYCLE_DETECTED:" + ",".join(component))
     return graph
 
 
@@ -222,6 +431,7 @@ def detect_mapping_drift(
     if row is None or not row[0]:
         raise T03StoreError("XW1_02_MAPPING_NOT_FOUND")
     graph = parse_formula_ast_and_check_cycles(observed_formulas)
+    observed_formulas = {cell.upper().replace("$", ""): expr for cell, expr in observed_formulas.items()}
     obs_digest = _sha256_obj({"mapping": observed_column_mapping, "formulas": graph})
     if obs_digest != row[0]:
         raise T03StoreConflictError("XW1_02_MAPPING_DRIFT_DETECTED")
@@ -304,6 +514,7 @@ def approve_xw1_mapping_and_formulas(
     if not column_mapping:
         raise T03StoreError("XW1_02_EMPTY_MAPPING")
     graph = parse_formula_ast_and_check_cycles(formulas)
+    formulas = {cell.upper().replace("$", ""): expr for cell, expr in formulas.items()}
     mapping_digest = _sha256_obj({"mapping": column_mapping, "formulas": graph})
     cur.execute(
         "UPDATE worktype_xw1_candidate.workbooks "
