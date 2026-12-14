@@ -225,5 +225,56 @@
     "acceptance_delta": 0,
     "limits": "No schema or migration, no real IAM grant, release-to-use or external effect, no main/CI/PROD. Separate AST candidate preserved. Original executable oracle fixtures unavailable. No task DONE promotion.",
     "rollback": "Scoped normal revert; no persisted data reset."
+  },
+  "http_boundary_20261214": {
+    "classification": "SCOPED_CANONICAL_D0_HTTP_SOURCE_NOT_ACCEPTANCE",
+    "base": "fe4d62b5705be541fd6797b8137d63c7f7c22285",
+    "prior_manifest": "60056037afcfb3ddeb8c4f79c9ed6b9c95b02cdb",
+    "task_ids": [
+      "WT-XW1-04",
+      "WT-OBL-03"
+    ],
+    "related": [
+      "WT-XW1-02",
+      "WT-OBL-06"
+    ],
+    "sources": [
+      {
+        "path": "product/ai-company-os-backend/app/api/planned_26_router.py",
+        "blob": "bd3680c2b15020724902847e769da0f79822bd0e",
+        "expected": "bd3680c2b15020724902847e769da0f79822bd0e",
+        "sha256": "e328a38d0091e521a65ba0fa9f1bdcd8917724583033e5f5c8e769fa420693f8",
+        "bytes": 4767
+      },
+      {
+        "path": "product/ai-company-os-backend/tests/test_h01_worktype_http_boundary_20261214.py",
+        "blob": "50e4796afb83c770e7d58295545ea1e8b7affacb",
+        "expected": "50e4796afb83c770e7d58295545ea1e8b7affacb",
+        "sha256": "7b34d94421cdd3de7684035efecf76fdd923f25feef3d2d668c5b1f9aa8d28bb",
+        "bytes": 5196
+      },
+      {
+        "path": "tests/evidence/H01_WORKTYPE_HTTP_BOUNDARY_20261214.log",
+        "blob": "4574cef12d07a4eb9a5759df293c450a05688673",
+        "expected": "4574cef12d07a4eb9a5759df293c450a05688673",
+        "sha256": "93212d7b0b1b41fa6df87644bf89dac36fccbe970a70a1d9068ada202b4dfaa5",
+        "bytes": 1500
+      }
+    ],
+    "tests": {
+      "methods": 11,
+      "result": "11/11 PASS",
+      "baseline": "4/11 method PASS; 37 assertion failures and 1 error across subtests",
+      "command": "python -B -m unittest discover -s tests -p 'test_h01_worktype_http_boundary_20261214.py' -v",
+      "python": "3.13.5",
+      "fastapi": "0.128.2",
+      "starlette": "0.50.0",
+      "httpx": "0.28.1",
+      "baseline_log_sha256": "d51ad6a5ea24435fcde2b9a9b5622d5c0215616a40553087e290dac2ce887de9",
+      "limits": "Actual mounted existing router and engines in isolated FastAPI app; no full app, approved lock, PG, build or original executable oracle. Previous 24 tests not repeated."
+    },
+    "compatibility": "Existing endpoints and positive response unchanged unless optional dates supplied; exact string maps required, numeric JSON values formerly coerced now rejected; date optional explicit epoch 1900/1904. No new endpoint, schema, grant, release or external effect.",
+    "candidate_overlap": "Antigravity fec32f04 router has separate runtime coordinator; not imported or overwritten; candidate branch remains intact.",
+    "rollback": "Normal scoped revert; no persisted data change."
   }
 }
