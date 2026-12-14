@@ -6,6 +6,7 @@ prod_deploy_allowed=False, auto_mutate_policy=False.
 """
 from __future__ import annotations
 
+from datetime import date
 import hashlib
 import json
 import re
@@ -30,6 +31,12 @@ CREATE TABLE IF NOT EXISTS platform_ops_candidate.subscriptions (
     status TEXT NOT NULL CHECK (status IN ('ACTIVE', 'SUSPENDED', 'HOLD')),
     max_projects INTEGER NOT NULL CHECK (max_projects >= 1),
     max_monthly_micro_usd BIGINT NOT NULL CHECK (max_monthly_micro_usd >= 0),
+    quota_period_start DATE,
+    monthly_consumed_micro_usd BIGINT,
+    CHECK ((quota_period_start IS NULL AND monthly_consumed_micro_usd IS NULL)
+        OR (quota_period_start IS NOT NULL AND monthly_consumed_micro_usd IS NOT NULL
+            AND EXTRACT(DAY FROM quota_period_start) = 1
+            AND monthly_consumed_micro_usd BETWEEN 0 AND max_monthly_micro_usd)),
     PRIMARY KEY (tenant_id, company_id, environment_id, subscription_id)
 );
 
@@ -147,6 +154,38 @@ def _sha256_obj(obj: Any) -> str:
     return "sha256:" + hashlib.sha256(raw).hexdigest()
 
 
+def _locked_monthly_quota(cur: Any, key: tuple[str, str, str, str]) -> tuple[int, str, date, int]:
+    """Read the subscription under a row lock, then sample the database's UTC month.
+
+    An old counter is not evidence of the original cap or of current consumption.
+    Do not initialize or repair legacy rows here. A backward clock never resets usage.
+    """
+    cur.execute(
+        "SELECT max_monthly_micro_usd, status, quota_period_start, monthly_consumed_micro_usd "
+        "FROM platform_ops_candidate.subscriptions "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND subscription_id = %s FOR UPDATE",
+        key,
+    )
+    row = cur.fetchone()
+    if row is None:
+        raise T03StoreConflictError("E10_09_ACTIVE_SUBSCRIPTION_REQUIRED")
+    cap, status, stored_period, consumed = row
+    if stored_period is None or consumed is None:
+        raise T03StoreConflictError("E10_09_LEGACY_QUOTA_RECONCILIATION_HOLD")
+    if (type(cap) is not int or type(consumed) is not int or not 0 <= consumed <= cap <= 2**63 - 1
+            or type(stored_period) is not date or stored_period.day != 1
+            or status not in ("ACTIVE", "SUSPENDED", "HOLD")):
+        raise T03StoreConflictError("E10_09_STORED_QUOTA_INVALID")
+    cur.execute("SELECT date_trunc('month', clock_timestamp() AT TIME ZONE 'UTC')::date")
+    clock_row = cur.fetchone()
+    if clock_row is None or type(clock_row[0]) is not date or clock_row[0].day != 1:
+        raise T03StoreConflictError("E10_09_SERVER_PERIOD_HOLD")
+    period = clock_row[0]
+    if period < stored_period:
+        raise T03StoreConflictError("E10_09_SERVER_PERIOD_REGRESSION_HOLD")
+    return cap, status, period, consumed if period == stored_period else 0
+
+
 def upsert_subscription(
     cur: Any,
     *,
@@ -157,23 +196,38 @@ def upsert_subscription(
     max_monthly_micro_usd: int,
     status: str = "ACTIVE",
 ) -> dict[str, Any]:
-    """E10-08: Register or update tenant account/subscription under RLS."""
+    """E10-08/09: Update the cap without resetting usage in the active UTC D0 period."""
     verify_t03_rls_context(cur)
     if tier not in ("D0_SANDBOX", "PILOT", "ENTERPRISE") or status not in ("ACTIVE", "SUSPENDED", "HOLD"):
         raise T03StoreError("E10_08_SUBSCRIPTION_INVALID")
     if (type(max_projects) is not int or not 1 <= max_projects <= 2**31 - 1
             or type(max_monthly_micro_usd) is not int or not 0 <= max_monthly_micro_usd <= 2**63 - 1):
         raise T03StoreError("E10_08_QUOTA_INVALID")
+    key = (scope.tenant_id, scope.company_id, scope.environment_id, subscription_id)
     cur.execute(
         "INSERT INTO platform_ops_candidate.subscriptions "
-        "(tenant_id, company_id, environment_id, subscription_id, tier, status, max_projects, max_monthly_micro_usd) "
-        "VALUES (%s, %s, %s, %s, %s, %s, %s, %s) "
-        "ON CONFLICT (tenant_id, company_id, environment_id, subscription_id) "
-        "DO UPDATE SET tier = EXCLUDED.tier, status = EXCLUDED.status, "
-        "max_projects = EXCLUDED.max_projects, max_monthly_micro_usd = EXCLUDED.max_monthly_micro_usd",
-        (scope.tenant_id, scope.company_id, scope.environment_id, subscription_id, tier, status, max_projects, max_monthly_micro_usd),
+        "(tenant_id, company_id, environment_id, subscription_id, tier, status, max_projects, max_monthly_micro_usd, "
+        "quota_period_start, monthly_consumed_micro_usd) "
+        "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, date_trunc('month', clock_timestamp() AT TIME ZONE 'UTC')::date, 0) "
+        "ON CONFLICT (tenant_id, company_id, environment_id, subscription_id) DO NOTHING",
+        (*key, tier, status, max_projects, max_monthly_micro_usd),
     )
-    return {"subscription_id": subscription_id, "tier": tier, "status": status, "max_projects": max_projects, "max_monthly_micro_usd": max_monthly_micro_usd}
+    _, _, period, consumed = _locked_monthly_quota(cur, key)
+    if max_monthly_micro_usd < consumed:
+        raise T03StoreConflictError("E10_09_CAP_BELOW_CONSUMED")
+    cur.execute(
+        "UPDATE platform_ops_candidate.subscriptions "
+        "SET tier = %s, status = %s, max_projects = %s, max_monthly_micro_usd = %s, "
+        "quota_period_start = %s, monthly_consumed_micro_usd = %s "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND subscription_id = %s "
+        "RETURNING monthly_consumed_micro_usd",
+        (tier, status, max_projects, max_monthly_micro_usd, period, consumed, *key),
+    )
+    if cur.fetchone() != (consumed,):
+        raise T03StoreConflictError("E10_09_QUOTA_WRITE_HOLD")
+    return {"subscription_id": subscription_id, "tier": tier, "status": status, "max_projects": max_projects,
+            "max_monthly_micro_usd": max_monthly_micro_usd, "quota_period_start": period.isoformat(),
+            "monthly_consumed_micro_usd": consumed, "remaining_micro_usd": max_monthly_micro_usd - consumed}
 
 
 def register_company_template(
@@ -390,28 +444,32 @@ def consume_monthly_quota_atomic(
     subscription_id: str,
     delta_micro_usd: int,
 ) -> dict[str, Any]:
-    """E10-09: Atomic FOR UPDATE monthly quota deduction enforcing subscription max_monthly_micro_usd."""
+    """E10-09: Consume within the locked subscription's current UTC D0 month.
+
+    The configured cap is never debited. Caller owns the transaction and must not
+    retry an ambiguous COMMIT without the existing authority/idempotency protocol.
+    """
     verify_t03_rls_context(cur)
     if type(delta_micro_usd) is not int or not 0 <= delta_micro_usd <= 2**63 - 1:
         raise T03StoreError("E10_09_QUOTA_DELTA_INVALID")
-    cur.execute(
-        "SELECT max_monthly_micro_usd, status FROM platform_ops_candidate.subscriptions "
-        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND subscription_id = %s FOR UPDATE",
-        (scope.tenant_id, scope.company_id, scope.environment_id, subscription_id),
-    )
-    row = cur.fetchone()
-    if row is None or row[1] != "ACTIVE":
+    key = (scope.tenant_id, scope.company_id, scope.environment_id, subscription_id)
+    cap, status, period, consumed = _locked_monthly_quota(cur, key)
+    if status != "ACTIVE":
         raise T03StoreConflictError("E10_09_ACTIVE_SUBSCRIPTION_REQUIRED")
-    remaining = int(row[0])
-    if delta_micro_usd > remaining:
+    if delta_micro_usd > cap - consumed:
         raise T03StoreConflictError("E10_09_MONTHLY_QUOTA_EXCEEDED")
-    new_rem = remaining - delta_micro_usd
+    new_consumed = consumed + delta_micro_usd
     cur.execute(
-        "UPDATE platform_ops_candidate.subscriptions SET max_monthly_micro_usd = %s "
-        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND subscription_id = %s",
-        (new_rem, scope.tenant_id, scope.company_id, scope.environment_id, subscription_id),
+        "UPDATE platform_ops_candidate.subscriptions SET quota_period_start = %s, monthly_consumed_micro_usd = %s "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND subscription_id = %s "
+        "RETURNING monthly_consumed_micro_usd",
+        (period, new_consumed, *key),
     )
-    return {"subscription_id": subscription_id, "consumed_micro_usd": delta_micro_usd, "remaining_micro_usd": new_rem}
+    if cur.fetchone() != (new_consumed,):
+        raise T03StoreConflictError("E10_09_QUOTA_WRITE_HOLD")
+    return {"subscription_id": subscription_id, "consumed_micro_usd": delta_micro_usd,
+            "max_monthly_micro_usd": cap, "quota_period_start": period.isoformat(),
+            "monthly_consumed_micro_usd": new_consumed, "remaining_micro_usd": cap - new_consumed}
 
 
 def verify_backup_restore_precheck(

@@ -1,4 +1,5 @@
 """D0 residual task regressions; cursor/RLS doubles, no physical PostgreSQL."""
+from datetime import date
 import hashlib
 import json
 import unittest
@@ -115,14 +116,15 @@ class Residual(unittest.TestCase):
                 p.consume_monthly_quota_atomic(cur, scope=self.scope, subscription_id="s", delta_micro_usd=delta)
             cur.execute.assert_not_called()
         cur = Mock()
-        cur.fetchone.return_value = (100, "ACTIVE")
+        cur.fetchone.side_effect = [(100, "ACTIVE", date(2026, 12, 1), 0), (date(2026, 12, 1),), (100,)]
         out = p.consume_monthly_quota_atomic(cur, scope=self.scope, subscription_id="s", delta_micro_usd=100)
         self.assertEqual(out["remaining_micro_usd"], 0)
         self.assertIn("FOR UPDATE", cur.execute.call_args_list[0].args[0])
         cur.reset_mock()
+        cur.fetchone.side_effect = [(100, "ACTIVE", date(2026, 12, 1), 0), (date(2026, 12, 1),)]
         with self.assertRaises(T03StoreConflictError):
             p.consume_monthly_quota_atomic(cur, scope=self.scope, subscription_id="s", delta_micro_usd=101)
-        self.assertEqual(cur.execute.call_count, 1)
+        self.assertEqual(cur.execute.call_count, 2)
 
     def test_template_subscription_bounds(self):
         for projects, cap in ((True, 1), (2**31, 1), (1, False), (1, 2**63)):

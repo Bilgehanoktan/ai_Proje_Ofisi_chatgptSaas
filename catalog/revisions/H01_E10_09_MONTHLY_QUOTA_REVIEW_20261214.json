@@ -1,0 +1,37 @@
+{
+  "task_id": "E10-09",
+  "classification": "ISOLATED_REVIEW_SOURCE_D0_UNIT_CURSOR_RLS_AND_T03_DOUBLES_PHYSICAL_PG_HOLD",
+  "base": "fd7f512acc00ad155b1f815c52659791042a7cb5",
+  "governance": "944ee9d1abf6a3de674f69949cc229267457c55d",
+  "source_path": "product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py",
+  "old_source_blob": "972417a66b84443240efd9bd1771a3b8ec468aef",
+  "new_source_expected_blob": "9a498ff1ea52d6a27f01c6bac318872b3b27078f",
+  "new_source_sha256": "e8de23110d8b7a6d8270b1f981d566a01693d3658882d0a09d2bdda980c15e92",
+  "symbols": [
+    "_locked_monthly_quota",
+    "upsert_subscription",
+    "consume_monthly_quota_atomic"
+  ],
+  "test_path": "product/ai-company-os-backend/tests/test_e10_monthly_quota.py",
+  "test_sha256": "edbd2898b380d163ad94db0c27ea477ab6d2a0208a506b9298a0302146094e35",
+  "affected_original_test": "product/ai-company-os-backend/tests/test_h01_residual_boundaries_20261214.py",
+  "original_test_scope": "adapted test_quota_exact_int_and_cap method replay 1/1 using same cursor/T03 doubles; full original test module NOT_RUN",
+  "raw_log": "tests/evidence/H01_E10_09_MONTHLY_QUOTA_UNIT_20261214.log",
+  "raw_log_sha256": "706d003f915896ff903d3491ce6261bc1af87583273b6701a490c55dcab5c26c",
+  "new_unit": {
+    "passed": 14,
+    "total": 14,
+    "baseline": "0? baseline suite FAILED; 11 failure events and 4 error events; not a distinct pass-count claim",
+    "scope": "full exact E10 module, T03 import and RLS/cursor doubles, Python 3.13.5"
+  },
+  "physical_pg": "NOT_RUN",
+  "legacy_migration": "NOT_RUN_HOLD",
+  "acceptance": "HOLD",
+  "remaining": [
+    "actual physical PG concurrency/RLS/rollback/restart and period oracle",
+    "authoritative legacy cap/usage reconciliation and history",
+    "tenant template grant and original RT-021/047",
+    "real clock/period policy and idempotent protected COMMIT"
+  ],
+  "rollback": "docs/implementation_plan/H01_E10_09_LEGACY_SCHEMA_REVIEW_20261214.md"
+}
