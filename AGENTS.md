@@ -27,3 +27,7 @@ Follow [PARALLEL_WORK_PROTOCOL](docs/development/PARALLEL_WORK_PROTOCOL.md) befo
 
 ## UI integration reporting (P10J-12)
 User direction: every development round reports item-level source, branch integration, test, unified integration and acceptance, and a revisioned 24-area matrix derived from current pinned core records plus UI delta. Do not overwrite parallel core tracker or infer acceptance from branch-local source. See progress/INTEGRATION_MATRIX_UI_P10J12.json. Existing authority unchanged.
+
+
+## H01 — IV zorunluluğu revizyonu (14.12.2026)
+[Normatif H01 kararı](decisions/CEO/H01_IV_REQUIREMENT_REMOVAL_20261214.md) önceki ayrı IV onay/bekleme hükümlerinden üstündür. QA ve teknik kanıt doğrulaması → H01 nihai karar; Security, gerçek otorite, T1, build, test ve lisans şartları korunur. Tarihsel IV kanıtları ve stable ID'ler korunur; IV onayı N/A, otomatik PASS/DONE yok. Ürün kodu ve kabul koşullarının teknik uygulaması ayrıca kanıtlanır.
