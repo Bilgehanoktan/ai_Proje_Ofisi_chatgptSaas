@@ -225,3 +225,8 @@ Use existing [R2 evidence](../catalog/revisions/H01_T02_WINDOWS_R2_SCOPE_2026121
 
 ## H01 — IV zorunluluğu revizyonu (14.12.2026)
 [Normatif H01 kararı](../decisions/CEO/H01_IV_REQUIREMENT_REMOVAL_20261214.md) önceki ayrı IV onay/bekleme hükümlerinden üstündür. QA ve teknik kanıt doğrulaması → H01 nihai karar; Security, gerçek otorite, T1, build, test ve lisans şartları korunur. Tarihsel IV kanıtları ve stable ID'ler korunur; IV onayı N/A, otomatik PASS/DONE yok. Ürün kodu ve kabul koşullarının teknik uygulaması ayrıca kanıtlanır.
+
+
+## 2026-12-14 — XW1/OBL scoped canonical integration
+- Source candidate cffe472a8c961a8cc815a34a7931682e54d2ccc5; 16/16 exact source/import pins, local imported module regression 10/10 PASS (cursor/RLS doubles, Python 3.13.5/TZDB 2025b). Locale finite/grouping and date, exact formula text drift and DST-aware draft recurrence integrated. Manifest 637→638. [Catalog and maintenance](../catalog/revisions/H01_XW1_OBL_BOUNDARIES_20261214.json) · [raw log](../tests/evidence/H01_XW1_OBL_MODULE_REGRESSION_20261214.log).
+- Separate Antigravity AST/OBL escalation candidate preserved; no bulk merge. Real mapping approval, release-to-use, original G02/F03 and other oracle, PG concurrency/backup restore/RPO/RTO, actual authority and external-effect boundaries remain HOLD. No new acceptance or task DONE; next: reconcile escalation and candidate code via exact tests, then physical quota/restore in isolated approved environment. Normal scoped revert, no migration/main/CI/PROD.
