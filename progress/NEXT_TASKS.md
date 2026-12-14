@@ -1,3 +1,13 @@
+## 2026-12-14 — XW1/OBL kontrollü kanonik entegrasyon
+
+- Ürün SHA: `fd7f512acc00ad155b1f815c52659791042a7cb5`; manifest 643/643 (path/size); 22/22 exact test source pins. AST/Tarjan SCC, mapping key normalizasyonu ve OBL UTC drift guard kanonik kaynakta; HTTP D0 1024 formül sınırı korunuyor.
+- 50/50 DEV PASS: 44 mevcut D0 kontrolü yeniden doğrulandı, 6 yeni test; tam uygulama, onaylı lock, fiziksel PostgreSQL, gerçek otorite ve özgün F02/F03/G02 fixture'ları NOT_RUN/HOLD. Kabul veya DONE artışı yok.
+- 5 görev kaydı güncellendi: WT-XW1-02/03/04, WT-OBL-03/06. 126 DONE / 179; 48 HOLD, 5 BLOCKED. Kaynak farkı karşılaştırması 42 satır (benzersiz ürün açığı sayısı değildir).
+- Sıradaki uygulanabilir kaynak işi: E10-09 aylık kota limit/bakiye/dönem; bu tur kod değişikliği yapılmadı. E10-14 ve gerçek IAM/ORG/T1 fiziksel otorite şartları korunur. Normal scoped revert; main/CI/PROD veya migration yok.
+- [Katalog](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/fd7f512acc00ad155b1f815c52659791042a7cb5/catalog/revisions/H01_XW1_OBL_SCC_HTTP_CANONICAL_20261214.json) · [Ham test](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/fd7f512acc00ad155b1f815c52659791042a7cb5/tests/evidence/H01_XW1_OBL_SCC_HTTP_MODULE_20261214.log)
+
+---
+
 # 14.12.2026 — H01 sekiz grup / 13 kimlik, XW1 ve OBL inceleme adayı
 
 - Kanonik `fd4576d7db7904dc0d54298ae62e658c3501a9e4` / 640 manifest değişmedi. Review `d64ef657053d5ceab9cf96c1909baec3ec0f007f` / 642 manifest: AST 14/14 ve ortak OBL 9/9 kaynak parçası PASS (23 toplam, tam modül/HTTP/fiziksel/özgün oracle NOT_RUN). [AST](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/d64ef657053d5ceab9cf96c1909baec3ec0f007f/catalog/revisions/H01_WT_XW1_03_AST_REVIEW_20261214.json) · [OBL](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/d64ef657053d5ceab9cf96c1909baec3ec0f007f/catalog/revisions/H01_OBL_DEADLINE_DRIFT_REVIEW_20261214.json).
