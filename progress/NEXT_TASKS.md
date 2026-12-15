@@ -1,3 +1,23 @@
+# 16.12.2026 — Güncel Runtime R1/R2/R3 izleme tablosu
+
+Snapshot: `2026-12-16-runtime-r3-11efb54a`; ana JSON blob: `4c4f041dd6189af07435d7053e7eee92fe754328`. Kanonik ürün: `c2804f1c746e7c8f7c1ebf292bd69a72a8f43342` (649/649 kayıtlı); ayrı inceleme adayı: [11efb54a](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/commit/11efb54a0278503222a50fa6bddc8778d6a1534f) (652 manifest girdisi, kanonik değil).
+
+| Takip ID | Fonksiyon | Durum | Son aday kazanımı | Sıradaki somut işlem |
+|---|---|---|---|---|
+| E03-06 | Agent capability / assignment | HOLD | Atanmış ajan/tenant/proje ve rol/yetenek doğrulaması R1; R2/R3 korunuyor. | Gerçek sunucu IAM/ORG grant ile atama, kalıcı görev bağlantısı, özgün HTTP ve fiziksel PG regresyonu; kanonik aktarım. |
+| E03-08 | Dedup / retry / recovery | HOLD | Mükerrer dispatch engeli, monoton fence/retry zinciri, restart sonrası retry limiti ve stale revoke kontrolü R1–R3. | Fiziksel PG lease/retry ve eşzamanlı dispatch, signed tüketici ve gerçek grant; özgün RT ve kanonik aktarım. |
+| E04-07 | Retry / recover | HOLD | Snapshot v2 makbuz/retry/event geçmişi, UNKNOWN iptal/yeniden yürütme engeli ve fenced terminal readback R1–R3. | Güvenilir snapshot kaynağı ve tazeliği, fiziksel PG restart/recovery ve UNKNOWN reconciliation, özgün HTTP regresyonu; kanonik aktarım. |
+| E09-05 | Budget dedup / refund | HOLD | Model request digest ile idempotency, aynı terminal settlement'ın salt okunur replay'i; farklı maliyet ve stale fence reddi R1–R3. | Fiziksel atomik rezervasyon/iptal/release ve concurrent settlement, rollback/UNKNOWN readback, gerçek yetki ve özgün oracle; kanonik aktarım. |
+| E09-06 | CEO budget görünümü | HOLD | Fenced settlement readback ve maliyet eşleşmesi R3; SAMPLE dışı harcama izni açılmadı. | Gerçek Model Gateway bütçe yetkisi, atomic reservation/settlement, gerçek maliyet provenance, fiziksel PG eşzamanlılık ve özgün test; kanonik aktarım. |
+
+- Kayıtlı scoped test: 16/16 Runtime + 7/7 SQL çağrı sözleşmesi = 23 benzersiz yöntem; R1 sonrası 15 yeni yöntem, 8 önceki yöntemin yeniden doğrulaması. Bu eşitleme turunda test yeniden koşulmadı; fiziksel PG ve tam özgün HTTP NOT_RUN. [R2/R3 kanıtları](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/tree/11efb54a0278503222a50fa6bddc8778d6a1534f/catalog/revisions).
+- 179 ID: 126 DONE, 48 HOLD, 5 BLOCKED, 53 açık; READY 0. DONE/kabul delta 0. 141 fonksiyon ve 38 teknik adım korundu. Ağırlıklı/entegrasyon paydası HESAPLANAMADI. IV bağımsız onay metriği N/A; Security ve gerçek yetki açık.
+- Güncel görünüm: [GOAL_INTEGRATION.json](GOAL_INTEGRATION.json), [141 satırlı fonksiyon ve bakım CSV](GOAL_INTEGRATION.csv). NEXT_TASKS.csv yalnız READY satırları içerir; READY=0. Fiziksel koşum ve kanonik aktarım sonraki adım.
+
+---
+
+## Önceki kayıtlar (tarihsel)
+
 ## 2026-12-15 — E10-09 scoped quota receipt / period history review
 
 ## 2026-12-15 — E10-14 existing backup evidence reuse
