@@ -345,12 +345,15 @@ def revoke_agent_run_lease(
     scope: T03Scope,
     run_id: str,
     reason_code: str,
+    expected_fence_epoch: int | None = None,
 ) -> dict[str, Any]:
     """E04-04/E04-06 + E09-04: Revoke active run lease, bump fence_epoch, release reserved budget & capacity."""
     if type(scope) is not T03Scope:
         raise T03StoreError("E04_SCOPE_INVALID")
     _req_tok(run_id, "E04_RUN_INVALID")
     _req_tok(reason_code, "E04_REASON_INVALID")
+    if expected_fence_epoch is not None and (type(expected_fence_epoch) is not int or expected_fence_epoch < 1):
+        raise T03StoreError("E04_FENCE_EPOCH_INVALID")
     verify_t03_rls_context(cursor)
 
     cursor.execute(
@@ -363,6 +366,8 @@ def revoke_agent_run_lease(
     if row is None:
         raise T03StoreError("E04_RUN_NOT_FOUND")
     project_id, workitem_id, task_id, cur_epoch, reserved_u, cur_state = row
+    if expected_fence_epoch is not None and int(cur_epoch) != expected_fence_epoch:
+        raise T03StoreConflictError("E04_FENCE_EPOCH_MISMATCH")
     if cur_state not in ("ADMITTED_HOLD", "RUNNING"):
         raise T03StoreConflictError("E04_RUN_ALREADY_TERMINAL")
 
@@ -432,7 +437,23 @@ def settle_agent_run_terminal(
     if expected_fence_epoch is not None and int(stored_epoch) != expected_fence_epoch:
         raise T03StoreConflictError("E04_FENCE_EPOCH_MISMATCH")
     if cur_state not in ("ADMITTED_HOLD", "RUNNING"):
-        raise T03StoreConflictError("E04_RUN_ALREADY_TERMINAL")
+        # Read-only reconciliation of an identical, explicitly fenced settlement.
+        # REVOKED may come from a separate revocation operation; do not infer its receipt.
+        if expected_fence_epoch is None or cur_state != terminal_state or cur_state == "REVOKED":
+            raise T03StoreConflictError("E04_RUN_ALREADY_TERMINAL")
+        cursor.execute(
+            "SELECT settled_micro_usd FROM execution_candidate.agent_runs "
+            "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND run_id = %s",
+            (scope.tenant_id, scope.company_id, scope.environment_id, run_id),
+        )
+        settled = cursor.fetchone()
+        if settled is None or settled[0] != actual_micro_usd or actual_micro_usd > reserved_u:
+            raise T03StoreConflictError("E09_SETTLEMENT_REPLAY_CONFLICT")
+        return {
+            "run_id": run_id, "terminal_state": terminal_state,
+            "released_micro_usd": int(reserved_u - actual_micro_usd),
+            "settled_micro_usd": int(actual_micro_usd), "idempotent_replay": True,
+        }
     if actual_micro_usd > reserved_u:
         raise T03StoreConflictError("E09_SETTLEMENT_EXCEEDS_RESERVATION")
 

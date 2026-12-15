@@ -685,12 +685,14 @@ class PostgresExecutionBridge:
         expected_fence_epoch: int,
         reason: str,
     ) -> dict[str, Any]:
+        if type(expected_fence_epoch) is not int or expected_fence_epoch < 1:
+            raise ExecutionCoordinatorError("E04_FENCE_EPOCH_INVALID")
         return pg_revoke_agent_run_lease(
             cursor,
             scope=self.scope,
             run_id=run_id,
             expected_fence_epoch=expected_fence_epoch,
-            reason=reason,
+            reason_code=reason,
         )
 
     def settle_terminal(

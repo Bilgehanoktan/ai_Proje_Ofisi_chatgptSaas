@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-16",
+  "base_commit": "0f231aac30a1a543b89c222b15c6ae64094791f9",
+  "classification": "SCOPED_SQL_CALL_CONTRACT_TEST_NOT_PHYSICAL_OR_ACCEPTANCE",
+  "task_ids": [
+    "E03-08",
+    "E04-07",
+    "E09-05",
+    "E09-06"
+  ],
+  "sources": [
+    {
+      "path": "product/ai-company-os-backend/app/core/orchestrator/postgres_e03_e04_e09_execution_store.py",
+      "blob": "23840a7692d250401f0e7577b4f6eaf7ccc1a9c2",
+      "bytes": 21239,
+      "sha256": "861a8cc9f337aec8d57d3a1b3bc4a9624d28ee991e8965e052ddf6a2d7b683d5"
+    },
+    {
+      "path": "product/ai-company-os-backend/app/core/agent_runtime/execution_coordinator.py",
+      "blob": "a5774d692c49f7c45bcfcc944898b2302fed1aec",
+      "bytes": 32485,
+      "sha256": "26d7c1acfe6330849cebf9ea28b0c89cb1e8be2284b3fe429a536e70020a6cca"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_h01_pg_settlement_20261216.py",
+      "blob": "a1b2f744a29c7f5cc903f0b0cc63ab2d1aeb83fe",
+      "bytes": 4147,
+      "sha256": "daae1c820c6aba3d690b7fd1b8ec81b10f9698d2e72cec4ed812e7f31cd1d999"
+    }
+  ],
+  "fragment": {
+    "base_sha256": "a2c41acde7dfcbca7e0cebb11eedaf56e26cf3afd69fd3a97873a612db28384a",
+    "patched_sha256": "15f748d3c59699f41fd970c2a63bce73c4f8585078a5901c075f5aaacbb8d498"
+  },
+  "tests": {
+    "baseline": {
+      "passed": 2,
+      "failed": 1,
+      "errors": 4
+    },
+    "patched": {
+      "passed": 7,
+      "total": 7
+    },
+    "python": "3.13.5",
+    "scope": "Exact two store functions and exact coordinator, cursor/RLS/scope/import doubles; no physical PG"
+  },
+  "maintenance": {
+    "symptom": "TypeError on bridge revoke; exact terminal settlement repeat rejected",
+    "repair": "Forward reason_code with validated fence epoch; reconcile only identical explicitly fenced terminal row using locked read-only settled cost",
+    "rollback": "Revert R3 commit; no DDL or migration"
+  },
+  "open": [
+    "Real SQL/RLS concurrency and restart",
+    "Strict authority, receipt provenance and production commit",
+    "Legacy direct revoke may omit epoch; bridge requires positive epoch",
+    "Full original API and integration regressions"
+  ],
+  "done_delta": 0,
+  "acceptance_delta": 0
+}

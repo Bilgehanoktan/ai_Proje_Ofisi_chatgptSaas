@@ -157,7 +157,7 @@
     "status": "SOURCE_TRANSFER_ONLY"
   },
   "doc_revision": "MI03-GATE03-SQL-REGRESSION-R1",
-  "file_count": 651,
+  "file_count": 652,
   "files": {
     "ai-company-os-backend/.gitignore": {
       "bytes": 59,
@@ -236,8 +236,8 @@
       "sha256": "c7026b133d77cf305584108cf30743db8884c2f2f4bc96c1e6a8d1c1ecd8cefe"
     },
     "ai-company-os-backend/app/core/agent_runtime/execution_coordinator.py": {
-      "bytes": 32331,
-      "sha256": "4be1314f23d263e7fd853ce162a6ba8017b8af8096c655e71d5ffc84c986bcda"
+      "bytes": 32485,
+      "sha256": "26d7c1acfe6330849cebf9ea28b0c89cb1e8be2284b3fe429a536e70020a6cca"
     },
     "ai-company-os-backend/app/core/agent_runtime/joint_context.py": {
       "bytes": 3851,
@@ -488,8 +488,8 @@
       "sha256": "354e3b173c50f3c9de55209f33bd6045e53feb48c09808d97e705c0671c91ca3"
     },
     "ai-company-os-backend/app/core/orchestrator/postgres_e03_e04_e09_execution_store.py": {
-      "bytes": 19869,
-      "sha256": "ee7cb8697dddb111b0f88443316f06c6f111b6e03cbd1095e233c7aa68e15312"
+      "bytes": 21239,
+      "sha256": "861a8cc9f337aec8d57d3a1b3bc4a9624d28ee991e8965e052ddf6a2d7b683d5"
     },
     "ai-company-os-backend/app/core/orchestrator/postgres_scope_binding_reader.py": {
       "bytes": 18914,
@@ -2762,6 +2762,10 @@
     "ai-company-os-backend/tests/test_h01_runtime_recovery_20261216.py": {
       "bytes": 5213,
       "sha256": "dbd50e2524c9d55ef82c7e673b4c5568ea4698f7132f86ec25f0b95c6b3021dc"
+    },
+    "ai-company-os-backend/tests/test_h01_pg_settlement_20261216.py": {
+      "bytes": 4147,
+      "sha256": "daae1c820c6aba3d690b7fd1b8ec81b10f9698d2e72cec4ed812e7f31cd1d999"
     }
   },
   "h01_e05_05_retrieval_restore_20261213": {
@@ -3612,6 +3616,13 @@
     "base_commit": "a23141fa1ec214ab141c55155646d02ae2961f8d",
     "scope": "D0 versioned snapshot preserves receipts/retry/event sequence and rejects UNKNOWN cancellation/redispatch",
     "tests": "16/16 exact coordinator; 8 new + 8 R1 revalidated; baseline 8/16",
+    "physical_pg": "NOT_RUN",
+    "acceptance": "HOLD"
+  },
+  "h01_pg_settlement_20261216": {
+    "base_commit": "0f231aac30a1a543b89c222b15c6ae64094791f9",
+    "scope": "Existing PG bridge fenced revocation and identical settlement readback; no migration",
+    "tests": "7/7 scoped cursor/RLS doubles; baseline 2/7, 1 failure and 4 errors",
     "physical_pg": "NOT_RUN",
     "acceptance": "HOLD"
   }
