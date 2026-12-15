@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-15",
+  "task_id": "E10-14",
+  "classification": "SUPPLEMENTAL_D0_LOGICAL_RESTORE_TEST_ONLY_RLS",
+  "canonical": "26393966be3492115f0c9c515938302f2aa6e570",
+  "governance_parent": "d53398caeb38bf9f63fc9e125e59a93ef59f6745",
+  "connector_commit": "d4eb3068ea2a3b6b6029b6f4f92a6ab36ffb8c8d",
+  "source_blob": "972417a66b84443240efd9bd1771a3b8ec468aef",
+  "source_sha256": "596785fd781571200a062566483f98bb61bf1c46a74c288ac6b3d08c6d869ca1",
+  "physical": "PASS_D0",
+  "tests": {
+    "D0-01_exact_schema": "PASS",
+    "D0-02_synthetic_rows_and_rls": "PASS",
+    "D0-03_source_tenant_isolation": "PASS",
+    "D0-04_real_pg_dump": "PASS",
+    "D0-05_product_real_artifact_precheck": "PASS",
+    "D0-06_real_pg_restore": "PASS",
+    "D0-07_restored_integrity": "PASS",
+    "D0-08_restored_tenant_isolation": "PASS",
+    "D0-09_recovery_observation": "PASS",
+    "D0-10_restart_readback": "PASS"
+  },
+  "new_tests": 10,
+  "prior_guard_tests": "2/2 retained; already counted in E10-09 47/47; not rerun",
+  "archive": {
+    "name": "E10-14_EVIDENCE_20261215-211645-f1b476de.zip",
+    "bytes": 13697,
+    "sha256": "79d511df14f0edad169de0684ce320baacc069506a1d38197022b1662afe1cff",
+    "crc": "PASS",
+    "original_archive_uploaded_to_repo": false,
+    "files": [
+      [
+        "physical_e10_14.py",
+        16431,
+        "04d2bfc79fdccab1bfcbaba9eff70ff9326a2f3fa5aebafb8baa831b139aa3a8"
+      ],
+      [
+        "powershell.log",
+        1881,
+        "ecac9f31453c09664fafdf8912a307c92f8d8d5d8b058d04e620366d42aae35d"
+      ],
+      [
+        "result.json",
+        5145,
+        "37b3af32976aa03a209c123fa8d67117cadb3577fe8ae79b68819a2cf139a025"
+      ],
+      [
+        "synthetic-backup.dump",
+        33345,
+        "2d3b2c02135db29846fe462bf7526d6ae85452e4e6841382df81a0343dcde80a"
+      ]
+    ]
+  },
+  "runtime": {
+    "postgres": "16.16 Debian 16.16-1.pgdg12+1",
+    "psycopg": "3.3.2",
+    "libpq": 180007,
+    "socket_only": true,
+    "auth": "scram-sha-256",
+    "trust_disabled": true
+  },
+  "observations": {
+    "tables": 10,
+    "rows": 20,
+    "test_roles": 2,
+    "cross_tenant_read": 0,
+    "write_update_delete_denied": true,
+    "catalog_equal": true,
+    "dump_ms": 58,
+    "restore_ms": 59,
+    "snapshot_rows_lost": 0,
+    "post_snapshot_marker_not_recovered": 1,
+    "snapshot_to_verified_ms": 492,
+    "restore_to_verified_ms": 369,
+    "rpo_rto_sla": "NOT_ESTABLISHED",
+    "restore_verified_by_product": false,
+    "cleanup": "PASS"
+  },
+  "original_RT_051_055_058": "NOT_RUN",
+  "product_RLS": "HOLD",
+  "production_restore": "HOLD",
+  "acceptance": "HOLD",
+  "remaining": "Özgün RT-051/055/058; ürün direct-login RLS, gerçek restore provenance ve yetkisi, ürün restore doğrulaması, onaylı RPO/RTO SLA. 10/10 fiziksel D0 tekrar edilmez; yalnız eksik özgün oracle veya değişen kaynak.",
+  "counts": {
+    "total": 179,
+    "done": 126,
+    "hold": 48,
+    "blocked": 5,
+    "open": 53,
+    "delta_done": 0
+  },
+  "acceptance_delta": 0,
+  "product_code_change": false,
+  "verification": "User supplied physical execution; archive CRC, archive SHA256 and dump SHA256 verified locally; canonical source blob read from GitHub. No independent rerun. Original ZIP not uploaded by this connector; retain original separately.",
+  "rollback": "Scoped governance revert; no product, database, main, CI or PROD mutation."
+}
