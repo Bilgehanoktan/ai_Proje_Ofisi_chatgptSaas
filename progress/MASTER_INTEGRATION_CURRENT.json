@@ -35230,5 +35230,51 @@
     "source_diff_rows": 42,
     "source_diff_changed_rows": 10,
     "rollback": "Normal scoped revert; no migration or data mutation"
+  },
+  "h01_xw1_07_staged_readback_20261215": {
+    "date": "2026-12-15",
+    "canonical_parent": "74bda9a1d4769884940c5fad3514fbff2875b9a3",
+    "canonical": "26393966be3492115f0c9c515938302f2aa6e570",
+    "tree": "df0ff1826dbfd8cfbb5ad44c414e5385bcc556f8",
+    "manifest": "1a3bff5a89ec1a8f35a44238e11ac04f6ea3f8cb",
+    "manifest_count": 644,
+    "classification": "CANONICAL_SCOPED_D0_SOURCE_NOT_ACCEPTANCE",
+    "task_ids": [
+      "WT-XW1-07",
+      "E10-09"
+    ],
+    "source_path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+    "source_blob": "21d740c5e81f6d516de6b4772774e478094f1b53",
+    "test_path": "product/ai-company-os-backend/tests/test_h01_xw1_staged_readback_20261215.py",
+    "test_blob": "21082f330119b31a62f0255210a27619ac160958",
+    "receipt": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/26393966be3492115f0c9c515938302f2aa6e570/catalog/revisions/H01_XW1_07_STAGED_READBACK_20261215.json",
+    "log": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/26393966be3492115f0c9c515938302f2aa6e570/tests/evidence/H01_XW1_07_STAGED_READBACK_20261215.log",
+    "tests": {
+      "passed": 16,
+      "total": 16,
+      "rerun": 16,
+      "new_methods": 0,
+      "scope": "Exact function fragment, cursor/T03/RLS doubles; repo-import suite and physical PG NOT_RUN"
+    },
+    "quota_review": {
+      "sql": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/26393966be3492115f0c9c515938302f2aa6e570/docs/implementation_plan/H01_E10_09_LEGACY_NULLABLE_COLUMNS_20261215.review.sql",
+      "execution": "NOT_RUN_ROLLBACK_ONLY",
+      "candidate": "66321ba3acb04a9a9a7be9257ffe7af23a4839f4",
+      "canonical_runtime_transfer": "HOLD"
+    },
+    "counts": {
+      "total": 179,
+      "done": 126,
+      "hold": 48,
+      "blocked": 5,
+      "delta_done": 0
+    },
+    "source_diff_rows": 44,
+    "acceptance_delta": 0,
+    "remaining": {
+      "WT-XW1-07": "Staged readback ve D0 mükerrer state geçişi guard kanonik; tam modül regresyonu, fiziksel PG concurrency/tenant/rollback, kaynak workbook diff, gerçek duplicate dispatch/T1 ve özgün RT-040/F04/fixture_duplicate_dispatch_08.",
+      "E10-09": "Rollback-only migration SQL incelemesi kayıtlı; yetkili legacy cap/usage uzlaştırma, sürümlü migration, kalıcı dönem geçmişi/otoritesi ve korumalı idempotent tüketim, tenant şablonu yetkisi, eşzamanlı fiziksel PG/RLS ve özgün RT-021/047 açık."
+    },
+    "rollback": "Normal scoped revert, no migration or data mutation."
   }
 }

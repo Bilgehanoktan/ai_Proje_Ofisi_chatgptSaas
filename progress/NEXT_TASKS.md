@@ -1,3 +1,12 @@
+## 2026-12-15 — WT-XW1-07 staged readback / E10-09 SQL incelemesi
+
+- Kanonik `74bda9a1d4769884940c5fad3514fbff2875b9a3` → [`26393966be3492115f0c9c515938302f2aa6e570`](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/commit/26393966be3492115f0c9c515938302f2aa6e570); manifest 643→644, iki exact ürün/test dosyası; 16/16 önceki fragment metodu yeniden PASS. Tam modül, PG ve özgün F04/RT-040 NOT_RUN.
+- WT-XW1-07: Staged readback ve D0 mükerrer state geçişi guard kanonik; tam modül regresyonu, fiziksel PG concurrency/tenant/rollback, kaynak workbook diff, gerçek duplicate dispatch/T1 ve özgün RT-040/F04/fixture_duplicate_dispatch_08.
+- E10-09: Rollback-only migration SQL incelemesi kayıtlı; yetkili legacy cap/usage uzlaştırma, sürümlü migration, kalıcı dönem geçmişi/otoritesi ve korumalı idempotent tüketim, tenant şablonu yetkisi, eşzamanlı fiziksel PG/RLS ve özgün RT-021/047 açık. [SQL]( https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/26393966be3492115f0c9c515938302f2aa6e570/docs/implementation_plan/H01_E10_09_LEGACY_NULLABLE_COLUMNS_20261215.review.sql ).
+- 179 stable ID: 126 DONE, 48 HOLD, 5 BLOCKED; 53 açık, DONE/kabul delta 0. [Receipt](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/26393966be3492115f0c9c515938302f2aa6e570/catalog/revisions/H01_XW1_07_STAGED_READBACK_20261215.json) · [Log](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/26393966be3492115f0c9c515938302f2aa6e570/tests/evidence/H01_XW1_07_STAGED_READBACK_20261215.log). Kanonik 644; RESEARCH 622 (618 aynı; 4 farklı, 22 yalnız kanonik, 0 yalnız aday); ANTIGRAVITY 641 (630 aynı; 7 farklı, 7 yalnız kanonik, 4 yalnız aday). 44 karşılaştırma satırı; manifest SHA256/size karşılaştırması, 2 yeni/değişen ürün dosyası exact delta, diğer girişler önceki snapshot'tan; tüm dosyalar yeniden byte rehash NOT_RUN. Ayrı E10-09 aday 644 eski tabanda, migration HOLD. Normal scoped revert, main/CI/PROD/migration yok.
+
+---
+
 ## 2026-12-14 — XW1 staging ve OBL sunucu saati kanonik aktarımı
 
 - Kanonik `74bda9a1d4769884940c5fad3514fbff2875b9a3`, manifest 643/643 path/size; XW1 `3e9fd5840ab9f8eac49e8b3e912acadabffc7bf5`, OBL `57b82561beef2c1b1fb24566c7bd2a78a9db9e88`; UTF-8 byte count receipt düzeltmesi kaynak/test değiştirmedi. 5 ürün dosyası değişti, 16/16 mevcut test metodu PASS (2 exact kaynak parçası + 14 tam OBL modülü; T03/RLS/cursor doubles), yeni metot 0. Tam uygulama/physical PG/özgün oracle NOT_RUN.
