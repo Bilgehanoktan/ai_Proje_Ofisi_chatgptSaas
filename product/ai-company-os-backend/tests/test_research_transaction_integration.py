@@ -65,12 +65,18 @@ class TestResearchTransactionIntegration(unittest.TestCase):
                          project_id='proj', workitem_id='wi', project_revision_no=1, project_revision_ref='project-v1',
                          worktype_version='1.0.0', binding_revision='sb-v1', publish_ref='pub', entitlement_ref='ent',
                          plan_ref='plan', plan_revision=SHA, workowner_ref='owner', idempotency_key='key',
-                         event_id='ev', tx_id='tx', binding_revision_sha256=SHA)
+                         event_id='ev', tx_id='tx')
         self.enterContext(patch.object(route, '_open_research_pg_conn', return_value=self.conn))
         self.clock = self.enterContext(patch.object(route, '_server_now_epoch', side_effect=[100, 101]))
         self.first_auth = self.enterContext(patch.object(route, 'authorize_human_action_for_write', side_effect=self.auth))
         self.enterContext(patch.object(domain, 'verify_t03_rls_context', return_value={}))
-        self.binding = self.enterContext(patch.object(route, 'assert_scope_binding_not_revoked', return_value=True))
+        self.binding = self.enterContext(
+            patch.object(
+                route,
+                'verify_and_lock_scope_binding_for_write',
+                return_value={'binding_digest': SHA, 'active': True},
+            )
+        )
         self.persist = self.enterContext(patch.object(service, 'authorize_and_persist_workitem_atomic', side_effect=self.write))
         app = FastAPI()
         app.include_router(route.router)
@@ -128,6 +134,13 @@ class TestResearchTransactionIntegration(unittest.TestCase):
         self.assertEqual(res.status_code, 409)
         self.persist.assert_not_called()
         self.assertIn('rollback', self.conn.trace)
+
+    def test_client_binding_pin_forbidden(self):
+        self.body['binding_revision_sha256'] = SHA
+        res = self.post()
+        self.assertEqual(res.status_code, 422)
+        self.assertEqual(res.json()['reason'], 'CLIENT_BINDING_PIN_FORBIDDEN')
+        self.persist.assert_not_called()
 
     def test_denied_session_no_plan_or_persist(self):
         self.first_auth.side_effect = route.T02AuthzDeniedError('T02_AUTHZ_DENIED')

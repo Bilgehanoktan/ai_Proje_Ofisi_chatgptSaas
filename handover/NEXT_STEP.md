@@ -270,3 +270,9 @@ Use existing [R2 evidence](../catalog/revisions/H01_T02_WINDOWS_R2_SCOPE_2026121
 ## 2026-12-15 — RESEARCH HTTP / IAM-ORG / approved plan / CEO transaction integration
 - Base `ff03cbda649cb230b8ea0d45f5eaa76a12811338`: existing POST route now preserves T02 locks through CEO/T03 persistence, requires approved plan, takes FOR SHARE on plan in write path, rejects autocommit, refreshes server clock and rolls back malformed command. Read-only plan call unchanged. 5/9 -> 9/9 mounted exact fragments + full unchanged CEO service (dependency/driver doubles). Manifest 645 -> 646. [Maintenance](../catalog/revisions/H01_RESEARCH_HTTP_TRANSACTION_INTEGRATION_20261215.json) · [raw test](../tests/evidence/H01_RESEARCH_HTTP_TRANSACTION_INTEGRATION_20261215.log).
 - Genuine issuer/custody and current ORG, optional client binding-revocation pin and negative-row concurrency, strict protected durable COMMIT, CL06 Security and full original/physical tests remain HOLD/NOT_RUN. No DONE/acceptance promotion, main/CI/PROD or migration. Scoped revert.
+
+
+## 2026-12-15 — Kök Engeller 1–6 Kapanış Sonrası Kalan Dış Kapılar
+- Base `df6821c1` → güncel kanonik `integration/product-dev` (manifest `649/649 MATCH`, blob `b854ac532703560d746adb977d071f2d32f8cfb7`).
+- Teknik kod ve sıfır-mock fiziksel PG 16.16 OCI kanıtları tamamlandı ([H01_ROOT_BLOCKERS_1_TO_6_PG16_PROOF_20261215.json](../tests/evidence/H01_ROOT_BLOCKERS_1_TO_6_PG16_PROOF_20261215.json)): Ed25519 issuer custody/rotasyon, ORG üyelik CAS iptali + 2-bağlantılı yarış, sunucu kaynaklı ScopeBinding `FOR SHARE`/`FOR UPDATE` + 2-bağlantılı yarış, DB `clock_timestamp()` COMMIT öncesi kapısı + UNKNOWN uzlaştırma, `AGENT` oturumlu runtime yürütmesi.
+- Kalan teknik-dışı / dış otorite kapıları (`HOLD`): (1) harici HSM/KMS kök anahtar custody onayı, (2) bağımsız Security CL06/lisans imzası, (3) korumalı PROD T1 COMMIT onayı, (4) ücretli model sağlayıcı harcama yetkisi, (5) `main` merge / PROD deploy.

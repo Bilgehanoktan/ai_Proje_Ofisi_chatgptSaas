@@ -40,12 +40,16 @@ from app.core.transaction.postgres_e01_e02_e10_domain_store import (
     assert_scope_binding_not_revoked,
     consume_outbox_event_ordered,
     persist_workitem_result_with_terminal_anchor,
+    revoke_scope_binding_atomic,
+    verify_and_lock_scope_binding_for_write,
     verify_approved_plan_current,
 )
 from app.core.transaction.postgres_t02_iam_org_store import (
     T02AuthzDeniedError,
+    authorize_agent_action_for_write,
     authorize_human_action_for_write,
     credential_digest,
+    verify_db_clock_session_before_commit,
 )
 from app.core.transaction.postgres_t03_workitem_store import (
     T03Scope,
@@ -66,6 +70,8 @@ _STAGE_ALLOWED_ROLES: dict[str, tuple[str, ...]] = {
     "IV": ("IV_REVIEWER",),
     "H01": ("H01_OWNER", "CEO"),
 }
+
+_SCOPE_BINDING_REVOKE_ROLES: tuple[str, ...] = ("CEO", "H01_OWNER", "ORG_ADMIN")
 
 _FORBIDDEN_EXECUTE_CLIENT_FIELDS = (
     "now_epoch",
@@ -360,6 +366,8 @@ def create_research_workitem(
     """E01/E02/E06/T02/T03/T05: Authorize HUMAN session with server clock, verify plan & binding, persist WorkItem."""
     if "now_epoch" in body:
         return JSONResponse({"outcome": "REJECTED", "reason": "CLIENT_CLOCK_FORBIDDEN"}, status_code=422, headers=_NO_STORE)
+    if "binding_revision_sha256" in body:
+        return JSONResponse({"outcome": "REJECTED", "reason": "CLIENT_BINDING_PIN_FORBIDDEN"}, status_code=422, headers=_NO_STORE)
 
     scope = _scope_from_dict(body)
     now_epoch = _server_now_epoch()
@@ -391,13 +399,15 @@ def create_research_workitem(
                 plan_revision=body.get("plan_revision"),
                 lock_for_write=True,
             )
-            if body.get("binding_revision_sha256"):
-                assert_scope_binding_not_revoked(
-                    cur,
-                    scope=scope,
-                    project_id=str(body["project_id"]),
-                    binding_revision=str(body["binding_revision_sha256"]),
-                )
+            # Required server-owned ScopeBinding lock (FOR SHARE) + revocation check in same transaction.
+            verify_and_lock_scope_binding_for_write(
+                cur,
+                scope=scope,
+                project_id=body.get("project_id"),
+                worktype_id=body.get("worktype_id", "RESEARCH"),
+                worktype_version=body.get("worktype_version"),
+                binding_revision=body.get("binding_revision"),
+            )
         except T02AuthzDeniedError:
             conn.rollback()
             return JSONResponse({"outcome": "DENIED", "reason": "T02_AUTHZ_DENIED"}, status_code=403, headers=_NO_STORE)
@@ -712,6 +722,232 @@ def execute_research_workitem_d0(
         conn.close()
 
 
+@router.post("/workitems/{workitem_id}/execute/agent")
+def execute_research_workitem_agent_authorized(
+    workitem_id: str,
+    body: dict[str, Any],
+    x_agent_session_credential: str = Header(..., alias="X-Agent-Session-Credential"),
+) -> JSONResponse:
+    """E01-02/E01-05/E01-10/E03/E04/E09: Authorized AGENT-session runtime execution in one DB-clock-fenced D0 transaction.
+
+    Enforces:
+      - Strict AGENT session (principal_kind='AGENT', matching registered ACTIVE agent_instance & ORG membership)
+      - FOR SHARE lock on approved_plans and server-owned worktype_scope_bindings (rejecting revoked bindings/stale plans)
+      - Server-measured Model Gateway (sample_adapter + cost_estimator; spend_allowed=False, is_real_model_call=False)
+      - PostgreSQL clock_timestamp() pre-commit session/issuer verification immediately before COMMIT
+    """
+    for forbidden in _FORBIDDEN_EXECUTE_CLIENT_FIELDS:
+        if forbidden in body:
+            reason = "CLIENT_CLOCK_FORBIDDEN" if forbidden == "now_epoch" else f"CLIENT_RUNTIME_FIELD_FORBIDDEN:{forbidden}"
+            return JSONResponse({"outcome": "REJECTED", "reason": reason}, status_code=422, headers=_NO_STORE)
+    if "binding_revision_sha256" in body:
+        return JSONResponse({"outcome": "REJECTED", "reason": "CLIENT_BINDING_PIN_FORBIDDEN"}, status_code=422, headers=_NO_STORE)
+
+    scope = _scope_from_dict(body)
+    now_epoch = _server_now_epoch()
+    expected_issuer_ref = str(body.get("expected_issuer_ref", ""))
+    project_id = str(body.get("project_id", ""))
+    agent_instance_id = str(body.get("agent_instance_id", ""))
+    if not expected_issuer_ref or not agent_instance_id:
+        return JSONResponse({"outcome": "DENIED", "reason": "T02_AUTHZ_DENIED"}, status_code=403, headers=_NO_STORE)
+
+    conn = _open_research_pg_conn()
+    try:
+        if getattr(conn, "autocommit", None) is not False:
+            return JSONResponse({"outcome": "DENIED", "reason": "T02_AUTHZ_DENIED"}, status_code=403, headers=_NO_STORE)
+        cur = conn.cursor()
+        try:
+            agent_ctx = authorize_agent_action_for_write(
+                cur,
+                scope=scope,
+                credential=x_agent_session_credential,
+                project_id=project_id,
+                expected_agent_instance_id=agent_instance_id,
+                action="EXECUTE",
+                now_epoch=now_epoch,
+                expected_issuer_ref=expected_issuer_ref,
+            )
+
+            cur.execute(
+                "SELECT e.payload_digest, w.plan_ref, w.plan_revision, w.worktype_id, "
+                "w.worktype_version, w.binding_revision "
+                "FROM t03_a1_candidate.workitem_events e "
+                "JOIN t03_a1_candidate.workitem_heads w "
+                "  ON w.tenant_id = e.tenant_id AND w.company_id = e.company_id "
+                " AND w.environment_id = e.environment_id AND w.project_id = e.project_id "
+                " AND w.workitem_id = e.workitem_id "
+                "WHERE e.tenant_id = %s AND e.company_id = %s AND e.environment_id = %s "
+                "  AND e.project_id = %s AND e.workitem_id = %s AND e.event_id = %s",
+                (scope.tenant_id, scope.company_id, scope.environment_id, project_id, workitem_id, str(body["event_id"])),
+            )
+            ev_row = cur.fetchone()
+            if ev_row is None:
+                raise T03StoreError("WORKITEM_EVENT_NOT_FOUND")
+            stored_payload_digest, stored_plan_ref, stored_plan_revision, wt_id, wt_ver, bind_rev = ev_row
+
+            # Lock approved plan & server-owned ScopeBinding in the same transaction
+            verify_approved_plan_current(
+                cur,
+                scope=scope,
+                project_id=project_id,
+                plan_ref=str(stored_plan_ref),
+                plan_revision=str(stored_plan_revision),
+                lock_for_write=True,
+            )
+            verify_and_lock_scope_binding_for_write(
+                cur,
+                scope=scope,
+                project_id=project_id,
+                worktype_id=str(wt_id),
+                worktype_version=str(wt_ver),
+                binding_revision=str(bind_rev),
+            )
+
+            ob = consume_outbox_event_ordered(
+                cur,
+                scope=scope,
+                consumer_id=str(body.get("consumer_id", "research-orchestrator")),
+                workitem_id=workitem_id,
+                event_id=str(body["event_id"]),
+                event_seq=int(body.get("event_seq", 1)),
+            )
+
+            task_id = str(body.get("task_id", "research-task-1"))
+            run_id = str(body.get("run_id", f"run-{workitem_id}-1"))
+            lease_token = str(body.get("lease_token", f"lease-{run_id}"))
+
+            gw = _invoke_model_gateway_d0(
+                scope=scope,
+                workitem_id=workitem_id,
+                task_id=task_id,
+                run_id=run_id,
+                agent_instance_id=agent_ctx.agent_instance_id,
+                principal_id=agent_ctx.principal_id,
+                plan_revision=str(stored_plan_revision),
+                prompt_digest=str(stored_payload_digest),
+            )
+            model_profile_ref = gw["adapter_id"]
+            est_cost = int(gw["estimated_micro_usd"])
+            actual_cost = int(gw["actual_micro_usd"])
+            provenance_digest = _sha256_json(
+                [
+                    "prov",
+                    workitem_id,
+                    task_id,
+                    agent_ctx.agent_instance_id,
+                    agent_ctx.agent_def_id,
+                    model_profile_ref,
+                    gw["cost_profile_digest"],
+                    str(stored_payload_digest),
+                ]
+            )
+
+            register_dag_task(
+                cur,
+                scope=scope,
+                project_id=project_id,
+                workitem_id=workitem_id,
+                task_id=task_id,
+                predecessor_task_id=body.get("predecessor_task_id"),
+                required_role=agent_ctx.role_name,
+                estimated_micro_usd=est_cost,
+            )
+            ready = list_ready_tasks(cur, scope=scope, workitem_id=workitem_id)
+            adm = reserve_budget_and_admit_agent_run(
+                cur,
+                scope=scope,
+                project_id=project_id,
+                workitem_id=workitem_id,
+                task_id=task_id,
+                run_id=run_id,
+                agent_instance_id=agent_ctx.agent_instance_id,
+                lease_token=lease_token,
+                model_profile_ref=model_profile_ref,
+                provenance_digest=provenance_digest,
+            )
+            running = transition_agent_run_running(
+                cur, scope=scope, run_id=run_id, lease_token=lease_token, expected_fence_epoch=1,
+            )
+            sm = record_skill_memory_binding(
+                cur,
+                scope=scope,
+                workitem_id=workitem_id,
+                run_id=run_id,
+                skill_ref=str(body.get("skill_ref", "skill-research-synthesis")),
+                policy_digest=_sha256_json(["skill-pol", workitem_id, model_profile_ref]),
+                memory_snapshot_digest=_sha256_json(["mem-snap", workitem_id, str(stored_payload_digest)]),
+            )
+            settled = settle_agent_run_terminal(
+                cur,
+                scope=scope,
+                run_id=run_id,
+                lease_token=lease_token,
+                terminal_state="COMPLETED",
+                actual_micro_usd=actual_cost,
+                expected_fence_epoch=1,
+            )
+
+            result_digest = _sha256_json(["result", workitem_id, run_id, gw["output"], gw["cost_profile_digest"]])
+            evidence_digest = _sha256_json(["evidence", workitem_id, run_id, provenance_digest, actual_cost])
+            result_rec = persist_workitem_result_with_terminal_anchor(
+                cur,
+                scope=scope,
+                project_id=project_id,
+                workitem_id=workitem_id,
+                result_id=str(body.get("result_id", f"res-{workitem_id}-1")),
+                result_digest=result_digest,
+                evidence_digest=evidence_digest,
+            )
+            db_clock = verify_db_clock_session_before_commit(
+                cur,
+                scope=scope,
+                session_id=agent_ctx.session_id,
+                expected_authz_revision=int(agent_ctx.authz_revision.removeprefix("authz-v")),
+            )
+            conn.commit()
+            return JSONResponse(
+                {
+                    "outcome": "AGENT_EXECUTED_D0_PENDING_QA",
+                    "decision": "HOLD",
+                    "server_now_epoch": now_epoch,
+                    "db_clock_epoch": db_clock["db_clock_epoch"],
+                    "agent_session_id": agent_ctx.session_id,
+                    "agent_principal_id": agent_ctx.principal_id,
+                    "agent_instance_id": agent_ctx.agent_instance_id,
+                    "agent_def_id": agent_ctx.agent_def_id,
+                    "workstation_ref": agent_ctx.workstation_ref,
+                    "spend_allowed": False,
+                    "dispatch_allowed": False,
+                    "retrieval_allowed": False,
+                    "release_allowed": False,
+                    "protected_commit_ratified": False,
+                    "model_gateway": gw,
+                    "outbox": ob,
+                    "ready_tasks_before": ready,
+                    "admission": adm,
+                    "running": running,
+                    "skill_memory": sm,
+                    "settlement": settled,
+                    "result": result_rec,
+                },
+                status_code=200,
+                headers=_NO_STORE,
+            )
+        except T02AuthzDeniedError:
+            conn.rollback()
+            return JSONResponse({"outcome": "DENIED", "reason": "T02_AUTHZ_DENIED"}, status_code=403, headers=_NO_STORE)
+        except T03StoreConflictError as exc:
+            conn.rollback()
+            return JSONResponse({"outcome": "CONFLICT", "reason": str(exc)}, status_code=409, headers=_NO_STORE)
+        except T03StoreError as exc:
+            conn.rollback()
+            return JSONResponse({"outcome": "REJECTED", "reason": str(exc)}, status_code=422, headers=_NO_STORE)
+        finally:
+            cur.close()
+    finally:
+        conn.close()
+
+
 @router.post("/workitems/{workitem_id}/verdicts")
 def post_research_verdict(
     workitem_id: str,
@@ -777,6 +1013,79 @@ def post_research_verdict(
             return JSONResponse(
                 {**verdict_rec, "server_now_epoch": now_epoch, "reviewer_role": auth_ctx.role_name},
                 status_code=201,
+                headers=_NO_STORE,
+            )
+        except T02AuthzDeniedError:
+            conn.rollback()
+            return JSONResponse({"outcome": "DENIED", "reason": "T02_AUTHZ_DENIED"}, status_code=403, headers=_NO_STORE)
+        except T03StoreConflictError as exc:
+            conn.rollback()
+            return JSONResponse({"outcome": "CONFLICT", "reason": str(exc)}, status_code=409, headers=_NO_STORE)
+        except T03StoreError as exc:
+            conn.rollback()
+            return JSONResponse({"outcome": "REJECTED", "reason": str(exc)}, status_code=422, headers=_NO_STORE)
+        finally:
+            cur.close()
+    finally:
+        conn.close()
+
+
+@router.post("/scope-bindings/revoke")
+def revoke_research_scope_binding(
+    body: dict[str, Any],
+    x_session_credential: str = Header(..., alias="X-Session-Credential"),
+) -> JSONResponse:
+    """E01-10: Revoke server-owned ScopeBinding atomically using verified server session identity."""
+    if "now_epoch" in body:
+        return JSONResponse({"outcome": "REJECTED", "reason": "CLIENT_CLOCK_FORBIDDEN"}, status_code=422, headers=_NO_STORE)
+    if "revoked_by" in body:
+        return JSONResponse({"outcome": "REJECTED", "reason": "CLIENT_REVOKER_FORBIDDEN"}, status_code=422, headers=_NO_STORE)
+    if "binding_revision_sha256" in body:
+        return JSONResponse({"outcome": "REJECTED", "reason": "CLIENT_BINDING_PIN_FORBIDDEN"}, status_code=422, headers=_NO_STORE)
+
+    scope = _scope_from_dict(body)
+    now_epoch = _server_now_epoch()
+    expected_issuer_ref = str(body.get("expected_issuer_ref", ""))
+    project_id = str(body.get("project_id", ""))
+    if not expected_issuer_ref:
+        return JSONResponse({"outcome": "DENIED", "reason": "T02_AUTHZ_DENIED"}, status_code=403, headers=_NO_STORE)
+
+    conn = _open_research_pg_conn()
+    try:
+        if getattr(conn, "autocommit", None) is not False:
+            return JSONResponse({"outcome": "DENIED", "reason": "T02_AUTHZ_DENIED"}, status_code=403, headers=_NO_STORE)
+        cur = conn.cursor()
+        try:
+            auth_ctx = authorize_human_action_for_write(
+                cur,
+                scope=scope,
+                credential=x_session_credential,
+                project_id=project_id,
+                action="CREATE",
+                now_epoch=now_epoch,
+                expected_issuer_ref=expected_issuer_ref,
+            )
+            if auth_ctx.role_name not in _SCOPE_BINDING_REVOKE_ROLES:
+                conn.rollback()
+                return JSONResponse(
+                    {"outcome": "DENIED", "reason": "T02_STAGE_AUTHZ_DENIED", "role_name": auth_ctx.role_name},
+                    status_code=403,
+                    headers=_NO_STORE,
+                )
+            revoked = revoke_scope_binding_atomic(
+                cur,
+                scope=scope,
+                project_id=project_id,
+                worktype_id=body.get("worktype_id", "RESEARCH"),
+                worktype_version=body.get("worktype_version"),
+                binding_revision=body.get("binding_revision"),
+                revoked_by=auth_ctx.principal_id,
+                reason_code=body.get("reason_code"),
+            )
+            conn.commit()
+            return JSONResponse(
+                {**revoked, "outcome": "SCOPE_BINDING_REVOKED", "server_now_epoch": now_epoch, "decision": "HOLD"},
+                status_code=200,
                 headers=_NO_STORE,
             )
         except T02AuthzDeniedError:

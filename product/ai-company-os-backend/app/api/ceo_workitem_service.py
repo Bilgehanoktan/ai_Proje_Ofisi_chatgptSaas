@@ -13,10 +13,12 @@ from contextlib import contextmanager
 from dataclasses import dataclass, field
 from typing import Any
 
+from hmac import compare_digest
 from app.core.transaction.postgres_t02_iam_org_store import (
     T02AuthzDeniedError,
     authorize_and_persist_workitem_atomic,
     authorize_human_action_for_write,
+    verify_db_clock_session_before_commit,
 )
 from app.core.transaction.postgres_t03_workitem_store import (
     T03IdempotencyConflictError,
@@ -91,6 +93,7 @@ def ceo_post_workitem(
     now_epoch: int,
     expected_issuer_ref: str,
     command: T03WorkItemPersistCommand,
+    enforce_db_clock_precommit: bool = False,
 ) -> CeoWorkItemPostResponse:
     """E06-04 + E06-11: Authorize via T02, persist via T03, handle conflict & UNKNOWN safely."""
     # FOR SHARE locks and T03 writes must survive until the same COMMIT.
@@ -98,7 +101,7 @@ def ceo_post_workitem(
         return CeoWorkItemPostResponse(403, "DENIED", "T02_AUTHZ_DENIED")
     try:
         with _transaction_cursor(conn) as cur:
-            _auth_ctx, receipt = authorize_and_persist_workitem_atomic(
+            auth_ctx, receipt = authorize_and_persist_workitem_atomic(
                 cur,
                 scope=scope,
                 credential=credential,
@@ -106,6 +109,14 @@ def ceo_post_workitem(
                 expected_issuer_ref=expected_issuer_ref,
                 command=command,
             )
+            if enforce_db_clock_precommit:
+                expected_rev = int(auth_ctx.authz_revision.removeprefix("authz-v"))
+                verify_db_clock_session_before_commit(
+                    cur,
+                    scope=scope,
+                    session_id=auth_ctx.session_id,
+                    expected_authz_revision=expected_rev,
+                )
     except T02AuthzDeniedError:
         conn.rollback()
         return CeoWorkItemPostResponse(
@@ -277,4 +288,90 @@ def ceo_get_workitem_same_id(
         requester_principal_id=req_principal,
         latest_event_id=latest_event_id,
         outbox_dispatched=outbox_dispatched,
+    )
+
+
+def reconcile_unknown_workitem_commit(
+    conn: Any,
+    *,
+    scope: T03Scope,
+    credential: str,
+    now_epoch: int,
+    expected_issuer_ref: str,
+    project_id: str,
+    idempotency_key: str,
+    expected_request_digest: str,
+) -> CeoWorkItemPostResponse:
+    """E06-11/T04 (D0): Deterministic readback reconciliation after COMMIT_OUTCOME_UNKNOWN (no blind retry)."""
+    if getattr(conn, "autocommit", None) is not False:
+        return CeoWorkItemPostResponse(403, "DENIED", "T02_AUTHZ_DENIED")
+    try:
+        with _transaction_cursor(conn) as cur:
+            authorize_human_action_for_write(
+                cur,
+                scope=scope,
+                credential=credential,
+                project_id=project_id,
+                action="READ",
+                now_epoch=now_epoch,
+                expected_issuer_ref=expected_issuer_ref,
+            )
+            cur.execute(
+                "SELECT f.request_digest, f.workitem_id, w.project_revision_no, w.version "
+                "FROM t03_a1_candidate.workitem_fences f "
+                "JOIN t03_a1_candidate.workitem_heads w "
+                "  ON w.tenant_id = f.tenant_id AND w.company_id = f.company_id "
+                " AND w.environment_id = f.environment_id AND w.workitem_id = f.workitem_id "
+                "WHERE f.tenant_id = %s AND f.company_id = %s AND f.environment_id = %s "
+                "  AND f.idempotency_key = %s AND w.project_id = %s",
+                (scope.tenant_id, scope.company_id, scope.environment_id, idempotency_key, project_id),
+            )
+            row = cur.fetchone()
+            if row is None:
+                conn.rollback()
+                return CeoWorkItemPostResponse(
+                    status_code=404,
+                    outcome="RECONCILED_NOT_COMMITTED",
+                    reason="NO_DURABLE_FENCE_FOUND",
+                    committed=False,
+                )
+            stored_digest, workitem_id, proj_rev_no, version = row
+            if not isinstance(stored_digest, str) or not compare_digest(stored_digest, expected_request_digest):
+                conn.rollback()
+                return CeoWorkItemPostResponse(
+                    status_code=409,
+                    outcome="CONFLICT",
+                    reason="RECONCILE_REQUEST_DIGEST_MISMATCH",
+                    workitem_id=workitem_id,
+                    committed=False,
+                )
+            cur.execute(
+                "SELECT event_id FROM t03_a1_candidate.workitem_events "
+                "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
+                "  AND project_id = %s AND workitem_id = %s ORDER BY seq_no DESC LIMIT 1",
+                (scope.tenant_id, scope.company_id, scope.environment_id, project_id, workitem_id),
+            )
+            ev_row = cur.fetchone()
+            event_id = ev_row[0] if ev_row is not None else None
+        conn.rollback()
+    except T02AuthzDeniedError:
+        conn.rollback()
+        return CeoWorkItemPostResponse(403, "DENIED", "T02_AUTHZ_DENIED")
+    except BaseException:
+        try:
+            conn.rollback()
+        except BaseException:
+            pass
+        raise
+
+    return CeoWorkItemPostResponse(
+        status_code=200,
+        outcome="RECONCILED_COMMITTED",
+        reason="DURABLE_COMMIT_VERIFIED_BY_READBACK",
+        workitem_id=workitem_id,
+        event_id=event_id,
+        version=int(version),
+        project_revision_no=int(proj_rev_no),
+        idempotent_replay=True,
+        committed=True,
     )
