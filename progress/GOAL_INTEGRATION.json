@@ -11,14 +11,14 @@
     "extraction": "All nine sheets, 319 parsed lines; cell display values only. Original workbook formulas, styles and binary not represented."
   },
   "pins": {
-    "governance": "5698fc8bbc2f77421bb146dd4ab239a2c8102aeb",
-    "canonical": "df6821c11a9e726cefb9afb54d81bb92079c3e07",
+    "governance": "2f46b81ee3eb2c7b8bde7bbeb815eb4fce22b1e8",
+    "canonical": "c2804f1c746e7c8f7c1ebf292bd69a72a8f43342",
     "candidate": "395f7ce922c2df9d6d15cb8cbeabcbc1f13a23ee",
     "reporting": "09a1b214a8a9fbc2c8644f77d7ae0ddcedf40463",
     "governance_note": "Previous verified governance HEAD, not self-referential current commit.",
-    "current_canonical_verified": "df6821c11a9e726cefb9afb54d81bb92079c3e07",
-    "current_canonical_manifest_entries": 646,
-    "current_canonical_manifest": "34bad758eabecb2df46a2b04f895acc2ffe83851",
+    "current_canonical_verified": "c2804f1c746e7c8f7c1ebf292bd69a72a8f43342",
+    "current_canonical_manifest_entries": 649,
+    "current_canonical_manifest": "b854ac532703560d746adb977d071f2d32f8cfb7",
     "current_candidate_verified": "395f7ce922c2df9d6d15cb8cbeabcbc1f13a23ee",
     "current_candidate_manifest": "b7d63563e07fc4323ef03ffaa937b0ee8874f462",
     "current_candidate_manifest_entries": 622,
@@ -31,7 +31,7 @@
   },
   "update_rule": "JSON is the operational tracking source; MD and CSV are derived views. Update exact task ID, completed evidence, residual work, gate, owner, source pin and exit condition in the same version. No duplicate tasks or test credit. A changed source or authority requires scoped re-review. Integration denominator remains unapproved. Bakım/teşhis alanları da aynı stable ID altında tutulur. Bir arıza ayrı incident ID ile fonksiyona bağlanır; gerçek semptom, evidence SHA, root cause, fix commit, regression, rollback ve outcome doğrulanmadan kapatılmaz. Öneri alanları çalıştırılabilir runbook değildir. Design Master/ADR→stable ID→oracle→exact original test method and raw receipt; historical proof retained with source pin; no duplicate count. EXCEL/OBLIGATION separate non-denominator child scope of E10-11. RESEARCH-first unchanged.",
   "metrics": {
-    "source": "646/646",
+    "source": "649/649",
     "plan": "55/170",
     "core": "12/16",
     "ui": "21/40",
@@ -43585,5 +43585,24 @@
     "remaining": "Genuine issuer/root/custody, real ORG authority, authoritative binding revocation identity and insert race, CL06 Security and strict protected COMMIT. No automatic DONE.",
     "rollback": "Normal scoped revert; no migration or data mutation.",
     "derived_exports": "External CSV/Excel not regenerated; task statuses preserved."
+  },
+  "latest_root_blockers_1_to_6_evidence": {
+    "date": "2026-12-15",
+    "canonical_commit": "c2804f1c746e7c8f7c1ebf292bd69a72a8f43342",
+    "manifest_blob": "b854ac532703560d746adb977d071f2d32f8cfb7",
+    "verified_files": 649,
+    "unit_tests_passed": "41/41 Windows unittest + 8/8 WSL CL06 factory",
+    "physical_pg16_oci_proof": "tests/evidence/H01_ROOT_BLOCKERS_1_TO_6_PG16_PROOF_20261215.json",
+    "zero_mock_pg16_all_checks_passed": true,
+    "scope_binding_race_blocked_ms": 255.34,
+    "org_membership_race_blocked_ms": 253.99,
+    "external_gates_preserved_hold": [
+      "external_hsm_kms_custody",
+      "independent_security_cl06_signoff",
+      "protected_prod_t1_commit",
+      "paid_model_provider_spend",
+      "main_merge_and_prod_deploy"
+    ],
+    "task_done_promotion": "NONE_WITHOUT_EXTERNAL_GATE_CLOSURE"
   }
 }
