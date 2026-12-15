@@ -35322,5 +35322,121 @@
     },
     "acceptance_delta": 0,
     "rollback": "Scoped candidate revert; no database mutation; canonical untouched."
+  },
+  "h01_e10_09_physical_pg_20261215": {
+    "date": "2026-12-15",
+    "task_id": "E10-09",
+    "classification": "SUPPLEMENTAL_ISOLATED_D0_PHYSICAL_PG_WITH_TEST_ONLY_RLS",
+    "candidate": "f808866421e3a900c8b0f36c069fb9ec90732876",
+    "canonical": "26393966be3492115f0c9c515938302f2aa6e570",
+    "governance_preimage": "425a87defb5f7bc18b839123b9533fe89d3aa2f8",
+    "connector_commit": "d4eb3068ea2a3b6b6029b6f4f92a6ab36ffb8c8d",
+    "source_blob": "b4a9acc72cf3aa6b55a5ecf8791d5d8d71355030",
+    "source_sha256": "3f6a70bb91a9f5582e545f2c5e695d6232a7c88342b2ffb7e6990ccb15627ced",
+    "physical_pg": "PASS_D0",
+    "ddl": "PASS_D0_FRESH_SCHEMA_ONLY",
+    "physical": {
+      "passed": 19,
+      "total": 19
+    },
+    "regression": {
+      "passed": 47,
+      "total": 47,
+      "modules": 3,
+      "receipt": 19,
+      "monthly": 14,
+      "residual": 14
+    },
+    "combined": {
+      "passed": 66,
+      "total": 66,
+      "prior_fragment_33_not_added": true
+    },
+    "runtime": {
+      "postgresql": "16.16",
+      "psycopg": "3.3.2",
+      "libpq": 180007,
+      "socket_only": true,
+      "scram": true,
+      "uid": 999,
+      "gid": 999,
+      "cleanup": "PASS"
+    },
+    "source_run": "20261215-205629-27e4872b",
+    "evidence_zip": {
+      "filename": "E10-09_EVIDENCE.zip",
+      "bytes": 14401,
+      "sha256": "ba01608a96e19b5fafc843f3457a013f8b541cc97e58807b9eafedae928f11be",
+      "binary_uploaded": false
+    },
+    "raw_files": [
+      {
+        "path": "progress/evidence/H01_E10_09_PHYSICAL_PG_20261215/result.json",
+        "bytes": 8480,
+        "sha256": "23df97aabb909bb5cf3dd28cc7d8ae76a7b001a277afb4bf780252a904021976",
+        "blob": "d66e195d5833d7f123b3f32d97cf395f32349b7d",
+        "byte_exact": true
+      },
+      {
+        "path": "progress/evidence/H01_E10_09_PHYSICAL_PG_20261215/test_e10_monthly_quota.py.log",
+        "bytes": 1859,
+        "sha256": "53310acd8598bcd8d7b37f49aa7409a66980046b68f82fca9c30c7aeb2e6c047",
+        "blob": "8211ef9af88c5c126f138de0bd50957e666a4935",
+        "byte_exact": true
+      },
+      {
+        "path": "progress/evidence/H01_E10_09_PHYSICAL_PG_20261215/test_h01_residual_boundaries_20261214.py.log",
+        "bytes": 1823,
+        "sha256": "5a8e7d3b3a4634e4c71ed2ace7d71c2a89ab2ea7d036622babdc15a83e6c2a43",
+        "blob": "a3dca44a7b32d8e5da998a38a859c8d2a7cef6d2",
+        "byte_exact": true
+      },
+      {
+        "path": "progress/evidence/H01_E10_09_PHYSICAL_PG_20261215/test_quota_receipt.py.log",
+        "bytes": 1847,
+        "sha256": "e81a7db3be83f5ee6a47dcdace5353d5d0b5d967adf7a95591eded5d6382a989",
+        "blob": "0dd2012b266b2c0b3d26983f5f801d6a2e835270",
+        "byte_exact": true
+      }
+    ],
+    "original_only": [
+      {
+        "filename": "physical_e10_09.py",
+        "bytes": 23445,
+        "sha256": "64653166fe35a0750e10cb7d94a87c4f5b2729daf06c215082c739693bdba053",
+        "reason": "Original runner retained in user ZIP; hash indexed, not copied in this evidence-only commit."
+      },
+      {
+        "filename": "powershell-resume.log",
+        "bytes": 9365,
+        "sha256": "cf3e3788de6e5265e98e1af8c2850bf488aba19ebfcc96ebce850fce7abfe3f1",
+        "reason": "Host-identifying transcript retained in user ZIP."
+      },
+      {
+        "filename": "powershell.log",
+        "bytes": 1060,
+        "sha256": "11c0d1dc70ca79f6bcf0b8bbfbe401a6f198a5ddadfa5ce49ec84ebc96177918",
+        "reason": "Host-identifying transcript retained in user ZIP; initial wslpath failure corrected before resumed batch."
+      }
+    ],
+    "provenance": "H01-provided local PowerShell/WSL evidence ZIP; all 3 regression log SHA-256 values match result.json; four raw Git blobs match locally computed Git blob SHA-1; no independent rerun by this synchronization turn.",
+    "original_RT_021_047": "NOT_RUN",
+    "versioned_migration": "NOT_RUN",
+    "approved_product_rls": "HOLD",
+    "protected_T1_unknown_commit": "NOT_RUN",
+    "canonical_transfer": "HOLD",
+    "acceptance": "HOLD",
+    "counts": {
+      "total": 179,
+      "done": 126,
+      "hold": 48,
+      "blocked": 5,
+      "open": 53,
+      "delta_done": 0
+    },
+    "acceptance_delta": 0,
+    "product_code_change_this_sync": false,
+    "remaining": "19/19 fiziksel D0 ve 47/47 regresyon PASS; özgün RT-021/047 ve tenant şablon oracle, onaylı ürün direct-login RLS ve append-only grant, yetkili legacy cap/usage uzlaştırma ve sürümlü migration, gerçek dönem politikası, trusted provenance/consumer ve korumalı T1 UNKNOWN readback, tam etkilenen kanonik regresyon ve dar aktarım açık. Test fixture yetkileri gerçek grant değildir.",
+    "rollback": "Normal scoped revert of governance evidence commit; candidate/canonical source, migration, actual grants, protected T1, main, CI and PROD unchanged."
   }
 }

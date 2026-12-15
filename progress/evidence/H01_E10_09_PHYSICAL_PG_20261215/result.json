@@ -1,0 +1,305 @@
+{
+  "candidate": "f808866421e3a900c8b0f36c069fb9ec90732876",
+  "canonical": "26393966be3492115f0c9c515938302f2aa6e570",
+  "governance": "425a87defb5f7bc18b839123b9533fe89d3aa2f8",
+  "connector_commit": "d4eb3068ea2a3b6b6029b6f4f92a6ab36ffb8c8d",
+  "classification": "SUPPLEMENTAL_ISOLATED_D0_PHYSICAL_PG_WITH_TEST_ONLY_RLS",
+  "physical": "PASS_D0",
+  "tests": {
+    "D0-01_exact_candidate_DDL": {
+      "status": "PASS",
+      "detail": [
+        [
+          "quota_consumption_receipts",
+          true,
+          true
+        ],
+        [
+          "quota_period_history",
+          true,
+          true
+        ]
+      ]
+    },
+    "D0-02_candidate_default_deny": {
+      "status": "PASS",
+      "detail": {
+        "rejection": "42501"
+      }
+    },
+    "D0-03_atomic_consume_replay": {
+      "status": "PASS",
+      "detail": {
+        "first": {
+          "subscription_id": "basic",
+          "consumed_micro_usd": 20,
+          "max_monthly_micro_usd": 100,
+          "quota_period_start": "2026-12-01",
+          "monthly_consumed_micro_usd": 20,
+          "remaining_micro_usd": 80,
+          "idempotency_key": "basic-key",
+          "replayed": false
+        },
+        "replay": {
+          "subscription_id": "basic",
+          "consumed_micro_usd": 20,
+          "max_monthly_micro_usd": 100,
+          "quota_period_start": "2026-12-01",
+          "monthly_consumed_micro_usd": 20,
+          "remaining_micro_usd": 80,
+          "idempotency_key": "basic-key",
+          "replayed": true
+        }
+      }
+    },
+    "D0-04_idempotency_conflict": {
+      "status": "PASS",
+      "detail": [
+        {
+          "rejection": "IDEMPOTENCY_CONFLICT"
+        },
+        {
+          "rejection": "IDEMPOTENCY_CONFLICT"
+        }
+      ]
+    },
+    "D0-05_cap_and_overdraw": {
+      "status": "PASS",
+      "detail": [
+        {
+          "rejection": "CAP_BELOW_CONSUMED"
+        },
+        {
+          "rejection": "MONTHLY_QUOTA_EXCEEDED"
+        }
+      ]
+    },
+    "D0-06_concurrent_cap": {
+      "status": "PASS",
+      "detail": [
+        [
+          "reject",
+          "E10_09_MONTHLY_QUOTA_EXCEEDED"
+        ],
+        [
+          "ok",
+          {
+            "subscription_id": "race-cap",
+            "consumed_micro_usd": 70,
+            "max_monthly_micro_usd": 100,
+            "quota_period_start": "2026-12-01",
+            "monthly_consumed_micro_usd": 70,
+            "remaining_micro_usd": 30,
+            "idempotency_key": "race-b",
+            "replayed": false
+          }
+        ]
+      ]
+    },
+    "D0-07_concurrent_same_key": {
+      "status": "PASS",
+      "detail": [
+        [
+          "ok",
+          {
+            "subscription_id": "race-same",
+            "consumed_micro_usd": 30,
+            "max_monthly_micro_usd": 100,
+            "quota_period_start": "2026-12-01",
+            "monthly_consumed_micro_usd": 30,
+            "remaining_micro_usd": 70,
+            "idempotency_key": "same-key",
+            "replayed": true
+          }
+        ],
+        [
+          "ok",
+          {
+            "subscription_id": "race-same",
+            "consumed_micro_usd": 30,
+            "max_monthly_micro_usd": 100,
+            "quota_period_start": "2026-12-01",
+            "monthly_consumed_micro_usd": 30,
+            "remaining_micro_usd": 70,
+            "idempotency_key": "same-key",
+            "replayed": false
+          }
+        ]
+      ]
+    },
+    "D0-08_concurrent_cross_subscription_key": {
+      "status": "PASS",
+      "detail": [
+        [
+          "ok",
+          {
+            "subscription_id": "cross1",
+            "consumed_micro_usd": 40,
+            "max_monthly_micro_usd": 100,
+            "quota_period_start": "2026-12-01",
+            "monthly_consumed_micro_usd": 40,
+            "remaining_micro_usd": 60,
+            "idempotency_key": "cross-key",
+            "replayed": false
+          }
+        ],
+        [
+          "reject",
+          "E10_09_IDEMPOTENCY_CONFLICT"
+        ]
+      ]
+    },
+    "D0-09_transaction_rollback": {
+      "status": "PASS",
+      "detail": {
+        "subscription_id": "rollback",
+        "consumed_micro_usd": 40,
+        "max_monthly_micro_usd": 100,
+        "quota_period_start": "2026-12-01",
+        "monthly_consumed_micro_usd": 40,
+        "remaining_micro_usd": 60,
+        "idempotency_key": "rollback-key",
+        "replayed": false
+      }
+    },
+    "D0-10_direct_login_tenant_isolation": {
+      "status": "PASS",
+      "detail": {
+        "rejection": "42501"
+      }
+    },
+    "D0-11_append_only_grants": {
+      "status": "PASS",
+      "detail": "fixture SELECT/INSERT only; UPDATE/DELETE denied"
+    },
+    "D0-12_server_UTC_period_rollover": {
+      "status": "PASS",
+      "detail": {
+        "old": "2026-11-01",
+        "new": {
+          "subscription_id": "rollover",
+          "consumed_micro_usd": 20,
+          "max_monthly_micro_usd": 100,
+          "quota_period_start": "2026-12-01",
+          "monthly_consumed_micro_usd": 20,
+          "remaining_micro_usd": 80,
+          "idempotency_key": "rollover-key",
+          "replayed": false
+        }
+      }
+    },
+    "D0-13_legacy_fail_closed": {
+      "status": "PASS",
+      "detail": {
+        "rejection": "LEGACY_QUOTA_RECONCILIATION_HOLD"
+      }
+    },
+    "D0-14_suspended_rejected": {
+      "status": "PASS",
+      "detail": {
+        "rejection": "ACTIVE_SUBSCRIPTION_REQUIRED"
+      }
+    },
+    "D0-15_archive_conflict_rollback": {
+      "status": "PASS",
+      "detail": {
+        "rejection": "PERIOD_HISTORY_CONFLICT"
+      }
+    },
+    "D0-16_historical_receipt_replay": {
+      "status": "PASS",
+      "detail": {
+        "prior": {
+          "subscription_id": "historical",
+          "consumed_micro_usd": 20,
+          "max_monthly_micro_usd": 100,
+          "quota_period_start": "2026-11-01",
+          "monthly_consumed_micro_usd": 20,
+          "remaining_micro_usd": 80,
+          "idempotency_key": "historical-key",
+          "replayed": true
+        },
+        "fresh": {
+          "subscription_id": "historical",
+          "consumed_micro_usd": 10,
+          "max_monthly_micro_usd": 100,
+          "quota_period_start": "2026-12-01",
+          "monthly_consumed_micro_usd": 10,
+          "remaining_micro_usd": 90,
+          "idempotency_key": "historical-next",
+          "replayed": false
+        }
+      }
+    },
+    "D0-17_superuser_guard": {
+      "status": "PASS",
+      "detail": {
+        "rejection": "T03_RLS_NON_SUPERUSER_DIRECT_LOGIN_REQUIRED"
+      }
+    },
+    "D0-18_autocommit_rejected": {
+      "status": "PASS",
+      "detail": {
+        "rejection": "TRANSACTION_REQUIRED"
+      }
+    },
+    "D0-19_restart_durable_receipt": {
+      "status": "PASS",
+      "detail": {
+        "subscription_id": "persist",
+        "consumed_micro_usd": 17,
+        "max_monthly_micro_usd": 100,
+        "quota_period_start": "2026-12-01",
+        "monthly_consumed_micro_usd": 17,
+        "remaining_micro_usd": 83,
+        "idempotency_key": "persist-key",
+        "replayed": true
+      }
+    }
+  },
+  "regression": {
+    "test_quota_receipt.py": {
+      "status": "PASS",
+      "test_count": 19,
+      "exit": 0,
+      "sha256": "e81a7db3be83f5ee6a47dcdace5353d5d0b5d967adf7a95591eded5d6382a989"
+    },
+    "test_e10_monthly_quota.py": {
+      "status": "PASS",
+      "test_count": 14,
+      "exit": 0,
+      "sha256": "53310acd8598bcd8d7b37f49aa7409a66980046b68f82fca9c30c7aeb2e6c047"
+    },
+    "test_h01_residual_boundaries_20261214.py": {
+      "status": "PASS",
+      "test_count": 14,
+      "exit": 0,
+      "sha256": "5a8e7d3b3a4634e4c71ed2ace7d71c2a89ab2ea7d036622babdc15a83e6c2a43"
+    }
+  },
+  "acceptance": "HOLD",
+  "original_RT_021_047": "NOT_RUN",
+  "versioned_migration": "NOT_RUN",
+  "approved_product_rls": "HOLD",
+  "protected_T1_unknown_commit": "NOT_RUN",
+  "canonical_transfer": "HOLD",
+  "runtime": {
+    "version": "PostgreSQL 16.16 (Debian 16.16-1.pgdg12+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 12.2.0-14+deb12u1) 12.2.0, 64-bit",
+    "current_user": "postgres",
+    "inet_server_addr": "UNIX_SOCKET_ONLY",
+    "listen_addresses": "",
+    "password_encryption": "scram-sha-256",
+    "auth_method": "scram-sha-256",
+    "trust_auth_disabled": true,
+    "socket_only_verified": true,
+    "port": 55439,
+    "uid": 999,
+    "gid": 999
+  },
+  "driver": {
+    "psycopg": "3.3.2",
+    "libpq": 180007
+  },
+  "source_sha256": "3f6a70bb91a9f5582e545f2c5e695d6232a7c88342b2ffb7e6990ccb15627ced",
+  "cleanup": "PASS"
+}
