@@ -369,6 +369,8 @@ def create_research_workitem(
 
     conn = _open_research_pg_conn()
     try:
+        if getattr(conn, "autocommit", None) is not False:
+            return JSONResponse({"outcome": "DENIED", "reason": "T02_AUTHZ_DENIED"}, status_code=403, headers=_NO_STORE)
         cur = conn.cursor()
         try:
             auth_ctx = authorize_human_action_for_write(
@@ -380,14 +382,15 @@ def create_research_workitem(
                 now_epoch=now_epoch,
                 expected_issuer_ref=expected_issuer_ref,
             )
-            if body.get("plan_ref") and body.get("plan_revision"):
-                verify_approved_plan_current(
-                    cur,
-                    scope=scope,
-                    project_id=str(body["project_id"]),
-                    plan_ref=str(body["plan_ref"]),
-                    plan_revision=str(body["plan_revision"]),
-                )
+            # Required plan validation is part of the same transaction as T03 persistence.
+            verify_approved_plan_current(
+                cur,
+                scope=scope,
+                project_id=body.get("project_id"),
+                plan_ref=body.get("plan_ref"),
+                plan_revision=body.get("plan_revision"),
+                lock_for_write=True,
+            )
             if body.get("binding_revision_sha256"):
                 assert_scope_binding_not_revoked(
                     cur,
@@ -406,7 +409,8 @@ def create_research_workitem(
             return JSONResponse({"outcome": "REJECTED", "reason": str(exc)}, status_code=422, headers=_NO_STORE)
         finally:
             cur.close()
-        conn.rollback()
+        # Keep the T02 and approved-plan locks until CEO/T03 completes this transaction.
+        # Closing a cursor does not release PostgreSQL transaction locks.
 
         try:
             cmd = T03WorkItemPersistCommand(
@@ -441,8 +445,11 @@ def create_research_workitem(
                 audit_digest=body.get("audit_digest") or _sha256_json(["audit", body["tx_id"], body["workitem_id"]]),
             )
         except Exception as exc:
+            conn.rollback()
             return JSONResponse({"outcome": "REJECTED", "reason": f"T03_CMD_INVALID:{exc}"}, status_code=422, headers=_NO_STORE)
 
+        # Refresh server time after validation; this is D0, not strict COMMIT expiry.
+        now_epoch = _server_now_epoch()
         resp = ceo_post_workitem(
             conn,
             scope=scope,

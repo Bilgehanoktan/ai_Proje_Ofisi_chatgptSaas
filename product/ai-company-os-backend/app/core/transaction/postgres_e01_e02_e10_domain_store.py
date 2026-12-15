@@ -293,8 +293,11 @@ def verify_approved_plan_current(
     project_id: str,
     plan_ref: str,
     plan_revision: str,
+    lock_for_write: bool = False,
 ) -> dict[str, Any]:
     """E01-08: Verify plan revision is currently APPROVED (reject stale/SUPERSEDED revisions)."""
+    if type(lock_for_write) is not bool:
+        raise T03StoreError("E01_PLAN_LOCK_MODE_INVALID")
     if type(scope) is not T03Scope:
         raise T03StoreError("E01_SCOPE_INVALID")
     _req_tok(project_id, "E01_PROJECT_ID_INVALID")
@@ -304,7 +307,8 @@ def verify_approved_plan_current(
     cursor.execute(
         "SELECT status, dag_digest FROM domain_core_candidate.approved_plans "
         "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
-        "  AND project_id = %s AND plan_ref = %s AND plan_revision = %s",
+        "  AND project_id = %s AND plan_ref = %s AND plan_revision = %s"
+        + (" FOR SHARE" if lock_for_write else ""),
         (scope.tenant_id, scope.company_id, scope.environment_id, project_id, plan_ref, plan_revision),
     )
     row = cursor.fetchone()

@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-15",
+  "classification": "CANONICAL_D0_HTTP_TRANSACTION_INTEGRATION_NOT_PROTECTED_ACCEPTANCE",
+  "parent": "ff03cbda649cb230b8ea0d45f5eaa76a12811338",
+  "previous_manifest_blob": "2cacfdd5dc1dda0f7dda1bf46936054d6929d129",
+  "governance": "5698fc8bbc2f77421bb146dd4ab239a2c8102aeb",
+  "task_ids": [
+    "E01-04",
+    "E01-06",
+    "E01-08",
+    "E01-10",
+    "E01-12",
+    "E02-03",
+    "E06-04",
+    "E06-11"
+  ],
+  "paths": [
+    {
+      "path": "product/ai-company-os-backend/app/api/research_workitem_router.py",
+      "bytes": 36598,
+      "sha256": "44ed93ee9b0ded226cf64bcd86f4dd3cfd5fb4ffa3a81e6cf14f291d2cd582d8",
+      "sha": "472d01d41424a749ea5b19e43ab9edea2c3719d3",
+      "pre": "cd79e543f69ceca6dd056d26a1bdb82fedb5f9db"
+    },
+    {
+      "path": "product/ai-company-os-backend/app/core/transaction/postgres_e01_e02_e10_domain_store.py",
+      "bytes": 21767,
+      "sha256": "fd82c1e3b75dec7ae62bd6fb31846523cec9496a5fee2c1f2392d29f64cc5b04",
+      "sha": "cd68e393ba7cc9a64ea569234fd0b174a9342688",
+      "pre": "fd2536feb846f6420c4c96a88ddceed1e91445c3"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_research_transaction_integration.py",
+      "bytes": 7221,
+      "sha256": "21c1d82bdc619c6c0ca2e66060ab30c2ac2593bcd37fea94927b7243dacd0063",
+      "sha": "6cfc327c36c35e7dc59f987d598658807e7f74e6"
+    }
+  ],
+  "functions": [
+    "create_research_workitem",
+    "verify_approved_plan_current"
+  ],
+  "api": "POST /api/v1/research/workitems (existing mounted router)",
+  "defect": "Intermediate rollback released T02 locks and plan check before CEO service persistence; approved plan read had no row lock and was optional.",
+  "fix": "Keep existing T02 checks and CEO/T03 persistence in same transaction, require plan pins, optional server-only lock_for_write uses FOR SHARE, guard autocommit before cursor, rollback invalid command and refresh server clock before service authorization. Existing read-only plan callers unchanged.",
+  "test": {
+    "baseline": {
+      "pass": 5,
+      "fail": 4
+    },
+    "patched": {
+      "pass": 9,
+      "fail": 0
+    },
+    "scope": "FastAPI 0.128.2 / HTTPX 0.28.1 mounted exact route and domain function fragments with full unchanged CEO service module; T02/T03, cursor/driver, other dependencies doubles. Python 3.13.5. Original full modules, physical PostgreSQL contention and approved lock NOT_RUN.",
+    "base_fragments": {
+      "route": "992f310cc6af79accb873e78362734f4ce8f1588b739397fb7fb7c171085499b",
+      "plan": "68cfc656fc6e395d7b2c2e778b9ce67579c89e82d9166c3742dcad95a0f46fcd"
+    },
+    "tested_fragments": {
+      "route": "759465ffad87a439517dd856ed3237415e706516242835e40a04b4cd5faeaf0c",
+      "plan": "59d3e60ccc2bc962fc7fe97cca7fc759e92784935fda355a68267e8685da0604"
+    },
+    "baseline_log_sha256": "32b891329c1bdddc352ce302f33fc800a3c58639911cd080d1a5267bbc103cb2",
+    "baseline_log_location": "local delivery",
+    "raw_log": "tests/evidence/H01_RESEARCH_HTTP_TRANSACTION_INTEGRATION_20261215.log",
+    "raw_log_sha256": "3ded7f3f85edee578947e786d256ba62776d977d603f1b8b76be2233fd7e5af9"
+  },
+  "limits": "D0 only. Binding revocation ledger identity still optionally supplied by client and negative-row concurrency is unproven; existing T03 active binding lock is separate. Genuine issuer/root/custody, real ORG authority, CL06 Security, strict protected COMMIT and full original suite remain HOLD/NOT_RUN. No migration, runtime grant, main, CI or PROD. No task/acceptance promotion.",
+  "rollback": "Normal scoped revert. No DB schema or persisted data migration.",
+  "pr_review": "PR61/46/10 no affected paths; PR56 domain preimage identical, no router path. No bulk merge."
+}

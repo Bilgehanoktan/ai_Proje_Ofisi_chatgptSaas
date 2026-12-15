@@ -157,7 +157,7 @@
     "status": "SOURCE_TRANSFER_ONLY"
   },
   "doc_revision": "MI03-GATE03-SQL-REGRESSION-R1",
-  "file_count": 645,
+  "file_count": 646,
   "files": {
     "AI_Company_OS_Offline_Demo.html": {
       "bytes": 70327,
@@ -248,8 +248,8 @@
       "sha256": "885e2592a439099ec3b6746b9428be280dbf3e7999542e090358fb55492480e2"
     },
     "ai-company-os-backend/app/api/research_workitem_router.py": {
-      "bytes": 36095,
-      "sha256": "81d4c725637488ff635a8f16176e0e41ea1669f0095de09d2ae9f7b5251b0728"
+      "bytes": 36598,
+      "sha256": "44ed93ee9b0ded226cf64bcd86f4dd3cfd5fb4ffa3a81e6cf14f291d2cd582d8"
     },
     "ai-company-os-backend/app/api/task_budget_projection.py": {
       "bytes": 839,
@@ -660,8 +660,8 @@
       "sha256": "829e6ec7b1048770a6ee3e80afaafae2f75408a9c4e10796c4fdeb2ab409b60e"
     },
     "ai-company-os-backend/app/core/transaction/postgres_e01_e02_e10_domain_store.py": {
-      "bytes": 21583,
-      "sha256": "08ceab7447179ebffaf45855e7e041e39798dc0b9c5ee72dd375e06e6a3f4c0b"
+      "bytes": 21767,
+      "sha256": "fd82c1e3b75dec7ae62bd6fb31846523cec9496a5fee2c1f2392d29f64cc5b04"
     },
     "ai-company-os-backend/app/core/transaction/postgres_lifecycle_mapping.py": {
       "bytes": 18997,
@@ -1422,6 +1422,10 @@
     "ai-company-os-backend/tests/test_research_t1_integration_0225.py": {
       "bytes": 11626,
       "sha256": "d4a8aedded72b54217095310518a49567161a9a82057a2d0b99d93c034cb9c2f"
+    },
+    "ai-company-os-backend/tests/test_research_transaction_integration.py": {
+      "bytes": 7221,
+      "sha256": "21c1d82bdc619c6c0ca2e66060ab30c2ac2593bcd37fea94927b7243dacd0063"
     },
     "ai-company-os-backend/tests/test_research_workitem_router.py": {
       "bytes": 5685,
@@ -3554,5 +3558,16 @@
       "product/ai-company-os-backend/tests/test_ceo_workitem_transaction_fence.py"
     ],
     "local_regression": "13/13 exact service import with T02/T03/driver doubles; original full suite NOT_RUN"
+  },
+  "h01_research_http_transaction_integration_20261215": {
+    "parent": "ff03cbda649cb230b8ea0d45f5eaa76a12811338",
+    "previous_manifest_blob": "2cacfdd5dc1dda0f7dda1bf46936054d6929d129",
+    "classification": "CANONICAL_D0_HTTP_TRANSACTION_INTEGRATION_NOT_PROTECTED_ACCEPTANCE",
+    "paths": [
+      "product/ai-company-os-backend/app/api/research_workitem_router.py",
+      "product/ai-company-os-backend/app/core/transaction/postgres_e01_e02_e10_domain_store.py",
+      "product/ai-company-os-backend/tests/test_research_transaction_integration.py"
+    ],
+    "test": "9/9 exact mounted fragments + unchanged service, doubles; physical/full original NOT_RUN"
   }
 }
