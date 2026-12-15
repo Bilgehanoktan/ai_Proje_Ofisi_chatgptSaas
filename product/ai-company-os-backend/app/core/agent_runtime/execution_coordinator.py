@@ -90,6 +90,7 @@ class AgentRunRecord:
     max_retries: int = 1
     result_digest: str | None = None
     invocation_receipts: dict[str, dict[str, Any]] = field(default_factory=dict)
+    invocation_request_digests: dict[str, str] = field(default_factory=dict)
     memory_checkpoint_digest: str | None = None
     skill_executions: list[dict[str, Any]] = field(default_factory=list)
 
@@ -177,7 +178,7 @@ class AgentRunExecutionCoordinator:
     ) -> AgentRunRecord:
         if task_id not in self._nodes:
             raise ExecutionCoordinatorError(f"DAG_TASK_NOT_FOUND:{task_id}")
-        if lease_fence <= 0:
+        if type(lease_fence) is not int or lease_fence <= 0:
             raise ExecutionCoordinatorError("LEASE_FENCE_INVALID")
         if task_id in self._active_task_run:
             raise ExecutionCoordinatorError(f"DUPLICATE_DISPATCH_DENIED:{task_id}")
@@ -232,6 +233,8 @@ class AgentRunExecutionCoordinator:
 
     def mark_unknown_outcome(self, *, run_id: str, lease_fence: int, reason: str) -> AgentRunRecord:
         rec = self._require_fenced_run(run_id, lease_fence)
+        if rec.state in TERMINAL:
+            raise ExecutionCoordinatorError("RUN_TERMINAL_UNKNOWN_DENY")
         rec.unknown_outcome = True
         self._record_event("RUN_OUTCOME_UNKNOWN", rec, extra={"reason": reason})
         return rec
@@ -274,11 +277,25 @@ class AgentRunExecutionCoordinator:
             raise ExecutionCoordinatorError(f"MODEL_INVOCATION_REQUIRES_RUNNING:{rec.state.value}")
         if rec.unknown_outcome:
             raise ExecutionCoordinatorError("UNKNOWN_AUTO_RETRY_FORBIDDEN", decision="HOLD")
-        if not agent.grant_active:
-            raise ExecutionCoordinatorError("AGENT_GRANT_REVOKED_DENY")
-
-        # Idempotent replay on same idempotency_key (no duplicate side effects)
+        self._require_bound_agent(rec, agent)
+        if type(idempotency_key) is not str or not idempotency_key:
+            raise ExecutionCoordinatorError("MODEL_IDEMPOTENCY_KEY_INVALID_DENY")
+        if (type(available_budget_micro_usd) is not int or available_budget_micro_usd < 0
+                or type(simulate_timeout) is not bool):
+            raise ExecutionCoordinatorError("MODEL_INVOCATION_INPUT_INVALID_DENY")
+        request_digest = _canonical_sha256({
+            "requested_profile_id": requested_profile_id,
+            "expected_profile_pin": expected_profile_pin,
+            "required_model_capabilities": sorted(required_model_capabilities),
+            "available_budget_micro_usd": available_budget_micro_usd,
+            "prompt_payload": prompt_payload,
+            "simulate_timeout": simulate_timeout,
+            "fallback_profile_id": fallback_profile_id,
+        })
+        # A key is reusable only for the original request; replay is not a new effect.
         if idempotency_key in rec.invocation_receipts:
+            if rec.invocation_request_digests.get(idempotency_key) != request_digest:
+                raise ExecutionCoordinatorError("MODEL_IDEMPOTENCY_CONFLICT_DENY")
             return dict(rec.invocation_receipts[idempotency_key], idempotent_replay=True)
 
         spec = model_registry.get(requested_profile_id)
@@ -347,6 +364,7 @@ class AgentRunExecutionCoordinator:
             },
         }
         rec.invocation_receipts[idempotency_key] = receipt
+        rec.invocation_request_digests[idempotency_key] = request_digest
         self._record_event("MODEL_INVOKED_SAMPLE", rec, extra={"profile_id": spec.profile_id, "input_digest": input_digest})
         return receipt
 
@@ -364,8 +382,9 @@ class AgentRunExecutionCoordinator:
         rec = self._require_fenced_run(run_id, lease_fence)
         if rec.state is not RunState.RUNNING:
             raise ExecutionCoordinatorError(f"SKILL_EXECUTION_REQUIRES_RUNNING:{rec.state.value}")
-        if not agent.grant_active:
-            raise ExecutionCoordinatorError("AGENT_GRANT_REVOKED_DENY")
+        if rec.unknown_outcome:
+            raise ExecutionCoordinatorError("UNKNOWN_AUTO_RETRY_FORBIDDEN", decision="HOLD")
+        self._require_bound_agent(rec, agent)
         node = self._nodes[rec.task_id]
         if skill_id not in node.allowed_skills or skill_id not in agent.allowed_skills:
             raise ExecutionCoordinatorError(f"SKILL_PERMISSION_DENIED:{skill_id}")
@@ -403,9 +422,9 @@ class AgentRunExecutionCoordinator:
         result_payload: dict[str, Any],
     ) -> dict[str, Any]:
         """E04-07: Idempotent terminal completion bound to matching WorkItem & AgentRun."""
-        rec = self._runs_by_id.get(run_id)
-        if rec is None:
-            raise ExecutionCoordinatorError("RUN_NOT_FOUND")
+        rec = self._require_fenced_run(run_id, lease_fence)
+        if rec.unknown_outcome:
+            raise ExecutionCoordinatorError("UNKNOWN_AUTO_RETRY_FORBIDDEN", decision="HOLD")
         if rec.workitem_id != workitem_id:
             raise ExecutionCoordinatorError("RESULT_WORKITEM_MISMATCH_DENY")
         digest = _canonical_sha256(result_payload)
@@ -413,7 +432,6 @@ class AgentRunExecutionCoordinator:
             if rec.result_digest == digest:
                 return {"run_id": rec.run_id, "workitem_id": rec.workitem_id, "state": "SUCCEEDED", "result_digest": digest, "idempotent_replay": True}
             raise ExecutionCoordinatorError("TERMINAL_RESULT_CONFLICT_DENY")
-        rec = self._require_fenced_run(run_id, lease_fence)
         if rec.state is not RunState.RUNNING:
             raise ExecutionCoordinatorError(f"COMPLETE_REQUIRES_RUNNING:{rec.state.value}")
         rec.state = RunState.SUCCEEDED
@@ -475,9 +493,26 @@ class AgentRunExecutionCoordinator:
         rec = self._runs_by_id.get(run_id)
         if rec is None:
             raise ExecutionCoordinatorError("RUN_NOT_FOUND")
-        if lease_fence != rec.lease_fence:
+        if type(lease_fence) is not int or lease_fence <= 0 or lease_fence != rec.lease_fence:
             raise ExecutionCoordinatorError("STALE_LEASE_FENCE_DENIED")
         return rec
+
+    def _require_bound_agent(self, rec: AgentRunRecord, agent: AgentProfile) -> None:
+        if type(agent) is not AgentProfile:
+            raise ExecutionCoordinatorError("AGENT_RUN_BINDING_MISMATCH_DENY")
+        if agent.grant_active is not True:
+            raise ExecutionCoordinatorError("AGENT_GRANT_REVOKED_DENY")
+        if (type(agent.agent_instance_id) is not str or type(agent.tenant_id) is not str
+                or type(agent.project_id) is not str
+                or (agent.agent_instance_id, agent.tenant_id, agent.project_id)
+                != (rec.agent_instance_id, rec.tenant_id, rec.project_id)):
+            raise ExecutionCoordinatorError("AGENT_RUN_BINDING_MISMATCH_DENY")
+        validate_task_assignment(
+            self._nodes[rec.task_id], agent,
+            completed_tasks=frozenset(self._completed_tasks),
+            expected_tenant_id=rec.tenant_id,
+            expected_project_id=rec.project_id,
+        )
 
     def _record_event(self, event_type: str, rec: AgentRunRecord, *, extra: dict[str, Any] | None = None) -> None:
         self._events.append(

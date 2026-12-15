@@ -157,7 +157,7 @@
     "status": "SOURCE_TRANSFER_ONLY"
   },
   "doc_revision": "MI03-GATE03-SQL-REGRESSION-R1",
-  "file_count": 649,
+  "file_count": 650,
   "files": {
     "ai-company-os-backend/.gitignore": {
       "bytes": 59,
@@ -236,8 +236,8 @@
       "sha256": "c7026b133d77cf305584108cf30743db8884c2f2f4bc96c1e6a8d1c1ecd8cefe"
     },
     "ai-company-os-backend/app/core/agent_runtime/execution_coordinator.py": {
-      "bytes": 23885,
-      "sha256": "497583807edf525b816ddaa2ccf1ffcdc5b871107d67f295771756b0b09cc056"
+      "bytes": 26201,
+      "sha256": "4ef24b851b0f764ff7861a7730923b9a5e96994f41e6309b450ab236328f727e"
     },
     "ai-company-os-backend/app/core/agent_runtime/joint_context.py": {
       "bytes": 3851,
@@ -2754,6 +2754,10 @@
     "REVIEW_CHECKLIST.md": {
       "bytes": 977,
       "sha256": "c424716283bdaa8320f86d573a908efdcd0108a773daf70792b4820da01df705"
+    },
+    "ai-company-os-backend/tests/test_h01_runtime_boundaries_20261215.py": {
+      "bytes": 4949,
+      "sha256": "4288f1a17ee15d59256da2cd44bb668f23f9ed2477cf4cc79ff59e283a348557"
     }
   },
   "h01_e05_05_retrieval_restore_20261213": {
@@ -3591,5 +3595,13 @@
       "protected_prod_t1_commit",
       "paid_model_provider_spend"
     ]
+  },
+  "h01_runtime_boundaries_20261215": {
+    "base_commit": "c2804f1c746e7c8f7c1ebf292bd69a72a8f43342",
+    "scope": "D0 runtime binding, terminal fence, UNKNOWN and model request digest",
+    "local_exact_module_tests": "8/8 PASS; baseline 15 failed assertions/subtests",
+    "acceptance": "HOLD",
+    "physical_pg": "NOT_RUN",
+    "full_original_http": "NOT_RUN"
   }
 }

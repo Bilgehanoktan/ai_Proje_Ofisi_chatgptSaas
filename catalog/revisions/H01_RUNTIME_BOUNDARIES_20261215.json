@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-15",
+  "base_commit": "c2804f1c746e7c8f7c1ebf292bd69a72a8f43342",
+  "task_ids": [
+    "E03-06",
+    "E03-08",
+    "E04-07",
+    "E09-05",
+    "E09-06"
+  ],
+  "classification": "SCOPED_D0_RUNTIME_CANDIDATE_NOT_ACCEPTANCE",
+  "source": {
+    "path": "product/ai-company-os-backend/app/core/agent_runtime/execution_coordinator.py",
+    "base_blob": "2bc4658b12c35abe3e60e8464e49c9e869ef14c1",
+    "new_blob": "ade13bfade33e8be643b13f512a66bec626b6616",
+    "new_sha256": "4ef24b851b0f764ff7861a7730923b9a5e96994f41e6309b450ab236328f727e"
+  },
+  "test": {
+    "path": "product/ai-company-os-backend/tests/test_h01_runtime_boundaries_20261215.py",
+    "blob": "89c87b7a28d656365ed4e946e15251303e2c5868",
+    "sha256": "4288f1a17ee15d59256da2cd44bb668f23f9ed2477cf4cc79ff59e283a348557",
+    "passed": 8,
+    "total": 8,
+    "baseline_failed_assertions": 15,
+    "baseline_passed_methods": 1,
+    "python": "3.13.5",
+    "scope": "Exact full coordinator with real pinned lifecycle/provider enum and archived imports; unused PG bridge import doubles, transaction/review.py historical import, no physical or full original HTTP run"
+  },
+  "known_open": [
+    "durable receipt/retry recovery",
+    "UNKNOWN cancel/redispatch and protected real lease/fencing",
+    "actual issuer and grant",
+    "CL06 security/license",
+    "paid provider and protected COMMIT",
+    "full original regression"
+  ],
+  "rollback": "Revert candidate commit only; no DB/schema/dependency/authority changes.",
+  "acceptance_delta": 0,
+  "done_delta": 0
+}
