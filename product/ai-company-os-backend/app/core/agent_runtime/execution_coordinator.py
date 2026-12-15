@@ -12,6 +12,7 @@ Fail-closed invariants:
 """
 from __future__ import annotations
 
+from copy import deepcopy
 from dataclasses import dataclass, field
 import hashlib
 import json
@@ -164,6 +165,10 @@ class AgentRunExecutionCoordinator:
 
     def register_dag(self, nodes: list[DagTaskNode]) -> list[str]:
         mapping = {n.task_id: n for n in nodes}
+        if len(mapping) != len(nodes):
+            raise ExecutionCoordinatorError("DAG_DUPLICATE_TASK_DENY")
+        if self._runs_by_id and mapping != self._nodes:
+            raise ExecutionCoordinatorError("DAG_CHANGE_AFTER_DISPATCH_HOLD", decision="HOLD")
         order = validate_dag_acyclic(mapping)
         self._nodes = mapping
         return order
@@ -176,6 +181,11 @@ class AgentRunExecutionCoordinator:
         agent: AgentProfile,
         lease_fence: int,
     ) -> AgentRunRecord:
+        if any(r.task_id == task_id for r in self._runs_by_id.values()):
+            raise ExecutionCoordinatorError(f"DUPLICATE_DISPATCH_DENIED:{task_id}")
+        return self._admit_run(run_id=run_id, task_id=task_id, agent=agent, lease_fence=lease_fence)
+
+    def _admit_run(self, *, run_id: str, task_id: str, agent: AgentProfile, lease_fence: int) -> AgentRunRecord:
         if task_id not in self._nodes:
             raise ExecutionCoordinatorError(f"DAG_TASK_NOT_FOUND:{task_id}")
         if type(lease_fence) is not int or lease_fence <= 0:
@@ -210,6 +220,8 @@ class AgentRunExecutionCoordinator:
 
     def start_run(self, *, run_id: str, lease_fence: int) -> AgentRunRecord:
         rec = self._require_fenced_run(run_id, lease_fence)
+        if rec.unknown_outcome:
+            raise ExecutionCoordinatorError("UNKNOWN_AUTO_RETRY_FORBIDDEN", decision="HOLD")
         if rec.state is RunState.CANCELLED:
             raise ExecutionCoordinatorError("RUN_ALREADY_CANCELLED_DENY")
         if rec.state is not RunState.ADMITTED:
@@ -222,6 +234,8 @@ class AgentRunExecutionCoordinator:
         rec = self._runs_by_id.get(run_id)
         if rec is None:
             raise ExecutionCoordinatorError("RUN_NOT_FOUND")
+        if rec.unknown_outcome:
+            raise ExecutionCoordinatorError("UNKNOWN_AUTO_RETRY_FORBIDDEN", decision="HOLD")
         if rec.state is RunState.CANCELLED:
             return rec  # idempotent terminal cancel
         if rec.state in TERMINAL:
@@ -249,10 +263,14 @@ class AgentRunExecutionCoordinator:
             raise ExecutionCoordinatorError(f"RETRY_NOT_ALLOWED_IN_STATE:{rec.state.value}")
         if rec.retry_count >= rec.max_retries:
             raise ExecutionCoordinatorError("RETRY_LIMIT_EXCEEDED_DENY")
-        if new_lease_fence <= rec.lease_fence:
+        latest = max((r for r in self._runs_by_id.values() if r.task_id == rec.task_id), key=lambda r: r.lease_fence)
+        if latest is not rec or rec.task_id in self._completed_tasks:
+            raise ExecutionCoordinatorError("RETRY_SUPERSEDED_DENY")
+        if type(new_lease_fence) is not int or new_lease_fence <= rec.lease_fence:
             raise ExecutionCoordinatorError("STALE_LEASE_FENCE_DENIED")
-        new_rec = self.dispatch_run(run_id=new_run_id, task_id=rec.task_id, agent=agent, lease_fence=new_lease_fence)
+        new_rec = self._admit_run(run_id=new_run_id, task_id=rec.task_id, agent=agent, lease_fence=new_lease_fence)
         new_rec.retry_count = rec.retry_count + 1
+        new_rec.max_retries = rec.max_retries
         return new_rec
 
     def evaluate_model_invocation(
@@ -296,7 +314,7 @@ class AgentRunExecutionCoordinator:
         if idempotency_key in rec.invocation_receipts:
             if rec.invocation_request_digests.get(idempotency_key) != request_digest:
                 raise ExecutionCoordinatorError("MODEL_IDEMPOTENCY_CONFLICT_DENY")
-            return dict(rec.invocation_receipts[idempotency_key], idempotent_replay=True)
+            return dict(deepcopy(rec.invocation_receipts[idempotency_key]), idempotent_replay=True)
 
         spec = model_registry.get(requested_profile_id)
         if spec is None or spec.profile_pin != expected_profile_pin:
@@ -366,7 +384,7 @@ class AgentRunExecutionCoordinator:
         rec.invocation_receipts[idempotency_key] = receipt
         rec.invocation_request_digests[idempotency_key] = request_digest
         self._record_event("MODEL_INVOKED_SAMPLE", rec, extra={"profile_id": spec.profile_id, "input_digest": input_digest})
-        return receipt
+        return deepcopy(receipt)
 
     def execute_skill_and_checkpoint_memory(
         self,
@@ -411,7 +429,7 @@ class AgentRunExecutionCoordinator:
         rec.skill_executions.append(entry)
         rec.memory_checkpoint_digest = checkpoint_digest
         self._record_event("SKILL_AND_MEMORY_CHECKPOINTED", rec, extra=entry)
-        return entry
+        return deepcopy(entry)
 
     def complete_run(
         self,
@@ -442,8 +460,9 @@ class AgentRunExecutionCoordinator:
         return {"run_id": rec.run_id, "workitem_id": rec.workitem_id, "state": "SUCCEEDED", "result_digest": digest, "idempotent_replay": False}
 
     def export_durable_state(self) -> dict[str, Any]:
-        """Persistable snapshot for restart/recovery verification."""
-        return {
+        """Versioned D0 snapshot; not an authoritative database checkpoint."""
+        return deepcopy({
+            "snapshot_version": 2,
             "tenant_id": self.tenant_id,
             "project_id": self.project_id,
             "completed_tasks": sorted(self._completed_tasks),
@@ -458,36 +477,94 @@ class AgentRunExecutionCoordinator:
                     "unknown_outcome": r.unknown_outcome,
                     "result_digest": r.result_digest,
                     "memory_checkpoint_digest": r.memory_checkpoint_digest,
+                    "retry_count": r.retry_count,
+                    "max_retries": r.max_retries,
+                    "invocation_receipts": r.invocation_receipts,
+                    "invocation_request_digests": r.invocation_request_digests,
+                    "skill_executions": r.skill_executions,
                 }
                 for rid, r in self._runs_by_id.items()
             },
             "event_count": len(self._events),
-        }
+            "events": self._events,
+        })
 
     @classmethod
     def recover_from_durable_state(cls, snapshot: dict[str, Any], nodes: list[DagTaskNode]) -> "AgentRunExecutionCoordinator":
-        coord = cls(tenant_id=snapshot["tenant_id"], project_id=snapshot["project_id"])
-        coord.register_dag(nodes)
-        coord._completed_tasks = set(snapshot["completed_tasks"])
-        for rid, raw in snapshot["runs"].items():
-            st = RunState(raw["state"])
-            rec = AgentRunRecord(
-                run_id=raw["run_id"],
-                workitem_id=raw["workitem_id"],
-                task_id=raw["task_id"],
-                tenant_id=coord.tenant_id,
-                project_id=coord.project_id,
-                agent_instance_id=raw["agent_instance_id"],
-                lease_fence=int(raw["lease_fence"]),
-                state=st,
-                unknown_outcome=bool(raw["unknown_outcome"]),
-                result_digest=raw["result_digest"],
-                memory_checkpoint_digest=raw["memory_checkpoint_digest"],
-            )
-            coord._runs_by_id[rid] = rec
-            if st not in TERMINAL:
-                coord._active_task_run[rec.task_id] = rid
-        return coord
+        # Legacy snapshots omitted replay/retry state and cannot safely resume.
+        if type(snapshot) is not dict or type(snapshot.get("snapshot_version")) is not int or snapshot["snapshot_version"] != 2:
+            raise ExecutionCoordinatorError("RECOVERY_SNAPSHOT_VERSION_HOLD", decision="HOLD")
+        try:
+            snapshot = deepcopy(snapshot)
+            coord = cls(tenant_id=snapshot["tenant_id"], project_id=snapshot["project_id"])
+            coord.register_dag(nodes)
+            if not all(type(x) is str and x for x in (coord.tenant_id, coord.project_id)):
+                raise ValueError("scope")
+            completed = snapshot["completed_tasks"]
+            if type(completed) is not list or any(type(x) is not str for x in completed) or len(set(completed)) != len(completed):
+                raise ValueError("completed")
+            histories: dict[str, list[AgentRunRecord]] = {}
+            for rid, raw in snapshot["runs"].items():
+                st = RunState(raw["state"])
+                task = coord._nodes[raw["task_id"]]
+                if (type(rid) is not str or not rid or raw["run_id"] != rid or raw["workitem_id"] != task.workitem_id
+                        or type(raw["agent_instance_id"]) is not str or not raw["agent_instance_id"]
+                        or type(raw["lease_fence"]) is not int or raw["lease_fence"] < 1
+                        or type(raw["unknown_outcome"]) is not bool
+                        or (raw["unknown_outcome"] and st in TERMINAL)
+                        or type(raw["retry_count"]) is not int or type(raw["max_retries"]) is not int
+                        or not 0 <= raw["retry_count"] <= raw["max_retries"] == 1):
+                    raise ValueError("run binding")
+                receipts, digests = raw["invocation_receipts"], raw["invocation_request_digests"]
+                if type(receipts) is not dict or type(digests) is not dict or receipts.keys() != digests.keys() or type(raw["skill_executions"]) is not list:
+                    raise ValueError("receipt state")
+                for key, receipt in receipts.items():
+                    if (type(key) is not str or type(receipt) is not dict or receipt.get("idempotency_key") != key
+                            or receipt.get("run_id") != rid or receipt.get("workitem_id") != task.workitem_id
+                            or receipt.get("synthetic_output") is not True or receipt.get("authoritative_real_output") is not False
+                            or type(digests[key]) is not str or not digests[key].startswith("sha256:") or len(digests[key]) != 71):
+                        raise ValueError("receipt binding")
+                rec = AgentRunRecord(
+                    run_id=rid, workitem_id=task.workitem_id, task_id=task.task_id,
+                    tenant_id=coord.tenant_id, project_id=coord.project_id, agent_instance_id=raw["agent_instance_id"],
+                    lease_fence=raw["lease_fence"], state=st, unknown_outcome=raw["unknown_outcome"],
+                    retry_count=raw["retry_count"], max_retries=raw["max_retries"], result_digest=raw["result_digest"],
+                    invocation_receipts=receipts, invocation_request_digests=digests,
+                    memory_checkpoint_digest=raw["memory_checkpoint_digest"], skill_executions=raw["skill_executions"],
+                )
+                if (st is RunState.SUCCEEDED) != (type(rec.result_digest) is str and rec.result_digest.startswith("sha256:") and len(rec.result_digest) == 71):
+                    raise ValueError("result state")
+                coord._runs_by_id[rid] = rec
+                histories.setdefault(rec.task_id, []).append(rec)
+            successful = set()
+            for tid, history in histories.items():
+                history.sort(key=lambda r: r.lease_fence)
+                for i, rec in enumerate(history):
+                    if rec.retry_count != i or (i and rec.lease_fence <= history[i-1].lease_fence):
+                        raise ValueError("retry history")
+                    if i < len(history)-1 and (rec.state not in (RunState.FAILED, RunState.TIMED_OUT) or rec.unknown_outcome):
+                        raise ValueError("superseded run")
+                latest = history[-1]
+                if latest.state is RunState.SUCCEEDED:
+                    successful.add(tid)
+                if latest.state not in TERMINAL:
+                    coord._active_task_run[tid] = latest.run_id
+            if set(completed) != successful:
+                raise ValueError("completion history")
+            coord._completed_tasks = successful
+            events = snapshot["events"]
+            if type(events) is not list or type(snapshot["event_count"]) is not int or snapshot["event_count"] != len(events):
+                raise ValueError("event count")
+            for i, event in enumerate(events, 1):
+                if type(event.get("seq")) is not int or event["seq"] != i or event["run_id"] not in coord._runs_by_id:
+                    raise ValueError("event sequence")
+                run = coord._runs_by_id[event["run_id"]]
+                if (event["task_id"], event["workitem_id"]) != (run.task_id, run.workitem_id):
+                    raise ValueError("event binding")
+            coord._events = events
+            return coord
+        except (KeyError, TypeError, ValueError, AttributeError) as exc:
+            raise ExecutionCoordinatorError("RECOVERY_SNAPSHOT_INVALID_HOLD", decision="HOLD") from exc
 
     def _require_fenced_run(self, run_id: str, lease_fence: int) -> AgentRunRecord:
         rec = self._runs_by_id.get(run_id)

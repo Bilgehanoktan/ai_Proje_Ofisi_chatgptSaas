@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-16",
+  "classification": "SCOPED_D0_RECOVERY_CANDIDATE_NOT_PHYSICAL_OR_ACCEPTANCE",
+  "base_commit": "a23141fa1ec214ab141c55155646d02ae2961f8d",
+  "task_ids": [
+    "E03-08",
+    "E04-07",
+    "E09-05",
+    "E09-06"
+  ],
+  "source": {
+    "path": "product/ai-company-os-backend/app/core/agent_runtime/execution_coordinator.py",
+    "blob": "a4a8cd5f7a1ed743cea903051cc7a25ef12efa1f",
+    "sha256": "4be1314f23d263e7fd853ce162a6ba8017b8af8096c655e71d5ffc84c986bcda",
+    "bytes": 32331
+  },
+  "test": {
+    "path": "product/ai-company-os-backend/tests/test_h01_runtime_recovery_20261216.py",
+    "blob": "fbded3ff162cb4d8cd6ae5e2a4e1f3cf87b371c8",
+    "sha256": "dbd50e2524c9d55ef82c7e673b4c5568ea4698f7132f86ec25f0b95c6b3021dc",
+    "bytes": 5213,
+    "baseline": {
+      "passed": 8,
+      "failed": 8
+    },
+    "patched": {
+      "passed": 16,
+      "total": 16,
+      "new": 8,
+      "revalidated": 8
+    },
+    "python": "3.13.5",
+    "scope": "Exact full coordinator; pinned lifecycle/provider enum; unused PostgreSQL bridge imports doubled. JSON round-trip not physical DB persistence."
+  },
+  "maintenance": {
+    "symptom": "Recovery loses retry/receipts/event count; old run can retry or UNKNOWN be cancelled.",
+    "diagnosis": "Compare snapshot version, run history, invocation digest, event sequence; verify recovery and retry tests.",
+    "repair": "Restore original versioned snapshot and matching DAG; legacy snapshot HOLD; do not reconstruct missing authority or replay state.",
+    "rollback": "Scoped revert of review commit; do not downgrade v2 snapshots for live execution."
+  },
+  "open": [
+    "Physical PostgreSQL reserve/settle and retry/readback",
+    "PG bridge revoke_lease signature mismatch (expected_fence_epoch/reason vs reason_code); not patched",
+    "Authenticity and freshness of snapshot and DAG, full HTTP regression",
+    "Real grant/custody, protected COMMIT, independent Security and license, paid model"
+  ],
+  "done_delta": 0,
+  "acceptance_delta": 0
+}

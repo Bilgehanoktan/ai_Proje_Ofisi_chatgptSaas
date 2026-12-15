@@ -157,7 +157,7 @@
     "status": "SOURCE_TRANSFER_ONLY"
   },
   "doc_revision": "MI03-GATE03-SQL-REGRESSION-R1",
-  "file_count": 650,
+  "file_count": 651,
   "files": {
     "ai-company-os-backend/.gitignore": {
       "bytes": 59,
@@ -236,8 +236,8 @@
       "sha256": "c7026b133d77cf305584108cf30743db8884c2f2f4bc96c1e6a8d1c1ecd8cefe"
     },
     "ai-company-os-backend/app/core/agent_runtime/execution_coordinator.py": {
-      "bytes": 26201,
-      "sha256": "4ef24b851b0f764ff7861a7730923b9a5e96994f41e6309b450ab236328f727e"
+      "bytes": 32331,
+      "sha256": "4be1314f23d263e7fd853ce162a6ba8017b8af8096c655e71d5ffc84c986bcda"
     },
     "ai-company-os-backend/app/core/agent_runtime/joint_context.py": {
       "bytes": 3851,
@@ -2758,6 +2758,10 @@
     "ai-company-os-backend/tests/test_h01_runtime_boundaries_20261215.py": {
       "bytes": 4949,
       "sha256": "4288f1a17ee15d59256da2cd44bb668f23f9ed2477cf4cc79ff59e283a348557"
+    },
+    "ai-company-os-backend/tests/test_h01_runtime_recovery_20261216.py": {
+      "bytes": 5213,
+      "sha256": "dbd50e2524c9d55ef82c7e673b4c5568ea4698f7132f86ec25f0b95c6b3021dc"
     }
   },
   "h01_e05_05_retrieval_restore_20261213": {
@@ -3603,5 +3607,12 @@
     "acceptance": "HOLD",
     "physical_pg": "NOT_RUN",
     "full_original_http": "NOT_RUN"
+  },
+  "h01_runtime_recovery_20261216": {
+    "base_commit": "a23141fa1ec214ab141c55155646d02ae2961f8d",
+    "scope": "D0 versioned snapshot preserves receipts/retry/event sequence and rejects UNKNOWN cancellation/redispatch",
+    "tests": "16/16 exact coordinator; 8 new + 8 R1 revalidated; baseline 8/16",
+    "physical_pg": "NOT_RUN",
+    "acceptance": "HOLD"
   }
 }
