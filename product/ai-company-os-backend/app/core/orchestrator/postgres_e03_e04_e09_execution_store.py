@@ -89,6 +89,14 @@ def _req_sha(val: Any, code: str) -> str:
     return val
 
 
+def _project_predicate(expected_project_id: str | None, *, alias: str = "") -> tuple[str, tuple[str, ...]]:
+    """Additional project binding for the server-owned bridge; not an authority grant."""
+    if expected_project_id is None:
+        return "", ()
+    _req_tok(expected_project_id, "E04_PROJECT_INVALID")
+    return f" AND {alias}project_id = %s", (expected_project_id,)
+
+
 def init_project_budget_ledger(
     cursor: Any,
     *,
@@ -158,23 +166,25 @@ def list_ready_tasks(
     *,
     scope: T03Scope,
     workitem_id: str,
+    expected_project_id: str | None = None,
 ) -> list[str]:
     """E03-05/E03-07: Return PENDING tasks whose predecessor is NULL or COMPLETED."""
     if type(scope) is not T03Scope:
         raise T03StoreError("E03_SCOPE_INVALID")
     _req_tok(workitem_id, "E03_WORKITEM_ID_INVALID")
+    project_sql, project_args = _project_predicate(expected_project_id, alias="t.")
     verify_t03_rls_context(cursor)
     cursor.execute(
         "SELECT t.task_id FROM execution_candidate.dag_tasks t "
         "LEFT JOIN execution_candidate.dag_tasks p "
         "  ON p.tenant_id = t.tenant_id AND p.company_id = t.company_id "
         " AND p.environment_id = t.environment_id AND p.workitem_id = t.workitem_id "
-        " AND p.task_id = t.predecessor_task_id "
+        " AND p.task_id = t.predecessor_task_id AND p.project_id = t.project_id "
         "WHERE t.tenant_id = %s AND t.company_id = %s AND t.environment_id = %s "
         "  AND t.workitem_id = %s AND t.state = 'PENDING' "
-        "  AND (t.predecessor_task_id IS NULL OR p.state = 'COMPLETED') "
-        "ORDER BY t.task_id",
-        (scope.tenant_id, scope.company_id, scope.environment_id, workitem_id),
+        "  AND (t.predecessor_task_id IS NULL OR p.state = 'COMPLETED')"
+        + project_sql + " ORDER BY t.task_id",
+        (scope.tenant_id, scope.company_id, scope.environment_id, workitem_id) + project_args,
     )
     return [row[0] for row in cursor.fetchall()]
 
@@ -228,8 +238,8 @@ def reserve_budget_and_admit_agent_run(
         cursor.execute(
             "SELECT state FROM execution_candidate.dag_tasks "
             "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
-            "  AND workitem_id = %s AND task_id = %s FOR SHARE",
-            (scope.tenant_id, scope.company_id, scope.environment_id, workitem_id, pred_id),
+            "  AND project_id = %s AND workitem_id = %s AND task_id = %s FOR SHARE",
+            (scope.tenant_id, scope.company_id, scope.environment_id, project_id, workitem_id, pred_id),
         )
         prow = cursor.fetchone()
         if prow is None or prow[0] != "COMPLETED":
@@ -292,6 +302,7 @@ def transition_agent_run_running(
     run_id: str,
     lease_token: str,
     expected_fence_epoch: int,
+    expected_project_id: str | None = None,
 ) -> dict[str, Any]:
     """E04-04/E04-05: Fenced ADMITTED_HOLD -> RUNNING transition in isolated DEV."""
     if type(scope) is not T03Scope:
@@ -300,13 +311,15 @@ def transition_agent_run_running(
     _req_tok(lease_token, "E04_LEASE_INVALID")
     if type(expected_fence_epoch) is not int or expected_fence_epoch < 1:
         raise T03StoreError("E04_FENCE_EPOCH_INVALID")
+    project_sql, project_args = _project_predicate(expected_project_id)
     verify_t03_rls_context(cursor)
 
     cursor.execute(
         "SELECT workitem_id, task_id, lease_token, fence_epoch, state "
         "FROM execution_candidate.agent_runs "
-        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND run_id = %s FOR UPDATE",
-        (scope.tenant_id, scope.company_id, scope.environment_id, run_id),
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND run_id = %s"
+        + project_sql + " FOR UPDATE",
+        (scope.tenant_id, scope.company_id, scope.environment_id, run_id) + project_args,
     )
     row = cursor.fetchone()
     if row is None:
@@ -346,6 +359,7 @@ def revoke_agent_run_lease(
     run_id: str,
     reason_code: str,
     expected_fence_epoch: int | None = None,
+    expected_project_id: str | None = None,
 ) -> dict[str, Any]:
     """E04-04/E04-06 + E09-04: Revoke active run lease, bump fence_epoch, release reserved budget & capacity."""
     if type(scope) is not T03Scope:
@@ -354,13 +368,15 @@ def revoke_agent_run_lease(
     _req_tok(reason_code, "E04_REASON_INVALID")
     if expected_fence_epoch is not None and (type(expected_fence_epoch) is not int or expected_fence_epoch < 1):
         raise T03StoreError("E04_FENCE_EPOCH_INVALID")
+    project_sql, project_args = _project_predicate(expected_project_id)
     verify_t03_rls_context(cursor)
 
     cursor.execute(
         "SELECT project_id, workitem_id, task_id, fence_epoch, reserved_micro_usd, state "
         "FROM execution_candidate.agent_runs "
-        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND run_id = %s FOR UPDATE",
-        (scope.tenant_id, scope.company_id, scope.environment_id, run_id),
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND run_id = %s"
+        + project_sql + " FOR UPDATE",
+        (scope.tenant_id, scope.company_id, scope.environment_id, run_id) + project_args,
     )
     row = cursor.fetchone()
     if row is None:
@@ -408,6 +424,7 @@ def settle_agent_run_terminal(
     terminal_state: str,
     actual_micro_usd: int,
     expected_fence_epoch: int | None = None,
+    expected_project_id: str | None = None,
 ) -> dict[str, Any]:
     """E04-05/06/11/12 + E09-04: Fenced terminal settlement releasing unused budget & capacity."""
     if type(scope) is not T03Scope:
@@ -420,13 +437,15 @@ def settle_agent_run_terminal(
         raise T03StoreError("E09_ACTUAL_COST_INVALID")
     if expected_fence_epoch is not None and (type(expected_fence_epoch) is not int or expected_fence_epoch < 1):
         raise T03StoreError("E04_FENCE_EPOCH_INVALID")
+    project_sql, project_args = _project_predicate(expected_project_id)
     verify_t03_rls_context(cursor)
 
     cursor.execute(
         "SELECT project_id, workitem_id, task_id, lease_token, reserved_micro_usd, state, fence_epoch "
         "FROM execution_candidate.agent_runs "
-        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND run_id = %s FOR UPDATE",
-        (scope.tenant_id, scope.company_id, scope.environment_id, run_id),
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND run_id = %s"
+        + project_sql + " FOR UPDATE",
+        (scope.tenant_id, scope.company_id, scope.environment_id, run_id) + project_args,
     )
     rrow = cursor.fetchone()
     if rrow is None:

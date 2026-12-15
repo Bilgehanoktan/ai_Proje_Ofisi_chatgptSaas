@@ -236,8 +236,8 @@
       "sha256": "c7026b133d77cf305584108cf30743db8884c2f2f4bc96c1e6a8d1c1ecd8cefe"
     },
     "ai-company-os-backend/app/core/agent_runtime/execution_coordinator.py": {
-      "bytes": 32485,
-      "sha256": "26d7c1acfe6330849cebf9ea28b0c89cb1e8be2284b3fe429a536e70020a6cca"
+      "bytes": 32820,
+      "sha256": "3b57a61cba360612b5264f66e1c88ce5f54400cff286a5c98f772cb05dcafab4"
     },
     "ai-company-os-backend/app/core/agent_runtime/joint_context.py": {
       "bytes": 3851,
@@ -488,8 +488,8 @@
       "sha256": "354e3b173c50f3c9de55209f33bd6045e53feb48c09808d97e705c0671c91ca3"
     },
     "ai-company-os-backend/app/core/orchestrator/postgres_e03_e04_e09_execution_store.py": {
-      "bytes": 21239,
-      "sha256": "861a8cc9f337aec8d57d3a1b3bc4a9624d28ee991e8965e052ddf6a2d7b683d5"
+      "bytes": 22317,
+      "sha256": "921786807fade0858027beec7558451aa56b7c77af23d79c2a9713396af41886"
     },
     "ai-company-os-backend/app/core/orchestrator/postgres_scope_binding_reader.py": {
       "bytes": 18914,
@@ -2764,8 +2764,8 @@
       "sha256": "dbd50e2524c9d55ef82c7e673b4c5568ea4698f7132f86ec25f0b95c6b3021dc"
     },
     "ai-company-os-backend/tests/test_h01_pg_settlement_20261216.py": {
-      "bytes": 4147,
-      "sha256": "daae1c820c6aba3d690b7fd1b8ec81b10f9698d2e72cec4ed812e7f31cd1d999"
+      "bytes": 7446,
+      "sha256": "05c5e0dcbc9bc9923236f33d8c2567d871f9a56307ca3009ef4bfdb543aea9ab"
     }
   },
   "h01_e05_05_retrieval_restore_20261213": {
@@ -3625,5 +3625,15 @@
     "tests": "7/7 scoped cursor/RLS doubles; baseline 2/7, 1 failure and 4 errors",
     "physical_pg": "NOT_RUN",
     "acceptance": "HOLD"
+  },
+  "h01_pg_project_scope_20261216": {
+    "base_commit": "11efb54a0278503222a50fa6bddc8778d6a1534f",
+    "scope": "Project-scoped ready/predecessor/locked run lookup; bridge forwards project identity; no DDL, IAM authority, spend or acceptance change.",
+    "local_bridge_fragment": "6/6 PASS with store-call doubles; fragment SHA256 31360f6ceb536413369bf078c3e53eaac694589b076f8b428d2406305ba2ff48",
+    "sql_contract_suite": "NOT_RUN; six new methods added to existing seven R3 methods",
+    "physical_pg": "NOT_RUN",
+    "full_http": "NOT_RUN",
+    "acceptance": "HOLD",
+    "done_delta": 0
   }
 }

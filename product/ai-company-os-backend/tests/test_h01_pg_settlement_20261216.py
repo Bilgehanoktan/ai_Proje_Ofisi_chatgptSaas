@@ -79,5 +79,57 @@ class SettlementBoundaryTests(unittest.TestCase):
         self.assertEqual(cur.updates[-1][1][:2], (100, 60))
 
 
+    def test_bridge_project_bound_start(self):
+        cur = Cursor(('wi-a', 'task-a', 'lease-a', 1, 'ADMITTED_HOLD'))
+        result = self.bridge.start_running(cur, run_id='run-a', lease_token='lease-a', expected_fence_epoch=1)
+        self.assertEqual(result['state'], 'RUNNING')
+        self.assertIn('AND project_id = %s FOR UPDATE', cur.calls[0][0])
+        self.assertEqual(cur.calls[0][1][-1], 'project-a')
+
+    def test_bridge_cross_project_run_denied_before_mutation(self):
+        for operation in ('start', 'revoke', 'settle'):
+            with self.subTest(operation=operation):
+                cur = Cursor(None)
+                with self.assertRaisesRegex(store.T03StoreError, 'E04_RUN_NOT_FOUND'):
+                    if operation == 'start':
+                        self.bridge.start_running(cur, run_id='foreign-run', lease_token='lease-a', expected_fence_epoch=1)
+                    elif operation == 'revoke':
+                        self.bridge.revoke_lease(cur, run_id='foreign-run', expected_fence_epoch=1, reason='cancelled')
+                    else:
+                        self.bridge.settle_terminal(cur, run_id='foreign-run', lease_token='lease-a', expected_fence_epoch=1, terminal_state='COMPLETED', actual_micro_usd=60)
+                self.assertIn('AND project_id = %s FOR UPDATE', cur.calls[0][0])
+                self.assertEqual(cur.calls[0][1][-1], 'project-a')
+                self.assertEqual(cur.updates, [])
+
+    def test_bridge_project_bound_terminal_replay(self):
+        cur = Cursor(('project-a', 'wi-a', 'task-a', 'lease-a', 100, 'COMPLETED', 1), (60,))
+        result = self.bridge.settle_terminal(cur, run_id='run-a', lease_token='lease-a', terminal_state='COMPLETED', actual_micro_usd=60, expected_fence_epoch=1)
+        self.assertTrue(result['idempotent_replay'])
+        self.assertEqual(cur.calls[0][1][-1], 'project-a')
+        self.assertEqual(cur.updates, [])
+
+    def test_bridge_ready_tasks_same_project_and_predecessor(self):
+        cur = Cursor()
+        cur.fetchall = lambda: [('task-a',)]
+        self.assertEqual(self.bridge.ready_tasks(cur, workitem_id='wi-a'), ['task-a'])
+        self.assertIn('p.project_id = t.project_id', cur.calls[0][0])
+        self.assertIn('AND t.project_id = %s', cur.calls[0][0])
+        self.assertEqual(cur.calls[0][1][-1], 'project-a')
+
+    def test_reservation_rejects_missing_same_project_predecessor(self):
+        cur = Cursor(('pred-a', 100, 'PENDING'), None)
+        with self.assertRaisesRegex(T03StoreConflictError, 'E03_PREDECESSOR_NOT_COMPLETED'):
+            self.bridge.admit_and_reserve(cur, workitem_id='wi-a', task_id='task-a', run_id='run-a', agent_instance_id='agent-a', lease_token='lease-a', model_profile_ref='model-a', provenance_digest='sha256:' + 'a' * 64)
+        self.assertIn('AND project_id = %s AND workitem_id = %s', cur.calls[1][0])
+        self.assertEqual(cur.calls[1][1][-3:], ('project-a', 'wi-a', 'pred-a'))
+        self.assertEqual(cur.updates, [])
+
+    def test_bridge_rejects_missing_project_scope(self):
+        for bad in (None, True, ''):
+            with self.subTest(bad=bad):
+                with self.assertRaisesRegex(ExecutionCoordinatorError, 'E04_PROJECT_SCOPE_INVALID'):
+                    PostgresExecutionBridge(scope=self.scope, project_id=bad)
+
+
 if __name__ == '__main__':
     unittest.main()

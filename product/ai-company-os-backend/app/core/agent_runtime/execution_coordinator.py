@@ -609,6 +609,8 @@ class PostgresExecutionBridge:
     """E03-06/08 & E04-07/09/10: Server-owned PG bridge delegating directly to postgres_e03_e04_e09_execution_store."""
 
     def __init__(self, *, scope: T03Scope, project_id: str) -> None:
+        if type(scope) is not T03Scope or type(project_id) is not str or not project_id:
+            raise ExecutionCoordinatorError("E04_PROJECT_SCOPE_INVALID")
         self.scope = scope
         self.project_id = project_id
 
@@ -633,8 +635,8 @@ class PostgresExecutionBridge:
             estimated_micro_usd=estimated_micro_usd,
         )
 
-    def ready_tasks(self, cursor: Any, *, workitem_id: str) -> list[dict[str, Any]]:
-        return pg_list_ready_tasks(cursor, scope=self.scope, workitem_id=workitem_id)
+    def ready_tasks(self, cursor: Any, *, workitem_id: str) -> list[str]:
+        return pg_list_ready_tasks(cursor, scope=self.scope, workitem_id=workitem_id, expected_project_id=self.project_id)
 
     def admit_and_reserve(
         self,
@@ -675,6 +677,7 @@ class PostgresExecutionBridge:
             run_id=run_id,
             lease_token=lease_token,
             expected_fence_epoch=expected_fence_epoch,
+            expected_project_id=self.project_id,
         )
 
     def revoke_lease(
@@ -692,6 +695,7 @@ class PostgresExecutionBridge:
             scope=self.scope,
             run_id=run_id,
             expected_fence_epoch=expected_fence_epoch,
+            expected_project_id=self.project_id,
             reason_code=reason,
         )
 
@@ -713,4 +717,5 @@ class PostgresExecutionBridge:
             terminal_state=terminal_state,
             actual_micro_usd=actual_micro_usd,
             expected_fence_epoch=expected_fence_epoch,
+            expected_project_id=self.project_id,
         )

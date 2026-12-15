@@ -1,0 +1,47 @@
+{
+  "base_commit": "11efb54a0278503222a50fa6bddc8778d6a1534f",
+  "scope": "Project-scoped ready/predecessor/locked run lookup; bridge forwards project identity; no DDL, IAM authority, spend or acceptance change.",
+  "local_bridge_fragment": "6/6 PASS with store-call doubles; fragment SHA256 31360f6ceb536413369bf078c3e53eaac694589b076f8b428d2406305ba2ff48",
+  "sql_contract_suite": "NOT_RUN; six new methods added to existing seven R3 methods",
+  "physical_pg": "NOT_RUN",
+  "full_http": "NOT_RUN",
+  "acceptance": "HOLD",
+  "done_delta": 0,
+  "date": "2026-12-16",
+  "classification": "ISOLATED_REVIEW_SOURCE_FIX_SCOPED_BRIDGE_FRAGMENT_DOUBLES_ONLY",
+  "task_ids": [
+    "E03-06",
+    "E03-08",
+    "E04-07",
+    "E09-05",
+    "E09-06"
+  ],
+  "pins": [
+    {
+      "path": "product/ai-company-os-backend/app/core/orchestrator/postgres_e03_e04_e09_execution_store.py",
+      "old_blob": "23840a7692d250401f0e7577b4f6eaf7ccc1a9c2",
+      "bytes": 22317,
+      "sha256": "921786807fade0858027beec7558451aa56b7c77af23d79c2a9713396af41886"
+    },
+    {
+      "path": "product/ai-company-os-backend/app/core/agent_runtime/execution_coordinator.py",
+      "old_blob": "a5774d692c49f7c45bcfcc944898b2302fed1aec",
+      "bytes": 32820,
+      "sha256": "3b57a61cba360612b5264f66e1c88ce5f54400cff286a5c98f772cb05dcafab4"
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_h01_pg_settlement_20261216.py",
+      "old_blob": "a1b2f744a29c7f5cc903f0b0cc63ab2d1aeb83fe",
+      "bytes": 7446,
+      "sha256": "05c5e0dcbc9bc9923236f33d8c2567d871f9a56307ca3009ef4bfdb543aea9ab"
+    }
+  ],
+  "local_log_sha256": "799a7df1c6f0bd6eddd1709b493cfdd5aaa5de07a35de8c4496ef37cb3e9fcf6",
+  "local_test_harness_sha256": "76f4b2ca237c35702e21a261854b9629df3e8bca19d1e79a546e2a7f2d41821a",
+  "maintenance": {
+    "symptom": "Bridge dropped project scope during ready/start/revoke/settle, predecessor lookup lacked project equality.",
+    "repair": "Parameterized additional project predicate on locked run selection and project-equal predecessor; preserve legacy optional direct store interface. Bridge scope required.",
+    "rollback": "Scoped revert to R3; no migrations or DB effects.",
+    "remaining": "Real IAM/ORG grant, real WorkItem relation, authoritative recovery snapshot and cost receipt, physical PG, full HTTP. Legacy direct calls still optional scope."
+  }
+}
