@@ -1,0 +1,38 @@
+{
+  "task_ids": [
+    "WT-XW1-07",
+    "E10-09"
+  ],
+  "base": "74bda9a1d4769884940c5fad3514fbff2875b9a3",
+  "governance": "47816ca434376278e3684d164672834e7a412f5a",
+  "classification": "EXACT_D0_SCOPED_SOURCE_CANDIDATE_NOT_PHYSICAL_OR_ACCEPTANCE",
+  "source_path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+  "source_preimage_blob": "df37a73fbdaebe71741e7f9f1910b318ff43fbdb",
+  "source_postimage_sha256": "a026ddaaaa9e8f3b6492881f0005adf377f1ef76debd3271dee8146c6254848c",
+  "function": "commit_xw1_import_cas_d0",
+  "function_postimage_sha256": "934544e8f61212c0194ca8035a7a82f771071939e4dc93a017e67fd0ed3262c0",
+  "test_path": "product/ai-company-os-backend/tests/test_h01_xw1_staged_readback_20261215.py",
+  "test_sha256": "d1f6bb7a19c7a213775448839ecc561191d9ba5f2e72f9d7ab8ace31b256daf3",
+  "retest_log": "tests/evidence/H01_XW1_07_STAGED_READBACK_20261215.log",
+  "retest_log_sha256": "a93230fee240a2bf16897edf816eab231c1baf5a6cd1663fed6fc3ae07bcc399",
+  "tests": {
+    "pass": 16,
+    "total": 16,
+    "scope": "Local exact function fragment with SHA helpers and cursor/T03/RLS doubles, Python 3.13.5; repeated prior 16 methods, not 16 new methods. Repo import test source staged, full imported module and affected suite NOT_RUN."
+  },
+  "quota_review": {
+    "path": "docs/implementation_plan/H01_E10_09_LEGACY_NULLABLE_COLUMNS_20261215.review.sql",
+    "sha256": "0509b288c9d3413b7b3f3e7d7a77cd817f5b20a45e2c6e31e1ed7388c5ecac77",
+    "candidate": "66321ba3acb04a9a9a7be9257ffe7af23a4839f4",
+    "execution": "NOT_RUN; rollback-only, no migration",
+    "remaining": "authoritative cap/usage, durable period history, protected idempotency, physical PG and RT-021/047"
+  },
+  "manifest_entries": 644,
+  "remaining": [
+    "WT-XW1-07 physical writer/phantom protection, source workbook diff, dispatch/T1 and original F04/RT-040",
+    "Other listed tasks unchanged"
+  ],
+  "acceptance_delta": 0,
+  "task_done_delta": 0,
+  "rollback": "Scoped revert; no DB migration. Caller owns rollback on any failed post-write check."
+}

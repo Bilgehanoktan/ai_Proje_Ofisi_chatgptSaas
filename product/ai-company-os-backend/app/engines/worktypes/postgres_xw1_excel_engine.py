@@ -610,20 +610,68 @@ def commit_xw1_import_cas_d0(
     workbook_id: str,
     expected_version: int,
 ) -> dict[str, Any]:
-    """WT-XW1-06 & WT-XW1-07: CAS-protected durable D0 import (prod_commit_ratified=False)."""
+    """WT-XW1-06/07: scoped staged readback before D0 CAS; caller owns the transaction."""
     verify_t03_rls_context(cur)
+    if type(workbook_id) is not str or not workbook_id.strip():
+        raise T03StoreError("XW1_07_WORKBOOK_ID_INVALID")
+    if type(expected_version) is not int or not 1 <= expected_version < 2**31 - 1:
+        raise T03StoreError("XW1_07_EXPECTED_VERSION_INVALID")
+    if getattr(getattr(cur, "connection", None), "autocommit", False) is True:
+        raise T03StoreError("XW1_07_TRANSACTION_REQUIRED")
+    key = (scope.tenant_id, scope.company_id, scope.environment_id, workbook_id)
+    cur.execute(
+        "SELECT state, version, staged_row_count, reconciliation_digest "
+        "FROM worktype_xw1_candidate.workbooks "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND workbook_id = %s FOR UPDATE",
+        key,
+    )
+    header = cur.fetchone()
+    if (type(header) is not tuple or len(header) != 4 or header[0] != "STAGED"
+            or type(header[1]) is not int or header[1] != expected_version):
+        raise T03StoreConflictError("XW1_07_CAS_VERSION_OR_STATE_CONFLICT")
+    count, digest = header[2:]
+    if (type(count) is not int or count < 1 or type(digest) is not str
+            or not re.fullmatch(r"sha256:[0-9a-f]{64}", digest)):
+        raise T03StoreConflictError("XW1_07_STAGED_HEADER_INVALID")
+    cur.execute(
+        "SELECT row_index, canonical_json, row_sha256 FROM worktype_xw1_candidate.staged_rows "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND workbook_id = %s "
+        "ORDER BY row_index FOR UPDATE",
+        key,
+    )
+    rows = []
+    for idx, record in enumerate(cur.fetchall(), 1):
+        if (type(record) is not tuple or len(record) != 3 or type(record[0]) is not int
+                or record[0] != idx or type(record[1]) is not str or type(record[2]) is not str):
+            raise T03StoreConflictError("XW1_07_STAGED_ROW_INVALID")
+        raw, row_digest = record[1:]
+        try:
+            decoded = json.loads(raw)
+            if (type(decoded) is not dict or any(type(k) is not str or not k.strip()
+                    or type(v) is not str for k, v in decoded.items())):
+                raise ValueError("invalid row shape")
+            canonical = json.dumps(decoded, sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+            if raw != canonical or _sha256_bytes(canonical.encode("ascii")) != row_digest:
+                raise ValueError("row drift")
+        except (ValueError, TypeError, RecursionError) as exc:
+            raise T03StoreConflictError("XW1_07_STAGED_ROW_DIGEST_MISMATCH") from exc
+        rows.append(decoded)
+    if len(rows) != count or _sha256_obj({"row_count": len(rows), "rows": rows}) != digest:
+        raise T03StoreConflictError("XW1_07_RECONCILIATION_DRIFT")
     cur.execute(
         "UPDATE worktype_xw1_candidate.workbooks "
         "SET state = 'IMPORTED_D0', version = version + 1 "
         "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND workbook_id = %s "
-        "  AND state = 'STAGED' AND version = %s "
+        "AND state = 'STAGED' AND version = %s AND staged_row_count = %s AND reconciliation_digest = %s "
         "RETURNING version, reconciliation_digest",
-        (scope.tenant_id, scope.company_id, scope.environment_id, workbook_id, expected_version),
+        (*key, expected_version, count, digest),
     )
     row = cur.fetchone()
-    if row is None:
+    if (type(row) is not tuple or len(row) != 2 or type(row[0]) is not int
+            or row[0] != expected_version + 1 or row[1] != digest):
         raise T03StoreConflictError("XW1_07_CAS_VERSION_OR_STATE_CONFLICT")
-    return {"workbook_id": workbook_id, "state": "IMPORTED_D0", "version": int(row[0]), "reconciliation_digest": row[1], "prod_commit_ratified": False}
+    return {"workbook_id": workbook_id, "state": "IMPORTED_D0", "version": row[0],
+            "reconciliation_digest": digest, "prod_commit_ratified": False}
 
 
 def verify_xw1_postcommit_iv_and_quarantine(

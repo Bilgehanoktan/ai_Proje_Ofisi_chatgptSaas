@@ -157,7 +157,7 @@
     "status": "SOURCE_TRANSFER_ONLY"
   },
   "doc_revision": "MI03-GATE03-SQL-REGRESSION-R1",
-  "file_count": 643,
+  "file_count": 644,
   "files": {
     "AI_Company_OS_Offline_Demo.html": {
       "bytes": 70327,
@@ -860,8 +860,8 @@
       "sha256": "0138a4a4b42ba368ffc3f249b0b100764f295efc2bde719c11e1ebe2479bd2ab"
     },
     "ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py": {
-      "bytes": 29058,
-      "sha256": "5a0063e4ff0076bd9021ad6b527a82b3a16106e217ea685707288ea0ee9d9c70"
+      "bytes": 31908,
+      "sha256": "a026ddaaaa9e8f3b6492881f0005adf377f1ef76debd3271dee8146c6254848c"
     },
     "ai-company-os-backend/app/main.py": {
       "bytes": 565,
@@ -2730,6 +2730,10 @@
     "ai-company-os-backend/tests/test_h01_xw1_scc_http_20261214.py": {
       "bytes": 2990,
       "sha256": "680af9c748e58594055a0191acf94f285331b590c0028b4dc1d3fd608e53e950"
+    },
+    "ai-company-os-backend/tests/test_h01_xw1_staged_readback_20261215.py": {
+      "bytes": 4938,
+      "sha256": "d1f6bb7a19c7a213775448839ecc561191d9ba5f2e72f9d7ab8ace31b256daf3"
     }
   },
   "h01_e05_05_retrieval_restore_20261213": {
@@ -3522,5 +3526,18 @@
     "manifest_count": 643,
     "acceptance_delta": 0,
     "rollback": "Normal scoped revert; no data migration or runtime effects."
+  },
+  "h01_xw1_07_staged_readback_20261215": {
+    "classification": "EXACT_D0_SCOPED_SOURCE_CANDIDATE_NOT_PHYSICAL_OR_ACCEPTANCE",
+    "parent": "74bda9a1d4769884940c5fad3514fbff2875b9a3",
+    "previous_manifest_blob": "b8515c4af4e0a2b1c31d4a2c1e75172348c3145f",
+    "paths": [
+      "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+      "product/ai-company-os-backend/tests/test_h01_xw1_staged_readback_20261215.py"
+    ],
+    "catalog": "catalog/revisions/H01_XW1_07_STAGED_READBACK_20261215.json",
+    "manifest_count": 644,
+    "physical_pg": "NOT_RUN",
+    "acceptance_delta": 0
   }
 }
