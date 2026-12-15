@@ -329,3 +329,9 @@ H01 §0.22: tek yetkili yazıcı bekleme vetosu kaldırıldı; çakışma/expect
 
 ### 11.12.2026 — T02/T03/T04 D0 session/readback bağlantısı
 1acdcd17: D0 session/WorkItem readback 1/5→5/5 PASS; 4/4 affected binder PASS. Four negative defects corrected; real authority/COMMIT HOLD. Kanonik 1acdcd17, manifest 602→604, 604/604 yol/boyut. [Kanıt](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/1acdcd178cabaf2ef20cd6713078000834f24553/catalog/revisions/H01_T02_T03_T04_SESSION_READBACK_20261211.json). Paralel a3e84c1a roster DONE korunur; DONE 37/179, BLOCKED 104, HOLD 12, PLANNED 26, kalan 142. Bu yamanın görev/kabul delta 0. Gerçek issuer/ORG, A1 migration, strict COMMIT ve IV HOLD; birleşik PG reader suite NOT_RUN. XLSX yeniden üretilmedi.
+
+## 2026-12-15 — E10-14 fiziksel PostgreSQL D0
+
+- [Kanıt ve hash envanteri](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ac4f81be1a4ca7e50f25e113d9cac56157280dc0/progress/evidence/H01_E10_14_PHYSICAL_PG_20261215.json): 10/10 ek fiziksel D0 PASS, gerçek pg_dump/pg_restore, 10 tablo/20 sentetik satır, test-only RLS, restart readback, cleanup PASS. Önceki 2/2 guard tekrar edilmedi.
+- Özgün RT-051/055/058; ürün direct-login RLS, gerçek restore provenance ve yetkisi, ürün restore doğrulaması, onaylı RPO/RTO SLA. 10/10 fiziksel D0 tekrar edilmez; yalnız eksik özgün oracle veya değişen kaynak.
+- 179 ID: 126 DONE, 48 HOLD, 5 BLOCKED; 53 açık, READY 0. DONE/kabul delta 0. Ürün kodu değişmedi.

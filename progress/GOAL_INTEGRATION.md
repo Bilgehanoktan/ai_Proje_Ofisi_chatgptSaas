@@ -945,3 +945,9 @@ Kanonik `651175bc` → [`fdebe074`](https://github.com/Bilgehanoktan/ai_Proje_Of
 
 ## H01 — 14.12.2026 yürürlük revizyonu
 [Normatif karar](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/a0eff7ed1836ba84a94a24436acbfe2345279811/decisions/CEO/H01_IV_REQUIREMENT_REMOVAL_20261214.md) · [Makine okunur kapsam](H01_IV_POLICY_REVISION_20261214.json). Ayrı IV onayı artık zorunlu değildir; teknik QA ve H01 kararı zorunludur, bağımsız Security ve diğer gerçek teknik koşullar korunur. T10 ve E08 stable ID'leri aynı; IV 0/7 tarihsel, yeni IV metriği N/A. 122 DONE / 52 HOLD / 5 BLOCKED değişmedi; otomatik kabul yok. Büyük JSON ve türetilmiş tabloların tam eşitlemesi, runtime uygulaması ve testleri açık.
+
+## 2026-12-15 — E10-14 fiziksel PostgreSQL D0
+
+- [Kanıt ve hash envanteri](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ac4f81be1a4ca7e50f25e113d9cac56157280dc0/progress/evidence/H01_E10_14_PHYSICAL_PG_20261215.json): 10/10 ek fiziksel D0 PASS, gerçek pg_dump/pg_restore, 10 tablo/20 sentetik satır, test-only RLS, restart readback, cleanup PASS. Önceki 2/2 guard tekrar edilmedi.
+- Özgün RT-051/055/058; ürün direct-login RLS, gerçek restore provenance ve yetkisi, ürün restore doğrulaması, onaylı RPO/RTO SLA. 10/10 fiziksel D0 tekrar edilmez; yalnız eksik özgün oracle veya değişen kaynak.
+- 179 ID: 126 DONE, 48 HOLD, 5 BLOCKED; 53 açık, READY 0. DONE/kabul delta 0. Ürün kodu değişmedi.
