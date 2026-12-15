@@ -35438,5 +35438,46 @@
     "product_code_change_this_sync": false,
     "remaining": "19/19 fiziksel D0 ve 47/47 regresyon PASS; özgün RT-021/047 ve tenant şablon oracle, onaylı ürün direct-login RLS ve append-only grant, yetkili legacy cap/usage uzlaştırma ve sürümlü migration, gerçek dönem politikası, trusted provenance/consumer ve korumalı T1 UNKNOWN readback, tam etkilenen kanonik regresyon ve dar aktarım açık. Test fixture yetkileri gerçek grant değildir.",
     "rollback": "Normal scoped revert of governance evidence commit; candidate/canonical source, migration, actual grants, protected T1, main, CI and PROD unchanged."
+  },
+  "h01_e10_14_existing_backup_evidence_reuse_20261215": {
+    "date": "2026-12-15",
+    "task_id": "E10-14",
+    "classification": "EXISTING_EVIDENCE_REUSE_NO_NEW_TEST_OR_ACCEPTANCE",
+    "canonical": "26393966be3492115f0c9c515938302f2aa6e570",
+    "candidate": "f808866421e3a900c8b0f36c069fb9ec90732876",
+    "canonical_source_blob": "972417a66b84443240efd9bd1771a3b8ec468aef",
+    "candidate_source_blob": "b4a9acc72cf3aa6b55a5ecf8791d5d8d71355030",
+    "canonical_test_blob": "a4afe0eb2ca4d50fb3a97d9540bddda2d9c0cd65",
+    "candidate_test_blob": "b2d70a0e56dadca3eafd4dd77bfbbb1e8a69a834",
+    "exact_method_comparison": [
+      "record_backup_dr_manifest",
+      "verify_backup_restore_precheck",
+      "_sha256_obj",
+      "test_backup_metadata_not_bytes",
+      "test_backup_exact_bytes_not_restore"
+    ],
+    "existing_test_log": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/eedac89b5a4abb8fd2194d31ab759a0d445b03c1/progress/evidence/H01_E10_09_PHYSICAL_PG_20261215/test_h01_residual_boundaries_20261214.py.log",
+    "existing_log_blob": "a3dca44a7b32d8e5da998a38a859c8d2a7cef6d2",
+    "existing_log_sha256": "5a8e7d3b3a4634e4c71ed2ace7d71c2a89ab2ea7d036622babdc15a83e6c2a43",
+    "existing_regression_subset": {
+      "passed": 2,
+      "total": 2,
+      "already_counted_in": "E10-09 47/47"
+    },
+    "new_tests": 0,
+    "physical_restore": "NOT_RUN",
+    "acceptance": "HOLD",
+    "remaining": "Mevcut metadata ve sentetik artifact hash 2/2 PASS korunur; yalnız izole gerçek pg_dump/pg_restore, ayrı DB readback, geri yüklenen RLS/tenant izolasyonu, provenance, ölçülen RPO/RTO ve özgün RT-051/055/058; gerçek restore yetkisi/kabul HOLD.",
+    "counts": {
+      "total": 179,
+      "done": 126,
+      "hold": 48,
+      "blocked": 5,
+      "open": 53,
+      "delta_done": 0
+    },
+    "acceptance_delta": 0,
+    "product_code_change": false,
+    "rollback": "Scoped governance revert; no product source, DB, PROD, CI or main mutation."
   }
 }
