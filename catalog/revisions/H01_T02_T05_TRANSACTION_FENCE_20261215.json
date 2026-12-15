@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-15",
+  "classification": "ISOLATED_D0_SOURCE_AND_SCOPED_SERVICE_REGRESSION_ONLY",
+  "parent": "26393966be3492115f0c9c515938302f2aa6e570",
+  "previous_manifest_blob": "1a3bff5a89ec1a8f35a44238e11ac04f6ea3f8cb",
+  "governance": "da2f254c93ab01d533804708b52204dc604fcf5d",
+  "tasks": [
+    "E01-03",
+    "E01-04",
+    "E01-05",
+    "E01-06",
+    "E01-12",
+    "E02-10",
+    "E06-04",
+    "E06-11",
+    "E10-06"
+  ],
+  "changes": {
+    "service": {
+      "bytes": 10159,
+      "sha256": "c451a4502bfd21aa6cc698421eecc46014ddffed679ca18ab43564f0a1647123",
+      "blob": "55ad87727aeb65ed749687faff18610f5ca20576"
+    },
+    "fixture": {
+      "bytes": 25938,
+      "sha256": "668ad339d7044788aa19c0cca01d04de47af72c471dbcb404f2da22bc18d5abb",
+      "blob": "f168f96057142f5a6517a168f5befff49261a73d"
+    },
+    "regression": {
+      "bytes": 6907,
+      "sha256": "d2e1aae93560e54b1ed2cfeb3fcad83a0c0421cf37657f74819e490974e51552",
+      "blob": "1d44c2926d05aa46298244a75eebde051ba36479"
+    }
+  },
+  "paths": {
+    "service": "product/ai-company-os-backend/app/api/ceo_workitem_service.py",
+    "fixture": "product/ai-company-os-backend/tests/test_postgres_t02_t05_iam_org_ceo.py",
+    "regression": "product/ai-company-os-backend/tests/test_ceo_workitem_transaction_fence.py"
+  },
+  "functions": [
+    "ceo_post_workitem",
+    "ceo_get_workitem_same_id",
+    "_transaction_cursor"
+  ],
+  "architecture": "Existing T02 authorization and T03/T04 persistence/CEO D0 service. No schema, endpoint, dependencies, grant or protected COMMIT changes.",
+  "failure": "Autocommit releases FOR SHARE before same-transaction use; unhandled precommit and commit transport errors; read exceptions leak transaction locks.",
+  "repair": "Reject unknown/autocommit transport before cursor; close before commit; rollback on precommit/read exceptions; preserve cause and UNKNOWN after commit attempt; keep HOLD flags.",
+  "verification": {
+    "python": "3.13.5",
+    "source_original_bytes": 9195,
+    "source_original_sha256": "4f325611104917bb1294c409477adbb240091726e6a2a8211e112ce64c76bee8",
+    "source_tested_sha256": "c451a4502bfd21aa6cc698421eecc46014ddffed679ca18ab43564f0a1647123",
+    "baseline": {
+      "pass": 5,
+      "fail": 7,
+      "interrupted": 1,
+      "sha256": "1ff05adf7baef6d179b7f8f91f0f517d6251fd40777631dee3af3e3f2c0489c0",
+      "raw_upload": "LOCAL_ONLY"
+    },
+    "patched": {
+      "pass": 13,
+      "fail": 0,
+      "skip": 0,
+      "log": "tests/evidence/H01_T02_T05_TRANSACTION_FENCE_20261215.log",
+      "sha256": "c48ad19202ed82ba7f41df496e81fdd0ecda6fd5f144544da2671380515373d9"
+    },
+    "scope": "Exact entire service module loaded; IAM/T03 dependency modules and cursor/driver replaced with doubles. Original 8-method T02/T05 suite and actual PostgreSQL/full stack NOT_RUN. Existing FakeConn fixture adapts explicit autocommit=False; no old test credit.",
+    "manifest_parent_path_size": "644/644",
+    "pr61": "No target paths",
+    "pr56": "Same service preimage; candidate historical fixture differs, retain canonical two extra tests. No bulk merge."
+  },
+  "remaining": "Genuine issuer/root/custody, trusted clock and revocation at protected durable commit, live direct-login RLS, actual authorized API consumer, PostgreSQL/CL06 Security/license and full original tests remain open. No task or acceptance promotion.",
+  "rollback": "Normal scoped revert of this source/fixture/regression/manifest commit; no DB migration or persistent rollback.",
+  "owner": "MI-02/03/04/06; Security; H01; local Antigravity for exact approved physical environment."
+}

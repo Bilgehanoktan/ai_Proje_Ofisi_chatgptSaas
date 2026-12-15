@@ -9,6 +9,7 @@ Binds:
 """
 from __future__ import annotations
 
+from contextlib import contextmanager
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -66,6 +67,22 @@ class CeoWorkItemGetResponse:
     dispatch_allowed: bool = field(default=False, init=False)
 
 
+@contextmanager
+def _transaction_cursor(conn: Any):
+    """Close before COMMIT; preserve the original failure if cleanup also fails."""
+    cur = conn.cursor()
+    try:
+        yield cur
+    except BaseException:
+        try:
+            cur.close()
+        except BaseException:
+            pass
+        raise
+    else:
+        cur.close()
+
+
 def ceo_post_workitem(
     conn: Any,
     *,
@@ -76,21 +93,21 @@ def ceo_post_workitem(
     command: T03WorkItemPersistCommand,
 ) -> CeoWorkItemPostResponse:
     """E06-04 + E06-11: Authorize via T02, persist via T03, handle conflict & UNKNOWN safely."""
-    cur = conn.cursor()
+    # FOR SHARE locks and T03 writes must survive until the same COMMIT.
+    if getattr(conn, "autocommit", None) is not False:
+        return CeoWorkItemPostResponse(403, "DENIED", "T02_AUTHZ_DENIED")
     try:
-        _auth_ctx, receipt = authorize_and_persist_workitem_atomic(
-            cur,
-            scope=scope,
-            credential=credential,
-            now_epoch=now_epoch,
-            expected_issuer_ref=expected_issuer_ref,
-            command=command,
-        )
+        with _transaction_cursor(conn) as cur:
+            _auth_ctx, receipt = authorize_and_persist_workitem_atomic(
+                cur,
+                scope=scope,
+                credential=credential,
+                now_epoch=now_epoch,
+                expected_issuer_ref=expected_issuer_ref,
+                command=command,
+            )
     except T02AuthzDeniedError:
-        try:
-            conn.rollback()
-        except Exception:
-            pass
+        conn.rollback()
         return CeoWorkItemPostResponse(
             status_code=403,
             outcome="DENIED",
@@ -98,10 +115,7 @@ def ceo_post_workitem(
             committed=False,
         )
     except (T03IdempotencyConflictError, T03StoreConflictError) as exc:
-        try:
-            conn.rollback()
-        except Exception:
-            pass
+        conn.rollback()
         return CeoWorkItemPostResponse(
             status_code=409,
             outcome="CONFLICT",
@@ -109,25 +123,24 @@ def ceo_post_workitem(
             committed=False,
         )
     except T03StoreError as exc:
-        try:
-            conn.rollback()
-        except Exception:
-            pass
+        conn.rollback()
         return CeoWorkItemPostResponse(
             status_code=422,
             outcome="REJECTED",
             reason=str(exc),
             committed=False,
         )
-    finally:
+    except BaseException:
+        # Unexpected driver/cursor failure before COMMIT: roll back, never commit.
         try:
-            cur.close()
-        except Exception:
+            conn.rollback()
+        except BaseException:
             pass
+        raise
 
     try:
         conn.commit()
-    except (CommitInterruptedError, ConnectionError, TimeoutError, OSError):
+    except Exception:
         # E06-11 / E02-10: Commit acknowledgement interrupted -> UNKNOWN, never fake success.
         return CeoWorkItemPostResponse(
             status_code=503,
@@ -140,6 +153,9 @@ def ceo_post_workitem(
             idempotent_replay=receipt.idempotent_replay,
             committed=False,
         )
+    except BaseException as exc:
+        # Cancellation after COMMIT starts is also ambiguous; never roll back/retry.
+        raise CommitInterruptedError("COMMIT_OUTCOME_UNKNOWN") from exc
 
     return CeoWorkItemPostResponse(
         status_code=200 if receipt.idempotent_replay else 201,
@@ -166,87 +182,78 @@ def ceo_get_workitem_same_id(
     expected_project_revision_no: int | None = None,
 ) -> CeoWorkItemGetResponse:
     """E06-04 + E06-11 + E10-06: Same-ID readback with T02 READ fence and freshness check."""
-    cur = conn.cursor()
+    # An autocommit read releases the authorization fence before readback.
+    if getattr(conn, "autocommit", None) is not False:
+        return CeoWorkItemGetResponse(403, "DENIED", "T02_AUTHZ_DENIED")
     try:
-        authorize_human_action_for_write(
-            cur,
-            scope=scope,
-            credential=credential,
-            project_id=project_id,
-            action="READ",
-            now_epoch=now_epoch,
-            expected_issuer_ref=expected_issuer_ref,
-        )
-    except T02AuthzDeniedError:
-        try:
-            conn.rollback()
-        except Exception:
-            pass
-        try:
-            cur.close()
-        except Exception:
-            pass
-        return CeoWorkItemGetResponse(
-            status_code=403,
-            outcome="DENIED",
-            reason="T02_AUTHZ_DENIED",
-        )
-
-    try:
-        cur.execute(
-            "SELECT w.workitem_id, w.project_id, w.project_revision_no, p.current_revision, "
-            "w.worktype_id, w.worktype_version, w.binding_revision, w.requester_principal_id "
-            "FROM t03_a1_candidate.workitem_heads w "
-            "JOIN t03_a1_candidate.project_heads p "
-            "  ON p.tenant_id = w.tenant_id AND p.company_id = w.company_id "
-            " AND p.environment_id = w.environment_id AND p.project_id = w.project_id "
-            "WHERE w.tenant_id = %s AND w.company_id = %s AND w.environment_id = %s "
-            "  AND w.project_id = %s AND w.workitem_id = %s",
-            (scope.tenant_id, scope.company_id, scope.environment_id, project_id, workitem_id),
-        )
-        row = cur.fetchone()
-        if row is None:
-            conn.rollback()
-            return CeoWorkItemGetResponse(
-                status_code=404,
-                outcome="NOT_FOUND",
-                reason="WORKITEM_NOT_FOUND",
+        with _transaction_cursor(conn) as cur:
+            authorize_human_action_for_write(
+                cur,
+                scope=scope,
+                credential=credential,
+                project_id=project_id,
+                action="READ",
+                now_epoch=now_epoch,
+                expected_issuer_ref=expected_issuer_ref,
             )
+            cur.execute(
+                "SELECT w.workitem_id, w.project_id, w.project_revision_no, p.current_revision, "
+                "w.worktype_id, w.worktype_version, w.binding_revision, w.requester_principal_id "
+                "FROM t03_a1_candidate.workitem_heads w "
+                "JOIN t03_a1_candidate.project_heads p "
+                "  ON p.tenant_id = w.tenant_id AND p.company_id = w.company_id "
+                " AND p.environment_id = w.environment_id AND p.project_id = w.project_id "
+                "WHERE w.tenant_id = %s AND w.company_id = %s AND w.environment_id = %s "
+                "  AND w.project_id = %s AND w.workitem_id = %s",
+                (scope.tenant_id, scope.company_id, scope.environment_id, project_id, workitem_id),
+            )
+            row = cur.fetchone()
+            if row is None:
+                conn.rollback()
+                return CeoWorkItemGetResponse(
+                    status_code=404,
+                    outcome="NOT_FOUND",
+                    reason="WORKITEM_NOT_FOUND",
+                )
 
-        (
-            found_wid,
-            found_pid,
-            wi_proj_rev,
-            cur_proj_rev,
-            wt_id,
-            wt_ver,
-            bind_rev,
-            req_principal,
-        ) = row
+            (
+                found_wid,
+                found_pid,
+                wi_proj_rev,
+                cur_proj_rev,
+                wt_id,
+                wt_ver,
+                bind_rev,
+                req_principal,
+            ) = row
 
-        cur.execute(
-            "SELECT event_id FROM t03_a1_candidate.workitem_events "
-            "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
-            "  AND project_id = %s AND workitem_id = %s ORDER BY seq_no DESC LIMIT 1",
-            (scope.tenant_id, scope.company_id, scope.environment_id, project_id, workitem_id),
-        )
-        ev_row = cur.fetchone()
-        latest_event_id = ev_row[0] if ev_row is not None else None
+            cur.execute(
+                "SELECT event_id FROM t03_a1_candidate.workitem_events "
+                "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
+                "  AND project_id = %s AND workitem_id = %s ORDER BY seq_no DESC LIMIT 1",
+                (scope.tenant_id, scope.company_id, scope.environment_id, project_id, workitem_id),
+            )
+            ev_row = cur.fetchone()
+            latest_event_id = ev_row[0] if ev_row is not None else None
 
-        cur.execute(
-            "SELECT dispatched FROM t03_a1_candidate.workitem_outbox "
-            "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
-            "  AND project_id = %s AND workitem_id = %s ORDER BY event_id DESC LIMIT 1",
-            (scope.tenant_id, scope.company_id, scope.environment_id, project_id, workitem_id),
-        )
-        ob_row = cur.fetchone()
-        outbox_dispatched = bool(ob_row[0]) if ob_row is not None else None
+            cur.execute(
+                "SELECT dispatched FROM t03_a1_candidate.workitem_outbox "
+                "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
+                "  AND project_id = %s AND workitem_id = %s ORDER BY event_id DESC LIMIT 1",
+                (scope.tenant_id, scope.company_id, scope.environment_id, project_id, workitem_id),
+            )
+            ob_row = cur.fetchone()
+            outbox_dispatched = bool(ob_row[0]) if ob_row is not None else None
         conn.rollback()
-    finally:
+    except T02AuthzDeniedError:
+        conn.rollback()
+        return CeoWorkItemGetResponse(403, "DENIED", "T02_AUTHZ_DENIED")
+    except BaseException:
         try:
-            cur.close()
-        except Exception:
+            conn.rollback()
+        except BaseException:
             pass
+        raise
 
     if expected_project_revision_no is not None and int(cur_proj_rev) != int(expected_project_revision_no):
         freshness = "STALE_REVISION"

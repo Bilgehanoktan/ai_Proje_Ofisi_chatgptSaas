@@ -288,6 +288,7 @@ class _FakeT02T05Cursor:
 class _FakeConn:
     def __init__(self, cur: _FakeT02T05Cursor, *, fail_commit: bool = False) -> None:
         self.cur = cur
+        self.autocommit = False
         self.fail_commit = fail_commit
         self.committed = 0
         self.rolled_back = 0
