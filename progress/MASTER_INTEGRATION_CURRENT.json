@@ -35276,5 +35276,51 @@
       "E10-09": "Rollback-only migration SQL incelemesi kayıtlı; yetkili legacy cap/usage uzlaştırma, sürümlü migration, kalıcı dönem geçmişi/otoritesi ve korumalı idempotent tüketim, tenant şablonu yetkisi, eşzamanlı fiziksel PG/RLS ve özgün RT-021/047 açık."
     },
     "rollback": "Normal scoped revert, no migration or data mutation."
+  },
+  "h01_e10_09_receipt_history_20261215": {
+    "date": "2026-12-15",
+    "classification": "ISOLATED_EXISTING_E10_STORE_REVIEW_EXACT_FRAGMENT_TESTS_NOT_PHYSICAL_OR_ACCEPTANCE",
+    "task_id": "E10-09",
+    "canonical": "26393966be3492115f0c9c515938302f2aa6e570",
+    "canonical_manifest_count": 644,
+    "review_parent": "66321ba3acb04a9a9a7be9257ffe7af23a4839f4",
+    "review": "f808866421e3a900c8b0f36c069fb9ec90732876",
+    "review_tree": "e113ca74a292195dfcf0918ded5b4ada8da09a41",
+    "review_manifest": "34108b67b4e51ab8edbe4d50676a8fa35b015a90",
+    "review_manifest_count": 645,
+    "source_path": "product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py",
+    "source_blob": "b4a9acc72cf3aa6b55a5ecf8791d5d8d71355030",
+    "source_sha256": "3f6a70bb91a9f5582e545f2c5e695d6232a7c88342b2ffb7e6990ccb15627ced",
+    "receipt": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f808866421e3a900c8b0f36c069fb9ec90732876/catalog/revisions/H01_E10_09_QUOTA_RECEIPT_HISTORY_20261215.json",
+    "log": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f808866421e3a900c8b0f36c069fb9ec90732876/tests/evidence/H01_E10_09_QUOTA_RECEIPT_HISTORY_20261215.log",
+    "doc": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f808866421e3a900c8b0f36c069fb9ec90732876/docs/implementation_plan/H01_E10_09_QUOTA_RECEIPT_HISTORY_20261215.md",
+    "tests": {
+      "passed": 33,
+      "total": 33,
+      "new_methods": 19,
+      "adapted_previous_methods": 14,
+      "scope": "Exact function fragments, cursor/T03/RLS doubles, Python 3.13.5; full module and affected residual NOT_RUN"
+    },
+    "readback": {
+      "paths": 8,
+      "changed_product_sha256": 4,
+      "fragment_hashes": 4
+    },
+    "transfer_correction": "d8d82d48 candidate-only SQL regex replacement error fixed; verified exact base and fragment boundaries, no count change.",
+    "physical_pg": "NOT_RUN",
+    "sql": "NOT_RUN",
+    "migration": "HOLD",
+    "canonical_transfer": "HOLD",
+    "acceptance": "HOLD",
+    "remaining": "İzole receipt/history kaynak ve 33/33 fragment test hazır. Mevcut direct-login tenant RLS politikası + append-only SELECT/INSERT grant, yetkili legacy cap/usage uzlaştırma ve sürümlü migration, gerçek dönem politikası, trusted provenance/consumer + korumalı T1 rollback/UNKNOWN readback, özgün RT-021/047 ve fiziksel PG concurrency/rollback/restart/cross-tenant, tam etkilenen regresyon ve dar aktarım açık.",
+    "counts": {
+      "total": 179,
+      "done": 126,
+      "hold": 48,
+      "blocked": 5,
+      "delta_done": 0
+    },
+    "acceptance_delta": 0,
+    "rollback": "Scoped candidate revert; no database mutation; canonical untouched."
   }
 }

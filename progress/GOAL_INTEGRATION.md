@@ -1,3 +1,11 @@
+## 2026-12-15 — E10-09 scoped quota receipt / period history review
+
+- İzole aday `66321ba3acb04a9a9a7be9257ffe7af23a4839f4` → [`f808866421e3a900c8b0f36c069fb9ec90732876`](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/commit/f808866421e3a900c8b0f36c069fb9ec90732876), kanonik `26393966be3492115f0c9c515938302f2aa6e570` değişmedi. Aday 645 manifest girdisi; 4/4 değişen ürün SHA-256, 8/8 dosya geri okuma, 4/4 fragment hash. Aday aktarımındaki SQL regex metin hatası düzeltildi; kanonik etkilenmedi.
+- 33/33 fragment/cursor/T03/RLS double PASS: 19 yeni + 14 önceki uyarlanmış metot. SQL, tam modül, residual ve fiziksel PG NOT_RUN. İzole receipt/history kaynak ve 33/33 fragment test hazır. Mevcut direct-login tenant RLS politikası + append-only SELECT/INSERT grant, yetkili legacy cap/usage uzlaştırma ve sürümlü migration, gerçek dönem politikası, trusted provenance/consumer + korumalı T1 rollback/UNKNOWN readback, özgün RT-021/047 ve fiziksel PG concurrency/rollback/restart/cross-tenant, tam etkilenen regresyon ve dar aktarım açık.
+- 179 stable ID: 126 DONE, 48 HOLD, 5 BLOCKED; 53 açık. DONE/kabul delta 0. [Receipt](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f808866421e3a900c8b0f36c069fb9ec90732876/catalog/revisions/H01_E10_09_QUOTA_RECEIPT_HISTORY_20261215.json) · [Ham log](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f808866421e3a900c8b0f36c069fb9ec90732876/tests/evidence/H01_E10_09_QUOTA_RECEIPT_HISTORY_20261215.log) · [Teknik sınır/rollback](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/f808866421e3a900c8b0f36c069fb9ec90732876/docs/implementation_plan/H01_E10_09_QUOTA_RECEIPT_HISTORY_20261215.md). Normal scoped revert; main/CI/PROD/migration yok.
+
+---
+
 ## 2026-12-15 — WT-XW1-07 staged readback / E10-09 SQL incelemesi
 
 - Kanonik `74bda9a1d4769884940c5fad3514fbff2875b9a3` → [`26393966be3492115f0c9c515938302f2aa6e570`](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/commit/26393966be3492115f0c9c515938302f2aa6e570); manifest 643→644, iki exact ürün/test dosyası; 16/16 önceki fragment metodu yeniden PASS. Tam modül, PG ve özgün F04/RT-040 NOT_RUN.
