@@ -112,28 +112,32 @@ class Residual(unittest.TestCase):
     def test_quota_exact_int_and_cap(self):
         for delta in (True, 1.5, -1, 2**63):
             cur = Mock()
+            cur.connection.autocommit = False
             with self.assertRaises(T03StoreError):
-                p.consume_monthly_quota_atomic(cur, scope=self.scope, subscription_id="s", delta_micro_usd=delta)
+                p.consume_monthly_quota_atomic(cur, scope=self.scope, subscription_id="s", delta_micro_usd=delta, idempotency_key="k", provenance_digest="sha256:" + "a" * 64)
             cur.execute.assert_not_called()
         cur = Mock()
-        cur.fetchone.side_effect = [(100, "ACTIVE", date(2026, 12, 1), 0), (date(2026, 12, 1),), (100,)]
-        out = p.consume_monthly_quota_atomic(cur, scope=self.scope, subscription_id="s", delta_micro_usd=100)
+        cur.connection.autocommit = False
+        cur.fetchone.side_effect = [(100, "ACTIVE", date(2026, 12, 1), 0), (date(2026, 12, 1),), None, ("k",), (100,)]
+        out = p.consume_monthly_quota_atomic(cur, scope=self.scope, subscription_id="s", delta_micro_usd=100, idempotency_key="k", provenance_digest="sha256:" + "a" * 64)
         self.assertEqual(out["remaining_micro_usd"], 0)
         self.assertIn("FOR UPDATE", cur.execute.call_args_list[0].args[0])
         cur.reset_mock()
-        cur.fetchone.side_effect = [(100, "ACTIVE", date(2026, 12, 1), 0), (date(2026, 12, 1),)]
+        cur.fetchone.side_effect = [(100, "ACTIVE", date(2026, 12, 1), 0), (date(2026, 12, 1),), None]
         with self.assertRaises(T03StoreConflictError):
-            p.consume_monthly_quota_atomic(cur, scope=self.scope, subscription_id="s", delta_micro_usd=101)
-        self.assertEqual(cur.execute.call_count, 2)
+            p.consume_monthly_quota_atomic(cur, scope=self.scope, subscription_id="s", delta_micro_usd=101, idempotency_key="k2", provenance_digest="sha256:" + "a" * 64)
+        self.assertEqual(cur.execute.call_count, 3)
 
     def test_template_subscription_bounds(self):
         for projects, cap in ((True, 1), (2**31, 1), (1, False), (1, 2**63)):
             cur = Mock()
+            cur.connection.autocommit = False
             with self.assertRaises(T03StoreError):
                 p.upsert_subscription(cur, scope=self.scope, subscription_id="s", tier="D0_SANDBOX", max_projects=projects, max_monthly_micro_usd=cap)
             cur.execute.assert_not_called()
         for worktypes, cap in (("XW1", 1), ([""], 1), (["XW1"], True), (["XW1"], 2**63)):
             cur = Mock()
+            cur.connection.autocommit = False
             with self.assertRaises(T03StoreError):
                 p.register_company_template(cur, scope=self.scope, template_id="t", template_name="T", default_worktypes=worktypes, quota_cap_micro_usd=cap)
             cur.execute.assert_not_called()

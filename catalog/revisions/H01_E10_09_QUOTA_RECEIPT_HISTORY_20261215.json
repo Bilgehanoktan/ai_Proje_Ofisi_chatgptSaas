@@ -1,0 +1,43 @@
+{
+  "task_id": "E10-09",
+  "classification": "ISOLATED_EXISTING_E10_STORE_REVIEW_EXACT_FRAGMENT_TESTS_NOT_PHYSICAL_OR_ACCEPTANCE",
+  "base": "66321ba3acb04a9a9a7be9257ffe7af23a4839f4",
+  "canonical": "26393966be3492115f0c9c515938302f2aa6e570",
+  "governance": "1759a13b7ec8789fcf44e5ae414379b77626f3b9",
+  "source_path": "product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py",
+  "source_preimage_blob": "9a498ff1ea52d6a27f01c6bac318872b3b27078f",
+  "source_sha256": "47de6cfd70c4bd0f459e94156d445cac6e62dfc145c471b70e0f352870edbb92",
+  "fragment_sha256": {
+    "helpers": "3bea22fb03d80db5f24fb00238e85e637e9921400ccf908d6e4df7a64b078baf",
+    "consume": "c6c4fc60f4346c4f438cdb5b8ce1b68f2f0189cd342ff4a033de8c36f81dcaa7",
+    "upsert": "563a2870977dbc7f0c9e19a7491cf001b48ca236a6aa9090a611814183d80c1f",
+    "ddl": "00d6197083d7056d7a7f4219163707cf34df94089d15a48990f48808f60db29c"
+  },
+  "new_test_path": "product/ai-company-os-backend/tests/test_quota_receipt.py",
+  "new_test_sha256": "135a15b2d6bd266ffb2846b7d505908eacf8f866f0263a41c28fc55f4766d6d0",
+  "prior_test_path": "product/ai-company-os-backend/tests/test_e10_monthly_quota.py",
+  "prior_test_sha256": "e0955e657e8238d297bd06197dabc424a90afa5d357d93c1d7b98944794dcf5f",
+  "affected_residual_test": "product/ai-company-os-backend/tests/test_h01_residual_boundaries_20261214.py",
+  "affected_residual_scope": "Adjusted two methods for new D0 argument/transaction contract; not executed in this round. Full original test module NOT_RUN.",
+  "test_log": "tests/evidence/H01_E10_09_QUOTA_RECEIPT_HISTORY_20261215.log",
+  "test_log_sha256": "b1450f21d31d3cad241739b61c0f344156453600d111e6a3e066b593778a1f39",
+  "tests": {
+    "total": 33,
+    "pass": 33,
+    "new_methods": 19,
+    "adapted_previous_methods": 14,
+    "scope": "Exact proposed source fragments and _sha256_obj from existing module; Python 3.13.5, cursor/T03/RLS doubles. No imported full module or physical PG."
+  },
+  "ddl": "New two scoped tables, ENABLE+FORCE RLS, no grants or policies installed. DDL NOT_RUN.",
+  "remaining": [
+    "Existing approved direct-login RLS policy and INSERT/SELECT-only receipt/history grants; no UPDATE/DELETE privilege",
+    "Authoritative legacy cap/usage reconciliation, versioned migration and real period policy",
+    "Protected T1 transaction/caller rollback/unknown outcome recovery, trusted provenance binding, and all consumers updated",
+    "Original RT-021/047, physical duplicate key/concurrency/rollback/restart/cross-tenant and full affected regression"
+  ],
+  "rollback": "Keep canonical unchanged; normal scoped candidate revert only. No live database migration or DROP.",
+  "canonical_transfer": "HOLD",
+  "acceptance": "HOLD",
+  "acceptance_delta": 0,
+  "manifest_count": 645
+}
