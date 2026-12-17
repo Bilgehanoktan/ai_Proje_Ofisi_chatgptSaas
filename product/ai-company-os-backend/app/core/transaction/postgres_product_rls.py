@@ -94,13 +94,38 @@ def build_product_rls_ddl(schema: str, tables: tuple[str, ...]) -> str:
     return "\n\n".join(stmts) + "\n"
 
 
+def _is_product_scope_expression(expression: Any) -> bool:
+    """Match the PostgreSQL deparse of the exact three-scope policy, not SQL substrings.
+
+    The seven product schemas use TEXT scope columns. PostgreSQL adds explicit
+    ::text casts to string literals and parentheses around boolean comparisons.
+    Unknown expression shapes are intentionally rejected for review.
+    """
+    if type(expression) is not str:
+        return False
+    terms = []
+    for field in ("tenant_id", "company_id", "environment_id"):
+        term = (
+            rf"{field}\s*=\s*NULLIF\s*\(\s*current_setting\s*\(\s*"
+            rf"'app\.{field}'(?:\s*::\s*text)?\s*,\s*true\s*\)\s*,\s*"
+            r"''(?:\s*::\s*text)?\s*\)"
+        )
+        terms.append(term)
+    # Accept the source expression or PostgreSQL's parenthesized deparse.
+    plain = r"\s+AND\s+".join(terms)
+    deparsed = r"\s+AND\s+".join(r"\(\s*" + term + r"\s*\)" for term in terms)
+    return re.fullmatch(r"\s*(?:" + plain + r"|\(\s*" + deparsed + r"\s*\))\s*", expression) is not None
+
+
 def verify_product_rls_catalog(
     cursor: Any,
     *,
     schemas: tuple[str, ...] | None = None,
 ) -> dict[str, Any]:
-    """Audit live PostgreSQL system catalogs to verify every product table has ENABLE+FORCE RLS and product_rls_* policy."""
-    target_schemas = schemas or tuple(PRODUCT_RLS_CATALOG.keys())
+    """Audit exact product RLS predicates, policy set and connection roles."""
+    target_schemas = tuple(PRODUCT_RLS_CATALOG) if schemas is None else schemas
+    if not target_schemas or len(set(target_schemas)) != len(target_schemas):
+        raise ValueError("INVALID_RLS_SCHEMA_SELECTION")
     verified: list[dict[str, Any]] = []
     failures: list[str] = []
 
@@ -125,19 +150,34 @@ def verify_product_rls_catalog(
             expected_pol = f"product_rls_{tbl}"
             cursor.execute(
                 """
-                SELECT policyname, cmd, qual, with_check
+                SELECT policyname, cmd, qual, with_check, permissive, roles::text
                 FROM pg_policies
-                WHERE schemaname = %s AND tablename = %s AND policyname = %s
+                WHERE schemaname = %s AND tablename = %s
+                ORDER BY policyname
                 """,
-                (schema, tbl, expected_pol),
+                (schema, tbl),
             )
-            pol_row = cursor.fetchone()
-            pol_ok = pol_row is not None and str(pol_row[1]).upper() == "ALL"
+            policies = cursor.fetchall()
+            matches = [p for p in policies if p[0] == expected_pol]
+            if len(policies) != 1:
+                failures.append(f"{schema}.{tbl}:UNEXPECTED_POLICY_SET")
+            pol_ok = False
+            if len(matches) == 1:
+                pol_row = matches[0]
+                pol_ok = (
+                    pol_row[1] == "ALL"
+                    and pol_row[4] == "PERMISSIVE"
+                    and pol_row[5] == "{public}"
+                    and _is_product_scope_expression(pol_row[2])
+                    and _is_product_scope_expression(pol_row[3])
+                )
+                if not pol_ok:
+                    failures.append(f"{schema}.{tbl}:PRODUCT_POLICY_MISMATCH")
             if not rls_enabled:
                 failures.append(f"{schema}.{tbl}:RLS_NOT_ENABLED")
             if not rls_forced:
                 failures.append(f"{schema}.{tbl}:RLS_NOT_FORCED")
-            if not pol_ok:
+            if len(matches) != 1:
                 failures.append(f"{schema}.{tbl}:PRODUCT_POLICY_MISSING")
             verified.append(
                 {
@@ -151,17 +191,25 @@ def verify_product_rls_catalog(
 
     cursor.execute(
         """
-        SELECT current_user, session_user, rolsuper, rolbypassrls
-        FROM pg_roles
-        WHERE rolname = current_user
+        SELECT current_user, session_user, active.rolsuper, active.rolbypassrls,
+               login.rolsuper, login.rolbypassrls
+        FROM pg_roles active
+        JOIN pg_roles login ON login.rolname = session_user
+        WHERE active.rolname = current_user
         """
     )
     role_row = cursor.fetchone()
+    if role_row is None:
+        failures.append("RLS_CONNECTION_ROLE_MISSING")
+    elif any(flag is not False for flag in role_row[2:6]):
+        failures.append("RLS_CONNECTION_ROLE_BYPASS")
     role_info = {
         "current_user": str(role_row[0]) if role_row else None,
         "session_user": str(role_row[1]) if role_row else None,
         "rolsuper": bool(role_row[2]) if role_row else None,
         "rolbypassrls": bool(role_row[3]) if role_row else None,
+        "session_rolsuper": bool(role_row[4]) if role_row else None,
+        "session_rolbypassrls": bool(role_row[5]) if role_row else None,
     }
     return {
         "ok": len(failures) == 0,

@@ -1,0 +1,40 @@
+{
+  "task": "E10-06",
+  "classification": "LOCAL_DEV_CURSOR_DOUBLE_ONLY",
+  "base_commit": "6879cae04746f091f6e04b9e6af688e06df884a1",
+  "base_tree": "77dbf0d889d80db2faac7862ad5c0cfeca3638a6",
+  "test_source_base": "812dd557803b28ddb89662a990113e58f38b2997",
+  "base_manifest_blob": "2ac06348e3ff302fec62771aecc38edfaa7ab963",
+  "source": {
+    "path": "product/ai-company-os-backend/app/core/transaction/postgres_product_rls.py",
+    "old_blob": "7cfeaf6eb79913b5ffd15037d453772bbd111427",
+    "new_blob": "8bbcbbe570bbb723438edb86bd09093272c79823",
+    "sha256": "f8074822e7ea920d2e8db742d6bd0e666d161a5280e630541d154e4607815009"
+  },
+  "test": {
+    "path": "product/ai-company-os-backend/tests/test_postgres_product_rls_audit.py",
+    "blob": "f27bcf30b24a9c305402051a1c29055bd718d093",
+    "sha256": "c072a5adcd07c1e73d99917cae393ff85e052304da98ff9981e0260857b275c9",
+    "python": "3.13.5",
+    "baseline": {
+      "pass": 7,
+      "fail": 17,
+      "exit": 1,
+      "raw_log_sha256": "1a7d079946bc82ecb13519c45449aaf3c4ec23541f062151063f3db89f1b85ab"
+    },
+    "patched": {
+      "pass": 24,
+      "fail": 0,
+      "exit": 0,
+      "raw_log_sha256": "617d930e5071dbe6e3c8968177021921d8d372bd69436e61c65931e9a9657cc7"
+    }
+  },
+  "scope": "7 schemas, 36 catalog tables unchanged; no DDL or grant changes. Concurrent product changes retained; original target blob unchanged.",
+  "maintenance": {
+    "symptom": "catalog auditor reports ok on weakened predicates, extra policies or RLS-bypassing login",
+    "diagnosis": "inspect pg_policies all policy rows and current/session role flags; compare exact source DDL",
+    "repair": "reject mismatched USING/WITH CHECK, policy set/mode/roles and privileged login",
+    "rollback": "normal revert of isolated candidate commit; no migration",
+    "remaining": "Physical PG16 deparse/catalog and negative policy tests, source conflict check and Security review before canonical transfer; no claim of production security or task DONE"
+  }
+}

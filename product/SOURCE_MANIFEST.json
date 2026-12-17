@@ -157,7 +157,7 @@
     "status": "SOURCE_TRANSFER_ONLY"
   },
   "doc_revision": "MI03-GATE03-SQL-REGRESSION-R1",
-  "file_count": 670,
+  "file_count": 671,
   "files": {
     "AI_Company_OS_Offline_Demo.html": {
       "bytes": 70327,
@@ -2800,8 +2800,8 @@
       "sha256": "299053a646112831337334bf467678a4ce01ee365e06d68b6654af111d975e1e"
     },
     "ai-company-os-backend/app/core/transaction/postgres_product_rls.py": {
-      "bytes": 6095,
-      "sha256": "96d6fabd85b7d5a25b09afb0b2d0c6ef14b13c2bc1743f3bef20e23a995cefee"
+      "bytes": 8379,
+      "sha256": "f8074822e7ea920d2e8db742d6bd0e666d161a5280e630541d154e4607815009"
     },
     "ai-company-os-backend/tests/test_h01_hold_01_02_rls_org_hierarchy_pg16.py": {
       "bytes": 15968,
@@ -2838,6 +2838,10 @@
     "ai-company-os-backend/tests/test_h01_phys_06_09_e10_quota_dr_provision_load_pg.py": {
       "bytes": 11841,
       "sha256": "9c5970b77d04e5c692ee4144ed21f1007ae9f21b71888e7e3c6116b100672fe2"
+    },
+    "ai-company-os-backend/tests/test_postgres_product_rls_audit.py": {
+      "bytes": 4568,
+      "sha256": "c072a5adcd07c1e73d99917cae393ff85e052304da98ff9981e0260857b275c9"
     }
   },
   "h01_e05_05_retrieval_restore_20261213": {
@@ -3749,5 +3753,16 @@
     "added_files": 2,
     "evidence": "tests/evidence/H01_PHYSICAL_9_TASKS_20261217.json",
     "raw_log": "tests/evidence/H01_PHYSICAL_9_TASKS_20261217.log"
+  },
+  "h01_rls_catalog_audit_20261217": {
+    "classification": "ISOLATED_SOURCE_CANDIDATE_CURSOR_DOUBLE_NOT_PHYSICAL_ACCEPTANCE",
+    "parent": "6879cae04746f091f6e04b9e6af688e06df884a1",
+    "previous_manifest_blob": "2ac06348e3ff302fec62771aecc38edfaa7ab963",
+    "paths": [
+      "product/ai-company-os-backend/app/core/transaction/postgres_product_rls.py",
+      "product/ai-company-os-backend/tests/test_postgres_product_rls_audit.py"
+    ],
+    "physical_pg": "NOT_RUN",
+    "scope": "Exact policy expressions, additional policy drift, current and session role bypass checks; product DDL unchanged."
   }
 }
