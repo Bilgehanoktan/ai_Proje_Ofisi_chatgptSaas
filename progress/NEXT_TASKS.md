@@ -1,3 +1,11 @@
+# 17.12.2026 — E10 sekiz açık görev: ek kanıt eşlemesi (KISMİ EŞİTLEME)
+
+Snapshot: `2026-12-17-e10-open8-evidence-sync-partial`; ürün `ca8e6a7ef64ef5dd6fd3f6763f2a094c6894cfa8`. 179 sabit ID: 126 DONE, 48 HOLD, 5 BLOCKED, 53 açık; statü/kabul delta 0. 7 E10 fonksiyonu ve CL05:NATIVE satırı güncellendi. Dört fonksiyonun aday yaması ve 13/13 fragment PASS (baseline 8/13) kaydedildi; özgün fiziksel test yöntemleri NOT_MAPPED, tam modül/PG NOT_RUN, kanonik aktarım HOLD. CL05 kanonik sharp 0.35.5, hedef 0.35.6/libvips 8.18.8 native NOT_RUN. [Kanıt ve metotlar](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/5df0d9427eccd87183403c9a2b6e14bdec9911be/progress/evidence/H01_E10_OPEN_8_METHOD_RECONCILIATION_20261217.json).
+
+**Güncellik sınırı:** Ana GOAL_INTEGRATION.json (önceki blob 6f29e07e5707a8841348a7517e08224605e0088f) ve MASTER_INTEGRATION_CURRENT.json değişmedi; büyük JSON yazımı bağlantı hatası verdi. Bu nedenle güncellenmiş CSV görünümleri, kayıtlı kanıtla birleştirilmiş **geçici raporlama eki**, ana JSON'dan yeniden üretilmiş eşit snapshot değildir. Mevcut 26 sayfalı XLSX eski export; yeniden üretim bekliyor. [Güncel açık görev CSV](views/13_open_task_source_test_residual.csv), [fonksiyon CSV](GOAL_INTEGRATION.csv), [bakım CSV](views/10_maintenance.csv). Diğer önceki kanıtlar ve kabul sınırları korunmuştur.
+
+---
+
 # 17.12.2026 — Tarihsel/güncel durum ve bakım eşlemesi
 
 179 görev: 126 DONE, 48 HOLD, 5 BLOCKED; 141 fonksiyon; statü/kabul delta 0. Özgün durum ve task.action tarihsel kayıt olarak korunur, Güncel görev durumu ayrı görünür. 126 DONE satırının kuyruk işlemi kapalı; kalan ürün/kabul sınırı silinmez. 31 fonksiyonda scoped kaynak bildirimi, 40 fonksiyonda ilişkili test kimliği, 13 fonksiyonda exact statik unittest seçicisi; komutlar NOT_RUN, tam özgün oracle ayrı. [53 açık görev eşleme kaydı](views/13_open_task_source_test_residual.csv). Ana JSON bakım eşlemeleri maintenance.scoped_source_test_bindings altında tekil tutulur. 12/12 türetilmiş görünüm ve 179/179 durum eşitliği doğrulandı. 
