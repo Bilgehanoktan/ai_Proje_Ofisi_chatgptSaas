@@ -19,6 +19,10 @@ import re
 from typing import Any, NoReturn
 
 from app.core.iam_session import credential_digest
+from app.core.transaction.postgres_product_rls import (
+    PRODUCT_RLS_CATALOG,
+    build_product_rls_ddl,
+)
 from app.core.transaction.postgres_session import require_strict_postgres_commit
 from app.core.transaction.postgres_t03_workitem_store import (
     T03PersistReceipt,
@@ -97,12 +101,16 @@ CREATE TABLE IF NOT EXISTS t02_iam_org_candidate.org_units (
     company_id TEXT NOT NULL,
     environment_id TEXT NOT NULL,
     unit_id TEXT NOT NULL,
+    parent_unit_id TEXT NULL,
     department_name TEXT NOT NULL,
     team_name TEXT NOT NULL,
     unit_revision BIGINT NOT NULL DEFAULT 1 CHECK (unit_revision >= 1),
     status TEXT NOT NULL CHECK (status IN ('ACTIVE', 'ARCHIVED', 'HOLD')),
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-    PRIMARY KEY (tenant_id, company_id, environment_id, unit_id)
+    PRIMARY KEY (tenant_id, company_id, environment_id, unit_id),
+    CHECK (parent_unit_id IS NULL OR parent_unit_id <> unit_id),
+    FOREIGN KEY (tenant_id, company_id, environment_id, parent_unit_id)
+        REFERENCES t02_iam_org_candidate.org_units (tenant_id, company_id, environment_id, unit_id)
 );
 
 CREATE TABLE IF NOT EXISTS t02_iam_org_candidate.issuer_custody_keys (
@@ -142,7 +150,9 @@ CREATE TABLE IF NOT EXISTS t02_iam_org_candidate.org_memberships (
     FOREIGN KEY (tenant_id, company_id, environment_id, unit_id)
         REFERENCES t02_iam_org_candidate.org_units (tenant_id, company_id, environment_id, unit_id)
 );
-"""
+""" + "\n" + build_product_rls_ddl(
+    "t02_iam_org_candidate", PRODUCT_RLS_CATALOG["t02_iam_org_candidate"]
+)
 
 
 class T02StoreError(ValueError):
@@ -368,8 +378,10 @@ def upsert_org_unit(
     department_name: str,
     team_name: str,
     status: str = "ACTIVE",
+    parent_unit_id: str | None = None,
+    expected_revision: int | None = None,
 ) -> dict[str, Any]:
-    """E10-03: Register or advance ORG department/team unit."""
+    """E10-03: Register or advance ORG department/team unit with hierarchy cycle & CAS guards."""
     if type(scope) is not T03Scope:
         raise T02StoreError("T02_ORG_SCOPE_INVALID")
     _req_token(unit_id, "T02_UNIT_ID_INVALID")
@@ -377,25 +389,195 @@ def upsert_org_unit(
     _req_token(team_name, "T02_TEAM_INVALID")
     if status not in ("ACTIVE", "ARCHIVED", "HOLD"):
         raise T02StoreError("T02_UNIT_STATUS_INVALID")
+    if parent_unit_id is not None:
+        _req_token(parent_unit_id, "T02_PARENT_UNIT_ID_INVALID")
+        if parent_unit_id == unit_id:
+            raise T02StoreError("T02_ORG_SELF_CYCLE_FORBIDDEN")
+    if expected_revision is not None and (type(expected_revision) is not int or expected_revision < 1):
+        raise T02StoreError("T02_EXPECTED_REVISION_INVALID")
     verify_t03_rls_context(cursor)
-    cursor.execute(
-        "INSERT INTO t02_iam_org_candidate.org_units "
-        "(tenant_id, company_id, environment_id, unit_id, department_name, team_name, unit_revision, status) "
-        "VALUES (%s, %s, %s, %s, %s, %s, 1, %s) "
-        "ON CONFLICT (tenant_id, company_id, environment_id, unit_id) DO UPDATE "
-        "SET department_name = EXCLUDED.department_name, team_name = EXCLUDED.team_name, "
-        "status = EXCLUDED.status, unit_revision = t02_iam_org_candidate.org_units.unit_revision + 1, "
-        "updated_at = now() "
-        "RETURNING unit_revision",
-        (scope.tenant_id, scope.company_id, scope.environment_id, unit_id, department_name, team_name, status),
-    )
-    row = cursor.fetchone()
+    if parent_unit_id is not None:
+        # Lock parent row and walk ancestry to prevent cross-tenant or cyclic hierarchy.
+        curr = parent_unit_id
+        visited: set[str] = {unit_id}
+        depth = 0
+        while curr is not None:
+            if curr in visited:
+                raise T02StoreError("T02_ORG_HIERARCHY_CYCLE_FORBIDDEN")
+            visited.add(curr)
+            depth += 1
+            if depth > 32:
+                raise T02StoreError("T02_ORG_HIERARCHY_DEPTH_EXCEEDED")
+            cursor.execute(
+                "SELECT parent_unit_id, status FROM t02_iam_org_candidate.org_units "
+                "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND unit_id = %s "
+                "FOR SHARE",
+                (scope.tenant_id, scope.company_id, scope.environment_id, curr),
+            )
+            prow = cursor.fetchone()
+            if prow is None:
+                raise T02StoreError("T02_ORG_PARENT_NOT_FOUND")
+            if curr == parent_unit_id and prow[1] != "ACTIVE":
+                raise T02StoreError("T02_ORG_PARENT_NOT_ACTIVE")
+            curr = prow[0]
+    if expected_revision is not None:
+        cursor.execute(
+            "SELECT unit_revision FROM t02_iam_org_candidate.org_units "
+            "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND unit_id = %s "
+            "FOR UPDATE",
+            (scope.tenant_id, scope.company_id, scope.environment_id, unit_id),
+        )
+        existing = cursor.fetchone()
+        if existing is None or int(existing[0]) != expected_revision:
+            raise T03StoreConflictError("T02_ORG_UNIT_REVISION_MISMATCH")
+        cursor.execute(
+            "UPDATE t02_iam_org_candidate.org_units "
+            "SET parent_unit_id = %s, department_name = %s, team_name = %s, status = %s, "
+            "unit_revision = unit_revision + 1, updated_at = now() "
+            "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND unit_id = %s "
+            "AND unit_revision = %s RETURNING unit_revision",
+            (
+                parent_unit_id,
+                department_name,
+                team_name,
+                status,
+                scope.tenant_id,
+                scope.company_id,
+                scope.environment_id,
+                unit_id,
+                expected_revision,
+            ),
+        )
+        row = cursor.fetchone()
+        if row is None:
+            raise T03StoreConflictError("T02_ORG_UNIT_REVISION_MISMATCH")
+    elif parent_unit_id is None:
+        cursor.execute(
+            "INSERT INTO t02_iam_org_candidate.org_units "
+            "(tenant_id, company_id, environment_id, unit_id, department_name, team_name, unit_revision, status) "
+            "VALUES (%s, %s, %s, %s, %s, %s, 1, %s) "
+            "ON CONFLICT (tenant_id, company_id, environment_id, unit_id) DO UPDATE "
+            "SET department_name = EXCLUDED.department_name, team_name = EXCLUDED.team_name, "
+            "status = EXCLUDED.status, unit_revision = t02_iam_org_candidate.org_units.unit_revision + 1, "
+            "updated_at = now() "
+            "RETURNING unit_revision",
+            (
+                scope.tenant_id,
+                scope.company_id,
+                scope.environment_id,
+                unit_id,
+                department_name,
+                team_name,
+                status,
+            ),
+        )
+        row = cursor.fetchone()
+    else:
+        cursor.execute(
+            "INSERT INTO t02_iam_org_candidate.org_units "
+            "(tenant_id, company_id, environment_id, unit_id, parent_unit_id, department_name, team_name, unit_revision, status) "
+            "VALUES (%s, %s, %s, %s, %s, %s, %s, 1, %s) "
+            "ON CONFLICT (tenant_id, company_id, environment_id, unit_id) DO UPDATE "
+            "SET parent_unit_id = EXCLUDED.parent_unit_id, "
+            "department_name = EXCLUDED.department_name, team_name = EXCLUDED.team_name, "
+            "status = EXCLUDED.status, unit_revision = t02_iam_org_candidate.org_units.unit_revision + 1, "
+            "updated_at = now() "
+            "RETURNING unit_revision",
+            (
+                scope.tenant_id,
+                scope.company_id,
+                scope.environment_id,
+                unit_id,
+                parent_unit_id,
+                department_name,
+                team_name,
+                status,
+            ),
+        )
+        row = cursor.fetchone()
     return {
         "unit_id": unit_id,
+        "parent_unit_id": parent_unit_id,
         "department_name": department_name,
         "team_name": team_name,
         "unit_revision": int(row[0]),
         "status": status,
+    }
+
+
+def list_org_hierarchy_current_revision(
+    cursor: Any,
+    *,
+    scope: T03Scope,
+    include_inactive: bool = False,
+) -> dict[str, Any]:
+    """E10-03 (MVP-02 / RT-048): Read authoritative current-revision ORG hierarchy and active memberships."""
+    if type(scope) is not T03Scope:
+        raise T02StoreError("T02_ORG_SCOPE_INVALID")
+    verify_t03_rls_context(cursor)
+    if include_inactive:
+        cursor.execute(
+            "SELECT unit_id, parent_unit_id, department_name, team_name, unit_revision, status "
+            "FROM t02_iam_org_candidate.org_units "
+            "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
+            "ORDER BY unit_id ASC",
+            (scope.tenant_id, scope.company_id, scope.environment_id),
+        )
+    else:
+        cursor.execute(
+            "SELECT unit_id, parent_unit_id, department_name, team_name, unit_revision, status "
+            "FROM t02_iam_org_candidate.org_units "
+            "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND status = 'ACTIVE' "
+            "ORDER BY unit_id ASC",
+            (scope.tenant_id, scope.company_id, scope.environment_id),
+        )
+    units = [
+        {
+            "unit_id": r[0],
+            "parent_unit_id": r[1],
+            "department_name": r[2],
+            "team_name": r[3],
+            "unit_revision": int(r[4]),
+            "status": r[5],
+        }
+        for r in cursor.fetchall()
+    ]
+    cursor.execute(
+        "SELECT project_id, principal_id, unit_id, role_name, can_create_workitem, can_read_workitem, "
+        "active, membership_revision, membership_digest "
+        "FROM t02_iam_org_candidate.org_memberships "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND active = TRUE "
+        "ORDER BY project_id ASC, principal_id ASC",
+        (scope.tenant_id, scope.company_id, scope.environment_id),
+    )
+    memberships = [
+        {
+            "project_id": r[0],
+            "principal_id": r[1],
+            "unit_id": r[2],
+            "role_name": r[3],
+            "can_create_workitem": bool(r[4]),
+            "can_read_workitem": bool(r[5]),
+            "active": bool(r[6]),
+            "membership_revision": int(r[7]),
+            "membership_digest": r[8],
+        }
+        for r in cursor.fetchall()
+    ]
+    digest_payload = json.dumps(
+        {"scope": [scope.tenant_id, scope.company_id, scope.environment_id], "units": units, "memberships": memberships},
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode("utf-8")
+    return {
+        "tenant_id": scope.tenant_id,
+        "company_id": scope.company_id,
+        "environment_id": scope.environment_id,
+        "unit_count": len(units),
+        "active_membership_count": len(memberships),
+        "units": units,
+        "memberships": memberships,
+        "hierarchy_revision_digest": "sha256:" + hashlib.sha256(digest_payload).hexdigest(),
     }
 
 

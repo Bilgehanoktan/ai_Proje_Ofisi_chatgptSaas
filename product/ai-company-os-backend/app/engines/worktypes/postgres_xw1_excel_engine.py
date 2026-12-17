@@ -14,6 +14,10 @@ import re
 from typing import Any
 import zipfile
 
+from app.core.transaction.postgres_product_rls import (
+    PRODUCT_RLS_CATALOG,
+    build_product_rls_ddl,
+)
 from app.core.transaction.postgres_t03_workitem_store import (
     T03Scope,
     T03StoreConflictError,
@@ -67,7 +71,9 @@ CREATE TABLE IF NOT EXISTS worktype_xw1_candidate.staged_rows (
     row_sha256 TEXT NOT NULL,
     PRIMARY KEY (tenant_id, company_id, environment_id, workbook_id, row_index)
 );
-"""
+""" + "\n" + build_product_rls_ddl(
+    "worktype_xw1_candidate", PRODUCT_RLS_CATALOG["worktype_xw1_candidate"]
+)
 
 _CELL_REF_RE = re.compile(r"\b([A-Z]{1,3}[1-9][0-9]{0,5})\b")
 _FORBIDDEN_OOXML_EXTS = (".bin", ".vba", ".exe", ".dll", ".bat", ".ps1")
@@ -102,6 +108,8 @@ def validate_ooxml_package_safe(raw_bytes: bytes) -> dict[str, Any]:
             lower = name.lower()
             if any(lower.endswith(ext) for ext in _FORBIDDEN_OOXML_EXTS) or "vbaproject" in lower:
                 raise T03StoreError("XW1_01_MACRO_OR_BINARY_REJECTED")
+            if "externallinks/" in lower or "externallink" in lower:
+                raise T03StoreError("XW1_01_EXTERNAL_LINK_REJECTED")
             total_uncompressed += info.file_size
             if total_uncompressed > _MAX_UNCOMPRESSED_BYTES:
                 raise T03StoreError("XW1_01_ZIP_BOMB_REJECTED")
@@ -109,6 +117,8 @@ def validate_ooxml_package_safe(raw_bytes: bytes) -> dict[str, Any]:
                 content = zf.read(name)
                 if b"<!DOCTYPE" in content or b"<!ENTITY" in content:
                     raise T03StoreError("XW1_01_XXE_DOCTYPE_REJECTED")
+                if lower.endswith(".rels") and b'targetmode="external"' in content.lower():
+                    raise T03StoreError("XW1_01_EXTERNAL_LINK_REJECTED")
             names.append(name)
     if "[Content_Types].xml" not in names:
         raise T03StoreError("XW1_01_MISSING_CONTENT_TYPES")

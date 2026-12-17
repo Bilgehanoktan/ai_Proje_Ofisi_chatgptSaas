@@ -11,6 +11,10 @@ import json
 from typing import Any
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
+from app.core.transaction.postgres_product_rls import (
+    PRODUCT_RLS_CATALOG,
+    build_product_rls_ddl,
+)
 from app.core.transaction.postgres_t03_workitem_store import (
     T03Scope,
     T03StoreConflictError,
@@ -44,7 +48,9 @@ CREATE TABLE IF NOT EXISTS worktype_obl_candidate.obligations (
     external_effect_allowed BOOLEAN NOT NULL DEFAULT FALSE CHECK (external_effect_allowed = FALSE),
     PRIMARY KEY (tenant_id, company_id, environment_id, obligation_id)
 );
-"""
+""" + "\n" + build_product_rls_ddl(
+    "worktype_obl_candidate", PRODUCT_RLS_CATALOG["worktype_obl_candidate"]
+)
 
 
 def _sha256_obj(obj: Any) -> str:
@@ -303,3 +309,81 @@ def evaluate_obligation_escalation(
         "spend_allowed": False,
         "bid_allowed": False,
     }
+
+
+_KNOWN_JURISDICTIONS = frozenset({"TR", "EU", "US-FED", "UK"})
+_KNOWN_ENTITY_REGIMES = frozenset({"CORPORATE", "SME", "REGULATED"})
+_HOB_FORBIDDEN_EFFECT_KEYS = frozenset(
+    {"spend_amount", "bid_amount", "bid_action", "auto_submit", "payment_instruction", "external_dispatch"}
+)
+
+
+def evaluate_legal_applicability_g01(
+    *,
+    jurisdiction: str,
+    legal_basis_ref: str,
+    entity_regime: str,
+) -> dict[str, Any]:
+    """WT-OBL-02 (G01): Fail-closed legal applicability gate returning ERR_R27_APPLICABILITY_UNKNOWN on ambiguity."""
+    if (
+        type(jurisdiction) is not str
+        or jurisdiction not in _KNOWN_JURISDICTIONS
+        or type(entity_regime) is not str
+        or entity_regime not in _KNOWN_ENTITY_REGIMES
+        or type(legal_basis_ref) is not str
+        or not legal_basis_ref.strip()
+        or "UNKNOWN" in legal_basis_ref.upper()
+    ):
+        raise T03StoreError("ERR_R27_APPLICABILITY_UNKNOWN")
+    return {
+        "jurisdiction": jurisdiction,
+        "entity_regime": entity_regime,
+        "legal_basis_ref": legal_basis_ref.strip(),
+        "applicability_status": "APPLICABLE_D0_REVIEW_REQUIRED",
+        "legal_advice_ratified": False,
+    }
+
+
+def validate_hob_input_schema(payload: dict[str, Any]) -> dict[str, Any]:
+    """WT-OBL-01 (HOB Schema 1 — Input): Strict expert I/O input validation rejecting external-effect fields."""
+    if type(payload) is not dict:
+        raise T03StoreError("HOB_INPUT_SCHEMA_INVALID")
+    forbidden_present = _HOB_FORBIDDEN_EFFECT_KEYS.intersection(payload.keys())
+    if forbidden_present:
+        raise T03StoreError(f"HOB_INPUT_FORBIDDEN_EFFECT_FIELD:{sorted(forbidden_present)[0]}")
+    required = ("obligation_id", "legal_basis_ref", "jurisdiction", "entity_regime", "tz_name", "due_local_iso", "recurrence_days")
+    for k in required:
+        if k not in payload:
+            raise T03StoreError(f"HOB_INPUT_MISSING_FIELD:{k}")
+    for k in ("obligation_id", "legal_basis_ref", "jurisdiction", "entity_regime", "tz_name", "due_local_iso"):
+        if type(payload[k]) is not str or not payload[k].strip():
+            raise T03StoreError(f"HOB_INPUT_INVALID_STR:{k}")
+    if type(payload["recurrence_days"]) is not int or payload["recurrence_days"] < 0 or payload["recurrence_days"] > 3660:
+        raise T03StoreError("HOB_INPUT_INVALID_RECURRENCE")
+    app_info = evaluate_legal_applicability_g01(
+        jurisdiction=payload["jurisdiction"],
+        legal_basis_ref=payload["legal_basis_ref"],
+        entity_regime=payload["entity_regime"],
+    )
+    tz_info = compute_tzdb_deadline(payload["due_local_iso"], payload["tz_name"])
+    return {
+        "schema": "hob.input.v1",
+        "valid": True,
+        "applicability": app_info,
+        "deadline": tz_info,
+    }
+
+
+def validate_hob_output_schema(payload: dict[str, Any]) -> dict[str, Any]:
+    """WT-OBL-01/04/05 (HOB Schema 2 — Output): Enforces NO_SPEND_NO_BID_DRAFT_ONLY and release/effect HOLD."""
+    if type(payload) is not dict:
+        raise T03StoreError("HOB_OUTPUT_SCHEMA_INVALID")
+    if payload.get("draft_mode") != "NO_SPEND_NO_BID_DRAFT_ONLY":
+        raise T03StoreError("HOB_OUTPUT_NO_SPEND_NO_BID_VIOLATION")
+    if payload.get("external_effect_allowed") is not False:
+        raise T03StoreError("HOB_OUTPUT_EXTERNAL_EFFECT_FORBIDDEN")
+    if payload.get("release_allowed") is not False:
+        raise T03StoreError("HOB_OUTPUT_UNRATIFIED_RELEASE_FORBIDDEN")
+    if type(payload.get("obligation_id")) is not str or not payload["obligation_id"].strip():
+        raise T03StoreError("HOB_OUTPUT_OBLIGATION_ID_INVALID")
+    return {"schema": "hob.output.v1", "valid": True}

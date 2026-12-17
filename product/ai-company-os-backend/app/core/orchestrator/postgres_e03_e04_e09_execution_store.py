@@ -12,6 +12,10 @@ from dataclasses import dataclass, field
 import re
 from typing import Any
 
+from app.core.transaction.postgres_product_rls import (
+    PRODUCT_RLS_CATALOG,
+    build_product_rls_ddl,
+)
 from app.core.transaction.postgres_t03_workitem_store import (
     T03Scope,
     T03StoreConflictError,
@@ -74,7 +78,9 @@ CREATE TABLE IF NOT EXISTS execution_candidate.agent_runs (
     updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     PRIMARY KEY (tenant_id, company_id, environment_id, run_id)
 );
-"""
+""" + "\n" + build_product_rls_ddl(
+    "execution_candidate", PRODUCT_RLS_CATALOG["execution_candidate"]
+)
 
 
 def _req_tok(val: Any, code: str) -> str:
@@ -502,4 +508,75 @@ def settle_agent_run_terminal(
         "terminal_state": terminal_state,
         "released_micro_usd": int(reserved_u - actual_micro_usd),
         "settled_micro_usd": int(actual_micro_usd),
+    }
+
+
+def reconcile_budget_ledger_and_runs(
+    cursor: Any,
+    *,
+    scope: T03Scope,
+    project_id: str,
+) -> dict[str, Any]:
+    """E09-05/E09-06 (RT-014/015/021/022): Authoritative actual-vs-reserved CEO budget reconciliation."""
+    if type(scope) is not T03Scope:
+        raise T03StoreError("E09_SCOPE_INVALID")
+    _req_tok(project_id, "E09_PROJECT_INVALID")
+    verify_t03_rls_context(cursor)
+
+    cursor.execute(
+        "SELECT limit_micro_usd, reserved_micro_usd, settled_micro_usd, active_runs, max_concurrent_runs, version "
+        "FROM execution_candidate.budget_ledgers "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND project_id = %s "
+        "FOR SHARE",
+        (scope.tenant_id, scope.company_id, scope.environment_id, project_id),
+    )
+    lrow = cursor.fetchone()
+    if lrow is None:
+        raise T03StoreError("E09_LEDGER_NOT_FOUND")
+    limit_u, reserved_u, settled_u, active_runs, max_conc, version = (int(x) for x in lrow)
+
+    cursor.execute(
+        "SELECT state, reserved_micro_usd, settled_micro_usd "
+        "FROM execution_candidate.agent_runs "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND project_id = %s",
+        (scope.tenant_id, scope.company_id, scope.environment_id, project_id),
+    )
+    rows = cursor.fetchall()
+    calc_active = 0
+    calc_reserved = 0
+    calc_settled = 0
+    calc_terminal_reserved = 0
+    for st, r_res, r_set in rows:
+        r_res_i = int(r_res)
+        r_set_i = int(r_set)
+        if st in ("ADMITTED_HOLD", "RUNNING"):
+            calc_active += 1
+            calc_reserved += r_res_i
+        else:
+            calc_terminal_reserved += r_res_i
+            calc_settled += r_set_i
+
+    consistent = (
+        calc_active == active_runs
+        and calc_reserved == reserved_u
+        and calc_settled == settled_u
+        and (reserved_u + settled_u) <= limit_u
+    )
+    available_u = limit_u - reserved_u - settled_u
+    refunded_u = calc_terminal_reserved - calc_settled
+    return {
+        "project_id": project_id,
+        "limit_micro_usd": limit_u,
+        "reserved_micro_usd": reserved_u,
+        "settled_micro_usd": settled_u,
+        "released_refund_micro_usd": refunded_u,
+        "available_micro_usd": available_u,
+        "actual_vs_reserved_variance_micro_usd": calc_settled - calc_terminal_reserved,
+        "active_runs": active_runs,
+        "max_concurrent_runs": max_conc,
+        "ledger_version": version,
+        "ledger_consistent": consistent,
+        "reconciliation_status": "RECONCILED" if consistent else "UNKNOWN_HOLD",
+        "spend_allowed": False,
+        "cost_provenance": "SAMPLE_ESTIMATOR_D0_NO_PAID_SPEND",
     }

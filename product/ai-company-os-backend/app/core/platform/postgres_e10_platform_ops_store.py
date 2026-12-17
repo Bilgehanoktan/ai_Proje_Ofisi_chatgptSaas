@@ -12,6 +12,10 @@ import json
 import re
 from typing import Any
 
+from app.core.transaction.postgres_product_rls import (
+    PRODUCT_RLS_CATALOG,
+    build_product_rls_ddl,
+)
 from app.core.transaction.postgres_t03_workitem_store import (
     T03Scope,
     T03StoreConflictError,
@@ -179,7 +183,9 @@ CREATE TABLE IF NOT EXISTS platform_ops_candidate.learning_feedback (
     auto_mutate_policy BOOLEAN NOT NULL DEFAULT FALSE CHECK (auto_mutate_policy = FALSE),
     PRIMARY KEY (tenant_id, company_id, environment_id, feedback_id)
 );
-"""
+""" + "\n" + build_product_rls_ddl(
+    "platform_ops_candidate", PRODUCT_RLS_CATALOG["platform_ops_candidate"]
+)
 
 
 def _sha256_obj(obj: Any) -> str:
