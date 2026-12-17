@@ -1,0 +1,66 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /mnt/c/AIOS/ag-prod-20261215
+plugins: typeguard-4.4.4
+collecting ... collected 55 items
+
+product/ai-company-os-backend/tests/test_h01_phys_01_02_e01_12_e08_06_pg.py::TestPhys01To02E0112AndE0806PG::test_01_e01_12_physical_two_connection_commit_fence_and_db_clock_expiry PASSED
+product/ai-company-os-backend/tests/test_h01_phys_01_02_e01_12_e08_06_pg.py::TestPhys01To02E0112AndE0806PG::test_02_e08_06_ed25519_custody_rotation_anti_replay_and_cross_tenant_isolation PASSED
+product/ai-company-os-backend/tests/test_witnessed_t1_0209.py::WitnessedT1Tests::test_bad_intent_ref PASSED
+product/ai-company-os-backend/tests/test_witnessed_t1_0209.py::WitnessedT1Tests::test_clock_expiry_at_postcheck PASSED
+product/ai-company-os-backend/tests/test_witnessed_t1_0209.py::WitnessedT1Tests::test_external_latest_reference_changes PASSED
+product/ai-company-os-backend/tests/test_witnessed_t1_0209.py::WitnessedT1Tests::test_generic_commit_disallowed PASSED
+product/ai-company-os-backend/tests/test_witnessed_t1_0209.py::WitnessedT1Tests::test_original_coordinator_and_session_commit PASSED
+product/ai-company-os-backend/tests/test_witnessed_t1_0209.py::WitnessedT1Tests::test_revocation_during_roles_rolls_back PASSED
+product/ai-company-os-backend/tests/test_witnessed_t1_0209.py::WitnessedT1Tests::test_role_error_rolls_back PASSED
+product/ai-company-os-backend/tests/test_witnessed_t1_0209.py::WitnessedT1Tests::test_unknown_commit_preserves_rows_no_retry PASSED
+product/ai-company-os-backend/tests/test_witnessed_t1_0209.py::WitnessedT1Tests::test_witness_update_during_roles_rolls_back PASSED
+product/ai-company-os-backend/tests/test_witnessed_t1_0209.py::WitnessedT1Tests::test_wrong_binding_rolls_back PASSED
+product/ai-company-os-backend/tests/test_witnessed_sql_0209.py::WitnessedSqlTests::test_concurrent_original_writers_single_winner PASSED
+product/ai-company-os-backend/tests/test_witnessed_sql_0209.py::WitnessedSqlTests::test_final_check_to_commit_gap_remains PASSED
+product/ai-company-os-backend/tests/test_witnessed_sql_0209.py::WitnessedSqlTests::test_memory_revocation_rolls_back_all_original_roles PASSED
+product/ai-company-os-backend/tests/test_witnessed_sql_0209.py::WitnessedSqlTests::test_original_six_role_sql_commit PASSED
+product/ai-company-os-backend/tests/test_witnessed_sql_0209.py::WitnessedSqlTests::test_persisted_lease_drift_denies PASSED
+product/ai-company-os-backend/tests/test_witnessed_sql_0209.py::WitnessedSqlTests::test_unknown_original_commit_readback_no_retry PASSED
+product/ai-company-os-backend/tests/test_witnessed_sql_0209.py::WitnessedSqlTests::test_witness_epoch_change_rolls_back_all_original_roles PASSED
+product/ai-company-os-backend/tests/test_memory_witness_0209.py::MemoryWitnessTests::test_alias PASSED
+product/ai-company-os-backend/tests/test_memory_witness_0209.py::MemoryWitnessTests::test_append_during_joint_review PASSED
+product/ai-company-os-backend/tests/test_memory_witness_0209.py::MemoryWitnessTests::test_append_only PASSED
+product/ai-company-os-backend/tests/test_memory_witness_0209.py::MemoryWitnessTests::test_cas PASSED
+product/ai-company-os-backend/tests/test_memory_witness_0209.py::MemoryWitnessTests::test_chain_forgery PASSED
+product/ai-company-os-backend/tests/test_memory_witness_0209.py::MemoryWitnessTests::test_concurrent_append_single_winner PASSED
+product/ai-company-os-backend/tests/test_memory_witness_0209.py::MemoryWitnessTests::test_exact_read_only PASSED
+product/ai-company-os-backend/tests/test_memory_witness_0209.py::MemoryWitnessTests::test_expired PASSED
+product/ai-company-os-backend/tests/test_memory_witness_0209.py::MemoryWitnessTests::test_future PASSED
+product/ai-company-os-backend/tests/test_memory_witness_0209.py::MemoryWitnessTests::test_illegal_direct_generation_advance PASSED
+product/ai-company-os-backend/tests/test_memory_witness_0209.py::MemoryWitnessTests::test_key_pin_mismatch PASSED
+product/ai-company-os-backend/tests/test_memory_witness_0209.py::MemoryWitnessTests::test_missing_file PASSED
+product/ai-company-os-backend/tests/test_memory_witness_0209.py::MemoryWitnessTests::test_pending_blocks_even_old_matching_snapshot PASSED
+product/ai-company-os-backend/tests/test_memory_witness_0209.py::MemoryWitnessTests::test_pending_cannot_clear_on_absence PASSED
+product/ai-company-os-backend/tests/test_memory_witness_0209.py::MemoryWitnessTests::test_policy_epoch PASSED
+product/ai-company-os-backend/tests/test_memory_witness_0209.py::MemoryWitnessTests::test_restore_both_with_current_external_pin PASSED
+product/ai-company-os-backend/tests/test_memory_witness_0209.py::MemoryWitnessTests::test_restore_memory_with_current_external_head PASSED
+product/ai-company-os-backend/tests/test_memory_witness_0209.py::MemoryWitnessTests::test_signature_tamper PASSED
+product/ai-company-os-backend/tests/test_memory_witness_0209.py::MemoryWitnessTests::test_stage_before_memory_write_then_finalize PASSED
+product/ai-company-os-backend/tests/test_memory_witness_0209.py::MemoryWitnessTests::test_untrusted_reader_subclass_rejected PASSED
+product/ai-company-os-backend/tests/test_memory_witness_0209.py::MemoryWitnessTests::test_witness_epoch PASSED
+product/ai-company-os-backend/tests/test_memory_witness_0209.py::MemoryWitnessTests::test_wrong_external_pin PASSED
+product/ai-company-os-backend/tests/test_memory_witness_0209.py::MemoryWitnessTests::test_wrong_scope PASSED
+tests/integration/cl06_d0/test_psycopg_connection_factory.py::CL06PsycopgFactoryTests::test_autocommit_true_rejected_and_closed PASSED
+tests/integration/cl06_d0/test_psycopg_connection_factory.py::CL06PsycopgFactoryTests::test_commit_error_preserves_commit_outcome_unknown PASSED
+tests/integration/cl06_d0/test_psycopg_connection_factory.py::CL06PsycopgFactoryTests::test_default_driver_path_enforces_pinned_psycopg_and_libpq PASSED
+tests/integration/cl06_d0/test_psycopg_connection_factory.py::CL06PsycopgFactoryTests::test_factory_rejects_missing_or_tampered_runtime_lock_and_wrong_live_identity PASSED
+tests/integration/cl06_d0/test_psycopg_connection_factory.py::CL06PsycopgFactoryTests::test_invalid_inputs_rejected PASSED
+tests/integration/cl06_d0/test_psycopg_connection_factory.py::CL06PsycopgFactoryTests::test_protected_gate_remains_fail_closed PASSED
+tests/integration/cl06_d0/test_psycopg_connection_factory.py::CL06PsycopgFactoryTests::test_valid_spec_and_postgres_transaction_commit_and_close PASSED
+tests/integration/cl06_d0/test_psycopg_connection_factory.py::CL06PsycopgFactoryTests::test_verify_cl06_runtime_lock_matches_pinned_candidate_and_rejects_tamper PASSED
+product/ai-company-os-backend/tests/test_h01_e10_09_quota_physical_pg16_20261216.py::TestE1009QuotaPhysicalPG16::test_01_atomic_quota_idempotency_overdraw_and_rls PASSED
+product/ai-company-os-backend/tests/test_h01_e10_09_quota_physical_pg16_20261216.py::TestE1009QuotaPhysicalPG16::test_02_concurrent_quota_race_prevents_overdraw PASSED
+product/ai-company-os-backend/tests/test_h01_phys_06_09_e10_quota_dr_provision_load_pg.py::TestPhys06To09E10QuotaDrProvisionLoadPG::test_01_e10_16_atomic_company_team_project_provisioning_and_rollback PASSED
+product/ai-company-os-backend/tests/test_h01_phys_06_09_e10_quota_dr_provision_load_pg.py::TestPhys06To09E10QuotaDrProvisionLoadPG::test_02_e10_14_physical_pg_dump_sha256_tamper_and_pg_restore_dr_rls PASSED
+product/ai-company-os-backend/tests/test_h01_phys_06_09_e10_quota_dr_provision_load_pg.py::TestPhys06To09E10QuotaDrProvisionLoadPG::test_03_e10_15_physical_concurrent_load_and_scale_benchmark 
+[E10-15 PHYSICAL PG LOAD] ops=200 workers=8 rps=1796.0 p50=3.39ms p95=6.15ms errors=0
+PASSED
+
+============================== 55 passed in 6.89s ==============================
