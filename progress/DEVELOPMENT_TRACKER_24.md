@@ -1,3 +1,25 @@
+# 17.12.2026 — A–G fiziksel DEV kanıtı / güncel tablo
+
+Kanonik `ca8e6a7ef64ef5dd6fd3f6763f2a094c6894cfa8`; test teslimatı `4b62b236c859fcce0009158dbd5d6722b7ae467d`; manifest 660/660 path/size, 1 yeni SHA256; 659 önceki pin, tam rehash NOT_RUN. Ana JSON blob `9cfbcf20b1d311a273572696355d1a809247858a`.
+
+A–G: 1/1 kayıtlı E2E PASS (3,16 s); 7 hat aynı test; bağımsız yeniden koşum yok. [Test](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/4b62b236c859fcce0009158dbd5d6722b7ae467d/product/ai-company-os-backend/tests/test_h01_lines_a_to_g_full_product_e2e_20261217.py) · [Kanıt](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/4b62b236c859fcce0009158dbd5d6722b7ae467d/tests/evidence/H01_LINES_A_TO_G_FULL_PRODUCT_PROOF_20261217.json) · [Chromium](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/4b62b236c859fcce0009158dbd5d6722b7ae467d/tests/evidence/H01_LINES_A_TO_G_OFFICE_CHROMIUM.png).
+
+| Hat | Kanıt kapsamı |
+|---|---|
+| A | CEO fixture session-context 200, yetkisiz POST 403, yetkili WorkItem POST 200/201 ve aynı-ID GET 200; tarayıcıdan gerçek submit ve dış issuer değil. |
+| B | HUMAN-as-AGENT 403, AGENT fixture execute/agent 200/201; DAG/outbox/bütçe raporu, otonom scheduler/retry oracle değil. |
+| C | Sample adapter/cost estimator raporu; spend_allowed=false, ücretli provider yok. |
+| D | Doğrudan PG record_skill_memory_binding, memory Studio GET 200 ve binding>=1, retrieval_allowed=false; otomatik retrieval değil. |
+| E | QA fixture verdict POST 201, projection/finance GET 200; gerçek H01 release/PROD COMMIT değil. |
+| F | Beş Studio HTTP 200; Chromium / ve /office 200, body >50, 0 pageerror/5xx bildirildi; oturumlu UI aksiyon/içerik oracle değil. |
+| G | 5 tabloda diğer tenant 0 satır; test-kurulum RLS, fiziksel PG16/Chromium raporu; formal CL06/C07/C08/C05 ve immutable OCI ayrı. |
+
+179 görev: 126 DONE, 48 HOLD, 5 BLOCKED, 53 açık. 141 fonksiyon, 38 teknik işlem; 24 ordinal alan; 59 ilişkili fonksiyon, 61 görev kaydı, 20 teknik alan kanıtı güncellendi. Kaynak farkları: 82 (45 RESEARCH / 37 Antigravity), eski sabit aday karşılaştırması. Kabul: Core 12/16, UI 21/40, CL06 4/10, W8 3/8, MVP 0/11; IV N/A; ağırlıklı geliştirme HESAPLANAMADI. Ham log, immutable OCI, Security, gerçek issuer/ORG, protected PROD COMMIT, provider/spend ve H01/harici kabul açık. AI-BRAIN kapanış WORKSPACE_OUT_OF_SCOPE raporu BLOCKED; ürün Memory kanıtından ayrı. Test bootstrap DROP SCHEMA CASCADE içerir; shared/PROD'da çalıştırma.
+
+---
+
+## Önceki kayıtlar (tarihsel)
+
 # 14.12.2026 — Güncel tüm tablolar / kaynak uzlaştırması
 
 - Kanonik `a0eff7ed1836ba84a94a24436acbfe2345279811` 637/637 path/size; RESEARCH `395f7ce922c2df9d6d15cb8cbeabcbc1f13a23ee` 622 kayıt, 618 aynı / 19 fark; Antigravity `fec32f04cc82bb9267fd62fff01b7942801950f9` 641 kayıt, 630 aynı / 11 fark. 30 karşılaştırma satırı; tam byte rehash NOT_RUN.
