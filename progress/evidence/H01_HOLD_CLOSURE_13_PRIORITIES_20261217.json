@@ -1,0 +1,125 @@
+{
+  "schema_version": "h01-hold-closure-13-priorities/v1",
+  "date": "2026-12-17",
+  "classification": "ISOLATED_DEV_PHYSICAL_PG_AND_BUILD_PROOF_NO_PREMATURE_ACCEPTANCE",
+  "raw_pytest_log": {
+    "path": "tests/evidence/H01_HOLD_CLOSURE_13_PRIORITIES_20261217.log",
+    "sha256": "7969b26fc0e90741270a24cc75b40138da19ce2340abab1df462f692f1f1dd86",
+    "bytes": 21521,
+    "summary": "116 passed, 77 subtests passed, 0 failed, 0 errors, 0 skipped (20 suites on WSL Linux Python 3.14.4 + physical PostgreSQL + CL06 psycopg 3.3.2/libpq 180007)"
+  },
+  "docker_pg16_verification": {
+    "image": "aicos-cl06-local:16.16 (d755a91aff87)",
+    "suites_verified_pass": [
+      "test_h01_hold_01_02_rls_org_hierarchy_pg16.py (3/3 PASS)",
+      "test_h01_hold_03_04_budget_settlement_pg16.py (2/2 PASS)",
+      "test_h01_hold_05_06_iam_org_t1_commit_pg16.py (2/2 PASS)",
+      "test_h01_hold_07_09_runtime_assignment_fencing_recovery_pg16.py (2/2 PASS)",
+      "test_h01_hold_10_model_memory_pg16.py (2/2 PASS)",
+      "test_h01_hold_11_xw1_excel_10_fixtures_pg16.py (3/3 PASS)",
+      "test_h01_hold_12_obl_g01_to_g04_hob_pg16.py (2/2 PASS)",
+      "test_h01_boil_01_04_iam_org_t1_rls_pg16_20261217.py (2/2 PASS)"
+    ]
+  },
+  "frontend_cl05_cl07_verification": {
+    "tsc_no_emit": "EXIT 0 (0 errors)",
+    "next_build": "Next.js 15.5.29 production build EXIT 0 (9/9 static pages, all API routes compiled)"
+  },
+  "cl06_wsl_verification": {
+    "suite": "tests/integration/cl06_d0/test_psycopg_connection_factory.py",
+    "result": "8/8 PASS (pinned psycopg 3.3.2 + libpq 180007 + OCI runtime lock)"
+  },
+  "product_ddl_rls_upgrade": {
+    "module": "product/ai-company-os-backend/app/core/transaction/postgres_product_rls.py",
+    "schemas": 7,
+    "tables": 36,
+    "policy_prefix": "product_rls_",
+    "fail_closed_nullif_setting": true,
+    "test_fixture_rls_required": false
+  },
+  "priorities_1_to_13_coverage": {
+    "01_E10-06": "All 7 schemas / 36 product tables embed ENABLE+FORCE RLS & product_rls_* fail-closed policies; non-superuser aios_rls_app verified unset/cross-tenant read/write/insert denial & uniform T02_AUTHZ_DENIED",
+    "02_E10-03": "Multi-level parent_unit_id org hierarchy, self/multi-hop cycle rejection, cross-tenant parent denial, CAS expected_revision & list_org_hierarchy_current_revision",
+    "03_E09-05": "2-connection PG FOR UPDATE reservation race (no overdraw), idempotent settlement replay, conflict rejection, revoke 100% refund, rollback zero-phantom",
+    "04_E09-06": "reconcile_budget_ledger_and_runs authoritative actual-vs-reserved CEO view (spend_allowed=False)",
+    "05_E01-01_to_06": "Ed25519 custody key & signed assertion verify/tamper deny, strict HUMAN/AGENT split with agent_definitions/agent_instances, CREATE vs READ role split, expiry/revoke CAS",
+    "06_E01-12": "PG clock_timestamp() pre-commit session fence + fail-closed protected_authorize_and_persist_workitem HOLD",
+    "07_E03-06": "Server IAM/ORG AGENT authz + capability/role match assignment",
+    "08_E03-08": "Duplicate dispatch conflict denial + monotonic fence_epoch stale-worker rejection",
+    "09_E04-07": "Reopen fresh PG connection recovery + terminal double-execution denial + snapshot v2 recovery boundaries",
+    "10_E04-09_E04-10": "Pinned SAMPLE-only route screening (PROVIDER_EGRESS_HOLD, epoch/pin drift deny, spend_allowed=False) + PG skill_memory_bindings snapshot digest & cross-tenant 0-row isolation",
+    "11_WT-XW1-01_to_10": "Added externalLinks/TargetMode=External rejection (F01/RT-037) + 10-fixture PG16 oracle suite (F01-F04, RT-037..041, quarantine->restore->DELIVERY_HOLD)",
+    "12_WT-OBL-01_to_06": "Added evaluate_legal_applicability_g01 (ERR_R27_APPLICABILITY_UNKNOWN) + validate_hob_input_schema + validate_hob_output_schema + HOB 2-schema/2-pos/7-neg & G01-G04 PG16 oracle suite",
+    "13_CL05_CL06_CL07": "WSL CL06 8/8 PASS (psycopg 3.3.2/libpq 180007), Next.js 15.5.29 build & tsc --noEmit EXIT 0, 20-suite 116 passed + 77 subtests raw log"
+  },
+  "preserved_external_authority_holds": [
+    "external_hsm_kms_custody_ratification",
+    "independent_security_cl05_cl06_signoff_and_patched_sharp_0356_native_artifact",
+    "protected_prod_t1_commit_ratification",
+    "paid_model_provider_spend (spend_allowed=False)",
+    "legal_and_customer_delivery_ratification (release_allowed=False, customer_delivery_ratified=False)",
+    "main_branch_merge_and_prod_deploy"
+  ],
+  "product_files_sha256": {
+    "ai-company-os-backend/app/core/transaction/postgres_product_rls.py": {
+      "bytes": 6095,
+      "sha256": "96d6fabd85b7d5a25b09afb0b2d0c6ef14b13c2bc1743f3bef20e23a995cefee"
+    },
+    "ai-company-os-backend/app/core/transaction/postgres_t02_iam_org_store.py": {
+      "bytes": 58781,
+      "sha256": "d109cab2e115e9bff27abf9b6bb3ea91c58a965ba6f480d09e3b7a01edf87668"
+    },
+    "ai-company-os-backend/app/core/transaction/postgres_e01_e02_e10_domain_store.py": {
+      "bytes": 27747,
+      "sha256": "dd1a6f7b552d7c5af544dc66ae6f72d5d6b6b82bf655a6fda2bc3ec09193a258"
+    },
+    "ai-company-os-backend/app/core/orchestrator/postgres_e03_e04_e09_execution_store.py": {
+      "bytes": 25227,
+      "sha256": "00b9d95729946479e4796c464915561c0ddfcee451403ca63ab9c4059dfc2847"
+    },
+    "ai-company-os-backend/app/api/postgres_e05_e08_projection_qa_service.py": {
+      "bytes": 16570,
+      "sha256": "3e8819e01133ffa831d7fa1c8f1788e822a7f80780636ce67870967e0ac2c267"
+    },
+    "ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py": {
+      "bytes": 30792,
+      "sha256": "6e2fedc81e6910b709b710f4065a2ca17f43c0045de1cc6f1c7b80a7085bbd14"
+    },
+    "ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py": {
+      "bytes": 32431,
+      "sha256": "ed0a58e1e40e713b9fa9e40295b98b264a849ed7fa762082ee1e604194ae7e20"
+    },
+    "ai-company-os-backend/app/engines/worktypes/postgres_obl_obligation_engine.py": {
+      "bytes": 17094,
+      "sha256": "d1c7089b120750c6326e45ce8a40b39732ff4c0714f9cba53617f16cac081281"
+    },
+    "ai-company-os-backend/tests/test_h01_hold_01_02_rls_org_hierarchy_pg16.py": {
+      "bytes": 15968,
+      "sha256": "10fa76333875e744458a4996ddfa97b9e7d59eb9bb94af6752c3c98ac9ea578d"
+    },
+    "ai-company-os-backend/tests/test_h01_hold_03_04_budget_settlement_pg16.py": {
+      "bytes": 12369,
+      "sha256": "0bedea3904b9f1d67f92fcad175f2b89cd0df87c1833545616ba72e0915cf009"
+    },
+    "ai-company-os-backend/tests/test_h01_hold_05_06_iam_org_t1_commit_pg16.py": {
+      "bytes": 17378,
+      "sha256": "c92ceca8f4d3c6b5376a0c516ddde854896f683db343397392cb7a22d6bc7151"
+    },
+    "ai-company-os-backend/tests/test_h01_hold_07_09_runtime_assignment_fencing_recovery_pg16.py": {
+      "bytes": 15037,
+      "sha256": "edcc0b2fac84da93e65a7157119930359fa44b8b745a8187edb11bda7f2ddf0f"
+    },
+    "ai-company-os-backend/tests/test_h01_hold_10_model_memory_pg16.py": {
+      "bytes": 8326,
+      "sha256": "e31ac629737529b6e0d0ab5b0e6ad62cf08192db01017b8c68288ecb688868fa"
+    },
+    "ai-company-os-backend/tests/test_h01_hold_11_xw1_excel_10_fixtures_pg16.py": {
+      "bytes": 12163,
+      "sha256": "0a30aac7d7a8ade6593c1ad001406f4358e6f7dde233c383f6ddf6a0c4e72c2b"
+    },
+    "ai-company-os-backend/tests/test_h01_hold_12_obl_g01_to_g04_hob_pg16.py": {
+      "bytes": 8996,
+      "sha256": "0deec9ab1e806d1217fb82c1fc79cc71ec5adcba73786d95c63fd2a95ceacf03"
+    }
+  }
+}
