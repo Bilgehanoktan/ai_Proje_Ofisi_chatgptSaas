@@ -129,7 +129,7 @@ def record_review_verdict(
     _req_sha(provenance_digest, "E08_PROVENANCE_INVALID")
     verify_t03_rls_context(cursor)
 
-    # Enforce stage ordering and separation of duties across QA -> IV -> H01.
+    # Enforce QA -> H01 ordering; legacy IV records are optional.
     cursor.execute(
         "SELECT review_stage, verdict, reviewer_principal_id "
         "FROM qa_skill_candidate.review_verdicts "
@@ -147,10 +147,14 @@ def record_review_verdict(
     elif review_stage == "H01":
         qa = prior_verdicts.get("QA")
         iv = prior_verdicts.get("IV")
-        if qa is None or qa[0] != "PASS" or iv is None:
-            raise T03StoreConflictError("E08_IV_RECORD_REQUIRED_BEFORE_H01")
-        if reviewer_principal_id in (qa[1], iv[1]):
+        # H01 policy 2026-12-14: no separate IV record is required.
+        # Preserve QA, legacy negative evidence, and reviewer separation.
+        if qa is None or qa[0] != "PASS":
+            raise T03StoreConflictError("E08_QA_PASS_REQUIRED_BEFORE_H01")
+        if reviewer_principal_id == qa[1] or (iv is not None and reviewer_principal_id == iv[1]):
             raise T03StoreConflictError("E08_SEPARATION_OF_DUTIES_VIOLATION")
+        if verdict == "PASS" and iv is not None and iv[0] == "FAIL":
+            raise T03StoreConflictError("E08_LEGACY_NEGATIVE_EVIDENCE_HOLD")
 
     # In isolated DEV, release_allowed is always False (external independent H01 ratification required).
     release_allowed = False
