@@ -1,0 +1,35 @@
+{
+  "schema_version": "h01-lines-a-to-g-full-product-proof/v1",
+  "date": "2026-12-17",
+  "canonical_base": "d815366a",
+  "zero_mock_physical_pg16_direct_login_rls": true,
+  "live_stack": {
+    "database": "pgvector/pgvector:pg16 (direct-login non-superuser t03_run_a / t03_run_b, zero-GUC ENABLE+FORCE RLS)",
+    "backend": "uvicorn app.main:app on 127.0.0.1:18000 (AICOS_D0_RESEARCH_PG_DSN=t03_run_a)",
+    "frontend": "Next.js 15.5.29 production server on 127.0.0.1:13000 (AICOS_D0_BACKEND_PORT=18000)",
+    "browser": "Playwright Chromium headless (1280x800)"
+  },
+  "lines_verified": {
+    "A_ceo_authorized_workitem_submit": "PASS (GET /session/context 200, unauth POST 403, CEO POST /workitems 200/201, same-ID GET 200)",
+    "B_auto_dag_and_agent_execution": "PASS (HUMAN-as-AGENT POST /execute/agent 403, AGENT POST /execute/agent 200/201 with outbox + DAG + budget reserve/settle)",
+    "C_model_gateway_adapter": "PASS (server-measured sample_adapter + cost_estimator, spend_allowed=false, PG clock_timestamp() pre-commit)",
+    "D_skill_memory_knowledge_binding": "PASS (qa_skill_candidate.skill_memory_bindings persisted & verified via GET /api/v1/studios/memory 200, retrieval_allowed=false)",
+    "E_persistent_result_budget_qa": "PASS (QA POST /verdicts 201, GET /projection 200, GET /api/v1/studios/finance 200)",
+    "F_live_ceo_panel_and_office": "PASS (5/5 Studios memory/projects/organization/agents/finance 200 from live PG16 + Next.js / & /office 200)",
+    "G_full_physical_integration_and_e2e": "PASS (cross-tenant t03_run_b 0-row RLS across 5 core tables + real Chromium 0 pageerror, 0 5xx, screenshot captured)"
+  },
+  "pytest_result": {
+    "test_file": "product/ai-company-os-backend/tests/test_h01_lines_a_to_g_full_product_e2e_20261217.py",
+    "passed": 1,
+    "failed": 0,
+    "duration_seconds": 3.16
+  },
+  "chromium_screenshot_evidence": "tests/evidence/H01_LINES_A_TO_G_OFFICE_CHROMIUM.png",
+  "external_boundaries_still_hold": {
+    "external_hsm_kms_custody": "HOLD",
+    "independent_security_cl06_signoff": "HOLD",
+    "protected_prod_t1_commit": "HOLD",
+    "paid_model_provider_spend": "HOLD",
+    "external_legal_customer_h01_signoff": "HOLD"
+  }
+}
