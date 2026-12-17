@@ -1,0 +1,160 @@
+{
+  "date": "2026-12-17",
+  "classification": "LOCAL_EXACT_FRAGMENT_CURSOR_RLS_DOUBLES_NOT_PHYSICAL_NOT_ACCEPTANCE",
+  "canonical": "ca8e6a7ef64ef5dd6fd3f6763f2a094c6894cfa8",
+  "governance_preimage": "8d09d6bf55204de370c1394067e6028388175855",
+  "source_blob": "b4a9acc72cf3aa6b55a5ecf8791d5d8d71355030",
+  "source_sha256": "3f6a70bb91a9f5582e545f2c5e695d6232a7c88342b2ffb7e6990ccb15627ced",
+  "verified_fragments": 8,
+  "unchanged_historical_function_bodies": 7,
+  "historical_source_commit": "6ec4ff0a3654f35ec0284b8c86294e70f14a4309",
+  "historical_source_blob": "febcfa9a2a7c28a1753b71868ee5a28f776e5aa8",
+  "historical_proof_path": "tests/evidence/H01_PLANNED_26_PG16_PROOF_20261213.json",
+  "historical_proof_blob": "f98cf2a76f56238d369adb7bca49d9cc674694cc",
+  "current_proof_blob": "0a51c86cd52b7c8359a5f1781366a646eafc06a8",
+  "historical_group_a_equal": true,
+  "historical_reported_environment": "PostgreSQL 16.16 OCI / WSL bwrap / t02_run_a,t02_run_b; exact image digest, original runner and raw method log not established",
+  "historical_original_method_status": "NOT_MAPPED",
+  "new_local_method_file": "test_e10_scoped.py",
+  "new_local_method_class": "E10ScopedTests",
+  "shared_method": "test_all_seven_rls_double_deny_before_write",
+  "mapping": {
+    "E10-10": {
+      "symbol": "record_billing_entry_d0",
+      "line": 334,
+      "table": "billing_ledger",
+      "key": "billing",
+      "methods": [
+        "test_e10_10_billing_d0_no_charge",
+        "test_e10_10_reject_malformed_digest_and_noninteger"
+      ],
+      "remaining": "Gerçek ölçüm provenance, yetkili faturaya bağlama, fiziksel PG ve tahsilat yetkisi; patch tam modül regresyonu."
+    },
+    "E10-11": {
+      "symbol": "register_worktype_module",
+      "line": 356,
+      "table": "worktype_catalog",
+      "key": "worktypes",
+      "methods": [
+        "test_e10_11_worktype_registry_d0_not_release"
+      ],
+      "related_not_equivalent": "Planned26ModuleTests.test_fastapi_routes_xw1_and_obligation_http; WorkType validation endpoints, not registry publication",
+      "remaining": "Gerçek yayın/entitlement, registry consumer, F01–F04/G01–G04."
+    },
+    "E10-12": {
+      "symbol": "register_external_connector_hold",
+      "line": 380,
+      "table": "external_connectors",
+      "key": "connector",
+      "methods": [
+        "test_e10_12_connector_metadata_no_egress"
+      ],
+      "remaining": "Connector authority, lisans/veri paylaşımı, izinli egress; gerçek dış etki yok."
+    },
+    "E10-13": {
+      "symbol": "record_observability_metric",
+      "line": 402,
+      "table": "observability_events",
+      "key": "observability",
+      "methods": [
+        "test_e10_13_observability_insert_not_alert"
+      ],
+      "remaining": "Gerçek telemetry collector, yetkili query/alert, RT-051/054/059."
+    },
+    "E10-15": {
+      "symbol": "record_readiness_probe",
+      "line": 457,
+      "table": "readiness_probes",
+      "key": "readiness",
+      "methods": [
+        "test_e10_15_readiness_threshold_no_deploy",
+        "test_e10_15_invalid_probe_no_insert"
+      ],
+      "remaining": "Gerçek load generator, süre/RPS/percentile ölçümü, yetkili release/CI/PROD; patch tam regresyon."
+    },
+    "E10-16": {
+      "symbol": "record_governed_team_project_provision",
+      "line": 477,
+      "table": "subscriptions -> governed_provisions",
+      "key": "governed_provision; quota_exceeded_blocked",
+      "methods": [
+        "test_e10_16_provision_record_and_quota_reject",
+        "test_e10_16_subscription_row_lock_before_count",
+        "test_e10_16_autocommit_and_ambiguity_reject"
+      ],
+      "remaining": "Fiziksel 2-connection race, transaction isolation, concurrent subscription insertion, genuine T02/H01/ORG authority and actual project creation; candidate row lock is not proof."
+    },
+    "E10-17": {
+      "symbol": "record_learning_feedback",
+      "line": 613,
+      "table": "learning_feedback",
+      "key": "learning_feedback",
+      "methods": [
+        "test_e10_17_feedback_no_policy_mutation",
+        "test_e10_17_noninteger_score_rejected"
+      ],
+      "remaining": "Gerçek run/KPI provenance, review/promotion/rollback, tam modül ve PG."
+    },
+    "CL05:NATIVE": {
+      "symbol": "npm build/typecheck/diagnostics scripts; native build distinct",
+      "methods": [],
+      "remaining": "Exact Sharp 0.35.6/libvips 8.18.8 native build, frozen RO root, full vendor/lock, license/security, link/SRI and full raw logs; canonical package lock sharp 0.35.5."
+    }
+  },
+  "baseline": {
+    "passed_methods": 8,
+    "failed_methods": 5,
+    "total": 13,
+    "subtest_failures_including_methods": 14,
+    "exit": 1
+  },
+  "candidate": {
+    "passed_methods": 13,
+    "total": 13,
+    "exit": 0
+  },
+  "local_environment": {
+    "python": "3.13.5 GCC 14.2.0",
+    "os": "Linux x86_64",
+    "kernel": "6.18.64",
+    "postgres": "NOT_RUN",
+    "psycopg": "NOT_AVAILABLE",
+    "lock": "NOT_ESTABLISHED"
+  },
+  "logs": {
+    "baseline_sha256": "3b814a681e34b208d931e2dab7c432797497b6f0f2b7f50ea948e91c51bb4893",
+    "candidate_sha256": "1a3db0edac3810562b60b98b5dca164aef09b4d09a4d391f0f0f6e6e1fcd74ea",
+    "location": "User-delivered local ZIP, not uploaded as GitHub binary"
+  },
+  "test_sha256": "c1d993f33cec1613f217e87a82f83ae61ee46849db11e4fc0a3e49ddbd28b81f",
+  "local_zip": {
+    "name": "AIOS_E10_8_REVIEW_20261217.zip",
+    "sha256": "8cbb08eb53098dfbd491baa266e642bfbf24e7c380be5b495fa227e5fc5a1aba",
+    "bytes": 13680
+  },
+  "patch_sha256": "1519d43ee995168a6ea6413126877418cf705fc917a01d35e19f9c0ff61a956d",
+  "patch_preimage_verified_hunks": 4,
+  "patch": "diff --git a/product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py b/product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py\n--- a/product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py\n+++ b/product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py\n@@ -343,5 +343,6 @@\n     \"\"\"E10-10: Record server-measured billing entry (charge_allowed=False; external invoicing HOLD).\"\"\"\n     verify_t03_rls_context(cur)\n-    if measured_micro_usd < 0 or not provenance_digest.startswith(\"sha256:\"):\n+    if (type(measured_micro_usd) is not int or not 0 <= measured_micro_usd <= 2**63 - 1\n+            or type(provenance_digest) is not str or re.fullmatch(r\"sha256:[a-f0-9]{64}\", provenance_digest) is None):\n         raise T03StoreError(\"E10_10_BILLING_INVALID\")\n     cur.execute(\n@@ -465,4 +466,7 @@\n     \"\"\"E10-15: Record D0 load/readiness probe (prod_deploy_allowed=False).\"\"\"\n     verify_t03_rls_context(cur)\n+    if (type(target_rps) is not int or not 1 <= target_rps <= 2**31 - 1\n+            or type(p95_ms) is not int or not 0 <= p95_ms <= 2**31 - 1):\n+        raise T03StoreError(\"E10_15_READINESS_INVALID\")\n     status = \"PASS_D0\" if p95_ms <= 500 else \"HOLD\"\n     cur.execute(\n@@ -487,13 +491,20 @@\n     \"\"\"E10-16: Record T02-governed team/project provisioning audit record enforcing subscription max_projects.\"\"\"\n     verify_t03_rls_context(cur)\n+    if getattr(getattr(cur, \"connection\", None), \"autocommit\", None) is not False:\n+        raise T03StoreError(\"E10_16_TRANSACTION_REQUIRED\")\n     cur.execute(\n         \"SELECT max_projects, status FROM platform_ops_candidate.subscriptions \"\n-        \"WHERE tenant_id = %s AND company_id = %s AND environment_id = %s ORDER BY subscription_id LIMIT 1\",\n+        \"WHERE tenant_id = %s AND company_id = %s AND environment_id = %s ORDER BY subscription_id FOR UPDATE\",\n         (scope.tenant_id, scope.company_id, scope.environment_id),\n     )\n-    sub = cur.fetchone()\n-    if sub is None or sub[1] != \"ACTIVE\":\n+    rows = cur.fetchall()\n+    if len(rows) != 1:\n+        raise T03StoreConflictError(\"E10_16_UNAMBIGUOUS_SUBSCRIPTION_REQUIRED\")\n+    sub = rows[0]\n+    if type(sub) is not tuple or len(sub) != 2 or sub[1] != \"ACTIVE\":\n         raise T03StoreConflictError(\"E10_16_ACTIVE_SUBSCRIPTION_REQUIRED\")\n-    max_projects = int(sub[0])\n+    max_projects = sub[0]\n+    if type(max_projects) is not int or not 1 <= max_projects <= 2**31 - 1:\n+        raise T03StoreConflictError(\"E10_16_STORED_PROJECT_QUOTA_INVALID\")\n     cur.execute(\n         \"SELECT COUNT(DISTINCT project_id) FROM platform_ops_candidate.governed_provisions \"\n@@ -623,5 +634,5 @@\n     \"\"\"E10-17: Record post-run learning/performance feedback (auto_mutate_policy=False).\"\"\"\n     verify_t03_rls_context(cur)\n-    if not (0 <= score_bps <= 10000):\n+    if type(score_bps) is not int or not 0 <= score_bps <= 10000:\n         raise T03StoreError(\"E10_17_SCORE_BPS_INVALID\")\n     cur.execute(\n",
+  "api_event_chain": "Existing planned_26_router.py has xw1/validate, obligation/deadline, runtime/coordinate; exact E10 store API/event caller not established. Direct store SQL and RLS guard only.",
+  "cl05": {
+    "package_blob": "55a6d296ee20daad2cd36f4552f9feb3f4440ba3",
+    "lock_blob": "4cd33f437df85d7e74c7946a0999f76adf2e31fe",
+    "current_sharp": "0.35.5",
+    "target_sharp": "0.35.6",
+    "target_libvips": "8.18.8",
+    "reported_build": "Next 15.5.29 build/typecheck exit 0; 16 diagnostics reported; not target native build",
+    "native": "NOT_RUN"
+  },
+  "canonical_transfer": "HOLD",
+  "full_module": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "counts": {
+    "total": 179,
+    "DONE": 126,
+    "HOLD": 48,
+    "BLOCKED": 5
+  },
+  "done_delta": 0,
+  "acceptance_delta": 0,
+  "rollback": "No canonical mutation; discard local patch; normal scoped revert of evidence commit."
+}
