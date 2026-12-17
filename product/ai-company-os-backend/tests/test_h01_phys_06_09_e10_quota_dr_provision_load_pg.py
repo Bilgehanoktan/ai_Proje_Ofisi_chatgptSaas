@@ -116,11 +116,21 @@ class TestPhys06To09E10QuotaDrProvisionLoadPG(unittest.TestCase):
                 )
             conn.commit()
 
-        # Simulated mid-transaction failure rolls back all 3 schemas atomically
+        # Simulated mid-transaction failure touching ALL 3 schemas rolls back atomically (0 orphans across all 3 schemas)
         with psycopg.connect(self.app_dsn) as conn:
             try:
                 with conn.cursor() as cur:
                     _set_scope(cur, self.scope_a)
+                    # Schema 1: domain_core_candidate
+                    dom.upsert_tenant_entitlement(
+                        cur,
+                        scope=self.scope_a,
+                        entitlement_ref="ent-orphan-rb",
+                        worktype_id="WT_ORPHAN_RB",
+                        worktype_version="v1",
+                        status="ACTIVE",
+                    )
+                    # Schema 2: t02_iam_org_candidate (unit + project membership)
                     t02.upsert_org_unit(
                         cur,
                         scope=self.scope_a,
@@ -129,17 +139,51 @@ class TestPhys06To09E10QuotaDrProvisionLoadPG(unittest.TestCase):
                         team_name="Orphan",
                         parent_unit_id="dept-eng",
                     )
-                    raise RuntimeError("SIMULATED_PROVISION_FAILURE")
+                    t02.grant_project_membership(
+                        cur,
+                        scope=self.scope_a,
+                        project_id="proj-orphan-rb",
+                        principal_id="human-ceo-a",
+                        unit_id="team-orphan-rb",
+                        role_name="CEO",
+                        can_create_workitem=True,
+                        can_read_workitem=True,
+                    )
+                    # Schema 3: platform_ops_candidate
+                    e10.record_governed_team_project_provision(
+                        cur,
+                        scope=self.scope_a,
+                        provision_id="prov-orphan-rb",
+                        project_id="proj-orphan-rb",
+                        unit_id="team-orphan-rb",
+                        approved_by_principal_id="human-ceo-a",
+                        created_at_epoch=int(time.time()),
+                    )
+                    raise RuntimeError("SIMULATED_PROVISION_FAILURE_ALL_3_SCHEMAS")
             except RuntimeError:
                 conn.rollback()
 
         with psycopg.connect(self.app_dsn) as conn:
             with conn.cursor() as cur:
                 _set_scope(cur, self.scope_a)
+                # Verify 0 orphans across ALL 3 schemas
+                cur.execute(
+                    "SELECT count(*) FROM domain_core_candidate.tenant_entitlements WHERE worktype_id = 'WT_ORPHAN_RB'"
+                )
+                self.assertEqual(cur.fetchone()[0], 0)
                 cur.execute(
                     "SELECT count(*) FROM t02_iam_org_candidate.org_units WHERE unit_id = 'team-orphan-rb'"
                 )
                 self.assertEqual(cur.fetchone()[0], 0)
+                cur.execute(
+                    "SELECT count(*) FROM t02_iam_org_candidate.org_memberships WHERE project_id = 'proj-orphan-rb'"
+                )
+                self.assertEqual(cur.fetchone()[0], 0)
+                cur.execute(
+                    "SELECT count(*) FROM platform_ops_candidate.governed_provisions WHERE provision_id = 'prov-orphan-rb'"
+                )
+                self.assertEqual(cur.fetchone()[0], 0)
+                # Prior committed provision remains intact
                 cur.execute(
                     "SELECT count(*) FROM platform_ops_candidate.governed_provisions WHERE provision_id = 'prov-1'"
                 )
