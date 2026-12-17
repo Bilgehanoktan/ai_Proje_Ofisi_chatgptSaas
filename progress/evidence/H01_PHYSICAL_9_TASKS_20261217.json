@@ -1,0 +1,28 @@
+{
+  "schema_version": "h01-physical-9-tasks/v1",
+  "date": "2026-12-17",
+  "classification": "ISOLATED_DEV_PHYSICAL_PG_AND_CHROMIUM_PROOF_EXTERNAL_AUTHORITY_HOLDS_PRESERVED",
+  "raw_pytest_log": {
+    "path": "tests/evidence/H01_PHYSICAL_9_TASKS_20261217.log",
+    "sha256": "131c624084f75ed3a4486dded5c630e3251484e15ef2290ebc42454b79b5e2ed",
+    "bytes": 7864,
+    "summary": "55 passed, 0 failed, 0 skipped in 6.89s (WSL Linux Python 3.14.4 + physical PostgreSQL + CL06 psycopg 3.3.2/libpq 180007)"
+  },
+  "tasks_1_to_9": {
+    "1_E01-12": "2-connection PG FOR SHARE vs FOR UPDATE session revocation serialization (>=150ms lock proof) + PG clock_timestamp() expiry gate + fail-closed protected_authorize_and_persist_workitem HOLD",
+    "2_E08-06": "Physical PG Ed25519 custody key rotation (epoch 1->2), old-key anti-replay rejection, cross-tenant 0-row RLS + 40/40 witnessed T1/SQL/Memory PASS",
+    "3_CL06:PG": "WSL test_psycopg_connection_factory.py 8/8 PASS (pinned psycopg 3.3.2 / libpq 180007 + OCI runtime lock)",
+    "4_CL05:NATIVE": "Frontend package-lock.json 62 packages audited (optional sharp 0.35.5), tsc --noEmit EXIT 0, Next.js 15.5.29 build EXIT 0; patched Sharp 0.35.6 / libvips 8.18.8 native artifact & independent Security signoff preserved HOLD",
+    "5_CL07:FULL": "Live Next.js 15.5.29 + FastAPI + real Chromium Playwright E2E 2/2 PASS (0 page_errors, 0 server 5xx)",
+    "6_E10-09": "Physical PG atomic FOR UPDATE monthly quota + 2-thread concurrency race + idempotency receipt + 12-table product DDL RLS 2/2 PASS",
+    "7_E10-14": "Real pg_dump --format=custom -> SHA-256 -> tamper detection -> real pg_restore to fresh DR DB -> verify_product_rls_catalog() + non-superuser aios_rls_app cross-tenant 0-row readback PASS",
+    "8_E10-16": "Single-transaction atomic company + org hierarchy + project membership + governed provision + mid-tx rollback 0-orphan proof PASS",
+    "9_E10-15": "Physical PG concurrent load benchmark (8 workers x 25 = 200 RLS transactions): 1796.0 RPS, p50=3.39ms, p95=6.15ms, 0 errors PASS"
+  },
+  "preserved_external_authority_holds": [
+    "protected_prod_t1_commit_ratification",
+    "external_hsm_kms_custody_ratification",
+    "independent_security_cl05_cl06_signoff_and_patched_sharp_0356_native_artifact",
+    "main_branch_merge_and_prod_deploy"
+  ]
+}
