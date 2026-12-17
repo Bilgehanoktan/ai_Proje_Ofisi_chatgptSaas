@@ -384,3 +384,8 @@ Exact P08 source restored (d3706810); 12/12 input pins, 22/22 selected D0 local 
   6. **Yetkili Agent Runtime (Blocker 6):** `execution_coordinator.py` + `POST /api/v1/worktypes/runtime/coordinate` + `POST /api/v1/research/workitems/{workitem_id}/execute/agent` (`AGENT` oturumu + `approved_plans` + `scope_bindings` + DB-clock pre-commit + `spend_allowed=False`).
 - Doğrulama: `verify_product.py` `649/649 MATCH` (blob `b854ac532703560d746adb977d071f2d32f8cfb7`), Windows birim/HTTP süiti `41/41 PASS`, WSL CL06 factory `8/8 PASS`, fiziksel PG 16.16 OCI sıfır-mock probe `all_checks_passed=true`.
 - Dış sınırlar `HOLD` korunur: harici HSM/KMS custody, bağımsız Security CL06 onayı, korumalı PROD T1 COMMIT, ücretli sağlayıcı harcaması (`spend_allowed=false`), `main` merge ve PROD deploy. Normal scoped revert.
+
+
+## 2026-12-17 — Boil Ocean 12-priority test-source readback
+- Canonical delivery `d815366aeb56ee2633c52ce2364381b2aeaf0040`: 3 new test sources (6 test methods), summary JSON and screenshot. 162 tests + 91 subtests and 16 diagnostics are reported selected DEV results, not independent reruns or formal gates. Manifest 656 → 659, 3 exact SHA256 pins, full tree path/size verified; full checkout rehash NOT_RUN.
+- Physical fixture RLS and locally generated keys are not external authority. Test fixture destructive setup/DSN role safety, raw logs/image digest, CL05 frozen native, CL06 Security/licence, official W8 and actual MVP lifecycle remain open. Browser check is homepage smoke; TestClient is in-process. See [maintenance and evidence](../catalog/revisions/H01_BOIL_OCEAN_EVIDENCE_RECONCILIATION_20261217.json). 126/179 DONE, 48 HOLD, 5 BLOCKED; no acceptance delta. No product runtime changes. Normal scoped revert.
