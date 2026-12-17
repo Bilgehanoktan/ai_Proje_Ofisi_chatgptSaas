@@ -1,3 +1,9 @@
+# 17.12.2026 — Tarihsel/güncel durum ve bakım eşlemesi
+
+179 görev: 126 DONE, 48 HOLD, 5 BLOCKED; 141 fonksiyon; statü/kabul delta 0. Özgün durum ve task.action tarihsel kayıt olarak korunur, Güncel görev durumu ayrı görünür. 126 DONE satırının kuyruk işlemi kapalı; kalan ürün/kabul sınırı silinmez. 31 fonksiyonda scoped kaynak bildirimi, 40 fonksiyonda ilişkili test kimliği, 13 fonksiyonda exact statik unittest seçicisi; komutlar NOT_RUN, tam özgün oracle ayrı. [53 açık görev eşleme kaydı](views/13_open_task_source_test_residual.csv). Ana JSON bakım eşlemeleri maintenance.scoped_source_test_bindings altında tekil tutulur. 12/12 türetilmiş görünüm ve 179/179 durum eşitliği doğrulandı. Excel ayrı dışa aktarım adımıdır.
+
+---
+
 # 17.12.2026 — A–G fiziksel DEV kanıtı / güncel tablo
 
 Kanonik `ca8e6a7ef64ef5dd6fd3f6763f2a094c6894cfa8`; test teslimatı `4b62b236c859fcce0009158dbd5d6722b7ae467d`; manifest 660/660 path/size, 1 yeni SHA256; 659 önceki pin, tam rehash NOT_RUN. Ana JSON blob `9cfbcf20b1d311a273572696355d1a809247858a`.

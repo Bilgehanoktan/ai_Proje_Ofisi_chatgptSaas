@@ -50,3 +50,6 @@ AI Company OS: preserve INT-E01–10, T01–12, CL01–07, 125 operational funct
 
 ## AI Company OS özel H01 IV revizyonu (14.12.2026)
 [Normatif karar](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/a0eff7ed1836ba84a94a24436acbfe2345279811/decisions/CEO/H01_IV_REQUIREMENT_REMOVAL_20261214.md). Bu projede ayrı IV onayı artık zorunlu değildir. Teknik kanıt ve QA/H01; gerçek Security, lisans, root custody, IAM/ORG, tenant/fencing/T1, rollback ve negatif doğrulama korunur. Aktif envanter 141 stable function ID, 179 iş ID. GOAL JSON tek ana kayıt; tüm 12 görünüm `sheets` altında, nested workbook_views JSON Pointer alias. Excel/CSV mevcut türetme motorundan üretilir. Diğer projelere otomatik kabul politikası değişikliği yok.
+
+## 17.12.2026 — Tarihsel/güncel durum
+Özgün durum ve task.action tarihsel olarak korunur. Güncel görev durumu ve güncel kuyruk işlemi ayrı; DONE satırının güncel işlemi kapalıdır. Kaynak bildirimi, statik test seçicisi, gerçek koşum ve tam özgün oracle ayrı kaydedilir. Tekil eşlemeler ana JSON bakım alanında, ilgili kanıt CSV görünümünde saklanır.
