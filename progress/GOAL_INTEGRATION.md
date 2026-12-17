@@ -1,6 +1,8 @@
 # 17.12.2026 — Tarihsel/güncel durum ve bakım eşlemesi
 
-179 görev: 126 DONE, 48 HOLD, 5 BLOCKED; 141 fonksiyon; statü/kabul delta 0. Özgün durum ve task.action tarihsel kayıt olarak korunur, Güncel görev durumu ayrı görünür. 126 DONE satırının kuyruk işlemi kapalı; kalan ürün/kabul sınırı silinmez. 31 fonksiyonda scoped kaynak bildirimi, 40 fonksiyonda ilişkili test kimliği, 13 fonksiyonda exact statik unittest seçicisi; komutlar NOT_RUN, tam özgün oracle ayrı. [53 açık görev eşleme kaydı](views/13_open_task_source_test_residual.csv). Ana JSON bakım eşlemeleri maintenance.scoped_source_test_bindings altında tekil tutulur. 12/12 türetilmiş görünüm ve 179/179 durum eşitliği doğrulandı. Excel ayrı dışa aktarım adımıdır.
+179 görev: 126 DONE, 48 HOLD, 5 BLOCKED; 141 fonksiyon; statü/kabul delta 0. Özgün durum ve task.action tarihsel kayıt olarak korunur, Güncel görev durumu ayrı görünür. 126 DONE satırının kuyruk işlemi kapalı; kalan ürün/kabul sınırı silinmez. 31 fonksiyonda scoped kaynak bildirimi, 40 fonksiyonda ilişkili test kimliği, 13 fonksiyonda exact statik unittest seçicisi; komutlar NOT_RUN, tam özgün oracle ayrı. [53 açık görev eşleme kaydı](views/13_open_task_source_test_residual.csv). Ana JSON bakım eşlemeleri maintenance.scoped_source_test_bindings altında tekil tutulur. 12/12 türetilmiş görünüm ve 179/179 durum eşitliği doğrulandı. 
+**Güncel Excel:** [AI_Company_OS_GOAL_INTEGRATION_CURRENT.xlsx](AI_Company_OS_GOAL_INTEGRATION_CURRENT.xlsx) — 26 sayfa, kaynak GOAL blob `7c5ed39f655574df870f333bd552a7c633223c58`; kaynak/test eşleme ve 53 açık görev sayfaları dahil. [Excel bütünlük kaydı](evidence/H01_TABLE_XLSX_EXPORT_20261217.json).
+
 
 ---
 
