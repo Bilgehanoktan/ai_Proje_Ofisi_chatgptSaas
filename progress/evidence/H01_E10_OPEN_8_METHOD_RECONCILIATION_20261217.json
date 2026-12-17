@@ -12,7 +12,7 @@
   "historical_proof_path": "tests/evidence/H01_PLANNED_26_PG16_PROOF_20261213.json",
   "historical_proof_blob": "f98cf2a76f56238d369adb7bca49d9cc674694cc",
   "current_proof_blob": "0a51c86cd52b7c8359a5f1781366a646eafc06a8",
-  "historical_group_a_equal": true,
+  "historical_group_a_equal": false,
   "historical_reported_environment": "PostgreSQL 16.16 OCI / WSL bwrap / t02_run_a,t02_run_b; exact image digest, original runner and raw method log not established",
   "historical_original_method_status": "NOT_MAPPED",
   "new_local_method_file": "test_e10_scoped.py",
@@ -156,5 +156,17 @@
   },
   "done_delta": 0,
   "acceptance_delta": 0,
-  "rollback": "No canonical mutation; discard local patch; normal scoped revert of evidence commit."
+  "rollback": "No canonical mutation; discard local patch; normal scoped revert of evidence commit.",
+  "historical_seven_task_fields_equal": true,
+  "historical_field_comparison": {
+    "billing": true,
+    "worktypes": true,
+    "connector": true,
+    "observability": true,
+    "readiness": true,
+    "governed_provision": true,
+    "quota_exceeded_blocked": true,
+    "learning_feedback": true
+  },
+  "historical_other_group_change": "backup_dr differs; not one of the seven E10 task fields"
 }
