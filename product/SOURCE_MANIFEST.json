@@ -157,7 +157,7 @@
     "status": "SOURCE_TRANSFER_ONLY"
   },
   "doc_revision": "MI03-GATE03-SQL-REGRESSION-R1",
-  "file_count": 671,
+  "file_count": 672,
   "files": {
     "AI_Company_OS_Offline_Demo.html": {
       "bytes": 70327,
@@ -544,8 +544,8 @@
       "sha256": "ce51eb8e4882323f53ab43bd0a88470a7d83f081ef9b59f668803b70dfff9e12"
     },
     "ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py": {
-      "bytes": 31150,
-      "sha256": "de6ea7f064452d70b740c05bcbeb9d754ac4356c3399a38e2af4e8990ce1f8bf"
+      "bytes": 49195,
+      "sha256": "4bc300a807c49b9667aa17747a8d001acc03ca1455a1f252e46bc81ac256ae98"
     },
     "ai-company-os-backend/app/core/policy/__init__.py": {
       "bytes": 49,
@@ -670,6 +670,10 @@
     "ai-company-os-backend/app/core/transaction/postgres_lifecycle_mapping.py": {
       "bytes": 18997,
       "sha256": "3d9f09fd1e7e12a2c59432749a6089665d4001bf32a10e88fc4adabe06bd23c1"
+    },
+    "ai-company-os-backend/app/core/transaction/postgres_product_rls.py": {
+      "bytes": 6206,
+      "sha256": "1c4f3712a725b077f6a148365c3a117800658eab82e13383d1dc9107b788d998"
     },
     "ai-company-os-backend/app/core/transaction/postgres_session.py": {
       "bytes": 3936,
@@ -1163,9 +1167,41 @@
       "bytes": 4506,
       "sha256": "58a00aaf777b0963354aa7434a73a053d059e63e1e5b5264e2d3b7fae865ffef"
     },
+    "ai-company-os-backend/tests/test_h01_e10_08_11_13_17_physical_pg16.py": {
+      "bytes": 16389,
+      "sha256": "b0f5c067381bad09b157004249394f0d0cf6c57e1a7f73c70af80a1984c4f5c8"
+    },
     "ai-company-os-backend/tests/test_h01_e10_09_quota_physical_pg16_20261216.py": {
       "bytes": 8808,
       "sha256": "086a47eb584afaf134f8d7e05cdbea8a8d163698bcd76f51541958e659cde4f3"
+    },
+    "ai-company-os-backend/tests/test_h01_hold_01_02_rls_org_hierarchy_pg16.py": {
+      "bytes": 15968,
+      "sha256": "10fa76333875e744458a4996ddfa97b9e7d59eb9bb94af6752c3c98ac9ea578d"
+    },
+    "ai-company-os-backend/tests/test_h01_hold_03_04_budget_settlement_pg16.py": {
+      "bytes": 12369,
+      "sha256": "0bedea3904b9f1d67f92fcad175f2b89cd0df87c1833545616ba72e0915cf009"
+    },
+    "ai-company-os-backend/tests/test_h01_hold_05_06_iam_org_t1_commit_pg16.py": {
+      "bytes": 17378,
+      "sha256": "c92ceca8f4d3c6b5376a0c516ddde854896f683db343397392cb7a22d6bc7151"
+    },
+    "ai-company-os-backend/tests/test_h01_hold_07_09_runtime_assignment_fencing_recovery_pg16.py": {
+      "bytes": 15037,
+      "sha256": "edcc0b2fac84da93e65a7157119930359fa44b8b745a8187edb11bda7f2ddf0f"
+    },
+    "ai-company-os-backend/tests/test_h01_hold_10_model_memory_pg16.py": {
+      "bytes": 8326,
+      "sha256": "e31ac629737529b6e0d0ab5b0e6ad62cf08192db01017b8c68288ecb688868fa"
+    },
+    "ai-company-os-backend/tests/test_h01_hold_11_xw1_excel_10_fixtures_pg16.py": {
+      "bytes": 12163,
+      "sha256": "0a30aac7d7a8ade6593c1ad001406f4358e6f7dde233c383f6ddf6a0c4e72c2b"
+    },
+    "ai-company-os-backend/tests/test_h01_hold_12_obl_g01_to_g04_hob_pg16.py": {
+      "bytes": 8996,
+      "sha256": "0deec9ab1e806d1217fb82c1fc79cc71ec5adcba73786d95c63fd2a95ceacf03"
     },
     "ai-company-os-backend/tests/test_h01_lines_a_to_g_full_product_e2e_20261217.py": {
       "bytes": 24050,
@@ -1178,6 +1214,14 @@
     "ai-company-os-backend/tests/test_h01_pg_settlement_20261216.py": {
       "bytes": 7446,
       "sha256": "05c5e0dcbc9bc9923236f33d8c2567d871f9a56307ca3009ef4bfdb543aea9ab"
+    },
+    "ai-company-os-backend/tests/test_h01_phys_01_02_e01_12_e08_06_pg.py": {
+      "bytes": 11385,
+      "sha256": "8171c563c1548ae090e913bb3e16978a87abc9c06d23a01906205a0ed6e3d6e6"
+    },
+    "ai-company-os-backend/tests/test_h01_phys_06_09_e10_quota_dr_provision_load_pg.py": {
+      "bytes": 14092,
+      "sha256": "6923b474e74e99e15c70971831a48db41c00f3a324420d1c19a6904f8eff3498"
     },
     "ai-company-os-backend/tests/test_h01_residual_boundaries_20261214.py": {
       "bytes": 12162,
@@ -2802,46 +2846,6 @@
     "ai-company-os-frontend/tsconfig.json": {
       "bytes": 608,
       "sha256": "299053a646112831337334bf467678a4ce01ee365e06d68b6654af111d975e1e"
-    },
-    "ai-company-os-backend/app/core/transaction/postgres_product_rls.py": {
-      "bytes": 6095,
-      "sha256": "96d6fabd85b7d5a25b09afb0b2d0c6ef14b13c2bc1743f3bef20e23a995cefee"
-    },
-    "ai-company-os-backend/tests/test_h01_hold_01_02_rls_org_hierarchy_pg16.py": {
-      "bytes": 15968,
-      "sha256": "10fa76333875e744458a4996ddfa97b9e7d59eb9bb94af6752c3c98ac9ea578d"
-    },
-    "ai-company-os-backend/tests/test_h01_hold_03_04_budget_settlement_pg16.py": {
-      "bytes": 12369,
-      "sha256": "0bedea3904b9f1d67f92fcad175f2b89cd0df87c1833545616ba72e0915cf009"
-    },
-    "ai-company-os-backend/tests/test_h01_hold_05_06_iam_org_t1_commit_pg16.py": {
-      "bytes": 17378,
-      "sha256": "c92ceca8f4d3c6b5376a0c516ddde854896f683db343397392cb7a22d6bc7151"
-    },
-    "ai-company-os-backend/tests/test_h01_hold_07_09_runtime_assignment_fencing_recovery_pg16.py": {
-      "bytes": 15037,
-      "sha256": "edcc0b2fac84da93e65a7157119930359fa44b8b745a8187edb11bda7f2ddf0f"
-    },
-    "ai-company-os-backend/tests/test_h01_hold_10_model_memory_pg16.py": {
-      "bytes": 8326,
-      "sha256": "e31ac629737529b6e0d0ab5b0e6ad62cf08192db01017b8c68288ecb688868fa"
-    },
-    "ai-company-os-backend/tests/test_h01_hold_11_xw1_excel_10_fixtures_pg16.py": {
-      "bytes": 12163,
-      "sha256": "0a30aac7d7a8ade6593c1ad001406f4358e6f7dde233c383f6ddf6a0c4e72c2b"
-    },
-    "ai-company-os-backend/tests/test_h01_hold_12_obl_g01_to_g04_hob_pg16.py": {
-      "bytes": 8996,
-      "sha256": "0deec9ab1e806d1217fb82c1fc79cc71ec5adcba73786d95c63fd2a95ceacf03"
-    },
-    "ai-company-os-backend/tests/test_h01_phys_01_02_e01_12_e08_06_pg.py": {
-      "bytes": 11385,
-      "sha256": "8171c563c1548ae090e913bb3e16978a87abc9c06d23a01906205a0ed6e3d6e6"
-    },
-    "ai-company-os-backend/tests/test_h01_phys_06_09_e10_quota_dr_provision_load_pg.py": {
-      "bytes": 14092,
-      "sha256": "6923b474e74e99e15c70971831a48db41c00f3a324420d1c19a6904f8eff3498"
     }
   },
   "h01_e05_05_retrieval_restore_20261213": {

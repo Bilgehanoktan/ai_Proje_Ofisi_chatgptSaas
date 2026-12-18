@@ -8,7 +8,9 @@ from __future__ import annotations
 
 from datetime import date
 import hashlib
+import importlib
 import json
+import math
 import re
 from typing import Any
 
@@ -182,6 +184,60 @@ CREATE TABLE IF NOT EXISTS platform_ops_candidate.learning_feedback (
     recommendation TEXT NOT NULL,
     auto_mutate_policy BOOLEAN NOT NULL DEFAULT FALSE CHECK (auto_mutate_policy = FALSE),
     PRIMARY KEY (tenant_id, company_id, environment_id, feedback_id)
+);
+
+CREATE TABLE IF NOT EXISTS platform_ops_candidate.subscription_lifecycle_events (
+    tenant_id TEXT NOT NULL,
+    company_id TEXT NOT NULL,
+    environment_id TEXT NOT NULL,
+    event_id TEXT NOT NULL,
+    subscription_id TEXT NOT NULL,
+    from_status TEXT NOT NULL CHECK (from_status IN ('ACTIVE', 'SUSPENDED', 'HOLD')),
+    to_status TEXT NOT NULL CHECK (to_status IN ('ACTIVE', 'SUSPENDED', 'HOLD')),
+    actor_principal_id TEXT NOT NULL CHECK (length(trim(actor_principal_id)) > 0),
+    reason TEXT NOT NULL CHECK (length(trim(reason)) > 0),
+    recorded_at_epoch BIGINT NOT NULL,
+    PRIMARY KEY (tenant_id, company_id, environment_id, event_id),
+    FOREIGN KEY (tenant_id, company_id, environment_id, subscription_id)
+        REFERENCES platform_ops_candidate.subscriptions (tenant_id, company_id, environment_id, subscription_id)
+);
+
+CREATE TABLE IF NOT EXISTS platform_ops_candidate.worktype_entitlements (
+    tenant_id TEXT NOT NULL,
+    company_id TEXT NOT NULL,
+    environment_id TEXT NOT NULL,
+    entitlement_id TEXT NOT NULL,
+    subscription_id TEXT NOT NULL,
+    worktype_id TEXT NOT NULL,
+    version TEXT NOT NULL,
+    granted_by_principal_id TEXT NOT NULL CHECK (length(trim(granted_by_principal_id)) > 0),
+    status TEXT NOT NULL CHECK (status IN ('PUBLISHED_D0', 'REVOKED')),
+    published_at_epoch BIGINT NOT NULL,
+    PRIMARY KEY (tenant_id, company_id, environment_id, entitlement_id),
+    FOREIGN KEY (tenant_id, company_id, environment_id, subscription_id)
+        REFERENCES platform_ops_candidate.subscriptions (tenant_id, company_id, environment_id, subscription_id),
+    FOREIGN KEY (tenant_id, company_id, environment_id, worktype_id, version)
+        REFERENCES platform_ops_candidate.worktype_catalog (tenant_id, company_id, environment_id, worktype_id, version)
+);
+
+CREATE TABLE IF NOT EXISTS platform_ops_candidate.learning_policy_proposals (
+    tenant_id TEXT NOT NULL,
+    company_id TEXT NOT NULL,
+    environment_id TEXT NOT NULL,
+    proposal_id TEXT NOT NULL,
+    feedback_id TEXT NOT NULL,
+    target_policy_key TEXT NOT NULL CHECK (length(trim(target_policy_key)) > 0),
+    previous_revision_id TEXT NOT NULL CHECK (length(trim(previous_revision_id)) > 0),
+    candidate_revision_id TEXT NOT NULL CHECK (length(trim(candidate_revision_id)) > 0),
+    provenance_digest TEXT NOT NULL CHECK (provenance_digest ~ '^sha256:[a-f0-9]{64}$'),
+    proposer_principal_id TEXT NOT NULL CHECK (length(trim(proposer_principal_id)) > 0),
+    reviewer_principal_id TEXT,
+    status TEXT NOT NULL CHECK (status IN ('PROPOSED', 'PROMOTED_D0', 'ROLLED_BACK')),
+    auto_mutate_policy BOOLEAN NOT NULL DEFAULT FALSE CHECK (auto_mutate_policy = FALSE),
+    updated_at_epoch BIGINT NOT NULL,
+    PRIMARY KEY (tenant_id, company_id, environment_id, proposal_id),
+    FOREIGN KEY (tenant_id, company_id, environment_id, feedback_id)
+        REFERENCES platform_ops_candidate.learning_feedback (tenant_id, company_id, environment_id, feedback_id)
 );
 """ + "\n" + build_product_rls_ddl(
     "platform_ops_candidate", PRODUCT_RLS_CATALOG["platform_ops_candidate"]
@@ -641,3 +697,345 @@ def record_learning_feedback(
         (scope.tenant_id, scope.company_id, scope.environment_id, feedback_id, workitem_id, kpi_name, score_bps, recommendation),
     )
     return {"feedback_id": feedback_id, "kpi_name": kpi_name, "score_bps": score_bps, "auto_mutate_policy": False}
+
+
+_ALLOWED_SUBSCRIPTION_TRANSITIONS: dict[str, tuple[str, ...]] = {
+    "ACTIVE": ("SUSPENDED", "HOLD"),
+    "SUSPENDED": ("ACTIVE", "HOLD"),
+    "HOLD": ("ACTIVE", "SUSPENDED"),
+}
+
+
+def transition_subscription_lifecycle(
+    cur: Any,
+    *,
+    scope: T03Scope,
+    event_id: str,
+    subscription_id: str,
+    target_status: str,
+    actor_principal_id: str,
+    reason: str,
+) -> dict[str, Any]:
+    """E10-08: Server-principal-governed subscription lifecycle transition with audit event."""
+    verify_t03_rls_context(cur)
+    _require_quota_transaction(cur)
+    if type(actor_principal_id) is not str or not actor_principal_id.strip():
+        raise T03StoreError("E10_08_PRINCIPAL_REQUIRED")
+    if type(event_id) is not str or not event_id.strip():
+        raise T03StoreError("E10_08_EVENT_ID_INVALID")
+    if type(reason) is not str or not reason.strip():
+        raise T03StoreError("E10_08_REASON_REQUIRED")
+    if target_status not in ("ACTIVE", "SUSPENDED", "HOLD"):
+        raise T03StoreError("E10_08_TARGET_STATUS_INVALID")
+    key = (scope.tenant_id, scope.company_id, scope.environment_id, subscription_id)
+    cur.execute(
+        "SELECT status, tier FROM platform_ops_candidate.subscriptions "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND subscription_id = %s FOR UPDATE",
+        key,
+    )
+    row = cur.fetchone()
+    if row is None:
+        raise T03StoreConflictError("E10_08_SUBSCRIPTION_NOT_FOUND")
+    current_status, tier = row[0], row[1]
+    if target_status not in _ALLOWED_SUBSCRIPTION_TRANSITIONS.get(current_status, ()):
+        raise T03StoreConflictError(f"E10_08_INVALID_LIFECYCLE_TRANSITION:{current_status}->{target_status}")
+    cur.execute("SELECT EXTRACT(EPOCH FROM clock_timestamp())::bigint")
+    now_epoch = int(cur.fetchone()[0])
+    cur.execute(
+        "UPDATE platform_ops_candidate.subscriptions SET status = %s "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND subscription_id = %s",
+        (target_status, *key),
+    )
+    cur.execute(
+        "INSERT INTO platform_ops_candidate.subscription_lifecycle_events "
+        "(tenant_id, company_id, environment_id, event_id, subscription_id, from_status, to_status, "
+        "actor_principal_id, reason, recorded_at_epoch) "
+        "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)",
+        (scope.tenant_id, scope.company_id, scope.environment_id, event_id, subscription_id,
+         current_status, target_status, actor_principal_id.strip(), reason.strip(), now_epoch),
+    )
+    return {
+        "event_id": event_id,
+        "subscription_id": subscription_id,
+        "tier": tier,
+        "from_status": current_status,
+        "to_status": target_status,
+        "actor_principal_id": actor_principal_id.strip(),
+        "recorded_at_epoch": now_epoch,
+    }
+
+
+def publish_worktype_entitlement(
+    cur: Any,
+    *,
+    scope: T03Scope,
+    entitlement_id: str,
+    subscription_id: str,
+    worktype_id: str,
+    version: str,
+    granted_by_principal_id: str,
+) -> dict[str, Any]:
+    """E10-11: Publish canonical WorkType entitlement bound to active subscription and importable engine module."""
+    verify_t03_rls_context(cur)
+    if type(granted_by_principal_id) is not str or not granted_by_principal_id.strip():
+        raise T03StoreError("E10_11_PRINCIPAL_REQUIRED")
+    cur.execute(
+        "SELECT status, tier FROM platform_ops_candidate.subscriptions "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND subscription_id = %s",
+        (scope.tenant_id, scope.company_id, scope.environment_id, subscription_id),
+    )
+    sub = cur.fetchone()
+    if sub is None or sub[0] != "ACTIVE":
+        raise T03StoreConflictError("E10_11_SUBSCRIPTION_NOT_ACTIVE")
+    cur.execute(
+        "SELECT module_ref, status FROM platform_ops_candidate.worktype_catalog "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND worktype_id = %s AND version = %s",
+        (scope.tenant_id, scope.company_id, scope.environment_id, worktype_id, version),
+    )
+    wt = cur.fetchone()
+    if wt is None:
+        raise T03StoreConflictError("E10_11_WORKTYPE_NOT_REGISTERED")
+    module_ref, wt_status = wt[0], wt[1]
+    if wt_status != "ACTIVE_D0":
+        raise T03StoreConflictError(f"E10_11_WORKTYPE_NOT_ACTIVE:{wt_status}")
+    if not module_ref.startswith(("app.engines.", "app.api.", "app.core.")):
+        raise T03StoreError("E10_11_UNTRUSTED_MODULE_REF")
+    try:
+        importlib.import_module(module_ref)
+    except Exception as exc:
+        raise T03StoreError(f"E10_11_MODULE_UNIMPORTABLE:{module_ref}") from exc
+    cur.execute("SELECT EXTRACT(EPOCH FROM clock_timestamp())::bigint")
+    now_epoch = int(cur.fetchone()[0])
+    cur.execute(
+        "INSERT INTO platform_ops_candidate.worktype_entitlements "
+        "(tenant_id, company_id, environment_id, entitlement_id, subscription_id, worktype_id, version, "
+        "granted_by_principal_id, status, published_at_epoch) "
+        "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, 'PUBLISHED_D0', %s) "
+        "ON CONFLICT (tenant_id, company_id, environment_id, entitlement_id) "
+        "DO UPDATE SET status = 'PUBLISHED_D0', granted_by_principal_id = EXCLUDED.granted_by_principal_id, "
+        "published_at_epoch = EXCLUDED.published_at_epoch",
+        (scope.tenant_id, scope.company_id, scope.environment_id, entitlement_id, subscription_id,
+         worktype_id, version, granted_by_principal_id.strip(), now_epoch),
+    )
+    return {
+        "entitlement_id": entitlement_id,
+        "subscription_id": subscription_id,
+        "worktype_id": worktype_id,
+        "version": version,
+        "module_ref": module_ref,
+        "status": "PUBLISHED_D0",
+        "published_at_epoch": now_epoch,
+    }
+
+
+def verify_worktype_entitlement(
+    cur: Any,
+    *,
+    scope: T03Scope,
+    subscription_id: str,
+    worktype_id: str,
+    version: str,
+) -> dict[str, Any]:
+    """E10-11: Verify active subscription + published WorkType entitlement."""
+    verify_t03_rls_context(cur)
+    cur.execute(
+        "SELECT e.entitlement_id, e.status, s.status, c.module_ref, c.status "
+        "FROM platform_ops_candidate.worktype_entitlements e "
+        "JOIN platform_ops_candidate.subscriptions s "
+        "  ON s.tenant_id = e.tenant_id AND s.company_id = e.company_id "
+        " AND s.environment_id = e.environment_id AND s.subscription_id = e.subscription_id "
+        "JOIN platform_ops_candidate.worktype_catalog c "
+        "  ON c.tenant_id = e.tenant_id AND c.company_id = e.company_id "
+        " AND c.environment_id = e.environment_id AND c.worktype_id = e.worktype_id AND c.version = e.version "
+        "WHERE e.tenant_id = %s AND e.company_id = %s AND e.environment_id = %s "
+        "  AND e.subscription_id = %s AND e.worktype_id = %s AND e.version = %s",
+        (scope.tenant_id, scope.company_id, scope.environment_id, subscription_id, worktype_id, version),
+    )
+    row = cur.fetchone()
+    if row is None:
+        return {"entitled": False, "reason": "E10_11_ENTITLEMENT_NOT_FOUND"}
+    ent_id, ent_status, sub_status, module_ref, cat_status = row
+    if ent_status != "PUBLISHED_D0" or sub_status != "ACTIVE" or cat_status != "ACTIVE_D0":
+        return {"entitled": False, "entitlement_id": ent_id, "reason": "E10_11_ENTITLEMENT_INACTIVE"}
+    return {
+        "entitled": True,
+        "entitlement_id": ent_id,
+        "worktype_id": worktype_id,
+        "version": version,
+        "module_ref": module_ref,
+    }
+
+
+def record_observability_metric_server_clock(
+    cur: Any,
+    *,
+    scope: T03Scope,
+    event_id: str,
+    component: str,
+    metric_name: str,
+    metric_value: int,
+) -> dict[str, Any]:
+    """E10-13: Record real telemetry using server clock_timestamp() under RLS."""
+    verify_t03_rls_context(cur)
+    if type(metric_value) is not int or metric_value < 0:
+        raise T03StoreError("E10_13_METRIC_VALUE_INVALID")
+    cur.execute("SELECT EXTRACT(EPOCH FROM clock_timestamp())::bigint")
+    now_epoch = int(cur.fetchone()[0])
+    cur.execute(
+        "INSERT INTO platform_ops_candidate.observability_events "
+        "(tenant_id, company_id, environment_id, event_id, component, metric_name, metric_value, recorded_at_epoch) "
+        "VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
+        (scope.tenant_id, scope.company_id, scope.environment_id, event_id, component, metric_name, metric_value, now_epoch),
+    )
+    return {
+        "event_id": event_id,
+        "component": component,
+        "metric_name": metric_name,
+        "metric_value": metric_value,
+        "recorded_at_epoch": now_epoch,
+    }
+
+
+def query_observability_and_evaluate_alerts(
+    cur: Any,
+    *,
+    scope: T03Scope,
+    reader_principal_id: str,
+    component: str,
+    metric_name: str,
+    alert_threshold: int,
+) -> dict[str, Any]:
+    """E10-13: Authorized telemetry read and fail-closed threshold alert evaluation (no external egress)."""
+    verify_t03_rls_context(cur)
+    if type(reader_principal_id) is not str or not reader_principal_id.strip():
+        raise T03StoreError("E10_13_READER_PRINCIPAL_REQUIRED")
+    if type(alert_threshold) is not int or alert_threshold < 0:
+        raise T03StoreError("E10_13_THRESHOLD_INVALID")
+    cur.execute(
+        "SELECT metric_value FROM platform_ops_candidate.observability_events "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
+        "  AND component = %s AND metric_name = %s ORDER BY metric_value ASC",
+        (scope.tenant_id, scope.company_id, scope.environment_id, component, metric_name),
+    )
+    values = [int(r[0]) for r in cur.fetchall()]
+    if not values:
+        return {
+            "component": component,
+            "metric_name": metric_name,
+            "count": 0,
+            "max_value": None,
+            "p95_value": None,
+            "alert_state": "NO_DATA",
+            "external_alert_egress_allowed": False,
+        }
+    idx = min(len(values) - 1, max(0, math.ceil(0.95 * len(values)) - 1))
+    p95_val = values[idx]
+    max_val = values[-1]
+    alert_state = "ALERT_TRIGGERED" if p95_val > alert_threshold else "OK"
+    return {
+        "component": component,
+        "metric_name": metric_name,
+        "reader_principal_id": reader_principal_id.strip(),
+        "count": len(values),
+        "max_value": max_val,
+        "p95_value": p95_val,
+        "alert_threshold": alert_threshold,
+        "alert_state": alert_state,
+        "external_alert_egress_allowed": False,
+    }
+
+
+def propose_learning_promotion(
+    cur: Any,
+    *,
+    scope: T03Scope,
+    proposal_id: str,
+    feedback_id: str,
+    target_policy_key: str,
+    previous_revision_id: str,
+    candidate_revision_id: str,
+    provenance_digest: str,
+    proposer_principal_id: str,
+) -> dict[str, Any]:
+    """E10-17: Propose governed policy/performance promotion bound to feedback provenance (auto_mutate_policy=False)."""
+    verify_t03_rls_context(cur)
+    if type(proposer_principal_id) is not str or not proposer_principal_id.strip():
+        raise T03StoreError("E10_17_PROPOSER_REQUIRED")
+    if type(provenance_digest) is not str or not re.fullmatch(r"sha256:[a-f0-9]{64}", provenance_digest):
+        raise T03StoreError("E10_17_PROVENANCE_INVALID")
+    cur.execute(
+        "SELECT workitem_id FROM platform_ops_candidate.learning_feedback "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND feedback_id = %s",
+        (scope.tenant_id, scope.company_id, scope.environment_id, feedback_id),
+    )
+    if cur.fetchone() is None:
+        raise T03StoreConflictError("E10_17_FEEDBACK_NOT_FOUND")
+    cur.execute("SELECT EXTRACT(EPOCH FROM clock_timestamp())::bigint")
+    now_epoch = int(cur.fetchone()[0])
+    cur.execute(
+        "INSERT INTO platform_ops_candidate.learning_policy_proposals "
+        "(tenant_id, company_id, environment_id, proposal_id, feedback_id, target_policy_key, "
+        "previous_revision_id, candidate_revision_id, provenance_digest, proposer_principal_id, "
+        "reviewer_principal_id, status, auto_mutate_policy, updated_at_epoch) "
+        "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, NULL, 'PROPOSED', FALSE, %s)",
+        (scope.tenant_id, scope.company_id, scope.environment_id, proposal_id, feedback_id,
+         target_policy_key.strip(), previous_revision_id.strip(), candidate_revision_id.strip(),
+         provenance_digest, proposer_principal_id.strip(), now_epoch),
+    )
+    return {
+        "proposal_id": proposal_id,
+        "feedback_id": feedback_id,
+        "status": "PROPOSED",
+        "auto_mutate_policy": False,
+        "updated_at_epoch": now_epoch,
+    }
+
+
+def decide_learning_promotion(
+    cur: Any,
+    *,
+    scope: T03Scope,
+    proposal_id: str,
+    decision: str,
+    reviewer_principal_id: str,
+) -> dict[str, Any]:
+    """E10-17: Governed SoD promotion (PROMOTED_D0) or rollback (ROLLED_BACK) to previous_revision_id."""
+    verify_t03_rls_context(cur)
+    if type(reviewer_principal_id) is not str or not reviewer_principal_id.strip():
+        raise T03StoreError("E10_17_REVIEWER_REQUIRED")
+    if decision not in ("PROMOTED_D0", "ROLLED_BACK"):
+        raise T03StoreError("E10_17_DECISION_INVALID")
+    cur.execute(
+        "SELECT status, proposer_principal_id, previous_revision_id, candidate_revision_id "
+        "FROM platform_ops_candidate.learning_policy_proposals "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND proposal_id = %s FOR UPDATE",
+        (scope.tenant_id, scope.company_id, scope.environment_id, proposal_id),
+    )
+    row = cur.fetchone()
+    if row is None:
+        raise T03StoreConflictError("E10_17_PROPOSAL_NOT_FOUND")
+    cur_status, proposer, prev_rev, cand_rev = row
+    if reviewer_principal_id.strip() == proposer:
+        raise T03StoreConflictError("E10_17_SOD_SELF_APPROVAL_FORBIDDEN")
+    if decision == "PROMOTED_D0" and cur_status != "PROPOSED":
+        raise T03StoreConflictError(f"E10_17_INVALID_TRANSITION:{cur_status}->{decision}")
+    if decision == "ROLLED_BACK" and cur_status != "PROMOTED_D0":
+        raise T03StoreConflictError(f"E10_17_INVALID_TRANSITION:{cur_status}->{decision}")
+    cur.execute("SELECT EXTRACT(EPOCH FROM clock_timestamp())::bigint")
+    now_epoch = int(cur.fetchone()[0])
+    cur.execute(
+        "UPDATE platform_ops_candidate.learning_policy_proposals "
+        "SET status = %s, reviewer_principal_id = %s, updated_at_epoch = %s "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND proposal_id = %s",
+        (decision, reviewer_principal_id.strip(), now_epoch,
+         scope.tenant_id, scope.company_id, scope.environment_id, proposal_id),
+    )
+    active_revision = cand_rev if decision == "PROMOTED_D0" else prev_rev
+    return {
+        "proposal_id": proposal_id,
+        "status": decision,
+        "active_revision_id": active_revision,
+        "reviewer_principal_id": reviewer_principal_id.strip(),
+        "auto_mutate_policy": False,
+        "updated_at_epoch": now_epoch,
+    }
