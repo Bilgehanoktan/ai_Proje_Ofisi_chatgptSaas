@@ -53,3 +53,7 @@ AI Company OS: preserve INT-E01–10, T01–12, CL01–07, 125 operational funct
 
 ## 17.12.2026 — Tarihsel/güncel durum
 Özgün durum ve task.action tarihsel olarak korunur. Güncel görev durumu ve güncel kuyruk işlemi ayrı; DONE satırının güncel işlemi kapalıdır. Kaynak bildirimi, statik test seçicisi, gerçek koşum ve tam özgün oracle ayrı kaydedilir. Tekil eşlemeler ana JSON bakım alanında, ilgili kanıt CSV görünümünde saklanır.
+
+
+## 18.12.2026 — Mimari kaynak ile uygulama seçimi ayrımı
+Her fonksiyon değişikliğinde tam Design Master ve yürürlükteki onaylı kararın exact revizyon/satır/hash bağını, kaynak kod ve test oracle eşlemesini ayrı doğrula. Öneri/taslak, D0 veri modeli veya mevcut kodun varlığı normatif gereksinim değildir. Uygulama algoritması ve DB kilit/izolasyon seçimi ancak mevcut sözleşme ve etkilenmiş test kanıtıyla aktarılır; varsayım mimari karar olarak yazılmaz. İlgili özgün RT regresyonu, doğrudan ürün oracle yerine geçirilmez. Scoped DEV DONE, gerçek ürün HOLD ve NOT_RUN ayrımı korunur. E10-16 örneği ana GOAL kaydındaki `h01_e10_16_architecture_reconciliation_20261218`. Bu bakım kuralı yeni mimari, yetki, payda veya kabul hükmü değildir.

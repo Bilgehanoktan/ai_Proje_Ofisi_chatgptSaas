@@ -1017,3 +1017,14 @@ Kanonik `651175bc` → [`fdebe074`](https://github.com/Bilgehanoktan/ai_Proje_Of
 - [Kanıt ve hash envanteri](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/ac4f81be1a4ca7e50f25e113d9cac56157280dc0/progress/evidence/H01_E10_14_PHYSICAL_PG_20261215.json): 10/10 ek fiziksel D0 PASS, gerçek pg_dump/pg_restore, 10 tablo/20 sentetik satır, test-only RLS, restart readback, cleanup PASS. Önceki 2/2 guard tekrar edilmedi.
 - Özgün RT-051/055/058; ürün direct-login RLS, gerçek restore provenance ve yetkisi, ürün restore doğrulaması, onaylı RPO/RTO SLA. 10/10 fiziksel D0 tekrar edilmez; yalnız eksik özgün oracle veya değişen kaynak.
 - 179 ID: 126 DONE, 48 HOLD, 5 BLOCKED; 53 açık, READY 0. DONE/kabul delta 0. Ürün kodu değişmedi.
+
+
+## 18.12.2026 — E10-16 mimari uzlaştırma
+Snapshot: `2026-12-18-e10-16-architecture-realignment`. Kanonik ürün `eb78246bcb856f9f39f52a4dc6c57cf008a3fede`, manifest değişmedi; yeni fiziksel koşum yok. SCOPED_DEV_EVIDENCE: D0 provision audit/kota ret ve bildirilen tek transaction rollback; gerçek principal, entitlement, ORG/project writer, iki-yazıcı kota oracle ve ürün kabulü HOLD. Yeni test kredisi 0.
+
+- v135 RC1 L74326–74334 (izolasyon/kilit seçimi açık, atomik invariant); L107435–107477, L107533–107550 (abonelik/entitlement/grant ayrımı; taslak veri sözleşmesi); L117206–117223 (tasarım önerisi, ayrı kapılar). v142 aday L75194 ve karşılıkları. DEC-30 §4 / roadmap Faz 6–8; 0158 L93699–93726: authoritative scope ve revocation. Özgün RT-001/008/010 korunur.
+- D0 audit ile gerçek ORG/project creation ayrıştır. Mevcut SQL ORDER BY subscription_id LIMIT 1 ve COUNT→INSERT aralığı yarış riski taşır; canlı incident olarak doğrulanmadı. Onaylı entitlement/revision ve T02/ORG/T1 writer sözleşmesini izle.
+- Önce mevcut entitlement/ORG/project/T1 bağlantılarını doğrula; ayrı motor yok. max_projects, tek abonelik, advisory lock ve READ COMMITTED mimari zorunluluk değildir. Önceki aktarılmamış E10-16 hunk geri çekildi; uygulama seçimi ve exact iki bağlantılı fiziksel test bekleniyor.
+- RT-001/008/010 ilişkili özgün regresyonlardır (unpublished AgentDefinition deny; pinli aktif plan; yetki artırma deny), doğrudan provisioning/kota oracle değildir. E10-16 exact ürün oracle NOT_MAPPED/NOT_RUN: yetkili create+readback; iptal/çapraz scope deny; iki eşzamanlı son-kota talebi (en fazla bir commit); rollback sonrası kapasite; aynı talep replay/UNKNOWN readback. Yeni normatif RT ID yok.
+- H01/T02 sunucu principal + güncel ORG yetkisi ve entitlement revizyonu; gerçek ORG/project writer ile aynı T1 sınırında atomik kota, idempotency/fence, rollback ve UNKNOWN readback. Kota boyutu/abonelik seçimi onaylı sözleşmeden; izolasyon/kilit tekniği gerçek yarış testiyle doğrulanmalı.
+- 179 stable ID; 163 scoped DONE / 16 HOLD korunur; E10-16 gerçek ürün HOLD. Yeni görev, test kredisi veya kabul artışı yok. XLSX eski export; güncel ana JSON/CSV ve etkilenen views/07/08/10/11 esas. Normal scoped revert.
