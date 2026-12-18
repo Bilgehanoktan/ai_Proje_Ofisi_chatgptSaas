@@ -348,7 +348,8 @@ def record_billing_entry_d0(
 ) -> dict[str, Any]:
     """E10-10: Record server-measured billing entry (charge_allowed=False; external invoicing HOLD)."""
     verify_t03_rls_context(cur)
-    if measured_micro_usd < 0 or not provenance_digest.startswith("sha256:"):
+    if (type(measured_micro_usd) is not int or not 0 <= measured_micro_usd <= 2**63 - 1
+            or type(provenance_digest) is not str or re.fullmatch(r"sha256:[a-f0-9]{64}", provenance_digest) is None):
         raise T03StoreError("E10_10_BILLING_INVALID")
     cur.execute(
         "INSERT INTO platform_ops_candidate.billing_ledger "
@@ -470,6 +471,9 @@ def record_readiness_probe(
 ) -> dict[str, Any]:
     """E10-15: Record D0 load/readiness probe (prod_deploy_allowed=False)."""
     verify_t03_rls_context(cur)
+    if (type(target_rps) is not int or not 1 <= target_rps <= 2**31 - 1
+            or type(p95_ms) is not int or not 0 <= p95_ms <= 2**31 - 1):
+        raise T03StoreError("E10_15_READINESS_INVALID")
     status = "PASS_D0" if p95_ms <= 500 else "HOLD"
     cur.execute(
         "INSERT INTO platform_ops_candidate.readiness_probes "
@@ -628,7 +632,7 @@ def record_learning_feedback(
 ) -> dict[str, Any]:
     """E10-17: Record post-run learning/performance feedback (auto_mutate_policy=False)."""
     verify_t03_rls_context(cur)
-    if not (0 <= score_bps <= 10000):
+    if type(score_bps) is not int or not 0 <= score_bps <= 10000:
         raise T03StoreError("E10_17_SCORE_BPS_INVALID")
     cur.execute(
         "INSERT INTO platform_ops_candidate.learning_feedback "
