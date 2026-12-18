@@ -36229,9 +36229,9 @@
   "last_reporting_update": "2026-12-18",
   "current_verified_product_snapshot": {
     "ref": "integration/product-dev",
-    "sha": "0a1f56bc18ddba4300739173b2a7f45b67836e16",
-    "manifest_entries": 670,
-    "manifest_blob": "8291815fb4298e2a3cb7dad639096186f77f3de0",
+    "sha": "eb78246bcb856f9f39f52a4dc6c57cf008a3fede",
+    "manifest_entries": 671,
+    "manifest_blob": "afd973cf190179200975d3e74d6bd1363904cb64",
     "classification": "LATEST_REPORTING_SNAPSHOT_NOT_FULL_ACCEPTANCE"
   },
   "h01_table_status_maintenance_20261217": {
@@ -36325,5 +36325,37 @@
       "classification": "LATEST_REPORTING_SNAPSHOT_NOT_FULL_ACCEPTANCE"
     },
     "goal_blob": "e892b94d631602fc2b4c4f468a5b2cffa8a36907"
+  },
+  "h01_e10_exact_value_boundaries_20261218": {
+    "date": "2026-12-18",
+    "classification": "EXACT_SOURCE_AND_LOCAL_D0_NO_ACCEPTANCE_PROMOTION",
+    "previous_canonical": "0a1f56bc18ddba4300739173b2a7f45b67836e16",
+    "canonical": "eb78246bcb856f9f39f52a4dc6c57cf008a3fede",
+    "tree": "456bc7843032bed24371feb225c71aeaaf34ab9a",
+    "manifest_blob": "afd973cf190179200975d3e74d6bd1363904cb64",
+    "manifest_entries": 671,
+    "full_byte_sha256_match": 671,
+    "extra_product_paths": 0,
+    "prior_full_byte_sha256_match": 670,
+    "scoped_functions": {
+      "E10-10": "Exact bigint/digest guard; no charge",
+      "E10-15": "Exact INTEGER readiness guard; no deploy",
+      "E10-17": "Exact integer KPI guard; no policy mutation"
+    },
+    "baseline": "0/3",
+    "candidate": "3/3 imported module cursor/RLS doubles",
+    "existing_regression": "28/28",
+    "new_independent_test_credit": 0,
+    "reported_wsl_3_3": "unchanged; raw log absent",
+    "ai_brain": "reported only; not rerun",
+    "physical_pg": "NOT_RUN",
+    "task_delta": 0,
+    "acceptance_delta": 0,
+    "counts": {
+      "HOLD": 16,
+      "DONE": 163
+    },
+    "receipt": "https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/eb78246bcb856f9f39f52a4dc6c57cf008a3fede/catalog/revisions/H01_E10_VALUE_BOUNDARIES_20261218.json",
+    "rollback": "scoped revert of product and governance independently"
   }
 }

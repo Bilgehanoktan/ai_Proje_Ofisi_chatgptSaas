@@ -1,3 +1,11 @@
+# 18.12.2026 — Güncel fonksiyon ve bakım durumu
+
+Snapshot: `2026-12-18-e10-boundaries-eb78246b`; kanonik ürün `eb78246bcb856f9f39f52a4dc6c57cf008a3fede`, manifest `afd973cf190179200975d3e74d6bd1363904cb64`. Tam SHA-256 ve bayt uzunluğu 671/671 MATCH, fazladan ürün dosyası 0. 179 sabit ID: 163 DONE, 16 HOLD, 0 BLOCKED, 0 READY. Bu tur statü/kabul delta 0; E10-10/15/17 exact guard kanonik; 3/3 imported module D0, 28/28 önceki yöntem regresyonu. Ham WSL log yok; AI-BRAIN bildirimi ayrı; yeni bağımsız test kredisi 0. [Kaynak ve test kanıtı](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/eb78246bcb856f9f39f52a4dc6c57cf008a3fede/catalog/revisions/H01_E10_VALUE_BOUNDARIES_20261218.json).
+
+12 türetilmiş JSON/CSV görünümü aynı snapshot; [16 açık görev](views/13_open_task_source_test_residual.csv), [141 fonksiyon](GOAL_INTEGRATION.csv), [bakım](views/10_maintenance.csv). Fiziksel XLSX önceki export olup bu tur yeniden üretilmedi. Önceki kayıtlar tarihsel.
+
+---
+
 # 17.12.2026 — E10 sekiz açık görev: ek kanıt eşlemesi (KISMİ EŞİTLEME)
 
 Snapshot: `2026-12-17-e10-open8-evidence-sync-partial`; ürün `ca8e6a7ef64ef5dd6fd3f6763f2a094c6894cfa8`. 179 sabit ID: 126 DONE, 48 HOLD, 5 BLOCKED, 53 açık; statü/kabul delta 0. 7 E10 fonksiyonu ve CL05:NATIVE satırı güncellendi. Dört fonksiyonun aday yaması ve 13/13 fragment PASS (baseline 8/13) kaydedildi; özgün fiziksel test yöntemleri NOT_MAPPED, tam modül/PG NOT_RUN, kanonik aktarım HOLD. CL05 kanonik sharp 0.35.5, hedef 0.35.6/libvips 8.18.8 native NOT_RUN. [Kanıt ve metotlar](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/5df0d9427eccd87183403c9a2b6e14bdec9911be/progress/evidence/H01_E10_OPEN_8_METHOD_RECONCILIATION_20261217.json).
