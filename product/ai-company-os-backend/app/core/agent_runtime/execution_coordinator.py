@@ -20,8 +20,11 @@ from typing import Any
 
 from app.core.agent_runtime.lifecycle import TERMINAL, RunState
 from app.core.orchestrator.postgres_e03_e04_e09_execution_store import (
+    list_in_flight_runs_for_recovery as pg_list_in_flight_runs_for_recovery,
     list_ready_tasks as pg_list_ready_tasks,
+    reconcile_budget_ledger_and_runs as pg_reconcile_budget_ledger_and_runs,
     register_dag_task as pg_register_dag_task,
+    reopen_dag_task_for_retry as pg_reopen_dag_task_for_retry,
     reserve_budget_and_admit_agent_run as pg_reserve_budget_and_admit_agent_run,
     revoke_agent_run_lease as pg_revoke_agent_run_lease,
     settle_agent_run_terminal as pg_settle_agent_run_terminal,
@@ -243,6 +246,19 @@ class AgentRunExecutionCoordinator:
         rec.state = RunState.CANCELLED
         self._active_task_run.pop(rec.task_id, None)
         self._record_event("RUN_CANCELLED", rec)
+        return rec
+
+    def fail_run(self, *, run_id: str, lease_fence: int, reason_code: str) -> AgentRunRecord:
+        rec = self._require_fenced_run(run_id, lease_fence)
+        if rec.unknown_outcome:
+            raise ExecutionCoordinatorError("UNKNOWN_AUTO_RETRY_FORBIDDEN", decision="HOLD")
+        if type(reason_code) is not str or not reason_code:
+            raise ExecutionCoordinatorError("FAIL_REASON_INVALID")
+        if rec.state not in (RunState.ADMITTED, RunState.RUNNING):
+            raise ExecutionCoordinatorError(f"RUN_INVALID_TRANSITION:{rec.state.value}->FAILED")
+        rec.state = RunState.FAILED
+        self._active_task_run.pop(rec.task_id, None)
+        self._record_event("RUN_FAILED", rec, extra={"reason_code": reason_code})
         return rec
 
     def mark_unknown_outcome(self, *, run_id: str, lease_fence: int, reason: str) -> AgentRunRecord:
@@ -718,4 +734,41 @@ class PostgresExecutionBridge:
             actual_micro_usd=actual_micro_usd,
             expected_fence_epoch=expected_fence_epoch,
             expected_project_id=self.project_id,
+        )
+
+    def reopen_task(
+        self,
+        cursor: Any,
+        *,
+        workitem_id: str,
+        task_id: str,
+        reason_code: str,
+    ) -> dict[str, Any]:
+        return pg_reopen_dag_task_for_retry(
+            cursor,
+            scope=self.scope,
+            project_id=self.project_id,
+            workitem_id=workitem_id,
+            task_id=task_id,
+            reason_code=reason_code,
+        )
+
+    def list_in_flight_runs(
+        self,
+        cursor: Any,
+        *,
+        workitem_id: str | None = None,
+    ) -> list[dict[str, Any]]:
+        return pg_list_in_flight_runs_for_recovery(
+            cursor,
+            scope=self.scope,
+            project_id=self.project_id,
+            workitem_id=workitem_id,
+        )
+
+    def reconcile_budget(self, cursor: Any) -> dict[str, Any]:
+        return pg_reconcile_budget_ledger_and_runs(
+            cursor,
+            scope=self.scope,
+            project_id=self.project_id,
         )

@@ -580,3 +580,104 @@ def reconcile_budget_ledger_and_runs(
         "spend_allowed": False,
         "cost_provenance": "SAMPLE_ESTIMATOR_D0_NO_PAID_SPEND",
     }
+
+
+def reopen_dag_task_for_retry(
+    cursor: Any,
+    *,
+    scope: T03Scope,
+    project_id: str,
+    workitem_id: str,
+    task_id: str,
+    reason_code: str,
+) -> dict[str, Any]:
+    """E03-10/E04-06: Safely reopen a CANCELLED/FAILED DAG task back to PENDING after lease release."""
+    if type(scope) is not T03Scope:
+        raise T03StoreError("E03_SCOPE_INVALID")
+    _req_tok(project_id, "E03_PROJECT_ID_INVALID")
+    _req_tok(workitem_id, "E03_WORKITEM_ID_INVALID")
+    _req_tok(task_id, "E03_TASK_ID_INVALID")
+    _req_tok(reason_code, "E03_REASON_INVALID")
+    verify_t03_rls_context(cursor)
+
+    cursor.execute(
+        "SELECT state, version FROM execution_candidate.dag_tasks "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
+        "  AND project_id = %s AND workitem_id = %s AND task_id = %s FOR UPDATE",
+        (scope.tenant_id, scope.company_id, scope.environment_id, project_id, workitem_id, task_id),
+    )
+    row = cursor.fetchone()
+    if row is None:
+        raise T03StoreError("E03_TASK_NOT_FOUND")
+    cur_state, cur_version = row[0], int(row[1])
+    if cur_state not in ("CANCELLED", "FAILED"):
+        raise T03StoreConflictError(f"E03_TASK_NOT_REOPENABLE:{cur_state}")
+
+    cursor.execute(
+        "SELECT run_id FROM execution_candidate.agent_runs "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
+        "  AND project_id = %s AND workitem_id = %s AND task_id = %s "
+        "  AND state IN ('ADMITTED_HOLD', 'RUNNING') FOR SHARE",
+        (scope.tenant_id, scope.company_id, scope.environment_id, project_id, workitem_id, task_id),
+    )
+    if cursor.fetchone() is not None:
+        raise T03StoreConflictError("E04_ACTIVE_RUN_EXISTS")
+
+    new_version = cur_version + 1
+    cursor.execute(
+        "UPDATE execution_candidate.dag_tasks "
+        "SET state = 'PENDING', version = %s "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
+        "  AND project_id = %s AND workitem_id = %s AND task_id = %s",
+        (new_version, scope.tenant_id, scope.company_id, scope.environment_id, project_id, workitem_id, task_id),
+    )
+    return {
+        "project_id": project_id,
+        "workitem_id": workitem_id,
+        "task_id": task_id,
+        "previous_state": cur_state,
+        "state": "PENDING",
+        "version": new_version,
+        "reason_code": reason_code,
+    }
+
+
+def list_in_flight_runs_for_recovery(
+    cursor: Any,
+    *,
+    scope: T03Scope,
+    project_id: str,
+    workitem_id: str | None = None,
+) -> list[dict[str, Any]]:
+    """E04-06/E04-12: Return ADMITTED_HOLD/RUNNING runs under RLS for crash recovery reconciliation."""
+    if type(scope) is not T03Scope:
+        raise T03StoreError("E04_SCOPE_INVALID")
+    _req_tok(project_id, "E04_PROJECT_INVALID")
+    extra_sql = ""
+    extra_args: tuple[str, ...] = ()
+    if workitem_id is not None:
+        _req_tok(workitem_id, "E04_WORKITEM_INVALID")
+        extra_sql = " AND workitem_id = %s"
+        extra_args = (workitem_id,)
+    verify_t03_rls_context(cursor)
+
+    cursor.execute(
+        "SELECT workitem_id, task_id, run_id, agent_instance_id, fence_epoch, reserved_micro_usd, state "
+        "FROM execution_candidate.agent_runs "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
+        "  AND project_id = %s AND state IN ('ADMITTED_HOLD', 'RUNNING')"
+        + extra_sql + " ORDER BY workitem_id, task_id, run_id",
+        (scope.tenant_id, scope.company_id, scope.environment_id, project_id) + extra_args,
+    )
+    return [
+        {
+            "workitem_id": r[0],
+            "task_id": r[1],
+            "run_id": r[2],
+            "agent_instance_id": r[3],
+            "fence_epoch": int(r[4]),
+            "reserved_micro_usd": int(r[5]),
+            "state": r[6],
+        }
+        for r in cursor.fetchall()
+    ]
