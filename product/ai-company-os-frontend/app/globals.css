@@ -43,3 +43,54 @@ main{margin:0 auto;padding:clamp(16px,2vw,30px);max-width:1800px}
 .engine-fallback{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}.engine-fallback img{width:100%;height:100%;object-fit:contain;min-height:0}.engine-fallback span{position:absolute;bottom:8px;left:8px;right:8px;background:#101b29e8;padding:8px;border-radius:6px;font-size:11px}
 .engine-stations{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.engine-stations button{font-size:11px}.route-controls{border-top:1px solid var(--line);padding-top:12px}.route-controls label{display:flex;align-items:center;gap:6px;font-size:11px}.route-controls select{max-width:100%;font-size:12px}.shell-office .engine-frame{max-height:calc(100dvh - 240px)}
 @media(max-width:680px){.shell-office .engine-frame{max-height:none}.office-engine-preview{padding:8px}.engine-frame{min-height:150px}.route-controls .chips{align-items:flex-start}}
+
+
+/* Faz 19: Strengthened CEO Command Center, CEO-03 Decision Box & 267-Agent Executive Studio Polish */
+:root{--ceo-bg:#090f1a;--ceo-surface:#111b2c;--ceo-surface-2:#162338;--ceo-border:#253650;--ceo-teal:#2dd4bf;--ceo-amber:#f59e0b}
+.panel+.panel,.ceo-hero+.panel,.panel+.ceo-hero{margin-top:16px}
+.ceo-hero{background:linear-gradient(165deg,#132136 0%,#0e1726 68%);border:1px solid var(--ceo-border);border-top:2px solid rgba(45,212,191,.55);border-radius:16px;padding:22px;margin:16px 0;box-shadow:0 14px 36px rgba(0,0,0,.28)}
+.ceo-hero-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.ceo-hero-title{font-size:clamp(20px,2.1vw,25px);font-weight:700;letter-spacing:-.45px;margin:0;color:#f3f8fc}
+.ceo-hero-sub{margin:6px 0 0;color:#9eb3c9;font-size:13.5px;max-width:74ch;line-height:1.55}
+.ceo-hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn-accent{background:linear-gradient(180deg,#1f6f6a,#175551)!important;border-color:#2dd4bf!important;color:#ecfffc!important;font-weight:650}
+.btn-accent:hover{border-color:#5eead4!important;background:linear-gradient(180deg,#25827c,#1b625d)!important}
+.btn-subtle{width:100%;font-size:12px;background:#152538;border-color:#2d4360;color:#d6e6f5}
+.btn-subtle:hover{border-color:#2dd4bf;color:#ffffff}
+.ceo-kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.ceo-kpi-card{background:rgba(15,25,41,.82);border:1px solid var(--ceo-border);border-radius:12px;padding:15px 16px;display:flex;flex-direction:column;gap:4px}
+.ceo-kpi-card.ceo-kpi-amber{border-color:rgba(245,158,11,.42)}
+.ceo-kpi-card.ceo-kpi-teal{border-color:rgba(45,212,191,.42)}
+.ceo-kpi-label{font-size:12px;color:#9bb0c6;font-weight:550}
+.ceo-kpi-value{font-size:clamp(26px,2.5vw,32px);font-weight:750;letter-spacing:-.8px;font-variant-numeric:tabular-nums;color:#f4f9fd;line-height:1.15;margin:2px 0}
+.ceo-kpi-card small{font-size:11.5px;color:#8ba1b8}
+.ceo-directive-box{background:rgba(11,18,31,.72);border:1px solid var(--ceo-border);border-radius:12px;padding:16px}
+.ceo-badge-soft{font-size:11.5px;color:#7ee7d8;background:rgba(45,212,191,.1);border:1px solid rgba(45,212,191,.28);border-radius:999px;padding:4px 10px}
+.ceo-textarea,.ceo-input{width:100%;padding:10px 12px;border-radius:9px;border:1px solid #304563;background:#0c1524;color:#edf3f9;font:inherit;line-height:1.45}
+.ceo-textarea:focus,.ceo-input:focus{outline:2px solid #2dd4bf;outline-offset:1px;border-color:#2dd4bf}
+.ceo-rec-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;padding:9px 11px;border-radius:9px;background:rgba(22,35,56,.65);border:1px solid #22324a}
+.ceo-rec-label{font-size:12px;color:#9ab0c7;font-weight:600;margin-right:4px}
+.ceo-rec-chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 9px;border-radius:999px;background:#101c2e;border:1px solid #2a3e5a;color:#e6f0f9}
+.ceo-rec-chip small{color:#8fa6be}
+.ceo-dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+.ceo-dispatch-result{margin-top:12px;padding:14px;border-radius:10px;background:#101d30;border:1px solid rgba(45,212,191,.35)}
+.ceo-decision-list{display:grid;gap:12px;margin-top:14px}
+.ceo-decision-card{background:#121e31;border:1px solid var(--ceo-border);border-radius:12px;padding:15px}
+.ceo-decision-card.is-pending{border-left:3px solid #f59e0b}
+.ceo-decision-card.is-resolved{border-left:3px solid #10b981;opacity:.92}
+.ceo-decision-controls{display:grid;grid-template-columns:minmax(220px,1fr) minmax(200px,1.2fr) auto;gap:8px;margin-top:10px;align-items:center}
+.ceo-resolved-meta{font-size:12.5px;color:#a7f3d0;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.25);border-radius:8px;padding:8px 10px;margin-top:8px}
+.ceo-status-tag{font-size:11px;font-weight:650;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.tag-amber{background:rgba(245,158,11,.14);color:#fcd34d;border:1px solid rgba(245,158,11,.38)}
+.tag-emerald{background:rgba(16,185,129,.14);color:#6ee7b7;border:1px solid rgba(16,185,129,.38)}
+.tag-slate{background:rgba(148,163,184,.12);color:#cbd5e1;border:1px solid rgba(148,163,184,.28)}
+.dept-pill-strip{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.dept-pill-strip button{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:6px 10px;min-height:34px;border-radius:999px}
+.ceo-catalog-toolbar{display:grid;grid-template-columns:minmax(220px,2fr) repeat(3,minmax(140px,1fr));gap:8px;margin:10px 0 14px}
+.catalog-267-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:8px}
+.catalog-agent-card{background:#121e31;border:1px solid var(--ceo-border);border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:space-between}
+.catalog-agent-card.is-active{background:#112432;border-color:rgba(16,185,129,.42)}
+.cap-chip{font-size:11px;padding:2px 8px;border-radius:6px;background:#0c1524;border:1px solid #263852;color:#9cc2df}
+.catalog-active-loc{font-size:12px;color:#6ee7b7;padding:7px 9px;border-radius:8px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.22)}
+@media(max-width:1180px){.ceo-kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.catalog-267-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ceo-catalog-toolbar{grid-template-columns:1fr 1fr}.ceo-decision-controls{grid-template-columns:1fr}}
+@media(max-width:680px){.ceo-kpi-grid,.catalog-267-grid,.ceo-catalog-toolbar{grid-template-columns:1fr}.ceo-hero{padding:14px}}
