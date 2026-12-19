@@ -1,0 +1,72 @@
+name: Linux CI — Backend (PG16 + POSIX) & Frontend Build
+
+on:
+  push:
+    branches: [main, integration/product-dev]
+  pull_request:
+    branches: [main, integration/product-dev]
+
+jobs:
+  manifest-and-backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: aios
+          POSTGRES_PASSWORD: aios_test_pw
+          POSTGRES_DB: aios_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U aios -d aios_test"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Verify SOURCE_MANIFEST.json integrity
+        run: |
+          python - <<'PY'
+          import hashlib, json, pathlib
+          root = pathlib.Path('product')
+          files = json.loads((root / 'SOURCE_MANIFEST.json').read_text(encoding='utf-8'))['files']
+          missing = [r for r in files if not (root / r).exists()]
+          mismatch = [
+              r for r, m in files.items()
+              if (root / r).exists() and (
+                  len((root / r).read_bytes()) != m['bytes']
+                  or hashlib.sha256((root / r).read_bytes()).hexdigest() != m['sha256']
+              )
+          ]
+          print(f'MANIFEST: total={len(files)} missing={len(missing)} mismatch={len(mismatch)}')
+          assert not missing and not mismatch
+          PY
+      - name: Install backend dependencies
+        working-directory: product/ai-company-os-backend
+        run: |
+          pip install --no-cache-dir -r requirements.txt -r requirements-test.txt psycopg[binary]==3.3.10 cryptography==51.0.1
+      - name: Run full backend test suite (including PG16 & POSIX/symlink tests)
+        working-directory: product/ai-company-os-backend
+        env:
+          AIOS_PG16_DSN: postgresql://aios:aios_test_pw@127.0.0.1:5432/aios_test
+        run: |
+          python -m unittest discover -s tests -q
+
+  frontend-build-and-diagnostics:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install, Typecheck, Build & Diagnostics
+        working-directory: product/ai-company-os-frontend
+        run: |
+          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+          npm run typecheck
+          npm run build
+          npm run test:diagnostics

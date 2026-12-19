@@ -15,7 +15,7 @@ from typing import Any
 from urllib.parse import urlparse
 
 from fastapi import APIRouter
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 
 from app.core.agent_runtime.execution_coordinator import ExecutionCoordinatorError
 from app.core.orchestrator.local_ai_workflow import run_multi_agent_local_ai_workflow
@@ -31,6 +31,7 @@ _NO_STORE = {"Cache-Control": "no-store"}
 
 _LOCK = threading.Lock()
 _PILOT_TASKS: list[dict[str, Any]] = []
+_PILOT_EVENTS: list[dict[str, Any]] = []
 _AGENT_OFFICE_STATE: dict[str, dict[str, Any]] = {
     "agent-researcher-1": {"agent_instance_id": "agent-researcher-1", "role": "researcher", "desk": "DESK-RES-01", "state": "IDLE", "last_workitem_id": None, "last_tokens": 0, "last_latency_ms": 0},
     "agent-analyst-1": {"agent_instance_id": "agent-analyst-1", "role": "analyst", "desk": "DESK-ANA-01", "state": "IDLE", "last_workitem_id": None, "last_tokens": 0, "last_latency_ms": 0},
@@ -119,6 +120,17 @@ def run_pilot_task(body: dict[str, Any]) -> JSONResponse:
                     "last_latency_ms": st["latency_ms"],
                     "is_real_local_model": st["is_real_local_model"],
                 }
+            _PILOT_EVENTS.append({
+                "seq": len(_PILOT_EVENTS) + 1,
+                "event_type": "AGENT_STAGE_COMPLETED",
+                "workitem_id": result["workitem_id"],
+                "agent_instance_id": aid,
+                "role": st["role"],
+                "state": "COMPLETED",
+                "tokens": st["input_tokens"] + st["output_tokens"],
+                "latency_ms": st["latency_ms"],
+                "is_real_local_model": st["is_real_local_model"],
+            })
 
     return JSONResponse(summary, status_code=200, headers=_NO_STORE)
 
@@ -157,4 +169,32 @@ def get_pilot_office_state() -> JSONResponse:
         },
         status_code=200,
         headers=_NO_STORE,
+    )
+
+
+@router.get("/events/stream")
+def stream_pilot_office_events(max_events: int = 10) -> StreamingResponse:
+    """Alan 03: Server-Sent Events (SSE) snapshot stream for live Virtual Office agent transitions."""
+    import json
+
+    limit = max(1, min(int(max_events), 50))
+
+    def _gen():
+        with _LOCK:
+            agents = list(_AGENT_OFFICE_STATE.values())
+            recent = list(_PILOT_EVENTS[-limit:])
+            completed = len(_PILOT_TASKS)
+        snapshot = {
+            "event_type": "OFFICE_SNAPSHOT",
+            "completed_workitems": completed,
+            "agents": agents,
+        }
+        yield f"event: office_snapshot\ndata: {json.dumps(snapshot, ensure_ascii=False)}\n\n"
+        for ev in recent:
+            yield f"event: agent_transition\ndata: {json.dumps(ev, ensure_ascii=False)}\n\n"
+
+    return StreamingResponse(
+        _gen(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"},
     )

@@ -45,6 +45,7 @@ export default function LivePilotOfficePanel({compact = false}: {compact?: boole
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [officeState, setOfficeState] = useState<OfficeStateResponse | null>(null);
   const [lastResult, setLastResult] = useState<PilotRunResponse | null>(null);
+  const [sseEventsCount, setSseEventsCount] = useState(0);
 
   const refreshOffice = useCallback(async () => {
     try {
@@ -60,6 +61,23 @@ export default function LivePilotOfficePanel({compact = false}: {compact?: boole
 
   useEffect(() => {
     void refreshOffice();
+    if (typeof EventSource === 'undefined') return;
+    const es = new EventSource('/api/pilot/events');
+    es.addEventListener('office_snapshot', (ev: MessageEvent) => {
+      try {
+        const snap = JSON.parse(String(ev.data)) as OfficeStateResponse;
+        if (Array.isArray(snap.agents)) setOfficeState(snap);
+        setSseEventsCount(c => c + 1);
+      } catch {
+        // ignore malformed stream frame
+      }
+    });
+    es.addEventListener('agent_transition', () => {
+      setSseEventsCount(c => c + 1);
+    });
+    return () => {
+      es.close();
+    };
   }, [refreshOffice]);
 
   async function runWorkflow() {
@@ -105,6 +123,7 @@ export default function LivePilotOfficePanel({compact = false}: {compact?: boole
       </div>
       <p className="sub">
         3 uzmanlık ajanı (Araştırma → Analiz → Raporlama + bağımsız QA) doğrudan yerel backend ve Ollama üzerinden çalışır. Harici harcama ve dış veri aktarımı kapalıdır.
+        <span data-testid="pilot-sse-badge"> · Canlı SSE olayları: {sseEventsCount}</span>
       </p>
 
       <div style={{display: 'grid', gap: '0.6rem', marginBottom: '0.9rem'}}>

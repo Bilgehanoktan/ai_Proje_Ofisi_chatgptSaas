@@ -146,5 +146,13 @@ from app.api.commercial_activation_router import router as commercial_activation
 app.include_router(commercial_activation_router)
 
 
+from app.api.saas_self_serve_router import router as saas_self_serve_router
+app.include_router(saas_self_serve_router)
+
+
+from app.api.department_modules_router import router as department_modules_router
+app.include_router(department_modules_router)
+
+
 from app.api.multi_floor_office_router import router as multi_floor_office_router
 app.include_router(multi_floor_office_router)
