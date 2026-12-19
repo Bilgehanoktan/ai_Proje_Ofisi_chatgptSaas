@@ -140,3 +140,7 @@ app.include_router(live_studios_router)
 
 from app.api.pilot_local_ai_router import router as pilot_local_ai_router
 app.include_router(pilot_local_ai_router)
+
+
+from app.api.commercial_activation_router import router as commercial_activation_router
+app.include_router(commercial_activation_router)
