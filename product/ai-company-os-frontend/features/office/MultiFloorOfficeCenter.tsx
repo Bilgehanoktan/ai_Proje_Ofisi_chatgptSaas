@@ -683,10 +683,6 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
               aria-pressed={isSelected}
               data-testid={`floor-tab-${f.floor_id}`}
               onClick={() => void handleSelectFloor(f.floor_id)}
-              style={{
-                border: isSelected ? '2px solid #38bdf8' : '1px solid var(--border, #3c465e)',
-                fontWeight: isSelected ? 700 : 500,
-              }}
             >
               {f.name} · [{f.lifecycle}] ({f.visible_agent_count} ajan)
             </button>
@@ -730,17 +726,9 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
         </div>
       )}
 
-      {/* Interactive 3D Virtual Office (default) or 2D Architectural SVG Floor Plan */}
-      <div style={{display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) minmax(260px, 1fr)', gap: '0.9rem', alignItems: 'start'}}>
-        <div
-          style={{
-            background: '#0b1220',
-            borderRadius: '10px',
-            border: '1px solid #26324d',
-            padding: '0.6rem',
-            overflowX: 'auto',
-          }}
-        >
+      {/* Interactive 3D Atelier Virtual Office (default) or 2D Architectural SVG Floor Plan */}
+      <div className="office-stage-layout">
+        <div className="office-stage-frame">
           {floorSnapshot ? (
             renderMode === '3d' ? (
               <Office3DViewport

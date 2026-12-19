@@ -7,22 +7,23 @@ import {
   type FloorHitLabel,
   type Office3DFloorLayer,
   type Office3DRouteStep,
+  type Office3DTheme,
 } from './office3dEngine';
 
 const DEFAULT_CAMERA: Camera3D = {
-  yaw: 0.66,
+  yaw: 0.74,
   pitch: 0.62,
-  zoom: 1.22,
+  zoom: 1.04,
   panX: 0,
-  panY: 10,
+  panY: -18,
 };
 
 const TOWER_CAMERA: Camera3D = {
-  yaw: 0.62,
-  pitch: 0.34,
-  zoom: 0.68,
-  panX: 34,
-  panY: 6,
+  yaw: 0.68,
+  pitch: 0.28,
+  zoom: 0.56,
+  panX: 52,
+  panY: -4,
 };
 
 export default function Office3DViewport({
@@ -56,6 +57,7 @@ export default function Office3DViewport({
   });
 
   const [towerMode, setTowerMode] = useState(false);
+  const [theme, setTheme] = useState<Office3DTheme>('atelier');
   const [autoOrbit, setAutoOrbit] = useState(false);
   const [camera, setCamera] = useState<Camera3D>(DEFAULT_CAMERA);
   const [hoveredAgentId, setHoveredAgentId] = useState<string | null>(null);
@@ -74,7 +76,7 @@ export default function Office3DViewport({
       if (!canvas) return;
       const rect = canvas.getBoundingClientRect();
       const cssW = Math.max(320, Math.floor(rect.width));
-      const cssH = Math.max(340, Math.floor(rect.height));
+      const cssH = Math.max(360, Math.floor(rect.height));
       const dpr = Math.min(2, window.devicePixelRatio || 1);
       if (canvas.width !== Math.floor(cssW * dpr) || canvas.height !== Math.floor(cssH * dpr)) {
         canvas.width = Math.floor(cssW * dpr);
@@ -86,9 +88,10 @@ export default function Office3DViewport({
       ctx.save();
       ctx.scale(dpr, dpr);
       const timeSec = (nowMs - startMs) * 0.001;
-      const activeCam = autoOrbit && !reducedMotion && !dragRef.current.active
-        ? {...cameraRef.current, yaw: cameraRef.current.yaw + timeSec * 0.22}
-        : cameraRef.current;
+      const activeCam =
+        autoOrbit && !reducedMotion && !dragRef.current.active
+          ? {...cameraRef.current, yaw: cameraRef.current.yaw + timeSec * 0.2}
+          : cameraRef.current;
 
       hitsRef.current = renderOffice3DFrame({
         ctx,
@@ -97,6 +100,7 @@ export default function Office3DViewport({
         camera: activeCam,
         layers,
         towerMode,
+        theme,
         selectedFloorId,
         selectedAgentId,
         hoveredAgentId,
@@ -116,7 +120,7 @@ export default function Office3DViewport({
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, [layers, towerMode, autoOrbit, selectedFloorId, selectedAgentId, hoveredAgentId, running, routeSteps, camera]);
+  }, [layers, towerMode, theme, autoOrbit, selectedFloorId, selectedAgentId, hoveredAgentId, running, routeSteps, camera]);
 
   function switchTower(enable: boolean) {
     setTowerMode(enable);
@@ -167,14 +171,12 @@ export default function Office3DViewport({
     const mx = e.clientX - rect.left;
     const my = e.clientY - rect.top;
 
-    // Check 3D agent click first
     const hitAgent = hitsRef.current.agentHits.find(h => Math.hypot(mx - h.sx, my - h.sy) <= h.radius);
     if (hitAgent) {
       onSelectAgent(hitAgent.agent_instance_id, hitAgent.floor_id);
       return;
     }
 
-    // Check 3D floor wing label click in tower mode
     const hitFloor = hitsRef.current.floorLabels.find(
       f => mx >= f.sx && mx <= f.sx + f.w && my >= f.sy && my <= f.sy + f.h
     );
@@ -214,15 +216,33 @@ export default function Office3DViewport({
           </button>
           <button
             type="button"
+            aria-pressed={theme === 'atelier'}
+            data-testid="office-3d-theme-atelier-btn"
+            onClick={() => setTheme('atelier')}
+            title="Atelier Mimari (sıcak meşe, taş zemin, kurumsal insan karakterler)"
+          >
+            Atelier Mimari
+          </button>
+          <button
+            type="button"
+            aria-pressed={theme === 'cyber'}
+            data-testid="office-3d-theme-cyber-btn"
+            onClick={() => setTheme('cyber')}
+            title="Gece Siber 3D görünüm alternatifi"
+          >
+            Gece Siber
+          </button>
+          <button
+            type="button"
             aria-pressed={autoOrbit}
             data-testid="office-3d-orbit-btn"
             onClick={() => setAutoOrbit(v => !v)}
           >
-            {autoOrbit ? 'Dönüşü Durdur' : '360° Otomatik Döndür'}
+            {autoOrbit ? 'Dönüşü Durdur' : '360° Döndür'}
           </button>
         </div>
 
-        <div className="chips" style={{gap: '0.35rem'}}>
+        <div className="chips" style={{gap: '0.3rem'}}>
           <button
             type="button"
             onClick={() => setCamera(towerMode ? TOWER_CAMERA : DEFAULT_CAMERA)}
@@ -242,7 +262,7 @@ export default function Office3DViewport({
             onClick={() => setCamera(prev => ({...prev, yaw: prev.yaw + 0.45}))}
             aria-label="Kamerayı döndür"
           >
-            ↻ Döndür
+            ↻
           </button>
           <button
             type="button"
@@ -265,19 +285,23 @@ export default function Office3DViewport({
         <canvas
           ref={canvasRef}
           data-testid="office-3d-canvas"
-          aria-label="Etkileşimli 3D Çok Katlı AI Ofis Sahnesi"
+          aria-label="3D Çok Katlı Atelier Sanal Ofis Sahnesi"
           className="office-3d-canvas"
-          style={{cursor: hoveredAgentId ? 'pointer' : dragRef.current.active ? 'grabbing' : 'grab'}}
+          style={{cursor: hoveredAgentId ? 'pointer' : 'grab'}}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
+          onPointerCancel={() => {
+            dragRef.current.active = false;
+          }}
           onWheel={handleWheel}
         />
         <div className="office-3d-hud">
-          <span>Sürükle: 360° 3D Kamera · Tekerlek: Yakınlaştır · Tıkla: 3D Ajan Seç</span>
           <span>
-            {towerMode ? 'Çok Katlı 3D Kule Kesiti' : `Aktif Kat 3D · ${selectedFloorId}`} · Asansör Portalı Aktif
+            {theme === 'atelier' ? 'Atelier Mimari 3D' : 'Gece Siber 3D'} ·{' '}
+            {towerMode ? `Çok Katlı Kule (${layers.length} kat)` : 'Aktif Kat Kesiti'}
           </span>
+          <span>Sürükle: 360° döndür · Tekerlek: yakınlaştır · Karaktere tıkla: ajan detayı</span>
         </div>
       </div>
     </div>
