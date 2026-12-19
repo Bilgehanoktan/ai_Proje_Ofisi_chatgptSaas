@@ -1,0 +1,24 @@
+{
+  "schema_version": "faz8.h01.decision.v1",
+  "date": "2026-12-19",
+  "decided_by": "H01 (Repo Owner)",
+  "source_branch": "integration/product-dev",
+  "target_branch": "main",
+  "verified_evidence_commit": "d7f9a896",
+  "decision": "APPROVED_MERGE_TO_MAIN_AND_FREE_LOCAL_PILOT",
+  "operating_mode": {
+    "free_local_ai_active": true,
+    "local_provider": "OLLAMA (127.0.0.1:11434, qwen2.5-coder:3b / 7b)",
+    "paid_infrastructure_ready_behind_gate": true,
+    "paid_adapters_prepared": ["OPENAI (CloudAdapterHoldStub)", "GOOGLE/GEMINI (CloudAdapterHoldStub)"],
+    "billing_quota_infrastructure_ready": ["E10-08 subscription lifecycle", "E10-09 monthly quota", "E09 budget reserve/settlement"],
+    "spend_allowed": false,
+    "external_egress": false,
+    "commercial_charging_allowed": false
+  },
+  "manifest_files_verified": 681,
+  "tests_verified": {
+    "unified_backend_with_live_pg_and_ollama": "1797 total, 1777 PASS, 0 FAIL, 0 ERROR, 20 SKIP",
+    "live_three_tier_chromium_e2e": "4/4 suites PASS (Line A-G, Boil 11-12, 17/17 diagnostics, 6/6 pages)"
+  }
+}
