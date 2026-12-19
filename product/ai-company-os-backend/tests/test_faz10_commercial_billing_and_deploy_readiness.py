@@ -63,6 +63,8 @@ class Faz10CommercialBillingAndDeployTests(unittest.TestCase):
         self.assertIn("127.0.0.1:3000:3000", compose)
         self.assertIn('AICOS_PAID_BILLING_ENABLED: "0"', compose)
         self.assertIn('AICOS_CLOUD_LLM_ENABLED: "0"', compose)
+        self.assertIn('AICOS_D0_BACKEND_HOST: "backend"', compose)
+        self.assertIn('AICOS_DOCKER_INTERNAL_PG: "1"', compose)
 
 
 if __name__ == "__main__":

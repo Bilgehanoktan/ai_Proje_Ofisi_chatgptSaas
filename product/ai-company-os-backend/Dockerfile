@@ -9,7 +9,7 @@ WORKDIR /app
 
 RUN useradd --create-home --shell /usr/sbin/nologin aios
 COPY requirements.txt /app/requirements.txt
-RUN pip install --no-cache-dir -r /app/requirements.txt
+RUN pip install --no-cache-dir -r /app/requirements.txt psycopg[binary]==3.3.10 cryptography==51.0.1
 
 COPY . /app
 RUN chown -R aios:aios /app

@@ -103,7 +103,10 @@ def _open_research_pg_conn(dsn_override: str | None = None) -> Any:
     host = info.get("host", "")
     if info.get("hostaddr") or info.get("service"):
         raise HTTPException(status_code=503, detail={"outcome": "HOLD", "reason": "RESEARCH_PG_UNSAFE_DSN_HOLD"})
-    if host not in ("127.0.0.1", "::1") and not host.startswith("/"):
+    allowed_hosts = {"127.0.0.1", "::1"}
+    if os.environ.get("AICOS_DOCKER_INTERNAL_PG") == "1":
+        allowed_hosts.add("postgres")
+    if host not in allowed_hosts and not host.startswith("/"):
         raise HTTPException(status_code=503, detail={"outcome": "HOLD", "reason": "RESEARCH_PG_LOCAL_ONLY_HOLD"})
     try:
         return psycopg.connect(dsn, autocommit=False, connect_timeout=3)

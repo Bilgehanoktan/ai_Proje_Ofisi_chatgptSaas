@@ -1,4 +1,4 @@
-import {localBackendPort} from '../../../../../../features/mvp/localBackend';
+import {localBackendOrigin} from '../../../../../../features/mvp/localBackend';
 import {beforeDeadline,cancelResponse} from '../../../../../../features/mvp/readBoundedD0Json';
 
 export const dynamic = 'force-dynamic';
@@ -28,7 +28,7 @@ export async function GET(
       if (val !== null && val !== '') qs.set(key, val);
     }
     const signal = AbortSignal.timeout(2500);
-    const target = `http://127.0.0.1:${localBackendPort()}/api/v1/research/workitems/${encodeURIComponent(workitemId)}/projection?${qs.toString()}`;
+    const target = `${localBackendOrigin()}/api/v1/research/workitems/${encodeURIComponent(workitemId)}/projection?${qs.toString()}`;
     const res = await beforeDeadline(
       fetch(target, {
         method: 'GET',
