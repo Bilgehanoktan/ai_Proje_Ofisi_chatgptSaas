@@ -1,0 +1,43 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-aios}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set_local_or_staging_password}
+      POSTGRES_DB: ${POSTGRES_DB:-aios_pilot}
+    volumes:
+      - aios_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-aios} -d ${POSTGRES_DB:-aios_pilot}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./ai-company-os-backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      AICOS_PAID_BILLING_ENABLED: "0"
+      AICOS_CLOUD_LLM_ENABLED: "0"
+      AICOS_D0_RESEARCH_PG_DSN: "postgresql://${POSTGRES_USER:-aios}:${POSTGRES_PASSWORD:?set_local_or_staging_password}@postgres:5432/${POSTGRES_DB:-aios_pilot}"
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  frontend:
+    build:
+      context: ./ai-company-os-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      AICOS_D0_BACKEND_PORT: "8000"
+    ports:
+      - "127.0.0.1:3000:3000"
+
+volumes:
+  aios_pgdata:
