@@ -203,9 +203,12 @@ class TestPhys06To09E10QuotaDrProvisionLoadPG(unittest.TestCase):
         if not pg_dump or not pg_restore:
             self.skipTest("pg_dump/pg_restore not in PATH")
 
-        dr_db = "aios_phys_dr_restore"
-        dr_dsn = PG_DSN.rsplit("/", 1)[0] + "/" + dr_db
-        dr_app_dsn = dr_dsn.replace("aios:aios_test_pw@", "aios_rls_app:aios_rls_pw@")
+        from uuid import uuid4
+        from psycopg.conninfo import make_conninfo
+
+        dr_db = "aios_phys_dr_" + uuid4().hex
+        dr_dsn = make_conninfo(PG_DSN, dbname=dr_db)
+        dr_app_dsn = make_conninfo(self.app_dsn, dbname=dr_db)
 
         with tempfile.TemporaryDirectory() as td:
             dump_file = os.path.join(td, "backup.dump")
@@ -223,10 +226,9 @@ class TestPhys06To09E10QuotaDrProvisionLoadPG(unittest.TestCase):
             self.assertNotEqual(art_sha, tampered_sha)
 
             # Create fresh DR target DB and restore
-            admin_dsn = PG_DSN.rsplit("/", 1)[0] + "/postgres"
+            admin_dsn = make_conninfo(PG_DSN, dbname="postgres")
             with psycopg.connect(admin_dsn, autocommit=True) as conn:
                 with conn.cursor() as cur:
-                    cur.execute(f"DROP DATABASE IF EXISTS {dr_db}")
                     cur.execute(f"CREATE DATABASE {dr_db} OWNER aios")
 
             try:

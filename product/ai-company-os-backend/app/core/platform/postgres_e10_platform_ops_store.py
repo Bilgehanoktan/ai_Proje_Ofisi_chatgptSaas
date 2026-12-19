@@ -319,6 +319,9 @@ def _quota_receipt(cur: Any, key: tuple[str, str, str, str], idempotency_key: st
             "remaining_micro_usd": cap - consumed, "idempotency_key": idempotency_key, "replayed": True}
 
 
+_STATUS_UNSET = object()
+
+
 def upsert_subscription(
     cur: Any,
     *,
@@ -327,14 +330,16 @@ def upsert_subscription(
     tier: str,
     max_projects: int,
     max_monthly_micro_usd: int,
-    status: str = "ACTIVE",
+    status: str | object = _STATUS_UNSET,
 ) -> dict[str, Any]:
-    """E10-08/09: Update cap without resetting active usage; archive closed periods."""
+    """Initialize status on insert. Existing status changes require a lifecycle event."""
     verify_t03_rls_context(cur)
     _require_quota_transaction(cur)
     if type(subscription_id) is not str or not subscription_id.strip():
         raise T03StoreError("E10_09_SUBSCRIPTION_ID_INVALID")
-    if tier not in ("D0_SANDBOX", "PILOT", "ENTERPRISE") or status not in ("ACTIVE", "SUSPENDED", "HOLD"):
+    initial_status = "ACTIVE" if status is _STATUS_UNSET else status
+    if (tier not in ("D0_SANDBOX", "PILOT", "ENTERPRISE")
+            or type(initial_status) is not str or initial_status not in ("ACTIVE", "SUSPENDED", "HOLD")):
         raise T03StoreError("E10_08_SUBSCRIPTION_INVALID")
     if (type(max_projects) is not int or not 1 <= max_projects <= 2**31 - 1
             or type(max_monthly_micro_usd) is not int or not 0 <= max_monthly_micro_usd <= 2**63 - 1):
@@ -346,23 +351,25 @@ def upsert_subscription(
         "quota_period_start, monthly_consumed_micro_usd) "
         "VALUES (%s, %s, %s, %s, %s, %s, %s, %s, date_trunc('month', clock_timestamp() AT TIME ZONE 'UTC')::date, 0) "
         "ON CONFLICT (tenant_id, company_id, environment_id, subscription_id) DO NOTHING",
-        (*key, tier, status, max_projects, max_monthly_micro_usd),
+        (*key, tier, initial_status, max_projects, max_monthly_micro_usd),
     )
-    cap, _, period, consumed, old_period, old_consumed = _locked_monthly_quota(cur, key)
+    cap, stored_status, period, consumed, old_period, old_consumed = _locked_monthly_quota(cur, key)
+    if status is not _STATUS_UNSET and initial_status != stored_status:
+        raise T03StoreConflictError("E10_08_LIFECYCLE_REQUIRED")
     if max_monthly_micro_usd < consumed:
         raise T03StoreConflictError("E10_09_CAP_BELOW_CONSUMED")
     _archive_quota_period(cur, key, cap, period, old_period, old_consumed)
     cur.execute(
         "UPDATE platform_ops_candidate.subscriptions "
-        "SET tier = %s, status = %s, max_projects = %s, max_monthly_micro_usd = %s, "
+        "SET tier = %s, max_projects = %s, max_monthly_micro_usd = %s, "
         "quota_period_start = %s, monthly_consumed_micro_usd = %s "
         "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s AND subscription_id = %s "
         "RETURNING monthly_consumed_micro_usd",
-        (tier, status, max_projects, max_monthly_micro_usd, period, consumed, *key),
+        (tier, max_projects, max_monthly_micro_usd, period, consumed, *key),
     )
     if cur.fetchone() != (consumed,):
         raise T03StoreConflictError("E10_09_QUOTA_WRITE_HOLD")
-    return {"subscription_id": subscription_id, "tier": tier, "status": status, "max_projects": max_projects,
+    return {"subscription_id": subscription_id, "tier": tier, "status": stored_status, "max_projects": max_projects,
             "max_monthly_micro_usd": max_monthly_micro_usd, "quota_period_start": period.isoformat(),
             "monthly_consumed_micro_usd": consumed, "remaining_micro_usd": max_monthly_micro_usd - consumed}
 

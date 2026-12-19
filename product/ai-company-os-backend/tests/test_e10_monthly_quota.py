@@ -82,6 +82,25 @@ class MonthlyQuotaTests(unittest.TestCase):
             with self.assertRaises(T03StoreError): self.consume(cur, amount)
             cur.execute.assert_not_called()
 
+    def test_cap_update_preserves_inactive_subscription(self):
+        for state in ("SUSPENDED", "HOLD"):
+            with self.subTest(state=state):
+                cur = Mock()
+                cur.fetchone.side_effect = [(100, state, DEC, 80), (DEC,), (80,)]
+                result = self.update(cur, 150)
+                self.assertEqual(result["status"], state)
+                self.assertNotIn("status =", cur.execute.call_args.args[0])
+
+    def test_explicit_status_change_requires_lifecycle_event(self):
+        cur = Mock()
+        cur.connection.autocommit = False
+        cur.fetchone.side_effect = [(100, "SUSPENDED", DEC, 80), (JAN,)]
+        with self.assertRaisesRegex(T03StoreConflictError, "LIFECYCLE_REQUIRED"):
+            p.upsert_subscription(cur, scope=self.scope, subscription_id="s",
+                                  tier="PILOT", max_projects=2,
+                                  max_monthly_micro_usd=150, status="ACTIVE")
+        self.assertEqual(cur.execute.call_count, 3)
+
     def test_upsert_does_not_replenish_same_period(self):
         cur = Mock(); cur.fetchone.side_effect = [(100,"ACTIVE",DEC,80),(DEC,),(80,)]
         out = self.update(cur, 150)
