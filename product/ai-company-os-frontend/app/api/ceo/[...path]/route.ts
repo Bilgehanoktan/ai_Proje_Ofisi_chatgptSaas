@@ -1,0 +1,78 @@
+import {localBackendOrigin} from '../../../../features/mvp/localBackend';
+
+export const dynamic = 'force-dynamic';
+const headers = {'Cache-Control': 'no-store'};
+
+const ALLOWED_GET_PATTERNS = [
+  /^summary$/,
+  /^catalog\/agents$/,
+  /^decisions$/,
+];
+
+const ALLOWED_POST_PATTERNS = [
+  /^catalog\/recommend$/,
+  /^catalog\/agents\/[a-zA-Z0-9_-]+\/hire$/,
+  /^directives\/dispatch$/,
+  /^decisions\/[a-zA-Z0-9_-]+\/resolve$/,
+];
+
+function joinSafePath(segments: string[] | undefined): string | null {
+  if (!Array.isArray(segments) || segments.length === 0 || segments.length > 5) return null;
+  for (const seg of segments) {
+    if (!/^[a-zA-Z0-9_-]{1,80}$/.test(seg)) return null;
+  }
+  return segments.join('/');
+}
+
+export async function GET(request: Request, context: {params: Promise<{path: string[]}>}) {
+  const {path} = await context.params;
+  const rel = joinSafePath(path);
+  if (!rel || !ALLOWED_GET_PATTERNS.some(re => re.test(rel))) {
+    return Response.json({outcome: 'REJECTED', reason: 'CEO_ROUTE_NOT_ALLOWED'}, {status: 404, headers});
+  }
+  try {
+    const url = new URL(request.url);
+    const qs = url.search ? url.search : '';
+    const res = await fetch(`${localBackendOrigin()}/api/v1/ceo/${rel}${qs}`, {
+      method: 'GET',
+      headers: {Accept: 'application/json'},
+      cache: 'no-store',
+      redirect: 'error',
+      signal: AbortSignal.timeout(10000),
+    });
+    const text = await res.text();
+    return new Response(text, {
+      status: res.status,
+      headers: {...headers, 'Content-Type': 'application/json'},
+    });
+  } catch {
+    return Response.json({outcome: 'HOLD', reason: 'CEO_BACKEND_UNREACHABLE'}, {status: 503, headers});
+  }
+}
+
+export async function POST(request: Request, context: {params: Promise<{path: string[]}>}) {
+  const {path} = await context.params;
+  const rel = joinSafePath(path);
+  if (!rel || !ALLOWED_POST_PATTERNS.some(re => re.test(rel))) {
+    return Response.json({outcome: 'REJECTED', reason: 'CEO_ROUTE_NOT_ALLOWED'}, {status: 404, headers});
+  }
+  try {
+    const raw = await request.text();
+    const timeoutMs = rel === 'directives/dispatch' ? 120000 : 10000;
+    const res = await fetch(`${localBackendOrigin()}/api/v1/ceo/${rel}`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+      body: raw,
+      cache: 'no-store',
+      redirect: 'error',
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    const text = await res.text();
+    return new Response(text, {
+      status: res.status,
+      headers: {...headers, 'Content-Type': 'application/json'},
+    });
+  } catch {
+    return Response.json({outcome: 'HOLD', reason: 'CEO_BACKEND_UNREACHABLE'}, {status: 503, headers});
+  }
+}
