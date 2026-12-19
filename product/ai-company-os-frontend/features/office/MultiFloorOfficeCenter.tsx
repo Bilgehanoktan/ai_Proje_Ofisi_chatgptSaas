@@ -1,5 +1,7 @@
 "use client";
 import {useCallback, useEffect, useId, useMemo, useState} from 'react';
+import Office3DViewport from './Office3DViewport';
+import type {Office3DFloorLayer} from './office3dEngine';
 
 type FloorSummary = {
   floor_id: string;
@@ -232,6 +234,8 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
   const [overview, setOverview] = useState<WorldOverview | null>(null);
   const [selectedFloorId, setSelectedFloorId] = useState<string>('floor-0');
   const [floorSnapshot, setFloorSnapshot] = useState<FloorSnapshot | null>(null);
+  const [floorCache, setFloorCache] = useState<Record<string, FloorSnapshot>>({});
+  const [renderMode, setRenderMode] = useState<'3d' | '2d'>('3d');
   const [selectedAgentId, setSelectedAgentId] = useState<string | null>(null);
   const [connectivity, setConnectivity] = useState<'FRESH' | 'STALE'>('FRESH');
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
@@ -265,6 +269,7 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
       if (res.status === 200) {
         const snap = (await res.json()) as FloorSnapshot;
         setFloorSnapshot(snap);
+        setFloorCache(prev => ({...prev, [floorId]: snap}));
         setConnectivity('FRESH');
       } else {
         setConnectivity('STALE');
@@ -286,6 +291,25 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
         const finalFloor = exists ? target : (data.floors[0]?.floor_id ?? 'floor-0');
         setSelectedFloorId(finalFloor);
         await loadFloorSnapshot(finalFloor);
+        // Pre-fetch other authorized floors in background for 3D Multi-Floor Tower view
+        void Promise.all(
+          data.floors
+            .filter(f => f.floor_id !== finalFloor)
+            .map(async f => {
+              try {
+                const r = await fetch(`/api/office/floors/${encodeURIComponent(f.floor_id)}/snapshot`, {
+                  method: 'GET',
+                  cache: 'no-store',
+                });
+                if (r.status === 200) {
+                  const s = (await r.json()) as FloorSnapshot;
+                  setFloorCache(prev => ({...prev, [f.floor_id]: s}));
+                }
+              } catch {
+                // non-blocking tower prefetch
+              }
+            })
+        );
       } else {
         setConnectivity('STALE');
       }
@@ -505,6 +529,27 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
     [floorSnapshot, selectedAgentId]
   );
 
+  const layers3D: Office3DFloorLayer[] = useMemo(() => {
+    const snaps = Object.values(floorCache);
+    if (floorSnapshot && !floorCache[floorSnapshot.floor.floor_id]) {
+      snaps.push(floorSnapshot);
+    }
+    return snaps
+      .sort((a, b) => a.floor.floor_index - b.floor.floor_index)
+      .map(s => ({
+        floor_id: s.floor.floor_id,
+        floor_index: s.floor.floor_index,
+        name: s.floor.name,
+        lifecycle: s.floor.lifecycle,
+        bounds_width: s.floor.bounds_width,
+        bounds_height: s.floor.bounds_height,
+        portal_anchor: s.floor.portal_anchor ?? {x: 6, y: 4},
+        rooms: s.rooms,
+        stations: s.stations,
+        agents: s.agents,
+      }));
+  }, [floorCache, floorSnapshot]);
+
   // SVG scale: 12 cols x 8 rows -> 720 x 480 (60px per cell)
   const cellPx = 60;
 
@@ -576,6 +621,22 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
             color: 'inherit',
           }}
         />
+        <button
+          type="button"
+          aria-pressed={renderMode === '3d'}
+          data-testid="toggle-3d-office-btn"
+          onClick={() => setRenderMode('3d')}
+        >
+          3D Sanal Ofis
+        </button>
+        <button
+          type="button"
+          aria-pressed={renderMode === '2d'}
+          data-testid="toggle-2d-office-btn"
+          onClick={() => setRenderMode('2d')}
+        >
+          2D Kat Planı
+        </button>
         <button type="button" onClick={() => void handleComputeCrossFloorRouteDemo()} data-testid="r05-route-button">
           R05 Katlar Arası Portal Rotası Test Et
         </button>
@@ -669,7 +730,7 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
         </div>
       )}
 
-      {/* Interactive 2.5D-Styled SVG Active Floor Plan (B-10.1 Active Floor Only) */}
+      {/* Interactive 3D Virtual Office (default) or 2D Architectural SVG Floor Plan */}
       <div style={{display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) minmax(260px, 1fr)', gap: '0.9rem', alignItems: 'start'}}>
         <div
           style={{
@@ -681,6 +742,25 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
           }}
         >
           {floorSnapshot ? (
+            renderMode === '3d' ? (
+              <Office3DViewport
+                layers={layers3D}
+                selectedFloorId={selectedFloorId}
+                selectedAgentId={selectedAgentId}
+                running={running}
+                routeSteps={routeSteps}
+                onSelectAgent={(aid, fid) => {
+                  if (fid !== selectedFloorId) {
+                    void handleSelectFloor(fid).then(() => setSelectedAgentId(aid));
+                  } else {
+                    setSelectedAgentId(aid);
+                  }
+                }}
+                onSelectFloor={fid => {
+                  if (fid !== selectedFloorId) void handleSelectFloor(fid);
+                }}
+              />
+            ) : (
             <svg
               viewBox={`0 0 ${floorSnapshot.floor.bounds_width * cellPx} ${floorSnapshot.floor.bounds_height * cellPx}`}
               role="img"
@@ -807,6 +887,7 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
                 );
               })}
             </svg>
+            )
           ) : (
             <div className="empty" role="status">
               Kat anlık görüntüsü yükleniyor ({selectedFloorId})...
