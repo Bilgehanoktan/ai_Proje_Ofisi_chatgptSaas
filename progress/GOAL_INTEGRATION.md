@@ -1,6 +1,6 @@
 # 18.12.2026 — Güncel fonksiyon ve bakım durumu
 
-Snapshot: `2026-12-18-e10-boundaries-eb78246b`; kanonik ürün `eb78246bcb856f9f39f52a4dc6c57cf008a3fede`, manifest `afd973cf190179200975d3e74d6bd1363904cb64`. Tam SHA-256 ve bayt uzunluğu 671/671 MATCH, fazladan ürün dosyası 0. 179 sabit ID: 163 DONE, 16 HOLD, 0 BLOCKED, 0 READY. Bu tur statü/kabul delta 0; E10-10/15/17 exact guard kanonik; 3/3 imported module D0, 28/28 önceki yöntem regresyonu. Ham WSL log yok; AI-BRAIN bildirimi ayrı; yeni bağımsız test kredisi 0. [Kaynak ve test kanıtı](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/eb78246bcb856f9f39f52a4dc6c57cf008a3fede/catalog/revisions/H01_E10_VALUE_BOUNDARIES_20261218.json).
+Snapshot: `2026-12-19-e10-boundaries-be7c2c99`; kanonik ürün `be7c2c99ec49a7150c9aa40e2ad6c4c9093cd9e6`, manifest `afd973cf190179200975d3e74d6bd1363904cb64`. Tam SHA-256 ve bayt uzunluğu 672/672 MATCH, fazladan ürün dosyası 0. 179 sabit ID: 163 DONE, 16 HOLD, 0 BLOCKED, 0 READY. Bu tur statü/kabul delta 0; E10-10/15/17 exact guard kanonik; 3/3 imported module D0, 28/28 önceki yöntem regresyonu. Ham WSL log yok; AI-BRAIN bildirimi ayrı; yeni bağımsız test kredisi 0. [Kaynak ve test kanıtı](https://github.com/Bilgehanoktan/ai_Proje_Ofisi_chatgptSaas/blob/be7c2c99ec49a7150c9aa40e2ad6c4c9093cd9e6/catalog/revisions/H01_E10_VALUE_BOUNDARIES_20261218.json).
 
 12 türetilmiş JSON/CSV görünümü aynı snapshot; [16 açık görev](views/13_open_task_source_test_residual.csv), [141 fonksiyon](GOAL_INTEGRATION.csv), [bakım](views/10_maintenance.csv). Fiziksel XLSX önceki export olup bu tur yeniden üretilmedi. Önceki kayıtlar tarihsel.
 
@@ -1020,7 +1020,7 @@ Kanonik `651175bc` → [`fdebe074`](https://github.com/Bilgehanoktan/ai_Proje_Of
 
 
 ## 18.12.2026 — E10-16 mimari uzlaştırma
-Snapshot: `2026-12-18-e10-16-architecture-realignment`. Kanonik ürün `eb78246bcb856f9f39f52a4dc6c57cf008a3fede`, manifest değişmedi; yeni fiziksel koşum yok. SCOPED_DEV_EVIDENCE: D0 provision audit/kota ret ve bildirilen tek transaction rollback; gerçek principal, entitlement, ORG/project writer, iki-yazıcı kota oracle ve ürün kabulü HOLD. Yeni test kredisi 0.
+Snapshot: `2026-12-19-e10-16-architecture-realignment`. Kanonik ürün `be7c2c99ec49a7150c9aa40e2ad6c4c9093cd9e6`, manifest değişmedi; yeni fiziksel koşum yok. SCOPED_DEV_EVIDENCE: D0 provision audit/kota ret ve bildirilen tek transaction rollback; gerçek principal, entitlement, ORG/project writer, iki-yazıcı kota oracle ve ürün kabulü HOLD. Yeni test kredisi 0.
 
 - v135 RC1 L74326–74334 (izolasyon/kilit seçimi açık, atomik invariant); L107435–107477, L107533–107550 (abonelik/entitlement/grant ayrımı; taslak veri sözleşmesi); L117206–117223 (tasarım önerisi, ayrı kapılar). v142 aday L75194 ve karşılıkları. DEC-30 §4 / roadmap Faz 6–8; 0158 L93699–93726: authoritative scope ve revocation. Özgün RT-001/008/010 korunur.
 - D0 audit ile gerçek ORG/project creation ayrıştır. Mevcut SQL ORDER BY subscription_id LIMIT 1 ve COUNT→INSERT aralığı yarış riski taşır; canlı incident olarak doğrulanmadı. Onaylı entitlement/revision ve T02/ORG/T1 writer sözleşmesini izle.
