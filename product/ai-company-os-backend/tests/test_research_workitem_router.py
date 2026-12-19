@@ -23,7 +23,7 @@ class ResearchWorkItemRouterSecurityTests(unittest.TestCase):
             os.environ.pop("AICOS_D0_RESEARCH_PG_DSN", None)
 
     def test_routes_registered_including_session_context(self) -> None:
-        paths = {route.path for route in app.routes}
+        paths = set(app.openapi()["paths"].keys())
         self.assertIn("/api/v1/research/session/context", paths)
         self.assertIn("/api/v1/research/workitems", paths)
         self.assertIn("/api/v1/research/workitems/{workitem_id}", paths)
