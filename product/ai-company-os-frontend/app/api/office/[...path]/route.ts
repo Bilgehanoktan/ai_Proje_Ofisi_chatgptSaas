@@ -1,0 +1,83 @@
+import {localBackendOrigin} from '../../../../features/mvp/localBackend';
+
+export const dynamic = 'force-dynamic';
+const headers = {'Cache-Control': 'no-store'};
+
+const ALLOWED_GET_PATTERNS = [
+  /^world\/overview$/,
+  /^floors\/[a-zA-Z0-9_-]+\/snapshot$/,
+  /^events$/,
+  /^search$/,
+  /^multi-agent\/runs$/,
+];
+
+const ALLOWED_POST_PATTERNS = [
+  /^floors$/,
+  /^floors\/[a-zA-Z0-9_-]+\/transition$/,
+  /^departments$/,
+  /^agents$/,
+  /^placements\/move$/,
+  /^route$/,
+  /^multi-agent\/execute$/,
+];
+
+function joinSafePath(segments: string[] | undefined): string | null {
+  if (!Array.isArray(segments) || segments.length === 0 || segments.length > 5) return null;
+  for (const seg of segments) {
+    if (!/^[a-zA-Z0-9_-]{1,64}$/.test(seg)) return null;
+  }
+  return segments.join('/');
+}
+
+export async function GET(request: Request, context: {params: Promise<{path: string[]}>}) {
+  const {path} = await context.params;
+  const rel = joinSafePath(path);
+  if (!rel || !ALLOWED_GET_PATTERNS.some(re => re.test(rel))) {
+    return Response.json({outcome: 'REJECTED', reason: 'OFFICE_ROUTE_NOT_ALLOWED'}, {status: 404, headers});
+  }
+  try {
+    const url = new URL(request.url);
+    const qs = url.search ? url.search : '';
+    const res = await fetch(`${localBackendOrigin()}/api/v1/office/${rel}${qs}`, {
+      method: 'GET',
+      headers: {Accept: 'application/json'},
+      cache: 'no-store',
+      redirect: 'error',
+      signal: AbortSignal.timeout(10000),
+    });
+    const text = await res.text();
+    return new Response(text, {
+      status: res.status,
+      headers: {...headers, 'Content-Type': 'application/json'},
+    });
+  } catch {
+    return Response.json({outcome: 'HOLD', reason: 'OFFICE_BACKEND_UNREACHABLE'}, {status: 503, headers});
+  }
+}
+
+export async function POST(request: Request, context: {params: Promise<{path: string[]}>}) {
+  const {path} = await context.params;
+  const rel = joinSafePath(path);
+  if (!rel || !ALLOWED_POST_PATTERNS.some(re => re.test(rel))) {
+    return Response.json({outcome: 'REJECTED', reason: 'OFFICE_ROUTE_NOT_ALLOWED'}, {status: 404, headers});
+  }
+  try {
+    const raw = await request.text();
+    const timeoutMs = rel === 'multi-agent/execute' ? 120000 : 10000;
+    const res = await fetch(`${localBackendOrigin()}/api/v1/office/${rel}`, {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+      body: raw,
+      cache: 'no-store',
+      redirect: 'error',
+      signal: AbortSignal.timeout(timeoutMs),
+    });
+    const text = await res.text();
+    return new Response(text, {
+      status: res.status,
+      headers: {...headers, 'Content-Type': 'application/json'},
+    });
+  } catch {
+    return Response.json({outcome: 'HOLD', reason: 'OFFICE_BACKEND_UNREACHABLE'}, {status: 503, headers});
+  }
+}

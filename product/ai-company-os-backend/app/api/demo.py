@@ -144,3 +144,7 @@ app.include_router(pilot_local_ai_router)
 
 from app.api.commercial_activation_router import router as commercial_activation_router
 app.include_router(commercial_activation_router)
+
+
+from app.api.multi_floor_office_router import router as multi_floor_office_router
+app.include_router(multi_floor_office_router)

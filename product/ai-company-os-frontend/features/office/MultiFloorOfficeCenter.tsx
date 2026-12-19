@@ -1,0 +1,1020 @@
+"use client";
+import {useCallback, useEffect, useId, useMemo, useState} from 'react';
+
+type FloorSummary = {
+  floor_id: string;
+  building_id: string;
+  floor_index: number;
+  name: string;
+  template_id: string;
+  lifecycle: string;
+  layout_revision: string;
+  visibility_scope: string;
+  room_count: number;
+  department_slugs: string[];
+  visible_agent_count: number;
+  running_agent_count: number;
+  completed_agent_count: number;
+};
+
+type Department = {
+  department_id: string;
+  slug: string;
+  name: string;
+  color_token: string;
+  lifecycle: string;
+};
+
+type PortalInfo = {
+  portal_id: string;
+  from_floor_id: string;
+  to_floor_id: string;
+  portal_type: string;
+  lifecycle: string;
+  layout_revision: string;
+};
+
+type WorldOverview = {
+  world_id: string;
+  building_id: string;
+  building_name: string;
+  active_revision: string;
+  asset_bundle_version: string;
+  last_applied_seq: number;
+  floor_count: number;
+  active_floor_count: number;
+  visible_agent_count: number;
+  departments: Department[];
+  floors: FloorSummary[];
+  portals: PortalInfo[];
+  server_time: number;
+};
+
+type FloorRoom = {
+  room_id: string;
+  floor_id: string;
+  name: string;
+  room_type: string;
+  department_slug: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  capacity: number;
+  lifecycle: string;
+};
+
+type FloorStation = {
+  station_id: string;
+  floor_id: string;
+  room_id: string;
+  anchor_x: number;
+  anchor_y: number;
+  station_type: string;
+  capacity: number;
+};
+
+type FloorAgent = {
+  agent_instance_id: string;
+  display_name: string;
+  role: string;
+  department_id: string;
+  department_name: string;
+  department_color: string;
+  floor_id: string;
+  room_id: string;
+  station_id: string;
+  anchor_x: number;
+  anchor_y: number;
+  operational_state: string;
+  last_workitem_id: string | null;
+  last_tokens: number;
+  last_latency_ms: number;
+  is_real_local_model: boolean | null;
+  allowed_skills: string[];
+  capabilities: string[];
+};
+
+type FloorSnapshot = {
+  world_id: string;
+  building_id: string;
+  floor: {
+    floor_id: string;
+    floor_index: number;
+    name: string;
+    template_id: string;
+    lifecycle: string;
+    layout_revision: string;
+    bounds_width: number;
+    bounds_height: number;
+    portal_anchor?: {x: number; y: number};
+  };
+  layout_revision: string;
+  snapshot_revision: string;
+  last_applied_seq: number;
+  freshness: string;
+  rooms: FloorRoom[];
+  stations: FloorStation[];
+  portals: PortalInfo[];
+  agents: FloorAgent[];
+};
+
+type RouteStep = {
+  floor_id: string;
+  node_id: string;
+  x: number;
+  y: number;
+  room_id: string | null;
+};
+
+type PortalHandoff = {
+  wave: number;
+  from_task_id: string;
+  to_task_id: string;
+  from_agent_id: string;
+  to_agent_id: string;
+  from_floor_id: string;
+  to_floor_id: string;
+  routable: boolean;
+  step_count: number;
+  portal_transitions: Array<{portal_id: string; portal_type: string; from_floor_id: string; to_floor_id: string}>;
+};
+
+type MultiAgentRunResult = {
+  workitem_id: string;
+  blueprint: string;
+  model_name: string;
+  layout_revision: string;
+  concurrent_run_quota: number;
+  wave_count: number;
+  waves: Array<{wave: number; parallel_tasks: number; task_ids: string[]; floors_involved: string[]}>;
+  floors_touched: string[];
+  departments_touched: string[];
+  cross_floor_handoff_count: number;
+  portal_handoffs: PortalHandoff[];
+  stages: Array<{
+    wave: number;
+    task_id: string;
+    agent_instance_id: string;
+    display_name: string;
+    role: string;
+    department_id: string;
+    floor_id: string;
+    room_id: string;
+    input_tokens: number;
+    output_tokens: number;
+    latency_ms: number;
+    is_real_local_model: boolean;
+  }>;
+  final_report: string;
+  qa_verdict: {
+    reviewer_id: string;
+    separation_of_duties_verified: boolean;
+    stages_completed: number;
+    expected_stages: number;
+    verdict: string;
+    iv_verified: boolean;
+    human_approval_required: boolean;
+  };
+  total_tokens: number;
+  all_real_local_model: boolean;
+  any_mock_used: boolean;
+};
+
+type SearchResult = {
+  query: string;
+  agent_count: number;
+  floor_count: number;
+  agents: Array<{
+    agent_instance_id: string;
+    display_name: string;
+    role: string;
+    department_name: string;
+    floor_id: string | null;
+    room_id: string | null;
+    operational_state: string;
+  }>;
+};
+
+const NEXT_LIFECYCLE_STEP: Record<string, {target: string; label: string; needsApprover?: boolean}> = {
+  PLANNED: {target: 'DRAFT', label: 'Taslağa Al (DRAFT)'},
+  DRAFT: {target: 'VALIDATING', label: 'Doğrulamaya Al (VALIDATING)'},
+  VALIDATING: {target: 'APPROVAL_PENDING', label: 'Onaya Gönder (APPROVAL_PENDING)'},
+  APPROVAL_PENDING: {target: 'PUBLISHED', label: 'Yayımla (PUBLISHED · H01 Onayı)', needsApprover: true},
+  PUBLISHED: {target: 'ACTIVE', label: 'Katı Etkinleştir (ACTIVE)'},
+};
+
+const DEPT_COLORS: Record<string, string> = {
+  orchestration: '#f59e0b',
+  research: '#a855f7',
+  engineering: '#06b6d4',
+  qa: '#10b981',
+  reporting: '#3b82f6',
+  analytics: '#ec4899',
+  finance: '#eab308',
+  sales: '#f97316',
+  support: '#14b8a6',
+  security: '#ef4444',
+  specialized: '#8b5cf6',
+  core: '#64748b',
+};
+
+function stateColor(state: string): string {
+  if (state === 'COMPLETED') return '#10b981';
+  if (state === 'RUNNING') return '#f59e0b';
+  if (state === 'BLOCKED') return '#ef4444';
+  return '#94a3b8';
+}
+
+/** DEC-28B & R05 Interactive Multi-Floor Virtual Office & Multi-Agent System Command Center. */
+export default function MultiFloorOfficeCenter({compact = false}: {compact?: boolean}) {
+  const uid = useId();
+  const [overview, setOverview] = useState<WorldOverview | null>(null);
+  const [selectedFloorId, setSelectedFloorId] = useState<string>('floor-0');
+  const [floorSnapshot, setFloorSnapshot] = useState<FloorSnapshot | null>(null);
+  const [selectedAgentId, setSelectedAgentId] = useState<string | null>(null);
+  const [connectivity, setConnectivity] = useState<'FRESH' | 'STALE'>('FRESH');
+  const [statusMsg, setStatusMsg] = useState<string | null>(null);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  // Multi-Agent Execution State
+  const [blueprint, setBlueprint] = useState<'multi_floor_company' | 'core_4'>('multi_floor_company');
+  const [mode, setMode] = useState<'ollama' | 'mock'>('ollama');
+  const [modelName, setModelName] = useState('qwen2.5-coder:3b');
+  const [userRequest, setUserRequest] = useState(
+    "AI Company OS çok katlı ve çoklu ajan mimarisi için teknik geçiş, pazar konumu ve risk/uyum özetini hazırla."
+  );
+  const [running, setRunning] = useState(false);
+  const [lastRun, setLastRun] = useState<MultiAgentRunResult | null>(null);
+
+  // R05 Route / Transfer State
+  const [routeSteps, setRouteSteps] = useState<RouteStep[]>([]);
+  const [routeSummary, setRouteSummary] = useState<string | null>(null);
+  const [transferTargetFloor, setTransferTargetFloor] = useState<string>('floor-1');
+
+  // Search State
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchResult, setSearchResult] = useState<SearchResult | null>(null);
+
+  const loadFloorSnapshot = useCallback(async (floorId: string) => {
+    try {
+      const res = await fetch(`/api/office/floors/${encodeURIComponent(floorId)}/snapshot`, {
+        method: 'GET',
+        cache: 'no-store',
+      });
+      if (res.status === 200) {
+        const snap = (await res.json()) as FloorSnapshot;
+        setFloorSnapshot(snap);
+        setConnectivity('FRESH');
+      } else {
+        setConnectivity('STALE');
+      }
+    } catch {
+      setConnectivity('STALE');
+    }
+  }, []);
+
+  const refreshWorld = useCallback(async (floorToLoad?: string) => {
+    try {
+      const res = await fetch('/api/office/world/overview', {method: 'GET', cache: 'no-store'});
+      if (res.status === 200) {
+        const data = (await res.json()) as WorldOverview;
+        setOverview(data);
+        setConnectivity('FRESH');
+        const target = floorToLoad ?? selectedFloorId;
+        const exists = data.floors.some(f => f.floor_id === target);
+        const finalFloor = exists ? target : (data.floors[0]?.floor_id ?? 'floor-0');
+        setSelectedFloorId(finalFloor);
+        await loadFloorSnapshot(finalFloor);
+      } else {
+        setConnectivity('STALE');
+      }
+    } catch {
+      setConnectivity('STALE');
+    }
+  }, [loadFloorSnapshot, selectedFloorId]);
+
+  useEffect(() => {
+    void refreshWorld('floor-0');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // B-AT-16: Switching floor clears prior floor visual state & lazy-loads ONLY selected floor snapshot
+  async function handleSelectFloor(floorId: string) {
+    setSelectedFloorId(floorId);
+    setSelectedAgentId(null);
+    setFloorSnapshot(null);
+    setRouteSteps([]);
+    setRouteSummary(null);
+    await loadFloorSnapshot(floorId);
+  }
+
+  async function handleExecuteMultiAgent() {
+    setRunning(true);
+    setErrorMsg(null);
+    setStatusMsg(null);
+    try {
+      const res = await fetch('/api/office/multi-agent/execute', {
+        method: 'POST',
+        cache: 'no-store',
+        headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+        body: JSON.stringify({
+          user_request: userRequest,
+          blueprint,
+          mode,
+          model_name: mode === 'ollama' ? modelName : 'mock-v1',
+          concurrent_run_quota: 3,
+          max_output_tokens_per_stage: 96,
+        }),
+      });
+      const data = (await res.json()) as Record<string, unknown>;
+      if (res.status === 200 && typeof data.workitem_id === 'string') {
+        const run = data as unknown as MultiAgentRunResult;
+        setLastRun(run);
+        setStatusMsg(
+          `Çoklu ajan görevi tamamlandı (${run.workitem_id}): ${run.stages.length} ajan, ${run.floors_touched.length} kat, ${run.cross_floor_handoff_count} katlar arası portal geçişi.`
+        );
+        await refreshWorld(selectedFloorId);
+      } else {
+        setErrorMsg(String(data.reason ?? `HTTP ${res.status}`));
+      }
+    } catch {
+      setErrorMsg('OFFICE_BACKEND_UNREACHABLE');
+      setConnectivity('STALE');
+    } finally {
+      setRunning(false);
+    }
+  }
+
+  async function handleTransitionFloor(floor: FloorSummary) {
+    const next = NEXT_LIFECYCLE_STEP[floor.lifecycle];
+    if (!next || !overview) return;
+    setErrorMsg(null);
+    setStatusMsg(null);
+    try {
+      const res = await fetch(`/api/office/floors/${encodeURIComponent(floor.floor_id)}/transition`, {
+        method: 'POST',
+        cache: 'no-store',
+        headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+        body: JSON.stringify({
+          target_state: next.target,
+          base_revision: overview.active_revision,
+          actor_principal_id: 'human-layout-editor',
+          approver_principal_id: next.needsApprover ? 'human-h01-approver' : undefined,
+          has_validation_pass: true,
+          asset_license_verified: true,
+          reason: `ui_lifecycle_advance_${next.target.toLowerCase()}`,
+        }),
+      });
+      const data = (await res.json()) as Record<string, unknown>;
+      if (res.status === 200) {
+        setStatusMsg(`Kat geçişi doğrulandı: ${floor.floor_id} (${floor.lifecycle} → ${next.target}) · revizyon ${String(data.layout_revision)}`);
+        await refreshWorld(floor.floor_id);
+      } else {
+        setErrorMsg(String(data.reason ?? `HTTP ${res.status}`));
+      }
+    } catch {
+      setErrorMsg('FLOOR_TRANSITION_FAILED');
+    }
+  }
+
+  async function handleCrossFloorTransfer(agent: FloorAgent) {
+    if (!overview) return;
+    setErrorMsg(null);
+    setStatusMsg(null);
+    // Load target floor snapshot to pick first available station
+    try {
+      const snapRes = await fetch(`/api/office/floors/${encodeURIComponent(transferTargetFloor)}/snapshot`, {
+        method: 'GET',
+        cache: 'no-store',
+      });
+      if (snapRes.status !== 200) {
+        setErrorMsg('TARGET_FLOOR_UNAVAILABLE');
+        return;
+      }
+      const targetSnap = (await snapRes.json()) as FloorSnapshot;
+      const occupiedStations = new Set(targetSnap.agents.map(a => a.station_id));
+      const freeStation = targetSnap.stations.find(
+        s => !occupiedStations.has(s.station_id) && s.station_type === 'WORKSTATION'
+      );
+      if (!freeStation) {
+        setErrorMsg('TARGET_FLOOR_NO_FREE_WORKSTATION');
+        return;
+      }
+      const moveRes = await fetch('/api/office/placements/move', {
+        method: 'POST',
+        cache: 'no-store',
+        headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+        body: JSON.stringify({
+          agent_instance_id: agent.agent_instance_id,
+          target_floor_id: transferTargetFloor,
+          target_room_id: freeStation.room_id,
+          target_station_id: freeStation.station_id,
+          reason: 'cross_floor_portal_reassignment',
+        }),
+      });
+      const moveData = (await moveRes.json()) as Record<string, unknown>;
+      if (moveRes.status === 200) {
+        const route = moveData.route as {steps?: RouteStep[]; portal_transitions?: Array<{portal_id: string}>} | null;
+        const portalNames = (route?.portal_transitions ?? []).map(p => p.portal_id).join(', ') || 'kat içi';
+        setStatusMsg(
+          `${agent.display_name} başarıyla taşındı: ${agent.floor_id} → ${transferTargetFloor} (${freeStation.room_id} / ${freeStation.station_id}) · Portal: ${portalNames}`
+        );
+        await refreshWorld(transferTargetFloor);
+        setSelectedAgentId(agent.agent_instance_id);
+        if (route?.steps) {
+          setRouteSteps(route.steps.filter(s => s.floor_id === transferTargetFloor));
+          setRouteSummary(`R05 Portal Rotası: ${route.steps.length} düğüm · Portal: ${portalNames}`);
+        }
+      } else {
+        setErrorMsg(String(moveData.reason ?? `HTTP ${moveRes.status}`));
+      }
+    } catch {
+      setErrorMsg('TRANSFER_BACKEND_ERROR');
+    }
+  }
+
+  async function handleComputeCrossFloorRouteDemo() {
+    if (!overview) return;
+    setErrorMsg(null);
+    try {
+      const targetFloor = selectedFloorId === 'floor-0' ? 'floor-2' : 'floor-0';
+      const fromNode = selectedFloorId === 'floor-0' ? 'node-room-orchestrator' : 'node-room-exec-brief';
+      const toNode = targetFloor === 'floor-2' ? 'node-room-exec-brief' : 'node-room-orchestrator';
+      const res = await fetch('/api/office/route', {
+        method: 'POST',
+        cache: 'no-store',
+        headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+        body: JSON.stringify({
+          from_floor_id: selectedFloorId,
+          from_node_id: fromNode,
+          to_floor_id: targetFloor,
+          to_node_id: toNode,
+          expected_layout_revision: overview.active_revision,
+        }),
+      });
+      const data = (await res.json()) as {
+        routable?: boolean;
+        steps?: RouteStep[];
+        portal_transitions?: Array<{portal_id: string; from_floor_id: string; to_floor_id: string}>;
+        reason?: string;
+      };
+      if (res.status === 200 && data.routable && Array.isArray(data.steps)) {
+        setRouteSteps(data.steps.filter(s => s.floor_id === selectedFloorId));
+        const pInfo = (data.portal_transitions ?? []).map(p => `${p.portal_id} (${p.from_floor_id}→${p.to_floor_id})`).join(' · ');
+        setRouteSummary(`R05 Katlar Arası Rota Doğrulandı: ${data.steps.length} düğüm · ${pInfo}`);
+      } else {
+        setErrorMsg(String(data.reason ?? 'ROUTE_UNAVAILABLE'));
+      }
+    } catch {
+      setErrorMsg('ROUTE_REQUEST_FAILED');
+    }
+  }
+
+  async function handleSearch(q: string) {
+    setSearchQuery(q);
+    if (!q.trim()) {
+      setSearchResult(null);
+      return;
+    }
+    try {
+      const res = await fetch(`/api/office/search?q=${encodeURIComponent(q.trim())}`, {
+        method: 'GET',
+        cache: 'no-store',
+      });
+      if (res.status === 200) {
+        setSearchResult((await res.json()) as SearchResult);
+      }
+    } catch {
+      setSearchResult(null);
+    }
+  }
+
+  const activeFloors = useMemo(
+    () => (overview?.floors ?? []).filter(f => f.lifecycle === 'ACTIVE'),
+    [overview]
+  );
+
+  const selectedFloorSummary = useMemo(
+    () => (overview?.floors ?? []).find(f => f.floor_id === selectedFloorId) ?? null,
+    [overview, selectedFloorId]
+  );
+
+  const selectedAgent = useMemo(
+    () => (floorSnapshot?.agents ?? []).find(a => a.agent_instance_id === selectedAgentId) ?? null,
+    [floorSnapshot, selectedAgentId]
+  );
+
+  // SVG scale: 12 cols x 8 rows -> 720 x 480 (60px per cell)
+  const cellPx = 60;
+
+  return (
+    <section
+      className="panel"
+      aria-label="Çok Katlı ve Çoklu Ajan Sistemi Komuta Merkezi"
+      data-testid="multi-floor-office-center"
+    >
+      <div className="bar">
+        <div>
+          <div className="eyebrow">DEC-28B & R05 · ÇOK KATLI & ÇOKLU AJAN SİSTEMİ</div>
+          <h2>
+            {compact
+              ? 'Çok Katlı Ofis & Çoklu Ajan Geçişi'
+              : 'Çok Katlı AI Şirketi Binası & Çoklu Ajan Orkestrasyonu'}
+          </h2>
+        </div>
+        <span className="pill" data-testid="multi-floor-connectivity-pill">
+          {connectivity === 'FRESH'
+            ? `CANLI · ${overview?.active_revision ?? 'rev-1'} · seq ${overview?.last_applied_seq ?? 0}`
+            : 'STALE · YENİDEN EŞİTLEME GEREKLİ'}
+        </span>
+      </div>
+
+      {/* B-08.3 Breadcrumb: Building -> Floor -> Department/Room -> Agent */}
+      <div
+        className="chips"
+        style={{alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', marginBottom: '0.6rem'}}
+        data-testid="multi-floor-breadcrumb"
+      >
+        <div style={{fontSize: '0.85rem', opacity: 0.92}}>
+          <strong>{overview?.building_name ?? 'AI Company OS HQ'}</strong>
+          {' → '}
+          <span>{selectedFloorSummary?.name ?? selectedFloorId}</span>
+          {selectedAgent && (
+            <>
+              {' → '}
+              <span>{selectedAgent.department_name}</span>
+              {' → '}
+              <strong>{selectedAgent.display_name}</strong>
+            </>
+          )}
+        </div>
+        <div style={{fontSize: '0.8rem', opacity: 0.85}}>
+          Aktif Kat: <strong>{overview?.active_floor_count ?? 0}</strong>/{overview?.floor_count ?? 0}
+          {' · '}
+          Yetkili Ajan: <strong>{overview?.visible_agent_count ?? 0}</strong>
+          {' · '}
+          Harcama: <strong>0 USD</strong>
+        </div>
+      </div>
+
+      {/* B-08.3 & B-08.4 Authorized Search */}
+      <div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.75rem', alignItems: 'center'}}>
+        <input
+          type="search"
+          aria-label="Yetkili kat, departman veya ajan ara"
+          data-testid="multi-floor-search-input"
+          placeholder="Yetkili kat, departman veya ajan ara..."
+          value={searchQuery}
+          onChange={e => void handleSearch(e.target.value)}
+          style={{
+            flex: '1 1 240px',
+            padding: '0.45rem 0.65rem',
+            borderRadius: '6px',
+            border: '1px solid var(--border, #3c465e)',
+            background: 'rgba(15, 23, 42, 0.5)',
+            color: 'inherit',
+          }}
+        />
+        <button type="button" onClick={() => void handleComputeCrossFloorRouteDemo()} data-testid="r05-route-button">
+          R05 Katlar Arası Portal Rotası Test Et
+        </button>
+        <button type="button" onClick={() => void refreshWorld(selectedFloorId)}>
+          Binayı Yenile
+        </button>
+      </div>
+
+      {searchResult && (
+        <div className="notice" style={{marginBottom: '0.75rem'}} data-testid="multi-floor-search-results">
+          Arama ({searchResult.query}): <strong>{searchResult.agent_count}</strong> yetkili ajan ·{' '}
+          <strong>{searchResult.floor_count}</strong> yetkili kat{' '}
+          {searchResult.agents.slice(0, 6).map(a => (
+            <button
+              key={a.agent_instance_id}
+              type="button"
+              style={{marginLeft: '0.4rem', fontSize: '0.78rem'}}
+              onClick={() => {
+                if (a.floor_id) {
+                  void handleSelectFloor(a.floor_id).then(() => setSelectedAgentId(a.agent_instance_id));
+                }
+              }}
+            >
+              {a.display_name} ({a.floor_id ?? 'atanmamış'})
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* B-10.1 Lazy Floor Switcher */}
+      <div
+        role="group"
+        aria-label="Çok katlı bina kat seçici"
+        className="chips"
+        style={{flexWrap: 'wrap', gap: '0.45rem', marginBottom: '0.8rem'}}
+        data-testid="multi-floor-selector"
+      >
+        {(overview?.floors ?? []).map(f => {
+          const isSelected = f.floor_id === selectedFloorId;
+          return (
+            <button
+              key={f.floor_id}
+              type="button"
+              aria-pressed={isSelected}
+              data-testid={`floor-tab-${f.floor_id}`}
+              onClick={() => void handleSelectFloor(f.floor_id)}
+              style={{
+                border: isSelected ? '2px solid #38bdf8' : '1px solid var(--border, #3c465e)',
+                fontWeight: isSelected ? 700 : 500,
+              }}
+            >
+              {f.name} · [{f.lifecycle}] ({f.visible_agent_count} ajan)
+            </button>
+          );
+        })}
+      </div>
+
+      {statusMsg && (
+        <div className="notice" style={{marginBottom: '0.7rem', borderLeft: '3px solid #10b981'}} data-testid="multi-floor-status-msg">
+          {statusMsg}
+        </div>
+      )}
+      {routeSummary && (
+        <div className="notice" style={{marginBottom: '0.7rem', borderLeft: '3px solid #38bdf8'}} data-testid="multi-floor-route-summary">
+          {routeSummary}
+        </div>
+      )}
+      {errorMsg && (
+        <div className="notice" style={{marginBottom: '0.7rem', borderLeft: '3px solid #ef4444'}} data-testid="multi-floor-error-msg">
+          İşlem durduruldu (fail-closed): <strong>{errorMsg}</strong>
+        </div>
+      )}
+
+      {/* Floor Lifecycle Advancement Bar for non-ACTIVE floors (B-06.1) */}
+      {selectedFloorSummary && NEXT_LIFECYCLE_STEP[selectedFloorSummary.lifecycle] && (
+        <div
+          className="notice"
+          style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.8rem'}}
+          data-testid="floor-lifecycle-bar"
+        >
+          <span>
+            Bu kat şu anda <strong>{selectedFloorSummary.lifecycle}</strong> aşamasında (canlı ajan rotası kapalı).
+          </span>
+          <button
+            type="button"
+            data-testid="floor-lifecycle-advance-btn"
+            onClick={() => void handleTransitionFloor(selectedFloorSummary)}
+          >
+            {NEXT_LIFECYCLE_STEP[selectedFloorSummary.lifecycle].label}
+          </button>
+        </div>
+      )}
+
+      {/* Interactive 2.5D-Styled SVG Active Floor Plan (B-10.1 Active Floor Only) */}
+      <div style={{display: 'grid', gridTemplateColumns: 'minmax(0, 2fr) minmax(260px, 1fr)', gap: '0.9rem', alignItems: 'start'}}>
+        <div
+          style={{
+            background: '#0b1220',
+            borderRadius: '10px',
+            border: '1px solid #26324d',
+            padding: '0.6rem',
+            overflowX: 'auto',
+          }}
+        >
+          {floorSnapshot ? (
+            <svg
+              viewBox={`0 0 ${floorSnapshot.floor.bounds_width * cellPx} ${floorSnapshot.floor.bounds_height * cellPx}`}
+              role="img"
+              aria-label={`${floorSnapshot.floor.name} kat planı`}
+              data-testid="multi-floor-svg-map"
+              style={{width: '100%', height: 'auto', display: 'block'}}
+            >
+              {/* Main corridor band (y=3..5) */}
+              <rect x={0} y={3 * cellPx} width={12 * cellPx} height={2 * cellPx} fill="#162033" />
+              <text x={14} y={3 * cellPx + 22} fill="#64748b" fontSize={11} fontWeight={600}>
+                ANA GEÇİŞ KORİDORU · R05 PATHGRAPH ({floorSnapshot.layout_revision})
+              </text>
+
+              {/* Rooms */}
+              {floorSnapshot.rooms.map(rm => {
+                const accent = DEPT_COLORS[rm.department_slug] ?? '#64748b';
+                const isPassive = rm.lifecycle === 'RESERVED' || rm.lifecycle === 'PLANNED' || rm.lifecycle === 'DRAFT';
+                return (
+                  <g key={rm.room_id}>
+                    <rect
+                      x={rm.x * cellPx + 4}
+                      y={rm.y * cellPx + 4}
+                      width={rm.w * cellPx - 8}
+                      height={rm.h * cellPx - 8}
+                      rx={8}
+                      fill={isPassive ? '#131b2c' : '#1b263d'}
+                      stroke={accent}
+                      strokeWidth={isPassive ? 1.5 : 2}
+                      strokeDasharray={isPassive ? '6 4' : undefined}
+                    />
+                    <text x={rm.x * cellPx + 12} y={rm.y * cellPx + 24} fill="#e2e8f0" fontSize={12} fontWeight={700}>
+                      {rm.name}
+                    </text>
+                    <text x={rm.x * cellPx + 12} y={rm.y * cellPx + 40} fill={accent} fontSize={10}>
+                      {rm.room_type} · {rm.lifecycle}
+                    </text>
+                  </g>
+                );
+              })}
+
+              {/* OfficeFloorPortal (Elevator Core at corridor 6,4) */}
+              {(() => {
+                const px = (floorSnapshot.floor.portal_anchor?.x ?? 6) * cellPx;
+                const py = (floorSnapshot.floor.portal_anchor?.y ?? 4) * cellPx;
+                const activePortals = floorSnapshot.portals.filter(p => p.lifecycle === 'ACTIVE').length;
+                return (
+                  <g>
+                    <rect
+                      x={px - 24}
+                      y={py - 18}
+                      width={108}
+                      height={46}
+                      rx={6}
+                      fill={activePortals > 0 ? '#0f2942' : '#1e293b'}
+                      stroke={activePortals > 0 ? '#38bdf8' : '#64748b'}
+                      strokeWidth={2}
+                    />
+                    <text x={px + 30} y={py + 2} textAnchor="middle" fill="#7dd3fc" fontSize={10} fontWeight={700}>
+                      ASANSÖR PORTALI
+                    </text>
+                    <text x={px + 30} y={py + 16} textAnchor="middle" fill="#cbd5e1" fontSize={9}>
+                      {activePortals > 0 ? `${activePortals} aktif hat` : 'PASİF / PLANLI'}
+                    </text>
+                  </g>
+                );
+              })()}
+
+              {/* Workstations */}
+              {floorSnapshot.stations.map(st => (
+                <rect
+                  key={st.station_id}
+                  x={st.anchor_x * cellPx + 14}
+                  y={st.anchor_y * cellPx + 18}
+                  width={32}
+                  height={24}
+                  rx={4}
+                  fill="#0f172a"
+                  stroke="#334155"
+                  strokeWidth={1}
+                />
+              ))}
+
+              {/* R05 Route Overlay */}
+              {routeSteps.length >= 2 && (
+                <polyline
+                  points={routeSteps.map(s => `${s.x * cellPx + 30},${s.y * cellPx + 30}`).join(' ')}
+                  fill="none"
+                  stroke="#38bdf8"
+                  strokeWidth={4}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeDasharray="8 5"
+                />
+              )}
+
+              {/* Live Agents on this Floor */}
+              {floorSnapshot.agents.map(ag => {
+                const cx = ag.anchor_x * cellPx + 30;
+                const cy = ag.anchor_y * cellPx + 30;
+                const isSel = ag.agent_instance_id === selectedAgentId;
+                const ring = stateColor(running ? 'RUNNING' : ag.operational_state);
+                return (
+                  <g
+                    key={ag.agent_instance_id}
+                    onClick={() => setSelectedAgentId(ag.agent_instance_id)}
+                    style={{cursor: 'pointer'}}
+                    data-testid={`svg-agent-${ag.agent_instance_id}`}
+                  >
+                    <circle
+                      cx={cx}
+                      cy={cy}
+                      r={isSel ? 20 : 16}
+                      fill={ag.department_color}
+                      stroke={ring}
+                      strokeWidth={isSel ? 4 : 3}
+                    />
+                    <text x={cx} y={cy + 4} textAnchor="middle" fill="#0b1220" fontSize={10} fontWeight={800}>
+                      {ag.role.slice(0, 3).toUpperCase()}
+                    </text>
+                    <text x={cx} y={cy + 30} textAnchor="middle" fill="#f8fafc" fontSize={10} fontWeight={600}>
+                      {ag.display_name.split(' ')[0]}
+                    </text>
+                  </g>
+                );
+              })}
+            </svg>
+          ) : (
+            <div className="empty" role="status">
+              Kat anlık görüntüsü yükleniyor ({selectedFloorId})...
+            </div>
+          )}
+        </div>
+
+        {/* Right Column: Floor Agent List + Selected Agent Context & Cross-Floor Transfer */}
+        <div style={{display: 'grid', gap: '0.65rem'}}>
+          <div className="item" data-testid="floor-agent-list">
+            <h3>
+              Bu Kattaki Ajanlar ({floorSnapshot?.agents.length ?? 0})
+            </h3>
+            {(floorSnapshot?.agents ?? []).length === 0 ? (
+              <p style={{fontSize: '0.82rem', opacity: 0.8}}>
+                Bu katta atanmış aktif ajan yok (boş/planlanan kat otomatik ajan başlatmaz — B-INV-04).
+              </p>
+            ) : (
+              <div style={{display: 'grid', gap: '0.45rem'}}>
+                {(floorSnapshot?.agents ?? []).map(ag => (
+                  <button
+                    key={ag.agent_instance_id}
+                    type="button"
+                    data-testid={`floor-agent-card-${ag.agent_instance_id}`}
+                    onClick={() => setSelectedAgentId(ag.agent_instance_id)}
+                    style={{
+                      textAlign: 'left',
+                      padding: '0.45rem 0.6rem',
+                      borderLeft: `4px solid ${ag.department_color}`,
+                      border: ag.agent_instance_id === selectedAgentId ? '2px solid #38bdf8' : undefined,
+                    }}
+                  >
+                    <div style={{fontWeight: 700, fontSize: '0.85rem'}}>
+                      {ag.display_name} · <span style={{color: stateColor(running ? 'RUNNING' : ag.operational_state)}}>{running ? 'RUNNING' : ag.operational_state}</span>
+                    </div>
+                    <div style={{fontSize: '0.76rem', opacity: 0.85}}>
+                      {ag.department_name} · {ag.room_id} ({ag.station_id})
+                    </div>
+                    <div style={{fontSize: '0.73rem', opacity: 0.75}}>
+                      Token: {ag.last_tokens} · {ag.last_latency_ms} ms
+                      {ag.is_real_local_model === true ? ' · Gerçek Yerel AI' : ag.is_real_local_model === false ? ' · Mock' : ''}
+                    </div>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          {selectedAgent && (
+            <div className="item" data-testid="selected-agent-transfer-box">
+              <h3>Seçili Ajan & Katlar Arası Transfer</h3>
+              <p style={{fontSize: '0.8rem', marginBottom: '0.4rem'}}>
+                <strong>{selectedAgent.display_name}</strong> ({selectedAgent.role}) · {selectedAgent.floor_id} / {selectedAgent.room_id}
+              </p>
+              <p style={{fontSize: '0.76rem', opacity: 0.8, marginBottom: '0.5rem'}}>
+                Beceriler: {selectedAgent.allowed_skills.join(', ')} · Yetki transferde değişmez (B-AT-15).
+              </p>
+              <div style={{display: 'flex', gap: '0.4rem', flexWrap: 'wrap', alignItems: 'center'}}>
+                <select
+                  aria-label="Hedef aktif kat"
+                  data-testid="transfer-target-floor-select"
+                  value={transferTargetFloor}
+                  onChange={e => setTransferTargetFloor(e.target.value)}
+                >
+                  {activeFloors
+                    .filter(f => f.floor_id !== selectedAgent.floor_id)
+                    .map(f => (
+                      <option key={f.floor_id} value={f.floor_id}>
+                        {f.name}
+                      </option>
+                    ))}
+                </select>
+                <button
+                  type="button"
+                  data-testid="transfer-agent-button"
+                  onClick={() => void handleCrossFloorTransfer(selectedAgent)}
+                >
+                  Portalla Kata Taşı
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Multi-Agent Parallel-Wave Multi-Floor Execution Runner */}
+      <div
+        className="panel"
+        style={{marginTop: '0.9rem', border: '1px solid #2a3a59'}}
+        data-testid="multi-agent-runner-box"
+      >
+        <div className="bar">
+          <h3>Çoklu Ajan Paralel Dalga Yürütücüsü (G0 / G1 · R05 Portal Delegasyonu)</h3>
+          <span className="pill">
+            {lastRun
+              ? lastRun.all_real_local_model
+                ? 'GERÇEK YEREL OLLAMA · ÜCRETSİZ'
+                : 'SENTETİK MOCK · GERÇEK AI DEĞİL'
+              : 'PARALEL DAG · SoD QA'}
+          </span>
+        </div>
+
+        <div style={{display: 'grid', gap: '0.55rem'}}>
+          <label htmlFor={`${uid}-req`} style={{fontSize: '0.82rem', fontWeight: 600}}>
+            Şirket Görev Talebi (Çoklu Ajan & Çok Katlı Delegasyon)
+          </label>
+          <textarea
+            id={`${uid}-req`}
+            data-testid="multi-agent-request-input"
+            rows={2}
+            value={userRequest}
+            onChange={e => setUserRequest(e.target.value)}
+            style={{width: '100%', padding: '0.5rem', borderRadius: '6px', border: '1px solid var(--border, #444)'}}
+          />
+          <div className="chips" style={{flexWrap: 'wrap', gap: '0.5rem', alignItems: 'center'}}>
+            <select
+              aria-label="Çoklu ajan mimari şablonu"
+              data-testid="multi-agent-blueprint-select"
+              value={blueprint}
+              onChange={e => setBlueprint(e.target.value as 'multi_floor_company' | 'core_4')}
+            >
+              <option value="multi_floor_company">Çok Katlı Şirket (6 Ajan · 3 Kat · Paralel Dalgalar)</option>
+              <option value="core_4">Çekirdek Kat G0 (4 Ajan · Kat 0 · Paralel Dalga)</option>
+            </select>
+            <select
+              aria-label="Model motoru"
+              data-testid="multi-agent-mode-select"
+              value={mode}
+              onChange={e => setMode(e.target.value as 'ollama' | 'mock')}
+            >
+              <option value="ollama">Yerel Ollama (Gerçek AI · Ücretsiz)</option>
+              <option value="mock">Sentetik Mock (Hızlı Doğrulama)</option>
+            </select>
+            {mode === 'ollama' && (
+              <select
+                aria-label="Yerel Ollama modeli"
+                data-testid="multi-agent-model-select"
+                value={modelName}
+                onChange={e => setModelName(e.target.value)}
+              >
+                <option value="qwen2.5-coder:3b">qwen2.5-coder:3b (Hızlı)</option>
+                <option value="qwen2.5-coder:7b">qwen2.5-coder:7b (Detaylı)</option>
+              </select>
+            )}
+            <button
+              type="button"
+              data-testid="multi-agent-execute-button"
+              disabled={running || !userRequest.trim()}
+              onClick={() => void handleExecuteMultiAgent()}
+            >
+              {running ? 'Çoklu Ajanlar Katlar Arasında Çalışıyor...' : 'Çok Katlı Çoklu Ajan Görevini Çalıştır'}
+            </button>
+          </div>
+        </div>
+
+        {lastRun && (
+          <div style={{marginTop: '0.8rem', display: 'grid', gap: '0.6rem'}} data-testid="multi-agent-run-result">
+            <div className="bar">
+              <strong>
+                Çalıştırma: {lastRun.workitem_id} · {lastRun.wave_count} Dalga · {lastRun.floors_touched.length} Kat (
+                {lastRun.floors_touched.join(', ')})
+              </strong>
+              <span className="pill">
+                QA: {lastRun.qa_verdict.verdict} · IV Verified: {String(lastRun.qa_verdict.iv_verified)} · {lastRun.total_tokens} token
+              </span>
+            </div>
+
+            {/* Parallel Wave & Cross-Floor Portal Handoff Strip */}
+            <div className="sectiongrid">
+              {lastRun.waves.map(w => (
+                <article className="item" key={w.wave}>
+                  <h4>
+                    Dalga {w.wave} ({w.parallel_tasks > 1 ? `${w.parallel_tasks} Paralel Ajan` : '1 Ajan'})
+                  </h4>
+                  <p style={{fontSize: '0.8rem'}}>{w.task_ids.join(' || ')}</p>
+                  <small>Katlar: {w.floors_involved.join(', ')}</small>
+                </article>
+              ))}
+            </div>
+
+            {lastRun.portal_handoffs.length > 0 && (
+              <div className="notice" data-testid="multi-agent-portal-handoffs">
+                <strong>R05 Katlar Arası Portal Devirleri ({lastRun.portal_handoffs.length}):</strong>{' '}
+                {lastRun.portal_handoffs
+                  .map(
+                    h =>
+                      `${h.from_agent_id} (${h.from_floor_id}) → ${
+                        h.portal_transitions.map(p => p.portal_id).join('+') || 'portal'
+                      } → ${h.to_agent_id} (${h.to_floor_id})`
+                  )
+                  .join(' | ')}
+              </div>
+            )}
+
+            <div className="item">
+              <h4>Nihai Yönetici Raporu</h4>
+              <p style={{whiteSpace: 'pre-wrap', lineHeight: 1.5}} data-testid="multi-agent-final-report">
+                {lastRun.final_report}
+              </p>
+              <small>
+                Model: {lastRun.model_name} · Gerçek Yerel AI: {String(lastRun.all_real_local_model)} · Mock:{' '}
+                {String(lastRun.any_mock_used)} · SoD QA: {String(lastRun.qa_verdict.separation_of_duties_verified)} ·
+                İnsan Onayı Gerekli: {String(lastRun.qa_verdict.human_approval_required)} · Harcama: 0 USD
+              </small>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
