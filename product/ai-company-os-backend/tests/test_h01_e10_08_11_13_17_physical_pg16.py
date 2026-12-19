@@ -109,6 +109,12 @@ class TestH01E10_08_11_13_17PhysicalPG16(unittest.TestCase):
                 self.assertEqual(ev1["to_status"], "SUSPENDED")
                 self.assertGreater(ev1["recorded_at_epoch"], 0)
 
+                revised = e10.upsert_subscription(
+                    cur, scope=self.scope_a, subscription_id="sub-life-1",
+                    tier="ENTERPRISE", max_projects=6, max_monthly_micro_usd=600000,
+                )
+                self.assertEqual(revised["status"], "SUSPENDED")
+
                 ev2 = e10.transition_subscription_lifecycle(
                     cur,
                     scope=self.scope_a,
