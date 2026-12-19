@@ -1,0 +1,143 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /mnt/c/AIOS/ag-prod-20261215
+plugins: typeguard-4.4.4
+collecting ... collected 116 items
+
+product/ai-company-os-backend/tests/test_h01_hold_01_02_rls_org_hierarchy_pg16.py::TestHold01To02ProductRlsAndOrgHierarchyPG16::test_01_product_ddl_embeds_enable_force_rls_and_policies_on_all_36_tables PASSED [  0%]
+product/ai-company-os-backend/tests/test_h01_hold_01_02_rls_org_hierarchy_pg16.py::TestHold01To02ProductRlsAndOrgHierarchyPG16::test_02_fail_closed_unset_and_cross_tenant_read_write_denial_and_uniform_existence PASSED [  1%]
+product/ai-company-os-backend/tests/test_h01_hold_01_02_rls_org_hierarchy_pg16.py::TestHold01To02ProductRlsAndOrgHierarchyPG16::test_03_org_hierarchy_cycle_cross_tenant_cas_and_current_revision_readback PASSED [  2%]
+product/ai-company-os-backend/tests/test_h01_hold_03_04_budget_settlement_pg16.py::TestHold03To04BudgetSettlementReconciliationPG16::test_01_concurrent_two_connection_reservation_prevents_overdraw PASSED [  3%]
+product/ai-company-os-backend/tests/test_h01_hold_03_04_budget_settlement_pg16.py::TestHold03To04BudgetSettlementReconciliationPG16::test_02_idempotent_settlement_refund_conflict_cancel_rollback_and_ceo_reconciliation PASSED [  4%]
+product/ai-company-os-backend/tests/test_h01_hold_05_06_iam_org_t1_commit_pg16.py::TestHold05To06IamOrgAndT1CommitPG16::test_01_e01_01_to_06_ed25519_human_agent_split_create_read_and_revoke PASSED [  5%]
+product/ai-company-os-backend/tests/test_h01_hold_05_06_iam_org_t1_commit_pg16.py::TestHold05To06IamOrgAndT1CommitPG16::test_02_e01_12_db_clock_pre_commit_gate_and_fail_closed_protected_commit PASSED [  6%]
+product/ai-company-os-backend/tests/test_h01_hold_07_09_runtime_assignment_fencing_recovery_pg16.py::TestHold07To09RuntimeAssignmentFencingRecoveryPG16::test_01_e03_06_authorized_agent_capability_assignment_and_wrong_role_deny PASSED [  6%]
+product/ai-company-os-backend/tests/test_h01_hold_07_09_runtime_assignment_fencing_recovery_pg16.py::TestHold07To09RuntimeAssignmentFencingRecoveryPG16::test_02_e03_08_and_e04_07_dedup_dispatch_fencing_and_reopen_recovery PASSED [  7%]
+product/ai-company-os-backend/tests/test_h01_hold_10_model_memory_pg16.py::TestHold10ModelRouterAndMemoryContextPG16::test_01_e04_09_router_pin_fallback_and_unauthorized_provider_or_epoch_deny PASSED [  8%]
+product/ai-company-os-backend/tests/test_h01_hold_10_model_memory_pg16.py::TestHold10ModelRouterAndMemoryContextPG16::test_02_e04_10_memory_context_snapshot_digest_and_cross_tenant_rls_isolation PASSED [  9%]
+product/ai-company-os-backend/tests/test_h01_hold_11_xw1_excel_10_fixtures_pg16.py::TestHold11Xw1ExcelTenFixturesPG16::test_01_fixture_valid_01_and_f01_security_rejections PASSED [ 10%]
+product/ai-company-os-backend/tests/test_h01_hold_11_xw1_excel_10_fixtures_pg16.py::TestHold11Xw1ExcelTenFixturesPG16::test_02_fixture_formula_04_date_03_and_mapping_drift_09 PASSED [ 11%]
+product/ai-company-os-backend/tests/test_h01_hold_11_xw1_excel_10_fixtures_pg16.py::TestHold11Xw1ExcelTenFixturesPG16::test_03_full_pg16_pipeline_layout_05_duplicate_02_cross_tenant_06_dispatch_08_restore_07_quarantine_10 PASSED [ 12%]
+product/ai-company-os-backend/tests/test_h01_hold_12_obl_g01_to_g04_hob_pg16.py::TestHold12ObligationG01ToG04HobPG16::test_01_hob_2_schemas_2_positive_7_negative_and_g01_g02_oracles PASSED [ 12%]
+product/ai-company-os-backend/tests/test_h01_hold_12_obl_g01_to_g04_hob_pg16.py::TestHold12ObligationG01ToG04HobPG16::test_02_pg16_obligation_lifecycle_db_clock_draft_sod_and_cross_tenant_rls PASSED [ 13%]
+product/ai-company-os-backend/tests/test_h01_boil_08_09_xw1_obl_physical_pg16_20261217.py::TestBoil0809Xw1OblPhysicalPG16::test_01_xw1_excel_physical_pg16_pipeline_and_rls PASSED [ 14%]
+product/ai-company-os-backend/tests/test_h01_boil_08_09_xw1_obl_physical_pg16_20261217.py::TestBoil0809Xw1OblPhysicalPG16::test_02_obl_obligation_physical_pg16_pipeline_and_rls PASSED [ 15%]
+product/ai-company-os-backend/tests/test_h01_runtime_r4_physical_pg16_20261216.py::TestRuntimeR4PhysicalPG16::test_01_project_bound_dag_reservation_settlement_replay_and_rls PASSED [ 16%]
+product/ai-company-os-backend/tests/test_h01_runtime_r4_physical_pg16_20261216.py::TestRuntimeR4PhysicalPG16::test_02_concurrent_settlement_and_fenced_revocation PASSED [ 17%]
+product/ai-company-os-backend/tests/test_h01_e10_09_quota_physical_pg16_20261216.py::TestE1009QuotaPhysicalPG16::test_01_atomic_quota_idempotency_overdraw_and_rls PASSED [ 18%]
+product/ai-company-os-backend/tests/test_h01_e10_09_quota_physical_pg16_20261216.py::TestE1009QuotaPhysicalPG16::test_02_concurrent_quota_race_prevents_overdraw PASSED [ 18%]
+product/ai-company-os-backend/tests/test_h01_runtime_boundaries_20261215.py::RuntimeBoundaryTests::test_exact_fence_type PASSED [ 19%]
+product/ai-company-os-backend/tests/test_h01_runtime_boundaries_20261215.py::RuntimeBoundaryTests::test_idempotency_conflict_no_new_receipt 
+product/ai-company-os-backend/tests/test_h01_runtime_boundaries_20261215.py::RuntimeBoundaryTests::test_idempotency_conflict_no_new_receipt PASSED [ 20%]
+product/ai-company-os-backend/tests/test_h01_runtime_boundaries_20261215.py::RuntimeBoundaryTests::test_model_agent_substitution_denied 
+product/ai-company-os-backend/tests/test_h01_runtime_boundaries_20261215.py::RuntimeBoundaryTests::test_model_agent_substitution_denied PASSED [ 21%]
+product/ai-company-os-backend/tests/test_h01_runtime_boundaries_20261215.py::RuntimeBoundaryTests::test_skill_agent_substitution_denied PASSED [ 22%]
+product/ai-company-os-backend/tests/test_h01_runtime_boundaries_20261215.py::RuntimeBoundaryTests::test_terminal_replay_requires_fence PASSED [ 23%]
+product/ai-company-os-backend/tests/test_h01_runtime_boundaries_20261215.py::RuntimeBoundaryTests::test_unknown_blocks_terminal_and_skill 
+product/ai-company-os-backend/tests/test_h01_runtime_boundaries_20261215.py::RuntimeBoundaryTests::test_unknown_blocks_terminal_and_skill PASSED [ 24%]
+product/ai-company-os-backend/tests/test_h01_runtime_boundaries_20261215.py::RuntimeBoundaryTests::test_unknown_not_reopened_after_terminal PASSED [ 25%]
+product/ai-company-os-backend/tests/test_h01_runtime_boundaries_20261215.py::RuntimeBoundaryTests::test_valid_sample_and_skill_no_real_effect PASSED [ 25%]
+product/ai-company-os-backend/tests/test_h01_runtime_recovery_20261216.py::RecoveryBoundaryTests::test_completed_and_cancelled_task_cannot_dispatch_again PASSED [ 26%]
+product/ai-company-os-backend/tests/test_h01_runtime_recovery_20261216.py::RecoveryBoundaryTests::test_duplicate_or_mutated_dag_rejected PASSED [ 27%]
+product/ai-company-os-backend/tests/test_h01_runtime_recovery_20261216.py::RecoveryBoundaryTests::test_legacy_or_malformed_snapshot_fails_closed 
+product/ai-company-os-backend/tests/test_h01_runtime_recovery_20261216.py::RecoveryBoundaryTests::test_legacy_or_malformed_snapshot_fails_closed PASSED [ 28%]
+product/ai-company-os-backend/tests/test_h01_runtime_recovery_20261216.py::RecoveryBoundaryTests::test_recovery_preserves_invocation_and_skill_receipts PASSED [ 29%]
+product/ai-company-os-backend/tests/test_h01_runtime_recovery_20261216.py::RecoveryBoundaryTests::test_retry_limit_survives_restart PASSED [ 30%]
+product/ai-company-os-backend/tests/test_h01_runtime_recovery_20261216.py::RecoveryBoundaryTests::test_snapshot_and_receipt_are_not_mutable_aliases PASSED [ 31%]
+product/ai-company-os-backend/tests/test_h01_runtime_recovery_20261216.py::RecoveryBoundaryTests::test_unknown_cannot_cancel_or_redispatch_after_restart PASSED [ 31%]
+product/ai-company-os-backend/tests/test_h01_runtime_recovery_20261216.py::RecoveryBoundaryTests::test_valid_snapshot_json_roundtrip PASSED [ 32%]
+product/ai-company-os-backend/tests/test_h01_pg_settlement_20261216.py::SettlementBoundaryTests::test_bridge_cross_project_run_denied_before_mutation 
+product/ai-company-os-backend/tests/test_h01_pg_settlement_20261216.py::SettlementBoundaryTests::test_bridge_cross_project_run_denied_before_mutation PASSED [ 33%]
+product/ai-company-os-backend/tests/test_h01_pg_settlement_20261216.py::SettlementBoundaryTests::test_bridge_fenced_revoke PASSED [ 34%]
+product/ai-company-os-backend/tests/test_h01_pg_settlement_20261216.py::SettlementBoundaryTests::test_bridge_invalid_fence_no_sql PASSED [ 35%]
+product/ai-company-os-backend/tests/test_h01_pg_settlement_20261216.py::SettlementBoundaryTests::test_bridge_project_bound_start PASSED [ 36%]
+product/ai-company-os-backend/tests/test_h01_pg_settlement_20261216.py::SettlementBoundaryTests::test_bridge_project_bound_terminal_replay PASSED [ 37%]
+product/ai-company-os-backend/tests/test_h01_pg_settlement_20261216.py::SettlementBoundaryTests::test_bridge_ready_tasks_same_project_and_predecessor PASSED [ 37%]
+product/ai-company-os-backend/tests/test_h01_pg_settlement_20261216.py::SettlementBoundaryTests::test_bridge_rejects_missing_project_scope 
+product/ai-company-os-backend/tests/test_h01_pg_settlement_20261216.py::SettlementBoundaryTests::test_bridge_rejects_missing_project_scope PASSED [ 38%]
+product/ai-company-os-backend/tests/test_h01_pg_settlement_20261216.py::SettlementBoundaryTests::test_bridge_stale_revoke_no_updates PASSED [ 39%]
+product/ai-company-os-backend/tests/test_h01_pg_settlement_20261216.py::SettlementBoundaryTests::test_different_cost_cannot_replay PASSED [ 40%]
+product/ai-company-os-backend/tests/test_h01_pg_settlement_20261216.py::SettlementBoundaryTests::test_identical_terminal_settlement_read_only PASSED [ 41%]
+product/ai-company-os-backend/tests/test_h01_pg_settlement_20261216.py::SettlementBoundaryTests::test_initial_settlement_original_updates PASSED [ 42%]
+product/ai-company-os-backend/tests/test_h01_pg_settlement_20261216.py::SettlementBoundaryTests::test_reservation_rejects_missing_same_project_predecessor PASSED [ 43%]
+product/ai-company-os-backend/tests/test_h01_pg_settlement_20261216.py::SettlementBoundaryTests::test_stale_missing_fence_and_revocation_cannot_replay 
+product/ai-company-os-backend/tests/test_h01_pg_settlement_20261216.py::SettlementBoundaryTests::test_stale_missing_fence_and_revocation_cannot_replay PASSED [ 43%]
+product/ai-company-os-backend/tests/test_h01_residual_boundaries_20261214.py::Residual::test_backup_exact_bytes_not_restore PASSED [ 44%]
+product/ai-company-os-backend/tests/test_h01_residual_boundaries_20261214.py::Residual::test_backup_metadata_not_bytes PASSED [ 45%]
+product/ai-company-os-backend/tests/test_h01_residual_boundaries_20261214.py::Residual::test_deadline_rejects_invalid_input 
+product/ai-company-os-backend/tests/test_h01_residual_boundaries_20261214.py::Residual::test_deadline_rejects_invalid_input PASSED [ 46%]
+product/ai-company-os-backend/tests/test_h01_residual_boundaries_20261214.py::Residual::test_escalation_exact_boundaries PASSED [ 47%]
+product/ai-company-os-backend/tests/test_h01_residual_boundaries_20261214.py::Residual::test_escalation_rejects_coerced_inputs PASSED [ 48%]
+product/ai-company-os-backend/tests/test_h01_residual_boundaries_20261214.py::Residual::test_excel_epochs 
+product/ai-company-os-backend/tests/test_h01_residual_boundaries_20261214.py::Residual::test_excel_epochs PASSED [ 49%]
+product/ai-company-os-backend/tests/test_h01_residual_boundaries_20261214.py::Residual::test_excel_rejects_ambiguous_serial 
+product/ai-company-os-backend/tests/test_h01_residual_boundaries_20261214.py::Residual::test_excel_rejects_ambiguous_serial PASSED [ 50%]
+product/ai-company-os-backend/tests/test_h01_residual_boundaries_20261214.py::Residual::test_mapping_and_restore_reject_bad_id PASSED [ 50%]
+product/ai-company-os-backend/tests/test_h01_residual_boundaries_20261214.py::Residual::test_quarantine_restore_never_releases PASSED [ 51%]
+product/ai-company-os-backend/tests/test_h01_residual_boundaries_20261214.py::Residual::test_quota_exact_int_and_cap PASSED [ 52%]
+product/ai-company-os-backend/tests/test_h01_residual_boundaries_20261214.py::Residual::test_recurrence_invalid_days 
+product/ai-company-os-backend/tests/test_h01_residual_boundaries_20261214.py::Residual::test_recurrence_invalid_days PASSED [ 53%]
+product/ai-company-os-backend/tests/test_h01_residual_boundaries_20261214.py::Residual::test_staging_dates_and_numbers PASSED [ 54%]
+product/ai-company-os-backend/tests/test_h01_residual_boundaries_20261214.py::Residual::test_staging_invalid_later_row_no_write 
+product/ai-company-os-backend/tests/test_h01_residual_boundaries_20261214.py::Residual::test_staging_invalid_later_row_no_write PASSED [ 55%]
+product/ai-company-os-backend/tests/test_h01_residual_boundaries_20261214.py::Residual::test_template_subscription_bounds PASSED [ 56%]
+product/ai-company-os-backend/tests/test_router_cost_review.py::RouteTests::test_candidates_no_ranking PASSED [ 56%]
+product/ai-company-os-backend/tests/test_router_cost_review.py::RouteTests::test_cost_and_latency_filters PASSED [ 57%]
+product/ai-company-os-backend/tests/test_router_cost_review.py::RouteTests::test_cost_binding_rejects_non_plain_text 
+product/ai-company-os-backend/tests/test_router_cost_review.py::RouteTests::test_cost_binding_rejects_non_plain_text PASSED [ 58%]
+product/ai-company-os-backend/tests/test_router_cost_review.py::RouteTests::test_cost_profile_rejects_non_plain_text 
+product/ai-company-os-backend/tests/test_router_cost_review.py::RouteTests::test_cost_profile_rejects_non_plain_text PASSED [ 59%]
+product/ai-company-os-backend/tests/test_router_cost_review.py::RouteTests::test_cost_reference_and_limits 
+product/ai-company-os-backend/tests/test_router_cost_review.py::RouteTests::test_cost_reference_and_limits PASSED [ 60%]
+product/ai-company-os-backend/tests/test_router_cost_review.py::RouteTests::test_cost_rounding PASSED [ 61%]
+product/ai-company-os-backend/tests/test_router_cost_review.py::RouteTests::test_duplicates_and_order PASSED [ 62%]
+product/ai-company-os-backend/tests/test_router_cost_review.py::RouteTests::test_metric_reference_binding PASSED [ 62%]
+product/ai-company-os-backend/tests/test_router_cost_review.py::RouteTests::test_missing_metrics_and_no_fallback PASSED [ 63%]
+product/ai-company-os-backend/tests/test_router_cost_review.py::RouteTests::test_model_profile_rejects_non_plain_text 
+product/ai-company-os-backend/tests/test_router_cost_review.py::RouteTests::test_model_profile_rejects_non_plain_text PASSED [ 64%]
+product/ai-company-os-backend/tests/test_router_cost_review.py::RouteTests::test_non_sample_provider_never_routes PASSED [ 65%]
+product/ai-company-os-backend/tests/test_router_cost_review.py::RouteTests::test_pin_and_epoch_changes PASSED [ 66%]
+product/ai-company-os-backend/tests/test_router_cost_review.py::RouteTests::test_policy_allowlist_and_capabilities PASSED [ 67%]
+product/ai-company-os-backend/tests/test_router_metric_catalog_boundary.py::MetricCatalogBoundaryTests::test_empty_allowlist_rejects_foreign_metrics PASSED [ 68%]
+product/ai-company-os-backend/tests/test_router_metric_catalog_boundary.py::MetricCatalogBoundaryTests::test_existing_eligible_case_and_invalid_pin_precedence PASSED [ 68%]
+product/ai-company-os-backend/tests/test_router_metric_catalog_boundary.py::MetricCatalogBoundaryTests::test_no_capability_rejects_foreign_metrics PASSED [ 69%]
+product/ai-company-os-backend/tests/test_router_metric_catalog_boundary.py::MetricCatalogBoundaryTests::test_replay_rejects_bad_catalog_even_when_no_candidates PASSED [ 70%]
+product/ai-company-os-backend/tests/test_router_metric_catalog_boundary.py::MetricCatalogBoundaryTests::test_valid_no_eligible_and_normal_replay_preserved PASSED [ 71%]
+product/ai-company-os-backend/tests/test_runtime_recovered_memory_link.py::RuntimeRecoveredMemoryLinkTests::test_expired_latest_clock_not_replaced_by_old_clock PASSED [ 72%]
+product/ai-company-os-backend/tests/test_runtime_recovered_memory_link.py::RuntimeRecoveredMemoryLinkTests::test_invalid_runtime_reference_never_calls_recovery 
+product/ai-company-os-backend/tests/test_runtime_recovered_memory_link.py::RuntimeRecoveredMemoryLinkTests::test_invalid_runtime_reference_never_calls_recovery PASSED [ 73%]
+product/ai-company-os-backend/tests/test_runtime_recovered_memory_link.py::RuntimeRecoveredMemoryLinkTests::test_latest_clock_and_all_owner_references_forwarded PASSED [ 74%]
+product/ai-company-os-backend/tests/test_runtime_recovered_memory_link.py::RuntimeRecoveredMemoryLinkTests::test_lease_fence_drift_rejected_before_memory PASSED [ 75%]
+product/ai-company-os-backend/tests/test_runtime_recovered_memory_link.py::RuntimeRecoveredMemoryLinkTests::test_memory_hold_is_not_replaced_by_ordinary_preflight PASSED [ 75%]
+product/ai-company-os-backend/tests/test_runtime_recovered_memory_link.py::RuntimeRecoveredMemoryLinkTests::test_missing_recovery_dependency_does_not_fallback PASSED [ 76%]
+product/ai-company-os-backend/tests/test_runtime_recovered_memory_link.py::RuntimeRecoveredMemoryLinkTests::test_run_version_drift_rejected_before_memory PASSED [ 77%]
+product/ai-company-os-backend/tests/test_memory_gateway_recovery_w5_mem05e.py::RecoveredMemoryGatewayTests::test_bad_checkpoint_stops_before_gateway PASSED [ 78%]
+product/ai-company-os-backend/tests/test_memory_gateway_recovery_w5_mem05e.py::RecoveredMemoryGatewayTests::test_clean_exact_match_read_only PASSED [ 79%]
+product/ai-company-os-backend/tests/test_memory_gateway_recovery_w5_mem05e.py::RecoveredMemoryGatewayTests::test_invalid_joint_pin_rejected PASSED [ 80%]
+product/ai-company-os-backend/tests/test_memory_gateway_recovery_w5_mem05e.py::RecoveredMemoryGatewayTests::test_joint_mismatch_stops_before_recovery PASSED [ 81%]
+product/ai-company-os-backend/tests/test_memory_gateway_recovery_w5_mem05e.py::RecoveredMemoryGatewayTests::test_pending_after_gateway_rejected_by_recovery_recheck PASSED [ 81%]
+product/ai-company-os-backend/tests/test_memory_gateway_recovery_w5_mem05e.py::RecoveredMemoryGatewayTests::test_pending_base_stops_before_gateway PASSED [ 82%]
+product/ai-company-os-backend/tests/test_memory_gateway_recovery_w5_mem05e.py::RecoveredMemoryGatewayTests::test_pending_target_stops_before_gateway PASSED [ 83%]
+product/ai-company-os-backend/tests/test_memory_gateway_recovery_w5_mem05e.py::RecoveredMemoryGatewayTests::test_reader_error_does_not_leak_exception PASSED [ 84%]
+product/ai-company-os-backend/tests/test_memory_gateway_recovery_w5_mem05e.py::RecoveredMemoryGatewayTests::test_runtime_lease_fence_drift_rejected PASSED [ 85%]
+product/ai-company-os-backend/tests/test_memory_gateway_recovery_w5_mem05e.py::RecoveredMemoryGatewayTests::test_unknown_budget_never_matches PASSED [ 86%]
+product/ai-company-os-backend/tests/test_postgres_t02_t05_iam_org_ceo.py::TestPostgresT02T05IamOrgCeo::test_e01_01_to_06_authorized_human_for_share_fence PASSED [ 87%]
+product/ai-company-os-backend/tests/test_postgres_t02_t05_iam_org_ceo.py::TestPostgresT02T05IamOrgCeo::test_e01_02_agent_session_denied_for_human_action PASSED [ 87%]
+product/ai-company-os-backend/tests/test_postgres_t02_t05_iam_org_ceo.py::TestPostgresT02T05IamOrgCeo::test_e01_03_04_12_expiry_and_atomic_revocation_fence PASSED [ 88%]
+product/ai-company-os-backend/tests/test_postgres_t02_t05_iam_org_ceo.py::TestPostgresT02T05IamOrgCeo::test_e06_04_and_e06_11_ceo_post_same_id_get_conflict_unknown_freshness PASSED [ 89%]
+product/ai-company-os-backend/tests/test_postgres_t02_t05_iam_org_ceo.py::TestPostgresT02T05IamOrgCeo::test_e10_03_first_membership_race_cas_preserves_winner PASSED [ 90%]
+product/ai-company-os-backend/tests/test_postgres_t02_t05_iam_org_ceo.py::TestPostgresT02T05IamOrgCeo::test_e10_06_non_exact_action_uniformly_denied_before_sql 
+product/ai-company-os-backend/tests/test_postgres_t02_t05_iam_org_ceo.py::TestPostgresT02T05IamOrgCeo::test_e10_06_non_exact_action_uniformly_denied_before_sql PASSED [ 91%]
+product/ai-company-os-backend/tests/test_postgres_t02_t05_iam_org_ceo.py::TestPostgresT02T05IamOrgCeo::test_e10_06_uniform_denial_no_existence_leak_and_superuser_rejected PASSED [ 92%]
+product/ai-company-os-backend/tests/test_postgres_t02_t05_iam_org_ceo.py::TestPostgresT02T05IamOrgCeo::test_protected_commit_remains_fail_closed_hold PASSED [ 93%]
+tests/integration/cl06_d0/test_psycopg_connection_factory.py::CL06PsycopgFactoryTests::test_autocommit_true_rejected_and_closed PASSED [ 93%]
+tests/integration/cl06_d0/test_psycopg_connection_factory.py::CL06PsycopgFactoryTests::test_commit_error_preserves_commit_outcome_unknown PASSED [ 94%]
+tests/integration/cl06_d0/test_psycopg_connection_factory.py::CL06PsycopgFactoryTests::test_default_driver_path_enforces_pinned_psycopg_and_libpq PASSED [ 95%]
+tests/integration/cl06_d0/test_psycopg_connection_factory.py::CL06PsycopgFactoryTests::test_factory_rejects_missing_or_tampered_runtime_lock_and_wrong_live_identity PASSED [ 96%]
+tests/integration/cl06_d0/test_psycopg_connection_factory.py::CL06PsycopgFactoryTests::test_invalid_inputs_rejected PASSED [ 97%]
+tests/integration/cl06_d0/test_psycopg_connection_factory.py::CL06PsycopgFactoryTests::test_protected_gate_remains_fail_closed PASSED [ 98%]
+tests/integration/cl06_d0/test_psycopg_connection_factory.py::CL06PsycopgFactoryTests::test_valid_spec_and_postgres_transaction_commit_and_close PASSED [ 99%]
+tests/integration/cl06_d0/test_psycopg_connection_factory.py::CL06PsycopgFactoryTests::test_verify_cl06_runtime_lock_matches_pinned_candidate_and_rejects_tamper PASSED [100%]
+
+=================== 116 passed, 77 subtests passed in 15.44s ===================

@@ -213,8 +213,13 @@ class _FakeE01E10Cursor:
             return
 
         if "SELECT state FROM execution_candidate.dag_tasks" in sql:
-            row = self.dag_tasks.get(params)
-            self._one = (row["state"],) if row else None
+            if len(params) == 6:
+                t, c, e, pid, wid, tid = params
+                row = self.dag_tasks.get((t, c, e, wid, tid))
+                self._one = (row["state"],) if (row and row["project_id"] == pid) else None
+            else:
+                row = self.dag_tasks.get(params)
+                self._one = (row["state"],) if row else None
             return
 
         if "SELECT limit_micro_usd, reserved_micro_usd, settled_micro_usd, max_concurrent_runs, active_runs FROM execution_candidate.budget_ledgers" in sql:

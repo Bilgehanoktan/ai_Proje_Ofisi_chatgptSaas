@@ -42,3 +42,7 @@ Kritik uçtan uca zincir: şirket → ajan → proje → plan/dağıtım → yü
 Her tur güncel pinned source, Design Master, kararlar ve tracker okunur. Kodla, entegre et, izinli test/build çalıştır, hataları düzelt, kaynak/manifest/readback doğrula; dosya/sembol/API/DB/event/bağımlılık/test kataloğunu, mimari ve devir kayıtlarını güncelle. Çalıştırılamayanları NOT_RUN veya BLOCKED bırak; skorları kanıtsız yükseltme. CEO-0174 ve CEO-0179=B kapsamında izole geliştirme dalı, yerel build/sentetik test; gerçek ajan/araç/sağlayıcı, harcama, gerçek veri, dış etkiler, bağımsız kabul, CI/main/PROD ayrı kapılar.
 
 Başlangıç referansı: 0192 commit 4f2c6d131c38ca7207d0b89ca001580466fd06d4; ilerleyen turlarda CURRENT ve NEXT_STEP kanonik işaretlerdir.
+
+
+## H01 — IV zorunluluğu revizyonu (14.12.2026)
+[Normatif H01 kararı](../../decisions/CEO/H01_IV_REQUIREMENT_REMOVAL_20261214.md) önceki ayrı IV onay/bekleme hükümlerinden üstündür. QA ve teknik kanıt doğrulaması → H01 nihai karar; Security, gerçek otorite, T1, build, test ve lisans şartları korunur. Tarihsel IV kanıtları ve stable ID'ler korunur; IV onayı N/A, otomatik PASS/DONE yok. Ürün kodu ve kabul koşullarının teknik uygulaması ayrıca kanıtlanır.

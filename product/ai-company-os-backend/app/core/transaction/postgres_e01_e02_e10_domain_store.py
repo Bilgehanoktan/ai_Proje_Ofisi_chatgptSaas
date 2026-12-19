@@ -13,6 +13,10 @@ import json
 import re
 from typing import Any
 
+from app.core.transaction.postgres_product_rls import (
+    PRODUCT_RLS_CATALOG,
+    build_product_rls_ddl,
+)
 from app.core.transaction.postgres_t03_workitem_store import (
     T03Scope,
     T03StoreConflictError,
@@ -142,7 +146,9 @@ CREATE TABLE IF NOT EXISTS domain_core_candidate.workitem_results (
     created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     PRIMARY KEY (tenant_id, company_id, environment_id, workitem_id, result_id)
 );
-"""
+""" + "\n" + build_product_rls_ddl(
+    "domain_core_candidate", PRODUCT_RLS_CATALOG["domain_core_candidate"]
+)
 
 
 def _req_tok(val: Any, code: str) -> str:
@@ -293,8 +299,11 @@ def verify_approved_plan_current(
     project_id: str,
     plan_ref: str,
     plan_revision: str,
+    lock_for_write: bool = False,
 ) -> dict[str, Any]:
     """E01-08: Verify plan revision is currently APPROVED (reject stale/SUPERSEDED revisions)."""
+    if type(lock_for_write) is not bool:
+        raise T03StoreError("E01_PLAN_LOCK_MODE_INVALID")
     if type(scope) is not T03Scope:
         raise T03StoreError("E01_SCOPE_INVALID")
     _req_tok(project_id, "E01_PROJECT_ID_INVALID")
@@ -304,7 +313,8 @@ def verify_approved_plan_current(
     cursor.execute(
         "SELECT status, dag_digest FROM domain_core_candidate.approved_plans "
         "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
-        "  AND project_id = %s AND plan_ref = %s AND plan_revision = %s",
+        "  AND project_id = %s AND plan_ref = %s AND plan_revision = %s"
+        + (" FOR SHARE" if lock_for_write else ""),
         (scope.tenant_id, scope.company_id, scope.environment_id, project_id, plan_ref, plan_revision),
     )
     row = cursor.fetchone()
@@ -345,6 +355,148 @@ def register_worktype_release_record(
         "release_digest": release_digest,
         "release_allowed": False,
         "status": "CANDIDATE_HOLD",
+    }
+
+
+def revoke_scope_binding_atomic(
+    cursor: Any,
+    *,
+    scope: T03Scope,
+    project_id: str,
+    worktype_id: str,
+    worktype_version: str,
+    binding_revision: str,
+    revoked_by: str,
+    reason_code: str,
+) -> dict[str, Any]:
+    """E01-10: Atomically lock server-owned ScopeBinding (FOR UPDATE), deactivate it, and record revocation.
+
+    Eliminates negative-row concurrency races by locking the authoritative
+    t03_a1_candidate.worktype_scope_bindings row before inserting the revocation
+    ledger entry keyed by the server-owned binding_digest.
+    """
+    if type(scope) is not T03Scope:
+        raise T03StoreError("E01_SCOPE_INVALID")
+    _req_tok(project_id, "E01_PROJECT_ID_INVALID")
+    _req_tok(worktype_id, "E01_WORKTYPE_ID_INVALID")
+    _req_tok(worktype_version, "E01_WORKTYPE_VERSION_INVALID")
+    _req_tok(binding_revision, "E01_BINDING_REVISION_INVALID")
+    _req_tok(revoked_by, "E01_REVOKED_BY_INVALID")
+    _req_tok(reason_code, "E01_REASON_CODE_INVALID")
+    verify_t03_rls_context(cursor)
+
+    cursor.execute(
+        "SELECT binding_digest, active FROM t03_a1_candidate.worktype_scope_bindings "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
+        "  AND project_id = %s AND worktype_id = %s AND worktype_version = %s "
+        "  AND binding_revision = %s FOR UPDATE",
+        (
+            scope.tenant_id, scope.company_id, scope.environment_id,
+            project_id, worktype_id, worktype_version, binding_revision,
+        ),
+    )
+    row = cursor.fetchone()
+    if row is None:
+        raise T03StoreError("E01_SCOPE_BINDING_NOT_FOUND")
+    server_binding_digest, is_active = row
+    _req_sha(server_binding_digest, "E01_BINDING_DIGEST_INVALID")
+    if is_active is not True:
+        raise T03StoreConflictError("E01_SCOPE_BINDING_ALREADY_REVOKED")
+
+    cursor.execute(
+        "UPDATE t03_a1_candidate.worktype_scope_bindings "
+        "SET active = FALSE "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
+        "  AND project_id = %s AND worktype_id = %s AND worktype_version = %s "
+        "  AND binding_revision = %s AND active IS TRUE",
+        (
+            scope.tenant_id, scope.company_id, scope.environment_id,
+            project_id, worktype_id, worktype_version, binding_revision,
+        ),
+    )
+    cursor.execute(
+        "INSERT INTO domain_core_candidate.scope_binding_revocations "
+        "(tenant_id, company_id, environment_id, project_id, binding_revision, revoked_by, reason_code) "
+        "VALUES (%s, %s, %s, %s, %s, %s, %s) "
+        "ON CONFLICT (tenant_id, company_id, environment_id, project_id, binding_revision) DO NOTHING",
+        (
+            scope.tenant_id, scope.company_id, scope.environment_id,
+            project_id, server_binding_digest, revoked_by, reason_code,
+        ),
+    )
+    return {
+        "project_id": project_id,
+        "worktype_id": worktype_id,
+        "worktype_version": worktype_version,
+        "binding_revision": binding_revision,
+        "binding_digest": server_binding_digest,
+        "revoked_by": revoked_by,
+        "reason_code": reason_code,
+        "revoked": True,
+    }
+
+
+def verify_and_lock_scope_binding_for_write(
+    cursor: Any,
+    *,
+    scope: T03Scope,
+    project_id: str,
+    worktype_id: str,
+    worktype_version: str,
+    binding_revision: str,
+) -> dict[str, Any]:
+    """E01-10: Lock server-owned ScopeBinding (FOR SHARE) and fail closed if inactive or revoked.
+
+    Derives the canonical binding_digest exclusively from the locked server row
+    (never from a client-supplied hash), serializing against concurrent
+    revoke_scope_binding_atomic (FOR UPDATE) within the same PostgreSQL transaction.
+    """
+    if type(scope) is not T03Scope:
+        raise T03StoreError("E01_SCOPE_INVALID")
+    _req_tok(project_id, "E01_PROJECT_ID_INVALID")
+    _req_tok(worktype_id, "E01_WORKTYPE_ID_INVALID")
+    _req_tok(worktype_version, "E01_WORKTYPE_VERSION_INVALID")
+    _req_tok(binding_revision, "E01_BINDING_REVISION_INVALID")
+    verify_t03_rls_context(cursor)
+
+    cursor.execute(
+        "SELECT binding_digest, active, publish_ref, entitlement_ref "
+        "FROM t03_a1_candidate.worktype_scope_bindings "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
+        "  AND project_id = %s AND worktype_id = %s AND worktype_version = %s "
+        "  AND binding_revision = %s FOR SHARE",
+        (
+            scope.tenant_id, scope.company_id, scope.environment_id,
+            project_id, worktype_id, worktype_version, binding_revision,
+        ),
+    )
+    row = cursor.fetchone()
+    if row is None:
+        raise T03StoreError("E01_SCOPE_BINDING_NOT_FOUND")
+    server_binding_digest, is_active, publish_ref, entitlement_ref = row
+    _req_sha(server_binding_digest, "E01_BINDING_DIGEST_INVALID")
+
+    cursor.execute(
+        "SELECT reason_code FROM domain_core_candidate.scope_binding_revocations "
+        "WHERE tenant_id = %s AND company_id = %s AND environment_id = %s "
+        "  AND project_id = %s AND binding_revision = %s",
+        (scope.tenant_id, scope.company_id, scope.environment_id, project_id, server_binding_digest),
+    )
+    rev_row = cursor.fetchone()
+    if rev_row is not None:
+        raise T03StoreConflictError(f"E01_SCOPE_BINDING_REVOKED:{rev_row[0]}")
+    if is_active is not True:
+        raise T03StoreConflictError("E01_SCOPE_BINDING_REVOKED:INACTIVE")
+
+    return {
+        "project_id": project_id,
+        "worktype_id": worktype_id,
+        "worktype_version": worktype_version,
+        "binding_revision": binding_revision,
+        "binding_digest": server_binding_digest,
+        "publish_ref": publish_ref,
+        "entitlement_ref": entitlement_ref,
+        "active": True,
     }
 
 

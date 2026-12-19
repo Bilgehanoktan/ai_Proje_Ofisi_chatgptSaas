@@ -229,3 +229,7 @@ See docs/UI-P10J/P10J09_REAL_UI_REVIEW.md, tests/evidence/TEST_EVIDENCE_UI_P10J0
 
 ## UNIFIED-U3A
 [Runbook](docs/UNIFIED-U3A/ARCHITECTURE_AND_RUNBOOK.md) · [Current](handover/UNIFIED_U3A_CURRENT.json) · [Source pins](docs/UNIFIED-U3A/SOURCE_PINS.json).
+
+
+## H01 — IV zorunluluğu revizyonu (14.12.2026)
+[Normatif H01 kararı](decisions/CEO/H01_IV_REQUIREMENT_REMOVAL_20261214.md) önceki ayrı IV onay/bekleme hükümlerinden üstündür. QA ve teknik kanıt doğrulaması → H01 nihai karar; Security, gerçek otorite, T1, build, test ve lisans şartları korunur. Tarihsel IV kanıtları ve stable ID'ler korunur; IV onayı N/A, otomatik PASS/DONE yok. Ürün kodu ve kabul koşullarının teknik uygulaması ayrıca kanıtlanır.

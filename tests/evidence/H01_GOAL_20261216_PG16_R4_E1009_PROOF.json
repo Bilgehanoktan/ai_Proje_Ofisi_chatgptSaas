@@ -1,0 +1,32 @@
+{
+  "schema_version": "h01-goal-pg16-r4-e1009-proof/v1",
+  "date": "2026-12-16",
+  "canonical_base": "c2804f1c",
+  "runtime_r4_merged": "641f7824",
+  "e10_09_narrow_transfer": "origin/review/h01-e10-09-monthly-quota-20261214",
+  "physical_pg16": {
+    "image": "pgvector/pgvector:pg16",
+    "rls_non_superuser_role": "aios_rls_app",
+    "r4_execution_tables_rls": ["budget_ledgers", "dag_tasks", "agent_runs"],
+    "e10_platform_ops_tables_rls_count": 12,
+    "append_only_receipts_enforced": true,
+    "concurrent_settlement_race_pass": true,
+    "concurrent_quota_race_pass": true,
+    "cross_tenant_zero_rows_pass": true
+  },
+  "pytest_summary": {
+    "passed": 156,
+    "subtests_passed": 91,
+    "failed": 0,
+    "errors": 0,
+    "duration_seconds": 5.57
+  },
+  "external_boundaries_still_hold": {
+    "external_hsm_kms_custody": "HOLD",
+    "independent_security_cl06_signoff": "HOLD",
+    "protected_prod_t1_commit": "HOLD",
+    "paid_model_provider_spend": "HOLD",
+    "cl05_native_frozen_readonly_mount": "HOLD",
+    "external_legal_customer_h01_signoff": "HOLD"
+  }
+}

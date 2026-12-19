@@ -1,0 +1,178 @@
+test_billing_exact_integer_and_sha256 (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_billing_exact_integer_and_sha256) ... 
+  test_billing_exact_integer_and_sha256 (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_billing_exact_integer_and_sha256) (amount=True, digest='sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa') ... FAIL
+  test_billing_exact_integer_and_sha256 (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_billing_exact_integer_and_sha256) (amount=1.0, digest='sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa') ... FAIL
+  test_billing_exact_integer_and_sha256 (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_billing_exact_integer_and_sha256) (amount=9223372036854775808, digest='sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa') ... FAIL
+  test_billing_exact_integer_and_sha256 (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_billing_exact_integer_and_sha256) (amount=0, digest='sha256:x') ... FAIL
+  test_billing_exact_integer_and_sha256 (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_billing_exact_integer_and_sha256) (amount=0, digest=None) ... ERROR
+test_feedback_exact_integer_and_bounds (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_feedback_exact_integer_and_bounds) ... 
+  test_feedback_exact_integer_and_bounds (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_feedback_exact_integer_and_bounds) (score=True) ... FAIL
+  test_feedback_exact_integer_and_bounds (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_feedback_exact_integer_and_bounds) (score=1.0) ... FAIL
+  test_feedback_exact_integer_and_bounds (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_feedback_exact_integer_and_bounds) (score=None) ... ERROR
+test_readiness_exact_integer_and_bounds (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_readiness_exact_integer_and_bounds) ... 
+  test_readiness_exact_integer_and_bounds (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_readiness_exact_integer_and_bounds) (rps=True, ms=0) ... FAIL
+  test_readiness_exact_integer_and_bounds (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_readiness_exact_integer_and_bounds) (rps=1.0, ms=0) ... FAIL
+  test_readiness_exact_integer_and_bounds (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_readiness_exact_integer_and_bounds) (rps=0, ms=0) ... FAIL
+  test_readiness_exact_integer_and_bounds (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_readiness_exact_integer_and_bounds) (rps=2147483648, ms=0) ... FAIL
+  test_readiness_exact_integer_and_bounds (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_readiness_exact_integer_and_bounds) (rps=1, ms=False) ... FAIL
+  test_readiness_exact_integer_and_bounds (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_readiness_exact_integer_and_bounds) (rps=1, ms=0.0) ... FAIL
+  test_readiness_exact_integer_and_bounds (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_readiness_exact_integer_and_bounds) (rps=1, ms=-1) ... FAIL
+  test_readiness_exact_integer_and_bounds (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_readiness_exact_integer_and_bounds) (rps=1, ms=2147483648) ... FAIL
+
+======================================================================
+ERROR: test_billing_exact_integer_and_sha256 (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_billing_exact_integer_and_sha256) (amount=0, digest=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/060e836db17a/aios-current/product/ai-company-os-backend/tests/test_e10_value_boundaries_20261218.py", line 26, in test_billing_exact_integer_and_sha256
+    call(cur, amount, digest)
+  File "/workspace/scratch/060e836db17a/aios-current/product/ai-company-os-backend/tests/test_e10_value_boundaries_20261218.py", line 18, in call
+    return p.record_billing_entry_d0(cur, scope=self.scope, entry_id="b", workitem_id="w",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/060e836db17a/aios-current/product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py", line 351, in record_billing_entry_d0
+    if measured_micro_usd < 0 or not provenance_digest.startswith("sha256:"):
+                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'startswith'
+
+======================================================================
+ERROR: test_feedback_exact_integer_and_bounds (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_feedback_exact_integer_and_bounds) (score=None)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/060e836db17a/aios-current/product/ai-company-os-backend/tests/test_e10_value_boundaries_20261218.py", line 58, in test_feedback_exact_integer_and_bounds
+    call(cur, score)
+  File "/workspace/scratch/060e836db17a/aios-current/product/ai-company-os-backend/tests/test_e10_value_boundaries_20261218.py", line 52, in call
+    return p.record_learning_feedback(cur, scope=self.scope, feedback_id="f", workitem_id="w",
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/060e836db17a/aios-current/product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py", line 631, in record_learning_feedback
+    if not (0 <= score_bps <= 10000):
+            ^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: '<=' not supported between instances of 'int' and 'NoneType'
+
+======================================================================
+FAIL: test_billing_exact_integer_and_sha256 (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_billing_exact_integer_and_sha256) (amount=True, digest='sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/060e836db17a/aios-current/product/ai-company-os-backend/tests/test_e10_value_boundaries_20261218.py", line 25, in test_billing_exact_integer_and_sha256
+    with self.assertRaisesRegex(T03StoreError, "E10_10_BILLING_INVALID"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: T03StoreError not raised
+
+======================================================================
+FAIL: test_billing_exact_integer_and_sha256 (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_billing_exact_integer_and_sha256) (amount=1.0, digest='sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/060e836db17a/aios-current/product/ai-company-os-backend/tests/test_e10_value_boundaries_20261218.py", line 25, in test_billing_exact_integer_and_sha256
+    with self.assertRaisesRegex(T03StoreError, "E10_10_BILLING_INVALID"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: T03StoreError not raised
+
+======================================================================
+FAIL: test_billing_exact_integer_and_sha256 (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_billing_exact_integer_and_sha256) (amount=9223372036854775808, digest='sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/060e836db17a/aios-current/product/ai-company-os-backend/tests/test_e10_value_boundaries_20261218.py", line 25, in test_billing_exact_integer_and_sha256
+    with self.assertRaisesRegex(T03StoreError, "E10_10_BILLING_INVALID"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: T03StoreError not raised
+
+======================================================================
+FAIL: test_billing_exact_integer_and_sha256 (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_billing_exact_integer_and_sha256) (amount=0, digest='sha256:x')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/060e836db17a/aios-current/product/ai-company-os-backend/tests/test_e10_value_boundaries_20261218.py", line 25, in test_billing_exact_integer_and_sha256
+    with self.assertRaisesRegex(T03StoreError, "E10_10_BILLING_INVALID"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: T03StoreError not raised
+
+======================================================================
+FAIL: test_feedback_exact_integer_and_bounds (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_feedback_exact_integer_and_bounds) (score=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/060e836db17a/aios-current/product/ai-company-os-backend/tests/test_e10_value_boundaries_20261218.py", line 57, in test_feedback_exact_integer_and_bounds
+    with self.assertRaisesRegex(T03StoreError, "E10_17_SCORE_BPS_INVALID"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: T03StoreError not raised
+
+======================================================================
+FAIL: test_feedback_exact_integer_and_bounds (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_feedback_exact_integer_and_bounds) (score=1.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/060e836db17a/aios-current/product/ai-company-os-backend/tests/test_e10_value_boundaries_20261218.py", line 57, in test_feedback_exact_integer_and_bounds
+    with self.assertRaisesRegex(T03StoreError, "E10_17_SCORE_BPS_INVALID"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: T03StoreError not raised
+
+======================================================================
+FAIL: test_readiness_exact_integer_and_bounds (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_readiness_exact_integer_and_bounds) (rps=True, ms=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/060e836db17a/aios-current/product/ai-company-os-backend/tests/test_e10_value_boundaries_20261218.py", line 40, in test_readiness_exact_integer_and_bounds
+    with self.assertRaisesRegex(T03StoreError, "E10_15_READINESS_INVALID"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: T03StoreError not raised
+
+======================================================================
+FAIL: test_readiness_exact_integer_and_bounds (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_readiness_exact_integer_and_bounds) (rps=1.0, ms=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/060e836db17a/aios-current/product/ai-company-os-backend/tests/test_e10_value_boundaries_20261218.py", line 40, in test_readiness_exact_integer_and_bounds
+    with self.assertRaisesRegex(T03StoreError, "E10_15_READINESS_INVALID"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: T03StoreError not raised
+
+======================================================================
+FAIL: test_readiness_exact_integer_and_bounds (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_readiness_exact_integer_and_bounds) (rps=0, ms=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/060e836db17a/aios-current/product/ai-company-os-backend/tests/test_e10_value_boundaries_20261218.py", line 40, in test_readiness_exact_integer_and_bounds
+    with self.assertRaisesRegex(T03StoreError, "E10_15_READINESS_INVALID"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: T03StoreError not raised
+
+======================================================================
+FAIL: test_readiness_exact_integer_and_bounds (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_readiness_exact_integer_and_bounds) (rps=2147483648, ms=0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/060e836db17a/aios-current/product/ai-company-os-backend/tests/test_e10_value_boundaries_20261218.py", line 40, in test_readiness_exact_integer_and_bounds
+    with self.assertRaisesRegex(T03StoreError, "E10_15_READINESS_INVALID"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: T03StoreError not raised
+
+======================================================================
+FAIL: test_readiness_exact_integer_and_bounds (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_readiness_exact_integer_and_bounds) (rps=1, ms=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/060e836db17a/aios-current/product/ai-company-os-backend/tests/test_e10_value_boundaries_20261218.py", line 40, in test_readiness_exact_integer_and_bounds
+    with self.assertRaisesRegex(T03StoreError, "E10_15_READINESS_INVALID"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: T03StoreError not raised
+
+======================================================================
+FAIL: test_readiness_exact_integer_and_bounds (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_readiness_exact_integer_and_bounds) (rps=1, ms=0.0)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/060e836db17a/aios-current/product/ai-company-os-backend/tests/test_e10_value_boundaries_20261218.py", line 40, in test_readiness_exact_integer_and_bounds
+    with self.assertRaisesRegex(T03StoreError, "E10_15_READINESS_INVALID"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: T03StoreError not raised
+
+======================================================================
+FAIL: test_readiness_exact_integer_and_bounds (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_readiness_exact_integer_and_bounds) (rps=1, ms=-1)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/060e836db17a/aios-current/product/ai-company-os-backend/tests/test_e10_value_boundaries_20261218.py", line 40, in test_readiness_exact_integer_and_bounds
+    with self.assertRaisesRegex(T03StoreError, "E10_15_READINESS_INVALID"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: T03StoreError not raised
+
+======================================================================
+FAIL: test_readiness_exact_integer_and_bounds (test_e10_value_boundaries_20261218.E10ValueBoundaries.test_readiness_exact_integer_and_bounds) (rps=1, ms=2147483648)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/060e836db17a/aios-current/product/ai-company-os-backend/tests/test_e10_value_boundaries_20261218.py", line 40, in test_readiness_exact_integer_and_bounds
+    with self.assertRaisesRegex(T03StoreError, "E10_15_READINESS_INVALID"):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: T03StoreError not raised
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.007s
+
+FAILED (failures=14, errors=2)

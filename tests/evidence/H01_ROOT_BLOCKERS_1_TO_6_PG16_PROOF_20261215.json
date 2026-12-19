@@ -1,0 +1,62 @@
+{
+  "all_checks_passed": true,
+  "date": "2026-12-15",
+  "external_boundaries_still_hold": {
+    "external_hsm_kms_custody": "HOLD",
+    "independent_security_cl06_signoff": "HOLD",
+    "paid_model_provider_spend": "HOLD",
+    "protected_prod_t1_commit": "HOLD"
+  },
+  "results": {
+    "blocker1_ed25519_custody": {
+      "external_custody_ratified": false,
+      "old_key_denied_after_rotation": true,
+      "register_k1": "sha256:01b4ccbaf8886a464ae15c1576b19391eae6952a6fa4fa9e79212de480d9ba18",
+      "rotate_epoch": 2,
+      "tamper_denied": true,
+      "verify_k1": true,
+      "verify_k2": true
+    },
+    "blocker2_org_membership_pg16_race": {
+      "new_membership_revision": 2,
+      "post_revoke_write_denied": true,
+      "revoker_blocked_by_for_share_ms": 253.99
+    },
+    "blocker3_scope_binding_pg16_race": {
+      "post_revoke_write_denied": true,
+      "revoker_blocked_by_for_share_ms": 255.34,
+      "server_binding_digest": "sha256:eec1db21c5727a1a7d779cc0b76a4b5f9202a59ee96eaf93ad0529ebda77f67a"
+    },
+    "blocker4_cl06_live_pg_identity": {
+      "inet_server_addr": null,
+      "libpq_version": 180007,
+      "listen_addresses": "",
+      "psycopg_version": "3.3.2",
+      "server_version": "16.16 (Debian 16.16-1.pgdg12+1)"
+    },
+    "blocker4_cross_tenant_rls_zero_rows": {
+      "issuer_custody_keys": 0,
+      "worktype_scope_bindings": 0
+    },
+    "blocker5_db_clock_and_reconcile": {
+      "db_clock_drifted_expiry_denied_403": true,
+      "db_clock_precommit_pass": true,
+      "protected_commit_still_hold": true,
+      "reconcile_committed_200": true,
+      "reconcile_digest_conflict_409": true,
+      "reconcile_not_committed_404": true
+    },
+    "blocker6_authorized_agent_runtime": {
+      "agent_def_id": "def-res-1",
+      "agent_instance_id": "inst-res-1",
+      "db_clock_epoch": 1797366456,
+      "human_as_agent_denied": true,
+      "result_state": "PENDING_QA",
+      "run_settled_state": "COMPLETED",
+      "spend_allowed": false,
+      "workstation_ref": "ws-res-1"
+    }
+  },
+  "schema_version": "h01-root-blockers-1-to-6-pg16-proof/v1",
+  "zero_mock_physical_pg16_oci": true
+}

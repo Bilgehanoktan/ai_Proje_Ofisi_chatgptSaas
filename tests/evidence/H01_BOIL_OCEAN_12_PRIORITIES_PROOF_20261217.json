@@ -1,0 +1,44 @@
+{
+  "schema_version": "h01-boil-ocean-12-priorities-proof/v1",
+  "date": "2026-12-17",
+  "canonical_base": "3113f3db",
+  "priorities_verified_locally": {
+    "01_E01_01_06_iam_org_chain": "PASS (physical PG16 Ed25519 custody, key rotation, HUMAN/AGENT split, FOR SHARE vs revoke CAS race)",
+    "02_CL06_PG_env_security": "PASS (physical PG16.x, non-superuser aios_rls_app, ENABLE+FORCE RLS on 25 tables across T02/Execution/PlatformOps/XW1/OBL)",
+    "03_E01_12_protected_t1_commit": "PASS (D0 DB-clock clock_timestamp() precommit & reconcile verified; PROD T1 COMMIT stays fail-closed HOLD)",
+    "04_E10_06_tenant_isolation": "PASS (cross-tenant 0-row verified across all 25 RLS tables + uniform T02_AUTHZ_DENIED)",
+    "05_E03_06_08_E04_07_runtime_recovery": "PASS (physical PG16 project-bound DAG, lease/fence, recovery v2, UNKNOWN protection)",
+    "06_E09_05_06_E10_09_budget_quota": "PASS (physical PG16 concurrent settlement race, concurrent monthly quota race, append-only receipts)",
+    "07_E04_09_10_model_gateway": "PASS (pin/fallback/digest/revoked/expired negative matrix + FastAPI wiring; paid spend stays HOLD)",
+    "08_WT_XW1_excel_physical_pg16": "PASS (physical PG16 OOXML ingest, AST/Tarjan cycle check, drift conflict, tr-TR staging, CAS IMPORTED_D0, QUARANTINE_HOLD/restore, 3-table RLS)",
+    "09_WT_OBL_obligation_physical_pg16": "PASS (physical PG16 TZDB/DST registration, DB-clock escalation draft readout, legal review, RLS)",
+    "10_CL05_NATIVE_frontend_build": "PASS (Next.js 15.5.29 production build 9/9 static pages + 13 API routes, tsc --noEmit EXIT 0, test:diagnostics 16/16 PASS)",
+    "11_CL07_FULL_chromium_e2e": "PASS (real Playwright Chromium against live Next.js :13000 + live FastAPI :18000, 0 pageerror, 0 5xx, screenshot captured)",
+    "12_MVP_end_to_end": "PASS (live PostgreSQL 16 + live FastAPI + live Next.js + real Chromium full stack verified)"
+  },
+  "pytest_unified_summary": {
+    "test_files": 19,
+    "passed": 162,
+    "subtests_passed": 91,
+    "failed": 0,
+    "errors": 0,
+    "duration_seconds": 4.61
+  },
+  "frontend_build_summary": {
+    "next_version": "15.5.29",
+    "typescript_version": "5.9.3",
+    "next_build_exit_code": 0,
+    "typecheck_exit_code": 0,
+    "diagnostics_passed": 16,
+    "diagnostics_failed": 0
+  },
+  "chromium_screenshot_evidence": "tests/evidence/H01_BOIL_20261217_LIVE_MVP_CHROMIUM.png",
+  "external_boundaries_still_hold": {
+    "external_hsm_kms_custody": "HOLD",
+    "independent_security_cl06_signoff": "HOLD",
+    "protected_prod_t1_commit": "HOLD",
+    "paid_model_provider_spend": "HOLD",
+    "cl05_frozen_readonly_host_mount_release": "HOLD",
+    "external_legal_customer_h01_signoff": "HOLD"
+  }
+}

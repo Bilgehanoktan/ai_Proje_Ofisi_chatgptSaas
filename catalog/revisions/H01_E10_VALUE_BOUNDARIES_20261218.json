@@ -1,0 +1,47 @@
+{
+  "classification": "LOCAL_IMPORTED_MODULE_CURSOR_RLS_DOUBLES_DEV_ONLY",
+  "date": "2026-12-18",
+  "parent": "0a1f56bc18ddba4300739173b2a7f45b67836e16",
+  "prior_review": "5df0d9427eccd87183403c9a2b6e14bdec9911be",
+  "prior_manifest": {
+    "count": 670,
+    "match_sha256_and_bytes": 670,
+    "extra": 0
+  },
+  "manifest_count": 671,
+  "paths": {
+    "ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py": {
+      "bytes": 31150,
+      "sha256": "de6ea7f064452d70b740c05bcbeb9d754ac4356c3399a38e2af4e8990ce1f8bf"
+    },
+    "ai-company-os-backend/tests/test_e10_value_boundaries_20261218.py": {
+      "bytes": 3149,
+      "sha256": "43ec94f580cb6fcc2dcee803c629190f90d3c7041494263d0c17a2f2e568e8b6"
+    }
+  },
+  "methods": {
+    "baseline": "0/3 method PASS; 14 subtest failures and 2 errors; exit 1",
+    "candidate": "3/3 method PASS; exit 0",
+    "existing_regressions": "14/14 monthly quota + 14/14 residual; exit 0; not new credit"
+  },
+  "logs": {
+    "tests/evidence/H01_E10_VALUE_BOUNDARIES_20261218_BASELINE.log": "e098df509291a4b2e9796b74cd933c06afeedca3aaa605e3256b02f28bdf51a9",
+    "tests/evidence/H01_E10_VALUE_BOUNDARIES_20261218_CANDIDATE.log": "9b77aac1fb4a754c67a897d75401787e2a037c438aca0e51fd66b374d8ff5098"
+  },
+  "scope": {
+    "E10-10": "Reject non-exact integer, bigint overflow and invalid SHA256 digest before write; no charge",
+    "E10-15": "Reject non-exact integer and SQL INTEGER overflow before write; no deploy",
+    "E10-17": "Reject non-exact integer and out-of-range score before write; no policy mutation"
+  },
+  "not_run": [
+    "physical PostgreSQL",
+    "formal W8",
+    "full backend",
+    "external issuer/provenance"
+  ],
+  "task_delta": 0,
+  "acceptance_delta": 0,
+  "new_independent_test_credit": 0,
+  "rollback": "scoped normal revert of this commit; no DB/schema/migration mutation",
+  "excluded": "Prior E10-16 provisioning hunk not transferred: requires actual concurrency/transaction review; E10-11/12/13 unchanged."
+}

@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-13",
+  "status": "PASS",
+  "classification": "LIVE_END_TO_END_PG16_FASTAPI_NEXTJS_CHROME_RESEARCH_P0_HARDENED_PROOF",
+  "stack": {
+    "postgres": "PostgreSQL 16.16 OCI (WSL bwrap, non-superuser t02_run_a, 5 schemas / 27 ENABLE+FORCE RLS tables, 3 distinct HUMAN sessions: CEO / QA_REVIEWER / IV_REVIEWER)",
+    "backend": "FastAPI uvicorn app.main:app (127.0.0.1:17339, /api/v1/research/* + Model Gateway sample_adapter & cost_estimator)",
+    "frontend": "Next.js 15.5.29 production build + next start (127.0.0.1:17338, /api/research/session/context + /api/research/workitems/[workitemId]/projection)",
+    "browser": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+  },
+  "p0_p1_remediations_verified": {
+    "p0_1_server_clock_only": {
+      "client_now_epoch_status": 422,
+      "reason": "CLIENT_CLOCK_FORBIDDEN",
+      "server_now_epoch": 1797195718
+    },
+    "p0_2_session_bound_reviewer": {
+      "client_reviewer_status": 422,
+      "reason": "CLIENT_REVIEWER_FORBIDDEN",
+      "verified_reviewers": [
+        "human-qa-a",
+        "human-iv-a",
+        "human-ceo-a"
+      ]
+    },
+    "p0_3_stage_specific_role_authz": {
+      "ceo_qa_denied": "403 T02_STAGE_AUTHZ_DENIED",
+      "qa_iv_denied": "403 T02_STAGE_AUTHZ_DENIED"
+    },
+    "p0_4_server_runtime_cost_and_result": {
+      "client_cost_spoof_status": 422,
+      "reason": "CLIENT_RUNTIME_FIELD_FORBIDDEN:actual_micro_usd",
+      "estimated_micro_usd": 563,
+      "actual_micro_usd": 265
+    },
+    "p0_5_model_gateway_wired": {
+      "adapter_id": "demo-model",
+      "gateway_reason": "FIXED_SAMPLE_ONLY",
+      "cost_profile_digest": "sha256:ebeaac4343ecb1855667b85ec4ab6d37495b3ba0528238f6f908109e77624dbc",
+      "provider_called": false,
+      "spend_allowed": false
+    },
+    "p1_1_ceo_panel_real_session_context": "PASS (zero hardcoded sample IDs; /api/research/session/context verified in Chrome)"
+  },
+  "screenshots": {
+    "01-research-live-403-denied.png": {
+      "bytes": 316217,
+      "sha256": "c9797e4cc9f1258be1cd2422c41c47258dbe40ac7ba75093f937b07c65bb221a"
+    },
+    "02-research-live-200-projection.png": {
+      "bytes": 339933,
+      "sha256": "6dcd00afe8e40a7e11b808a97b2cda8fa8f717a1990a196d87cdd1190d9d3c44"
+    }
+  },
+  "raw_log": "tests/evidence/research-live-20261213/live_e2e_run.log",
+  "boundaries_preserved": {
+    "independent_security_iv_ratified": false,
+    "real_external_issuer_custody": "HOLD",
+    "real_provider_spend_allowed": false,
+    "protected_prod_commit_ratified": false,
+    "main_branch_untouched": true
+  }
+}

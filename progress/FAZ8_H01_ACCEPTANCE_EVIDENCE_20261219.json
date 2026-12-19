@@ -1,0 +1,41 @@
+{
+  "schema_version": "faz8.h01.acceptance.v1",
+  "date": "2026-12-19",
+  "branch": "integration/product-dev",
+  "verified_head": "776bc1e1",
+  "manifest_files": 681,
+  "manifest_missing": 0,
+  "manifest_sha256_mismatch": 0,
+  "unified_backend_regression": {
+    "live_postgres": "PostgreSQL 17.12 (127.0.0.1:55432)",
+    "live_local_ollama": "qwen2.5-coder:3b (http://127.0.0.1:11434)",
+    "total_tests": 1797,
+    "passed": 1777,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 20,
+    "duration_seconds": 46.74,
+    "pg_load_e10_15": {
+      "ops": 200,
+      "workers": 8,
+      "rps": 1454.5,
+      "p50_ms": 1.23,
+      "p95_ms": 2.56,
+      "errors": 0
+    }
+  },
+  "live_three_tier_acceptance": {
+    "lines_a_to_g_research_e2e": "PASS (1/1)",
+    "boil_11_12_live_mvp_chromium": "PASS (2/2)",
+    "frontend_diagnostics_live_loopback": "PASS (17/17, 0 SKIP)",
+    "all_6_next_pages_and_virtual_office_chromium": "PASS (6/6 HTTP 200, 0 pageerror, 0 5xx)"
+  },
+  "security_holds_preserved": {
+    "main_branch_untouched": true,
+    "prod_deploy_allowed": false,
+    "spend_allowed": false,
+    "external_egress": false,
+    "commercial_charging_allowed": false
+  },
+  "h01_decision_status": "READY_FOR_H01_CONTROLLED_PILOT_DECISION"
+}

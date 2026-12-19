@@ -1,0 +1,280 @@
+{
+  "date": "2026-12-14",
+  "classification": "SCOPED_D0_REVIEW_CANDIDATE_NOT_CANONICAL_OR_ACCEPTANCE",
+  "base": "a0eff7ed1836ba84a94a24436acbfe2345279811",
+  "governance": "70212b5cc0adce845d32eee654c39b01d3699153",
+  "approval": "H01 requested seven residual tasks and approved development; no runtime grants or external effects",
+  "product_source": [
+    {
+      "path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+      "sha256": "e8bf5221c38a4dcd392f4eaa6e439e9d4011bc4acd80d257fe044b272a405859",
+      "bytes": 17388
+    },
+    {
+      "path": "product/ai-company-os-backend/app/engines/worktypes/postgres_obl_obligation_engine.py",
+      "sha256": "f02a1547748d5ff8983f50196e1ac63bb51e472bd135f90cb36555265e1e5bbf",
+      "bytes": 9770
+    },
+    {
+      "path": "product/ai-company-os-backend/tests/test_h01_xw1_obl_boundaries_20261214.py",
+      "sha256": "8f070ccad47b2f39ff8fb72f293368684dd4b2264b557a38e8c80a33a5d6d782",
+      "bytes": 5137
+    }
+  ],
+  "local_fragment_evidence": {
+    "environment": "Python 3.13.5 / host zoneinfo; extracted source functions; cursor and RLS test doubles, simplified formula graph dependency; no physical DB",
+    "old_methods": 10,
+    "old_pass": 2,
+    "old_failed": 8,
+    "old_failed_assertions": 17,
+    "new_pass": 10,
+    "old_log_sha256": "3417df834759853cf111297b6420182517d6f3ffa834e4e368007eaf569c144c",
+    "new_log_sha256": "103ef2e38539cef407c5bdb1c15c5bb68f76e371ac1fab12a742f5adc7504dae",
+    "function_pre_post_sha256_verified": true,
+    "actual_candidate_imported_module_tests": "NOT_RUN",
+    "physical_postgres": "NOT_RUN",
+    "command": "cd product/ai-company-os-backend && python -m unittest -v tests.test_h01_xw1_obl_boundaries_20261214"
+  },
+  "task_effects": {
+    "WT-XW1-02": "Additional exact persisted formula text comparison; same graph but different operator now conflicts. Real server approver and RT-038/039 HOLD.",
+    "WT-XW1-04": "Finite and grouping-safe decimal; unknown locale rejects instead of ISO fallback. F03 Excel serial-date, precision bound, staging, original fixtures HOLD.",
+    "WT-OBL-03": "Existing gap/fold functions unchanged; exact G02/TZDB evidence HOLD.",
+    "WT-OBL-06": "Draft uses existing DST-aware recurrence and rejects stored UTC epoch drift; escalation/external effects remain HOLD.",
+    "E10-09": "Existing FOR UPDATE deduction; monthly reset/cap separation, real concurrent test and authorized template application remain HOLD.",
+    "E10-14": "Existing metadata hash only; actual backup bytes/restore and RPO/RTO HOLD.",
+    "WT-XW1-09": "Existing quarantine restoration does not authorize release-to-use; real entitlement, technical proof and H01 decision HOLD."
+  },
+  "limits": "No schema, external effect, real grant, release, CI, main, PROD or policy change; no original acceptance promotion. Technical review required before canonical transfer.",
+  "maintenance": {
+    "symptoms": "Invalid grouping or nonfinite value parsed, same dependency graph hides formula change, recurrence shifts local hour.",
+    "diagnosis": "Inspect exact parser/approved formula text/draft due_local vs due_utc; use scoped test command and original PG evidence.",
+    "rollback": "Normal scoped revert on review branch; canonical parent unchanged; no persisted data reset."
+  },
+  "canonical_transfer_20261214": {
+    "classification": "CANONICAL_SCOPED_D0_SOURCE_TRANSFER_NOT_PRODUCT_ACCEPTANCE",
+    "approved_scope": "H01 user requested main integration for seven tasks; development branch only",
+    "review_commit": "cffe472a8c961a8cc815a34a7931682e54d2ccc5",
+    "governance_preimage": "70212b5cc0adce845d32eee654c39b01d3699153",
+    "source_pins": [
+      {
+        "path": "product/ai-company-os-backend/app/__init__.py",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "product/ai-company-os-backend/app/core/__init__.py",
+        "bytes": 59,
+        "sha256": "967386f3247a32fddf49b7a671cb0355f6dfd384a856d587486f89364c43d920",
+        "git_blob": "9d457472970b7f581687ba142d1bf99ba91c7388"
+      },
+      {
+        "path": "product/ai-company-os-backend/app/core/agent_runtime/__init__.py",
+        "bytes": 49,
+        "sha256": "c7026b133d77cf305584108cf30743db8884c2f2f4bc96c1e6a8d1c1ecd8cefe",
+        "git_blob": "5b19819cd7070302e874ecee80170a3921ce8fb0"
+      },
+      {
+        "path": "product/ai-company-os-backend/app/core/agent_runtime/lifecycle.py",
+        "bytes": 7251,
+        "sha256": "28a9576d9d2be18ec70293dc4b1d1a67f678ebc8026bd9af52b8656b679ef90d",
+        "git_blob": "4c4ecbba9b2b1ec56dd8f73378b56b50f6578b49"
+      },
+      {
+        "path": "product/ai-company-os-backend/app/core/task_engine/__init__.py",
+        "bytes": 49,
+        "sha256": "c7026b133d77cf305584108cf30743db8884c2f2f4bc96c1e6a8d1c1ecd8cefe",
+        "git_blob": "5b19819cd7070302e874ecee80170a3921ce8fb0"
+      },
+      {
+        "path": "product/ai-company-os-backend/app/core/task_engine/dag.py",
+        "bytes": 3542,
+        "sha256": "23e86ebf365d48889a1cf64b4a2a410728164542abfe8fb7dc6ed7765783d051",
+        "git_blob": "6e389fe77252eecb29e4f152760f1dd7ffe07bc1"
+      },
+      {
+        "path": "product/ai-company-os-backend/app/core/transaction/__init__.py",
+        "bytes": 49,
+        "sha256": "c7026b133d77cf305584108cf30743db8884c2f2f4bc96c1e6a8d1c1ecd8cefe",
+        "git_blob": "5b19819cd7070302e874ecee80170a3921ce8fb0"
+      },
+      {
+        "path": "product/ai-company-os-backend/app/core/transaction/port.py",
+        "bytes": 5148,
+        "sha256": "c52f2df6b5966f399e17a996032b337720a05465cd6a22a00d026fcd9e0a8c3e",
+        "git_blob": "759ca143c81fa4acecc6ef6a8c6bef89ef8985d6"
+      },
+      {
+        "path": "product/ai-company-os-backend/app/core/transaction/postgres_session.py",
+        "bytes": 3936,
+        "sha256": "0f5752efa60f254abf571fc86a9b39f868e5ed404836819dabfe830c12e48e6f",
+        "git_blob": "47c055710b751de376c34b4f66fc9162eacbe71d"
+      },
+      {
+        "path": "product/ai-company-os-backend/app/core/transaction/postgres_t03_workitem_store.py",
+        "bytes": 22479,
+        "sha256": "75304ff4020c50f1f8710cf90b29add87ad9f59ac4507b25d4e6dc45bcc5e99c",
+        "git_blob": "6782ea39c09c543f2313feb4388503ba0cc4290c"
+      },
+      {
+        "path": "product/ai-company-os-backend/app/core/transaction/review.py",
+        "bytes": 8563,
+        "sha256": "5e0c8ef00907a7d96996d8e3267ea3e0ef68f652bdfdf935c482b22102ec2b67",
+        "git_blob": "0c544319b12d3780d8a59e3df60cddbf620be882"
+      },
+      {
+        "path": "product/ai-company-os-backend/app/engines/__init__.py",
+        "bytes": 52,
+        "sha256": "c20195c4fd1449df4233719e0a99a2f8fc5c573e1cc2be3ff2c74591f1ef1635",
+        "git_blob": "30a8f8f99c47f5c7acae166c57006ef927f3ea73"
+      },
+      {
+        "path": "product/ai-company-os-backend/app/engines/worktypes/__init__.py",
+        "bytes": 55,
+        "sha256": "98f343a78f36ba09344ef81b496a48ce882325b45d701c0459fc8d5c396ebd1c",
+        "git_blob": "40b9e1ffdac18d30840d968bbfb0dcb64014b217"
+      },
+      {
+        "path": "product/ai-company-os-backend/app/engines/worktypes/postgres_obl_obligation_engine.py",
+        "bytes": 9770,
+        "sha256": "f02a1547748d5ff8983f50196e1ac63bb51e472bd135f90cb36555265e1e5bbf",
+        "git_blob": "b94f6f5f4211c4c7aa203a72e7e3a225b0bd59d0"
+      },
+      {
+        "path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+        "bytes": 17388,
+        "sha256": "e8bf5221c38a4dcd392f4eaa6e439e9d4011bc4acd80d257fe044b272a405859",
+        "git_blob": "062c7b2715e724c04901d68ba4c4deb70d400c35"
+      },
+      {
+        "path": "product/ai-company-os-backend/tests/test_h01_xw1_obl_boundaries_20261214.py",
+        "bytes": 5137,
+        "sha256": "8f070ccad47b2f39ff8fb72f293368684dd4b2264b557a38e8c80a33a5d6d782",
+        "git_blob": "ac4a5f072b88d1070a97023d4cd5fd56d200079e"
+      }
+    ],
+    "exact_module_test": {
+      "result": "10/10 PASS",
+      "python": "3.13.5",
+      "command": "python -B -m unittest discover -s tests -p 'test_h01_xw1_obl_boundaries_20261214.py' -v",
+      "tzdb": "2025b",
+      "Berlin_zone_sha256": "5ee475f71a0fc1a32faeb849f8c39c6e7aa66d6d41ec742b97b3a7436b3b0701",
+      "log": "tests/evidence/H01_XW1_OBL_MODULE_REGRESSION_20261214.log",
+      "log_blob": "f9f95698ba9a86134ac35de4a2fa29124db48b2e",
+      "log_sha256": "cf2c08374bc14b99c2b67933936e20bf08448002dd73ce7b2409f8d49ddc78d6",
+      "limits": "Actual imported exact product modules + all transitive source imports (16 manifest pins). Cursor/RLS mock, no physical PostgreSQL or full application run. Revalidates previous 10 scenarios; not 20 distinct tests."
+    },
+    "manifest_path_size": "638/638 PASS",
+    "other_branch": "44 open PR path checks no overlap; Antigravity fec32f04 contains AST/external link/grouping and OBL escalation additions, preserved separately; overlapping locale semantics and untested additions not imported; merge only after exact targeted test",
+    "task_status": "all seven HOLD at formal acceptance; no status promotion",
+    "rollback": "Normal scoped revert of source commit and related evidence/manifest records; no data reset"
+  },
+  "canonical_residual_transfer_20261214": {
+    "classification": "CANONICAL_D0_SOURCE_AND_TARGETED_REGRESSION_NOT_PRODUCT_ACCEPTANCE",
+    "parent": "47673b9f0fb3e5d7dc571771dfb3599676cca0cc",
+    "antigravity_source": "fec32f04cc82bb9267fd62fff01b7942801950f9",
+    "source_pins": [
+      {
+        "path": "product/ai-company-os-backend/app/engines/worktypes/postgres_xw1_excel_engine.py",
+        "bytes": 19352,
+        "sha256": "a7876c1bb48244b07d9ec4cbbe4cc461f53d4a51d95be7873c3adda9fdf71214",
+        "git_blob": "77dc096ab75275996484c287df9c72a34dfdd95f"
+      },
+      {
+        "path": "product/ai-company-os-backend/app/engines/worktypes/postgres_obl_obligation_engine.py",
+        "bytes": 11726,
+        "sha256": "db02c682abc25d738aeb0c93fcd16487e519fb069171be9bcbdf3b44247354cd",
+        "git_blob": "df35d8cf9e11453653777299e1cba44d5a03e79f"
+      },
+      {
+        "path": "product/ai-company-os-backend/app/core/platform/postgres_e10_platform_ops_store.py",
+        "bytes": 21075,
+        "sha256": "596785fd781571200a062566483f98bb61bf1c46a74c288ac6b3d08c6d869ca1",
+        "git_blob": "972417a66b84443240efd9bd1771a3b8ec468aef"
+      },
+      {
+        "path": "product/ai-company-os-backend/tests/test_h01_residual_boundaries_20261214.py",
+        "bytes": 9803,
+        "sha256": "d777b426315bd3a918c190529925b2db04979c47d7849659fbca2810fb2a4543",
+        "git_blob": "0d26cc3381b918023fbbf723e6e563ea01853331"
+      }
+    ],
+    "test": {
+      "methods": 24,
+      "pass": 24,
+      "new_methods": 14,
+      "revalidated_methods": 10,
+      "python": "3.13.5",
+      "tzdb": "2025b",
+      "command": "python -B -m unittest discover -s tests -p 'test_h01*20261214.py' -v",
+      "log": "tests/evidence/H01_RESIDUAL_BOUNDARIES_20261214.log",
+      "log_sha256": "e30def6be3ce0881e037db488eabca509c51e970f2644dbe2b53ba1465ec1fa3",
+      "log_blob": "165351c58ff8ea937ad592927a0613bafdbf8661",
+      "limits": "Exact source imports; mock cursor and RLS; no physical PostgreSQL, pg_dump, pg_restore or full application test."
+    },
+    "task_effects": {
+      "E10-09": "D0 exact integer and range guards, existing atomic quota SELECT FOR UPDATE retained; physical concurrent proof, immutable monthly cap versus balance, rollover/period and server-owned tenant template application HOLD.",
+      "E10-14": "Synthetic artifact bytes hash verified separately from historical metadata-only hash; restore_verified always false; physical PostgreSQL dump/restore, provenance, RPO/RTO HOLD.",
+      "WT-XW1-02": "Canonical exact formula-text drift and mapping approver ID validation; server-backed mapping grant and original RT-038/039 HOLD.",
+      "WT-XW1-04": "Finite/grouping locale and explicit 1900/1904 serial epoch; reject phantom date; date column normalization before row writes. Original F03 oracle fixture and precision acceptance remain HOLD.",
+      "WT-XW1-09": "Reviewer ID validation and separation of duties; restoration only DELIVERY_HOLD. Actual authorized release-to-use, technical oracle and H01 final decision HOLD.",
+      "WT-OBL-03": "Existing gap/fold guards retained; explicit local datetime/IANA input and recurrence integer guard; G02 exact original fixture and production TZDB pin HOLD.",
+      "WT-OBL-06": "DST draft recurrence and reused Antigravity escalation thresholds with exact input validation, external notification/spend/bid/legal approval all false. Trusted clock/review wiring and external-effect authority HOLD."
+    },
+    "manifest_files": 639,
+    "acceptance_delta": 0,
+    "limits": "No schema or migration, no real IAM grant, release-to-use or external effect, no main/CI/PROD. Separate AST candidate preserved. Original executable oracle fixtures unavailable. No task DONE promotion.",
+    "rollback": "Scoped normal revert; no persisted data reset."
+  },
+  "http_boundary_20261214": {
+    "classification": "SCOPED_CANONICAL_D0_HTTP_SOURCE_NOT_ACCEPTANCE",
+    "base": "fe4d62b5705be541fd6797b8137d63c7f7c22285",
+    "prior_manifest": "60056037afcfb3ddeb8c4f79c9ed6b9c95b02cdb",
+    "task_ids": [
+      "WT-XW1-04",
+      "WT-OBL-03"
+    ],
+    "related": [
+      "WT-XW1-02",
+      "WT-OBL-06"
+    ],
+    "sources": [
+      {
+        "path": "product/ai-company-os-backend/app/api/planned_26_router.py",
+        "blob": "bd3680c2b15020724902847e769da0f79822bd0e",
+        "expected": "bd3680c2b15020724902847e769da0f79822bd0e",
+        "sha256": "e328a38d0091e521a65ba0fa9f1bdcd8917724583033e5f5c8e769fa420693f8",
+        "bytes": 4767
+      },
+      {
+        "path": "product/ai-company-os-backend/tests/test_h01_worktype_http_boundary_20261214.py",
+        "blob": "50e4796afb83c770e7d58295545ea1e8b7affacb",
+        "expected": "50e4796afb83c770e7d58295545ea1e8b7affacb",
+        "sha256": "7b34d94421cdd3de7684035efecf76fdd923f25feef3d2d668c5b1f9aa8d28bb",
+        "bytes": 5196
+      },
+      {
+        "path": "tests/evidence/H01_WORKTYPE_HTTP_BOUNDARY_20261214.log",
+        "blob": "4574cef12d07a4eb9a5759df293c450a05688673",
+        "expected": "4574cef12d07a4eb9a5759df293c450a05688673",
+        "sha256": "93212d7b0b1b41fa6df87644bf89dac36fccbe970a70a1d9068ada202b4dfaa5",
+        "bytes": 1500
+      }
+    ],
+    "tests": {
+      "methods": 11,
+      "result": "11/11 PASS",
+      "baseline": "4/11 method PASS; 37 assertion failures and 1 error across subtests",
+      "command": "python -B -m unittest discover -s tests -p 'test_h01_worktype_http_boundary_20261214.py' -v",
+      "python": "3.13.5",
+      "fastapi": "0.128.2",
+      "starlette": "0.50.0",
+      "httpx": "0.28.1",
+      "baseline_log_sha256": "d51ad6a5ea24435fcde2b9a9b5622d5c0215616a40553087e290dac2ce887de9",
+      "limits": "Actual mounted existing router and engines in isolated FastAPI app; no full app, approved lock, PG, build or original executable oracle. Previous 24 tests not repeated."
+    },
+    "compatibility": "Existing endpoints and positive response unchanged unless optional dates supplied; exact string maps required, numeric JSON values formerly coerced now rejected; date optional explicit epoch 1900/1904. No new endpoint, schema, grant, release or external effect.",
+    "candidate_overlap": "Antigravity fec32f04 router has separate runtime coordinator; not imported or overwritten; candidate branch remains intact.",
+    "rollback": "Normal scoped revert; no persisted data change."
+  }
+}

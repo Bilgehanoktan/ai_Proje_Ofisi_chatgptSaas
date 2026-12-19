@@ -1,0 +1,192 @@
+{
+  "date": "2026-12-13",
+  "status": "PASS",
+  "classification": "PHYSICAL_PG16_OCI_RLS_ZERO_MOCK_PROOF_FOR_26_PLANNED_TASKS",
+  "postgres": "PostgreSQL 16.16 OCI (WSL bwrap, non-superuser t02_run_a/t02_run_b, 3 schemas / 14 ENABLE+FORCE RLS tables)",
+  "cross_tenant_rows_visible_to_tenant_b": 0,
+  "group_a_e10_08_to_17": {
+    "subscription": {
+      "subscription_id": "sub-1",
+      "tier": "D0_SANDBOX",
+      "status": "ACTIVE",
+      "max_projects": 1,
+      "max_monthly_micro_usd": 50000
+    },
+    "template": {
+      "template_id": "tpl-1",
+      "template_name": "Research+Excel+Obligation",
+      "default_worktypes": [
+        "EXCEL_XW1",
+        "OBLIGATION",
+        "RESEARCH"
+      ],
+      "quota_cap_micro_usd": 10000
+    },
+    "billing": {
+      "entry_id": "bill-1",
+      "workitem_id": "wi-live-1",
+      "measured_micro_usd": 265,
+      "currency": "USD",
+      "charge_allowed": false
+    },
+    "worktypes": [
+      "EXCEL_XW1",
+      "OBLIGATION"
+    ],
+    "connector": {
+      "connector_id": "conn-erp-1",
+      "connector_kind": "ERP_WEBHOOK",
+      "endpoint_digest": "sha256:02928cc585a98ba5fe9189f07f82aa44a862410f9838bf0b609e9610d5bd11bf",
+      "egress_allowed": false
+    },
+    "observability": {
+      "event_id": "obs-1",
+      "component": "research-router",
+      "metric_name": "p95_latency_ms",
+      "metric_value": 42
+    },
+    "backup_dr": {
+      "backup_id": "bkp-1",
+      "snapshot_sha256": "sha256:3c8d05a42672f47b475ffadb2fab3ea5fca75660b76ea32af33d66980274df02",
+      "table_count": 14,
+      "prod_restore_allowed": false
+    },
+    "readiness": {
+      "probe_id": "prb-1",
+      "target_rps": 50,
+      "p95_ms": 48,
+      "status": "PASS_D0",
+      "prod_deploy_allowed": false
+    },
+    "governed_provision": {
+      "provision_id": "prov-1",
+      "project_id": "proj-1",
+      "unit_id": "unit-rd",
+      "approved_by": "human-ceo-a"
+    },
+    "quota_exceeded_blocked": true,
+    "learning_feedback": {
+      "feedback_id": "fb-1",
+      "kpi_name": "citation_precision",
+      "score_bps": 9450,
+      "auto_mutate_policy": false
+    }
+  },
+  "group_b_xw1_01_to_10": {
+    "ingested": {
+      "workbook_id": "wb-1",
+      "state": "INGESTED",
+      "source_sha256": "sha256:641dfd99d4e580df0e715074769e8f5ad0471983f69afe91a5d33e88183988fb",
+      "member_count": 2,
+      "total_uncompressed_bytes": 88
+    },
+    "mapping": {
+      "workbook_id": "wb-1",
+      "state": "MAPPING_APPROVED",
+      "version": 2,
+      "mapping_digest": "sha256:226aab8d4e878f0515c405964816f034c3b89b441d56f3f29713e551dee4b1a3",
+      "formula_count": 1
+    },
+    "staged": {
+      "workbook_id": "wb-1",
+      "state": "STAGED",
+      "version": 3,
+      "staged_row_count": 2,
+      "reconciliation_digest": "sha256:dc5e0459fa9c5e565863371860d3b7b4db4fee08bf81c74e433e5edfb9e7d59a"
+    },
+    "cas_conflict_blocked": true,
+    "committed_d0": {
+      "workbook_id": "wb-1",
+      "state": "IMPORTED_D0",
+      "version": 4,
+      "reconciliation_digest": "sha256:dc5e0459fa9c5e565863371860d3b7b4db4fee08bf81c74e433e5edfb9e7d59a",
+      "prod_commit_ratified": false
+    },
+    "sod_blocked": true,
+    "postcommit_iv": {
+      "workbook_id": "wb-1",
+      "state": "DELIVERY_HOLD",
+      "version": 5,
+      "iv_reviewer_id": "human-iv-a",
+      "release_allowed": false,
+      "customer_delivery_ratified": false
+    }
+  },
+  "group_c_obl_01_to_06": {
+    "recorded": {
+      "obligation_id": "obl-1",
+      "legal_basis_ref": "KVKK-2026-ART12",
+      "jurisdiction": "TR",
+      "state": "RECORDED",
+      "spend_allowed": false,
+      "bid_allowed": false,
+      "release_allowed": false,
+      "external_effect_allowed": false,
+      "tz_name": "Europe/Berlin",
+      "due_local_iso": "2026-07-15T17:00:00",
+      "due_utc_iso": "2026-07-15T15:00:00+00:00",
+      "due_utc_epoch": 1784127600,
+      "dst_offset_seconds": 3600
+    },
+    "draft": {
+      "obligation_id": "obl-1",
+      "legal_basis_ref": "KVKK-2026-ART12",
+      "jurisdiction": "TR",
+      "due_local_iso": "2026-07-15T17:00:00",
+      "tz_name": "Europe/Berlin",
+      "next_cycle_utc_epoch": 1791903600,
+      "policy": "NO_SPEND_NO_BID_DRAFT_ONLY",
+      "draft_digest": "sha256:b4dd1632c53d9029d1902d6d6ea0340b0970cc002e0dc3665b6ef2d1ac1718ea",
+      "state": "DRAFT_READY_HOLD",
+      "spend_allowed": false,
+      "bid_allowed": false,
+      "release_allowed": false,
+      "external_effect_allowed": false
+    },
+    "sod_blocked": true,
+    "legal_iv_review": {
+      "obligation_id": "obl-1",
+      "legal_reviewer_id": "human-legal-a",
+      "iv_reviewer_id": "human-iv-a",
+      "state": "LEGAL_IV_HOLD",
+      "release_allowed": false,
+      "external_effect_allowed": false
+    },
+    "err_timezone_gap": "ERR_TIMEZONE_GAP",
+    "err_timezone_fold_ambiguous": "ERR_TIMEZONE_FOLD_AMBIGUOUS",
+    "dst_aware_recurrence_changed": true
+  },
+  "p1_remaining_criteria_pg16": {
+    "saas_atomic_quota_ok": {
+      "subscription_id": "sub-1",
+      "consumed_micro_usd": 10000,
+      "remaining_micro_usd": 40000
+    },
+    "saas_quota_exceeded_blocked": true,
+    "saas_backup_precheck_ok": {
+      "backup_id": "bkp-1",
+      "verified": true,
+      "table_count": 14,
+      "prod_restore_allowed": false
+    },
+    "saas_backup_mismatch_blocked": true,
+    "xw1_mapping_drift_blocked": true,
+    "xw1_quarantine_then_restore": {
+      "workbook_id": "wb-q1",
+      "state": "DELIVERY_HOLD",
+      "version": 6,
+      "restored_from": "QUARANTINE_HOLD",
+      "release_allowed": false
+    }
+  },
+  "boundaries_preserved": {
+    "charge_allowed": false,
+    "egress_allowed": false,
+    "prod_restore_allowed": false,
+    "prod_deploy_allowed": false,
+    "auto_mutate_policy": false,
+    "prod_commit_ratified": false,
+    "release_allowed": false,
+    "external_effect_allowed": false
+  }
+}

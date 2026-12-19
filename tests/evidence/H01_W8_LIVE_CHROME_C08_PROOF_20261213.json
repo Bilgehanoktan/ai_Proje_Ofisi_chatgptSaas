@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-13",
+  "status": "PASS",
+  "classification": "LIVE_UNIFIED_PRODUCT_REAL_CHROME_W8_C08_PROOF",
+  "browser_executable": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "backend_server": "uvicorn app.main:app (127.0.0.1:17311)",
+  "frontend_server": "next start (127.0.0.1:17310, production build)",
+  "checks": {
+    "actual_browser": true,
+    "same_document_spa": true,
+    "shared_reads": 3,
+    "live_plan_reads": 1,
+    "live_org_reads": 1,
+    "live_org_http_status": 503,
+    "fail_closed_before_plan_read": "PLAN_UNAVAILABLE",
+    "after_live_plan_read": "PLAN_REVISION_MISMATCH",
+    "office_multi_floor_img_loaded": true,
+    "real_ttl_expiry_to_hold": true,
+    "external_requests": 0,
+    "page_errors": 0,
+    "screenshots_count": 5
+  },
+  "screenshots": {
+    "01-ceo.png": {
+      "bytes": 284529,
+      "sha256": "b1fc8118ccc14b9bc1b0b98b1fa6f70b59d51d4945955bfe186a26a88e0b1d13"
+    },
+    "02-agent.png": {
+      "bytes": 346331,
+      "sha256": "9e9ad936c6eb997693351caea3826acedc7fbe10b81ef8c4e6d651c9269bedc1"
+    },
+    "03-workflow.png": {
+      "bytes": 259538,
+      "sha256": "fab280e2f7126a3ced8dbe1808cd979d184143e5de7442eaff4986e634a5d5a2"
+    },
+    "04-office.png": {
+      "bytes": 153629,
+      "sha256": "57d3ca43d400ba3cfbf1f3158bbde0a1bd8e88db30f824ff041e13e2317a1c78"
+    },
+    "05-expired.png": {
+      "bytes": 134252,
+      "sha256": "9a44b30673f7716e4cc6668a740c553843cb91f3b2d3a0fec0d81508426a85be"
+    }
+  },
+  "backend_1error_18skip_closure": {
+    "lifecycle_proxy_0225": "7/7 PASS (cleared WinError 2 via isolated tsc.cmd)",
+    "posix_4_modules": "43/43 PASS (0 skip on WSL Linux)",
+    "pg_16_16_oci_13_tests": "13/13 PASS (0194 5/5 + 0196L 5/5 + 0200S 3/3, 0 skip on real PG 16.16 OCI non-superuser role)",
+    "residual_skip": "1/18 (test_office_workbench.test_symlink: requires Windows symlink privilege or WSL fastapi)"
+  }
+}

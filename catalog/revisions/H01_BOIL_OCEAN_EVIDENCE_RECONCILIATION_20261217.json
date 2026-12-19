@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-17",
+  "classification": "CANONICAL_TEST_SOURCE_AND_REPORTED_D0_EVIDENCE_RECONCILIATION",
+  "source_commit": "d815366aeb56ee2633c52ce2364381b2aeaf0040",
+  "source_tree": "8a3888b48354e2860c454a2370cecf0fd8b61d82",
+  "prior_manifest": "36ab29c8e89bd62cc9dae8ec070cd96aeba7931d",
+  "added_test_pins": [
+    {
+      "path": "ai-company-os-backend/tests/test_h01_boil_01_04_iam_org_t1_rls_pg16_20261217.py",
+      "blob": "7e91af08ec301a536098464cef105e6db050f662",
+      "bytes": 15377,
+      "sha256": "a16dd48803ad3191f4aca6bc9fa5654a5ba75c2375103dc09c3ef0705235e27d"
+    },
+    {
+      "path": "ai-company-os-backend/tests/test_h01_boil_08_09_xw1_obl_physical_pg16_20261217.py",
+      "blob": "cd27d47b7ab1af0bb490bda04f722c2ba569a790",
+      "bytes": 10169,
+      "sha256": "5e8153d84357541c84bda9c277e27af7dc22de1ac25218cd88a33c13f04d2393"
+    },
+    {
+      "path": "ai-company-os-backend/tests/test_h01_boil_11_12_live_mvp_chromium_e2e_20261217.py",
+      "blob": "e14c0895a04c93121ad2b5434f39c81f01662b2c",
+      "bytes": 4506,
+      "sha256": "58a00aaf777b0963354aa7434a73a053d059e63e1e5b5264e2d3b7fae865ffef"
+    }
+  ],
+  "manifest_count": 659,
+  "source_integrity": "659/659 tree path/size; 3/3 added payload SHA256; 656 historical pins retained; full checkout rehash NOT_RUN",
+  "reported": {
+    "tests": 162,
+    "subtests": 91,
+    "diagnostics": 16,
+    "build": "exit 0",
+    "chromium": "reported PASS",
+    "new_test_methods": 6,
+    "raw_logs": "not in delivery",
+    "image_digest": "not in proof"
+  },
+  "findings": [
+    "IAM and WorkType physical test fixtures use DROP SCHEMA CASCADE and CREATE ROLE; no disposable database guard, app DSN constructed by literal replacement. Do not run against shared or production databases.",
+    "IAM test generates local Ed25519 private keys and synthetic custody reference; not external custody. Only first IAM method explicitly checks current role and rolsuper; no explicit rolbypassrls assertion.",
+    "RLS fixture policies created by tests; 25-table scope not proven as deployed policy; 6 T02 + 3 Runtime + 12 Platform + 3 XW1 + 1 OBL reported.",
+    "FastAPI test uses in-process TestClient; projection 503 permitted; negative XW1 assertion accepts >=400 including 5xx.",
+    "Chromium visits one URL, checks body length >50 and absence of pageerror/5xx, not full workflow, backend proxy identity or all routes.",
+    "CL05 native dependency provenance/frozen mount, official C07/C08/C05 and full original backend roster remain separate."
+  ],
+  "counts": {
+    "DONE": 126,
+    "HOLD": 48,
+    "BLOCKED": 5,
+    "total": 179
+  },
+  "done_delta": 0,
+  "acceptance_delta": 0,
+  "maintenance": "Reuse prior PG fixture safety candidate across all four physical test modules; test on newly provisioned isolated PG16 with role readback and exact raw logs. Strengthen live browser and HTTP oracle without changing product behavior.",
+  "rollback": "Normal scoped revert of manifest and documentation commit; no DB mutation."
+}

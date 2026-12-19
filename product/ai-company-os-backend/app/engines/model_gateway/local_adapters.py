@@ -1,0 +1,324 @@
+"""Faz 7A-7D: Unified Model Adapter Architecture, Local Ollama Adapter, Fallback & Budget Guard.
+
+Fail-closed security invariants:
+  - Paid external cloud providers (OpenAI, Gemini/Google) remain HOLD (`EXTERNAL_PROVIDER_EGRESS_HOLD`)
+    with `spend_allowed=False` and `external_egress=False`.
+  - Ollama adapter strictly enforces loopback-only endpoints (`127.0.0.1`, `localhost`, `::1`);
+    any remote host is rejected with `OLLAMA_LOCAL_ONLY_HOLD`.
+  - Mock/synthetic responses always set `is_mock=True, is_real_local_model=False` and are never
+    reported as real model execution.
+  - Budget ceiling (`max_budget_micro_usd`) is enforced before and after invocation.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass
+import hashlib
+import json
+import time
+from typing import Any, Protocol
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlparse
+from urllib.request import Request, urlopen
+
+from .provider_contract import ProviderKind
+
+_LOOPBACK_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
+
+
+class ModelAdapterError(ValueError):
+    """Deterministic fail-closed denial or HOLD in Faz 7 model adapters."""
+
+    def __init__(self, code: str, decision: str = "HOLD") -> None:
+        super().__init__(code)
+        self.code = code
+        self.decision = decision
+
+
+def _sha256_json(payload: Any) -> str:
+    raw = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=True, allow_nan=False).encode("ascii")
+    return "sha256:" + hashlib.sha256(raw).hexdigest()
+
+
+def _validate_loopback_url(base_url: str) -> str:
+    if type(base_url) is not str or not base_url.strip():
+        raise ModelAdapterError("OLLAMA_URL_INVALID_HOLD")
+    parsed = urlparse(base_url.strip())
+    if parsed.scheme not in ("http", "https"):
+        raise ModelAdapterError("OLLAMA_SCHEME_INVALID_HOLD")
+    host = (parsed.hostname or "").lower()
+    if host not in _LOOPBACK_HOSTS:
+        raise ModelAdapterError("OLLAMA_LOCAL_ONLY_HOLD")
+    return base_url.strip().rstrip("/")
+
+
+@dataclass(frozen=True)
+class AdapterInvocationRequest:
+    tenant_id: str
+    project_id: str
+    workitem_id: str
+    task_id: str
+    prompt: str
+    model_name: str
+    system_prompt: str = ""
+    max_output_tokens: int = 256
+    max_budget_micro_usd: int = 5000
+    timeout_seconds: float = 30.0
+
+    def validate(self) -> None:
+        for name, val in (
+            ("tenant_id", self.tenant_id),
+            ("project_id", self.project_id),
+            ("workitem_id", self.workitem_id),
+            ("task_id", self.task_id),
+            ("prompt", self.prompt),
+            ("model_name", self.model_name),
+        ):
+            if type(val) is not str or not val.strip():
+                raise ModelAdapterError(f"ADAPTER_REQUEST_INVALID:{name}", decision="DENY")
+        if type(self.max_output_tokens) is not int or not 1 <= self.max_output_tokens <= 8192:
+            raise ModelAdapterError("ADAPTER_MAX_TOKENS_INVALID", decision="DENY")
+        if type(self.max_budget_micro_usd) is not int or self.max_budget_micro_usd < 0:
+            raise ModelAdapterError("ADAPTER_BUDGET_INVALID", decision="DENY")
+        if not isinstance(self.timeout_seconds, (int, float)) or self.timeout_seconds <= 0 or self.timeout_seconds > 120:
+            raise ModelAdapterError("ADAPTER_TIMEOUT_INVALID", decision="DENY")
+
+
+@dataclass(frozen=True)
+class AdapterInvocationResult:
+    provider: ProviderKind
+    model_name: str
+    output_text: str
+    input_tokens: int
+    output_tokens: int
+    estimated_cost_micro_usd: int
+    latency_ms: int
+    is_mock: bool
+    is_real_local_model: bool
+    provenance_digest: str
+    reason: str
+    fallback_used: bool = False
+    spend_allowed: bool = False
+    external_egress: bool = False
+
+
+class ModelAdapter(Protocol):
+    provider: ProviderKind
+    micro_usd_per_token: int
+
+    def invoke(self, request: AdapterInvocationRequest) -> AdapterInvocationResult: ...
+
+
+class MockModelAdapter:
+    """Faz 7A: Deterministic local mock adapter. Explicitly flagged is_mock=True."""
+
+    provider = ProviderKind.SAMPLE
+
+    def __init__(self, *, micro_usd_per_token: int = 1, fail_with_code: str | None = None) -> None:
+        self.micro_usd_per_token = micro_usd_per_token
+        self._fail_with_code = fail_with_code
+
+    def invoke(self, request: AdapterInvocationRequest) -> AdapterInvocationResult:
+        request.validate()
+        if self._fail_with_code:
+            raise ModelAdapterError(self._fail_with_code, decision="HOLD")
+        t0 = time.monotonic()
+        in_tok = max(1, len(request.prompt.split()))
+        output = f"[MOCK:{request.model_name}] task={request.task_id} wi={request.workitem_id}"
+        out_tok = max(1, len(output.split()))
+        est_cost = (in_tok + out_tok) * self.micro_usd_per_token
+        latency = int((time.monotonic() - t0) * 1000)
+        digest = _sha256_json({
+            "provider": self.provider.value,
+            "model": request.model_name,
+            "task_id": request.task_id,
+            "output": output,
+            "is_mock": True,
+        })
+        return AdapterInvocationResult(
+            provider=self.provider,
+            model_name=request.model_name,
+            output_text=output,
+            input_tokens=in_tok,
+            output_tokens=out_tok,
+            estimated_cost_micro_usd=est_cost,
+            latency_ms=latency,
+            is_mock=True,
+            is_real_local_model=False,
+            provenance_digest=digest,
+            reason="MOCK_ADAPTER_SYNTHETIC_ONLY",
+            spend_allowed=False,
+            external_egress=False,
+        )
+
+
+class CloudAdapterHoldStub:
+    """Faz 7A: OpenAI / Gemini adapter contract stub; fail-closed until paid egress authority is granted."""
+
+    micro_usd_per_token = 10
+
+    def __init__(self, provider: ProviderKind) -> None:
+        if provider not in (ProviderKind.OPENAI, ProviderKind.GOOGLE):
+            raise ModelAdapterError("CLOUD_STUB_PROVIDER_INVALID", decision="DENY")
+        self.provider = provider
+
+    def invoke(self, request: AdapterInvocationRequest) -> AdapterInvocationResult:
+        request.validate()
+        raise ModelAdapterError(f"EXTERNAL_PROVIDER_EGRESS_HOLD:{self.provider.value}", decision="HOLD")
+
+
+class OllamaLocalAdapter:
+    """Faz 7B: Real local Ollama adapter strictly bound to loopback (127.0.0.1 / localhost)."""
+
+    provider = ProviderKind.OLLAMA
+
+    def __init__(
+        self,
+        *,
+        base_url: str = "http://127.0.0.1:11434",
+        micro_usd_per_token: int = 1,
+    ) -> None:
+        self.base_url = _validate_loopback_url(base_url)
+        self.micro_usd_per_token = micro_usd_per_token
+
+    def list_local_models(self, *, timeout_seconds: float = 5.0) -> list[str]:
+        req = Request(f"{self.base_url}/api/tags", method="GET", headers={"Accept": "application/json"})
+        try:
+            with urlopen(req, timeout=timeout_seconds) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+        except (URLError, HTTPError, TimeoutError, OSError, json.JSONDecodeError) as exc:
+            raise ModelAdapterError("OLLAMA_LOCAL_UNAVAILABLE_HOLD") from exc
+        return [m["name"] for m in data.get("models", []) if isinstance(m, dict) and isinstance(m.get("name"), str)]
+
+    def invoke(self, request: AdapterInvocationRequest) -> AdapterInvocationResult:
+        request.validate()
+        payload: dict[str, Any] = {
+            "model": request.model_name,
+            "prompt": request.prompt,
+            "stream": False,
+            "options": {
+                "num_predict": request.max_output_tokens,
+                "temperature": 0,
+            },
+        }
+        if request.system_prompt:
+            payload["system"] = request.system_prompt
+        body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        req = Request(
+            f"{self.base_url}/api/generate",
+            data=body,
+            method="POST",
+            headers={"Content-Type": "application/json", "Accept": "application/json"},
+        )
+        t0 = time.monotonic()
+        try:
+            with urlopen(req, timeout=request.timeout_seconds) as resp:
+                raw = resp.read().decode("utf-8")
+                data = json.loads(raw)
+        except (URLError, HTTPError, TimeoutError, OSError) as exc:
+            raise ModelAdapterError("OLLAMA_INVOKE_FAILED_HOLD") from exc
+        except json.JSONDecodeError as exc:
+            raise ModelAdapterError("OLLAMA_RESPONSE_INVALID_HOLD") from exc
+
+        output_text = str(data.get("response", "")).strip()
+        if not output_text:
+            raise ModelAdapterError("OLLAMA_EMPTY_OUTPUT_HOLD")
+        in_tok = int(data.get("prompt_eval_count") or max(1, len(request.prompt.split())))
+        out_tok = int(data.get("eval_count") or max(1, len(output_text.split())))
+        est_cost = (in_tok + out_tok) * self.micro_usd_per_token
+        latency = int((time.monotonic() - t0) * 1000)
+        digest = _sha256_json({
+            "provider": self.provider.value,
+            "model": request.model_name,
+            "tenant_id": request.tenant_id,
+            "workitem_id": request.workitem_id,
+            "task_id": request.task_id,
+            "in_tok": in_tok,
+            "out_tok": out_tok,
+            "output_sha": hashlib.sha256(output_text.encode("utf-8")).hexdigest(),
+        })
+        return AdapterInvocationResult(
+            provider=self.provider,
+            model_name=request.model_name,
+            output_text=output_text,
+            input_tokens=in_tok,
+            output_tokens=out_tok,
+            estimated_cost_micro_usd=est_cost,
+            latency_ms=latency,
+            is_mock=False,
+            is_real_local_model=True,
+            provenance_digest=digest,
+            reason="LOCAL_OLLAMA_VERIFIED_RESPONSE",
+            spend_allowed=False,
+            external_egress=False,
+        )
+
+
+class LocalModelGatewayRouter:
+    """Faz 7C/7D: Model selection, controlled fallback, and pre/post budget enforcement."""
+
+    def __init__(
+        self,
+        *,
+        primary: ModelAdapter,
+        fallback: ModelAdapter | None = None,
+        fallback_model_name: str | None = None,
+    ) -> None:
+        self.primary = primary
+        self.fallback = fallback
+        self.fallback_model_name = fallback_model_name
+
+    def _estimate_upper_bound(self, adapter: ModelAdapter, request: AdapterInvocationRequest) -> int:
+        approx_in = max(1, len(request.prompt.split()) * 2)
+        return (approx_in + request.max_output_tokens) * adapter.micro_usd_per_token
+
+    def invoke_with_budget_and_fallback(self, request: AdapterInvocationRequest) -> AdapterInvocationResult:
+        request.validate()
+        upper = self._estimate_upper_bound(self.primary, request)
+        if upper > request.max_budget_micro_usd:
+            raise ModelAdapterError("INSUFFICIENT_BUDGET_HOLD", decision="HOLD")
+
+        try:
+            res = self.primary.invoke(request)
+        except ModelAdapterError as exc:
+            if exc.code.startswith("EXTERNAL_PROVIDER_EGRESS_HOLD"):
+                raise
+            if self.fallback is None:
+                raise
+            fb_req = AdapterInvocationRequest(
+                tenant_id=request.tenant_id,
+                project_id=request.project_id,
+                workitem_id=request.workitem_id,
+                task_id=request.task_id,
+                prompt=request.prompt,
+                system_prompt=request.system_prompt,
+                model_name=self.fallback_model_name or request.model_name,
+                max_output_tokens=request.max_output_tokens,
+                max_budget_micro_usd=request.max_budget_micro_usd,
+                timeout_seconds=request.timeout_seconds,
+            )
+            fb_upper = self._estimate_upper_bound(self.fallback, fb_req)
+            if fb_upper > fb_req.max_budget_micro_usd:
+                raise ModelAdapterError("INSUFFICIENT_BUDGET_HOLD", decision="HOLD")
+            fb_res = self.fallback.invoke(fb_req)
+            if fb_res.estimated_cost_micro_usd > fb_req.max_budget_micro_usd:
+                raise ModelAdapterError("BUDGET_EXCEEDED_POST_CALL_HOLD", decision="HOLD")
+            return AdapterInvocationResult(
+                provider=fb_res.provider,
+                model_name=fb_res.model_name,
+                output_text=fb_res.output_text,
+                input_tokens=fb_res.input_tokens,
+                output_tokens=fb_res.output_tokens,
+                estimated_cost_micro_usd=fb_res.estimated_cost_micro_usd,
+                latency_ms=fb_res.latency_ms,
+                is_mock=fb_res.is_mock,
+                is_real_local_model=fb_res.is_real_local_model,
+                provenance_digest=fb_res.provenance_digest,
+                reason=f"FALLBACK:{fb_res.reason}",
+                fallback_used=True,
+                spend_allowed=False,
+                external_egress=False,
+            )
+
+        if res.estimated_cost_micro_usd > request.max_budget_micro_usd:
+            raise ModelAdapterError("BUDGET_EXCEEDED_POST_CALL_HOLD", decision="HOLD")
+        return res

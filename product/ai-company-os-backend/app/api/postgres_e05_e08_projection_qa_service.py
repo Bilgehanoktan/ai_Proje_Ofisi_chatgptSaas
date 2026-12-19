@@ -12,6 +12,10 @@ from dataclasses import dataclass, field
 import re
 from typing import Any
 
+from app.core.transaction.postgres_product_rls import (
+    PRODUCT_RLS_CATALOG,
+    build_product_rls_ddl,
+)
 from app.core.transaction.postgres_t02_iam_org_store import (
     T02AuthzDeniedError,
     authorize_human_action_for_write,
@@ -58,7 +62,9 @@ CREATE TABLE IF NOT EXISTS qa_skill_candidate.review_verdicts (
     recorded_at TIMESTAMPTZ NOT NULL DEFAULT now(),
     PRIMARY KEY (tenant_id, company_id, environment_id, workitem_id, result_id, review_stage)
 );
-"""
+""" + "\n" + build_product_rls_ddl(
+    "qa_skill_candidate", PRODUCT_RLS_CATALOG["qa_skill_candidate"]
+)
 
 
 def _req_tok(val: Any, code: str) -> str:

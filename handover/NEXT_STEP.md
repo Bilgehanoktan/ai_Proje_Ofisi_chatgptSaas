@@ -216,3 +216,63 @@ Use existing [R2 evidence](../catalog/revisions/H01_T02_WINDOWS_R2_SCOPE_2026121
 ## 2026-12-13 — T02 D0 claim exact-reference regression
 - E01-02/03: SessionClaimCheck.inspect exact primitive/AGENT/HOLD validation before equality and durable claim. Three new methods fail before patch (13 failed checks); 40/40 selected tests PASS on Python 3.13.5 / SQLite 3.46.1 (3 new + 37 regression). Malformed reference consumes neither claims nor iam_claim_pins, valid subsequent claim succeeds. [Catalog](../catalog/revisions/H01_T02_CLAIM_EXACT_20261213.json) · [Raw evidence](../evidence/h01-t02-claim-exact-20261213/evidence.zip).
 - Existing source only, no schema/API/dependency/normative or acceptance change. Real verified HUMAN issuer, durable revocation/current ORG permissions, physical PostgreSQL readback/protected T1 COMMIT and independent Security/IV remain HOLD. Reuse scoped evidence; do not routinely repeat tests. Normal scoped revert; no data reset.
+
+
+## 2026-12-14 — E10-03/E10-06 exact CAS source transfer
+- Exact candidate `23937cdeffc13ee512d018776098edf9f023c607` scoped source, product regression, manifest and physical runner transferred. [Physical PG16 DEV receipt](../tests/evidence/e10-03-race-20261214/H01_E10_03_PHYSICAL_PG16_RACE_20261214.json) SHA-256 `029e01c70e18ae244d6ea344420ed56d3a91dbf4eae8bb4ff373c07ff7a9c776`; 9/9 source pins + runner verified; physical conflict/winner/readback/retry rev2. 7/7 runner evidence and reported 8/8 original product regression preserved; no new execution. [Catalog and maintenance](../catalog/revisions/H01_E10_03_MEMBERSHIP_CAS_20261214.json).
+- No schema/API/dependency change, real issuer/grant, protected COMMIT, independent Security/IV or task DONE promotion. Next: verify actual issuer/current ORG and combined E10-06 scope negatives; do not repeat unchanged CAS physical proof. Normal scoped revert; no persisted revision reset.
+
+
+## H01 — IV zorunluluğu revizyonu (14.12.2026)
+[Normatif H01 kararı](../decisions/CEO/H01_IV_REQUIREMENT_REMOVAL_20261214.md) önceki ayrı IV onay/bekleme hükümlerinden üstündür. QA ve teknik kanıt doğrulaması → H01 nihai karar; Security, gerçek otorite, T1, build, test ve lisans şartları korunur. Tarihsel IV kanıtları ve stable ID'ler korunur; IV onayı N/A, otomatik PASS/DONE yok. Ürün kodu ve kabul koşullarının teknik uygulaması ayrıca kanıtlanır.
+
+
+## 2026-12-14 — XW1/OBL scoped canonical integration
+- Source candidate cffe472a8c961a8cc815a34a7931682e54d2ccc5; 16/16 exact source/import pins, local imported module regression 10/10 PASS (cursor/RLS doubles, Python 3.13.5/TZDB 2025b). Locale finite/grouping and date, exact formula text drift and DST-aware draft recurrence integrated. Manifest 637→638. [Catalog and maintenance](../catalog/revisions/H01_XW1_OBL_BOUNDARIES_20261214.json) · [raw log](../tests/evidence/H01_XW1_OBL_MODULE_REGRESSION_20261214.log).
+- Separate Antigravity AST/OBL escalation candidate preserved; no bulk merge. Real mapping approval, release-to-use, original G02/F03 and other oracle, PG concurrency/backup restore/RPO/RTO, actual authority and external-effect boundaries remain HOLD. No new acceptance or task DONE; next: reconcile escalation and candidate code via exact tests, then physical quota/restore in isolated approved environment. Normal scoped revert, no migration/main/CI/PROD.
+
+
+## 2026-12-14 — H01 seven-task residual canonical source integration (round 2)
+- Parent 47673b9f0fb3e5d7dc571771dfb3599676cca0cc; three existing product engines and one regression module, 24/24 D0 unit PASS (14 new, 10 revalidated). Manifest 638→639. [Catalog](../catalog/revisions/H01_XW1_OBL_BOUNDARIES_20261214.json) · [raw log](../tests/evidence/H01_RESIDUAL_BOUNDARIES_20261214.log).
+- Exact int quota/template guards; distinguish legacy metadata from artifact byte digest; Excel explicit epoch and staged date normalization; mapping/reviewer identity validation; existing DST gap/fold plus strict inputs and reused Antigravity escalation classification. No new engine, schema, release, external effect or acceptance.
+- Remaining: physical PG quota concurrency/month rollover, real backup/restore/RPO/RTO, authorized tenant template/mapping/release grants, trusted clock/review and original F03/G02 oracles. No fake project CREATE/READ grant reuse; original separate AST branch preserved. Normal scoped revert, no main/CI/PROD.
+
+
+## 2026-12-14 — XW1/OBL D0 HTTP boundary integration
+- Existing `/api/v1/worktypes/xw1/validate` now uses exact text maps, locale/Excel epoch validation and optional date parsing through the existing engine. Existing obligation endpoint forwards exact types and rejects out-of-range UTC conversion. Recursive formula failure returns 422. Existing HOLD/no-store flags preserved. 11/11 new isolated mounted-router HTTP tests; baseline 37 failed assertions and 1 error. See [catalog](../catalog/revisions/H01_XW1_OBL_BOUNDARIES_20261214.json) and [raw log](../tests/evidence/H01_WORKTYPE_HTTP_BOUNDARY_20261214.log). Manifest 639→640. Full app, approved dependency lock, physical PG/original fixtures, actual authority and release remain HOLD; no task DONE or acceptance delta. Normal scoped revert. Antigravity runtime coordinator remains separate.
+
+
+## 2026-12-14 — XW1/OBL AST, Tarjan SCC and HTTP D0 transfer
+- Base `fd4576d7db7904dc0d54298ae62e658c3501a9e4`, exact review `d64ef657053d5ceab9cf96c1909baec3ec0f007f`. Existing parser now uses iterative Tarjan SCC; mapping keys normalize before persistence, HTTP 1024-entry cap preserves the historical 1500 rejection, OBL UTC drift guard covers nonrecurring obligations. Manifest 640→643. Actual imported modules and isolated mounted router 50/50 PASS (44 revalidated, six new; cursor/RLS doubles). [Catalog](../catalog/revisions/H01_XW1_OBL_SCC_HTTP_CANONICAL_20261214.json) · [raw log](../tests/evidence/H01_XW1_OBL_SCC_HTTP_MODULE_20261214.log).
+- Original F02/F03/G02, named/cross-sheet resolution, Excel calculation parity, physical PG, production TZDB pin, trusted escalation/real authority and release remain HOLD. Full app/approved lock NOT_RUN. No task or acceptance promotion; no main/CI/PROD or migration. Normal scoped revert. Next E10-09 monthly cap/balance/period and physical concurrency.
+
+
+## 2026-12-14 — XW1 staging guard / scoped D0 source transfer
+- Base `fd7f512acc00ad155b1f815c52659791042a7cb5`: existing `stage_and_reconcile_xw1_rows` rejects missing numeric cells, duplicate declared columns, invalid locale, non-text rows and explicit autocommit; CAS claims MAPPING_APPROVED state before row inserts under caller transaction. No schema change. [Receipt](../catalog/revisions/H01_XW1_STAGING_GUARD_20261214.json) · [Raw test](../tests/evidence/H01_XW1_STAGING_GUARD_20261214.log).
+- Two existing methods adapted/replayed 2/2 PASS on exact changed source/helper fragments with T03/RLS/cursor doubles; zero new test methods. Full module import/approved lock/physical PG/original F03 and RT-039/Excel parity NOT_RUN. WT-XW1-04/05 remain HOLD; no DONE or acceptance change. E10-09 shared test file changes are disjoint, reconcile before transfer. Normal scoped revert; no migration/main/CI/PROD.
+
+
+## 2026-12-14 — OBL server-clock draft integration
+- Base `3e9fd5840ab9f8eac49e8b3e912acadabffc7bf5`: existing draft path reads PostgreSQL clock after scoped row lock and validates current deadline, uses existing escalation classifier; no new engine, no review grant. Reviewed state cannot be overwritten; guarded write readback and explicit autocommit rejection. Draft digest unchanged. [Receipt](../catalog/revisions/H01_OBL_SERVER_CLOCK_20261214.json) · [9-method log](../tests/evidence/H01_OBL_SERVER_CLOCK_20261214.log) · [5-method log](../tests/evidence/H01_OBL_SERVER_CLOCK_MIXED_20261214.log).
+- 14/14 existing methods PASS (full exact OBL module with T03/RLS/cursor doubles, selected five mixed methods); zero new test methods. Physical PG, actual clock trust, original G02/G03/HOB and authorized durable effects NOT_RUN/HOLD. WT-OBL-04/06 remain HOLD; no acceptance or DONE delta. Normal scoped revert; no migration/main/CI/PROD.
+
+
+## 2026-12-15 — WT-XW1-07 staged readback / E10-09 migration review
+- Exact base `74bda9a1d4769884940c5fad3514fbff2875b9a3`. Existing CAS function validates header, ordered canonical staged rows and both row/aggregate SHA-256 under locks before CAS, then verifies readback. 16/16 exact fragment/cursor/RLS double tests rerun; full module/imported regression, physical PG and original F04/RT-040 NOT_RUN. No new real dispatch or authority; task remains HOLD. [Maintenance receipt](../catalog/revisions/H01_XW1_07_STAGED_READBACK_20261215.json) · [raw fragment log](../tests/evidence/H01_XW1_07_STAGED_READBACK_20261215.log).
+- E10-09 rollback-only [SQL review](../docs/implementation_plan/H01_E10_09_LEGACY_NULLABLE_COLUMNS_20261215.review.sql) recorded; existing candidate retained, authoritative legacy cap/usage and protected idempotency/history/physical oracle still HOLD. No migration, no main/CI/PROD or acceptance; scoped revert.
+
+
+## 2026-12-15 — T02/T05 CEO transaction fence D0 source fix
+- Base `26393966be3492115f0c9c515938302f2aa6e570`; existing CEO POST/GET service rejects non-explicit transactional connection before SQL, closes cursor before COMMIT, rolls back precommit/read errors, preserves UNKNOWN on driver error/cancellation. Existing FakeConn fixture explicitly sets autocommit=False; 13/13 exact imported service regressions with dependency/driver doubles (baseline 5 PASS, 7 FAIL, 1 interrupted). Manifest 644 -> 645. [Catalog/maintenance](../catalog/revisions/H01_T02_T05_TRANSACTION_FENCE_20261215.json) · [raw test](../tests/evidence/H01_T02_T05_TRANSACTION_FENCE_20261215.log).
+- T02 genuine issuer/root/custody, strict T1 durable expiry, physical PostgreSQL/CL06 Security/license, actual product API and original affected eight-method suite remain HOLD/NOT_RUN. No task or acceptance delta, no schema/main/CI/PROD. Normal scoped revert.
+
+
+## 2026-12-15 — RESEARCH HTTP / IAM-ORG / approved plan / CEO transaction integration
+- Base `ff03cbda649cb230b8ea0d45f5eaa76a12811338`: existing POST route now preserves T02 locks through CEO/T03 persistence, requires approved plan, takes FOR SHARE on plan in write path, rejects autocommit, refreshes server clock and rolls back malformed command. Read-only plan call unchanged. 5/9 -> 9/9 mounted exact fragments + full unchanged CEO service (dependency/driver doubles). Manifest 645 -> 646. [Maintenance](../catalog/revisions/H01_RESEARCH_HTTP_TRANSACTION_INTEGRATION_20261215.json) · [raw test](../tests/evidence/H01_RESEARCH_HTTP_TRANSACTION_INTEGRATION_20261215.log).
+- Genuine issuer/custody and current ORG, optional client binding-revocation pin and negative-row concurrency, strict protected durable COMMIT, CL06 Security and full original/physical tests remain HOLD/NOT_RUN. No DONE/acceptance promotion, main/CI/PROD or migration. Scoped revert.
+
+
+## 2026-12-15 — Kök Engeller 1–6 Kapanış Sonrası Kalan Dış Kapılar
+- Base `df6821c1` → güncel kanonik `integration/product-dev` (manifest `649/649 MATCH`, blob `b854ac532703560d746adb977d071f2d32f8cfb7`).
+- Teknik kod ve sıfır-mock fiziksel PG 16.16 OCI kanıtları tamamlandı ([H01_ROOT_BLOCKERS_1_TO_6_PG16_PROOF_20261215.json](../tests/evidence/H01_ROOT_BLOCKERS_1_TO_6_PG16_PROOF_20261215.json)): Ed25519 issuer custody/rotasyon, ORG üyelik CAS iptali + 2-bağlantılı yarış, sunucu kaynaklı ScopeBinding `FOR SHARE`/`FOR UPDATE` + 2-bağlantılı yarış, DB `clock_timestamp()` COMMIT öncesi kapısı + UNKNOWN uzlaştırma, `AGENT` oturumlu runtime yürütmesi.
+- Kalan teknik-dışı / dış otorite kapıları (`HOLD`): (1) harici HSM/KMS kök anahtar custody onayı, (2) bağımsız Security CL06/lisans imzası, (3) korumalı PROD T1 COMMIT onayı, (4) ücretli model sağlayıcı harcama yetkisi, (5) `main` merge / PROD deploy.
