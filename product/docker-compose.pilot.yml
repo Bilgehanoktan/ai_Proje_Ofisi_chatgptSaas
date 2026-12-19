@@ -24,7 +24,12 @@ services:
     environment:
       AICOS_PAID_BILLING_ENABLED: "0"
       AICOS_CLOUD_LLM_ENABLED: "0"
+      AICOS_DOCKER_INTERNAL_PG: "1"
+      AICOS_DOCKER_INTERNAL_OLLAMA: "1"
+      AICOS_OLLAMA_URL: "http://host.docker.internal:11434"
       AICOS_D0_RESEARCH_PG_DSN: "postgresql://${POSTGRES_USER:-aios}:${POSTGRES_PASSWORD:?set_local_or_staging_password}@postgres:5432/${POSTGRES_DB:-aios_pilot}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     ports:
       - "127.0.0.1:8000:8000"
 
@@ -35,6 +40,7 @@ services:
     depends_on:
       - backend
     environment:
+      AICOS_D0_BACKEND_HOST: "backend"
       AICOS_D0_BACKEND_PORT: "8000"
     ports:
       - "127.0.0.1:3000:3000"

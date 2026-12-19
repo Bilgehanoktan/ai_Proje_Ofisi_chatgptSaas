@@ -1,4 +1,4 @@
-import {localBackendPort} from '../../../../../features/mvp/localBackend';
+import {localBackendOrigin} from '../../../../../features/mvp/localBackend';
 import {beforeDeadline,cancelResponse} from '../../../../../features/mvp/readBoundedD0Json';
 
 export const dynamic = 'force-dynamic';
@@ -15,7 +15,7 @@ export async function GET(request: Request) {
       return Response.json({outcome: 'DENIED', reason: 'T02_AUTHZ_DENIED'}, {status: 403, headers: NO_STORE});
     }
     const signal = AbortSignal.timeout(2500);
-    const target = `http://127.0.0.1:${localBackendPort()}/api/v1/research/session/context`;
+    const target = `${localBackendOrigin()}/api/v1/research/session/context`;
     const res = await beforeDeadline(
       fetch(target, {
         method: 'GET',

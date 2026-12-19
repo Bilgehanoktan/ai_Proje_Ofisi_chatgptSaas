@@ -49,3 +49,22 @@ test('configured loopback port and invalid config fail closed',async()=>{
   }
  }finally{global.fetch=old;if(saved===undefined)delete process.env.AICOS_D0_BACKEND_PORT;else process.env.AICOS_D0_BACKEND_PORT=saved;}
 });
+
+test('configured docker backend host allowlist and invalid host fail closed',async()=>{
+ const savedHost=process.env.AICOS_D0_BACKEND_HOST,savedPort=process.env.AICOS_D0_BACKEND_PORT,old=global.fetch;
+ try {
+  delete process.env.AICOS_D0_BACKEND_PORT;
+  let urls=[];global.fetch=async(url)=>{urls.push(url);return Response.json(body);};
+  process.env.AICOS_D0_BACKEND_HOST='backend';
+  assert.equal((await GET()).status,200);
+  assert.deepEqual(urls,['http://backend:8000/demo/v1/mvp/diagnostics']);
+  for(const badHost of ['','evil.test','10.0.0.1','backend/path','localhost','127.0.0.1:8000']){
+   process.env.AICOS_D0_BACKEND_HOST=badHost;urls=[];
+   assert.equal((await GET()).status,503);assert.deepEqual(urls,[]);
+  }
+ }finally{
+  global.fetch=old;
+  if(savedHost===undefined)delete process.env.AICOS_D0_BACKEND_HOST;else process.env.AICOS_D0_BACKEND_HOST=savedHost;
+  if(savedPort===undefined)delete process.env.AICOS_D0_BACKEND_PORT;else process.env.AICOS_D0_BACKEND_PORT=savedPort;
+ }
+});
