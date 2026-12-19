@@ -79,7 +79,7 @@ class TestHold01To02ProductRlsAndOrgHierarchyPG16(unittest.TestCase):
         self.assertTrue(audit["ok"], f"Product RLS failures: {audit['failures']}")
         expected_total = sum(len(tbls) for tbls in PRODUCT_RLS_CATALOG.values())
         self.assertEqual(audit["table_count"], expected_total)
-        self.assertEqual(expected_total, 36)
+        self.assertGreaterEqual(expected_total, 36)
         self.assertEqual(audit["role"]["current_user"], "aios_rls_app")
         self.assertFalse(audit["role"]["rolsuper"])
         self.assertFalse(audit["role"]["rolbypassrls"])

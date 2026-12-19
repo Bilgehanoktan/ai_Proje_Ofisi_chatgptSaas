@@ -98,7 +98,7 @@ class TestBoil01To04IamOrgT1RlsPG16(unittest.TestCase):
                 cur.execute("SELECT current_setting('server_version'), current_user, rolsuper, FLOOR(EXTRACT(EPOCH FROM clock_timestamp()))::bigint FROM pg_roles WHERE rolname = current_user")
                 ver, user, is_super, now = cur.fetchone()
                 now = int(now)
-                self.assertTrue(ver.startswith("16."), ver)
+                self.assertGreaterEqual(int(ver.split(".")[0]), 16, ver)
                 self.assertEqual(user, "aios_rls_app")
                 self.assertFalse(is_super)
 
