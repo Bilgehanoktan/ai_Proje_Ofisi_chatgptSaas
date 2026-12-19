@@ -21,6 +21,7 @@ from app.core.transaction.postgres_product_rls import (
     verify_product_rls_catalog,
 )
 from app.core.transaction.postgres_t03_workitem_store import T03Scope, T03StoreConflictError
+from app.engines.office_engine.postgres_multi_floor_store import OFFICE_ENGINE_MULTI_FLOOR_DDL
 from app.engines.worktypes.postgres_obl_obligation_engine import OBL_ENGINE_DDL
 from app.engines.worktypes.postgres_xw1_excel_engine import XW1_EXCEL_DDL
 
@@ -34,6 +35,7 @@ ALL_PRODUCT_DDLS = (
     ("platform_ops_candidate", E10_PLATFORM_OPS_DDL),
     ("worktype_xw1_candidate", XW1_EXCEL_DDL),
     ("worktype_obl_candidate", OBL_ENGINE_DDL),
+    ("office_engine_candidate", OFFICE_ENGINE_MULTI_FLOOR_DDL),
 )
 
 

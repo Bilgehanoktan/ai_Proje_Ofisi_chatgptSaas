@@ -65,6 +65,22 @@ PRODUCT_RLS_CATALOG: dict[str, tuple[str, ...]] = {
     "worktype_obl_candidate": (
         "obligations",
     ),
+    "office_engine_candidate": (
+        "office_worlds",
+        "office_buildings",
+        "office_floors",
+        "office_departments",
+        "office_teams",
+        "office_rooms",
+        "office_room_department_bindings",
+        "office_stations",
+        "office_agent_registry",
+        "office_agent_placements",
+        "office_floor_portals",
+        "office_layout_revisions",
+        "office_outbox_events",
+        "office_audit_log",
+    ),
 }
 
 
