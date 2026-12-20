@@ -336,3 +336,48 @@ class CompanySessionTests(TestCase):
         self.assertEqual(len(restored.world.reload_dag_runs()), 2)
         proj = restored.world.build_live_office_projection()
         self.assertGreater(proj["last_seq"], 0)
+
+    def test_phase29_multitenant_saas_iam_billing_and_export_closure(self):
+        from app.api import saas_self_serve_router as saas
+        from app.engines.billing.commercial_billing_gate import (
+            BillingGateError, StripeBillingHoldStub, UsageMeteringLedger, preview_plan_change,
+        )
+        saas_app = FastAPI()
+        saas_app.include_router(saas.router)
+        client = TestClient(saas_app)
+        r_a = client.post("/api/v1/saas/signup", json={
+            "email": "alpha-p29@example.test", "password": "Password123!", "company_name": "Alpha Corp"})
+        r_b = client.post("/api/v1/saas/signup", json={
+            "email": "beta-p29@example.test", "password": "Password123!", "company_name": "Beta Corp"})
+        self.assertEqual(r_a.status_code, 201)
+        self.assertEqual(r_b.status_code, 201)
+        tok_a, tid_a = r_a.json()["session_token"], r_a.json()["tenant_id"]
+        tok_b, tid_b = r_b.json()["session_token"], r_b.json()["tenant_id"]
+        self.assertNotEqual(tid_a, tid_b)
+
+        # IAM/ORG binding + PostgreSQL persistence helper
+        binding_a = saas.get_iam_org_binding(tok_a)
+        self.assertEqual(binding_a["tenant_id"], tid_a)
+        self.assertTrue(binding_a["org_membership_digest"].startswith("sha256:"))
+        persisted = saas.persist_saas_state_to_postgres(MagicMock())
+        self.assertGreaterEqual(persisted["users"], 2)
+
+        # Multi-tenant metering, subscription preview, and fail-closed Stripe payment intent
+        ledger = UsageMeteringLedger()
+        ledger.assign_plan(tenant_id=tid_a, plan_id="STARTER_PILOT")
+        ledger.assign_plan(tenant_id=tid_b, plan_id="FREE_LOCAL")
+        ledger.record_usage(tenant_id=tid_a, tokens=1200, cost_micro_usd=5000)
+        summary_a = ledger.get_tenant_summary(tenant_id=tid_a, billing_period="2026-12")
+        self.assertEqual(summary_a["usage"]["runs"], 1)
+        self.assertEqual(preview_plan_change(current_plan_id="FREE_LOCAL", target_plan_id="PRO_TEAM", active_projects=1)["direction"], "UPGRADE")
+        stub = StripeBillingHoldStub()
+        intent = stub.prepare_payment_intent(summary_a["invoice_draft"])
+        self.assertEqual(intent["status"], "PREPARED_HOLD")
+        with self.assertRaises(BillingGateError):
+            stub.charge_invoice(summary_a["invoice_draft"])
+
+        # Export + Account closure revokes session immediately while Tenant B stays active
+        self.assertEqual(client.get("/api/v1/saas/export", headers={"X-SaaS-Session": tok_a}).status_code, 200)
+        self.assertEqual(client.post("/api/v1/saas/account/close", headers={"X-SaaS-Session": tok_a}).status_code, 200)
+        self.assertIsNone(saas.get_iam_org_binding(tok_a))
+        self.assertIsNotNone(saas.get_iam_org_binding(tok_b))
