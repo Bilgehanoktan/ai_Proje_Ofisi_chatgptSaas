@@ -1,0 +1,247 @@
+import json
+from types import SimpleNamespace
+from unittest import TestCase
+from unittest.mock import MagicMock, patch
+
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+from app.api import company_session as store
+from app.api.ceo_command_router import router
+from app.api.multi_floor_office_router import router as office
+
+
+class CompanySessionTests(TestCase):
+    def setUp(self):
+        self.app = FastAPI()
+        self.app.include_router(router)
+        self.app.include_router(office)
+        self.client = TestClient(self.app)
+        self.scope = store.T03Scope("tenant", "company", "TEST")
+        self.db = MagicMock()
+        self.db.autocommit = False
+        self.db.__enter__.return_value = self.db
+        self.cur = self.db.cursor.return_value.__enter__.return_value
+        self.cur.fetchone.side_effect = [(10,), (0, None)]
+        self.app.state.company_policy = store.CompanyPolicy(
+            lambda: self.db, self.scope, "project", "issuer", "owner", 3, 96, 40000, MagicMock())
+        self.auth = self.enterContext(patch.object(store, "authorize_human_action_for_write"))
+        self.auth.return_value = SimpleNamespace(scope=self.scope, project_id="project",
+            principal_kind="HUMAN", role_name="CEO", principal_id="owner", session_id="s", authz_revision="authz-v1")
+        self.check = self.enterContext(patch.object(store, "verify_db_clock_session_before_commit"))
+        self.headers = {"Authorization": "Bearer synthetic"}
+        self.path = "/api/v1/ceo/summary"
+
+    def test_no_session_or_body_grant(self):
+        r = self.client.post("/api/v1/ceo/decisions/demo/resolve", json={"ceo_principal_id":"owner"})
+        self.assertEqual(r.status_code, 401)
+        self.auth.assert_not_called()
+
+    def test_unconfigured_host(self):
+        del self.app.state.company_policy
+        self.assertEqual(self.client.get(self.path, headers=self.headers).status_code, 503)
+
+    def test_human_only_and_scope(self):
+        for key, value in (("project_id","other"), ("principal_kind","AGENT"), ("role_name","guest"),
+                           ("principal_id","other"), ("scope",store.T03Scope("other","company","TEST"))):
+            self.cur.fetchone.side_effect = [(10,)]
+            with self.subTest(key=key), patch.object(self.auth.return_value, key, value):
+                self.assertEqual(self.client.get(self.path, headers=self.headers).status_code, 403)
+
+    def test_revoked_at_commit(self):
+        self.check.side_effect = store.T02AuthzDeniedError("denied")
+        self.assertEqual(self.client.get(self.path, headers=self.headers).status_code, 403)
+        self.assertTrue(self.db.__exit__.call_args.args[0])
+
+    def test_budget_rejected_before_binding(self):
+        r = self.client.post("/api/v1/ceo/directives/dispatch", headers=self.headers,
+                             json={"directive":"synthetic", "total_budget_micro_usd":40001})
+        self.assertEqual(r.status_code, 403)
+        self.app.state.company_policy.bind_workitem.assert_not_called()
+
+    def test_spoofed_hire(self):
+        r = self.client.post("/api/v1/ceo/catalog/agents/demo/hire", headers=self.headers,
+                             json={"approver_principal_id":"other"})
+        self.assertEqual(r.status_code, 403)
+
+    def test_rejection_rolls_back(self):
+        r = self.client.post("/api/v1/ceo/decisions/demo/resolve", headers=self.headers, json={})
+        self.assertGreaterEqual(r.status_code, 400)
+        self.db.rollback.assert_called_once()
+
+    def test_roundtrip_and_isolation(self):
+        a = store.restore(None, self.scope)
+        a.directives.append({"id":"one"})
+        a.world.workflow_runs.append({"dag":[{"task_id":"t"}]})
+        a.world.audit_log.append({"actor":"owner"})
+        encoded = store.snapshot(a)
+        b = store.restore(json.loads(encoded), self.scope)
+        self.assertEqual(json.loads(store.snapshot(b)), json.loads(encoded))
+        with self.assertRaises(ValueError):
+            store.restore(json.loads(encoded), store.T03Scope("other","company","TEST"))
+
+    def test_hold_receipt_cannot_dispatch(self):
+        from dataclasses import fields
+        self.cur.fetchone.side_effect = [(10,), (0, None), (11,)]
+        self.cur.rowcount = 1
+        def bind(ctx, digest, payload):
+            values = {f.name:"sample" for f in fields(store.T03WorkItemPersistCommand)}
+            for key in ("plan_revision", "creation_anchor", "org_membership_digest",
+                        "payload_digest", "fence_digest", "audit_digest"):
+                values[key] = "sha256:" + "a"*64
+            values.update(scope=ctx.scope, project_id=ctx.project_id, request_digest=digest,
+                          project_revision_no=1, project_revision_ref="project-v1",
+                          policy_epoch=1, witness_epoch=1)
+            return store.T03WorkItemPersistCommand(**values)
+        self.app.state.company_policy.bind_workitem.side_effect = bind
+        def persist(cur, *, command, **kw):
+            return self.auth.return_value, SimpleNamespace(workitem_id=command.workitem_id,
+                event_id="event", request_digest=command.request_digest, idempotent_replay=False,
+                dispatch_allowed=False)
+        with patch.object(store, "authorize_and_persist_workitem_atomic", side_effect=persist), \
+                patch.object(store.CeoCommandService, "dispatch_ceo_directive") as execute, \
+                patch.object(store, "_emit_outbox"), patch.object(store, "_write_audit"):
+            r = self.client.post("/api/v1/ceo/directives/dispatch", headers=self.headers,
+                                 json={"directive":"synthetic", "mode":"mock"})
+        self.assertEqual(r.status_code, 202)
+        self.assertFalse(r.json()["spend_allowed"])
+        execute.assert_not_called()
+        self.check.assert_called_once()
+
+    def test_no_body_scope(self):
+        r = self.client.post("/api/v1/office/multi-agent/execute", headers=self.headers,
+                             json={"user_request":"synthetic", "project_id":"other"})
+        self.assertEqual(r.status_code, 403)
+        self.app.state.company_policy.bind_workitem.assert_not_called()
+
+    def test_event_delta(self):
+        world = store.restore(None, self.scope).world
+        initial = len(world.outbox), len(world.audit_log)
+        world._emit_outbox(floor_id=None, event_type="TEST", payload={"private":"synthetic"})
+        with patch.object(store, "_emit_outbox") as emit, patch.object(store, "_write_audit") as audit:
+            store.append_changes(self.cur, self.scope, "project", world, initial)
+            emit.assert_called_once()
+            self.assertNotIn("private", emit.call_args.kwargs["payload"])
+            self.assertEqual(emit.call_args.kwargs["visibility_scope"], "RESTRICTED")
+            audit.assert_not_called()
+
+    def test_cumulative_budget_company_and_project_denied(self):
+        ceo = store.restore(None, self.scope)
+        ceo.world.project_id = "project"
+        ceo.world.record_budget_spend(project_id="project", agent_id="agent-orchestrator-0",
+                                      task_key="wi-1:t1", amount_micro_usd=35000)
+        encoded = json.loads(store.snapshot(ceo))
+        self.cur.fetchone.side_effect = [(10,), (1, encoded)]
+        self.app.state.company_policy = store.CompanyPolicy(
+            lambda: self.db, self.scope, "project", "issuer", "owner", 3, 96, 40000, MagicMock(),
+            max_company_budget_micro_usd=40000, max_project_budget_micro_usd=40000)
+        r = self.client.post("/api/v1/ceo/directives/dispatch", headers=self.headers,
+                             json={"directive": "synthetic", "total_budget_micro_usd": 6000})
+        self.assertEqual(r.status_code, 403)
+        self.assertEqual(r.json()["detail"], "COMPANY_CUMULATIVE_BUDGET_EXCEEDED")
+        self.app.state.company_policy.bind_workitem.assert_not_called()
+
+    def test_authorized_dispatch_completes_directive_and_reloads_dag(self):
+        from dataclasses import fields, replace
+        self.cur.fetchone.side_effect = [(10,), (0, None), (11,)]
+        self.cur.rowcount = 1
+        saved = {}
+        def bind(ctx, digest, payload):
+            values = {f.name: "sample" for f in fields(store.T03WorkItemPersistCommand)}
+            for key in ("plan_revision", "creation_anchor", "org_membership_digest",
+                        "payload_digest", "fence_digest", "audit_digest"):
+                values[key] = "sha256:" + "a" * 64
+            values.update(scope=ctx.scope, project_id=ctx.project_id, request_digest=digest,
+                          project_revision_no=1, project_revision_ref="project-v1",
+                          policy_epoch=1, witness_epoch=1)
+            return store.T03WorkItemPersistCommand(**values)
+        def persist(cur, *, command, **kw):
+            return self.auth.return_value, SimpleNamespace(
+                workitem_id=command.workitem_id, event_id="event",
+                request_digest=command.request_digest, idempotent_replay=False, dispatch_allowed=False)
+        def capture_execute(sql, params=None):
+            if "UPDATE company_world SET state=" in sql:
+                saved["state"] = json.loads(params[0])
+        self.cur.execute.side_effect = capture_execute
+        self.app.state.company_policy = replace(
+            self.app.state.company_policy,
+            bind_workitem=MagicMock(side_effect=bind),
+            authorize_dispatch=lambda cur, ctx, receipt, payload: True,
+        )
+        with patch.object(store, "authorize_and_persist_workitem_atomic", side_effect=persist), \
+                patch.object(store, "_emit_outbox"), patch.object(store, "_write_audit"):
+            r = self.client.post("/api/v1/ceo/directives/dispatch", headers=self.headers,
+                                 json={"directive": "Test persistence", "mode": "mock", "blueprint": "core_4"})
+        self.assertEqual(r.status_code, 200)
+        restored = store.restore(saved["state"], self.scope)
+        hist = restored.get_directive_history()
+        self.assertEqual(len(hist["completed_directives"]), 1)
+        self.assertEqual(hist["completed_directives"][0]["status"], "COMPLETED")
+        self.assertEqual(hist["pending_workitems"], {})
+        self.assertGreater(hist["budget_ledger"]["company_spent_micro_usd"], 0)
+        reloaded = restored.world.reload_dag_runs()
+        self.assertEqual(len(reloaded), 1)
+        self.assertEqual(reloaded[0]["task_count"], 4)
+        self.assertEqual(reloaded[0]["stage_count"], 4)
+
+    def test_worker_admission_and_event_store_replay(self):
+        from app.engines.model_gateway.local_adapters import LocalModelGatewayRouter, MockModelAdapter
+        ceo = store.restore(None, self.scope)
+        ceo.world.admit_worker(worker_id="worker-local-1", capacity=4)
+        res = ceo.world.execute_multi_agent_workflow(
+            user_request="Replay check",
+            router=LocalModelGatewayRouter(primary=MockModelAdapter()),
+            model_name="mock-v1",
+            blueprint="core_4",
+        )
+        self.assertEqual(res["qa_verdict"]["verdict"], "PASS")
+        self.assertEqual(ceo.world.worker_pool["worker-local-1"]["active_tasks"], 0)
+        consumed = ceo.world.consume_outbox_events(consumer_id="test-consumer", limit=100)
+        self.assertGreater(len(consumed["events"]), 0)
+        for ag in ceo.world.agents.values():
+            ag["operational_state"] = "IDLE"
+        replayed = ceo.world.replay_outbox_events(consumed["events"])
+        self.assertEqual(replayed["replayed_count"], len(consumed["events"]))
+        self.assertEqual(ceo.world.agents["agent-orchestrator-0"]["operational_state"], "COMPLETED")
+
+    def test_phase26_knowledge_persistence_lineage_sharing_and_ai_brain_plan(self):
+        from app.engines.memory_engine.scoped_knowledge_store import KnowledgeStoreError, ScopedKnowledgeStore
+        from app.engines.model_gateway.local_adapters import LocalModelGatewayRouter, MockModelAdapter
+        ceo = store.restore(None, self.scope)
+        res = ceo.world.execute_multi_agent_workflow(
+            user_request="Knowledge persistence check",
+            router=LocalModelGatewayRouter(primary=MockModelAdapter()),
+            model_name="mock-v1",
+            blueprint="core_4",
+        )
+        restored = store.restore(json.loads(store.snapshot(ceo)), self.scope)
+        ks = restored.world.get_knowledge_store()
+        entry_id = f"wf-{res['workitem_id']}"
+        with self.assertRaises(KnowledgeStoreError) as ctx:
+            ks.search_entries(tenant_id=self.scope.tenant_id, allowed_departments=frozenset({"dept-specialized"}),
+                              query="Knowledge", retrieval_authorized=False)
+        self.assertEqual(ctx.exception.code, "MEMORY_RETRIEVAL_HOLD")
+        lineage = ks.get_lineage(tenant_id=self.scope.tenant_id, entry_id=entry_id)
+        self.assertEqual(lineage["version_count"], 1)
+        self.assertEqual(lineage["versions"][0]["source_workitem_id"], res["workitem_id"])
+        ks.share_entry_with_department(tenant_id=self.scope.tenant_id, entry_id=entry_id,
+                                       target_department="dept-security", grant_active=True)
+        hits = ks.search_entries(tenant_id=self.scope.tenant_id, allowed_departments=frozenset({"dept-security"}),
+                                 query="Knowledge", retrieval_authorized=True)
+        self.assertEqual(len(hits), 1)
+        plan = ScopedKnowledgeStore.ai_brain_acceptance_plan()
+        self.assertFalse(plan["rag_enabled"])
+        self.assertEqual(plan["sync_001_status"], "DEFERRED")
+
+    def test_phase26_skill_registry_and_canonical_tool_gateway(self):
+        from app.engines.skill_engine.local_tool_executor import CanonicalToolGateway, ToolSandboxError
+        gw = CanonicalToolGateway()
+        with self.assertRaises(ToolSandboxError) as ctx:
+            gw.invoke_with_grant(
+                tenant_id="tenant", agent_id="agent-1", grant_active=False, dec22a_admitted=True,
+                allowed_skills=frozenset({"skill_analysis"}), tool_name="text_stats", args={"text": "hello world"})
+        self.assertEqual(ctx.exception.code, "TOOL_GRANT_REQUIRED")
+        out = gw.invoke_with_grant(
+            tenant_id="tenant", agent_id="agent-1", grant_active=True, dec22a_admitted=True,
+            allowed_skills=frozenset({"skill_analysis"}), tool_name="text_stats", args={"text": "hello world"})
+        self.assertEqual(out["output"]["word_count"], 2)
+        self.assertTrue(out["audit"]["grant_verified"])

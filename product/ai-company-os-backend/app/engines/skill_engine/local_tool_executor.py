@@ -105,3 +105,60 @@ class IsolatedLocalToolExecutor:
         }
         self.audit_log.append(entry)
         return {"tool_name": name, "output": output, "audit": entry}
+
+
+class SkillRegistry:
+    """Canonical registry mapping skills to allowlisted pure local tools."""
+
+    def __init__(self) -> None:
+        self._skills: dict[str, dict[str, Any]] = {
+            "skill_reporting": {"skill_id": "skill_reporting", "tools": ("markdown_report_formatter", "text_stats"), "sandbox_only": True},
+            "skill_analysis": {"skill_id": "skill_analysis", "tools": ("text_stats", "safe_json_extract"), "sandbox_only": True},
+            "skill_engineering": {"skill_id": "skill_engineering", "tools": ("safe_json_extract", "text_stats"), "sandbox_only": True},
+        }
+
+    def register_skill(self, *, skill_id: str, tools: tuple[str, ...]) -> dict[str, Any]:
+        if not skill_id or not skill_id.strip():
+            raise ToolSandboxError("SKILL_ID_INVALID")
+        for t in tools:
+            if t in _FORBIDDEN_TOOLS or t not in _TOOL_REGISTRY:
+                raise ToolSandboxError(f"TOOL_SANDBOX_DENY:{t}")
+        spec = {"skill_id": skill_id.strip(), "tools": tuple(sorted(set(tools))), "sandbox_only": True}
+        self._skills[spec["skill_id"]] = spec
+        return dict(spec)
+
+    def resolve_tools_for_skills(self, skill_ids: frozenset[str] | set[str]) -> frozenset[str]:
+        allowed: set[str] = set()
+        for sid in skill_ids:
+            spec = self._skills.get(sid)
+            if spec:
+                allowed.update(spec["tools"])
+        return frozenset(allowed)
+
+
+class CanonicalToolGateway:
+    """Binds tool execution to canonical agent grants, SkillRegistry, and sandbox isolation."""
+
+    def __init__(self, *, registry: SkillRegistry | None = None) -> None:
+        self.registry = registry or SkillRegistry()
+        self.audit_log: list[dict[str, Any]] = []
+
+    def invoke_with_grant(
+        self,
+        *,
+        tenant_id: str,
+        agent_id: str,
+        grant_active: bool,
+        dec22a_admitted: bool,
+        allowed_skills: frozenset[str],
+        tool_name: str,
+        args: dict[str, Any],
+    ) -> dict[str, Any]:
+        if not grant_active or not dec22a_admitted:
+            raise ToolSandboxError("TOOL_GRANT_REQUIRED")
+        permitted = self.registry.resolve_tools_for_skills(allowed_skills)
+        executor = IsolatedLocalToolExecutor(tenant_id=tenant_id, agent_id=agent_id, allowed_tools=permitted)
+        result = executor.execute(tool_name=tool_name, args=args)
+        result["audit"]["grant_verified"] = True
+        self.audit_log.append(result["audit"])
+        return result

@@ -81,7 +81,6 @@ export default function CeoDecisionBoxPanel({
         body: JSON.stringify({
           chosen_option: chosen,
           expected_revision: item.revision,
-          ceo_principal_id: 'human-ceo-h01',
           rationale,
         }),
       });

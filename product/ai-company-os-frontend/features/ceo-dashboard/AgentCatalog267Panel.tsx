@@ -111,7 +111,6 @@ export default function AgentCatalog267Panel({onAgentHired}: {onAgentHired?: () 
         headers: {'Content-Type': 'application/json', Accept: 'application/json'},
         body: JSON.stringify({
           target_floor_id: targetFloor,
-          approver_principal_id: 'human-ceo-h01',
           reason: `ceo_catalog_267_hire_${agent.role}`,
         }),
       });

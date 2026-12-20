@@ -44,7 +44,7 @@ const {reviewStudioEvidence}=require(path.join(out,'features/mvp/studioContext.j
 class LifecycleProxyTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tmp=tempfile.TemporaryDirectory();cls.addClassCleanup(cls.tmp.cleanup)
+        cls.tmp=tempfile.TemporaryDirectory(dir=FRONTEND.parent);cls.addClassCleanup(cls.tmp.cleanup)
         cls.root=Path(cls.tmp.name);cls.out=cls.root/'compiled';cls.path=cls.root/'lifecycle-prefix.d0.sqlite'
         declaration=cls.root/'process.d.ts';declaration.write_text('declare const process: {env: Record<string,string|undefined>};\n')
         # W8 installed compiler is invoked through Node on Windows and POSIX.

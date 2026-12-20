@@ -46,6 +46,7 @@ class CeoCommandService:
     world: MultiFloorWorldService
     _lock: threading.RLock = field(default_factory=threading.RLock, repr=False)
     hired_catalog_map: dict[str, str] = field(default_factory=dict)  # catalog_id -> live agent_instance_id
+    pending_workitems: dict[str, dict[str, Any]] = field(default_factory=dict)
     directives: list[dict[str, Any]] = field(default_factory=list)
     decisions: dict[str, dict[str, Any]] = field(default_factory=dict)
 
@@ -153,6 +154,7 @@ class CeoCommandService:
                 "active_layout_revision": overview["active_revision"],
                 "pending_decisions_count": len(pending),
                 "resolved_decisions_count": len(resolved),
+                "pending_workitems_count": len(self.pending_workitems),
                 "completed_directives_count": len(self.directives),
                 "total_workflow_runs": len(self.world.workflow_runs),
                 "total_tokens_used": total_tokens,
@@ -371,6 +373,10 @@ class CeoCommandService:
         model_name: str,
         concurrent_run_quota: int = 3,
         max_output_tokens_per_stage: int = 96,
+        total_budget_micro_usd: int = 40000,
+        workitem_id: str | None = None,
+        agent_budget_limit_micro_usd: int | None = None,
+        task_budget_limit_micro_usd: int | None = None,
     ) -> dict[str, Any]:
         """Execute a CEO strategic directive across active floors and generate a CEO-03 Decision Box item."""
         if not directive or not directive.strip():
@@ -379,7 +385,37 @@ class CeoCommandService:
             raise MultiFloorEngineError("CEO_DIRECTIVE_PRIORITY_INVALID", status_code=422)
 
         recommended = recommend_specialists_for_directive(directive.strip(), limit=6)
+        custom_specs = None
+        if blueprint == "dynamic":
+            from app.core.orchestrator.agent_catalog_267 import decompose_directive_to_tasks, match_specialist_for_task
+            raw_tasks = decompose_directive_to_tasks(directive.strip())
+            custom_specs = []
+            for rt in raw_tasks:
+                match = match_specialist_for_task(
+                    rt, active_agents=self.world.agents, hired_catalog_map=self.hired_catalog_map
+                )
+                aid = None
+                if match and match["mode"] == "ACTIVE":
+                    aid = match["agent_instance_id"]
+                elif match and match["mode"] == "CATALOG_ADMIT":
+                    try:
+                        hired = self.hire_catalog_agent(
+                            catalog_id=match["catalog_id"],
+                            target_floor_id="floor-1" if "floor-1" in self.world.floors else "floor-0",
+                            approver_principal_id="ceo-dynamic-planner",
+                            reason="dynamic_team_formation",
+                        )
+                        aid = hired["agent_instance_id"]
+                    except MultiFloorEngineError:
+                        aid = match.get("fallback_agent_id")
+                if not aid:
+                    aid = "agent-orchestrator-0" if rt["stage_kind"] == "plan" else (
+                        "agent-reporter-2" if rt["stage_kind"] == "report" and "agent-reporter-2" in self.world.agents else "agent-research-0"
+                    )
+                custom_specs.append((rt["task_id"], aid, tuple(rt["depends_on"]), rt["stage_kind"]))
+
         run_res = self.world.execute_multi_agent_workflow(
+            total_budget_micro_usd=total_budget_micro_usd, workitem_id=workitem_id,
             user_request=f"[CEO {priority} DIRECTIVE] {directive.strip()}",
             router=router,
             model_name=model_name,
@@ -387,6 +423,9 @@ class CeoCommandService:
             qa_reviewer_id="qa-independent-ceo-office",
             concurrent_run_quota=concurrent_run_quota,
             max_output_tokens_per_stage=max_output_tokens_per_stage,
+            agent_budget_limit_micro_usd=agent_budget_limit_micro_usd,
+            task_budget_limit_micro_usd=task_budget_limit_micro_usd,
+            custom_task_specs=custom_specs,
         )
 
         with self._lock:
@@ -445,6 +484,8 @@ class CeoCommandService:
                 "cross_floor_handoff_count": run_res["cross_floor_handoff_count"],
                 "wave_count": run_res["wave_count"],
                 "total_tokens": run_res["total_tokens"],
+                "total_estimated_cost_micro_usd": run_res["total_estimated_cost_micro_usd"],
+                "status": "COMPLETED",
                 "all_real_local_model": run_res["all_real_local_model"],
                 "any_mock_used": run_res["any_mock_used"],
                 "qa_verdict": run_res["qa_verdict"],
@@ -453,11 +494,20 @@ class CeoCommandService:
                 "spend_allowed": False,
                 "external_egress": False,
             }
+            self.pending_workitems.pop(run_res["workitem_id"], None)
             self.directives.append(record)
             return {
                 "directive_record": deepcopy(record),
                 "decision_box_item": deepcopy(decision_item),
                 "workflow_run": run_res,
+            }
+
+    def get_directive_history(self) -> dict[str, Any]:
+        with self._lock:
+            return {
+                "completed_directives": deepcopy(self.directives),
+                "pending_workitems": deepcopy(self.pending_workitems),
+                "budget_ledger": deepcopy(self.world.budget_ledger),
             }
 
     def list_decisions(self, *, status_filter: str = "ALL") -> dict[str, Any]:

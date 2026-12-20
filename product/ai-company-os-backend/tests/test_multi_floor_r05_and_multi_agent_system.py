@@ -189,6 +189,11 @@ class R05MultiFloorGraphOracleTests(unittest.TestCase):
 class MultiFloorRouterAndMultiAgentSystemTests(unittest.TestCase):
     def setUp(self) -> None:
         reset_world_service_for_tests()
+        from app.api.company_session import company_session, CompanySession
+        from app.api.ceo_command_router import get_ceo_service
+        from unittest.mock import patch
+        fixture = CompanySession(get_ceo_service(), "human-h01", 8, 256)
+        self.enterContext(patch.dict(app.dependency_overrides, {company_session: lambda: fixture}))
         self.client = TestClient(app)
 
     def test_world_overview_hides_restricted_floor_and_search_never_leaks(self) -> None:

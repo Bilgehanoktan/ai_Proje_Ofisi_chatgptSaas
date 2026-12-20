@@ -22,10 +22,11 @@ All routes enforce:
 from __future__ import annotations
 
 import os
+from app.api.company_session import Session, transactional
 from typing import Any
 from urllib.parse import urlparse
 
-from fastapi import APIRouter, Query, Request
+from fastapi import HTTPException, APIRouter, Query, Request
 from fastapi.responses import JSONResponse
 
 from app.core.agent_runtime.execution_coordinator import ExecutionCoordinatorError
@@ -92,16 +93,16 @@ def _err(exc: MultiFloorEngineError) -> JSONResponse:
 
 
 @router.get("/world/overview")
-def world_overview(request: Request) -> JSONResponse:
+def world_overview(session: Session, request: Request) -> JSONResponse:
     scopes = _resolve_visibility_scopes(request)
-    return JSONResponse(_WORLD_SERVICE.get_world_overview(allowed_scopes=scopes), status_code=200, headers=_NO_STORE)
+    return JSONResponse(session.ceo.world.get_world_overview(allowed_scopes=scopes), status_code=200, headers=_NO_STORE)
 
 
 @router.get("/floors/{floor_id}/snapshot")
-def floor_snapshot(floor_id: str, request: Request) -> JSONResponse:
+def floor_snapshot(session: Session, floor_id: str, request: Request) -> JSONResponse:
     scopes = _resolve_visibility_scopes(request)
     try:
-        data = _WORLD_SERVICE.get_floor_snapshot(floor_id=floor_id, allowed_scopes=scopes)
+        data = session.ceo.world.get_floor_snapshot(floor_id=floor_id, allowed_scopes=scopes)
         return JSONResponse(data, status_code=200, headers=_NO_STORE)
     except MultiFloorEngineError as exc:
         return _err(exc)
@@ -109,37 +110,40 @@ def floor_snapshot(floor_id: str, request: Request) -> JSONResponse:
 
 @router.get("/events")
 def office_events(
+    session: Session,
     request: Request,
     since_seq: int = Query(default=0, ge=0),
     floor_id: str | None = Query(default=None),
 ) -> JSONResponse:
     scopes = _resolve_visibility_scopes(request)
-    data = _WORLD_SERVICE.get_outbox_events(since_seq=since_seq, floor_id=floor_id, allowed_scopes=scopes)
+    data = session.ceo.world.get_outbox_events(since_seq=since_seq, floor_id=floor_id, allowed_scopes=scopes)
     return JSONResponse(data, status_code=200, headers=_NO_STORE)
 
 
 @router.get("/search")
 def office_search(
+    session: Session,
     request: Request,
     q: str = Query(default="", max_length=200),
 ) -> JSONResponse:
     scopes = _resolve_visibility_scopes(request)
-    data = _WORLD_SERVICE.search(query=q, allowed_scopes=scopes)
+    data = session.ceo.world.search(query=q, allowed_scopes=scopes)
     return JSONResponse(data, status_code=200, headers=_NO_STORE)
 
 
 @router.post("/floors")
-def create_floor(body: dict[str, Any]) -> JSONResponse:
+@transactional
+def create_floor(session: Session, body: dict[str, Any]) -> JSONResponse:
     if not isinstance(body, dict):
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
     floor_id = body.get("floor_id")
     name = body.get("name", "")
     template_id = body.get("template_id")
-    actor = str(body.get("actor_principal_id", "human-editor")).strip() or "human-editor"
+    actor = session.principal
     if type(floor_id) is not str or not floor_id.strip() or type(template_id) is not str:
         return JSONResponse({"outcome": "REJECTED", "reason": "FLOOR_ID_AND_TEMPLATE_REQUIRED"}, status_code=422, headers=_NO_STORE)
     try:
-        res = _WORLD_SERVICE.create_floor(
+        res = session.ceo.world.create_floor(
             floor_id=floor_id.strip(),
             name=str(name),
             template_id=template_id.strip(),
@@ -151,20 +155,24 @@ def create_floor(body: dict[str, Any]) -> JSONResponse:
 
 
 @router.post("/floors/{floor_id}/transition")
-def transition_floor(floor_id: str, body: dict[str, Any]) -> JSONResponse:
+@transactional
+def transition_floor(session: Session, floor_id: str, body: dict[str, Any]) -> JSONResponse:
     if not isinstance(body, dict):
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
     target_state = body.get("target_state")
     base_revision = body.get("base_revision")
-    actor = str(body.get("actor_principal_id", "human-editor")).strip() or "human-editor"
-    approver = body.get("approver_principal_id")
+    actor = session.principal
+    if target_state == "PUBLISHED" and not (
+            body.get("confirm_publish") is True or body.get("approver_principal_id") == session.principal):
+        raise HTTPException(403, "APPROVAL_REQUIRED")
+    approver = session.principal
     has_val = bool(body.get("has_validation_pass", True))
-    asset_ok = bool(body.get("asset_license_verified", True))
+    asset_ok = session.ceo.world.asset_license_verified and body.get("asset_license_verified", True) is True
     reason = str(body.get("reason", "lifecycle_transition"))
     if type(target_state) is not str or type(base_revision) is not str:
         return JSONResponse({"outcome": "REJECTED", "reason": "TARGET_STATE_AND_BASE_REVISION_REQUIRED"}, status_code=422, headers=_NO_STORE)
     try:
-        res = _WORLD_SERVICE.transition_floor(
+        res = session.ceo.world.transition_floor(
             floor_id=floor_id,
             target_state=target_state.strip(),
             base_revision=base_revision.strip(),
@@ -180,7 +188,8 @@ def transition_floor(floor_id: str, body: dict[str, Any]) -> JSONResponse:
 
 
 @router.post("/departments")
-def create_department(body: dict[str, Any]) -> JSONResponse:
+@transactional
+def create_department(session: Session, body: dict[str, Any]) -> JSONResponse:
     if not isinstance(body, dict):
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
     dep_id = body.get("department_id")
@@ -190,7 +199,7 @@ def create_department(body: dict[str, Any]) -> JSONResponse:
     if not all(type(v) is str and v.strip() for v in (dep_id, slug, name)):
         return JSONResponse({"outcome": "REJECTED", "reason": "DEPARTMENT_FIELDS_REQUIRED"}, status_code=422, headers=_NO_STORE)
     try:
-        res = _WORLD_SERVICE.create_department(
+        res = session.ceo.world.create_department(
             department_id=dep_id.strip(),
             slug=slug.strip(),
             name=name.strip(),
@@ -202,7 +211,8 @@ def create_department(body: dict[str, Any]) -> JSONResponse:
 
 
 @router.post("/agents")
-def create_agent(body: dict[str, Any]) -> JSONResponse:
+@transactional
+def create_agent(session: Session, body: dict[str, Any]) -> JSONResponse:
     if not isinstance(body, dict):
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
     aid = body.get("agent_instance_id")
@@ -215,7 +225,7 @@ def create_agent(body: dict[str, Any]) -> JSONResponse:
     if not all(type(v) is str and v.strip() for v in (aid, dep_id, role, dname)):
         return JSONResponse({"outcome": "REJECTED", "reason": "AGENT_FIELDS_REQUIRED"}, status_code=422, headers=_NO_STORE)
     try:
-        res = _WORLD_SERVICE.create_agent(
+        res = session.ceo.world.create_agent(
             agent_instance_id=aid.strip(),
             department_id=dep_id.strip(),
             role=role.strip(),
@@ -233,7 +243,8 @@ def create_agent(body: dict[str, Any]) -> JSONResponse:
 
 
 @router.post("/placements/move")
-def move_placement(body: dict[str, Any], request: Request) -> JSONResponse:
+@transactional
+def move_placement(session: Session, body: dict[str, Any], request: Request) -> JSONResponse:
     if not isinstance(body, dict):
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
     aid = body.get("agent_instance_id")
@@ -244,12 +255,12 @@ def move_placement(body: dict[str, Any], request: Request) -> JSONResponse:
         return JSONResponse({"outcome": "REJECTED", "reason": "PLACEMENT_MOVE_FIELDS_REQUIRED"}, status_code=422, headers=_NO_STORE)
     scopes = _resolve_visibility_scopes(request)
     try:
-        res = _WORLD_SERVICE.move_agent_placement(
+        res = session.ceo.world.move_agent_placement(
             agent_instance_id=aid.strip(),
             target_floor_id=tf.strip(),
             target_room_id=tr.strip(),
             target_station_id=ts.strip(),
-            actor_principal_id=str(body.get("actor_principal_id", "human-admin")),
+            actor_principal_id=session.principal,
             reason=str(body.get("reason", "cross_floor_transfer")),
             allowed_scopes=scopes,
         )
@@ -259,7 +270,8 @@ def move_placement(body: dict[str, Any], request: Request) -> JSONResponse:
 
 
 @router.post("/route")
-def compute_office_route(body: dict[str, Any], request: Request) -> JSONResponse:
+@transactional
+def compute_office_route(session: Session, body: dict[str, Any], request: Request) -> JSONResponse:
     if not isinstance(body, dict):
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
     ff = body.get("from_floor_id")
@@ -271,7 +283,7 @@ def compute_office_route(body: dict[str, Any], request: Request) -> JSONResponse
         return JSONResponse({"outcome": "REJECTED", "reason": "ROUTE_ENDPOINTS_REQUIRED"}, status_code=422, headers=_NO_STORE)
     scopes = _resolve_visibility_scopes(request)
     try:
-        res = _WORLD_SERVICE.compute_route(
+        res = session.ceo.world.compute_route(
             from_floor_id=ff.strip(),
             from_node_id=fn.strip(),
             to_floor_id=tf.strip(),
@@ -285,7 +297,8 @@ def compute_office_route(body: dict[str, Any], request: Request) -> JSONResponse
 
 
 @router.post("/multi-agent/execute")
-def execute_multi_agent(body: dict[str, Any]) -> JSONResponse:
+@transactional
+def execute_multi_agent(session: Session, body: dict[str, Any]) -> JSONResponse:
     if not isinstance(body, dict):
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
     user_request = body.get("user_request", "")
@@ -306,28 +319,40 @@ def execute_multi_agent(body: dict[str, Any]) -> JSONResponse:
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_MAX_TOKENS"}, status_code=422, headers=_NO_STORE)
 
     quota = int(body.get("concurrent_run_quota", 3))
+    session.check_limits(quota, max_tokens)
+    budget = body.get("total_budget_micro_usd", min(40000, session.max_budget))
+    if type(budget) is not int or not 100 <= budget <= min(500000, session.max_budget):
+        raise HTTPException(403, "BUDGET_LIMIT")
+    if session.hold:
+        return JSONResponse({"outcome": "HOLD", "workitem_id": session.workitem_id,
+                             "spend_allowed": False}, status_code=202, headers=_NO_STORE)
     if not 1 <= quota <= 8:
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_CONCURRENT_RUN_QUOTA"}, status_code=422, headers=_NO_STORE)
 
-    budget = int(body.get("total_budget_micro_usd", 40000))
     if not 100 <= budget <= 500000:
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BUDGET"}, status_code=422, headers=_NO_STORE)
 
-    qa_reviewer_id = str(body.get("qa_reviewer_id", "qa-independent-auditor")).strip()
+    qa_reviewer_id = "qa-independent-auditor"
+    if body.get("qa_reviewer_id", qa_reviewer_id) != qa_reviewer_id:
+        return JSONResponse({"outcome": "DENIED", "reason": "QA_SEPARATION_OF_DUTIES_DENY"},
+                            status_code=400, headers=_NO_STORE)
 
     try:
         adapter = _resolve_ollama_adapter() if mode == "ollama" else MockModelAdapter()
         gateway = LocalModelGatewayRouter(primary=adapter)
-        res = _WORLD_SERVICE.execute_multi_agent_workflow(
+        res = session.ceo.world.execute_multi_agent_workflow(
             user_request=user_request.strip(),
             router=gateway,
             model_name=model_name,
             blueprint=blueprint,
             qa_reviewer_id=qa_reviewer_id,
+            workitem_id=session.workitem_id,
             concurrent_run_quota=quota,
             total_budget_micro_usd=budget,
             max_output_tokens_per_stage=max_tokens,
             timeout_seconds=60.0,
+            agent_budget_limit_micro_usd=session.max_agent_budget,
+            task_budget_limit_micro_usd=session.max_task_budget,
         )
         return JSONResponse(res, status_code=200, headers=_NO_STORE)
     except ModelAdapterError as exc:
@@ -339,9 +364,9 @@ def execute_multi_agent(body: dict[str, Any]) -> JSONResponse:
 
 
 @router.get("/multi-agent/runs")
-def list_multi_agent_runs() -> JSONResponse:
-    with _WORLD_SERVICE._lock:
-        runs = list(_WORLD_SERVICE.workflow_runs[-20:])
+def list_multi_agent_runs(session: Session) -> JSONResponse:
+    with session.ceo.world._lock:
+        runs = list(session.ceo.world.workflow_runs[-20:])
     return JSONResponse(
         {
             "count": len(runs),
