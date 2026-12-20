@@ -1,0 +1,15 @@
+services:
+  postgres:
+    restart: "no"
+    ports: ["127.0.0.1:55429:5432"]
+  backend:
+    restart: "no"
+    ports: !override ["127.0.0.1:58429:8000"]
+    environment:
+      AICOS_DOCKER_INTERNAL_OLLAMA: "0"
+      AICOS_OLLAMA_URL: "http://127.0.0.1:11434"
+  frontend:
+    restart: "no"
+    ports: !override ["127.0.0.1:53429:3000"]
+    environment:
+      NEXT_TELEMETRY_DISABLED: "1"

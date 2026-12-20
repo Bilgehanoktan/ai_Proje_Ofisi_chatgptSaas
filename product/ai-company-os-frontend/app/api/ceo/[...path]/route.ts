@@ -1,3 +1,4 @@
+import {companyAuth} from '../../../../features/mvp/companySession';
 import {localBackendOrigin} from '../../../../features/mvp/localBackend';
 
 export const dynamic = 'force-dynamic';
@@ -35,7 +36,7 @@ export async function GET(request: Request, context: {params: Promise<{path: str
     const qs = url.search ? url.search : '';
     const res = await fetch(`${localBackendOrigin()}/api/v1/ceo/${rel}${qs}`, {
       method: 'GET',
-      headers: {Accept: 'application/json'},
+      headers: {...companyAuth(request), Accept: 'application/json'},
       cache: 'no-store',
       redirect: 'error',
       signal: AbortSignal.timeout(10000),
@@ -61,7 +62,7 @@ export async function POST(request: Request, context: {params: Promise<{path: st
     const timeoutMs = rel === 'directives/dispatch' ? 120000 : 10000;
     const res = await fetch(`${localBackendOrigin()}/api/v1/ceo/${rel}`, {
       method: 'POST',
-      headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+      headers: {...companyAuth(request), 'Content-Type': 'application/json', Accept: 'application/json'},
       body: raw,
       cache: 'no-store',
       redirect: 'error',

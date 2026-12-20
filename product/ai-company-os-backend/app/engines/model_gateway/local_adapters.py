@@ -322,3 +322,129 @@ class LocalModelGatewayRouter:
         if res.estimated_cost_micro_usd > request.max_budget_micro_usd:
             raise ModelAdapterError("BUDGET_EXCEEDED_POST_CALL_HOLD", decision="HOLD")
         return res
+
+
+APPROVED_CLOUD_PROVIDERS = frozenset({"openai", "anthropic", "google_gemini"})
+
+
+class EgressPolicyEnforcer:
+    """Strict HTTPS allowlist egress enforcer blocking metadata/private/unapproved hosts."""
+
+    def __init__(self, allowed_hosts: frozenset[str]) -> None:
+        self.allowed_hosts = frozenset(h.lower().strip() for h in allowed_hosts if h.strip())
+
+    def validate_url(self, url: str) -> str:
+        parsed = urlparse(url or "")
+        host = (parsed.hostname or "").lower()
+        if parsed.scheme != "https" or not host:
+            raise ModelAdapterError("EGRESS_POLICY_DENY:HTTPS_REQUIRED", decision="DENY")
+        if host in ("localhost", "127.0.0.1", "0.0.0.0", "169.254.169.254") or host.startswith(("10.", "192.168.")):
+            raise ModelAdapterError("EGRESS_POLICY_DENY:PRIVATE_OR_METADATA_HOST", decision="DENY")
+        if host not in self.allowed_hosts:
+            raise ModelAdapterError(f"EGRESS_POLICY_DENY:HOST_NOT_ALLOWLISTED:{host}", decision="DENY")
+        return host
+
+
+class OAuthConnectionRegistry:
+    """PKCE/state-verified OAuth connection manager storing only token digests."""
+
+    def __init__(self) -> None:
+        self._pending_states: dict[str, dict[str, Any]] = {}
+        self._connections: dict[tuple[str, str], dict[str, Any]] = {}
+
+    def start_authorization(self, *, tenant_id: str, provider: str, state: str, scopes: tuple[str, ...]) -> dict[str, Any]:
+        if not tenant_id or not provider or not state or not scopes:
+            raise ModelAdapterError("OAUTH_START_INVALID", decision="DENY")
+        self._pending_states[state] = {"tenant_id": tenant_id, "provider": provider, "scopes": tuple(scopes)}
+        return {"tenant_id": tenant_id, "provider": provider, "state": state, "scopes": list(scopes)}
+
+    def complete_callback(self, *, state: str, token_material: str) -> dict[str, Any]:
+        pending = self._pending_states.pop(state, None)
+        if pending is None or not token_material:
+            raise ModelAdapterError("OAUTH_STATE_INVALID", decision="DENY")
+        token_digest = "sha256:" + hashlib.sha256(token_material.encode("utf-8")).hexdigest()
+        rec = {
+            "tenant_id": pending["tenant_id"],
+            "provider": pending["provider"],
+            "scopes": list(pending["scopes"]),
+            "token_digest": token_digest,
+            "active": True,
+        }
+        self._connections[(pending["tenant_id"], pending["provider"])] = rec
+        return dict(rec)
+
+    def revoke_connection(self, *, tenant_id: str, provider: str) -> bool:
+        rec = self._connections.get((tenant_id, provider))
+        if not rec:
+            return False
+        rec["active"] = False
+        return True
+
+    def is_connected(self, *, tenant_id: str, provider: str) -> bool:
+        rec = self._connections.get((tenant_id, provider))
+        return bool(rec and rec.get("active"))
+
+
+class ExternalIntegrationGateway:
+    """Phase 30 governed external AI provider & service gateway with egress, quota, and audit."""
+
+    def __init__(self, *, egress: EgressPolicyEnforcer, oauth: OAuthConnectionRegistry) -> None:
+        self.egress = egress
+        self.oauth = oauth
+        self.enabled_cloud_providers: set[str] = set()
+        self.provider_quotas: dict[str, int] = {}
+        self.provider_spent: dict[str, int] = {}
+        self.audit_log: list[dict[str, Any]] = []
+
+    def enable_cloud_provider(
+        self,
+        *,
+        provider_name: str,
+        h01_approved: bool,
+        egress_allowed: bool,
+        quota_micro_usd: int,
+    ) -> dict[str, Any]:
+        name = (provider_name or "").strip().lower()
+        if name not in APPROVED_CLOUD_PROVIDERS:
+            raise ModelAdapterError(f"CLOUD_PROVIDER_UNAPPROVED:{name}", decision="DENY")
+        if not h01_approved or not egress_allowed:
+            raise ModelAdapterError(f"EXTERNAL_PROVIDER_EGRESS_HOLD:{name}", decision="HOLD")
+        if quota_micro_usd <= 0:
+            raise ModelAdapterError("PROVIDER_QUOTA_INVALID", decision="DENY")
+        self.enabled_cloud_providers.add(name)
+        self.provider_quotas[name] = int(quota_micro_usd)
+        self.provider_spent.setdefault(name, 0)
+        return {"provider": name, "enabled": True, "quota_micro_usd": int(quota_micro_usd)}
+
+    def invoke_external_service(
+        self,
+        *,
+        tenant_id: str,
+        agent_id: str,
+        provider: str,
+        endpoint_url: str,
+        grant_active: bool,
+        estimated_cost_micro_usd: int,
+        require_oauth: bool = False,
+    ) -> dict[str, Any]:
+        if not grant_active:
+            raise ModelAdapterError("EXTERNAL_SERVICE_GRANT_DENIED", decision="DENY")
+        host = self.egress.validate_url(endpoint_url)
+        if require_oauth and not self.oauth.is_connected(tenant_id=tenant_id, provider=provider):
+            raise ModelAdapterError("EXTERNAL_OAUTH_REQUIRED", decision="DENY")
+        quota = self.provider_quotas.get(provider)
+        spent = self.provider_spent.get(provider, 0)
+        if quota is not None and spent + estimated_cost_micro_usd > quota:
+            raise ModelAdapterError("PROVIDER_QUOTA_EXCEEDED", decision="DENY")
+        self.provider_spent[provider] = spent + max(0, int(estimated_cost_micro_usd))
+        entry = {
+            "tenant_id": tenant_id,
+            "agent_id": agent_id,
+            "provider": provider,
+            "host": host,
+            "estimated_cost_micro_usd": int(estimated_cost_micro_usd),
+            "cumulative_provider_spent": self.provider_spent[provider],
+            "audit_digest": _sha256_json({"tenant_id": tenant_id, "agent_id": agent_id, "provider": provider, "host": host}),
+        }
+        self.audit_log.append(entry)
+        return {"outcome": "ALLOWED_SIMULATED", "audit": entry}

@@ -16,6 +16,11 @@ class Faz19CeoCommandAndCatalog267Tests(unittest.TestCase):
     def setUp(self) -> None:
         reset_world_service_for_tests()
         reset_ceo_service_for_tests()
+        from app.api.company_session import company_session, CompanySession
+        from app.api.ceo_command_router import get_ceo_service
+        from unittest.mock import patch
+        fixture = CompanySession(get_ceo_service(), "human-ceo-h01", 8, 256)
+        self.enterContext(patch.dict(app.dependency_overrides, {company_session: lambda: fixture}))
         self.client = TestClient(app)
 
     def test_01_exact_267_agents_across_18_departments_and_ceo_summary(self) -> None:
@@ -160,6 +165,26 @@ class Faz19CeoCommandAndCatalog267Tests(unittest.TestCase):
         self.assertFalse(dr["any_mock_used"])
         self.assertEqual(dr["qa_verdict"]["verdict"], "PASS")
         self.assertGreater(dr["total_tokens"], 0)
+
+    def test_05_dynamic_team_and_dag_across_18_departments(self) -> None:
+        r = self.client.post(
+            "/api/v1/ceo/directives/dispatch",
+            json={
+                "directive": "Pazarlama lansmanı, güvenlik kvkk denetimi ve finans bütçe planını hazırla",
+                "priority": "STRATEGIC",
+                "blueprint": "dynamic",
+                "mode": "mock",
+            },
+        )
+        self.assertEqual(r.status_code, 200, r.text)
+        body = r.json()
+        wf = body["workflow_run"]
+        self.assertEqual(wf["blueprint"], "dynamic")
+        self.assertEqual(wf["qa_verdict"]["verdict"], "PASS")
+        self.assertGreaterEqual(len(wf["stages"]), 3)
+        self.assertGreaterEqual(wf["wave_count"], 3)
+        depts = set(wf["departments_touched"])
+        self.assertTrue(any(d in depts for d in ("dept-marketing", "dept-security", "dept-finance")))
 
 
 if __name__ == "__main__":

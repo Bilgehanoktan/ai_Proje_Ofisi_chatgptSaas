@@ -8,7 +8,7 @@ on:
 
 jobs:
   manifest-and-backend:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     services:
       postgres:
         image: postgres:16-alpine
@@ -17,7 +17,7 @@ jobs:
           POSTGRES_PASSWORD: aios_test_pw
           POSTGRES_DB: aios_test
         ports:
-          - 5432:5432
+          - 55439:5432
         options: >-
           --health-cmd="pg_isready -U aios -d aios_test"
           --health-interval=10s
@@ -25,6 +25,21 @@ jobs:
           --health-retries=5
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install locked TypeScript compiler for backend proxy tests
+        working-directory: product/ai-company-os-frontend
+        run: npm ci --no-audit --no-fund
+      - name: Match backup and restore clients to the PG16 service
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client-16
+          echo "/usr/lib/postgresql/16/bin" >> "$GITHUB_PATH"
+      - name: Verify PostgreSQL client versions
+        run: |
+          pg_dump --version | grep -E 'PostgreSQL\) 16\.'
+          pg_restore --version | grep -E 'PostgreSQL\) 16\.'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.14'
@@ -49,15 +64,17 @@ jobs:
         working-directory: product/ai-company-os-backend
         run: |
           pip install --no-cache-dir -r requirements.txt -r requirements-test.txt psycopg[binary]==3.3.10 cryptography==51.0.1
+      - name: Test physical IAM, office and T03 on the disposable service
+        run: python scripts/physical_r29.py
       - name: Run full backend test suite (including PG16 & POSIX/symlink tests)
         working-directory: product/ai-company-os-backend
         env:
-          AIOS_PG16_DSN: postgresql://aios:aios_test_pw@127.0.0.1:5432/aios_test
+          AIOS_PG16_DSN: postgresql://aios:aios_test_pw@127.0.0.1:55439/aios_test
         run: |
           python -m unittest discover -s tests -q
 
   frontend-build-and-diagnostics:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -66,7 +83,8 @@ jobs:
       - name: Install, Typecheck, Build & Diagnostics
         working-directory: product/ai-company-os-frontend
         run: |
-          npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+          npm ci --no-audit --no-fund
+          npm exec --offline -- next typegen
           npm run typecheck
           npm run build
           npm run test:diagnostics

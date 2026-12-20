@@ -52,6 +52,7 @@ class MultiFloorWorldService:
     tenant_id: str = "pilot-local"
     company_id: str = "comp-aios-hq"
     environment_id: str = "TEST"
+    project_id: str | None = None
     world_id: str = "world-hq"
     building_id: str = "bldg-hq-1"
     building_name: str = "AI Company OS HQ"
@@ -72,6 +73,15 @@ class MultiFloorWorldService:
     outbox: list[dict[str, Any]] = field(default_factory=list)
     audit_log: list[dict[str, Any]] = field(default_factory=list)
     workflow_runs: list[dict[str, Any]] = field(default_factory=list)
+    budget_ledger: dict[str, Any] = field(default_factory=lambda: {
+        "company_spent_micro_usd": 0,
+        "project_spent_micro_usd": {},
+        "agent_spent_micro_usd": {},
+        "task_spent_micro_usd": {},
+    })
+    worker_pool: dict[str, dict[str, Any]] = field(default_factory=dict)
+    outbox_consumer_offsets: dict[str, int] = field(default_factory=dict)
+    knowledge_state: dict[str, Any] = field(default_factory=lambda: {"schema": 1, "entries": []})
 
     def __post_init__(self) -> None:
         if not self.floors:
@@ -876,6 +886,9 @@ class MultiFloorWorldService:
         max_output_tokens_per_stage: int = 96,
         timeout_seconds: float = 60.0,
         workitem_id: str | None = None,
+        agent_budget_limit_micro_usd: int | None = None,
+        task_budget_limit_micro_usd: int | None = None,
+        custom_task_specs: list[tuple[str, str, tuple[str, ...], str]] | None = None,
     ) -> dict[str, Any]:
         """Execute a full multi-agent, multi-floor parallel-wave DAG workflow.
 
@@ -884,6 +897,8 @@ class MultiFloorWorldService:
           - `multi_floor_company` (G1): 6 agents across 3 ACTIVE floors (Floor 0 Orchestrator -> [Floor 0 Research ||
             Floor 1 Backend Engineer || Floor 1 Data Analyst] -> Floor 2 Executive Reporter -> Floor 2 Compliance Review)
             with exact R05 OfficeFloorPortal handoff routes and authoritative outbox events.
+          - `dynamic`: Automatically decomposes the request, matches specialists across the 267-agent catalog/18 departments,
+            and executes a dynamically generated parallel-wave DAG without fixed template lock-in.
         """
         if not user_request or not user_request.strip():
             raise ExecutionCoordinatorError("WORKFLOW_USER_REQUEST_EMPTY", decision="DENY")
@@ -891,18 +906,37 @@ class MultiFloorWorldService:
             raise ExecutionCoordinatorError("QA_REVIEWER_REQUIRED", decision="DENY")
         if not 1 <= concurrent_run_quota <= 8:
             raise ExecutionCoordinatorError("CONCURRENT_RUN_QUOTA_INVALID", decision="DENY")
-        if blueprint not in ("core_4", "multi_floor_company"):
+        if blueprint not in ("core_4", "multi_floor_company", "dynamic"):
             raise ExecutionCoordinatorError(f"UNKNOWN_WORKFLOW_BLUEPRINT:{blueprint}", decision="DENY")
 
         wi_id = workitem_id or f"wi-ma-{int(time.time() * 1000)}"
 
-        if blueprint == "core_4":
+        if custom_task_specs:
+            task_specs = list(custom_task_specs)
+        elif blueprint == "core_4":
             task_specs = [
                 ("t1_plan", "agent-orchestrator-0", (), "plan"),
                 ("t2_research", "agent-research-0", ("t1_plan",), "research"),
                 ("t3_engineering", "agent-engineer-0", ("t1_plan",), "engineering"),
                 ("t4_qa_summary", "agent-qa-0", ("t2_research", "t3_engineering"), "qa_summary"),
             ]
+        elif blueprint == "dynamic":
+            from app.core.orchestrator.agent_catalog_267 import decompose_directive_to_tasks, match_specialist_for_task
+            raw_tasks = decompose_directive_to_tasks(user_request)
+            task_specs = []
+            with self._lock:
+                for rt in raw_tasks:
+                    match = match_specialist_for_task(rt, active_agents=self.agents, hired_catalog_map={})
+                    aid = None
+                    if match and match["mode"] == "ACTIVE":
+                        aid = match["agent_instance_id"]
+                    elif match and match.get("fallback_agent_id"):
+                        aid = match["fallback_agent_id"]
+                    if not aid:
+                        aid = "agent-orchestrator-0" if rt["stage_kind"] == "plan" else (
+                            "agent-reporter-2" if rt["stage_kind"] == "report" and "agent-reporter-2" in self.agents else "agent-research-0"
+                        )
+                    task_specs.append((rt["task_id"], aid, tuple(rt["depends_on"]), rt["stage_kind"]))
         else:
             task_specs = [
                 ("t1_orchestrate", "agent-orchestrator-0", (), "plan"),
@@ -933,7 +967,7 @@ class MultiFloorWorldService:
                 profiles[aid] = AgentProfile(
                     agent_instance_id=aid,
                     tenant_id=self.tenant_id,
-                    project_id=self.company_id,
+                    project_id=self.project_id or self.company_id,
                     role=ag["role"],
                     capabilities=frozenset(ag["capabilities"]),
                     grant_active=True,
@@ -962,7 +996,7 @@ class MultiFloorWorldService:
             ))
             spec_by_tid[tid] = (tid, aid, deps, stage_kind)
 
-        coord = AgentRunExecutionCoordinator(tenant_id=self.tenant_id, project_id=self.company_id)
+        coord = AgentRunExecutionCoordinator(tenant_id=self.tenant_id, project_id=self.project_id or self.company_id)
         validate_dag_acyclic({n.task_id: n for n in nodes})
         coord.register_dag(nodes)
 
@@ -984,7 +1018,6 @@ class MultiFloorWorldService:
         portal_handoffs: list[dict[str, Any]] = []
         wave_summaries: list[dict[str, Any]] = []
         remaining_budget = total_budget_micro_usd
-        budget_lock = threading.Lock()
         run_seq = 0
 
         for wave_idx, wave_tids in enumerate(waves, start=1):
@@ -1032,12 +1065,17 @@ class MultiFloorWorldService:
 
                 # Mark authoritative RUNNING state + emit run.started outbox event (B-INV-02)
                 with self._lock:
+                    assigned_worker_id: str | None = None
+                    if self.worker_pool:
+                        assigned_worker_id = self._claim_worker_slot(profiles[aid].capabilities)
+                        if assigned_worker_id is None:
+                            raise ExecutionCoordinatorError("NO_ADMITTED_WORKER_CAPACITY", decision="HOLD")
                     self.agents[aid]["operational_state"] = "RUNNING"
                     self.agents[aid]["active_run_id"] = run_id
                     self._emit_outbox(
                         floor_id=agent_locations[aid]["floor_id"],
                         event_type="run.started",
-                        payload={"workitem_id": wi_id, "task_id": tid, "run_id": run_id, "agent_instance_id": aid, "wave": wave_idx},
+                        payload={"workitem_id": wi_id, "task_id": tid, "run_id": run_id, "agent_instance_id": aid, "wave": wave_idx, "worker_id": assigned_worker_id},
                     )
 
                 dep_context = "\n".join(f"[{d}]: {stage_outputs[d]}" for d in deps if d in stage_outputs)
@@ -1049,12 +1087,14 @@ class MultiFloorWorldService:
 
             def _invoke_one(item: tuple[str, str, str, str, str]) -> tuple[str, str, str, Any]:
                 tid_i, run_id_i, aid_i, _, prompt_i = item
-                with budget_lock:
-                    avail = remaining_budget
+                # No two parallel invocations can reserve the same funds.
+                avail = remaining_budget // len(wave_tasks_info)
+                if avail <= 0:
+                    raise ExecutionCoordinatorError("WAVE_BUDGET_EXHAUSTED", decision="DENY")
                 res_i = router.invoke_with_budget_and_fallback(
                     AdapterInvocationRequest(
                         tenant_id=self.tenant_id,
-                        project_id=self.company_id,
+                        project_id=self.project_id or self.company_id,
                         workitem_id=wi_id,
                         task_id=tid_i,
                         prompt=prompt_i,
@@ -1064,6 +1104,8 @@ class MultiFloorWorldService:
                         timeout_seconds=timeout_seconds,
                     )
                 )
+                if not 0 <= res_i.estimated_cost_micro_usd <= avail:
+                    raise ExecutionCoordinatorError("WAVE_BUDGET_EXCEEDED", decision="DENY")
                 return tid_i, run_id_i, aid_i, res_i
 
             wave_results: list[tuple[str, str, str, Any]] = []
@@ -1076,6 +1118,7 @@ class MultiFloorWorldService:
                     except ModelAdapterError as exc:
                         coord.fail_run(run_id=run_id_i, lease_fence=1, reason_code=exc.code)
                         with self._lock:
+                            self._release_worker_slot_for_run(wi_id, tid_i)
                             self.agents[aid_i]["operational_state"] = "BLOCKED"
                             self.agents[aid_i]["active_run_id"] = None
                             self._emit_outbox(
@@ -1090,6 +1133,14 @@ class MultiFloorWorldService:
             for tid in wave_tids:
                 _, run_id_i, aid_i, res = res_map[tid]
                 remaining_budget -= res.estimated_cost_micro_usd
+                self.record_budget_spend(
+                    project_id=self.project_id or self.company_id,
+                    agent_id=aid_i,
+                    task_key=f"{wi_id}:{tid}",
+                    amount_micro_usd=res.estimated_cost_micro_usd,
+                    agent_limit=agent_budget_limit_micro_usd,
+                    task_limit=task_budget_limit_micro_usd,
+                )
                 stage_outputs[tid] = res.output_text
                 completion = coord.complete_run(
                     run_id=run_id_i,
@@ -1103,6 +1154,7 @@ class MultiFloorWorldService:
                 )
                 loc = agent_locations[aid_i]
                 with self._lock:
+                    self._release_worker_slot_for_run(wi_id, tid)
                     self.agents[aid_i]["operational_state"] = "COMPLETED"
                     self.agents[aid_i]["active_run_id"] = None
                     self.agents[aid_i]["last_workitem_id"] = wi_id
@@ -1161,16 +1213,12 @@ class MultiFloorWorldService:
         departments_touched = sorted({s["department_id"] for s in stage_records})
         final_report_stage = next((s for s in reversed(stage_records) if s["role"] in ("reporter", "qa")), stage_records[-1])
 
-        qa_verdict = {
-            "reviewer_id": qa_reviewer_id,
-            "separation_of_duties_verified": True,
-            "stages_completed": len(stage_records),
-            "expected_stages": len(task_specs),
-            "non_empty_final_report": bool(final_report_stage["output_text"].strip()),
-            "verdict": "PASS" if len(stage_records) == len(task_specs) and final_report_stage["output_text"].strip() else "FAIL",
-            "iv_verified": False,  # B-AT-22: QA verdict alone never equals Independent Verifier VERIFIED
-            "human_approval_required": True,
-        }
+        qa_verdict = self.evaluate_qa_and_evidence(
+            qa_reviewer_id=qa_reviewer_id,
+            task_specs=task_specs,
+            stage_records=stage_records,
+            final_report=final_report_stage["output_text"],
+        )
 
         with self._lock:
             self._emit_outbox(
@@ -1179,6 +1227,8 @@ class MultiFloorWorldService:
                 payload={"workitem_id": wi_id, "qa_verdict": qa_verdict["verdict"], "iv_verified": False},
             )
             run_record = {
+                "dag": [{"task_id": tid, "agent_id": aid, "depends_on": list(deps), "kind": kind}
+                        for tid, aid, deps, kind in task_specs],
                 "workitem_id": wi_id,
                 "blueprint": blueprint,
                 "user_request": user_request.strip(),
@@ -1204,7 +1254,378 @@ class MultiFloorWorldService:
                 "coordinator_snapshot": coord.export_durable_state(),
             }
             self.workflow_runs.append(run_record)
+            self._record_workflow_knowledge(run_record)
             return deepcopy(run_record)
+
+    def _record_workflow_knowledge(self, run_record: dict[str, Any]) -> None:
+        from app.engines.memory_engine.scoped_knowledge_store import ScopedKnowledgeStore
+        store = ScopedKnowledgeStore()
+        store.import_state(self.knowledge_state)
+        primary_dept = (run_record.get("departments_touched") or ["dept-specialized"])[0]
+        store.store_entry(
+            tenant_id=self.tenant_id,
+            department=primary_dept,
+            project_id=self.project_id or self.company_id,
+            entry_id=f"wf-{run_record['workitem_id']}",
+            title=run_record["user_request"][:120],
+            content=run_record["final_report"] or "EMPTY_REPORT",
+            source_workitem_id=run_record["workitem_id"],
+        )
+        self.knowledge_state = store.export_state()
+
+    def get_knowledge_store(self) -> Any:
+        from app.engines.memory_engine.scoped_knowledge_store import ScopedKnowledgeStore
+        store = ScopedKnowledgeStore()
+        store.import_state(self.knowledge_state)
+        return store
+
+    def build_live_office_projection(
+        self,
+        *,
+        allowed_scopes: frozenset[str] = frozenset({"PUBLIC"}),
+        since_seq: int = 0,
+    ) -> dict[str, Any]:
+        """Build real-time 3D virtual office projection bound to canonical Event Store."""
+        state_map = {
+            "RUNNING": "WORKING",
+            "IDLE": "WAITING",
+            "COMPLETED": "COMPLETED",
+            "BLOCKED": "ERROR",
+        }
+        with self._lock:
+            auth_floors = self._authorized_floor_ids(allowed_scopes)
+            events = [
+                deepcopy(e) for e in self.outbox
+                if int(e["seq"]) > int(since_seq)
+                and e.get("visibility_scope", "PUBLIC") in allowed_scopes
+                and (e.get("floor_id") is None or e.get("floor_id") in auth_floors)
+            ]
+            movements: list[dict[str, Any]] = []
+            for e in events:
+                etype = e.get("event_type")
+                p = e.get("payload") or {}
+                if etype == "portal.transit":
+                    movements.append({
+                        "seq": e["seq"],
+                        "kind": "PORTAL_TRANSIT",
+                        "agent_id": p.get("to_agent_id"),
+                        "from_floor_id": p.get("from_floor_id"),
+                        "to_floor_id": p.get("to_floor_id"),
+                        "workitem_id": p.get("workitem_id"),
+                    })
+                elif etype in ("run.started", "run.completed", "run.blocked"):
+                    movements.append({
+                        "seq": e["seq"],
+                        "kind": etype.upper().replace(".", "_"),
+                        "agent_id": p.get("agent_instance_id"),
+                        "floor_id": e.get("floor_id"),
+                        "workitem_id": p.get("workitem_id"),
+                    })
+            agents_view: list[dict[str, Any]] = []
+            for aid, ag in sorted(self.agents.items()):
+                plc = self.placements.get(aid)
+                if plc is None or plc["floor_id"] not in auth_floors:
+                    continue
+                raw_state = ag.get("operational_state", "IDLE")
+                agents_view.append({
+                    "agent_instance_id": aid,
+                    "display_name": ag["display_name"],
+                    "role": ag["role"],
+                    "department_id": ag["department_id"],
+                    "dec22a_admitted": bool(ag.get("dec22a_admitted")),
+                    "operational_state": raw_state,
+                    "ui_state": state_map.get(raw_state, "WAITING"),
+                    "floor_id": plc["floor_id"],
+                    "room_id": plc["room_id"],
+                    "station_id": plc["station_id"],
+                    "last_workitem_id": ag.get("last_workitem_id"),
+                })
+            floors_view = [deepcopy(f) for fid, f in sorted(self.floors.items()) if fid in auth_floors]
+            rooms_view = [deepcopy(r) for (fid, _), r in sorted(self.rooms.items()) if fid in auth_floors]
+            last_seq = int(self.outbox[-1]["seq"]) if self.outbox else 0
+            return {
+                "world_id": self.world_id,
+                "layout_revision": self.active_revision,
+                "last_seq": last_seq,
+                "since_seq": int(since_seq),
+                "floors": floors_view,
+                "rooms": rooms_view,
+                "departments": [deepcopy(d) for d in self.departments.values()],
+                "agents": agents_view,
+                "agent_movements": movements,
+                "event_count": len(events),
+            }
+
+    def resync_office_from_event_store(
+        self,
+        *,
+        allowed_scopes: frozenset[str] = frozenset({"PUBLIC"}),
+    ) -> dict[str, Any]:
+        """Reconstruct virtual office state from Event Store after disconnect."""
+        with self._lock:
+            replay = self.replay_outbox_events()
+            proj = self.build_live_office_projection(allowed_scopes=allowed_scopes, since_seq=0)
+            proj["resynced"] = True
+            proj["replayed_count"] = replay["replayed_count"]
+            return proj
+
+    @staticmethod
+    def evaluate_qa_and_evidence(
+        *,
+        qa_reviewer_id: str,
+        task_specs: list[tuple[str, str, tuple[str, ...], str]],
+        stage_records: list[dict[str, Any]],
+        final_report: str,
+    ) -> dict[str, Any]:
+        """Phase 28 QA content accuracy, source provenance, requirement, and technical evidence gate."""
+        failed_checks: list[str] = []
+        if len(stage_records) != len(task_specs):
+            failed_checks.append("INCOMPLETE_STAGES")
+        report_text = (final_report or "").strip()
+        if len(report_text) < 8 or any(tok in report_text.upper() for tok in ("TODO:", "FIXME:", "TBD_PLACEHOLDER")):
+            failed_checks.append("CONTENT_ACCURACY_OR_PLACEHOLDER_FAIL")
+        completed_tids = {s.get("task_id") for s in stage_records}
+        for tid, _, deps, _ in task_specs:
+            if tid not in completed_tids or any(d not in completed_tids for d in deps):
+                failed_checks.append(f"REQUIREMENT_OR_DEPENDENCY_MISSING:{tid}")
+        for s in stage_records:
+            digest = str(s.get("result_digest", ""))
+            if not digest.startswith("sha256:") or len(digest) < 16:
+                failed_checks.append(f"TECHNICAL_EVIDENCE_DIGEST_INVALID:{s.get('task_id')}")
+            if not s.get("provider") or not s.get("model_name") or not s.get("agent_instance_id"):
+                failed_checks.append(f"SOURCE_PROVENANCE_MISSING:{s.get('task_id')}")
+            if not str(s.get("output_text", "")).strip():
+                failed_checks.append(f"EMPTY_STAGE_OUTPUT:{s.get('task_id')}")
+        return {
+            "reviewer_id": qa_reviewer_id,
+            "separation_of_duties_verified": True,
+            "stages_completed": len(stage_records),
+            "expected_stages": len(task_specs),
+            "non_empty_final_report": bool(report_text),
+            "source_provenance_verified": not any(c.startswith("SOURCE_PROVENANCE_MISSING") for c in failed_checks),
+            "technical_evidence_verified": not any(c.startswith("TECHNICAL_EVIDENCE_DIGEST_INVALID") for c in failed_checks),
+            "failed_checks": failed_checks,
+            "verdict": "PASS" if not failed_checks else "FAIL",
+            "iv_verified": False,  # B-AT-22: QA verdict alone never equals Independent Verifier VERIFIED
+            "human_approval_required": True,
+        }
+
+    def check_cumulative_budget(
+        self,
+        *,
+        project_id: str,
+        requested_micro_usd: int,
+        company_limit: int | None = None,
+        project_limit: int | None = None,
+    ) -> dict[str, int]:
+        """Verify company and project cumulative spend ceilings before admission."""
+        with self._lock:
+            company_spent = int(self.budget_ledger.get("company_spent_micro_usd", 0))
+            proj_map = self.budget_ledger.setdefault("project_spent_micro_usd", {})
+            project_spent = int(proj_map.get(project_id, 0))
+            if company_limit is not None and company_spent + requested_micro_usd > company_limit:
+                raise ExecutionCoordinatorError("COMPANY_CUMULATIVE_BUDGET_EXCEEDED", decision="DENY")
+            if project_limit is not None and project_spent + requested_micro_usd > project_limit:
+                raise ExecutionCoordinatorError("PROJECT_CUMULATIVE_BUDGET_EXCEEDED", decision="DENY")
+            return {"company_spent_micro_usd": company_spent, "project_spent_micro_usd": project_spent}
+
+    def record_budget_spend(
+        self,
+        *,
+        project_id: str,
+        agent_id: str,
+        task_key: str,
+        amount_micro_usd: int,
+        company_limit: int | None = None,
+        project_limit: int | None = None,
+        agent_limit: int | None = None,
+        task_limit: int | None = None,
+    ) -> dict[str, int]:
+        """Atomically record cumulative spend across company, project, agent, and task levels."""
+        if amount_micro_usd < 0:
+            raise ExecutionCoordinatorError("INVALID_SPEND_AMOUNT", decision="DENY")
+        with self._lock:
+            ledger = self.budget_ledger
+            comp = int(ledger.get("company_spent_micro_usd", 0))
+            projs = ledger.setdefault("project_spent_micro_usd", {})
+            agents = ledger.setdefault("agent_spent_micro_usd", {})
+            tasks = ledger.setdefault("task_spent_micro_usd", {})
+            proj_v = int(projs.get(project_id, 0))
+            agent_v = int(agents.get(agent_id, 0))
+            task_v = int(tasks.get(task_key, 0))
+            if company_limit is not None and comp + amount_micro_usd > company_limit:
+                raise ExecutionCoordinatorError("COMPANY_CUMULATIVE_BUDGET_EXCEEDED", decision="DENY")
+            if project_limit is not None and proj_v + amount_micro_usd > project_limit:
+                raise ExecutionCoordinatorError("PROJECT_CUMULATIVE_BUDGET_EXCEEDED", decision="DENY")
+            if agent_limit is not None and agent_v + amount_micro_usd > agent_limit:
+                raise ExecutionCoordinatorError("AGENT_CUMULATIVE_BUDGET_EXCEEDED", decision="DENY")
+            if task_limit is not None and task_v + amount_micro_usd > task_limit:
+                raise ExecutionCoordinatorError("TASK_CUMULATIVE_BUDGET_EXCEEDED", decision="DENY")
+            ledger["company_spent_micro_usd"] = comp + amount_micro_usd
+            projs[project_id] = proj_v + amount_micro_usd
+            agents[agent_id] = agent_v + amount_micro_usd
+            tasks[task_key] = task_v + amount_micro_usd
+            return {
+                "company_spent_micro_usd": ledger["company_spent_micro_usd"],
+                "project_spent_micro_usd": projs[project_id],
+                "agent_spent_micro_usd": agents[agent_id],
+                "task_spent_micro_usd": tasks[task_key],
+            }
+
+    def admit_worker(
+        self,
+        *,
+        worker_id: str,
+        capacity: int = 4,
+        capabilities: list[str] | tuple[str, ...] | None = None,
+    ) -> dict[str, Any]:
+        """Register or refresh an admitted distributed worker with bounded capacity."""
+        if not worker_id or not worker_id.strip() or capacity < 1:
+            raise MultiFloorEngineError("INVALID_WORKER_ADMISSION", status_code=422)
+        with self._lock:
+            entry = {
+                "worker_id": worker_id.strip(),
+                "capacity": int(capacity),
+                "active_tasks": int(self.worker_pool.get(worker_id.strip(), {}).get("active_tasks", 0)),
+                "capabilities": sorted(set(capabilities or ())),
+                "status": "ONLINE",
+                "admitted_at_epoch": _now_epoch(),
+            }
+            self.worker_pool[entry["worker_id"]] = entry
+            return deepcopy(entry)
+
+    def release_worker(self, worker_id: str) -> bool:
+        with self._lock:
+            return self.worker_pool.pop(worker_id, None) is not None
+
+    def _claim_worker_slot(self, required_capabilities: frozenset[str]) -> str | None:
+        for wid in sorted(self.worker_pool):
+            w = self.worker_pool[wid]
+            if w["status"] != "ONLINE" or w["active_tasks"] >= w["capacity"]:
+                continue
+            caps = set(w.get("capabilities") or ())
+            if caps and not required_capabilities.issubset(caps):
+                continue
+            w["active_tasks"] += 1
+            return wid
+        return None
+
+    def _release_worker_slot_for_run(self, workitem_id: str, task_id: str) -> None:
+        for evt in reversed(self.outbox):
+            if evt.get("event_type") == "run.started":
+                p = evt.get("payload") or {}
+                if p.get("workitem_id") == workitem_id and p.get("task_id") == task_id:
+                    wid = p.get("worker_id")
+                    if wid and wid in self.worker_pool and self.worker_pool[wid]["active_tasks"] > 0:
+                        self.worker_pool[wid]["active_tasks"] -= 1
+                    return
+
+    def reload_dag_runs(self, workitem_id: str | None = None) -> list[dict[str, Any]]:
+        """Reload and validate persisted DAG tasks, dependencies, and stage results."""
+        with self._lock:
+            runs = [
+                r for r in self.workflow_runs
+                if workitem_id is None or r.get("workitem_id") == workitem_id
+            ]
+            reloaded: list[dict[str, Any]] = []
+            for run in runs:
+                dag_items = run.get("dag") or []
+                stages = run.get("stages") or []
+                stage_by_tid = {s["task_id"]: s for s in stages if "task_id" in s}
+                node_map: dict[str, DagTaskNode] = {}
+                for item in dag_items:
+                    tid = item["task_id"]
+                    if tid not in stage_by_tid:
+                        raise MultiFloorEngineError(f"DAG_STAGE_RESULT_MISSING:{tid}", status_code=409)
+                    deps = tuple(item.get("depends_on") or ())
+                    for dep in deps:
+                        if dep not in stage_by_tid:
+                            raise MultiFloorEngineError(f"DAG_DEPENDENCY_MISSING:{dep}", status_code=409)
+                    node_map[tid] = DagTaskNode(
+                        task_id=tid,
+                        workitem_id=run["workitem_id"],
+                        required_role=stage_by_tid[tid]["role"],
+                        required_capabilities=frozenset(),
+                        depends_on=deps,
+                        allowed_skills=frozenset(),
+                    )
+                validate_dag_acyclic(node_map)
+                reloaded.append({
+                    "workitem_id": run["workitem_id"],
+                    "task_count": len(dag_items),
+                    "stage_count": len(stages),
+                    "qa_verdict": deepcopy(run.get("qa_verdict")),
+                    "final_report": run.get("final_report", ""),
+                })
+            return reloaded
+
+    def consume_outbox_events(
+        self,
+        *,
+        consumer_id: str = "default",
+        after_seq: int | None = None,
+        limit: int = 100,
+    ) -> dict[str, Any]:
+        """Consume outbox events deterministically and advance the persisted consumer cursor."""
+        with self._lock:
+            cursor = self.outbox_consumer_offsets.get(consumer_id, 0) if after_seq is None else int(after_seq)
+            batch = [deepcopy(e) for e in self.outbox if int(e["seq"]) > cursor][:max(1, int(limit))]
+            new_cursor = int(batch[-1]["seq"]) if batch else cursor
+            self.outbox_consumer_offsets[consumer_id] = new_cursor
+            return {"consumer_id": consumer_id, "previous_seq": cursor, "next_seq": new_cursor, "events": batch}
+
+    def replay_outbox_events(self, events: list[dict[str, Any]] | None = None) -> dict[str, Any]:
+        """Replay outbox events in sequence order to reconstruct agent and run states."""
+        with self._lock:
+            source = sorted(events if events is not None else self.outbox, key=lambda e: int(e["seq"]))
+            reconstructed: dict[str, dict[str, Any]] = {}
+            portal_transits = 0
+            verifications = 0
+            for evt in source:
+                etype = evt.get("event_type")
+                payload = evt.get("payload") or {}
+                aid = payload.get("agent_instance_id")
+                if etype == "run.started" and aid:
+                    reconstructed[aid] = {
+                        "operational_state": "RUNNING",
+                        "active_run_id": payload.get("run_id"),
+                        "last_workitem_id": payload.get("workitem_id"),
+                    }
+                    if aid in self.agents:
+                        self.agents[aid]["operational_state"] = "RUNNING"
+                        self.agents[aid]["active_run_id"] = payload.get("run_id")
+                elif etype == "run.blocked" and aid:
+                    reconstructed[aid] = {
+                        "operational_state": "BLOCKED",
+                        "active_run_id": None,
+                        "last_workitem_id": payload.get("workitem_id"),
+                    }
+                    if aid in self.agents:
+                        self.agents[aid]["operational_state"] = "BLOCKED"
+                        self.agents[aid]["active_run_id"] = None
+                elif etype == "run.completed" and aid:
+                    reconstructed[aid] = {
+                        "operational_state": "COMPLETED",
+                        "active_run_id": None,
+                        "last_workitem_id": payload.get("workitem_id"),
+                        "last_tokens": payload.get("tokens"),
+                    }
+                    if aid in self.agents:
+                        self.agents[aid]["operational_state"] = "COMPLETED"
+                        self.agents[aid]["active_run_id"] = None
+                        self.agents[aid]["last_workitem_id"] = payload.get("workitem_id")
+                        if payload.get("tokens") is not None:
+                            self.agents[aid]["last_tokens"] = payload["tokens"]
+                elif etype == "portal.transit":
+                    portal_transits += 1
+                elif etype == "verification.decided":
+                    verifications += 1
+            return {
+                "replayed_count": len(source),
+                "agent_states": reconstructed,
+                "portal_transits": portal_transits,
+                "verifications": verifications,
+            }
 
 
 def _build_stage_prompt(stage_kind: str, user_request: str, dep_context: str) -> str:
@@ -1220,4 +1641,8 @@ def _build_stage_prompt(stage_kind: str, user_request: str, dep_context: str) ->
         return f"As Executive Reporter, write a concise 2-sentence executive summary combining:\n{dep_context}"
     if stage_kind == "compliance":
         return f"As Governance Reviewer, confirm 2 concise risk/compliance checkpoints for:\n{dep_context}"
+    from app.core.orchestrator.agent_catalog_267 import DEPARTMENTS_18
+    dept = next((d for d in DEPARTMENTS_18 if d.slug == stage_kind), None)
+    if dept is not None:
+        return f"As {dept.name_en} Specialist ({dept.mission_tr}), provide 2 concise deliverables for: {user_request}\nContext:\n{dep_context}"
     return f"As QA Evidence Reviewer, verify completeness in 2 concise points:\n{dep_context}"

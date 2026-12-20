@@ -153,3 +153,53 @@ class StripeBillingHoldStub:
                 "invoice_digest": invoice_draft["invoice_digest"],
             }
         raise BillingGateError("COMMERCIAL_BILLING_HOLD:STRIPE_NOT_AUTHORIZED", decision="HOLD")
+
+    def prepare_payment_intent(self, invoice_draft: dict[str, Any]) -> dict[str, Any]:
+        """Prepare a deterministic, idempotent payment intent payload without charging."""
+        if not isinstance(invoice_draft, dict) or "invoice_digest" not in invoice_draft:
+            raise BillingGateError("BILLING_INVOICE_INVALID", decision="DENY")
+        idem = "pi-" + hashlib.sha256(invoice_draft["invoice_digest"].encode("ascii")).hexdigest()[:32]
+        return {
+            "provider": self.provider_name,
+            "idempotency_key": idem,
+            "tenant_id": invoice_draft["tenant_id"],
+            "amount_minor_usd": invoice_draft["total_minor_usd"],
+            "currency": invoice_draft["currency"],
+            "status": "PREPARED_HOLD" if invoice_draft["total_minor_usd"] > 0 else "ZERO_CHARGE_READY",
+            "commercial_charging_allowed": False,
+        }
+
+
+class UsageMeteringLedger:
+    """Multi-tenant usage & cost metering ledger bound to subscription plan ceilings."""
+
+    def __init__(self) -> None:
+        self._plans: dict[str, str] = {}
+        self._usage: dict[str, dict[str, int]] = {}
+
+    def assign_plan(self, *, tenant_id: str, plan_id: str) -> dict[str, Any]:
+        if plan_id not in PLAN_CATALOG:
+            raise BillingGateError("BILLING_PLAN_UNKNOWN", decision="DENY")
+        self._plans[tenant_id] = plan_id
+        self._usage.setdefault(tenant_id, {"runs": 0, "tokens": 0, "cost_micro_usd": 0})
+        return {"tenant_id": tenant_id, "plan_id": plan_id}
+
+    def record_usage(self, *, tenant_id: str, tokens: int, cost_micro_usd: int) -> dict[str, int]:
+        if tokens < 0 or cost_micro_usd < 0:
+            raise BillingGateError("BILLING_USAGE_INVALID", decision="DENY")
+        bucket = self._usage.setdefault(tenant_id, {"runs": 0, "tokens": 0, "cost_micro_usd": 0})
+        bucket["runs"] += 1
+        bucket["tokens"] += int(tokens)
+        bucket["cost_micro_usd"] += int(cost_micro_usd)
+        return dict(bucket)
+
+    def get_tenant_summary(self, *, tenant_id: str, billing_period: str) -> dict[str, Any]:
+        plan_id = self._plans.get(tenant_id, "FREE_LOCAL")
+        usage = dict(self._usage.get(tenant_id, {"runs": 0, "tokens": 0, "cost_micro_usd": 0}))
+        plan = PLAN_CATALOG[plan_id]
+        overage_micro = max(0, usage["cost_micro_usd"] - plan.monthly_ai_budget_micro_usd) if not plan.is_free_tier else 0
+        overage_minor = overage_micro // 10_000
+        invoice = build_invoice_draft(
+            tenant_id=tenant_id, billing_period=billing_period, plan_id=plan_id, overage_minor_usd=overage_minor
+        )
+        return {"tenant_id": tenant_id, "plan_id": plan_id, "usage": usage, "invoice_draft": invoice}

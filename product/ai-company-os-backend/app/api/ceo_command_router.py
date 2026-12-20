@@ -12,10 +12,11 @@ Exposes:
 from __future__ import annotations
 
 import os
+from app.api.company_session import Session, transactional
 from typing import Any
 from urllib.parse import urlparse
 
-from fastapi import APIRouter, Query
+from fastapi import HTTPException, APIRouter, Query
 from fastapi.responses import JSONResponse
 
 from app.api.multi_floor_office_router import get_world_service
@@ -73,12 +74,13 @@ def _err(exc: MultiFloorEngineError) -> JSONResponse:
 
 
 @router.get("/summary")
-def ceo_summary() -> JSONResponse:
-    return JSONResponse(get_ceo_service().get_ceo_summary(), status_code=200, headers=_NO_STORE)
+def ceo_summary(session: Session) -> JSONResponse:
+    return JSONResponse(session.ceo.get_ceo_summary(), status_code=200, headers=_NO_STORE)
 
 
 @router.get("/catalog/agents")
 def ceo_catalog_agents(
+    session: Session,
     q: str = Query(default="", max_length=200),
     department: str = Query(default="", max_length=64),
     tier: str = Query(default="", max_length=32),
@@ -86,7 +88,7 @@ def ceo_catalog_agents(
     page: int = Query(default=1, ge=1, le=100),
     page_size: int = Query(default=24, ge=1, le=100),
 ) -> JSONResponse:
-    data = get_ceo_service().query_catalog(
+    data = session.ceo.query_catalog(
         query=q,
         department_slug=department,
         tier=tier,
@@ -98,23 +100,27 @@ def ceo_catalog_agents(
 
 
 @router.post("/catalog/recommend")
-def ceo_recommend_specialists(body: dict[str, Any]) -> JSONResponse:
+@transactional
+def ceo_recommend_specialists(session: Session, body: dict[str, Any]) -> JSONResponse:
     if not isinstance(body, dict):
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
     directive = str(body.get("directive", "")).strip()
     limit = int(body.get("limit", 6))
-    return JSONResponse(get_ceo_service().recommend_team(directive=directive, limit=limit), status_code=200, headers=_NO_STORE)
+    return JSONResponse(session.ceo.recommend_team(directive=directive, limit=limit), status_code=200, headers=_NO_STORE)
 
 
 @router.post("/catalog/agents/{catalog_id}/hire")
-def ceo_hire_agent(catalog_id: str, body: dict[str, Any]) -> JSONResponse:
+@transactional
+def ceo_hire_agent(session: Session, catalog_id: str, body: dict[str, Any]) -> JSONResponse:
     if not isinstance(body, dict):
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
     target_floor_id = str(body.get("target_floor_id", "floor-1")).strip() or "floor-1"
-    approver = str(body.get("approver_principal_id", "human-ceo-h01")).strip()
+    if body.get("approver_principal_id", session.principal) != session.principal:
+        raise HTTPException(403, "APPROVER_MISMATCH")
+    approver = session.principal
     reason = str(body.get("reason", "ceo_dec22a_admission")).strip() or "ceo_dec22a_admission"
     try:
-        res = get_ceo_service().hire_catalog_agent(
+        res = session.ceo.hire_catalog_agent(
             catalog_id=catalog_id,
             target_floor_id=target_floor_id,
             approver_principal_id=approver,
@@ -126,7 +132,8 @@ def ceo_hire_agent(catalog_id: str, body: dict[str, Any]) -> JSONResponse:
 
 
 @router.post("/directives/dispatch")
-def ceo_dispatch_directive(body: dict[str, Any]) -> JSONResponse:
+@transactional
+def ceo_dispatch_directive(session: Session, body: dict[str, Any]) -> JSONResponse:
     if not isinstance(body, dict):
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
     directive = body.get("directive", "")
@@ -141,20 +148,31 @@ def ceo_dispatch_directive(body: dict[str, Any]) -> JSONResponse:
     model_name = str(body.get("model_name", "qwen2.5-coder:3b" if mode == "ollama" else "mock-v1")).strip()
     quota = int(body.get("concurrent_run_quota", 3))
     max_tokens = int(body.get("max_output_tokens_per_stage", 96))
+    session.check_limits(quota, max_tokens)
+    budget = body.get("total_budget_micro_usd", min(40000, session.max_budget))
+    if type(budget) is not int or not 100 <= budget <= min(500000, session.max_budget):
+        raise HTTPException(403, "BUDGET_LIMIT")
+    if session.hold:
+        return JSONResponse({"outcome": "HOLD", "workitem_id": session.workitem_id,
+                             "spend_allowed": False}, status_code=202, headers=_NO_STORE)
     if not 16 <= max_tokens <= 256:
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_MAX_TOKENS"}, status_code=422, headers=_NO_STORE)
 
     try:
         adapter = _resolve_ollama_adapter() if mode == "ollama" else MockModelAdapter()
         gateway = LocalModelGatewayRouter(primary=adapter)
-        res = get_ceo_service().dispatch_ceo_directive(
+        res = session.ceo.dispatch_ceo_directive(
             directive=directive.strip(),
             priority=priority,
+            total_budget_micro_usd=budget,
             blueprint=blueprint,
             router=gateway,
             model_name=model_name,
+            workitem_id=session.workitem_id,
             concurrent_run_quota=quota,
             max_output_tokens_per_stage=max_tokens,
+            agent_budget_limit_micro_usd=session.max_agent_budget,
+            task_budget_limit_micro_usd=session.max_task_budget,
         )
         return JSONResponse(res, status_code=200, headers=_NO_STORE)
     except ModelAdapterError as exc:
@@ -166,22 +184,25 @@ def ceo_dispatch_directive(body: dict[str, Any]) -> JSONResponse:
 
 
 @router.get("/decisions")
-def ceo_list_decisions(status: str = Query(default="ALL", max_length=32)) -> JSONResponse:
-    return JSONResponse(get_ceo_service().list_decisions(status_filter=status), status_code=200, headers=_NO_STORE)
+def ceo_list_decisions(session: Session, status: str = Query(default="ALL", max_length=32)) -> JSONResponse:
+    return JSONResponse(session.ceo.list_decisions(status_filter=status), status_code=200, headers=_NO_STORE)
 
 
 @router.post("/decisions/{decision_id}/resolve")
-def ceo_resolve_decision(decision_id: str, body: dict[str, Any]) -> JSONResponse:
+@transactional
+def ceo_resolve_decision(session: Session, decision_id: str, body: dict[str, Any]) -> JSONResponse:
     if not isinstance(body, dict):
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
     chosen_option = body.get("chosen_option")
     expected_revision = body.get("expected_revision")
-    ceo_principal_id = str(body.get("ceo_principal_id", "human-ceo-h01")).strip()
+    if body.get("ceo_principal_id", session.principal) != session.principal:
+        raise HTTPException(403, "PRINCIPAL_MISMATCH")
+    ceo_principal_id = session.principal
     rationale = body.get("rationale", "")
     if type(chosen_option) is not str or type(expected_revision) is not int or type(rationale) is not str:
         return JSONResponse({"outcome": "REJECTED", "reason": "DECISION_RESOLVE_FIELDS_INVALID"}, status_code=422, headers=_NO_STORE)
     try:
-        res = get_ceo_service().resolve_decision(
+        res = session.ceo.resolve_decision(
             decision_id=decision_id,
             chosen_option=chosen_option.strip(),
             expected_revision=expected_revision,

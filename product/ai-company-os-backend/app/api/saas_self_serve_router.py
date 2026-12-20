@@ -235,3 +235,69 @@ def close_account(x_saas_session: str | None = Header(default=None, alias="X-Saa
         status_code=200,
         headers=_NO_STORE,
     )
+
+
+def persist_saas_state_to_postgres(cur: Any) -> dict[str, int]:
+    """Persist SaaS accounts, IAM-bound sessions, and invitations into PostgreSQL."""
+    cur.execute(
+        "CREATE TABLE IF NOT EXISTS saas_users ("
+        "email TEXT PRIMARY KEY, user_id TEXT NOT NULL, tenant_id TEXT NOT NULL, "
+        "company_name TEXT NOT NULL, role TEXT NOT NULL, status TEXT NOT NULL, "
+        "salt TEXT NOT NULL, pw_hash TEXT NOT NULL, created_at BIGINT NOT NULL)"
+    )
+    cur.execute(
+        "CREATE TABLE IF NOT EXISTS saas_sessions ("
+        "session_digest TEXT PRIMARY KEY, user_id TEXT NOT NULL, email TEXT NOT NULL, "
+        "tenant_id TEXT NOT NULL, role TEXT NOT NULL, active BOOLEAN NOT NULL)"
+    )
+    cur.execute(
+        "CREATE TABLE IF NOT EXISTS saas_invitations ("
+        "invite_code TEXT PRIMARY KEY, tenant_id TEXT NOT NULL, invited_email TEXT NOT NULL, "
+        "role TEXT NOT NULL, status TEXT NOT NULL)"
+    )
+    with _LOCK:
+        users = list(_USERS_BY_EMAIL.values())
+        sessions = list(_SESSIONS.items())
+        invites = list(_INVITATIONS.items())
+    for u in users:
+        cur.execute(
+            "INSERT INTO saas_users (email, user_id, tenant_id, company_name, role, status, salt, pw_hash, created_at) "
+            "VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s) "
+            "ON CONFLICT (email) DO UPDATE SET status=EXCLUDED.status, role=EXCLUDED.role",
+            (u["email"], u["user_id"], u["tenant_id"], u["company_name"], u["role"],
+             u["status"], u["salt"], u["pw_hash"], u["created_at"]),
+        )
+    for token, s in sessions:
+        tok_digest = "sha256:" + hashlib.sha256(token.encode("utf-8")).hexdigest()
+        cur.execute(
+            "INSERT INTO saas_sessions (session_digest, user_id, email, tenant_id, role, active) "
+            "VALUES (%s,%s,%s,%s,%s,%s) "
+            "ON CONFLICT (session_digest) DO UPDATE SET active=EXCLUDED.active",
+            (tok_digest, s["user_id"], s["email"], s["tenant_id"], s["role"], s["active"]),
+        )
+    for code, inv in invites:
+        cur.execute(
+            "INSERT INTO saas_invitations (invite_code, tenant_id, invited_email, role, status) "
+            "VALUES (%s,%s,%s,%s,%s) "
+            "ON CONFLICT (invite_code) DO UPDATE SET status=EXCLUDED.status",
+            (code, inv["tenant_id"], inv.get("invited_email", inv.get("email", "")), inv["role"], inv["status"]),
+        )
+    return {"users": len(users), "sessions": len(sessions), "invitations": len(invites)}
+
+
+def get_iam_org_binding(token: str | None) -> dict[str, Any] | None:
+    """Resolve an active SaaS session into a canonical IAM/ORG membership binding."""
+    sess = _require_session(token)
+    if not sess:
+        return None
+    digest = "sha256:" + hashlib.sha256(
+        json.dumps({"tenant_id": sess["tenant_id"], "user_id": sess["user_id"], "role": sess["role"]},
+                   sort_keys=True, separators=(",", ":")).encode("ascii")
+    ).hexdigest()
+    return {
+        "tenant_id": sess["tenant_id"],
+        "principal_id": sess["user_id"],
+        "role_name": sess["role"],
+        "org_membership_digest": digest,
+        "session_active": True,
+    }

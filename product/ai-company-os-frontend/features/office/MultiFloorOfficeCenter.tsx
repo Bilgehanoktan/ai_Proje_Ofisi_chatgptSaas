@@ -383,8 +383,7 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
         body: JSON.stringify({
           target_state: next.target,
           base_revision: overview.active_revision,
-          actor_principal_id: 'human-layout-editor',
-          approver_principal_id: next.needsApprover ? 'human-h01-approver' : undefined,
+          confirm_publish: next.needsApprover === true,
           has_validation_pass: true,
           asset_license_verified: true,
           reason: `ui_lifecycle_advance_${next.target.toLowerCase()}`,

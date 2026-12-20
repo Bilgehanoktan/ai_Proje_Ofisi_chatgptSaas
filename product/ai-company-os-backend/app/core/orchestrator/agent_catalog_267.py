@@ -461,3 +461,97 @@ def recommend_specialists_for_directive(directive: str, *, limit: int = 6) -> li
         if len(selected) >= limit:
             break
     return selected
+
+
+def decompose_directive_to_tasks(directive: str, *, max_parallel_specialists: int = 4) -> list[dict[str, Any]]:
+    """Decompose a CEO directive into a dynamic task list with department/capability needs."""
+    text = (directive or "").strip()
+    if not text:
+        return []
+    specialists = recommend_specialists_for_directive(text, limit=max(2, min(max_parallel_specialists, 6)))
+    tasks: list[dict[str, Any]] = [
+        {
+            "task_id": "t1_orchestrate",
+            "stage_kind": "plan",
+            "department_slug": "specialized",
+            "required_capabilities": ["orchestration"],
+            "depends_on": [],
+            "preferred_catalog_id": "cat-specialized-lead-orchestrator" if "cat-specialized-lead-orchestrator" in CATALOG_BY_ID else None,
+        }
+    ]
+    mid_task_ids: list[str] = []
+    for idx, spec in enumerate(specialists, start=2):
+        if spec["role"] in ("orchestrator", "qa"):
+            continue
+        tid = f"t{idx}_{spec['department_slug']}"
+        mid_task_ids.append(tid)
+        tasks.append({
+            "task_id": tid,
+            "stage_kind": spec["department_slug"],
+            "department_slug": spec["department_slug"],
+            "required_capabilities": list(spec["capabilities"]),
+            "depends_on": ["t1_orchestrate"],
+            "preferred_catalog_id": spec["catalog_id"],
+        })
+    if not mid_task_ids:
+        mid_task_ids = ["t2_research"]
+        tasks.append({
+            "task_id": "t2_research",
+            "stage_kind": "research",
+            "department_slug": "research",
+            "required_capabilities": ["research"],
+            "depends_on": ["t1_orchestrate"],
+            "preferred_catalog_id": None,
+        })
+    tasks.append({
+        "task_id": f"t{len(tasks) + 1}_synthesis",
+        "stage_kind": "report",
+        "department_slug": "specialized",
+        "required_capabilities": ["reporting"],
+        "depends_on": mid_task_ids,
+        "preferred_catalog_id": None,
+    })
+    return tasks
+
+
+def match_specialist_for_task(
+    task_spec: dict[str, Any],
+    *,
+    active_agents: dict[str, dict[str, Any]],
+    hired_catalog_map: dict[str, str],
+) -> dict[str, Any] | None:
+    """Match an eligible active or catalog specialist by capability, role, authority, and availability."""
+    pref_id = task_spec.get("preferred_catalog_id")
+    if pref_id and pref_id in hired_catalog_map:
+        aid = hired_catalog_map[pref_id]
+        ag = active_agents.get(aid)
+        if ag and ag.get("grant_active") and ag.get("dec22a_admitted") and ag.get("operational_state") != "RUNNING":
+            return {"mode": "ACTIVE", "agent_instance_id": aid, "catalog_id": pref_id}
+
+    req_caps = set(task_spec.get("required_capabilities") or ())
+    dept_slug = task_spec.get("department_slug")
+    best_active: tuple[int, str] | None = None
+    for aid, ag in active_agents.items():
+        if not ag.get("grant_active") or not ag.get("dec22a_admitted"):
+            continue
+        if ag.get("operational_state") == "RUNNING":
+            continue
+        ag_caps = set(ag.get("capabilities") or ())
+        overlap = len(req_caps & ag_caps)
+        dept_match = 2 if dept_slug and dept_slug in str(ag.get("department_id", "")) else 0
+        score = overlap * 3 + dept_match
+        if score > 0 and (best_active is None or score > best_active[0]):
+            best_active = (score, aid)
+
+    if pref_id and pref_id in CATALOG_BY_ID:
+        return {
+            "mode": "CATALOG_ADMIT",
+            "catalog_id": pref_id,
+            "fallback_agent_id": best_active[1] if best_active else None,
+        }
+    if best_active is not None:
+        return {"mode": "ACTIVE", "agent_instance_id": best_active[1], "catalog_id": None}
+    for item in MASTER_AGENT_CATALOG_267:
+        if item["department_slug"] == dept_slug:
+            return {"mode": "CATALOG_ADMIT", "catalog_id": item["catalog_id"], "fallback_agent_id": None}
+    return None
