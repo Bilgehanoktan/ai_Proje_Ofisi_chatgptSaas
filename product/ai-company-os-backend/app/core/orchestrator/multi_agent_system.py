@@ -1213,16 +1213,12 @@ class MultiFloorWorldService:
         departments_touched = sorted({s["department_id"] for s in stage_records})
         final_report_stage = next((s for s in reversed(stage_records) if s["role"] in ("reporter", "qa")), stage_records[-1])
 
-        qa_verdict = {
-            "reviewer_id": qa_reviewer_id,
-            "separation_of_duties_verified": True,
-            "stages_completed": len(stage_records),
-            "expected_stages": len(task_specs),
-            "non_empty_final_report": bool(final_report_stage["output_text"].strip()),
-            "verdict": "PASS" if len(stage_records) == len(task_specs) and final_report_stage["output_text"].strip() else "FAIL",
-            "iv_verified": False,  # B-AT-22: QA verdict alone never equals Independent Verifier VERIFIED
-            "human_approval_required": True,
-        }
+        qa_verdict = self.evaluate_qa_and_evidence(
+            qa_reviewer_id=qa_reviewer_id,
+            task_specs=task_specs,
+            stage_records=stage_records,
+            final_report=final_report_stage["output_text"],
+        )
 
         with self._lock:
             self._emit_outbox(
@@ -1372,6 +1368,47 @@ class MultiFloorWorldService:
             proj["resynced"] = True
             proj["replayed_count"] = replay["replayed_count"]
             return proj
+
+    @staticmethod
+    def evaluate_qa_and_evidence(
+        *,
+        qa_reviewer_id: str,
+        task_specs: list[tuple[str, str, tuple[str, ...], str]],
+        stage_records: list[dict[str, Any]],
+        final_report: str,
+    ) -> dict[str, Any]:
+        """Phase 28 QA content accuracy, source provenance, requirement, and technical evidence gate."""
+        failed_checks: list[str] = []
+        if len(stage_records) != len(task_specs):
+            failed_checks.append("INCOMPLETE_STAGES")
+        report_text = (final_report or "").strip()
+        if len(report_text) < 8 or any(tok in report_text.upper() for tok in ("TODO:", "FIXME:", "TBD_PLACEHOLDER")):
+            failed_checks.append("CONTENT_ACCURACY_OR_PLACEHOLDER_FAIL")
+        completed_tids = {s.get("task_id") for s in stage_records}
+        for tid, _, deps, _ in task_specs:
+            if tid not in completed_tids or any(d not in completed_tids for d in deps):
+                failed_checks.append(f"REQUIREMENT_OR_DEPENDENCY_MISSING:{tid}")
+        for s in stage_records:
+            digest = str(s.get("result_digest", ""))
+            if not digest.startswith("sha256:") or len(digest) < 16:
+                failed_checks.append(f"TECHNICAL_EVIDENCE_DIGEST_INVALID:{s.get('task_id')}")
+            if not s.get("provider") or not s.get("model_name") or not s.get("agent_instance_id"):
+                failed_checks.append(f"SOURCE_PROVENANCE_MISSING:{s.get('task_id')}")
+            if not str(s.get("output_text", "")).strip():
+                failed_checks.append(f"EMPTY_STAGE_OUTPUT:{s.get('task_id')}")
+        return {
+            "reviewer_id": qa_reviewer_id,
+            "separation_of_duties_verified": True,
+            "stages_completed": len(stage_records),
+            "expected_stages": len(task_specs),
+            "non_empty_final_report": bool(report_text),
+            "source_provenance_verified": not any(c.startswith("SOURCE_PROVENANCE_MISSING") for c in failed_checks),
+            "technical_evidence_verified": not any(c.startswith("TECHNICAL_EVIDENCE_DIGEST_INVALID") for c in failed_checks),
+            "failed_checks": failed_checks,
+            "verdict": "PASS" if not failed_checks else "FAIL",
+            "iv_verified": False,  # B-AT-22: QA verdict alone never equals Independent Verifier VERIFIED
+            "human_approval_required": True,
+        }
 
     def check_cumulative_budget(
         self,

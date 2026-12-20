@@ -280,3 +280,59 @@ class CompanySessionTests(TestCase):
         self.assertTrue(resynced["resynced"])
         self.assertGreater(resynced["replayed_count"], 0)
         self.assertTrue(any(a["ui_state"] == "COMPLETED" for a in resynced["agents"]))
+
+    def test_phase28_qa_evidence_rework_h01_chain_and_11_mvp_criteria(self):
+        from app.core.orchestrator.multi_agent_system import MultiFloorWorldService
+        from app.engines.model_gateway.local_adapters import LocalModelGatewayRouter, MockModelAdapter
+        from app.engines.skill_engine.local_tool_executor import CanonicalToolGateway
+
+        # 1. Incomplete / placeholder output must fail QA gate
+        bad_qa = MultiFloorWorldService.evaluate_qa_and_evidence(
+            qa_reviewer_id="qa-independent",
+            task_specs=[("t1", "a1", (), "plan")],
+            stage_records=[{"task_id": "t1", "result_digest": "invalid", "provider": "", "model_name": "", "agent_instance_id": "a1", "output_text": ""}],
+            final_report="TODO: incomplete",
+        )
+        self.assertEqual(bad_qa["verdict"], "FAIL")
+        self.assertGreater(len(bad_qa["failed_checks"]), 0)
+
+        # 2. Fullchain: CEO directive -> dynamic plan/team -> DAG -> persistent result -> QA + evidence -> H01 revision -> rework -> H01 approve
+        ceo = store.restore(None, self.scope)
+        ceo.world.project_id = "project"
+        router = LocalModelGatewayRouter(primary=MockModelAdapter())
+        first = ceo.dispatch_ceo_directive(
+            directive="Pazarlama ve güvenlik için bütçe kontrollü MVP kabul raporu hazırla",
+            priority="STRATEGIC",
+            blueprint="dynamic",
+            router=router,
+            model_name="mock-v1",
+        )
+        qa1 = first["workflow_run"]["qa_verdict"]
+        self.assertEqual(qa1["verdict"], "PASS")
+        self.assertTrue(qa1["source_provenance_verified"])
+        self.assertTrue(qa1["technical_evidence_verified"])
+        dec1_id = first["decision_box_item"]["decision_id"]
+
+        # Request revision (H01) and rework
+        rev = ceo.resolve_decision(decision_id=dec1_id, chosen_option="REQUEST_REVISION",
+                                   expected_revision=1, ceo_principal_id="owner", rationale="Detay ekle")
+        self.assertEqual(rev["decision"]["status"], "REVISION_REQUESTED")
+        reworked = ceo.rework_directive(decision_id=dec1_id, router=router, model_name="mock-v1",
+                                        revision_notes="Bütçe kırılımını netleştir")
+        dec2_id = reworked["decision_box_item"]["decision_id"]
+        approved = ceo.resolve_decision(decision_id=dec2_id, chosen_option="APPROVE_DELIVERABLE",
+                                        expected_revision=1, ceo_principal_id="owner", rationale="H01 kabul")
+        self.assertEqual(approved["decision"]["status"], "APPROVED_H01")
+
+        # Verify tool gateway grant + persistent knowledge + live office projection
+        gw = CanonicalToolGateway()
+        tool_out = gw.invoke_with_grant(
+            tenant_id=self.scope.tenant_id, agent_id="agent-orchestrator-0",
+            grant_active=True, dec22a_admitted=True, allowed_skills=frozenset({"skill_analysis"}),
+            tool_name="text_stats", args={"text": reworked["workflow_run"]["final_report"]},
+        )
+        self.assertGreater(tool_out["output"]["word_count"], 0)
+        restored = store.restore(json.loads(store.snapshot(ceo)), self.scope)
+        self.assertEqual(len(restored.world.reload_dag_runs()), 2)
+        proj = restored.world.build_live_office_projection()
+        self.assertGreater(proj["last_seq"], 0)

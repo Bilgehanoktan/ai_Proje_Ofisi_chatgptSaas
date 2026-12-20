@@ -561,7 +561,12 @@ class CeoCommandService:
                 status_out = "PENDING_H01"
             else:
                 d["revision"] = int(d["revision"]) + 1
-                d["status"] = "APPROVED_H01" if "APPROVE" in chosen_option else "REJECTED_H01"
+                if "APPROVE" in chosen_option:
+                    d["status"] = "APPROVED_H01"
+                elif chosen_option == "REQUEST_REVISION":
+                    d["status"] = "REVISION_REQUESTED"
+                else:
+                    d["status"] = "REJECTED_H01"
                 d["resolved_at_epoch"] = _now_epoch()
                 d["resolved_by"] = ceo_principal_id.strip()
                 d["chosen_option"] = chosen_option
@@ -593,3 +598,35 @@ class CeoCommandService:
                 "spend_allowed": False,
                 "external_egress": False,
             }
+
+    def rework_directive(
+        self,
+        *,
+        decision_id: str,
+        router: LocalModelGatewayRouter,
+        model_name: str,
+        revision_notes: str = "",
+    ) -> dict[str, Any]:
+        """Re-execute a rejected or revision-requested directive with correction notes."""
+        with self._lock:
+            dec = self.decisions.get(decision_id)
+            if dec is None:
+                raise MultiFloorEngineError("CEO_DECISION_NOT_FOUND", status_code=404)
+            if dec["status"] not in ("REVISION_REQUESTED", "REJECTED_H01"):
+                raise MultiFloorEngineError("CEO_REWORK_NOT_ELIGIBLE", status_code=409)
+            orig = next((d for d in reversed(self.directives) if d.get("decision_id") == decision_id), None)
+            if orig is None:
+                raise MultiFloorEngineError("CEO_DIRECTIVE_FOR_DECISION_NOT_FOUND", status_code=404)
+            base_directive = orig["directive"]
+            blueprint = orig.get("blueprint", "dynamic")
+            priority = orig.get("priority", "STRATEGIC")
+            notes = (revision_notes or dec.get("rationale") or "H01 revision requested").strip()
+        reworked = self.dispatch_ceo_directive(
+            directive=f"{base_directive} [REWORK: {notes}]",
+            priority=priority,
+            blueprint=blueprint,
+            router=router,
+            model_name=model_name,
+        )
+        reworked["reworked_from_decision_id"] = decision_id
+        return reworked
