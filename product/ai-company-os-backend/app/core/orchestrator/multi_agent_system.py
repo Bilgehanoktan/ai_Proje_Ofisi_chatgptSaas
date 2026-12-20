@@ -1283,6 +1283,96 @@ class MultiFloorWorldService:
         store.import_state(self.knowledge_state)
         return store
 
+    def build_live_office_projection(
+        self,
+        *,
+        allowed_scopes: frozenset[str] = frozenset({"PUBLIC"}),
+        since_seq: int = 0,
+    ) -> dict[str, Any]:
+        """Build real-time 3D virtual office projection bound to canonical Event Store."""
+        state_map = {
+            "RUNNING": "WORKING",
+            "IDLE": "WAITING",
+            "COMPLETED": "COMPLETED",
+            "BLOCKED": "ERROR",
+        }
+        with self._lock:
+            auth_floors = self._authorized_floor_ids(allowed_scopes)
+            events = [
+                deepcopy(e) for e in self.outbox
+                if int(e["seq"]) > int(since_seq)
+                and e.get("visibility_scope", "PUBLIC") in allowed_scopes
+                and (e.get("floor_id") is None or e.get("floor_id") in auth_floors)
+            ]
+            movements: list[dict[str, Any]] = []
+            for e in events:
+                etype = e.get("event_type")
+                p = e.get("payload") or {}
+                if etype == "portal.transit":
+                    movements.append({
+                        "seq": e["seq"],
+                        "kind": "PORTAL_TRANSIT",
+                        "agent_id": p.get("to_agent_id"),
+                        "from_floor_id": p.get("from_floor_id"),
+                        "to_floor_id": p.get("to_floor_id"),
+                        "workitem_id": p.get("workitem_id"),
+                    })
+                elif etype in ("run.started", "run.completed", "run.blocked"):
+                    movements.append({
+                        "seq": e["seq"],
+                        "kind": etype.upper().replace(".", "_"),
+                        "agent_id": p.get("agent_instance_id"),
+                        "floor_id": e.get("floor_id"),
+                        "workitem_id": p.get("workitem_id"),
+                    })
+            agents_view: list[dict[str, Any]] = []
+            for aid, ag in sorted(self.agents.items()):
+                plc = self.placements.get(aid)
+                if plc is None or plc["floor_id"] not in auth_floors:
+                    continue
+                raw_state = ag.get("operational_state", "IDLE")
+                agents_view.append({
+                    "agent_instance_id": aid,
+                    "display_name": ag["display_name"],
+                    "role": ag["role"],
+                    "department_id": ag["department_id"],
+                    "dec22a_admitted": bool(ag.get("dec22a_admitted")),
+                    "operational_state": raw_state,
+                    "ui_state": state_map.get(raw_state, "WAITING"),
+                    "floor_id": plc["floor_id"],
+                    "room_id": plc["room_id"],
+                    "station_id": plc["station_id"],
+                    "last_workitem_id": ag.get("last_workitem_id"),
+                })
+            floors_view = [deepcopy(f) for fid, f in sorted(self.floors.items()) if fid in auth_floors]
+            rooms_view = [deepcopy(r) for (fid, _), r in sorted(self.rooms.items()) if fid in auth_floors]
+            last_seq = int(self.outbox[-1]["seq"]) if self.outbox else 0
+            return {
+                "world_id": self.world_id,
+                "layout_revision": self.active_revision,
+                "last_seq": last_seq,
+                "since_seq": int(since_seq),
+                "floors": floors_view,
+                "rooms": rooms_view,
+                "departments": [deepcopy(d) for d in self.departments.values()],
+                "agents": agents_view,
+                "agent_movements": movements,
+                "event_count": len(events),
+            }
+
+    def resync_office_from_event_store(
+        self,
+        *,
+        allowed_scopes: frozenset[str] = frozenset({"PUBLIC"}),
+    ) -> dict[str, Any]:
+        """Reconstruct virtual office state from Event Store after disconnect."""
+        with self._lock:
+            replay = self.replay_outbox_events()
+            proj = self.build_live_office_projection(allowed_scopes=allowed_scopes, since_seq=0)
+            proj["resynced"] = True
+            proj["replayed_count"] = replay["replayed_count"]
+            return proj
+
     def check_cumulative_budget(
         self,
         *,

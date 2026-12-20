@@ -120,6 +120,25 @@ def office_events(
     return JSONResponse(data, status_code=200, headers=_NO_STORE)
 
 
+@router.get("/live/projection")
+def office_live_projection(
+    session: Session,
+    request: Request,
+    since_seq: int = Query(default=0, ge=0),
+) -> JSONResponse:
+    scopes = _resolve_visibility_scopes(request)
+    data = session.ceo.world.build_live_office_projection(allowed_scopes=scopes, since_seq=since_seq)
+    return JSONResponse(data, status_code=200, headers=_NO_STORE)
+
+
+@router.post("/live/resync")
+@transactional
+def office_live_resync(session: Session, request: Request) -> JSONResponse:
+    scopes = _resolve_visibility_scopes(request)
+    data = session.ceo.world.resync_office_from_event_store(allowed_scopes=scopes)
+    return JSONResponse(data, status_code=200, headers=_NO_STORE)
+
+
 @router.get("/search")
 def office_search(
     session: Session,

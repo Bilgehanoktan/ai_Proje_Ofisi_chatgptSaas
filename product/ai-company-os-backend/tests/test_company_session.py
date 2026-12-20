@@ -245,3 +245,38 @@ class CompanySessionTests(TestCase):
             allowed_skills=frozenset({"skill_analysis"}), tool_name="text_stats", args={"text": "hello world"})
         self.assertEqual(out["output"]["word_count"], 2)
         self.assertTrue(out["audit"]["grant_verified"])
+
+    def test_phase27_live_office_projection_movements_and_resync(self):
+        from app.engines.model_gateway.local_adapters import LocalModelGatewayRouter, MockModelAdapter
+        ceo = store.restore(None, self.scope)
+        ceo.world.project_id = "project"
+        ceo.world.execute_multi_agent_workflow(
+            user_request="Live office sync check",
+            router=LocalModelGatewayRouter(primary=MockModelAdapter()),
+            model_name="mock-v1",
+            blueprint="multi_floor_company",
+        )
+        encoded = json.loads(store.snapshot(ceo))
+        self.cur.fetchone.side_effect = [(10,), (1, encoded)]
+        r_proj = self.client.get("/api/v1/office/live/projection?since_seq=0", headers=self.headers)
+        self.assertEqual(r_proj.status_code, 200)
+        proj = r_proj.json()
+        self.assertGreater(proj["last_seq"], 0)
+        self.assertGreater(len(proj["floors"]), 0)
+        self.assertGreater(len(proj["departments"]), 0)
+        self.assertTrue(any(m["kind"] == "PORTAL_TRANSIT" for m in proj["agent_movements"]))
+        self.assertTrue(any(a["ui_state"] == "COMPLETED" for a in proj["agents"]))
+
+        # Simulate disconnect drift and resync from Event Store
+        for ag in ceo.world.agents.values():
+            ag["operational_state"] = "IDLE"
+        drifted = json.loads(store.snapshot(ceo))
+        self.cur.fetchone.side_effect = [(10,), (1, drifted)]
+        self.cur.rowcount = 1
+        with patch.object(store, "_emit_outbox"), patch.object(store, "_write_audit"):
+            r_resync = self.client.post("/api/v1/office/live/resync", headers=self.headers)
+        self.assertEqual(r_resync.status_code, 200)
+        resynced = r_resync.json()
+        self.assertTrue(resynced["resynced"])
+        self.assertGreater(resynced["replayed_count"], 0)
+        self.assertTrue(any(a["ui_state"] == "COMPLETED" for a in resynced["agents"]))
