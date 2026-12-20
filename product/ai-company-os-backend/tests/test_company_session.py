@@ -463,3 +463,61 @@ class CompanySessionTests(TestCase):
         tampered = dict(bkp, payload=snap + " ")
         with self.assertRaises(ValueError):
             dr.restore_dr(tampered)
+
+    def test_phase32_supervised_autonomous_company_operation(self):
+        from app.engines.model_gateway.local_adapters import LocalModelGatewayRouter, MockModelAdapter
+        from app.engines.office_engine.multi_floor_graph import MultiFloorEngineError
+
+        ceo = store.restore(None, self.scope)
+        ceo.world.project_id = "project"
+        router = LocalModelGatewayRouter(primary=MockModelAdapter())
+        projects = [
+            {"project_id": "proj-growth", "objective": "Pazarlama ve ürün lansman planı hazırla", "budget_micro_usd": 15000},
+            {"project_id": "proj-sec", "objective": "Güvenlik kvkk ve finans maliyet denetimi yap", "budget_micro_usd": 15000},
+        ]
+
+        # Cycle 1: Multi-project supervised operation builds institutional memory
+        op1 = ceo.run_supervised_company_operation(
+            ceo_goal="Q4 büyüme ve güvenlik operasyonları",
+            projects=projects,
+            router=router,
+            model_name="mock-v1",
+            company_budget_limit_micro_usd=200000,
+        )
+        self.assertEqual(op1["projects_completed"], 2)
+        self.assertTrue(all(p["qa_verdict"] == "PASS" for p in op1["project_results"]))
+        self.assertGreaterEqual(len(op1["departments_coordinated"]), 2)
+        self.assertGreater(op1["company_spent_micro_usd"], 0)
+
+        # Cycle 2: Authorized institutional memory retrieval during long-running operation
+        op2 = ceo.run_supervised_company_operation(
+            ceo_goal="Pazarlama lansman",
+            projects=[{"project_id": "proj-follow", "objective": "Pazarlama raporu güncelle", "budget_micro_usd": 15000}],
+            router=router,
+            model_name="mock-v1",
+            company_budget_limit_micro_usd=200000,
+            retrieval_authorized=True,
+            allowed_memory_departments=frozenset(op1["departments_coordinated"]),
+        )
+        self.assertGreaterEqual(op2["memory_context_used"], 1)
+
+        # Human halt stops autonomous execution immediately; resume restores it
+        ceo.halt_operations(ceo_principal_id="owner", reason="H01 manuel inceleme duraklatması")
+        with self.assertRaises(MultiFloorEngineError) as hctx:
+            ceo.run_supervised_company_operation(
+                ceo_goal="Durdurulmuş hedef",
+                projects=projects[:1],
+                router=router,
+                model_name="mock-v1",
+                company_budget_limit_micro_usd=200000,
+            )
+        self.assertEqual(hctx.exception.status_code, 423)
+        ceo.resume_operations(ceo_principal_id="owner", reason="H01 devam onayı")
+        op3 = ceo.run_supervised_company_operation(
+            ceo_goal="Devam sonrası operasyon",
+            projects=[{"project_id": "proj-resumed", "objective": "Teknik mimari özeti", "budget_micro_usd": 15000}],
+            router=router,
+            model_name="mock-v1",
+            company_budget_limit_micro_usd=200000,
+        )
+        self.assertEqual(op3["projects_completed"], 1)

@@ -49,6 +49,9 @@ class CeoCommandService:
     pending_workitems: dict[str, dict[str, Any]] = field(default_factory=dict)
     directives: list[dict[str, Any]] = field(default_factory=list)
     decisions: dict[str, dict[str, Any]] = field(default_factory=dict)
+    operations_halted: bool = False
+    halt_reason: str | None = None
+    operation_plans: list[dict[str, Any]] = field(default_factory=list)
 
     def __post_init__(self) -> None:
         # Bind the 8 already-bootstrapped active multi-floor agents to their catalog entries
@@ -630,3 +633,154 @@ class CeoCommandService:
         )
         reworked["reworked_from_decision_id"] = decision_id
         return reworked
+
+    def halt_operations(self, *, ceo_principal_id: str, reason: str) -> dict[str, Any]:
+        """Human emergency stop / pause mechanism for supervised autonomous operations."""
+        if not ceo_principal_id or not reason or not reason.strip():
+            raise MultiFloorEngineError("HUMAN_HALT_REASON_REQUIRED", status_code=422)
+        with self._lock:
+            self.operations_halted = True
+            self.halt_reason = reason.strip()
+            with self.world._lock:
+                self.world._emit_outbox(
+                    floor_id="floor-0",
+                    event_type="company.operations_halted",
+                    payload={"actor": ceo_principal_id, "reason": self.halt_reason},
+                )
+                self.world._write_audit(
+                    entity_type="CompanyOperation",
+                    entity_id=self.world.company_id,
+                    action="HUMAN_HALT_OPERATIONS",
+                    actor_principal_id=ceo_principal_id,
+                    approval_id=ceo_principal_id,
+                    reason=self.halt_reason,
+                )
+            return {"operations_halted": True, "halt_reason": self.halt_reason}
+
+    def resume_operations(self, *, ceo_principal_id: str, reason: str) -> dict[str, Any]:
+        """Human resume mechanism after supervised pause."""
+        if not ceo_principal_id or not reason or not reason.strip():
+            raise MultiFloorEngineError("HUMAN_RESUME_REASON_REQUIRED", status_code=422)
+        with self._lock:
+            self.operations_halted = False
+            self.halt_reason = None
+            with self.world._lock:
+                self.world._emit_outbox(
+                    floor_id="floor-0",
+                    event_type="company.operations_resumed",
+                    payload={"actor": ceo_principal_id, "reason": reason.strip()},
+                )
+                self.world._write_audit(
+                    entity_type="CompanyOperation",
+                    entity_id=self.world.company_id,
+                    action="HUMAN_RESUME_OPERATIONS",
+                    actor_principal_id=ceo_principal_id,
+                    approval_id=ceo_principal_id,
+                    reason=reason.strip(),
+                )
+            return {"operations_halted": False, "halt_reason": None}
+
+    def build_company_operation_plan(
+        self,
+        *,
+        ceo_goal: str,
+        projects: list[dict[str, Any]],
+    ) -> dict[str, Any]:
+        """Generate a company-wide cross-department operation plan from a CEO goal."""
+        if not ceo_goal or not ceo_goal.strip() or not projects:
+            raise MultiFloorEngineError("OPERATION_PLAN_INPUT_INVALID", status_code=422)
+        plan_id = f"op-plan-{len(self.operation_plans) + 1}-{_now_epoch()}"
+        workstreams = []
+        for idx, proj in enumerate(projects, start=1):
+            pid = str(proj.get("project_id", f"proj-{idx}")).strip()
+            objective = str(proj.get("objective", ceo_goal)).strip()
+            budget = int(proj.get("budget_micro_usd", 20000))
+            recs = recommend_specialists_for_directive(objective, limit=4)
+            workstreams.append({
+                "project_id": pid,
+                "objective": objective,
+                "budget_micro_usd": budget,
+                "departments": sorted({r["department_slug"] for r in recs}),
+                "recommended_catalog_ids": [r["catalog_id"] for r in recs],
+            })
+        plan = {
+            "plan_id": plan_id,
+            "ceo_goal": ceo_goal.strip(),
+            "project_count": len(workstreams),
+            "workstreams": workstreams,
+            "total_planned_budget_micro_usd": sum(w["budget_micro_usd"] for w in workstreams),
+            "human_supervision_required": True,
+        }
+        with self._lock:
+            self.operation_plans.append(plan)
+        return deepcopy(plan)
+
+    def run_supervised_company_operation(
+        self,
+        *,
+        ceo_goal: str,
+        projects: list[dict[str, Any]],
+        router: LocalModelGatewayRouter,
+        model_name: str,
+        company_budget_limit_micro_usd: int,
+        retrieval_authorized: bool = False,
+        allowed_memory_departments: frozenset[str] = frozenset(),
+    ) -> dict[str, Any]:
+        """Execute multi-project, budget-controlled, memory-aware supervised autonomous operations."""
+        if self.operations_halted:
+            raise MultiFloorEngineError(
+                f"COMPANY_OPERATIONS_HALTED_BY_HUMAN:{self.halt_reason}",
+                status_code=423,
+            )
+        plan = self.build_company_operation_plan(ceo_goal=ceo_goal, projects=projects)
+        memory_context_count = 0
+        if retrieval_authorized and allowed_memory_departments:
+            ks = self.world.get_knowledge_store()
+            hits = ks.search_entries(
+                tenant_id=self.world.tenant_id,
+                allowed_departments=allowed_memory_departments,
+                query=ceo_goal,
+                retrieval_authorized=True,
+            )
+            memory_context_count = len(hits)
+
+        project_results: list[dict[str, Any]] = []
+        departments_coordinated: set[str] = set()
+        for ws in plan["workstreams"]:
+            if self.operations_halted:
+                raise MultiFloorEngineError("COMPANY_OPERATIONS_HALTED_BY_HUMAN", status_code=423)
+            self.world.check_cumulative_budget(
+                project_id=ws["project_id"],
+                requested_micro_usd=ws["budget_micro_usd"],
+                company_limit=company_budget_limit_micro_usd,
+            )
+            res = self.dispatch_ceo_directive(
+                directive=f"[{ws['project_id']}] {ws['objective']}",
+                priority="STRATEGIC",
+                blueprint="dynamic",
+                router=router,
+                model_name=model_name,
+                total_budget_micro_usd=ws["budget_micro_usd"],
+            )
+            wf = res["workflow_run"]
+            departments_coordinated.update(wf["departments_touched"])
+            project_results.append({
+                "project_id": ws["project_id"],
+                "workitem_id": wf["workitem_id"],
+                "qa_verdict": wf["qa_verdict"]["verdict"],
+                "departments_touched": wf["departments_touched"],
+                "cost_micro_usd": wf["total_estimated_cost_micro_usd"],
+            })
+
+        return {
+            "plan_id": plan["plan_id"],
+            "ceo_goal": plan["ceo_goal"],
+            "projects_completed": len(project_results),
+            "project_results": project_results,
+            "departments_coordinated": sorted(departments_coordinated),
+            "memory_context_used": memory_context_count,
+            "company_spent_micro_usd": self.world.budget_ledger["company_spent_micro_usd"],
+            "company_budget_limit_micro_usd": company_budget_limit_micro_usd,
+            "human_supervision_required": True,
+            "operations_halted": self.operations_halted,
+        }
