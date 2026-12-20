@@ -381,3 +381,40 @@ class CompanySessionTests(TestCase):
         self.assertEqual(client.post("/api/v1/saas/account/close", headers={"X-SaaS-Session": tok_a}).status_code, 200)
         self.assertIsNone(saas.get_iam_org_binding(tok_a))
         self.assertIsNotNone(saas.get_iam_org_binding(tok_b))
+
+    def test_phase30_external_providers_oauth_egress_quota_and_audit(self):
+        from app.engines.model_gateway.local_adapters import (
+            EgressPolicyEnforcer, ExternalIntegrationGateway, ModelAdapterError, OAuthConnectionRegistry,
+        )
+        egress = EgressPolicyEnforcer(frozenset({"api.openai.com", "api.github.com"}))
+        oauth = OAuthConnectionRegistry()
+        gw = ExternalIntegrationGateway(egress=egress, oauth=oauth)
+
+        # Cloud provider fails closed without H01 approval
+        with self.assertRaises(ModelAdapterError) as ctx:
+            gw.enable_cloud_provider(provider_name="openai", h01_approved=False, egress_allowed=True, quota_micro_usd=10000)
+        self.assertIn("EXTERNAL_PROVIDER_EGRESS_HOLD", ctx.exception.code)
+        gw.enable_cloud_provider(provider_name="openai", h01_approved=True, egress_allowed=True, quota_micro_usd=10000)
+
+        # Metadata / non-allowlisted host blocked
+        with self.assertRaises(ModelAdapterError):
+            egress.validate_url("https://169.254.169.254/latest/meta-data")
+        with self.assertRaises(ModelAdapterError):
+            egress.validate_url("https://evil.example.com/v1")
+
+        # OAuth lifecycle + grant + quota + audit
+        oauth.start_authorization(tenant_id="t1", provider="github", state="st-1", scopes=("repo:read",))
+        conn = oauth.complete_callback(state="st-1", token_material="secret-token-value")
+        self.assertTrue(conn["token_digest"].startswith("sha256:"))
+        res = gw.invoke_external_service(
+            tenant_id="t1", agent_id="agent-1", provider="openai", endpoint_url="https://api.openai.com/v1/responses",
+            grant_active=True, estimated_cost_micro_usd=4000, require_oauth=False,
+        )
+        self.assertEqual(res["outcome"], "ALLOWED_SIMULATED")
+        self.assertEqual(len(gw.audit_log), 1)
+        with self.assertRaises(ModelAdapterError) as qctx:
+            gw.invoke_external_service(
+                tenant_id="t1", agent_id="agent-1", provider="openai", endpoint_url="https://api.openai.com/v1/responses",
+                grant_active=True, estimated_cost_micro_usd=7000, require_oauth=False,
+            )
+        self.assertEqual(qctx.exception.code, "PROVIDER_QUOTA_EXCEEDED")
