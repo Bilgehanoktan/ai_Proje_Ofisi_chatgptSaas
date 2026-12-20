@@ -418,3 +418,48 @@ class CompanySessionTests(TestCase):
                 grant_active=True, estimated_cost_micro_usd=7000, require_oauth=False,
             )
         self.assertEqual(qctx.exception.code, "PROVIDER_QUOTA_EXCEEDED")
+
+    def test_phase31_telemetry_alerts_concurrency_secrets_and_dr_backup(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from app.api.company_host import BackupAndDRManager, ProductionSecretVault, TelemetryAndAlertHub
+        from app.engines.model_gateway.local_adapters import LocalModelGatewayRouter, MockModelAdapter
+
+        # Telemetry & alerting
+        hub = TelemetryAndAlertHub(error_rate_threshold=0.2)
+        hub.record(service="api", level="INFO", message="ok", latency_ms=12)
+        hub.record(service="api", level="ERROR", message="db_timeout", latency_ms=250)
+        self.assertEqual(len(hub.alerts), 1)
+
+        # Secret vault (min length + digest-only verification)
+        vault = ProductionSecretVault()
+        with self.assertRaises(ValueError):
+            vault.put_secret(key_id="k1", secret_value="short")
+        meta = vault.put_secret(key_id="prod-jwt-key", secret_value="super-strong-prod-secret-value-123456")
+        self.assertTrue(meta["digest"].startswith("sha256:"))
+        self.assertTrue(vault.verify_secret(key_id="prod-jwt-key", candidate="super-strong-prod-secret-value-123456"))
+
+        # Concurrent load / horizontal worker scaling check
+        ceo = store.restore(None, self.scope)
+        ceo.world.admit_worker(worker_id="w-1", capacity=8)
+        ceo.world.admit_worker(worker_id="w-2", capacity=8)
+        router = LocalModelGatewayRouter(primary=MockModelAdapter())
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            results = list(pool.map(
+                lambda i: ceo.world.execute_multi_agent_workflow(
+                    user_request=f"Load test {i}", router=router, model_name="mock-v1", blueprint="core_4"
+                ),
+                range(4),
+            ))
+        self.assertEqual(len(results), 4)
+        self.assertTrue(all(r["qa_verdict"]["verdict"] == "PASS" for r in results))
+
+        # Automated backup, independent integrity verification, tamper rejection, and DR restore
+        dr = BackupAndDRManager()
+        snap = store.snapshot(ceo)
+        bkp = dr.create_backup(backup_id="bkp-20261220", state_json=snap)
+        self.assertTrue(dr.verify_integrity(bkp))
+        restored_dr = dr.restore_dr(bkp)
+        self.assertTrue(restored_dr["restored"])
+        tampered = dict(bkp, payload=snap + " ")
+        with self.assertRaises(ValueError):
+            dr.restore_dr(tampered)

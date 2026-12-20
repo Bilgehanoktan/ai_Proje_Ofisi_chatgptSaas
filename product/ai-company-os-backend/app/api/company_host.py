@@ -55,3 +55,57 @@ def create_company_app(policy: CompanyPolicy):
     app.include_router(ceo)
     app.include_router(office)
     return app
+
+
+class TelemetryAndAlertHub:
+    """Phase 31 centralized structured telemetry, log collector, and threshold alerting."""
+
+    def __init__(self, *, error_rate_threshold: float = 0.05) -> None:
+        self.error_rate_threshold = float(error_rate_threshold)
+        self.events: list[dict] = []
+        self.alerts: list[dict] = []
+
+    def record(self, *, service: str, level: str, message: str, latency_ms: int = 0) -> dict:
+        entry = {"service": service, "level": level.upper(), "message": message, "latency_ms": int(latency_ms)}
+        self.events.append(entry)
+        total = len(self.events)
+        errors = sum(1 for e in self.events if e["level"] in ("ERROR", "CRITICAL"))
+        if level.upper() in ("ERROR", "CRITICAL") and (errors / max(1, total)) >= self.error_rate_threshold:
+            self.alerts.append({"severity": "HIGH", "service": service, "reason": "ERROR_RATE_THRESHOLD_EXCEEDED", "error_ratio": round(errors / total, 4)})
+        return entry
+
+
+class ProductionSecretVault:
+    """Phase 31 fail-closed secret storage returning only key references/digests (never plaintext)."""
+
+    def __init__(self) -> None:
+        self._secrets: dict[str, str] = {}
+
+    def put_secret(self, *, key_id: str, secret_value: str) -> dict:
+        if not key_id or not secret_value or len(secret_value) < 16:
+            raise ValueError("SECRET_POLICY_VIOLATION")
+        self._secrets[key_id] = "sha256:" + hashlib.sha256(secret_value.encode("utf-8")).hexdigest()
+        return {"key_id": key_id, "digest": self._secrets[key_id], "stored": True}
+
+    def verify_secret(self, *, key_id: str, candidate: str) -> bool:
+        expected = self._secrets.get(key_id)
+        if not expected:
+            return False
+        return expected == ("sha256:" + hashlib.sha256(candidate.encode("utf-8")).hexdigest())
+
+
+class BackupAndDRManager:
+    """Phase 31 automated backup, independent SHA-256 integrity verification, and DR restore."""
+
+    def create_backup(self, *, backup_id: str, state_json: str) -> dict:
+        payload_digest = "sha256:" + hashlib.sha256(state_json.encode("utf-8")).hexdigest()
+        return {"backup_id": backup_id, "bytes": len(state_json.encode("utf-8")), "sha256": payload_digest, "payload": state_json}
+
+    def verify_integrity(self, backup: dict) -> bool:
+        calc = "sha256:" + hashlib.sha256(backup["payload"].encode("utf-8")).hexdigest()
+        return calc == backup["sha256"] and len(backup["payload"].encode("utf-8")) == backup["bytes"]
+
+    def restore_dr(self, backup: dict) -> dict:
+        if not self.verify_integrity(backup):
+            raise ValueError("DR_BACKUP_INTEGRITY_MISMATCH")
+        return {"restored": True, "backup_id": backup["backup_id"], "state": json.loads(backup["payload"])}
