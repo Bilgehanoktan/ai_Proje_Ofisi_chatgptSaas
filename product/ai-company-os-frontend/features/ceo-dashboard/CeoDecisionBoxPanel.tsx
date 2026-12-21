@@ -100,12 +100,12 @@ export default function CeoDecisionBoxPanel({
   }
 
   return (
-    <section className="panel" aria-label="CEO-03 Karar Kutusu" data-testid="ceo-decision-box">
+    <section className="panel" aria-label="Kararlar" data-testid="ceo-decision-box">
       <div className="bar">
         <div>
-          <h2>CEO-03 Karar Kutusu</h2>
+          <h2>Kararlar</h2>
           <p className="sub">
-            Yalnızca H01 insan onayı gerektiren kritik kararlar burada toplanır. Otomatik imza kapalıdır; her karar gerekçe ve revizyon kilidiyle kaydedilir.
+            Onayınızı bekleyen işleri inceleyin. Her karar için gerekçe gerekir.
           </p>
         </div>
         <span className="pill" data-testid="ceo-decision-pending-pill">

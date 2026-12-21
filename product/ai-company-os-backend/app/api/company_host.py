@@ -52,8 +52,30 @@ def create_company_app(policy: CompanyPolicy):
         raise ValueError("SERVER_PLAN_REQUIRED")
     app = FastAPI()
     app.state.company_policy = policy
+    from time import monotonic
+    app.state.company_metrics = TelemetryAndAlertHub()
+
+    @app.middleware("http")
+    async def collect(request, call_next):
+        start = monotonic()
+        status = 500
+        try:
+            response = await call_next(request)
+            status = response.status_code
+            return response
+        finally:
+            # Only category, latency and status. Do not retain bodies or URL parameters.
+            hub = app.state.company_metrics
+            hub.record(service="company", level="ERROR" if status >= 500 else "INFO",
+                       message=str(status), latency_ms=int(1000*(monotonic()-start)))
+            del hub.events[:-1000]
+            del hub.alerts[:-100]
     app.include_router(ceo)
     app.include_router(office)
+    if policy.tenant_connect is not None:
+        from app.api.saas_self_serve_router import router as accounts
+        app.state.tenant_connect = policy.tenant_connect
+        app.include_router(accounts)
     return app
 
 

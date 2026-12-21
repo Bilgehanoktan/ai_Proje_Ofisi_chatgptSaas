@@ -231,6 +231,8 @@ function stateColor(state: string): string {
 /** DEC-28B & R05 Interactive Multi-Floor Virtual Office & Multi-Agent System Command Center. */
 export default function MultiFloorOfficeCenter({compact = false}: {compact?: boolean}) {
   const uid = useId();
+  const [preview, setPreview] = useState(false);
+  const [sampleRoute, setSampleRoute] = useState<RouteStep[]>([]);
   const [overview, setOverview] = useState<WorldOverview | null>(null);
   const [selectedFloorId, setSelectedFloorId] = useState<string>('floor-0');
   const [floorSnapshot, setFloorSnapshot] = useState<FloorSnapshot | null>(null);
@@ -319,9 +321,59 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
   }, [loadFloorSnapshot, selectedFloorId]);
 
   useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('preview') === 'atelier') {
+      setPreview(true);
+      const controller = new AbortController();
+      fetch('/atelier-preview.json', {signal:controller.signal, cache:'no-store'})
+        .then(r => { if (!r.ok) throw Error(); return r.json(); })
+        .then(data => {
+          if (controller.signal.aborted) return;
+          setOverview(data.overview);
+          setFloorCache(data.floors);
+          setFloorSnapshot(data.floors['floor-0']);
+          setSampleRoute(data.route.steps);
+        }).catch(() => { if (!controller.signal.aborted) setErrorMsg('PREVIEW_UNAVAILABLE'); });
+      return () => controller.abort();
+    }
     void refreshWorld('floor-0');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get('preview') === 'atelier') return;
+    let cursor=0, stopped=false, running=false;
+    const controller = new AbortController();
+    const sync = async () => {
+      if (running || stopped || document.hidden) return;
+      running=true;
+      try {
+        const response=await fetch('/api/office/projection?since='+cursor,
+          {cache:'no-store',signal:controller.signal});
+        if (!response.ok) {
+          if (!stopped && (response.status===401 || response.status===403)) setOverview(null);
+          cursor=0;
+          return;
+        }
+        const projection=await response.json();
+        if (stopped) return;
+        if (cursor!==projection.last_seq || projection.resynced) {
+          await refreshWorld(selectedFloorId);
+          cursor=projection.last_seq;
+        }
+      } catch {cursor=0;}
+      finally {running=false;}
+    };
+    const timer=window.setInterval(sync,5000);
+    window.addEventListener('online',sync);
+    document.addEventListener('visibilitychange',sync);
+    return () => {
+      stopped=true;
+      controller.abort();
+      window.clearInterval(timer);
+      window.removeEventListener('online',sync);
+      document.removeEventListener('visibilitychange',sync);
+    };
+  },[refreshWorld,selectedFloorId]);
 
   // B-AT-16: Switching floor clears prior floor visual state & lazy-loads ONLY selected floor snapshot
   async function handleSelectFloor(floorId: string) {
@@ -330,10 +382,12 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
     setFloorSnapshot(null);
     setRouteSteps([]);
     setRouteSummary(null);
+    if (preview) {setSearchQuery("");setSearchResult(null);setFloorSnapshot(floorCache[floorId] ?? null); return;}
     await loadFloorSnapshot(floorId);
   }
 
   async function handleExecuteMultiAgent() {
+    if (preview) {setErrorMsg('PREVIEW_READ_ONLY'); return;}
     setRunning(true);
     setErrorMsg(null);
     setStatusMsg(null);
@@ -371,6 +425,7 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
   }
 
   async function handleTransitionFloor(floor: FloorSummary) {
+    if (preview) {setErrorMsg('PREVIEW_READ_ONLY'); return;}
     const next = NEXT_LIFECYCLE_STEP[floor.lifecycle];
     if (!next || !overview) return;
     setErrorMsg(null);
@@ -402,6 +457,7 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
   }
 
   async function handleCrossFloorTransfer(agent: FloorAgent) {
+    if (preview) {setErrorMsg('PREVIEW_READ_ONLY'); return;}
     if (!overview) return;
     setErrorMsg(null);
     setStatusMsg(null);
@@ -458,6 +514,12 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
   }
 
   async function handleComputeCrossFloorRouteDemo() {
+    if (preview) {
+      if (selectedFloorId !== 'floor-0') {setErrorMsg('PREVIEW_ROUTE_FLOOR_0'); return;}
+      setRouteSteps(sampleRoute.filter(s => s.floor_id === selectedFloorId));
+      setRouteSummary('Katlar arası rota \u00b7 ' + sampleRoute.length + ' d\u00fc\u011f\u00fcm \u00b7 Kat 0 \u2192 Kat 2');
+      return;
+    }
     if (!overview) return;
     setErrorMsg(null);
     try {
@@ -496,6 +558,13 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
 
   async function handleSearch(q: string) {
     setSearchQuery(q);
+    if (preview) {
+      const term=q.trim().toLocaleLowerCase('tr');
+      const agents=Object.values(floorCache).flatMap(f=>f.agents.filter(a=>
+        [f.floor.name,a.display_name,a.department_name,a.role].join(' ').toLocaleLowerCase('tr').includes(term)));
+      setSearchResult(term?{query:q,agents,agent_count:agents.length,floor_count:new Set(agents.map(a=>a.floor_id)).size}:null);
+      return;
+    }
     if (!q.trim()) {
       setSearchResult(null);
       return;
@@ -560,17 +629,14 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
     >
       <div className="bar">
         <div>
-          <div className="eyebrow">DEC-28B & R05 · ÇOK KATLI & ÇOKLU AJAN SİSTEMİ</div>
-          <h2>
-            {compact
-              ? 'Çok Katlı Ofis & Çoklu Ajan Geçişi'
-              : 'Çok Katlı AI Şirketi Binası & Çoklu Ajan Orkestrasyonu'}
-          </h2>
+          <h2>Katlar ve ekip</h2>
         </div>
+        {preview && <a className="pill" href="/office">Şirket ofisine geç</a>}
+        {!preview && !overview && <a className="pill" href="/office?preview=atelier">Örnek ofisi aç →</a>}
         <span className="pill" data-testid="multi-floor-connectivity-pill">
-          {connectivity === 'FRESH'
+          {preview ? 'Örnek ofis · Salt okunur' : overview && connectivity === 'FRESH'
             ? `CANLI · ${overview?.active_revision ?? 'rev-1'} · seq ${overview?.last_applied_seq ?? 0}`
-            : 'STALE · YENİDEN EŞİTLEME GEREKLİ'}
+            : 'Canlı bağlantı yok'}
         </span>
       </div>
 
@@ -596,9 +662,8 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
         <div style={{fontSize: '0.8rem', opacity: 0.85}}>
           Aktif Kat: <strong>{overview?.active_floor_count ?? 0}</strong>/{overview?.floor_count ?? 0}
           {' · '}
-          Yetkili Ajan: <strong>{overview?.visible_agent_count ?? 0}</strong>
-          {' · '}
-          Harcama: <strong>0 USD</strong>
+          Ajan: <strong>{overview?.visible_agent_count ?? 0}</strong>
+
         </div>
       </div>
 
@@ -606,9 +671,9 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
       <div style={{display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.75rem', alignItems: 'center'}}>
         <input
           type="search"
-          aria-label="Yetkili kat, departman veya ajan ara"
+          aria-label="Kat, departman veya ajan ara"
           data-testid="multi-floor-search-input"
-          placeholder="Yetkili kat, departman veya ajan ara..."
+          placeholder="Kat, departman veya ajan ara..."
           value={searchQuery}
           onChange={e => void handleSearch(e.target.value)}
           style={{
@@ -636,12 +701,12 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
         >
           2D Kat Planı
         </button>
-        <button type="button" onClick={() => void handleComputeCrossFloorRouteDemo()} data-testid="r05-route-button">
-          R05 Katlar Arası Portal Rotası Test Et
+        <button type="button" disabled={!overview || (preview && selectedFloorId!=='floor-0')} onClick={() => void handleComputeCrossFloorRouteDemo()} data-testid="r05-route-button">
+          Rotayı göster
         </button>
-        <button type="button" onClick={() => void refreshWorld(selectedFloorId)}>
-          Binayı Yenile
-        </button>
+        {!preview && <button type="button" onClick={() => void refreshWorld(selectedFloorId)}>
+          Binayı yenile
+        </button>}
       </div>
 
       {searchResult && (
@@ -659,7 +724,7 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
                 }
               }}
             >
-              {a.display_name} ({a.floor_id ?? 'atanmamış'})
+              {a.display_name} ({overview?.floors.find(f=>f.floor_id===a.floor_id)?.name.split(' · ')[0] ?? 'Atanmamış'})
             </button>
           ))}
         </div>
@@ -683,7 +748,7 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
               data-testid={`floor-tab-${f.floor_id}`}
               onClick={() => void handleSelectFloor(f.floor_id)}
             >
-              {f.name} · [{f.lifecycle}] ({f.visible_agent_count} ajan)
+              {f.name} {f.lifecycle==='PLANNED'&&!f.name.includes('Planlanan')?'· Planlanan':''} ({f.visible_agent_count})
             </button>
           );
         })}
@@ -706,7 +771,7 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
       )}
 
       {/* Floor Lifecycle Advancement Bar for non-ACTIVE floors (B-06.1) */}
-      {selectedFloorSummary && NEXT_LIFECYCLE_STEP[selectedFloorSummary.lifecycle] && (
+      {!preview && selectedFloorSummary && NEXT_LIFECYCLE_STEP[selectedFloorSummary.lifecycle] && (
         <div
           className="notice"
           style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.8rem'}}
@@ -890,7 +955,7 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
             </h3>
             {(floorSnapshot?.agents ?? []).length === 0 ? (
               <p style={{fontSize: '0.82rem', opacity: 0.8}}>
-                Bu katta atanmış aktif ajan yok (boş/planlanan kat otomatik ajan başlatmaz — B-INV-04).
+                Bu kata henüz ajan atanmadı.
               </p>
             ) : (
               <div style={{display: 'grid', gap: '0.45rem'}}>
@@ -908,22 +973,22 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
                     }}
                   >
                     <div style={{fontWeight: 700, fontSize: '0.85rem'}}>
-                      {ag.display_name} · <span style={{color: stateColor(running ? 'RUNNING' : ag.operational_state)}}>{running ? 'RUNNING' : ag.operational_state}</span>
+                      {ag.display_name} · <span style={{color: stateColor(running ? 'RUNNING' : ag.operational_state)}}>{running || ag.operational_state==='RUNNING' ? 'Çalışıyor' : ag.operational_state==='IDLE' ? 'Hazır' : ag.operational_state}</span>
                     </div>
                     <div style={{fontSize: '0.76rem', opacity: 0.85}}>
-                      {ag.department_name} · {ag.room_id} ({ag.station_id})
+                      {ag.department_name}
                     </div>
-                    <div style={{fontSize: '0.73rem', opacity: 0.75}}>
+                    {!preview && selectedAgentId===ag.agent_instance_id && <div style={{fontSize: '0.73rem', opacity: 0.75}}>
                       Token: {ag.last_tokens} · {ag.last_latency_ms} ms
                       {ag.is_real_local_model === true ? ' · Gerçek Yerel AI' : ag.is_real_local_model === false ? ' · Mock' : ''}
-                    </div>
+                    </div>}
                   </button>
                 ))}
               </div>
             )}
           </div>
 
-          {selectedAgent && (
+          {!preview && selectedAgent && (
             <div className="item" data-testid="selected-agent-transfer-box">
               <h3>Seçili Ajan & Katlar Arası Transfer</h3>
               <p style={{fontSize: '0.8rem', marginBottom: '0.4rem'}}>
@@ -960,14 +1025,14 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
         </div>
       </div>
 
-      {/* Multi-Agent Parallel-Wave Multi-Floor Execution Runner */}
+      {!preview && overview && <details><summary>Ekibe görev ver</summary>
       <div
         className="panel"
         style={{marginTop: '0.9rem', border: '1px solid #2a3a59'}}
         data-testid="multi-agent-runner-box"
       >
         <div className="bar">
-          <h3>Çoklu Ajan Paralel Dalga Yürütücüsü (G0 / G1 · R05 Portal Delegasyonu)</h3>
+          <h3>Çoklu görev</h3>
           <span className="pill">
             {lastRun
               ? lastRun.all_real_local_model
@@ -1082,7 +1147,7 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
             </div>
           </div>
         )}
-      </div>
+      </div></details>}
     </section>
   );
 }

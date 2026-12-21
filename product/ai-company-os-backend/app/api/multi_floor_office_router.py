@@ -92,6 +92,17 @@ def _err(exc: MultiFloorEngineError) -> JSONResponse:
     )
 
 
+@router.get("/projection")
+def projection(session: Session, request: Request, since: int = Query(0, ge=0)) -> JSONResponse:
+    world = session.ceo.world
+    scopes = _resolve_visibility_scopes(request)
+    if not since or since > len(world.outbox):
+        data = world.resync_office_from_event_store(allowed_scopes=scopes)
+    else:
+        data = world.build_live_office_projection(allowed_scopes=scopes, since_seq=since)
+    return JSONResponse(data, headers=_NO_STORE)
+
+
 @router.get("/world/overview")
 def world_overview(session: Session, request: Request) -> JSONResponse:
     scopes = _resolve_visibility_scopes(request)

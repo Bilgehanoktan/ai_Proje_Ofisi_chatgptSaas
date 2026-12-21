@@ -81,7 +81,7 @@ class CompanySessionTests(TestCase):
 
     def test_hold_receipt_cannot_dispatch(self):
         from dataclasses import fields
-        self.cur.fetchone.side_effect = [(10,), (0, None), (11,)]
+        self.cur.fetchone.side_effect = [(10,), (0, None), (11,), (100,)]
         self.cur.rowcount = 1
         def bind(ctx, digest, payload):
             values = {f.name:"sample" for f in fields(store.T03WorkItemPersistCommand)}
@@ -130,7 +130,7 @@ class CompanySessionTests(TestCase):
         ceo.world.record_budget_spend(project_id="project", agent_id="agent-orchestrator-0",
                                       task_key="wi-1:t1", amount_micro_usd=35000)
         encoded = json.loads(store.snapshot(ceo))
-        self.cur.fetchone.side_effect = [(10,), (1, encoded)]
+        self.cur.fetchone.side_effect = [(10,), (1, encoded), (35000,)]
         self.app.state.company_policy = store.CompanyPolicy(
             lambda: self.db, self.scope, "project", "issuer", "owner", 3, 96, 40000, MagicMock(),
             max_company_budget_micro_usd=40000, max_project_budget_micro_usd=40000)
@@ -142,7 +142,7 @@ class CompanySessionTests(TestCase):
 
     def test_authorized_dispatch_completes_directive_and_reloads_dag(self):
         from dataclasses import fields, replace
-        self.cur.fetchone.side_effect = [(10,), (0, None), (11,)]
+        self.cur.fetchone.side_effect = [(10,), (0, None), (11,), (100,)]
         self.cur.rowcount = 1
         saved = {}
         def bind(ctx, digest, payload):
@@ -257,7 +257,7 @@ class CompanySessionTests(TestCase):
             blueprint="multi_floor_company",
         )
         encoded = json.loads(store.snapshot(ceo))
-        self.cur.fetchone.side_effect = [(10,), (1, encoded)]
+        self.cur.fetchone.side_effect = [(10,), (1, encoded), (35000,)]
         r_proj = self.client.get("/api/v1/office/live/projection?since_seq=0", headers=self.headers)
         self.assertEqual(r_proj.status_code, 200)
         proj = r_proj.json()

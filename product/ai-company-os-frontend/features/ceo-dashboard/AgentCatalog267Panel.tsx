@@ -86,6 +86,9 @@ export default function AgentCatalog267Panel({onAgentHired}: {onAgentHired?: () 
       });
       if (res.status === 200) {
         setCatalog((await res.json()) as CatalogResponse);
+      } else if (res.status===401 || res.status===403) {
+        setCatalog(null);
+        setErrorMsg('Ekibi görmek için yetkili şirket oturumu gerekiyor.');
       }
     } catch {
       setErrorMsg('CATALOG_BACKEND_UNREACHABLE');
@@ -138,47 +141,21 @@ export default function AgentCatalog267Panel({onAgentHired}: {onAgentHired?: () 
     <section className="panel" aria-label="267 Uzman Ajan ve 18 Departman Kataloğu" data-testid="agent-catalog-267-panel">
       <div className="bar">
         <div>
-          <h2>267 Uzman Ajan & 18 Departman Kataloğu (DEC-28B G5)</h2>
+          <h2>Uzman bul</h2>
           <p className="sub">
             Katalog kapasitesi (267 uzman profili), ofisteki aktif yerleşim ve eşzamanlı run kotası birbirinden ayrıdır (B-01.3). İstediğiniz uzmanı H01 DEC-22A onayıyla aktif bir kata yerleştirebilirsiniz.
           </p>
         </div>
         <span className="pill" data-testid="catalog-267-count-pill">
           Toplam: {catalog?.catalog_total ?? 267} Ajan · {catalog?.departments_total ?? 18} Departman · Ofiste Aktif:{' '}
-          {catalog?.active_in_office_total ?? 8}
+          {catalog?.active_in_office_total ?? '—'}
         </span>
       </div>
 
-      {/* 18 Department Filter Pills */}
-      <div className="dept-pill-strip" data-testid="catalog-18-departments">
-        <button
-          type="button"
-          aria-pressed={department === ''}
-          onClick={() => {
-            setDepartment('');
-            setPage(1);
-          }}
-        >
-          Tümü ({catalog?.catalog_total ?? 267})
-        </button>
-        {departments.map(d => (
-          <button
-            key={d.slug}
-            type="button"
-            aria-pressed={department === d.slug}
-            data-testid={`dept-filter-${d.slug}`}
-            onClick={() => {
-              setDepartment(d.slug);
-              setPage(1);
-            }}
-          >
-            <span className="ceo-dot" style={{background: d.color_token}} />
-            {d.name_tr} ({d.catalog_count})
-            {d.active_in_office_count > 0 ? ` · ${d.active_in_office_count} aktif` : ''}
-          </button>
-        ))}
-      </div>
-
+      <label>Departman <select data-testid="catalog-18-departments" value={department} onChange={e=>{setDepartment(e.target.value);setPage(1)}}>
+        <option value="">Tüm departmanlar</option>
+        {departments.map(d=><option key={d.slug} value={d.slug}>{d.name_tr} ({d.catalog_count})</option>)}
+      </select></label>
       {/* Search + Filters + Target Floor Selector */}
       <div className="ceo-catalog-toolbar">
         <input

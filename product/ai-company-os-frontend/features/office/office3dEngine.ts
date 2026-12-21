@@ -300,6 +300,7 @@ export function projectPoint3D(
 }
 
 type DrawCmd = {
+  ghost?: boolean;
   depth: number;
   draw: (ctx: CanvasRenderingContext2D) => void;
 };
@@ -1013,7 +1014,10 @@ export function renderOffice3DFrame(params: {
   });
 
   // Render each visible 3D floor layer
+  const focusIndex = visibleLayers.find(l => l.floor_id === selectedFloorId)?.floor_index;
   for (const layer of visibleLayers) {
+    const layerStart = cmds.length;
+    const ghost = towerMode && isAtelier && focusIndex !== undefined && layer.floor_index > focusIndex;
     const fz = zOfLayer(layer);
     const isSelFloor = layer.floor_id === selectedFloorId;
     const isPlanned = layer.lifecycle !== 'ACTIVE';
@@ -1480,6 +1484,11 @@ export function renderOffice3DFrame(params: {
       });
     }
 
+    // Fade geometry above the selected floor but keep every floor label legible.
+    if (ghost) {
+      for (let i = layerStart; i < cmds.length; i++) cmds[i].ghost = true;
+    }
+
     // Floor wing label in 3D Tower mode
     if (towerMode) {
       const ftag = proj({x: -3.2, y: 4.1, z: fz + 0.4});
@@ -1543,7 +1552,14 @@ export function renderOffice3DFrame(params: {
   // Painter's Algorithm sort (far to near)
   cmds.sort((a, b) => a.depth - b.depth);
   for (const cmd of cmds) {
-    cmd.draw(ctx);
+    if (cmd.ghost) {
+      ctx.save();
+      ctx.globalAlpha *= 0.085;
+      cmd.draw(ctx);
+      ctx.restore();
+    } else {
+      cmd.draw(ctx);
+    }
   }
 
   agentHits.sort((a, b) => b.depth - a.depth);
