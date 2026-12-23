@@ -884,7 +884,7 @@ class MultiFloorWorldService:
         concurrent_run_quota: int = 3,
         total_budget_micro_usd: int = 40000,
         max_output_tokens_per_stage: int = 96,
-        timeout_seconds: float = 60.0,
+        timeout_seconds: float = 120.0,
         workitem_id: str | None = None,
         agent_budget_limit_micro_usd: int | None = None,
         task_budget_limit_micro_usd: int | None = None,
@@ -1195,6 +1195,7 @@ class MultiFloorWorldService:
                     "is_real_local_model": res.is_real_local_model,
                     "fallback_used": res.fallback_used,
                     "output_text": res.output_text,
+                    "provenance_digest": res.provenance_digest,
                     "result_digest": completion["result_digest"],
                 })
 
@@ -1227,6 +1228,7 @@ class MultiFloorWorldService:
                 payload={"workitem_id": wi_id, "qa_verdict": qa_verdict["verdict"], "iv_verified": False},
             )
             run_record = {
+                "completed_at_epoch": _now_epoch(),
                 "dag": [{"task_id": tid, "agent_id": aid, "depends_on": list(deps), "kind": kind}
                         for tid, aid, deps, kind in task_specs],
                 "workitem_id": wi_id,
@@ -1390,7 +1392,9 @@ class MultiFloorWorldService:
                 failed_checks.append(f"REQUIREMENT_OR_DEPENDENCY_MISSING:{tid}")
         for s in stage_records:
             digest = str(s.get("result_digest", ""))
-            if not digest.startswith("sha256:") or len(digest) < 16:
+            from app.core.agent_runtime.execution_coordinator import _canonical_sha256
+            payload = {k:s.get(k) for k in ("task_id","output_text","provenance_digest")}
+            if not payload["provenance_digest"] or digest != _canonical_sha256(payload):
                 failed_checks.append(f"TECHNICAL_EVIDENCE_DIGEST_INVALID:{s.get('task_id')}")
             if not s.get("provider") or not s.get("model_name") or not s.get("agent_instance_id"):
                 failed_checks.append(f"SOURCE_PROVENANCE_MISSING:{s.get('task_id')}")

@@ -16,6 +16,20 @@ from app.core.transaction.postgres_t03_workitem_store import T03Scope, T03WorkIt
 from app.engines.office_engine.postgres_multi_floor_store import _apply_scope, _emit_outbox, _write_audit
 
 
+def consume_dispatch_admission(cur, ctx, receipt, payload):
+    """Only an independent issuer may insert admissions. Runtime can consume once."""
+    if receipt.idempotent_replay:
+        return False
+    cur.execute("""UPDATE company_dispatch_admission SET consumed_by=%s
+        WHERE (tenant_id,company_id,environment_id,project_id,principal_id,
+               authz_revision,session_id,request_digest)=(%s,%s,%s,%s,%s,%s,%s,%s)
+          AND consumed_by IS NULL AND expires_at>clock_timestamp()
+        RETURNING consumed_by""",
+        (receipt.workitem_id,ctx.scope.tenant_id,ctx.scope.company_id,ctx.scope.environment_id,
+         ctx.project_id,ctx.principal_id,ctx.authz_revision,ctx.session_id,receipt.request_digest))
+    return cur.fetchone() == (receipt.workitem_id,)
+
+
 @dataclass(frozen=True)
 class CompanyPolicy:
     connect: Callable
@@ -33,6 +47,12 @@ class CompanyPolicy:
     max_agent_budget_micro_usd: int | None = None
     max_task_budget_micro_usd: int | None = None
     authorize_dispatch: Callable | None = None
+    plan_id: str = "FREE_LOCAL"
+    external_gateway: Any | None = None
+    tenant_connect: Callable | None = None
+    worker_capacity: int | None = None
+    memory_departments: frozenset[str] = frozenset()
+    report_skills: frozenset[str] = frozenset()
 
 
 @dataclass
@@ -49,6 +69,8 @@ class CompanySession:
     max_agent_budget: int | None = None
     max_task_budget: int | None = None
     t1_dispatch_authorized: bool = False
+    memory_departments: frozenset[str] = frozenset()
+    report_skills: frozenset[str] = frozenset()
 
     def check_limits(self, parallel, tokens):
         if not 1 <= parallel <= self.max_parallel or tokens > self.max_stage_tokens:
@@ -60,7 +82,8 @@ def snapshot(ceo):
     for name in ("rooms", "stations"):
         world[name] = [[*key, value] for key, value in world[name].items()]
     return json.dumps(dict(version=1, world=world, hired=ceo.hired_catalog_map,
-                           directives=ceo.directives, pending=ceo.pending_workitems, decisions=ceo.decisions), allow_nan=False)
+                           operations_halted=ceo.operations_halted, halt_reason=ceo.halt_reason,
+                           operation_plans=ceo.operation_plans, directives=ceo.directives, pending=ceo.pending_workitems, decisions=ceo.decisions), allow_nan=False)
 
 
 def restore(data, scope):
@@ -81,6 +104,9 @@ def restore(data, scope):
         if key in ("rooms", "stations"):
             value = {(a, b): item for a, b, item in value}
         setattr(world, key, value)
+    ceo.operations_halted = data.get("operations_halted", False)
+    ceo.halt_reason = data.get("halt_reason")
+    ceo.operation_plans = data.get("operation_plans", [])
     ceo.hired_catalog_map = data["hired"]
     ceo.directives = data["directives"]
     ceo.pending_workitems = data["pending"]
@@ -149,6 +175,12 @@ def company_session(request: Request, _payload=Depends(capture_payload)):
                 if (ctx.scope != scope or ctx.project_id != policy.project or
                         ctx.principal_kind != "HUMAN" or ctx.role_name != "CEO" or not policy.h01 or ctx.principal_id != policy.h01):
                     raise HTTPException(403, "COMPANY_DENIED")
+                if policy.tenant_connect is not None:
+                    cur.execute("SELECT 1 FROM active_company_owner WHERE "
+                                "(tenant_id,company_id,environment_id,project_id,principal_id)=(%s,%s,%s,%s,%s)",
+                                (*key,ctx.principal_id))
+                    if not cur.fetchone():
+                        raise HTTPException(403, "ACTIVE_OWNER_LINK_REQUIRED")
                 cur.execute("INSERT INTO company_world VALUES (%s,%s,%s,%s,0,NULL) ON CONFLICT DO NOTHING", key)
                 cur.execute("SELECT revision, state FROM company_world WHERE "
                             "(tenant_id,company_id,environment_id,project_id)=(%s,%s,%s,%s) FOR UPDATE", key)
@@ -160,9 +192,13 @@ def company_session(request: Request, _payload=Depends(capture_payload)):
                 previous = (len(ceo.world.outbox), len(ceo.world.audit_log)) if data else (0, 0)
                 session = CompanySession(ceo, ctx.principal_id, policy.max_parallel,
                                          policy.max_stage_tokens, policy.max_budget_micro_usd,
+                                         memory_departments=policy.memory_departments,
+                                         report_skills=policy.report_skills,
                                          max_agent_budget=policy.max_agent_budget_micro_usd,
                                          max_task_budget=policy.max_task_budget_micro_usd)
                 if route.endswith(("/dispatch", "/execute")):
+                    if ceo.operations_halted:
+                        raise HTTPException(423, "OPERATIONS_HALTED")
                     # The canonical receipt is HOLD until separate dispatch admission.
                     payload = request.state.company_payload
                     key_name = "directive" if route.endswith("/dispatch") else "user_request"
@@ -180,7 +216,19 @@ def company_session(request: Request, _payload=Depends(capture_payload)):
                         if field in payload and (type(payload[field]) is not int or
                                                  not minimum <= payload[field] <= maximum):
                             raise HTTPException(403, "COMPANY_LIMIT")
+                    if policy.worker_capacity is not None:
+                        if not 1 <= policy.worker_capacity <= policy.max_parallel:
+                            raise HTTPException(503, "INVALID_WORKER_POLICY")
+                        ceo.world.admit_worker(worker_id="local-runtime", capacity=policy.worker_capacity)
                     requested_budget = payload.get("total_budget_micro_usd", min(40000, policy.max_budget_micro_usd))
+                    if policy.max_company_budget_micro_usd is not None:
+                        cur.execute("INSERT INTO company_spend (tenant_id,company_id,environment_id) "
+                                    "VALUES (%s,%s,%s) ON CONFLICT DO NOTHING", key[:3])
+                        cur.execute("SELECT amount FROM company_spend WHERE "
+                                    "(tenant_id,company_id,environment_id)=(%s,%s,%s) FOR UPDATE", key[:3])
+                        shared_spent = cur.fetchone()[0]
+                        if shared_spent + requested_budget > policy.max_company_budget_micro_usd:
+                            raise HTTPException(403, "COMPANY_CUMULATIVE_BUDGET_EXCEEDED")
                     try:
                         ceo.world.check_cumulative_budget(
                             project_id=policy.project,
@@ -202,9 +250,9 @@ def company_session(request: Request, _payload=Depends(capture_payload)):
                         expected_issuer_ref=policy.issuer, command=cmd)
                     if receipt.workitem_id != cmd.workitem_id or receipt.request_digest != digest:
                         raise HTTPException(409, "RECEIPT_MISMATCH")
-                    dispatch_allowed = bool(receipt.dispatch_allowed)
-                    if not dispatch_allowed and policy.authorize_dispatch is not None:
-                        dispatch_allowed = bool(policy.authorize_dispatch(cur, ctx, receipt, payload))
+                    dispatch_allowed = receipt.dispatch_allowed is True
+                    if not receipt.idempotent_replay and not dispatch_allowed and policy.authorize_dispatch is not None:
+                        dispatch_allowed = policy.authorize_dispatch(cur, ctx, receipt, payload) is True
                     session.workitem_id = receipt.workitem_id
                     session.hold = not dispatch_allowed or receipt.idempotent_replay
                     session.t1_dispatch_authorized = not session.hold
@@ -213,11 +261,25 @@ def company_session(request: Request, _payload=Depends(capture_payload)):
                             "workitem_id": receipt.workitem_id, "outcome": "HOLD",
                             "request_digest": digest, "event_id": receipt.event_id,
                             "directive": payload.get("directive", payload.get("user_request"))}
+                prior_spent = ceo.world.budget_ledger["company_spent_micro_usd"]
                 yield session
                 if session.rejected:
                     db.rollback()
                     return
                 if write:
+                    spent = ceo.world.budget_ledger["company_spent_micro_usd"] - prior_spent
+                    if spent:
+                        if spent < 0 or not session.t1_dispatch_authorized or spent > requested_budget:
+                            raise HTTPException(403, "SPEND_DENIED")
+                        cur.execute("INSERT INTO company_spend VALUES (%s,%s,%s,%s) "
+                                    "ON CONFLICT (tenant_id,company_id,environment_id) DO UPDATE "
+                                    "SET amount=company_spend.amount+excluded.amount RETURNING amount",
+                                    (*key[:3],spent))
+                        total = cur.fetchone()[0]
+                        if policy.max_company_budget_micro_usd is not None and total > policy.max_company_budget_micro_usd:
+                            raise HTTPException(403, "COMPANY_CUMULATIVE_BUDGET_EXCEEDED")
+                    # A bounded, restart-safe projection cursor belongs to this project.
+                    ceo.world.consume_outbox_events(consumer_id="office-ui", limit=1000)
                     append_changes(cur, scope, policy.project, ceo.world, previous)
                     cur.execute("UPDATE company_world SET state=%s::jsonb, revision=revision+1 WHERE "
                                 "(tenant_id,company_id,environment_id,project_id)=(%s,%s,%s,%s)",

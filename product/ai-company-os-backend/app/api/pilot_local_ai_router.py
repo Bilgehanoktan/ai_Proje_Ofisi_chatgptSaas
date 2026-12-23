@@ -53,6 +53,16 @@ def _resolve_ollama_adapter() -> OllamaLocalAdapter:
 
 @router.post("/run")
 def run_pilot_task(body: dict[str, Any]) -> JSONResponse:
+    return _execute(body)
+
+
+@router.post("/guide")
+def guided_task(body: dict[str, Any]):
+    from app.api.pilot_guide import guide
+    return guide(body, _execute)
+
+
+def _execute(body, specialists=None, progress=None):
     if not isinstance(body, dict):
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
     user_request = body.get("user_request", "")
@@ -65,11 +75,14 @@ def run_pilot_task(body: dict[str, Any]) -> JSONResponse:
 
     model_name = str(body.get("model_name", "qwen2.5-coder:3b" if mode == "ollama" else "mock-v1")).strip()
     max_tokens = int(body.get("max_output_tokens_per_stage", 96))
-    if not 16 <= max_tokens <= 256:
+    if not 16 <= max_tokens <= 512:
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_MAX_TOKENS"}, status_code=422, headers=_NO_STORE)
     budget = int(body.get("total_budget_micro_usd", 20000))
     if not 100 <= budget <= 500000:
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BUDGET"}, status_code=422, headers=_NO_STORE)
+    context_hint = body.get("context_hint")
+    if context_hint is not None and not isinstance(context_hint, str):
+        context_hint = None
 
     try:
         adapter = _resolve_ollama_adapter() if mode == "ollama" else MockModelAdapter()
@@ -85,7 +98,10 @@ def run_pilot_task(body: dict[str, Any]) -> JSONResponse:
             qa_reviewer_id="qa-independent-pilot",
             total_budget_micro_usd=budget,
             max_output_tokens_per_stage=max_tokens,
-            timeout_seconds=60.0,
+            timeout_seconds=90.0,
+            specialists=specialists,
+            progress=progress,
+            context_hint=context_hint,
         )
     except ModelAdapterError as exc:
         return JSONResponse({"outcome": "HOLD", "reason": exc.code, "spend_allowed": False}, status_code=503, headers=_NO_STORE)

@@ -1,5 +1,6 @@
 "use client";
 import {useCallback, useEffect, useId, useState} from 'react';
+import FormattedReport from './FormattedReport';
 
 type DeptSummary = {
   department_id: string;
@@ -68,11 +69,10 @@ export default function CeoCommandHeroPanel({
 }) {
   const uid = useId();
   const [summary, setSummary] = useState<CeoSummary | null>(null);
-  const [directive, setDirective] = useState(
-    "Yeni kurumsal SaaS sürümü için mühendislik, güvenlik, pazarlama ve finans aksiyon özetini çıkar."
-  );
+  const [directive, setDirective] = useState('');
+  const [needsLogin,setNeedsLogin] = useState(false);
   const [priority, setPriority] = useState<'STRATEGIC' | 'OPERATIONAL' | 'URGENT'>('STRATEGIC');
-  const [blueprint, setBlueprint] = useState<'multi_floor_company' | 'core_4'>('multi_floor_company');
+  const [blueprint, setBlueprint] = useState<'dynamic' | 'multi_floor_company' | 'core_4'>('dynamic');
   const [mode, setMode] = useState<'ollama' | 'mock'>('ollama');
   const [modelName, setModelName] = useState('qwen2.5-coder:3b');
   const [recommended, setRecommended] = useState<RecommendedSpecialist[]>([]);
@@ -84,7 +84,11 @@ export default function CeoCommandHeroPanel({
     try {
       const res = await fetch('/api/ceo/summary', {method: 'GET', cache: 'no-store'});
       if (res.status === 200) {
+        setNeedsLogin(false);
         setSummary((await res.json()) as CeoSummary);
+      } else if (res.status===401 || res.status===403) {
+        setNeedsLogin(true);
+        setSummary(null);
       }
     } catch {
       // keep prior summary cleanly
@@ -140,7 +144,11 @@ export default function CeoCommandHeroPanel({
         await loadSummary();
         onDataChanged?.();
       } else {
-        setErrorMsg(String(data.reason ?? `HTTP ${res.status}`));
+        if (res.status === 202 && data.outcome === 'HOLD') {
+          setLastDispatch(null);
+          setErrorMsg('Görev kaydedildi. Yürütme yetkisi bekleniyor.');
+          onDataChanged?.();
+        } else setErrorMsg(String(data.reason ?? `HTTP ${res.status}`));
       }
     } catch {
       setErrorMsg('CEO_BACKEND_UNREACHABLE');
@@ -153,15 +161,15 @@ export default function CeoCommandHeroPanel({
     <section className="ceo-hero" aria-label="CEO Stratejik Komuta Merkezi" data-testid="ceo-command-hero">
       <div className="ceo-hero-head">
         <div>
-          <h2 className="ceo-hero-title">H01 İnsan CEO · Stratejik Komuta Masası</h2>
+          <h2 className="ceo-hero-title">Şirket görevi</h2>
           <p className="ceo-hero-sub">
-            18 departmanlık 267 uzman ajan kataloğunu yönetin, çok katlı paralel dalga görevleri başlatın ve bekleyen kararları onaylayın.
+            Hedefinizi yazın, ekibinizi seçin ve sonucu inceleyin.
           </p>
         </div>
         <div className="ceo-hero-actions">
           {onOpenCatalog && (
             <button type="button" className="btn-accent" data-testid="hero-open-catalog-btn" onClick={onOpenCatalog}>
-              267 Uzman Ajan Kataloğu
+              Ekipten uzman seç
             </button>
           )}
           {onOpenDecisions && (
@@ -172,7 +180,8 @@ export default function CeoCommandHeroPanel({
         </div>
       </div>
 
-      {/* 4 Crisp Live Executive KPIs */}
+      {needsLogin && <p role="status" className="notice">Görev göndermek için yetkili şirket oturumu gerekiyor. <a href="/office?preview=atelier">Örnek ofisi gez →</a></p>}
+      {summary && <details><summary>Şirket göstergeleri</summary>
       <div className="ceo-kpi-grid" data-testid="ceo-live-kpis">
         <article className="ceo-kpi-card">
           <span className="ceo-kpi-label">Katalog Uzman Kadrosu</span>
@@ -206,23 +215,23 @@ export default function CeoCommandHeroPanel({
         </article>
       </div>
 
-      {/* CEO Directive Composer + Live 267-Catalog Auto-Matching */}
+      </details>}
       <div className="ceo-directive-box">
         <div className="bar" style={{marginBottom: '0.55rem'}}>
           <label htmlFor={`${uid}-dir`} style={{fontWeight: 650, fontSize: '0.92rem'}}>
-            Yeni CEO Direktifi
+            Yeni görev
           </label>
-          <span className="ceo-badge-soft">Ücretsiz Yerel Ollama · Paralel Çok Katlı Yürütme</span>
+          <span className="ceo-badge-soft">Yerel model</span>
         </div>
         <textarea
           id={`${uid}-dir`}
-          data-testid="ceo-directive-input"
+          data-testid="company-directive-input"
           rows={2}
           value={directive}
           onChange={e => setDirective(e.target.value)}
           onBlur={() => void loadRecommendations(directive)}
           className="ceo-textarea"
-          placeholder="Şirket hedefinizi yazın; sistem 267 uzman arasından ilgili departmanları eşleştirir..."
+          placeholder="Örn. Yeni ürün için bir haftalık satış planı hazırla."
         />
 
         {recommended.length > 0 && (
@@ -238,7 +247,7 @@ export default function CeoCommandHeroPanel({
         )}
 
         <div className="chips" style={{marginTop: '0.7rem', alignItems: 'center'}}>
-          <select
+          <details><summary>Öncelik, ekip ve model</summary><div className="chips"><select
             aria-label="Direktif önceliği"
             data-testid="ceo-priority-select"
             value={priority}
@@ -252,9 +261,10 @@ export default function CeoCommandHeroPanel({
             aria-label="Yürütme şablonu"
             data-testid="ceo-blueprint-select"
             value={blueprint}
-            onChange={e => setBlueprint(e.target.value as 'multi_floor_company' | 'core_4')}
+            onChange={e => setBlueprint(e.target.value as 'dynamic' | 'multi_floor_company' | 'core_4')}
           >
-            <option value="multi_floor_company">Çok Katlı Şirket (6 Ajan · 3 Kat)</option>
+            <option value="dynamic">Dinamik uzman ekibi</option>
+              <option value="multi_floor_company">Çok Katlı Şirket (6 Ajan · 3 Kat)</option>
             <option value="core_4">Çekirdek Kat (4 Ajan · Kat 0)</option>
           </select>
           <select
@@ -264,7 +274,7 @@ export default function CeoCommandHeroPanel({
             onChange={e => setMode(e.target.value as 'ollama' | 'mock')}
           >
             <option value="ollama">Yerel Ollama (Gerçek AI)</option>
-            <option value="mock">Sentetik Mock (Hızlı)</option>
+            <option value="mock">Deneme (örnek yanıt)</option>
           </select>
           {mode === 'ollama' && (
             <select
@@ -276,28 +286,28 @@ export default function CeoCommandHeroPanel({
               <option value="qwen2.5-coder:7b">qwen2.5-coder:7b</option>
             </select>
           )}
-          <button
+          </div></details><button
             type="button"
             className="btn-accent"
-            data-testid="ceo-dispatch-button"
-            disabled={dispatching || !directive.trim()}
+            data-testid="company-dispatch-button"
+            disabled={needsLogin || dispatching || !directive.trim()}
             onClick={() => void handleDispatch()}
           >
-            {dispatching ? 'Direktif yürütülüyor...' : 'CEO Direktifini Başlat'}
+            {dispatching ? 'Görev başlatılıyor…' : 'Görevi başlat'}
           </button>
-          <button type="button" onClick={() => void loadRecommendations(directive)}>
+          <button type="button" disabled={needsLogin || !directive.trim()} onClick={() => void loadRecommendations(directive)}>
             Uzmanları Eşleştir
           </button>
         </div>
 
         {errorMsg && (
           <div className="notice" style={{borderLeft: '3px solid #ef4444'}} data-testid="ceo-directive-error">
-            Direktif durduruldu: <strong>{errorMsg}</strong>
+            Görev başlatılamadı. <strong>{errorMsg}</strong>
           </div>
         )}
 
         {lastDispatch && (
-          <div className="ceo-dispatch-result" data-testid="ceo-directive-result">
+          <div className="ceo-dispatch-result" data-testid="company-directive-result">
             <div className="bar">
               <strong>
                 Direktif tamamlandı ({lastDispatch.workitem_id}) · {lastDispatch.wave_count} dalga ·{' '}
@@ -307,7 +317,7 @@ export default function CeoCommandHeroPanel({
                 QA: {lastDispatch.qa_verdict.verdict} · {lastDispatch.total_tokens} token · Karar Kutusu açıldı
               </span>
             </div>
-            <p style={{whiteSpace: 'pre-wrap', marginTop: '0.5rem'}}>{lastDispatch.final_report}</p>
+            <FormattedReport text={lastDispatch.final_report} />
             <small>
               Karar ID: {lastDispatch.decision_id} · Gerçek Yerel AI: {String(lastDispatch.all_real_local_model)} · IV
               Verified: {String(lastDispatch.qa_verdict.iv_verified)} · Harcama: $0.00

@@ -43,7 +43,7 @@ def prepare(admin, password, credential):
             c.execute(f"GRANT USAGE ON SCHEMA {schema} TO t03_run_a")
             c.execute(f"GRANT SELECT, INSERT, UPDATE ON ALL TABLES IN SCHEMA {schema} TO t03_run_a")
             c.execute(f"GRANT USAGE ON ALL SEQUENCES IN SCHEMA {schema} TO t03_run_a")
-        c.execute("GRANT SELECT,INSERT,UPDATE ON company_world TO t03_run_a")
+        c.execute("GRANT SELECT,INSERT,UPDATE ON company_world,company_spend TO t03_run_a")
         c.execute("GRANT INSERT ON company_journal TO t03_run_a")
         for name in ("issuer_roots","iam_sessions","iam_revocations","org_units",
                      "issuer_custody_keys","org_memberships"):

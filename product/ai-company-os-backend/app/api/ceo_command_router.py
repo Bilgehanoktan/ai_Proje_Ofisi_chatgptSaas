@@ -13,10 +13,11 @@ from __future__ import annotations
 
 import os
 from app.api.company_session import Session, transactional
+from app.engines.skill_engine.local_tool_executor import CanonicalToolGateway, ToolSandboxError
 from typing import Any
 from urllib.parse import urlparse
 
-from fastapi import HTTPException, APIRouter, Query
+from fastapi import HTTPException, APIRouter, Query, Request
 from fastapi.responses import JSONResponse
 
 from app.api.multi_floor_office_router import get_world_service
@@ -71,6 +72,83 @@ def _err(exc: MultiFloorEngineError) -> JSONResponse:
         status_code=exc.status_code,
         headers=_NO_STORE,
     )
+
+
+@router.get("/knowledge")
+def knowledge(session: Session, q: str = Query(min_length=2, max_length=120)) -> JSONResponse:
+    if not session.memory_departments:
+        raise HTTPException(403, "MEMORY_RETRIEVAL_HOLD")
+    world = session.ceo.world
+    store = world.get_knowledge_store()
+    hits = store.search_entries(tenant_id=world.tenant_id,
+        allowed_departments=session.memory_departments, query=q, retrieval_authorized=True)
+    items = [h for h in hits if h["project_id"] == world.project_id][:30]
+    return JSONResponse({"items":items}, headers=_NO_STORE)
+
+
+@router.post("/operations/{action}")
+@transactional
+def control(session: Session, action: str, body: dict[str, Any]) -> JSONResponse:
+    reason = body.get("reason")
+    if type(reason) is not str or not 3 <= len(reason.strip()) <= 400:
+        raise HTTPException(422, "REASON_REQUIRED")
+    if action == "plan":
+        if session.ceo.operations_halted:
+            raise HTTPException(423, "OPERATIONS_HALTED")
+        plan = session.ceo.build_company_operation_plan(
+            ceo_goal=reason, projects=[{"project_id":session.ceo.world.project_id,
+                                       "objective":reason,"budget_micro_usd":session.max_budget}])
+        return JSONResponse(plan,headers=_NO_STORE)
+    if action not in {"halt","resume"}:
+        raise HTTPException(404, "UNKNOWN_ACTION")
+    operation = session.ceo.halt_operations if action=="halt" else session.ceo.resume_operations
+    result = operation(ceo_principal_id=session.principal, reason=reason)
+    session.ceo.world._write_audit(entity_type="PROJECT", entity_id=session.ceo.world.project_id,
+        action=action.upper(), actor_principal_id=session.principal, reason=reason)
+    return JSONResponse(result, headers=_NO_STORE)
+
+
+@router.get("/services")
+def services(session: Session, request: Request) -> JSONResponse:
+    from datetime import datetime, timezone
+    from app.engines.billing.commercial_billing_gate import UsageMeteringLedger, StripeBillingHoldStub
+    policy = request.app.state.company_policy
+    world = session.ceo.world
+    period = datetime.now(timezone.utc).strftime("%Y-%m")
+    ledger = UsageMeteringLedger()
+    ledger.assign_plan(tenant_id=world.tenant_id, plan_id=policy.plan_id)
+    missing_dates = 0
+    for run in world.workflow_runs:
+        if "completed_at_epoch" not in run:
+            missing_dates += 1
+            continue
+        if datetime.fromtimestamp(run["completed_at_epoch"], timezone.utc).strftime("%Y-%m")==period:
+            ledger.record_usage(tenant_id=world.tenant_id, tokens=run["total_tokens"],
+                                cost_micro_usd=run["total_estimated_cost_micro_usd"])
+    summary = ledger.get_tenant_summary(tenant_id=world.tenant_id,billing_period=period)
+    payment = StripeBillingHoldStub().prepare_payment_intent(summary["invoice_draft"])
+    gateway = policy.external_gateway
+    providers = [] if gateway is None else [
+        dict(provider=name, quota=gateway.provider_quotas[name], spent=gateway.provider_spent[name],
+             connected=gateway.oauth.is_connected(tenant_id=world.tenant_id,provider=name))
+        for name in sorted(gateway.enabled_cloud_providers)]
+    metrics = getattr(request.app.state, "company_metrics", None)
+    return JSONResponse(dict(period=period,scope="project",plan_id=summary["plan_id"],
+        usage=summary["usage"], undated_runs=missing_dates, payment_status=payment["status"],
+        charging_allowed=False, providers=providers, event_count=len(metrics.events) if metrics else None,
+        alert_count=len(metrics.alerts) if metrics else None), headers=_NO_STORE)
+
+
+@router.get("/history")
+def history(session: Session) -> JSONResponse:
+    ceo = session.ceo
+    history = ceo.get_directive_history()
+    history.update(dags=ceo.world.reload_dag_runs(), workers=list(ceo.world.worker_pool.values()),
+                   operations_halted=ceo.operations_halted, plans=ceo.operation_plans,
+                   consumed_seq=ceo.world.outbox_consumer_offsets.get("office-ui", 0),
+                   usage={"tokens":sum(r["total_tokens"] for r in ceo.world.workflow_runs),
+                          "completed":len(ceo.world.workflow_runs)})
+    return JSONResponse(history, headers=_NO_STORE)
 
 
 @router.get("/summary")
@@ -152,6 +230,20 @@ def ceo_dispatch_directive(session: Session, body: dict[str, Any]) -> JSONRespon
     budget = body.get("total_budget_micro_usd", min(40000, session.max_budget))
     if type(budget) is not int or not 100 <= budget <= min(500000, session.max_budget):
         raise HTTPException(403, "BUDGET_LIMIT")
+    parent = None
+    if "revision_of" in body:
+        link = body["revision_of"]
+        if type(link) is not str or mode != "ollama":
+            raise HTTPException(422, "INVALID_REVISION")
+        parent = session.ceo.decisions.get(link)
+        original = next((item for item in session.ceo.directives
+                         if item.get("decision_id")==link), None)
+        if (not parent or not original or parent["status"]!="REVISION_REQUESTED"
+                or parent.get("replacement_id")):
+            raise HTTPException(409, "REVISION_NOT_PENDING")
+        expected = original["directive"] + " [REWORK: " + (parent.get("rationale") or "") + "]"
+        if directive != expected or blueprint != original.get("blueprint") or priority != original.get("priority"):
+            raise HTTPException(409, "REVISION_CONTENT_MISMATCH")
     if session.hold:
         return JSONResponse({"outcome": "HOLD", "workitem_id": session.workitem_id,
                              "spend_allowed": False}, status_code=202, headers=_NO_STORE)
@@ -174,12 +266,41 @@ def ceo_dispatch_directive(session: Session, body: dict[str, Any]) -> JSONRespon
             agent_budget_limit_micro_usd=session.max_agent_budget,
             task_budget_limit_micro_usd=session.max_task_budget,
         )
+        if parent is not None:
+            replacement = res["decision_box_item"]["decision_id"]
+            if replacement == link:
+                raise HTTPException(409, "REVISION_ID_CONFLICT")
+            parent["replacement_id"] = replacement
+            session.ceo.decisions[replacement]["revision_of"] = link
+            res["decision_box_item"]["revision_of"] = link
+            res["reworked_from_decision_id"] = link
+        if session.report_skills:
+            world = session.ceo.world
+            report = res["workflow_run"]
+            agent_id = "agent-orchestrator-0"
+            agent = world.agents[agent_id]
+            try:
+                stats = CanonicalToolGateway().invoke_with_grant(
+                    tenant_id=world.tenant_id, agent_id=agent_id,
+                    grant_active=agent.get("grant_active") is True,
+                    dec22a_admitted=agent.get("dec22a_admitted") is True,
+                    allowed_skills=session.report_skills, tool_name="text_stats",
+                    args={"text":report["final_report"]})
+            except ToolSandboxError:
+                raise HTTPException(403, "REPORT_TOOL_DENIED") from None
+            res["report_statistics"] = stats["output"]
+            world._write_audit(entity_type="WORKITEM", entity_id=report["workitem_id"],
+                               action="REPORT_TOOL", actor_principal_id=agent_id,
+                               reason="text_stats", details=stats["audit"])
         return JSONResponse(res, status_code=200, headers=_NO_STORE)
     except ModelAdapterError as exc:
+        session.rejected = True
         return JSONResponse({"outcome": "HOLD", "reason": exc.code, "spend_allowed": False}, status_code=503, headers=_NO_STORE)
     except ExecutionCoordinatorError as exc:
+        session.rejected = True
         return JSONResponse({"outcome": "DENIED", "reason": exc.code, "spend_allowed": False}, status_code=400, headers=_NO_STORE)
     except MultiFloorEngineError as exc:
+        session.rejected = True
         return _err(exc)
 
 

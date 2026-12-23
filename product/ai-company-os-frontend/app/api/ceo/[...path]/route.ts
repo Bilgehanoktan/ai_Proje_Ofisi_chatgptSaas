@@ -6,11 +6,15 @@ const headers = {'Cache-Control': 'no-store'};
 
 const ALLOWED_GET_PATTERNS = [
   /^summary$/,
+  /^history$/,
+  /^knowledge$/,
+  /^services$/,
   /^catalog\/agents$/,
   /^decisions$/,
 ];
 
 const ALLOWED_POST_PATTERNS = [
+  /^operations\/(plan|halt|resume)$/,
   /^catalog\/recommend$/,
   /^catalog\/agents\/[a-zA-Z0-9_-]+\/hire$/,
   /^directives\/dispatch$/,
@@ -59,7 +63,7 @@ export async function POST(request: Request, context: {params: Promise<{path: st
   }
   try {
     const raw = await request.text();
-    const timeoutMs = rel === 'directives/dispatch' ? 120000 : 10000;
+    const timeoutMs = rel === 'directives/dispatch' ? 480000 : 10000;
     const res = await fetch(`${localBackendOrigin()}/api/v1/ceo/${rel}`, {
       method: 'POST',
       headers: {...companyAuth(request), 'Content-Type': 'application/json', Accept: 'application/json'},

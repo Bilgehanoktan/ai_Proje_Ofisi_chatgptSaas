@@ -382,6 +382,8 @@ class CeoCommandService:
         task_budget_limit_micro_usd: int | None = None,
     ) -> dict[str, Any]:
         """Execute a CEO strategic directive across active floors and generate a CEO-03 Decision Box item."""
+        if self.operations_halted:
+            raise MultiFloorEngineError("OPERATIONS_HALTED", status_code=423)
         if not directive or not directive.strip():
             raise MultiFloorEngineError("CEO_DIRECTIVE_EMPTY", status_code=422)
         if priority not in ("STRATEGIC", "OPERATIONAL", "URGENT"):
@@ -551,6 +553,11 @@ class CeoCommandService:
                     decision="CONFLICT",
                 )
             valid_opts = {o["id"] for o in d["options"]}
+            if chosen_option == "APPROVE_DELIVERABLE":
+                source = next((run for run in self.world.workflow_runs
+                               if run["workitem_id"] == d["source_ref"]), None)
+                if not source or source.get("qa_verdict", {}).get("verdict") != "PASS":
+                    raise MultiFloorEngineError("QA_REQUIRED", status_code=409)
             if chosen_option not in valid_opts:
                 raise MultiFloorEngineError(f"DECISION_OPTION_INVALID:{chosen_option}", status_code=422)
             if not ceo_principal_id or not ceo_principal_id.strip():

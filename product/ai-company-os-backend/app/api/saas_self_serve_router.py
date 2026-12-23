@@ -16,10 +16,11 @@ import threading
 import time
 from typing import Any
 
-from fastapi import APIRouter, Header
+from fastapi import APIRouter, Header, Depends
+from app.api.tenant_state import bind_repository, bucket, persistent
 from fastapi.responses import JSONResponse
 
-router = APIRouter(prefix="/api/v1/saas", tags=["saas-self-serve"])
+router = APIRouter(prefix="/api/v1/saas", tags=["saas-self-serve"], dependencies=[Depends(bind_repository)])
 _NO_STORE = {"Cache-Control": "no-store"}
 
 _LOCK = threading.Lock()
@@ -37,16 +38,17 @@ def _require_session(token: str | None) -> dict[str, Any] | None:
     if not token:
         return None
     with _LOCK:
-        sess = _SESSIONS.get(token)
+        sess = bucket("session", _SESSIONS).get(token)
         if not sess or not sess.get("active"):
             return None
-        user = _USERS_BY_EMAIL.get(sess["email"])
+        user = bucket("account", _USERS_BY_EMAIL).get(sess["email"])
         if not user or user.get("status") != "ACTIVE":
             return None
         return dict(sess)
 
 
 @router.post("/signup")
+@persistent
 def saas_signup(body: dict[str, Any]) -> JSONResponse:
     if not isinstance(body, dict):
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
@@ -57,14 +59,14 @@ def saas_signup(body: dict[str, Any]) -> JSONResponse:
         return JSONResponse({"outcome": "REJECTED", "reason": "SIGNUP_FIELDS_INVALID"}, status_code=422, headers=_NO_STORE)
 
     with _LOCK:
-        if email in _USERS_BY_EMAIL:
+        if email in bucket("account", _USERS_BY_EMAIL):
             return JSONResponse({"outcome": "CONFLICT", "reason": "EMAIL_ALREADY_REGISTERED"}, status_code=409, headers=_NO_STORE)
         salt = secrets.token_hex(16)
         pw_hash = _hash_password(password, salt)
         tenant_id = f"ten-{secrets.token_hex(6)}"
         user_id = f"usr-{secrets.token_hex(6)}"
         session_token = secrets.token_urlsafe(32)
-        _USERS_BY_EMAIL[email] = {
+        bucket("account", _USERS_BY_EMAIL)[email] = {
             "user_id": user_id,
             "email": email,
             "company_name": company_name,
@@ -75,7 +77,7 @@ def saas_signup(body: dict[str, Any]) -> JSONResponse:
             "pw_hash": pw_hash,
             "created_at": int(time.time()),
         }
-        _SESSIONS[session_token] = {
+        bucket("session", _SESSIONS)[session_token] = {
             "user_id": user_id,
             "email": email,
             "tenant_id": tenant_id,
@@ -99,20 +101,21 @@ def saas_signup(body: dict[str, Any]) -> JSONResponse:
 
 
 @router.post("/login")
+@persistent
 def saas_login(body: dict[str, Any]) -> JSONResponse:
     if not isinstance(body, dict):
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
     email = str(body.get("email", "")).strip().lower()
     password = str(body.get("password", ""))
     with _LOCK:
-        user = _USERS_BY_EMAIL.get(email)
+        user = bucket("account", _USERS_BY_EMAIL).get(email)
         if not user or user.get("status") != "ACTIVE":
             return JSONResponse({"outcome": "DENIED", "reason": "INVALID_CREDENTIALS"}, status_code=401, headers=_NO_STORE)
         calc = _hash_password(password, user["salt"])
         if not hmac.compare_digest(calc, user["pw_hash"]):
             return JSONResponse({"outcome": "DENIED", "reason": "INVALID_CREDENTIALS"}, status_code=401, headers=_NO_STORE)
         token = secrets.token_urlsafe(32)
-        _SESSIONS[token] = {
+        bucket("session", _SESSIONS)[token] = {
             "user_id": user["user_id"],
             "email": email,
             "tenant_id": user["tenant_id"],
@@ -127,6 +130,7 @@ def saas_login(body: dict[str, Any]) -> JSONResponse:
 
 
 @router.post("/invitations")
+@persistent
 def create_invitation(
     body: dict[str, Any],
     x_saas_session: str | None = Header(default=None, alias="X-SaaS-Session"),
@@ -138,9 +142,9 @@ def create_invitation(
     role = str(body.get("role", "MEMBER")).upper().strip()
     if "@" not in invitee or role not in ("ADMIN", "MEMBER", "VIEWER"):
         return JSONResponse({"outcome": "REJECTED", "reason": "INVITATION_INVALID"}, status_code=422, headers=_NO_STORE)
-    invite_id = f"inv-{secrets.token_hex(6)}"
+    invite_id = f"inv-{secrets.token_hex(24)}"
     with _LOCK:
-        _INVITATIONS[invite_id] = {
+        bucket("invite", _INVITATIONS)[invite_id] = {
             "invite_id": invite_id,
             "tenant_id": sess["tenant_id"],
             "invited_by": sess["email"],
@@ -148,25 +152,26 @@ def create_invitation(
             "role": role,
             "status": "PENDING",
         }
-    return JSONResponse({"outcome": "INVITED", **_INVITATIONS[invite_id]}, status_code=201, headers=_NO_STORE)
+    return JSONResponse({"outcome": "INVITED", **bucket("invite", _INVITATIONS)[invite_id]}, status_code=201, headers=_NO_STORE)
 
 
 @router.post("/invitations/{invite_id}/accept")
+@persistent
 def accept_invitation(invite_id: str, body: dict[str, Any]) -> JSONResponse:
     password = str(body.get("password", ""))
     if len(password) < 8:
         return JSONResponse({"outcome": "REJECTED", "reason": "PASSWORD_TOO_SHORT"}, status_code=422, headers=_NO_STORE)
     with _LOCK:
-        inv = _INVITATIONS.get(invite_id)
+        inv = bucket("invite", _INVITATIONS).get(invite_id)
         if not inv or inv["status"] != "PENDING":
             return JSONResponse({"outcome": "DENIED", "reason": "INVITATION_NOT_ACTIVE"}, status_code=404, headers=_NO_STORE)
         email = inv["email"]
-        if email in _USERS_BY_EMAIL:
+        if email in bucket("account", _USERS_BY_EMAIL):
             return JSONResponse({"outcome": "CONFLICT", "reason": "EMAIL_ALREADY_REGISTERED"}, status_code=409, headers=_NO_STORE)
         salt = secrets.token_hex(16)
         user_id = f"usr-{secrets.token_hex(6)}"
         token = secrets.token_urlsafe(32)
-        _USERS_BY_EMAIL[email] = {
+        bucket("account", _USERS_BY_EMAIL)[email] = {
             "user_id": user_id,
             "email": email,
             "company_name": inv["tenant_id"],
@@ -177,7 +182,7 @@ def accept_invitation(invite_id: str, body: dict[str, Any]) -> JSONResponse:
             "pw_hash": _hash_password(password, salt),
             "created_at": int(time.time()),
         }
-        _SESSIONS[token] = {
+        bucket("session", _SESSIONS)[token] = {
             "user_id": user_id,
             "email": email,
             "tenant_id": inv["tenant_id"],
@@ -192,7 +197,17 @@ def accept_invitation(invite_id: str, body: dict[str, Any]) -> JSONResponse:
     )
 
 
+@router.get("/membership")
+@persistent
+def membership(x_saas_session: str | None = Header(default=None, alias="X-SaaS-Session")) -> JSONResponse:
+    binding = get_iam_org_binding(x_saas_session)
+    if not binding:
+        return JSONResponse({"outcome":"DENIED"},status_code=403,headers=_NO_STORE)
+    return JSONResponse({"membership":binding,"h01_granted":False},headers=_NO_STORE)
+
+
 @router.get("/export")
+@persistent
 def export_tenant_data(x_saas_session: str | None = Header(default=None, alias="X-SaaS-Session")) -> JSONResponse:
     sess = _require_session(x_saas_session)
     if not sess:
@@ -201,10 +216,10 @@ def export_tenant_data(x_saas_session: str | None = Header(default=None, alias="
     with _LOCK:
         members = [
             {"user_id": u["user_id"], "email": u["email"], "role": u["role"], "status": u["status"]}
-            for u in _USERS_BY_EMAIL.values()
+            for u in bucket("account", _USERS_BY_EMAIL).values()
             if u["tenant_id"] == tid
         ]
-        invs = [dict(i) for i in _INVITATIONS.values() if i["tenant_id"] == tid]
+        invs = [{k:v for k,v in i.items() if k != "invite_id"} for i in bucket("invite", _INVITATIONS).values() if i["tenant_id"] == tid]
     bundle = {"tenant_id": tid, "members": members, "invitations": invs}
     digest = "sha256:" + hashlib.sha256(
         json.dumps(bundle, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode("ascii")
@@ -213,6 +228,7 @@ def export_tenant_data(x_saas_session: str | None = Header(default=None, alias="
 
 
 @router.post("/account/close")
+@persistent
 def close_account(x_saas_session: str | None = Header(default=None, alias="X-SaaS-Session")) -> JSONResponse:
     sess = _require_session(x_saas_session)
     if not sess or sess["role"] != "OWNER":
@@ -220,14 +236,14 @@ def close_account(x_saas_session: str | None = Header(default=None, alias="X-Saa
     tid = sess["tenant_id"]
     revoked_sessions = 0
     with _LOCK:
-        for u in _USERS_BY_EMAIL.values():
+        for u in bucket("account", _USERS_BY_EMAIL).values():
             if u["tenant_id"] == tid:
                 u["status"] = "CLOSED"
-        for s in _SESSIONS.values():
+        for s in bucket("session", _SESSIONS).values():
             if s["tenant_id"] == tid and s["active"]:
                 s["active"] = False
                 revoked_sessions += 1
-        for i in _INVITATIONS.values():
+        for i in bucket("invite", _INVITATIONS).values():
             if i["tenant_id"] == tid and i["status"] == "PENDING":
                 i["status"] = "REVOKED"
     return JSONResponse(
@@ -256,9 +272,9 @@ def persist_saas_state_to_postgres(cur: Any) -> dict[str, int]:
         "role TEXT NOT NULL, status TEXT NOT NULL)"
     )
     with _LOCK:
-        users = list(_USERS_BY_EMAIL.values())
-        sessions = list(_SESSIONS.items())
-        invites = list(_INVITATIONS.items())
+        users = list(bucket("account", _USERS_BY_EMAIL).values())
+        sessions = list(bucket("session", _SESSIONS).items())
+        invites = list(bucket("invite", _INVITATIONS).items())
     for u in users:
         cur.execute(
             "INSERT INTO saas_users (email, user_id, tenant_id, company_name, role, status, salt, pw_hash, created_at) "
