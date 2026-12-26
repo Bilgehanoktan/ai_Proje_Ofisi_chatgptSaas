@@ -11,12 +11,13 @@ Exposes:
 """
 from __future__ import annotations
 
+import json
 import os
 from typing import Any
 from urllib.parse import urlparse
 
 from fastapi import APIRouter, Query
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 
 from app.api.multi_floor_office_router import get_world_service
 from app.core.agent_runtime.execution_coordinator import ExecutionCoordinatorError
@@ -125,6 +126,102 @@ def ceo_hire_agent(catalog_id: str, body: dict[str, Any]) -> JSONResponse:
         return _err(exc)
 
 
+def _sync_operations_meter(stages: list[dict[str, Any]]) -> None:
+    try:
+        from app.api.ceo_operations_router import record_workflow_usage
+
+        record_workflow_usage(stages)
+    except Exception:
+        pass
+
+
+def _sync_archive_on_dispatch(res: dict[str, Any]) -> None:
+    try:
+        from app.api.ceo_operations_router import archive_directive_report
+
+        rec = res.get("directive_record", {})
+        art_id = str(rec.get("revision_of_directive_id") or rec.get("directive_id") or "")
+        archive_directive_report(
+            artifact_id=art_id,
+            title=str(rec.get("directive", "CEO Direktifi")),
+            content=str(rec.get("final_report", "")),
+            created_by=str(rec.get("model_name", "agent-orchestrator-0")),
+        )
+    except Exception:
+        pass
+
+
+def _sync_archive_on_approve(decision: dict[str, Any], approver_principal_id: str) -> None:
+    try:
+        if decision.get("status") != "APPROVED_H01":
+            return
+        art_id = str(decision.get("artifact_id") or decision.get("directive_id") or "")
+        if not art_id:
+            return
+        from app.api.ceo_operations_router import approve_archived_report
+
+        approve_archived_report(artifact_id=art_id, approver_principal_id=approver_principal_id)
+    except Exception:
+        pass
+
+
+@router.get("/directives")
+def ceo_list_directives(limit: int = Query(default=12, ge=1, le=50)) -> JSONResponse:
+    return JSONResponse(get_ceo_service().list_directives(limit=limit), status_code=200, headers=_NO_STORE)
+
+
+@router.get("/directives/stream")
+def ceo_stream_directives(
+    after_seq: int = Query(default=0, ge=0),
+    once: bool = Query(default=True),
+) -> StreamingResponse:
+    """Server-Sent Events (SSE) stream for live multi-floor wave & critic events."""
+    svc = get_ceo_service()
+
+    def _event_gen():
+        events = svc.get_live_events(after_seq=after_seq, limit=40)
+        if not events:
+            hb = {"seq": after_seq, "event_type": "heartbeat", "payload": {"status": "LIVE_READY"}}
+            yield f"id: {after_seq}\nevent: heartbeat\ndata: {json.dumps(hb, ensure_ascii=False)}\n\n"
+        else:
+            for ev in events:
+                yield (
+                    f"id: {ev['seq']}\n"
+                    f"event: {ev['event_type']}\n"
+                    f"data: {json.dumps(ev, ensure_ascii=False)}\n\n"
+                )
+        if not once:
+            yield "event: stream_end\ndata: {\"status\": \"snapshot_complete\"}\n\n"
+
+    return StreamingResponse(
+        _event_gen(),
+        media_type="text/event-stream",
+        headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"},
+    )
+
+
+@router.post("/directives/simulate")
+def ceo_simulate_directive(body: dict[str, Any]) -> JSONResponse:
+    if not isinstance(body, dict):
+        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
+    directive = str(body.get("directive", "")).strip()
+    blueprint = str(body.get("blueprint", "multi_floor_company")).strip()
+    mode = str(body.get("mode", "ollama")).lower().strip()
+    max_tokens = int(body.get("max_output_tokens_per_stage", 192))
+    if not 16 <= max_tokens <= 512:
+        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_MAX_TOKENS"}, status_code=422, headers=_NO_STORE)
+    try:
+        res = get_ceo_service().simulate_directive(
+            directive=directive,
+            blueprint=blueprint,
+            max_output_tokens_per_stage=max_tokens,
+            mode=mode,
+        )
+        return JSONResponse(res, status_code=200, headers=_NO_STORE)
+    except MultiFloorEngineError as exc:
+        return _err(exc)
+
+
 @router.post("/directives/dispatch")
 def ceo_dispatch_directive(body: dict[str, Any]) -> JSONResponse:
     if not isinstance(body, dict):
@@ -141,8 +238,11 @@ def ceo_dispatch_directive(body: dict[str, Any]) -> JSONResponse:
     model_name = str(body.get("model_name", "qwen2.5-coder:3b" if mode == "ollama" else "mock-v1")).strip()
     quota = int(body.get("concurrent_run_quota", 3))
     max_tokens = int(body.get("max_output_tokens_per_stage", 96))
-    if not 16 <= max_tokens <= 256:
+    if not 16 <= max_tokens <= 512:
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_MAX_TOKENS"}, status_code=422, headers=_NO_STORE)
+    attachments = body.get("attachments")
+    if attachments is not None and not isinstance(attachments, list):
+        return JSONResponse({"outcome": "REJECTED", "reason": "DOC_ATTACHMENTS_INVALID"}, status_code=422, headers=_NO_STORE)
 
     try:
         adapter = _resolve_ollama_adapter() if mode == "ollama" else MockModelAdapter()
@@ -155,7 +255,51 @@ def ceo_dispatch_directive(body: dict[str, Any]) -> JSONResponse:
             model_name=model_name,
             concurrent_run_quota=quota,
             max_output_tokens_per_stage=max_tokens,
+            attachments=attachments,
         )
+        _sync_operations_meter(res.get("workflow_run", {}).get("stages", []))
+        _sync_archive_on_dispatch(res)
+        return JSONResponse(res, status_code=200, headers=_NO_STORE)
+    except ModelAdapterError as exc:
+        return JSONResponse({"outcome": "HOLD", "reason": exc.code, "spend_allowed": False}, status_code=503, headers=_NO_STORE)
+    except ExecutionCoordinatorError as exc:
+        return JSONResponse({"outcome": "DENIED", "reason": exc.code, "spend_allowed": False}, status_code=400, headers=_NO_STORE)
+    except MultiFloorEngineError as exc:
+        return _err(exc)
+
+
+@router.post("/directives/{directive_id}/revise")
+def ceo_revise_directive(directive_id: str, body: dict[str, Any]) -> JSONResponse:
+    if not isinstance(body, dict):
+        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
+    revision_note = body.get("revision_note", "")
+    if type(revision_note) is not str or len(revision_note.strip()) < 3 or len(revision_note) > 1000:
+        return JSONResponse({"outcome": "REJECTED", "reason": "CEO_REVISION_NOTE_REQUIRED"}, status_code=422, headers=_NO_STORE)
+    mode = str(body.get("mode", "ollama")).lower().strip()
+    if mode not in ("ollama", "mock"):
+        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_MODE_ALLOWED_OLLAMA_OR_MOCK"}, status_code=422, headers=_NO_STORE)
+    model_name = str(body.get("model_name", "qwen2.5-coder:3b" if mode == "ollama" else "mock-v1")).strip()
+    blueprint_raw = body.get("blueprint")
+    blueprint = str(blueprint_raw).strip() if isinstance(blueprint_raw, str) and blueprint_raw.strip() else None
+    quota = int(body.get("concurrent_run_quota", 3))
+    max_tokens = int(body.get("max_output_tokens_per_stage", 160))
+    if not 16 <= max_tokens <= 512:
+        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_MAX_TOKENS"}, status_code=422, headers=_NO_STORE)
+
+    try:
+        adapter = _resolve_ollama_adapter() if mode == "ollama" else MockModelAdapter()
+        gateway = LocalModelGatewayRouter(primary=adapter)
+        res = get_ceo_service().revise_directive(
+            directive_id=directive_id,
+            revision_note=revision_note.strip(),
+            router=gateway,
+            model_name=model_name,
+            blueprint=blueprint,
+            concurrent_run_quota=quota,
+            max_output_tokens_per_stage=max_tokens,
+        )
+        _sync_operations_meter(res.get("workflow_run", {}).get("stages", []))
+        _sync_archive_on_dispatch(res)
         return JSONResponse(res, status_code=200, headers=_NO_STORE)
     except ModelAdapterError as exc:
         return JSONResponse({"outcome": "HOLD", "reason": exc.code, "spend_allowed": False}, status_code=503, headers=_NO_STORE)
@@ -188,6 +332,7 @@ def ceo_resolve_decision(decision_id: str, body: dict[str, Any]) -> JSONResponse
             ceo_principal_id=ceo_principal_id,
             rationale=rationale,
         )
+        _sync_archive_on_approve(res.get("decision", {}), ceo_principal_id)
         return JSONResponse(res, status_code=200, headers=_NO_STORE)
     except MultiFloorEngineError as exc:
         return _err(exc)

@@ -159,7 +159,8 @@ class TestFaz5AgentActionPolicy(unittest.TestCase):
         self.assertEqual(tree["orchestrator_id"], "agent-orchestrator-0")
         self.assertGreaterEqual(len(tree["delegated_specialists"]), 2)
         self.assertEqual(tree["independent_sod_qa_id"], "qa-independent-auditor")
-        self.assertEqual(body["qa_verdict"]["outcome"], "PASS")
+        self.assertEqual(body["qa_verdict"]["verdict"], "PASS")
+        self.assertTrue(body["qa_verdict"]["separation_of_duties_verified"])
 
 
 if __name__ == "__main__":

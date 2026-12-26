@@ -1056,6 +1056,8 @@ class MultiFloorWorldService:
         max_output_tokens_per_stage: int = 96,
         timeout_seconds: float = 60.0,
         workitem_id: str | None = None,
+        revision_note: str | None = None,
+        attachments_context: str | None = None,
     ) -> dict[str, Any]:
         """Execute a full multi-agent, multi-floor parallel-wave DAG workflow.
 
@@ -1244,7 +1246,17 @@ class MultiFloorWorldService:
                     )
 
                 dep_context = "\n".join(f"[{d}]: {stage_outputs[d]}" for d in deps if d in stage_outputs)
-                prompt = _build_stage_prompt(stage_kind, user_request.strip(), dep_context)
+                loc_info = agent_locations[aid]
+                prompt = _build_stage_prompt(
+                    stage_kind,
+                    user_request.strip(),
+                    dep_context,
+                    agent_name=loc_info["display_name"],
+                    department_id=loc_info["department_id"],
+                    role=prof.role,
+                    revision_note=revision_note,
+                    attachments_context=attachments_context,
+                )
                 wave_tasks_info.append((tid, run_id, aid, stage_kind, prompt))
 
             # Execute tasks in this wave in parallel, bounded by concurrent_run_quota (GROW-11)
@@ -1411,17 +1423,59 @@ class MultiFloorWorldService:
             return deepcopy(run_record)
 
 
-def _build_stage_prompt(stage_kind: str, user_request: str, dep_context: str) -> str:
+def _build_stage_prompt(
+    stage_kind: str,
+    user_request: str,
+    dep_context: str,
+    *,
+    agent_name: str = "",
+    department_id: str = "",
+    role: str = "",
+    revision_note: str | None = None,
+    attachments_context: str | None = None,
+) -> str:
+    identity = f"{agent_name} ({role or stage_kind}, {department_id})" if agent_name else stage_kind
+    rev_block = f"\nH01 Revizyon Notu (öncelikli dikkate al): {revision_note.strip()}" if revision_note and revision_note.strip() else ""
+    att_block = (
+        f"\nEkli Salt-Okunur Belgeler (yalnızca okuma/analiz):\n{attachments_context.strip()}"
+        if attachments_context and attachments_context.strip()
+        else ""
+    )
+    ctx_block = f"\nÖnceki Aşama Çıktıları:\n{dep_context}" if dep_context else ""
+    lang_rule = "Yanıtı kısa, net ve yönetici odaklı Türkçe maddeler halinde yaz."
+    rev_block = f"{rev_block}{att_block}"
+
     if stage_kind == "plan":
-        return f"As Lead Orchestrator, break down this executive request into 2 concise workstreams: {user_request}"
+        return (
+            f"Rol: {identity}. Baş Orkestratör olarak şu CEO direktifini 2-3 somut iş paketine ve sorumluluk sırasına böl: "
+            f"{user_request}{rev_block}\n{lang_rule}"
+        )
     if stage_kind == "research":
-        return f"As Research Specialist, list 2 concise domain findings for: {user_request}\nPlan:\n{dep_context}"
+        return (
+            f"Rol: {identity}. Araştırma Uzmanı olarak şu direktif için 2 somut pazar/alan bulgusu ve fırsat çıkar: "
+            f"{user_request}{rev_block}{ctx_block}\n{lang_rule}"
+        )
     if stage_kind == "engineering":
-        return f"As Systems Engineer, propose 2 concise technical implementation steps for: {user_request}\nPlan:\n{dep_context}"
+        return (
+            f"Rol: {identity}. Sistem Mühendisi olarak 2 uygulanabilir teknik adım ve entegrasyon riskini belirt: "
+            f"{user_request}{rev_block}{ctx_block}\n{lang_rule}"
+        )
     if stage_kind == "analysis":
-        return f"As Data Analyst, identify 2 key metrics or risks for: {user_request}\nPlan:\n{dep_context}"
+        return (
+            f"Rol: {identity}. Veri & Finans Analisti olarak 2 ölçülebilir KPI, maliyet veya darboğaz riski çıkar: "
+            f"{user_request}{rev_block}{ctx_block}\n{lang_rule}"
+        )
     if stage_kind == "report":
-        return f"As Executive Reporter, write a concise 2-sentence executive summary combining:\n{dep_context}"
+        return (
+            f"Rol: {identity}. Yönetici Raporlayıcı olarak önceki çıktıları birleştirip H01 CEO için net bir karar özeti ve aksiyon listesi yaz."
+            f"{rev_block}{ctx_block}\n{lang_rule}"
+        )
     if stage_kind == "compliance":
-        return f"As Governance Reviewer, confirm 2 concise risk/compliance checkpoints for:\n{dep_context}"
-    return f"As QA Evidence Reviewer, verify completeness in 2 concise points:\n{dep_context}"
+        return (
+            f"Rol: {identity}. Yönetişim & Uyum Denetçisi olarak güvenlik, yetki (H01) ve uyum açısından 2 kritik kontrol noktasını doğrula."
+            f"{rev_block}{ctx_block}\n{lang_rule}"
+        )
+    return (
+        f"Rol: {identity}. Bağımsız QA Kanıt İnceleyicisi olarak kapsam tamlığını, tutarlılığı ve H01 onayına hazır olup olmadığını 2 kısa maddede değerlendir."
+        f"{rev_block}{ctx_block}\n{lang_rule}"
+    )

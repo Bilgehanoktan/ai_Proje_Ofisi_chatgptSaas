@@ -3,7 +3,7 @@ import {isPassiveRoomLifecycle} from './navigationGraph';
 
 export const FLOOR_VERTICAL_STRIDE = 4.2;
 
-export type AtriumViewScope = 'single_floor' | 'tower_cutaway';
+export type AtriumViewScope = 'single_floor' | 'tower_cutaway' | 'hq_unified';
 
 export type RoomCapacitySummary = {
   roomId: string;

@@ -26,7 +26,13 @@ from app.core.orchestrator.agent_catalog_267 import (
     recommend_specialists_for_directive,
 )
 from app.core.orchestrator.multi_agent_system import MultiFloorWorldService
+from app.engines.integrations.document_readonly_intake import (
+    DocumentIntakeError,
+    format_attachments_context,
+    sanitize_inline_attachments,
+)
 from app.engines.model_gateway.local_adapters import LocalModelGatewayRouter
+from app.engines.security.pii_and_injection_guard import scan_and_sanitize_untrusted_text
 from app.engines.office_engine.multi_floor_graph import MultiFloorEngineError
 
 
@@ -48,6 +54,8 @@ class CeoCommandService:
     hired_catalog_map: dict[str, str] = field(default_factory=dict)  # catalog_id -> live agent_instance_id
     directives: list[dict[str, Any]] = field(default_factory=list)
     decisions: dict[str, dict[str, Any]] = field(default_factory=dict)
+    live_events: list[dict[str, Any]] = field(default_factory=list)
+    _live_event_seq: int = 0
 
     def __post_init__(self) -> None:
         # Bind the 8 already-bootstrapped active multi-floor agents to their catalog entries
@@ -371,6 +379,10 @@ class CeoCommandService:
         model_name: str,
         concurrent_run_quota: int = 3,
         max_output_tokens_per_stage: int = 96,
+        revision_of_directive_id: str | None = None,
+        revision_note: str | None = None,
+        revision_number: int = 1,
+        attachments: list[dict[str, Any]] | None = None,
     ) -> dict[str, Any]:
         """Execute a CEO strategic directive across active floors and generate a CEO-03 Decision Box item."""
         if not directive or not directive.strip():
@@ -378,32 +390,57 @@ class CeoCommandService:
         if priority not in ("STRATEGIC", "OPERATIONAL", "URGENT"):
             raise MultiFloorEngineError("CEO_DIRECTIVE_PRIORITY_INVALID", status_code=422)
 
+        sanitized_attachments: list[dict[str, Any]] = []
+        blocked_injections = 0
+        pii_masked = 0
+        injection_flags: list[str] = []
+        if attachments:
+            try:
+                sanitized_attachments = sanitize_inline_attachments(attachments)
+            except DocumentIntakeError as exc:
+                raise MultiFloorEngineError(exc.code, status_code=422) from exc
+            for att in sanitized_attachments:
+                scan = scan_and_sanitize_untrusted_text(str(att.get("content_excerpt", "")), mask_pii=True)
+                att["content_excerpt"] = scan.sanitized_text
+                blocked_injections += scan.blocked_injection_count
+                pii_masked += scan.total_pii_masked
+                for fl in scan.injection_flags:
+                    if fl not in injection_flags:
+                        injection_flags.append(fl)
+        attachments_ctx = format_attachments_context(sanitized_attachments) if sanitized_attachments else None
+
         recommended = recommend_specialists_for_directive(directive.strip(), limit=6)
+        rev_prefix = f"[REV #{revision_number}] " if revision_of_directive_id else ""
         run_res = self.world.execute_multi_agent_workflow(
-            user_request=f"[CEO {priority} DIRECTIVE] {directive.strip()}",
+            user_request=f"[CEO {priority} DIRECTIVE] {rev_prefix}{directive.strip()}",
             router=router,
             model_name=model_name,
             blueprint=blueprint,
             qa_reviewer_id="qa-independent-ceo-office",
             concurrent_run_quota=concurrent_run_quota,
             max_output_tokens_per_stage=max_output_tokens_per_stage,
+            revision_note=revision_note,
+            attachments_context=attachments_ctx,
         )
 
         with self._lock:
             dir_id = f"dir-ceo-{len(self.directives) + 1}-{_now_epoch()}"
             dec_id = f"dec-ceo-{run_res['workitem_id']}"
+            title_prefix = f"CEO Revizyon #{revision_number} Onayı" if revision_of_directive_id else "CEO Çıktı Onayı"
             decision_item = {
                 "decision_id": dec_id,
-                "title": f"CEO Çıktı Onayı · {directive.strip()[:72]}",
+                "title": f"{title_prefix} · {directive.strip()[:68]}",
                 "category": "DELIVERABLE_SIGNOFF",
                 "risk_level": "HIGH" if priority == "URGENT" else "MEDIUM",
                 "status": "PENDING_H01",
                 "revision": 1,
                 "source_ref": run_res["workitem_id"],
+                "directive_id": dir_id,
+                "artifact_id": revision_of_directive_id or dir_id,
                 "summary": (
                     f"{len(run_res['stages'])} ajan, {len(run_res['floors_touched'])} kat ve "
-                    f"{run_res['cross_floor_handoff_count']} portal geçişiyle üretilen rapor QA={run_res['qa_verdict']['verdict']} "
-                    f"(IV Verified=false). H01 CEO onayı bekleniyor."
+                    f"{run_res['cross_floor_handoff_count']} portal geçişiyle üretilen rapor QA={run_res['qa_verdict']['verdict']}. "
+                    f"QA + teknik kanıt hazır, H01 nihai CEO onayı bekleniyor (IV N/A)."
                 ),
                 "options": [
                     {"id": "APPROVE_DELIVERABLE", "label": "Raporu & aksiyon planını onayla"},
@@ -414,6 +451,7 @@ class CeoCommandService:
                     "workitem_id": run_res["workitem_id"],
                     "final_report": run_res["final_report"],
                     "qa_verdict": run_res["qa_verdict"],
+                    "revision_of": revision_of_directive_id,
                 }),
                 "created_at_epoch": _now_epoch(),
                 "resolved_at_epoch": None,
@@ -423,6 +461,25 @@ class CeoCommandService:
                 "auto_signed": False,
                 "spend_impact_usd": 0,
             }
+            security_scan = {
+                "blocked_injections": blocked_injections,
+                "pii_masked": pii_masked,
+                "flags": injection_flags,
+            }
+            from app.core.orchestrator.critic_review_loop import run_critic_review
+
+            critic_report = run_critic_review(
+                directive=directive.strip(),
+                priority=priority,
+                stages=run_res["stages"],
+                security_scan=security_scan,
+            )
+            final_report_text = str(run_res["final_report"])
+            if critic_report.get("revised_summary_note"):
+                final_report_text = f"{final_report_text}\n\n{critic_report['revised_summary_note']}"
+                decision_item["summary"] = (
+                    f"{decision_item['summary']} | Eleştirmen skoru: {critic_report['quality_score']}/100 ({critic_report['verdict']})"
+                )
             self.decisions[dec_id] = decision_item
 
             record = {
@@ -430,8 +487,25 @@ class CeoCommandService:
                 "directive": directive.strip(),
                 "priority": priority,
                 "blueprint": blueprint,
+                "model_name": model_name,
                 "workitem_id": run_res["workitem_id"],
                 "decision_id": dec_id,
+                "revision_number": revision_number,
+                "revision_of_directive_id": revision_of_directive_id,
+                "revision_note": revision_note.strip() if revision_note and revision_note.strip() else None,
+                "attachments": [
+                    {
+                        "filename": a["filename"],
+                        "extension": a["extension"],
+                        "byte_size": a["byte_size"],
+                        "content_sha256": a["content_sha256"],
+                        "read_only": True,
+                        "qa_h01_review_required": True,
+                    }
+                    for a in sanitized_attachments
+                ],
+                "security_scan": security_scan,
+                "critic_report": critic_report,
                 "recommended_specialists": [
                     {
                         "catalog_id": r["catalog_id"],
@@ -444,21 +518,130 @@ class CeoCommandService:
                 "floors_touched": run_res["floors_touched"],
                 "cross_floor_handoff_count": run_res["cross_floor_handoff_count"],
                 "wave_count": run_res["wave_count"],
+                "waves": run_res["waves"],
+                "stages": run_res["stages"],
+                "portal_handoffs": run_res["portal_handoffs"],
+                "delegation_tree": run_res["delegation_tree"],
                 "total_tokens": run_res["total_tokens"],
                 "all_real_local_model": run_res["all_real_local_model"],
                 "any_mock_used": run_res["any_mock_used"],
                 "qa_verdict": run_res["qa_verdict"],
-                "final_report": run_res["final_report"],
+                "final_report": final_report_text,
                 "created_at_epoch": _now_epoch(),
                 "spend_allowed": False,
                 "external_egress": False,
             }
             self.directives.append(record)
+            self._emit_live_event_unlocked(
+                "directive_started",
+                {"directive_id": dir_id, "priority": priority, "blueprint": blueprint, "wave_count": run_res["wave_count"]},
+            )
+            for st in run_res["stages"]:
+                self._emit_live_event_unlocked(
+                    "wave_stage_completed",
+                    {
+                        "directive_id": dir_id,
+                        "wave": st.get("wave", 1),
+                        "floor_id": st.get("floor_id", ""),
+                        "agent_instance_id": st.get("agent_instance_id", ""),
+                        "display_name": st.get("display_name", ""),
+                        "latency_ms": st.get("latency_ms", 0),
+                    },
+                )
+            self._emit_live_event_unlocked(
+                "critic_review_completed",
+                {
+                    "directive_id": dir_id,
+                    "verdict": critic_report["verdict"],
+                    "quality_score": critic_report["quality_score"],
+                    "issue_count": len(critic_report["issues"]),
+                },
+            )
+            self._emit_live_event_unlocked(
+                "directive_completed",
+                {
+                    "directive_id": dir_id,
+                    "decision_id": dec_id,
+                    "total_tokens": run_res["total_tokens"],
+                    "h01_approval_required": True,
+                },
+            )
             return {
                 "directive_record": deepcopy(record),
                 "decision_box_item": deepcopy(decision_item),
                 "workflow_run": run_res,
             }
+
+    def _emit_live_event_unlocked(self, event_type: str, payload: dict[str, Any]) -> dict[str, Any]:
+        self._live_event_seq += 1
+        ev = {
+            "seq": self._live_event_seq,
+            "event_type": event_type,
+            "ts_epoch": _now_epoch(),
+            "payload": payload,
+        }
+        self.live_events.append(ev)
+        if len(self.live_events) > 200:
+            del self.live_events[:-200]
+        return ev
+
+    def get_live_events(self, *, after_seq: int = 0, limit: int = 40) -> list[dict[str, Any]]:
+        with self._lock:
+            lim = max(1, min(100, int(limit)))
+            matched = [e for e in self.live_events if int(e["seq"]) > int(after_seq)]
+            return deepcopy(matched[-lim:])
+
+    def get_directive(self, directive_id: str) -> dict[str, Any] | None:
+        with self._lock:
+            found = next((d for d in self.directives if d["directive_id"] == directive_id), None)
+            return deepcopy(found) if found is not None else None
+
+    def list_directives(self, *, limit: int = 12) -> dict[str, Any]:
+        with self._lock:
+            lim = max(1, min(50, int(limit)))
+            items = deepcopy(self.directives[-lim:])[::-1]
+            return {
+                "total": len(self.directives),
+                "count": len(items),
+                "items": items,
+            }
+
+    def revise_directive(
+        self,
+        *,
+        directive_id: str,
+        revision_note: str,
+        router: LocalModelGatewayRouter,
+        model_name: str,
+        blueprint: str | None = None,
+        concurrent_run_quota: int = 3,
+        max_output_tokens_per_stage: int = 160,
+    ) -> dict[str, Any]:
+        """Run a linked H01 revision pass on an existing directive with explicit feedback."""
+        note = revision_note.strip() if isinstance(revision_note, str) else ""
+        if len(note) < 3 or len(note) > 1000:
+            raise MultiFloorEngineError("CEO_REVISION_NOTE_REQUIRED", status_code=422)
+        with self._lock:
+            parent = next((d for d in self.directives if d["directive_id"] == directive_id), None)
+            if parent is None:
+                raise MultiFloorEngineError(f"DIRECTIVE_NOT_FOUND:{directive_id}", status_code=404)
+            parent_directive = parent["directive"]
+            parent_priority = parent["priority"]
+            parent_blueprint = blueprint or parent["blueprint"]
+            next_rev = int(parent.get("revision_number", 1)) + 1
+
+        return self.dispatch_ceo_directive(
+            directive=parent_directive,
+            priority=parent_priority,
+            blueprint=parent_blueprint,
+            router=router,
+            model_name=model_name,
+            concurrent_run_quota=concurrent_run_quota,
+            max_output_tokens_per_stage=max_output_tokens_per_stage,
+            revision_of_directive_id=directive_id,
+            revision_note=note,
+            revision_number=next_rev,
+        )
 
     def list_decisions(self, *, status_filter: str = "ALL") -> dict[str, Any]:
         with self._lock:
@@ -543,3 +726,86 @@ class CeoCommandService:
                 "spend_allowed": False,
                 "external_egress": False,
             }
+
+    def simulate_directive(
+        self,
+        *,
+        directive: str,
+        blueprint: str = "multi_floor_company",
+        max_output_tokens_per_stage: int = 192,
+        mode: str = "ollama",
+    ) -> dict[str, Any]:
+        """Dry-run cost, token, wave, and latency estimator before launching a directive."""
+        if not directive or not directive.strip():
+            raise MultiFloorEngineError("CEO_DIRECTIVE_EMPTY", status_code=422)
+        if blueprint not in ("multi_floor_company", "core_4", "dynamic_delegation"):
+            raise MultiFloorEngineError(f"UNKNOWN_WORKFLOW_BLUEPRINT:{blueprint}", status_code=422)
+        stage_counts = {"core_4": (4, 3, 1), "multi_floor_company": (6, 4, 3), "dynamic_delegation": (5, 3, 2)}
+        est_agents, est_waves, est_floors = stage_counts[blueprint]
+        input_est = max(64, len(directive.strip().split()) * 2 + 90)
+        est_tokens = est_agents * (input_est + int(max_output_tokens_per_stage))
+        est_latency_sec = round(est_waves * (1.8 if mode == "ollama" else 0.15), 1)
+        est_hybrid_cloud_usd = round((est_tokens / 1_000_000) * 1.5, 4)
+        return {
+            "blueprint": blueprint,
+            "mode": mode,
+            "estimated_agents": est_agents,
+            "estimated_waves": est_waves,
+            "estimated_floors": est_floors,
+            "estimated_tokens": est_tokens,
+            "estimated_latency_sec": est_latency_sec,
+            "local_cost_usd": 0.0,
+            "estimated_hybrid_cloud_usd": est_hybrid_cloud_usd,
+            "spend_allowed": False,
+        }
+
+    def get_agent_scorecard(self) -> dict[str, Any]:
+        """Aggregate per-agent execution & H01 approval performance metrics."""
+        with self._lock:
+            decision_by_dir = {
+                d.get("directive_id"): d
+                for d in self.decisions.values()
+                if d.get("directive_id")
+            }
+            stats: dict[str, dict[str, Any]] = {}
+            for rec in self.directives:
+                dec = decision_by_dir.get(rec["directive_id"])
+                approved = dec is not None and dec.get("status") == "APPROVED_H01"
+                revised = dec is not None and dec.get("chosen_option") == "REQUEST_REVISION"
+                for st in rec.get("stages", []):
+                    aid = str(st.get("agent_instance_id", "unknown"))
+                    row = stats.setdefault(aid, {
+                        "agent_instance_id": aid,
+                        "display_name": st.get("display_name", aid),
+                        "role": st.get("role", ""),
+                        "department_id": st.get("department_id", ""),
+                        "runs": 0,
+                        "total_tokens": 0,
+                        "total_latency_ms": 0,
+                        "h01_approved_runs": 0,
+                        "revision_requested_runs": 0,
+                    })
+                    row["runs"] += 1
+                    row["total_tokens"] += int(st.get("input_tokens", 0)) + int(st.get("output_tokens", 0))
+                    row["total_latency_ms"] += int(st.get("latency_ms", 0))
+                    if approved:
+                        row["h01_approved_runs"] += 1
+                    if revised:
+                        row["revision_requested_runs"] += 1
+            items: list[dict[str, Any]] = []
+            for row in stats.values():
+                runs = max(1, row["runs"])
+                items.append({
+                    "agent_instance_id": row["agent_instance_id"],
+                    "display_name": row["display_name"],
+                    "role": row["role"],
+                    "department_id": row["department_id"],
+                    "runs": row["runs"],
+                    "total_tokens": row["total_tokens"],
+                    "avg_latency_ms": round(row["total_latency_ms"] / runs),
+                    "h01_approved_runs": row["h01_approved_runs"],
+                    "revision_requested_runs": row["revision_requested_runs"],
+                    "approval_rate_pct": round((row["h01_approved_runs"] / runs) * 100),
+                })
+            items.sort(key=lambda x: (-x["runs"], -x["approval_rate_pct"]))
+            return {"total_agents_measured": len(items), "items": items}

@@ -11,6 +11,8 @@ type DecisionItem = {
   status: string;
   revision: number;
   source_ref: string;
+  directive_id?: string;
+  artifact_id?: string;
   summary: string;
   options: DecisionOption[];
   evidence_digest: string;
@@ -32,7 +34,9 @@ export default function CeoDecisionBoxPanel({
   const [pendingCount, setPendingCount] = useState(0);
   const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>({});
   const [rationales, setRationales] = useState<Record<string, string>>({});
+  const [autoReviseOnSave, setAutoReviseOnSave] = useState<boolean>(true);
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [revisingId, setRevisingId] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -87,7 +91,25 @@ export default function CeoDecisionBoxPanel({
       });
       const data = (await res.json()) as Record<string, unknown>;
       if (res.status === 200) {
-        setFeedback(`Karar kaydedildi: ${item.decision_id} (${chosen}) · revizyon ${item.revision + 1}`);
+        let msg = `Karar kaydedildi: ${item.decision_id} (${chosen}) · revizyon ${item.revision + 1}`;
+        if (chosen === 'REQUEST_REVISION' && autoReviseOnSave && item.directive_id) {
+          const revRes = await fetch(`/api/ceo/directives/${encodeURIComponent(item.directive_id)}/revise`, {
+            method: 'POST',
+            cache: 'no-store',
+            headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+            body: JSON.stringify({
+              revision_note: rationale,
+              mode: 'ollama',
+              max_output_tokens_per_stage: 192,
+            }),
+          });
+          if (revRes.status === 200) {
+            msg += ' · Yeni revizyon turu başlatıldı ve Karar Kutusuna eklendi.';
+          } else {
+            msg += ' · Revizyon turu elle yeniden başlatılabilir.';
+          }
+        }
+        setFeedback(msg);
         await loadDecisions();
         onResolved?.();
       } else {
@@ -97,6 +119,38 @@ export default function CeoDecisionBoxPanel({
       setErrorMsg('CEO_DECISION_BACKEND_UNREACHABLE');
     } finally {
       setBusyId(null);
+    }
+  }
+
+  async function handleTriggerRevision(item: DecisionItem) {
+    if (!item.directive_id) return;
+    const note = (item.rationale || 'H01 revizyon talebi').trim();
+    setRevisingId(item.decision_id);
+    setErrorMsg(null);
+    setFeedback(null);
+    try {
+      const res = await fetch(`/api/ceo/directives/${encodeURIComponent(item.directive_id)}/revise`, {
+        method: 'POST',
+        cache: 'no-store',
+        headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+        body: JSON.stringify({
+          revision_note: note.length >= 3 ? note : 'H01 revizyon talebi',
+          mode: 'ollama',
+          max_output_tokens_per_stage: 192,
+        }),
+      });
+      const data = (await res.json()) as Record<string, unknown>;
+      if (res.status === 200) {
+        setFeedback(`Revizyon turu tamamlandı (${item.directive_id}) · yeni karar kartı açıldı.`);
+        await loadDecisions();
+        onResolved?.();
+      } else {
+        setErrorMsg(String(data.reason ?? `HTTP ${res.status}`));
+      }
+    } catch {
+      setErrorMsg('CEO_DECISION_BACKEND_UNREACHABLE');
+    } finally {
+      setRevisingId(null);
     }
   }
 
@@ -169,6 +223,17 @@ export default function CeoDecisionBoxPanel({
                     onChange={e => setRationales(prev => ({...prev, [d.decision_id]: e.target.value}))}
                     className="ceo-input"
                   />
+                  {(selectedOptions[d.decision_id] ?? d.options[0]?.id) === 'REQUEST_REVISION' && d.directive_id && (
+                    <label style={{fontSize: '0.78rem', display: 'inline-flex', alignItems: 'center', gap: '0.35rem'}}>
+                      <input
+                        type="checkbox"
+                        data-testid={`decision-auto-revise-${d.decision_id}`}
+                        checked={autoReviseOnSave}
+                        onChange={e => setAutoReviseOnSave(e.target.checked)}
+                      />
+                      Kaydederken revizyon turunu hemen başlat
+                    </label>
+                  )}
                   <button
                     type="button"
                     className="btn-accent"
@@ -183,6 +248,17 @@ export default function CeoDecisionBoxPanel({
                 <div className="ceo-resolved-meta" data-testid={`decision-resolved-${d.decision_id}`}>
                   Seçim: <strong>{d.chosen_option}</strong> · Onaylayan: <strong>{d.resolved_by}</strong> · Gerekçe:{' '}
                   {d.rationale}
+                  {d.chosen_option === 'REQUEST_REVISION' && d.directive_id && (
+                    <button
+                      type="button"
+                      style={{marginLeft: '0.6rem'}}
+                      data-testid={`decision-trigger-revise-${d.decision_id}`}
+                      disabled={revisingId === d.decision_id}
+                      onClick={() => void handleTriggerRevision(d)}
+                    >
+                      {revisingId === d.decision_id ? 'Revizyon çalıştırılıyor...' : 'Revizyon Turunu Başlat'}
+                    </button>
+                  )}
                 </div>
               )}
             </article>

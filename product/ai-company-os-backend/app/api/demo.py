@@ -160,3 +160,7 @@ app.include_router(multi_floor_office_router)
 
 from app.api.ceo_command_router import router as ceo_command_router
 app.include_router(ceo_command_router)
+
+
+from app.api.ceo_operations_router import router as ceo_operations_router
+app.include_router(ceo_operations_router)

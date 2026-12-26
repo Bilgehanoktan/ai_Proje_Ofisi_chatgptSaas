@@ -1,5 +1,6 @@
 "use client";
 import {useCallback, useEffect, useState} from 'react';
+import AgentAvatarBadge from './AgentAvatarBadge';
 
 type DeptStat = {
   department_id: string;
@@ -272,12 +273,20 @@ export default function AgentCatalog267Panel({onAgentHired}: {onAgentHired?: () 
               style={{borderTop: `3px solid ${ag.color_token}`}}
               data-testid={`catalog-card-${ag.catalog_id}`}
             >
-              <div className="bar" style={{alignItems: 'flex-start', gap: '0.4rem'}}>
-                <div>
-                  <h3 style={{fontSize: '0.92rem', margin: 0}}>{ag.display_name}</h3>
-                  <small style={{display: 'block'}}>
-                    #{ag.catalog_index} · {ag.department_name} · {ag.tier}
-                  </small>
+              <div className="bar" style={{alignItems: 'flex-start', gap: '0.55rem'}}>
+                <div style={{display: 'flex', alignItems: 'center', gap: '0.6rem', minWidth: 0}}>
+                  <AgentAvatarBadge
+                    role={ag.role}
+                    departmentSlug={ag.department_slug}
+                    colorToken={ag.color_token}
+                    seed={ag.catalog_index}
+                  />
+                  <div style={{minWidth: 0}}>
+                    <h3 style={{fontSize: '0.92rem', margin: 0}}>{ag.display_name}</h3>
+                    <small style={{display: 'block'}}>
+                      #{ag.catalog_index} · {ag.department_name} · {ag.tier}
+                    </small>
+                  </div>
                 </div>
                 <span className={`ceo-status-tag ${active ? 'tag-emerald' : 'tag-slate'}`}>
                   {active ? 'OFİSTE AKTİF' : 'KATALOG'}

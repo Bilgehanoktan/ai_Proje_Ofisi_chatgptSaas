@@ -1,6 +1,13 @@
 import * as THREE from 'three';
 import type {Office3DAgent, Office3DFloorLayer, Office3DRoom, Office3DStation} from '../office3dEngine';
 import {AgentRegistry} from './agentRegistry';
+import {
+  HQ_SAMPLE_HANDOFFS_12,
+  HQ_ZONE_BY_ID,
+  computeHeatColorBand,
+  isZoneVisibleForWing,
+  type HqWingFilter,
+} from './hqMasterPlan';
 import {FLOOR_VERTICAL_STRIDE, type AtriumViewScope} from './layoutSchema';
 import {
   buildFloorNavigationGraph,
@@ -26,6 +33,7 @@ export type AtriumLayerVisibility = {
   flowArcs: boolean;
   hierarchyLinks: boolean;
   roomLabels: boolean;
+  agentsVisible?: boolean;
 };
 
 export type RoomLabelAnchor = {
@@ -69,6 +77,7 @@ export type BuiltAtriumScene = {
   setLayerVisibility: (vis: AtriumLayerVisibility) => void;
   setSelectedAgent: (agentInstanceId: string | null) => void;
   getAgentWorldPosition: (agentInstanceId: string) => THREE.Vector3 | null;
+  getRoomWorldPosition: (roomId: string) => THREE.Vector3 | null;
   dispatchAgentToRoom: (agentInstanceId: string, targetRoomId: string) => AgentRouteResult;
   updateAnimation: (elapsedSec: number, reducedMotion: boolean) => void;
 };
@@ -467,6 +476,9 @@ function populateFloorIntoScene(
   yOffset: number,
   isFocusedFloor: boolean,
   theme: AtriumVisualTheme,
+  viewScope: AtriumViewScope,
+  wingFilter: HqWingFilter,
+  isSyntheticPreview: boolean,
   resourceManager: AtriumResourceManager,
   registry: AgentRegistry,
   pickables: THREE.Object3D[],
@@ -474,6 +486,7 @@ function populateFloorIntoScene(
   roomMetaById: Map<string, RoomPickMeta>,
   agentWorldPos: Map<string, THREE.Vector3>,
   rootGroup: THREE.Group,
+  agentsGroup: THREE.Group,
   glassGroup: THREE.Group,
   plantsGroup: THREE.Group,
   kpiGroup: THREE.Group,
@@ -597,20 +610,83 @@ function populateFloorIntoScene(
   atriumHub.position.set(centerX, yOffset + 0.22, centerZ);
   plantsGroup.add(atriumHub);
 
-  // 2 Warm Oak Atrium Benches inside the boulevard
+  // Warm Oak Atrium Benches (4 in unified HQ mode, 2 in standard floor mode)
   const benchGeo = trackGeo(resourceManager, new THREE.BoxGeometry(0.55, 0.1, 0.16));
   const benchMat = trackMat(
     resourceManager,
     new THREE.MeshStandardMaterial({color: 0xd97706, roughness: 0.55})
   );
-  const benchW = new THREE.Mesh(benchGeo, benchMat);
-  benchW.position.set(centerX - 1.35, yOffset + 0.08, centerZ);
-  const benchE = new THREE.Mesh(benchGeo, benchMat);
-  benchE.position.set(centerX + 1.35, yOffset + 0.08, centerZ);
-  plantsGroup.add(benchW, benchE);
+  if (viewScope === 'hq_unified') {
+    // 4-way glass-railed atrium bridges connecting CEO core to N/S/E/W wings (#10)
+    const bridgeDeckMat = trackMat(
+      resourceManager,
+      new THREE.MeshStandardMaterial({color: isAtelier ? 0xe2e8f0 : 0x1e293b, roughness: 0.4, metalness: 0.2})
+    );
+    const bridgeRailMat = trackMat(
+      resourceManager,
+      new THREE.MeshPhysicalMaterial({
+        color: 0x75d9d0,
+        transparent: true,
+        opacity: 0.38,
+        roughness: 0.12,
+        depthWrite: false,
+      })
+    );
+    const nsBridgeGeo = trackGeo(resourceManager, new THREE.BoxGeometry(1.1, 0.06, 2.9));
+    const ewBridgeGeo = trackGeo(resourceManager, new THREE.BoxGeometry(3.2, 0.06, 1.1));
+    const nsRailGeo = trackGeo(resourceManager, new THREE.BoxGeometry(0.04, 0.24, 2.9));
+    const ewRailGeo = trackGeo(resourceManager, new THREE.BoxGeometry(3.2, 0.24, 0.04));
+    [centerZ - 3.0, centerZ + 3.0].forEach(bz => {
+      const deck = new THREE.Mesh(nsBridgeGeo, bridgeDeckMat);
+      deck.position.set(centerX, yOffset + 0.04, bz);
+      const rL = new THREE.Mesh(nsRailGeo, bridgeRailMat);
+      rL.position.set(centerX - 0.53, yOffset + 0.16, bz);
+      const rR = new THREE.Mesh(nsRailGeo, bridgeRailMat);
+      rR.position.set(centerX + 0.53, yOffset + 0.16, bz);
+      glassGroup.add(deck, rL, rR);
+    });
+    [centerX - 3.9, centerX + 3.9].forEach(bx => {
+      const deck = new THREE.Mesh(ewBridgeGeo, bridgeDeckMat);
+      deck.position.set(bx, yOffset + 0.04, centerZ);
+      const rN = new THREE.Mesh(ewRailGeo, bridgeRailMat);
+      rN.position.set(bx, yOffset + 0.16, centerZ - 0.53);
+      const rS = new THREE.Mesh(ewRailGeo, bridgeRailMat);
+      rS.position.set(bx, yOffset + 0.16, centerZ + 0.53);
+      glassGroup.add(deck, rN, rS);
+    });
+    // 4 oak benches around the central atrium courtyard (#11)
+    [
+      {x: centerX - 2.9, z: centerZ - 1.9, rot: 0},
+      {x: centerX + 2.9, z: centerZ - 1.9, rot: 0},
+      {x: centerX - 2.9, z: centerZ + 1.9, rot: 0},
+      {x: centerX + 2.9, z: centerZ + 1.9, rot: 0},
+    ].forEach(bp => {
+      const b = new THREE.Mesh(benchGeo, benchMat);
+      b.position.set(bp.x, yOffset + 0.08, bp.z);
+      b.rotation.y = bp.rot;
+      plantsGroup.add(b);
+    });
+  } else {
+    const benchW = new THREE.Mesh(benchGeo, benchMat);
+    benchW.position.set(centerX - 1.35, yOffset + 0.08, centerZ);
+    const benchE = new THREE.Mesh(benchGeo, benchMat);
+    benchE.position.set(centerX + 1.35, yOffset + 0.08, centerZ);
+    plantsGroup.add(benchW, benchE);
+  }
 
-  // 4 Sculpted Planters aligned 1:1 with navigationGraph (strictly inside boulevard)
-  const planters = getAtriumPlanterObstacles(boundsW, boundsH);
+  // Sculpted Planters (8 trees in unified HQ courtyard #11, 4 aligned planters in standard floor)
+  const planters = viewScope === 'hq_unified'
+    ? [
+        {cx: centerX - 2.6, cy: centerZ - 3.6},
+        {cx: centerX + 2.6, cy: centerZ - 3.6},
+        {cx: centerX - 2.6, cy: centerZ + 3.6},
+        {cx: centerX + 2.6, cy: centerZ + 3.6},
+        {cx: centerX - 7.4, cy: centerZ - 0.9},
+        {cx: centerX + 7.4, cy: centerZ - 0.9},
+        {cx: centerX - 7.4, cy: centerZ + 0.9},
+        {cx: centerX + 7.4, cy: centerZ + 0.9},
+      ]
+    : getAtriumPlanterObstacles(boundsW, boundsH);
   const planterBaseGeo = trackGeo(resourceManager, new THREE.CylinderGeometry(0.22, 0.18, 0.18, 16));
   const planterBaseMat = trackMat(
     resourceManager,
@@ -650,9 +726,12 @@ function populateFloorIntoScene(
     plantsGroup.add(pGroup);
   }
 
-  // Filter agents by active rooms (zero agents in passive rooms)
+  // Filter visible rooms by wing filter (hq_unified) & exclude agents from hidden/passive rooms (Prototype Risk #4)
+  const visibleRooms = viewScope === 'hq_unified'
+    ? layer.rooms.filter(r => isZoneVisibleForWing(r.room_id, wingFilter))
+    : layer.rooms;
   const roomById = new Map<string, Office3DRoom>();
-  for (const room of layer.rooms) {
+  for (const room of visibleRooms) {
     roomById.set(room.room_id, room);
   }
 
@@ -660,6 +739,9 @@ function populateFloorIntoScene(
   const validAgents: Office3DAgent[] = [];
   for (const agent of layer.agents) {
     const room = roomById.get(agent.room_id);
+    if (viewScope === 'hq_unified' && !room) {
+      continue;
+    }
     if (room && isPassiveRoomLifecycle(room.lifecycle)) {
       continue;
     }
@@ -759,7 +841,7 @@ function populateFloorIntoScene(
   const arcPackets: AnimatedArcPacket[] = [];
   const packetGeo = trackGeo(resourceManager, new THREE.SphereGeometry(0.055, 10, 10));
 
-  layer.rooms.forEach((room, roomIdx) => {
+  visibleRooms.forEach((room, roomIdx) => {
     const isPassive = isPassiveRoomLifecycle(room.lifecycle);
     const roomAgents = agentsByRoom.get(room.room_id) ?? [];
     const pendingCount = roomAgents.filter(
@@ -877,8 +959,8 @@ function populateFloorIntoScene(
         tableStrip.position.set(rcx, yOffset + 0.23, rcz - 0.12);
         rootGroup.add(confTable, tableStrip);
 
-        // 4 conference chairs around the briefing table
-        [-0.48, 0.48].forEach(dx => {
+        // 8 conference chairs around the briefing table (#13)
+        [-0.6, -0.2, 0.2, 0.6].forEach(dx => {
           [-0.48, 0.48].forEach(dz => {
             const ch = new THREE.Mesh(confChairGeo, accentChairMat);
             ch.position.set(rcx + dx, yOffset + 0.09, rcz - 0.12 + dz);
@@ -935,8 +1017,32 @@ function populateFloorIntoScene(
         const podMesh = new THREE.Mesh(podGeo, glassWallMat);
         podMesh.position.set(room.x + room.w - 0.56, yOffset + 0.28, room.y + 0.52);
         glassGroup.add(podMesh);
+      } else if (roomHint.includes('gis') || roomHint.includes('spatial')) {
+        // GIS / Spatial Computing: Illuminated topographic map table (#17)
+        const mapTable = new THREE.Mesh(coffeeTableGeo, rackBodyMat);
+        mapTable.scale.set(1.6, 2.2, 1.5);
+        mapTable.position.set(rcx, yOffset + 0.14, rcz);
+        const mapGlow = new THREE.Mesh(holoDiscGeo, holoDiscMat);
+        mapGlow.scale.set(0.95, 1, 0.95);
+        mapGlow.position.set(rcx, yOffset + 0.24, rcz);
+        rootGroup.add(mapTable, mapGlow);
+      } else if (roomHint.includes('academic')) {
+        // Academic: Dual library bookshelves (#17)
+        [0.36, 0.86].forEach(ox => {
+          const shelf = new THREE.Mesh(rackBodyGeo, tableMat);
+          shelf.position.set(room.x + ox, yOffset + 0.34, room.y + 0.24);
+          rootGroup.add(shelf);
+        });
+      } else if (roomHint.includes('design')) {
+        // Design Studio: Color-swatched moodboard wall (#17)
+        const board = new THREE.Mesh(whiteboardGeo, glassWallMat);
+        board.position.set(rcx, yOffset + 0.4, room.y + 0.2);
+        const swatchStrip = new THREE.Mesh(rackLedGeo, rackLedCyanMat);
+        swatchStrip.scale.set(3.5, 1.2, 1);
+        swatchStrip.position.set(rcx, yOffset + 0.56, room.y + 0.22);
+        rootGroup.add(board, swatchStrip);
       } else {
-        // Research / Analytics / General: Glass data whiteboard + lounge bench + manager pod
+        // Research / Analytics / General: Glass data whiteboard + manager pod
         const board = new THREE.Mesh(whiteboardGeo, glassWallMat);
         board.position.set(room.x + 0.62, yOffset + 0.38, room.y + 0.22);
         const boardEdge = new THREE.Mesh(rackLedGeo, rackLedCyanMat);
@@ -999,16 +1105,17 @@ function populateFloorIntoScene(
         }
       }
 
-      // Heatmap density overlay
-      const loadRatio = Math.min(1, (roomAgents.length + pendingCount * 2) / 14);
-      const heatColor = loadRatio > 0.65 ? 0xef4444 : loadRatio > 0.35 ? 0xf59e0b : 0x10b981;
+      // Heatmap density overlay (#35: 0-3 green, 4-8 orange, 9+ red, unknown slate)
+      const heatMetric = viewScope === 'hq_unified' ? pendingCount + roomAgents.length : pendingCount;
+      const heatBand = computeHeatColorBand(heatMetric);
+      const loadRatio = Math.min(1, heatMetric / 12);
       const heatGeo = trackGeo(resourceManager, new THREE.PlaneGeometry(room.w - 0.14, room.h - 0.14));
       const heatMat = trackMat(
         resourceManager,
         new THREE.MeshBasicMaterial({
-          color: heatColor,
+          color: heatBand.num,
           transparent: true,
-          opacity: 0.22 + loadRatio * 0.3,
+          opacity: 0.22 + loadRatio * 0.32,
           depthWrite: false,
         })
       );
@@ -1018,6 +1125,41 @@ function populateFloorIntoScene(
       heatmapGroup.add(heatMesh);
     }
   });
+
+  // 3b. 12 Sample Handoff Curves in Unified HQ mode (ONLY in synthetic preview — Prototype Risk #6)
+  if (viewScope === 'hq_unified' && isSyntheticPreview) {
+    HQ_SAMPLE_HANDOFFS_12.forEach((link, lIdx) => {
+      const fromZ = HQ_ZONE_BY_ID.get(link.fromZoneId);
+      const toZ = HQ_ZONE_BY_ID.get(link.toZoneId);
+      if (!fromZ || !toZ) return;
+      if (!isZoneVisibleForWing(fromZ.id, wingFilter) || !isZoneVisibleForWing(toZ.id, wingFilter)) return;
+      const startV = new THREE.Vector3(fromZ.x + fromZ.w / 2, yOffset + 0.55, fromZ.y + fromZ.h / 2);
+      const endV = new THREE.Vector3(toZ.x + toZ.w / 2, yOffset + 0.55, toZ.y + toZ.h / 2);
+      const midV = new THREE.Vector3(
+        (startV.x + endV.x) / 2,
+        yOffset + 1.85 + (lIdx % 4) * 0.25,
+        (startV.z + endV.z) / 2
+      );
+      const curve = new THREE.QuadraticBezierCurve3(startV, midV, endV);
+      const accentNum = parseHexColor(fromZ.targetColor, 0x38bdf8);
+      const arcGeo = trackGeo(resourceManager, new THREE.BufferGeometry().setFromPoints(curve.getPoints(30)));
+      const arcMat = trackMat(
+        resourceManager,
+        new THREE.LineBasicMaterial({color: accentNum, transparent: true, opacity: 0.58})
+      );
+      flowGroup.add(new THREE.Line(arcGeo, arcMat));
+
+      const packetMat = trackMat(resourceManager, new THREE.MeshBasicMaterial({color: accentNum}));
+      const packetMesh = new THREE.Mesh(packetGeo, packetMat);
+      flowGroup.add(packetMesh);
+      arcPackets.push({
+        curve,
+        mesh: packetMesh,
+        speed: 0.18 + (lIdx % 4) * 0.04,
+        offset: (lIdx * 0.13) % 1,
+      });
+    });
+  }
 
   // 4. Proportionate Instanced Workstations (Desks + Dual Monitors + Chairs)
   const workStations = layer.stations.filter(s => {
@@ -1055,12 +1197,35 @@ function populateFloorIntoScene(
       resourceManager,
       new THREE.MeshStandardMaterial({color: 0x334155, roughness: 0.6})
     );
+    const keyboardGeo = trackGeo(resourceManager, new THREE.BoxGeometry(0.22, 0.012, 0.068));
+    const keyboardMat = trackMat(
+      resourceManager,
+      new THREE.MeshStandardMaterial({color: 0x0f172a, roughness: 0.45, metalness: 0.25})
+    );
+    const mugGeo = trackGeo(resourceManager, new THREE.CylinderGeometry(0.018, 0.016, 0.036, 8));
+    const mugMat = trackMat(
+      resourceManager,
+      new THREE.MeshStandardMaterial({color: isAtelier ? 0xf59e0b : 0xf8fafc, roughness: 0.35})
+    );
+    const lampShadeGeo = trackGeo(resourceManager, new THREE.ConeGeometry(0.032, 0.045, 8));
+    const lampShadeMat = trackMat(
+      resourceManager,
+      new THREE.MeshStandardMaterial({
+        color: 0xfef3c7,
+        emissive: 0xfde68a,
+        emissiveIntensity: isAtelier ? 0.55 : 0.85,
+        roughness: 0.25,
+      })
+    );
 
     const deskTops = new THREE.InstancedMesh(deskTopGeo, deskTopMat, count);
     const deskBases = new THREE.InstancedMesh(deskBaseGeo, deskBaseMat, count);
     const monitorsLeft = new THREE.InstancedMesh(monitorGeo, monitorMat, count);
     const monitorsRight = new THREE.InstancedMesh(monitorGeo, monitorMat, count);
     const chairs = new THREE.InstancedMesh(chairGeo, chairMat, count);
+    const keyboards = new THREE.InstancedMesh(keyboardGeo, keyboardMat, count);
+    const coffeeMugs = new THREE.InstancedMesh(mugGeo, mugMat, count);
+    const deskLamps = new THREE.InstancedMesh(lampShadeGeo, lampShadeMat, count);
 
     const dummy = new THREE.Object3D();
     workStations.forEach((st, idx) => {
@@ -1085,6 +1250,18 @@ function populateFloorIntoScene(
       dummy.position.set(st.anchor_x, yOffset + 0.09, st.anchor_y + 0.22);
       dummy.updateMatrix();
       chairs.setMatrixAt(idx, dummy.matrix);
+
+      dummy.position.set(st.anchor_x, yOffset + 0.226, st.anchor_y + 0.045);
+      dummy.updateMatrix();
+      keyboards.setMatrixAt(idx, dummy.matrix);
+
+      dummy.position.set(st.anchor_x + 0.21, yOffset + 0.238, st.anchor_y + 0.055);
+      dummy.updateMatrix();
+      coffeeMugs.setMatrixAt(idx, dummy.matrix);
+
+      dummy.position.set(st.anchor_x - 0.22, yOffset + 0.275, st.anchor_y - 0.065);
+      dummy.updateMatrix();
+      deskLamps.setMatrixAt(idx, dummy.matrix);
     });
 
     deskTops.instanceMatrix.needsUpdate = true;
@@ -1092,8 +1269,11 @@ function populateFloorIntoScene(
     monitorsLeft.instanceMatrix.needsUpdate = true;
     monitorsRight.instanceMatrix.needsUpdate = true;
     chairs.instanceMatrix.needsUpdate = true;
+    keyboards.instanceMatrix.needsUpdate = true;
+    coffeeMugs.instanceMatrix.needsUpdate = true;
+    deskLamps.instanceMatrix.needsUpdate = true;
 
-    rootGroup.add(deskBases, deskTops, monitorsLeft, monitorsRight, chairs);
+    rootGroup.add(deskBases, deskTops, monitorsLeft, monitorsRight, chairs, keyboards, coffeeMugs, deskLamps);
   }
 
   // 5. Architectural Agent Placement: Seated at Workstations + Promenade Oval Flow
@@ -1109,67 +1289,104 @@ function populateFloorIntoScene(
   const detailedAgents = validAgents.slice(0, detailedLimit);
   const instancedAgents = validAgents.slice(detailedLimit);
 
-  const shadowGeo = trackGeo(resourceManager, new THREE.CircleGeometry(0.115, 16));
-  const legGeo = trackGeo(resourceManager, new THREE.CylinderGeometry(0.024, 0.019, 0.14, 8));
-  const shoeGeo = trackGeo(resourceManager, new THREE.BoxGeometry(0.032, 0.02, 0.056));
-  const armGeo = trackGeo(resourceManager, new THREE.CylinderGeometry(0.018, 0.015, 0.125, 8));
-  const handGeo = trackGeo(resourceManager, new THREE.SphereGeometry(0.016, 6, 6));
-  const torsoGeo = trackGeo(resourceManager, new THREE.CylinderGeometry(0.062, 0.05, 0.165, 10));
-  const collarGeo = trackGeo(resourceManager, new THREE.CylinderGeometry(0.028, 0.034, 0.032, 8));
+  const shadowGeo = trackGeo(resourceManager, new THREE.CircleGeometry(0.128, 20));
+  const legGeo = trackGeo(resourceManager, new THREE.CylinderGeometry(0.024, 0.019, 0.145, 10));
+  const shoeGeo = trackGeo(resourceManager, new THREE.BoxGeometry(0.034, 0.022, 0.06));
+  const shoulderGeo = trackGeo(resourceManager, new THREE.SphereGeometry(0.024, 10, 10));
+  const armGeo = trackGeo(resourceManager, new THREE.CylinderGeometry(0.019, 0.015, 0.125, 10));
+  const handGeo = trackGeo(resourceManager, new THREE.SphereGeometry(0.016, 8, 8));
+  const torsoGeo = trackGeo(resourceManager, new THREE.CylinderGeometry(0.066, 0.05, 0.168, 14));
+  const beltGeo = trackGeo(resourceManager, new THREE.CylinderGeometry(0.053, 0.052, 0.022, 14));
+  const buckleGeo = trackGeo(resourceManager, new THREE.BoxGeometry(0.022, 0.016, 0.012));
+  const neckGeo = trackGeo(resourceManager, new THREE.CylinderGeometry(0.019, 0.022, 0.028, 10));
+  const collarGeo = trackGeo(resourceManager, new THREE.CylinderGeometry(0.031, 0.038, 0.032, 10));
+  const tieGeo = trackGeo(resourceManager, new THREE.BoxGeometry(0.016, 0.092, 0.008));
   const badgeGeo = trackGeo(resourceManager, new THREE.BoxGeometry(0.026, 0.034, 0.008));
-  const headGeo = trackGeo(resourceManager, new THREE.SphereGeometry(0.052, 12, 12));
-  const hairGeo = trackGeo(resourceManager, new THREE.SphereGeometry(0.055, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.58));
-  const visorGeo = trackGeo(resourceManager, new THREE.BoxGeometry(0.072, 0.018, 0.024));
-  const eyeGeo = trackGeo(resourceManager, new THREE.SphereGeometry(0.007, 6, 6));
-  const haloGeo = trackGeo(resourceManager, new THREE.TorusGeometry(0.066, 0.008, 8, 20));
-  const tabletGeo = trackGeo(resourceManager, new THREE.BoxGeometry(0.052, 0.068, 0.008));
+  const briefcaseGeo = trackGeo(resourceManager, new THREE.BoxGeometry(0.022, 0.068, 0.09));
+  const headGeo = trackGeo(resourceManager, new THREE.SphereGeometry(0.054, 16, 16));
+  const hairGeo = trackGeo(resourceManager, new THREE.SphereGeometry(0.058, 14, 10, 0, Math.PI * 2, 0, Math.PI * 0.58));
+  const hairBackGeo = trackGeo(resourceManager, new THREE.BoxGeometry(0.088, 0.062, 0.036));
+  const hairBunGeo = trackGeo(resourceManager, new THREE.SphereGeometry(0.025, 10, 10));
+  const headsetBandGeo = trackGeo(resourceManager, new THREE.TorusGeometry(0.058, 0.006, 8, 16, Math.PI));
+  const earcupGeo = trackGeo(resourceManager, new THREE.CylinderGeometry(0.016, 0.016, 0.012, 10));
+  const visorGeo = trackGeo(resourceManager, new THREE.BoxGeometry(0.078, 0.02, 0.026));
+  const eyeGeo = trackGeo(resourceManager, new THREE.SphereGeometry(0.0075, 8, 8));
+  const eyeHighlightGeo = trackGeo(resourceManager, new THREE.SphereGeometry(0.0028, 6, 6));
+  const haloGeo = trackGeo(resourceManager, new THREE.TorusGeometry(0.068, 0.008, 10, 24));
+  const tabletGeo = trackGeo(resourceManager, new THREE.BoxGeometry(0.054, 0.072, 0.008));
   const statusGemGeo = trackGeo(resourceManager, new THREE.OctahedronGeometry(0.03, 0));
-  const ringGeo = trackGeo(resourceManager, new THREE.RingGeometry(0.095, 0.132, 20));
+  const gemRingGeo = trackGeo(resourceManager, new THREE.TorusGeometry(0.044, 0.004, 6, 18));
+  const ringGeo = trackGeo(resourceManager, new THREE.RingGeometry(0.102, 0.136, 24));
+  const innerGlowRingGeo = trackGeo(resourceManager, new THREE.CircleGeometry(0.102, 24));
 
   const shadowMat = trackMat(
     resourceManager,
-    new THREE.MeshBasicMaterial({color: 0x020617, transparent: true, opacity: isAtelier ? 0.18 : 0.36, depthWrite: false})
+    new THREE.MeshBasicMaterial({color: 0x020617, transparent: true, opacity: isAtelier ? 0.18 : 0.38, depthWrite: false})
   );
   const legMat = trackMat(
     resourceManager,
-    new THREE.MeshStandardMaterial({color: 0x1e293b, roughness: 0.65, metalness: 0.08})
+    new THREE.MeshStandardMaterial({color: 0x1e293b, roughness: 0.62, metalness: 0.1})
   );
   const shoeMat = trackMat(
     resourceManager,
-    new THREE.MeshStandardMaterial({color: 0x0f172a, roughness: 0.5, metalness: 0.2})
+    new THREE.MeshStandardMaterial({color: 0x0f172a, roughness: 0.42, metalness: 0.28})
+  );
+  const beltMat = trackMat(
+    resourceManager,
+    new THREE.MeshStandardMaterial({color: 0x0f172a, roughness: 0.45, metalness: 0.25})
+  );
+  const buckleMat = trackMat(
+    resourceManager,
+    new THREE.MeshStandardMaterial({color: 0xe2e8f0, roughness: 0.25, metalness: 0.78})
   );
   const collarMat = trackMat(
     resourceManager,
-    new THREE.MeshStandardMaterial({color: 0xf8fafc, roughness: 0.45})
+    new THREE.MeshStandardMaterial({color: 0xf8fafc, roughness: 0.42})
+  );
+  const goldTieMat = trackMat(
+    resourceManager,
+    new THREE.MeshStandardMaterial({color: 0xfacc15, emissive: 0xca8a04, emissiveIntensity: 0.25, roughness: 0.3, metalness: 0.45})
+  );
+  const navyTieMat = trackMat(
+    resourceManager,
+    new THREE.MeshStandardMaterial({color: 0x1e3a8a, roughness: 0.4, metalness: 0.15})
+  );
+  const briefcaseMat = trackMat(
+    resourceManager,
+    new THREE.MeshStandardMaterial({color: 0x334155, roughness: 0.4, metalness: 0.35})
   );
   const eyeMat = trackMat(
     resourceManager,
     new THREE.MeshBasicMaterial({color: 0x0f172a})
   );
+  const eyeHighlightMat = trackMat(
+    resourceManager,
+    new THREE.MeshBasicMaterial({color: 0xffffff})
+  );
   const arVisorMat = trackMat(
     resourceManager,
-    new THREE.MeshStandardMaterial({color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.9, roughness: 0.12, metalness: 0.6})
+    new THREE.MeshStandardMaterial({color: 0x38bdf8, emissive: 0x0ea5e9, emissiveIntensity: 0.95, roughness: 0.1, metalness: 0.68})
   );
   const qaVisorMat = trackMat(
     resourceManager,
-    new THREE.MeshStandardMaterial({color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.85, roughness: 0.15, metalness: 0.5})
+    new THREE.MeshStandardMaterial({color: 0x10b981, emissive: 0x059669, emissiveIntensity: 0.9, roughness: 0.12, metalness: 0.55})
   );
   const ceoHaloMat = trackMat(
     resourceManager,
-    new THREE.MeshStandardMaterial({color: 0xfacc15, emissive: 0xeab308, emissiveIntensity: 0.85, roughness: 0.2, metalness: 0.7})
+    new THREE.MeshStandardMaterial({color: 0xfacc15, emissive: 0xeab308, emissiveIntensity: 0.9, roughness: 0.18, metalness: 0.75})
   );
   const tabletMat = trackMat(
     resourceManager,
-    new THREE.MeshStandardMaterial({color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.75, roughness: 0.2})
+    new THREE.MeshStandardMaterial({color: 0x38bdf8, emissive: 0x0284c7, emissiveIntensity: 0.85, roughness: 0.18})
   );
 
   const SKIN_HEXES = [0xf5d0b5, 0xe8b896, 0xd49b76, 0xb87a56, 0x8d5538];
   const skinMats = SKIN_HEXES.map(hex =>
-    trackMat(resourceManager, new THREE.MeshStandardMaterial({color: hex, roughness: 0.55}))
+    trackMat(resourceManager, new THREE.MeshStandardMaterial({color: hex, roughness: 0.52}))
   );
-  const HAIR_HEXES = [0x1e293b, 0x451a03, 0x78350f, 0x475569];
+  const HAIR_HEXES = [0x1e293b, 0x3b1f0e, 0x6b3a19, 0x854d0e, 0x94a3b8, 0x334155];
   const hairMats = HAIR_HEXES.map(hex =>
-    trackMat(resourceManager, new THREE.MeshStandardMaterial({color: hex, roughness: 0.65}))
+    trackMat(resourceManager, new THREE.MeshStandardMaterial({color: hex, roughness: 0.58, metalness: 0.06}))
   );
 
   const detailedVisuals: DetailedAgentAnim[] = [];
@@ -1188,9 +1405,11 @@ function populateFloorIntoScene(
     const stateColor = STATE_HEX[agent.operational_state] ?? 0x94a3b8;
     const roleLow = `${agent.role} ${agent.department_name}`.toLowerCase();
     const isCeoOrOrch = roleLow.includes('ceo') || roleLow.includes('orch');
-    const isEngineer = roleLow.includes('eng') || roleLow.includes('arch') || roleLow.includes('dev');
-    const isQaOrSec = roleLow.includes('qa') || roleLow.includes('sec') || roleLow.includes('comp') || roleLow.includes('test');
-    const isResearchOrProd = roleLow.includes('res') || roleLow.includes('anal') || roleLow.includes('prod') || roleLow.includes('rep');
+    const isEngineer = roleLow.includes('eng') || roleLow.includes('arch') || roleLow.includes('dev') || roleLow.includes('spatial') || roleLow.includes('game');
+    const isQaOrSec = roleLow.includes('qa') || roleLow.includes('sec') || roleLow.includes('comp') || roleLow.includes('test') || roleLow.includes('legal');
+    const isResearchOrProd = roleLow.includes('res') || roleLow.includes('anal') || roleLow.includes('prod') || roleLow.includes('rep') || roleLow.includes('data') || roleLow.includes('acad');
+    const isDesignOrCreative = roleLow.includes('design') || roleLow.includes('ui') || roleLow.includes('ux') || roleLow.includes('brand') || roleLow.includes('creative');
+    const isFinanceOrSales = roleLow.includes('fin') || roleLow.includes('sale') || roleLow.includes('ops') || roleLow.includes('pm') || roleLow.includes('mark');
 
     const skinMat = skinMats[idx % skinMats.length];
     const hairMat = hairMats[(idx * 3 + 1) % hairMats.length];
@@ -1238,76 +1457,133 @@ function populateFloorIntoScene(
     shoeR.position.set(0, -0.14, 0.012);
     legR.add(legRMesh, shoeR);
 
-    // Sculpted blazer torso + crisp shirt collar + glowing chest ID badge
+    // Sculpted blazer torso + belt/buckle + neck + crisp shirt collar + executive tie + chest ID badge
     const torso = new THREE.Mesh(torsoGeo, torsoMat);
-    torso.scale.set(1.18, 1, 0.68);
-    torso.position.y = 0.232;
+    torso.scale.set(1.2, 1, 0.7);
+    torso.position.y = 0.234;
     torso.userData.atriumAgentMeshKey = meshKey;
+
+    const belt = new THREE.Mesh(beltGeo, beltMat);
+    belt.scale.set(1.16, 1, 0.72);
+    belt.position.y = 0.156;
+    const buckle = new THREE.Mesh(buckleGeo, buckleMat);
+    buckle.position.set(0, 0.156, 0.042);
+
+    const neck = new THREE.Mesh(neckGeo, skinMat);
+    neck.position.set(0, 0.324, 0);
 
     const collar = new THREE.Mesh(collarGeo, collarMat);
     collar.position.set(0, 0.312, 0.006);
     collar.userData.atriumAgentMeshKey = meshKey;
 
     const badge = new THREE.Mesh(badgeGeo, badgeMat);
-    badge.position.set(0.026, 0.255, 0.044);
+    badge.position.set(0.03, 0.258, 0.047);
 
-    // Shoulder-pivoted arms + hands (+ glowing handheld tablet for Research/Product)
+    if (isCeoOrOrch || isFinanceOrSales) {
+      const tie = new THREE.Mesh(tieGeo, isCeoOrOrch ? goldTieMat : navyTieMat);
+      tie.position.set(0, 0.25, 0.046);
+      group.add(tie);
+    }
+
+    // Rounded shoulder-pivoted arms + hands (+ role props: tablet / briefcase)
     const armL = new THREE.Group();
-    armL.position.set(-0.082, 0.295, 0);
+    armL.position.set(-0.086, 0.296, 0);
+    const shoulderL = new THREE.Mesh(shoulderGeo, torsoMat);
     const armLMesh = new THREE.Mesh(armGeo, torsoMat);
     armLMesh.position.y = -0.062;
     armLMesh.userData.atriumAgentMeshKey = meshKey;
     const handL = new THREE.Mesh(handGeo, skinMat);
     handL.position.y = -0.132;
-    armL.add(armLMesh, handL);
+    armL.add(shoulderL, armLMesh, handL);
+    if (isFinanceOrSales && !isCeoOrOrch) {
+      const briefcase = new THREE.Mesh(briefcaseGeo, briefcaseMat);
+      briefcase.position.set(-0.012, -0.165, 0.008);
+      armL.add(briefcase);
+    }
 
     const armR = new THREE.Group();
-    armR.position.set(0.082, 0.295, 0);
+    armR.position.set(0.086, 0.296, 0);
+    const shoulderR = new THREE.Mesh(shoulderGeo, torsoMat);
     const armRMesh = new THREE.Mesh(armGeo, torsoMat);
     armRMesh.position.y = -0.062;
     armRMesh.userData.atriumAgentMeshKey = meshKey;
     const handR = new THREE.Mesh(handGeo, skinMat);
     handR.position.y = -0.132;
-    armR.add(armRMesh, handR);
+    armR.add(shoulderR, armRMesh, handR);
     if (isResearchOrProd) {
       const tablet = new THREE.Mesh(tabletGeo, tabletMat);
-      tablet.position.set(0, -0.125, 0.036);
+      tablet.position.set(0, -0.125, 0.038);
       tablet.rotation.x = -0.45;
       armR.add(tablet);
     }
 
-    // Head group: natural skin + sculpted hair + eyes/role visor + CEO golden halo
+    // Head group: natural skin + 4-style sculpted hair + expressive eyes / role visor / studio headset + CEO halo
     const head = new THREE.Group();
-    head.position.set(0, 0.365, 0);
+    head.position.set(0, 0.372, 0);
     const headMesh = new THREE.Mesh(headGeo, skinMat);
     headMesh.userData.atriumAgentMeshKey = meshKey;
     const hairCap = new THREE.Mesh(hairGeo, hairMat);
-    hairCap.position.set(0, 0.008, -0.005);
+    hairCap.position.set(0, 0.009, -0.005);
     hairCap.rotation.x = -0.18;
     hairCap.userData.atriumAgentMeshKey = meshKey;
     head.add(headMesh, hairCap);
 
+    const hairStyle = idx % 4;
+    if (hairStyle === 2) {
+      const hairBack = new THREE.Mesh(hairBackGeo, hairMat);
+      hairBack.position.set(0, -0.012, -0.036);
+      head.add(hairBack);
+    } else if (hairStyle === 3) {
+      const hairBun = new THREE.Mesh(hairBunGeo, hairMat);
+      hairBun.position.set(0, 0.056, -0.032);
+      head.add(hairBun);
+    }
+
+    if (isDesignOrCreative) {
+      const headsetBand = new THREE.Mesh(headsetBandGeo, torsoMat);
+      headsetBand.position.set(0, 0.008, 0);
+      const earL = new THREE.Mesh(earcupGeo, torsoMat);
+      earL.rotation.z = Math.PI / 2;
+      earL.position.set(-0.058, 0.002, 0);
+      const earR = new THREE.Mesh(earcupGeo, torsoMat);
+      earR.rotation.z = Math.PI / 2;
+      earR.position.set(0.058, 0.002, 0);
+      head.add(headsetBand, earL, earR);
+    }
+
     if (isEngineer) {
       const visor = new THREE.Mesh(visorGeo, arVisorMat);
-      visor.position.set(0, 0.005, 0.045);
+      visor.position.set(0, 0.005, 0.047);
       head.add(visor);
     } else if (isQaOrSec) {
       const visor = new THREE.Mesh(visorGeo, qaVisorMat);
-      visor.position.set(0, 0.005, 0.045);
+      visor.position.set(0, 0.005, 0.047);
       head.add(visor);
     } else {
       const eyeL = new THREE.Mesh(eyeGeo, eyeMat);
-      eyeL.position.set(-0.017, 0.005, 0.048);
+      eyeL.position.set(-0.018, 0.005, 0.05);
       const eyeR = new THREE.Mesh(eyeGeo, eyeMat);
-      eyeR.position.set(0.017, 0.005, 0.048);
-      head.add(eyeL, eyeR);
+      eyeR.position.set(0.018, 0.005, 0.05);
+      const hiL = new THREE.Mesh(eyeHighlightGeo, eyeHighlightMat);
+      hiL.position.set(-0.016, 0.008, 0.056);
+      const hiR = new THREE.Mesh(eyeHighlightGeo, eyeHighlightMat);
+      hiR.position.set(0.02, 0.008, 0.056);
+      head.add(eyeL, eyeR, hiL, hiR);
     }
     if (isCeoOrOrch) {
       const halo = new THREE.Mesh(haloGeo, ceoHaloMat);
       halo.rotation.x = Math.PI / 2;
-      halo.position.y = 0.078;
+      halo.position.y = 0.082;
       head.add(halo);
     }
+
+    const innerGlowMat = trackMat(
+      resourceManager,
+      new THREE.MeshBasicMaterial({color: stateColor, transparent: true, opacity: isAtelier ? 0.14 : 0.22, depthWrite: false})
+    );
+    const innerGlow = new THREE.Mesh(innerGlowRingGeo, innerGlowMat);
+    innerGlow.rotation.x = -Math.PI / 2;
+    innerGlow.position.y = 0.01;
 
     const ring = new THREE.Mesh(ringGeo, ringMat);
     ring.rotation.x = -Math.PI / 2;
@@ -1321,15 +1597,18 @@ function populateFloorIntoScene(
     if (isActiveTask || isUrgent) {
       const gemMat = trackMat(
         resourceManager,
-        new THREE.MeshStandardMaterial({color: stateColor, emissive: stateColor, emissiveIntensity: 0.9, roughness: 0.15})
+        new THREE.MeshStandardMaterial({color: stateColor, emissive: stateColor, emissiveIntensity: 0.95, roughness: 0.14})
       );
       statusGem = new THREE.Mesh(statusGemGeo, gemMat);
-      statusGem.position.set(0, 0.495, 0);
+      statusGem.position.set(0, 0.505, 0);
+      const gemHalo = new THREE.Mesh(gemRingGeo, gemMat);
+      gemHalo.rotation.x = Math.PI / 2.6;
+      statusGem.add(gemHalo);
       group.add(statusGem);
     }
 
-    group.add(shadowDisc, legL, legR, armL, armR, torso, collar, badge, head, ring);
-    rootGroup.add(group);
+    group.add(shadowDisc, innerGlow, legL, legR, armL, armR, torso, belt, buckle, neck, collar, badge, head, ring);
+    agentsGroup.add(group);
     pickables.push(torso, headMesh);
 
     registry.registerDetailedMesh(meshKey, {
@@ -1446,15 +1725,15 @@ function populateFloorIntoScene(
     const bodyBatchKey = `${INSTANCED_BODY_BATCH_KEY}-${layer.floor_id}`;
     const headBatchKey = `${INSTANCED_HEAD_BATCH_KEY}-${layer.floor_id}`;
 
-    const instBodyGeo = trackGeo(resourceManager, new THREE.CylinderGeometry(0.054, 0.042, 0.24, 10));
+    const instBodyGeo = trackGeo(resourceManager, new THREE.CylinderGeometry(0.058, 0.044, 0.25, 12));
     const instBodyMat = trackMat(
       resourceManager,
-      new THREE.MeshStandardMaterial({color: 0xffffff, roughness: 0.38, metalness: 0.14})
+      new THREE.MeshStandardMaterial({color: 0xffffff, roughness: 0.34, metalness: 0.16})
     );
-    const instHeadGeo = trackGeo(resourceManager, new THREE.SphereGeometry(0.05, 10, 10));
+    const instHeadGeo = trackGeo(resourceManager, new THREE.SphereGeometry(0.052, 12, 12));
     const instHeadMat = trackMat(
       resourceManager,
-      new THREE.MeshStandardMaterial({color: 0xffffff, roughness: 0.5})
+      new THREE.MeshStandardMaterial({color: 0xffffff, roughness: 0.46})
     );
 
     const bodyBatch = new THREE.InstancedMesh(instBodyGeo, instBodyMat, instancedAgents.length);
@@ -1527,7 +1806,7 @@ function populateFloorIntoScene(
       instancedPromenade = {bodyBatch, headBatch, yOffset, boundsW, boundsH, walkers};
     }
 
-    rootGroup.add(bodyBatch, headBatch);
+    agentsGroup.add(bodyBatch, headBatch);
     pickables.push(bodyBatch, headBatch);
   }
 
@@ -1540,7 +1819,9 @@ export function buildAtriumWorldScene(
   viewScope: AtriumViewScope,
   resourceManager: AtriumResourceManager,
   initialVisibility: AtriumLayerVisibility,
-  theme: AtriumVisualTheme = 'cyber'
+  theme: AtriumVisualTheme = 'cyber',
+  wingFilter: HqWingFilter = 'all',
+  isSyntheticPreview = false
 ): BuiltAtriumScene {
   const isAtelier = theme === 'atelier';
   const sortedLayers = [...layers].sort((a, b) => a.floor_index - b.floor_index);
@@ -1582,6 +1863,8 @@ export function buildAtriumWorldScene(
   const agentWorldPos = new Map<string, THREE.Vector3>();
 
   const rootGroup = new THREE.Group();
+  const agentsGroup = new THREE.Group();
+  agentsGroup.name = 'layer-agents';
   const glassGroup = new THREE.Group();
   glassGroup.name = 'layer-glass-partitions';
   const plantsGroup = new THREE.Group();
@@ -1594,7 +1877,7 @@ export function buildAtriumWorldScene(
   flowGroup.name = 'layer-flow-arcs';
   const hierarchyGroup = new THREE.Group();
   hierarchyGroup.name = 'layer-hierarchy';
-  scene.add(rootGroup, glassGroup, plantsGroup, kpiGroup, heatmapGroup, flowGroup, hierarchyGroup);
+  scene.add(rootGroup, agentsGroup, glassGroup, plantsGroup, kpiGroup, heatmapGroup, flowGroup, hierarchyGroup);
 
   const hubs: Array<{mesh: THREE.Mesh; baseY: number}> = [];
   const allDetailedVisuals: DetailedAgentAnim[] = [];
@@ -1611,6 +1894,9 @@ export function buildAtriumWorldScene(
       yOffset,
       isFocused,
       theme,
+      viewScope,
+      wingFilter,
+      isSyntheticPreview,
       resourceManager,
       registry,
       pickables,
@@ -1618,6 +1904,7 @@ export function buildAtriumWorldScene(
       roomMetaById,
       agentWorldPos,
       rootGroup,
+      agentsGroup,
       glassGroup,
       plantsGroup,
       kpiGroup,
@@ -1731,6 +2018,7 @@ export function buildAtriumWorldScene(
     heatmapGroup.visible = vis.heatmap;
     flowGroup.visible = vis.flowArcs;
     hierarchyGroup.visible = vis.hierarchyLinks;
+    agentsGroup.visible = vis.agentsVisible !== false;
   };
   setLayerVisibility(initialVisibility);
 
@@ -1965,6 +2253,10 @@ export function buildAtriumWorldScene(
     setLayerVisibility,
     setSelectedAgent,
     getAgentWorldPosition: (agentInstanceId: string) => agentWorldPos.get(agentInstanceId) ?? null,
+    getRoomWorldPosition: (roomId: string) => {
+      const m = roomMetaById.get(roomId);
+      return m ? new THREE.Vector3(m.centerX, m.yOffset + 0.2, m.centerZ) : null;
+    },
     dispatchAgentToRoom,
     updateAnimation,
   };

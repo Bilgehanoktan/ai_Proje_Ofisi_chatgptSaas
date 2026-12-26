@@ -3,6 +3,13 @@ import {useEffect, useMemo, useRef, useState, type CSSProperties} from 'react';
 import * as THREE from 'three';
 import type {Office3DFloorLayer} from '../office3dEngine';
 import type {AuthorizedAgentActionType} from './agentActionClient';
+import {
+  HQ_ZONE_BY_ID,
+  buildUnifiedHqLayer,
+  isZoneVisibleForWing,
+  type HqScalePreset,
+  type HqWingFilter,
+} from './hqMasterPlan';
 import type {AtriumViewScope, BuildingCapacityReport} from './layoutSchema';
 import type {AtriumDataSource, AtriumFreshness, AtriumMutationCapabilities} from './officeDataAdapter';
 import {AtriumPerformanceMonitor} from './performanceMonitor';
@@ -15,6 +22,19 @@ import {
   type RoomPickMeta,
 } from './sceneBuilder';
 import type {SyntheticScenarioId} from './syntheticFixture';
+
+export type AtriumActiveWaveHighlight = {
+  workitemId: string;
+  blueprint: string;
+  running: boolean;
+  waveCount: number;
+  handoffCount: number;
+  waves: Array<{
+    wave: number;
+    floors: string[];
+    agentIds: string[];
+  }>;
+};
 
 export type AtriumCanvasProps = {
   layers: Office3DFloorLayer[];
@@ -33,6 +53,7 @@ export type AtriumCanvasProps = {
   capacityReport?: BuildingCapacityReport;
   mutationCapabilities?: AtriumMutationCapabilities;
   onAuthorizedAgentAction?: (agentInstanceId: string, action: AuthorizedAgentActionType) => Promise<void> | void;
+  activeWaveHighlight?: AtriumActiveWaveHighlight | null;
 };
 
 type OrbitState = {
@@ -104,6 +125,12 @@ const DEFAULT_TOWER_ORBIT: OrbitState = {
   distance: 18.5,
 };
 
+const DEFAULT_HQ_ORBIT: OrbitState = {
+  theta: 0.72,
+  phi: 0.96,
+  distance: 22.5,
+};
+
 const DEFAULT_LAYERS: AtriumLayerVisibility = {
   glassPartitions: true,
   atriumPlants: true,
@@ -112,6 +139,23 @@ const DEFAULT_LAYERS: AtriumLayerVisibility = {
   flowArcs: true,
   hierarchyLinks: true,
   roomLabels: true,
+  agentsVisible: true,
+};
+
+const WING_FILTER_OPTIONS: ReadonlyArray<{id: HqWingFilter; label: string}> = [
+  {id: 'all', label: 'Tümü (23)'},
+  {id: 'core', label: 'Merkez'},
+  {id: 'north', label: 'Kuzey · Ürün'},
+  {id: 'west', label: 'Batı · Ar-Ge'},
+  {id: 'east', label: 'Doğu · Büyüme'},
+  {id: 'south', label: 'Güney · Uyum'},
+];
+
+type AtriumEventItem = {
+  id: string;
+  ts: string;
+  text: string;
+  tone: 'info' | 'warn' | 'ok';
 };
 
 function toolbarBtnStyle(active: boolean, isAtelier: boolean): CSSProperties {
@@ -158,7 +202,9 @@ export default function AtriumCanvas({
   capacityReport,
   mutationCapabilities,
   onAuthorizedAgentAction,
+  activeWaveHighlight = null,
 }: AtriumCanvasProps) {
+  const shellRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const builtSceneRef = useRef<BuiltAtriumScene | null>(null);
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
@@ -167,20 +213,27 @@ export default function AtriumCanvas({
   const cameraTargetRef = useRef<THREE.Vector3>(new THREE.Vector3(6, 0, 4));
   const flyToGoalRef = useRef<{target: THREE.Vector3; distance: number} | null>(null);
   const projectedLabelsRef = useRef<ProjectedLabel[]>([]);
+  const jumpCursorRef = useRef<{pending: number; error: number}>({pending: 0, error: 0});
   const dragRef = useRef<{
     active: boolean;
+    mode: 'orbit' | 'pan';
     moved: boolean;
     startX: number;
     startY: number;
     startTheta: number;
     startPhi: number;
+    startTargetX: number;
+    startTargetZ: number;
   }>({
     active: false,
+    mode: 'orbit',
     moved: false,
     startX: 0,
     startY: 0,
     startTheta: DEFAULT_SINGLE_ORBIT.theta,
     startPhi: DEFAULT_SINGLE_ORBIT.phi,
+    startTargetX: 6,
+    startTargetZ: 4,
   });
 
   const [viewScope, setViewScope] = useState<AtriumViewScope>('single_floor');
@@ -188,6 +241,14 @@ export default function AtriumCanvas({
   const [layerVis, setLayerVis] = useState<AtriumLayerVisibility>(DEFAULT_LAYERS);
   const [agentMotion, setAgentMotion] = useState<boolean>(true);
   const [actionBusy, setActionBusy] = useState<boolean>(false);
+  const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
+  const [wingFilter, setWingFilter] = useState<HqWingFilter>('all');
+  const [hqScale, setHqScale] = useState<HqScalePreset>(50);
+  const [selectedZoneId, setSelectedZoneId] = useState<string | null>(null);
+  const [focusedWaveNo, setFocusedWaveNo] = useState<number | null>(null);
+  const [followSelectedAgent, setFollowSelectedAgent] = useState<boolean>(false);
+  const [tickerExpanded, setTickerExpanded] = useState<boolean>(false);
+  const [eventLog, setEventLog] = useState<AtriumEventItem[]>([]);
   const [webglLabel, setWebglLabel] = useState<string>('WebGL doğrulanıyor...');
   const [hoveredAgentLabel, setHoveredAgentLabel] = useState<string | null>(null);
   const [routeStatus, setRouteStatus] = useState<string | null>(null);
@@ -213,16 +274,82 @@ export default function AtriumCanvas({
   const selectedAgentIdRef = useRef(selectedAgentId);
   selectedAgentIdRef.current = selectedAgentId;
 
-  const activeLayer = useMemo(
-    () => layers.find(l => l.floor_id === selectedFloorId) ?? layers[0] ?? null,
-    [layers, selectedFloorId]
+  const followSelectedAgentRef = useRef(followSelectedAgent);
+  followSelectedAgentRef.current = followSelectedAgent;
+
+  const pushEvent = (text: string, tone: AtriumEventItem['tone'] = 'info'): void => {
+    const now = new Date();
+    const ts = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}:${String(now.getSeconds()).padStart(2, '0')}`;
+    setEventLog(prev => [{id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, ts, text, tone}, ...prev].slice(0, 20));
+  };
+
+  const unifiedHqLayer = useMemo(
+    () => buildUnifiedHqLayer(layers, isSyntheticPreview, hqScale),
+    [layers, isSyntheticPreview, hqScale]
   );
+
+  const effectiveLayers = useMemo(
+    () => (viewScope === 'hq_unified' ? [unifiedHqLayer] : layers),
+    [viewScope, unifiedHqLayer, layers]
+  );
+
+  const effectiveFloorId = viewScope === 'hq_unified' ? unifiedHqLayer.floor_id : selectedFloorId;
+
+  const currentWaveObj = useMemo(() => {
+    if (!activeWaveHighlight || activeWaveHighlight.waves.length === 0) return null;
+    if (focusedWaveNo !== null) {
+      const matched = activeWaveHighlight.waves.find(w => w.wave === focusedWaveNo);
+      if (matched) return matched;
+    }
+    return activeWaveHighlight.waves[activeWaveHighlight.waves.length - 1];
+  }, [activeWaveHighlight, focusedWaveNo]);
+
+  const highlightedWaveAgents = useMemo(
+    () => new Set(currentWaveObj?.agentIds ?? []),
+    [currentWaveObj]
+  );
+
+  const activeLayer = useMemo(
+    () =>
+      viewScope === 'hq_unified'
+        ? unifiedHqLayer
+        : (layers.find(l => l.floor_id === selectedFloorId) ?? layers[0] ?? null),
+    [viewScope, unifiedHqLayer, layers, selectedFloorId]
+  );
+
+  const stateCounters = useMemo(() => {
+    const list = activeLayer?.agents ?? [];
+    let running = 0;
+    let pending = 0;
+    let error = 0;
+    let idle = 0;
+    for (const ag of list) {
+      if (ag.operational_state === 'APPROVAL_PENDING') pending += 1;
+      else if (ag.operational_state === 'ERROR' || ag.operational_state === 'BLOCKED') error += 1;
+      else if (ag.operational_state === 'RUNNING' || ag.operational_state === 'HANDOFF' || ag.operational_state === 'MEETING') running += 1;
+      else idle += 1;
+    }
+    return {total: list.length, running, pending, error, idle};
+  }, [activeLayer]);
 
   useEffect(() => {
     orbitRef.current =
-      viewScope === 'tower_cutaway' ? {...DEFAULT_TOWER_ORBIT} : {...DEFAULT_SINGLE_ORBIT};
+      viewScope === 'hq_unified'
+        ? {...DEFAULT_HQ_ORBIT}
+        : viewScope === 'tower_cutaway'
+          ? {...DEFAULT_TOWER_ORBIT}
+          : {...DEFAULT_SINGLE_ORBIT};
     flyToGoalRef.current = null;
+    setSelectedZoneId(null);
+    setFollowSelectedAgent(false);
   }, [viewScope]);
+
+  // Prototype Risk #4: Clear stale zone selection when wing filter hides that zone
+  useEffect(() => {
+    if (viewScope === 'hq_unified' && selectedZoneId && !isZoneVisibleForWing(selectedZoneId, wingFilter)) {
+      setSelectedZoneId(null);
+    }
+  }, [viewScope, wingFilter, selectedZoneId]);
 
   useEffect(() => {
     builtSceneRef.current?.setLayerVisibility(layerVis);
@@ -232,16 +359,88 @@ export default function AtriumCanvas({
     const built = builtSceneRef.current;
     if (!built) return;
     built.setSelectedAgent(selectedAgentId);
-    if (selectedAgentId && viewScope === 'single_floor') {
+    if (!selectedAgentId) {
+      setFollowSelectedAgent(false);
+      return;
+    }
+    if (viewScope === 'single_floor' || viewScope === 'hq_unified') {
       const pos = built.getAgentWorldPosition(selectedAgentId);
       if (pos) {
         flyToGoalRef.current = {
           target: new THREE.Vector3(pos.x, pos.y + 0.15, pos.z),
-          distance: Math.min(orbitRef.current.distance, 7.2),
+          distance: Math.min(orbitRef.current.distance, viewScope === 'hq_unified' ? 11.5 : 7.2),
         };
       }
     }
   }, [selectedAgentId, viewScope]);
+
+  // Fullscreen sync (#02)
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const onFsChange = (): void => {
+      setIsFullscreen(Boolean(document.fullscreenElement));
+    };
+    document.addEventListener('fullscreenchange', onFsChange);
+    return () => document.removeEventListener('fullscreenchange', onFsChange);
+  }, []);
+
+  // Keyboard shortcuts: 1/2/3 zoom tiers (#19), Space pause/resume (#33), WASD/Arrows pan (#18), Escape (#02)
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onKeyDown = (e: KeyboardEvent): void => {
+      const tag = (e.target as HTMLElement | null)?.tagName?.toLowerCase() ?? '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target as HTMLElement | null)?.isContentEditable) {
+        return;
+      }
+      if (e.key === '1') {
+        flyToGoalRef.current = {
+          target: builtSceneRef.current?.floorCenter.clone() ?? cameraTargetRef.current.clone(),
+          distance: viewScope === 'hq_unified' ? 22.5 : 13.5,
+        };
+      } else if (e.key === '2') {
+        flyToGoalRef.current = {
+          target: cameraTargetRef.current.clone(),
+          distance: viewScope === 'hq_unified' ? 12.0 : 8.5,
+        };
+      } else if (e.key === '3') {
+        flyToGoalRef.current = {
+          target: cameraTargetRef.current.clone(),
+          distance: 5.4,
+        };
+      } else if (e.code === 'Space') {
+        e.preventDefault();
+        setAgentMotion(prev => !prev);
+      } else if (e.key === 'Escape') {
+        if (document.fullscreenElement) {
+          void document.exitFullscreen?.();
+        } else {
+          setSelectedZoneId(null);
+        }
+      } else if (['w', 'a', 's', 'd', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
+        const step = viewScope === 'hq_unified' ? 1.15 : 0.65;
+        const theta = orbitRef.current.theta;
+        const fwdX = -Math.sin(theta);
+        const fwdZ = -Math.cos(theta);
+        const rightX = Math.cos(theta);
+        const rightZ = -Math.sin(theta);
+        let dx = 0;
+        let dz = 0;
+        if (e.key === 'w' || e.key === 'ArrowUp') { dx += fwdX * step; dz += fwdZ * step; }
+        if (e.key === 's' || e.key === 'ArrowDown') { dx -= fwdX * step; dz -= fwdZ * step; }
+        if (e.key === 'd' || e.key === 'ArrowRight') { dx += rightX * step; dz += rightZ * step; }
+        if (e.key === 'a' || e.key === 'ArrowLeft') { dx -= rightX * step; dz -= rightZ * step; }
+        if (dx !== 0 || dz !== 0) {
+          e.preventDefault();
+          setFollowSelectedAgent(false);
+          flyToGoalRef.current = null;
+          cameraTargetRef.current.x += dx;
+          cameraTargetRef.current.z += dz;
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [viewScope]);
 
   useEffect(() => {
     const report = detectWebGLSupport();
@@ -252,7 +451,7 @@ export default function AtriumCanvas({
     setWebglLabel(report.contextType === 'webgl2' ? 'WebGL2 · Three.js' : 'WebGL · Three.js');
 
     const canvas = canvasRef.current;
-    if (!canvas || layers.length === 0) return;
+    if (!canvas || effectiveLayers.length === 0) return;
 
     const mgr = new AtriumResourceManager();
     const reducedMotion =
@@ -279,12 +478,14 @@ export default function AtriumCanvas({
     });
 
     const built = buildAtriumWorldScene(
-      layers,
-      selectedFloorId,
+      effectiveLayers,
+      effectiveFloorId,
       viewScope,
       mgr,
       layerVisRef.current,
-      visualTheme
+      visualTheme,
+      wingFilter,
+      isSyntheticPreview
     );
     built.setSelectedAgent(selectedAgentIdRef.current);
     builtSceneRef.current = built;
@@ -324,9 +525,9 @@ export default function AtriumCanvas({
       setProjectedLabels(next);
     };
 
-    const focusedFloorLayer = layers.find(l => l.floor_id === selectedFloorId) ?? layers[0] ?? null;
+    const focusedFloorLayer = effectiveLayers.find(l => l.floor_id === effectiveFloorId) ?? effectiveLayers[0] ?? null;
     const projectAgentBadges = (): void => {
-      if (!focusedFloorLayer) {
+      if (!focusedFloorLayer || layerVisRef.current.agentsVisible === false) {
         setProjectedAgentBadges([]);
         return;
       }
@@ -444,15 +645,23 @@ export default function AtriumCanvas({
       return null;
     };
 
+    const onContextMenu = (ev: Event): void => {
+      ev.preventDefault();
+    };
+
     const onPointerDown = (ev: Event): void => {
       const e = ev as PointerEvent;
+      const isPan = e.button === 2 || e.shiftKey;
       dragRef.current = {
         active: true,
+        mode: isPan ? 'pan' : 'orbit',
         moved: false,
         startX: e.clientX,
         startY: e.clientY,
         startTheta: orbitRef.current.theta,
         startPhi: orbitRef.current.phi,
+        startTargetX: cameraTargetRef.current.x,
+        startTargetZ: cameraTargetRef.current.z,
       };
     };
 
@@ -464,9 +673,21 @@ export default function AtriumCanvas({
         if (Math.hypot(dx, dy) > 4) {
           dragRef.current.moved = true;
           flyToGoalRef.current = null;
+          setFollowSelectedAgent(false);
         }
-        orbitRef.current.theta = dragRef.current.startTheta - dx * 0.008;
-        orbitRef.current.phi = Math.max(0.28, Math.min(1.42, dragRef.current.startPhi - dy * 0.006));
+        if (dragRef.current.mode === 'pan') {
+          const panScale = orbitRef.current.distance * 0.0018;
+          const theta = orbitRef.current.theta;
+          const rightX = Math.cos(theta);
+          const rightZ = -Math.sin(theta);
+          const fwdX = -Math.sin(theta);
+          const fwdZ = -Math.cos(theta);
+          cameraTargetRef.current.x = dragRef.current.startTargetX - dx * panScale * rightX + dy * panScale * fwdX;
+          cameraTargetRef.current.z = dragRef.current.startTargetZ - dx * panScale * rightZ + dy * panScale * fwdZ;
+        } else {
+          orbitRef.current.theta = dragRef.current.startTheta - dx * 0.008;
+          orbitRef.current.phi = Math.max(0.28, Math.min(1.42, dragRef.current.startPhi - dy * 0.006));
+        }
         updateCameraPosition();
         return;
       }
@@ -492,28 +713,35 @@ export default function AtriumCanvas({
       const e = ev as PointerEvent;
       const wasMoved = dragRef.current.moved;
       dragRef.current.active = false;
-      if (!wasMoved) {
+      if (!wasMoved && e.button === 0) {
         const hit = pickAgentAtClient(e.clientX, e.clientY);
         if (hit) {
+          setSelectedZoneId(null);
           onSelectAgent(hit.agentInstanceId, hit.floorId);
           setRouteStatus(null);
+          pushEvent(`Ajan seçildi: ${hit.displayName} (${hit.operationalState})`, 'info');
           return;
         }
-        const activeId = selectedAgentIdRef.current;
-        if (activeId) {
-          const roomMeta = pickRoomAtClient(e.clientX, e.clientY);
-          if (roomMeta) {
+        const roomMeta = pickRoomAtClient(e.clientX, e.clientY);
+        if (roomMeta) {
+          const activeId = selectedAgentIdRef.current;
+          if (activeId && !e.altKey) {
             const res = built.dispatchAgentToRoom(activeId, roomMeta.roomId);
             if (res.ok) {
               setAgentMotion(true);
-              setRouteStatus(
-                `A* Rota → ${res.targetRoomName ?? roomMeta.roomId} (${res.distanceMeters ?? 0}m · ${res.waypointCount ?? 0} düğüm)`
-              );
+              const msg = `A* Rota → ${res.targetRoomName ?? roomMeta.roomId} (${res.distanceMeters ?? 0}m · ${res.waypointCount ?? 0} düğüm)`;
+              setRouteStatus(msg);
+              pushEvent(msg, 'ok');
             } else if (res.reason === 'PASSIVE_ROOM_BLOCKED') {
-              setRouteStatus(`Pasif oda kilitli: ${res.targetRoomName ?? roomMeta.roomId}`);
+              const msg = `Pasif oda kilitli: ${res.targetRoomName ?? roomMeta.roomId}`;
+              setRouteStatus(msg);
+              pushEvent(msg, 'warn');
             } else {
-              setRouteStatus(`Rota oluşturulamadı (${res.reason ?? 'UNKNOWN'})`);
+              setSelectedZoneId(roomMeta.roomId);
             }
+          } else {
+            setSelectedZoneId(roomMeta.roomId);
+            pushEvent(`Bölge inceleniyor: ${roomMeta.name}`, 'info');
           }
         }
       }
@@ -523,13 +751,15 @@ export default function AtriumCanvas({
       const e = ev as WheelEvent;
       e.preventDefault();
       flyToGoalRef.current = null;
+      setFollowSelectedAgent(false);
       orbitRef.current.distance = Math.max(
-        4.8,
-        Math.min(30, orbitRef.current.distance + e.deltaY * 0.01)
+        4.2,
+        Math.min(36, orbitRef.current.distance + e.deltaY * 0.012)
       );
       updateCameraPosition();
     };
 
+    mgr.addListener(canvas, 'contextmenu', onContextMenu);
     mgr.addListener(canvas, 'pointerdown', onPointerDown);
     mgr.addListener(window, 'pointermove', onPointerMove);
     mgr.addListener(window, 'pointerup', onPointerUp);
@@ -563,6 +793,12 @@ export default function AtriumCanvas({
           orbitRef.current.distance = goal.distance;
           updateCameraPosition();
           flyToGoalRef.current = null;
+        }
+      } else if (followSelectedAgentRef.current && selectedAgentIdRef.current) {
+        const livePos = built.getAgentWorldPosition(selectedAgentIdRef.current);
+        if (livePos) {
+          cameraTargetRef.current.lerp(new THREE.Vector3(livePos.x, livePos.y + 0.15, livePos.z), 0.12);
+          updateCameraPosition();
         }
       }
 
@@ -611,22 +847,81 @@ export default function AtriumCanvas({
       built.registry.clear();
       mgr.disposeAll();
     };
-  }, [layers, selectedFloorId, viewScope, visualTheme, onSelectAgent, onWebGLFallback]);
+  }, [effectiveLayers, effectiveFloorId, viewScope, visualTheme, wingFilter, isSyntheticPreview, onSelectAgent, onWebGLFallback]);
 
   const toggleLayer = (key: keyof AtriumLayerVisibility): void => {
     setLayerVis(prev => {
-      const next = {...prev, [key]: !prev[key]};
+      const current = key === 'agentsVisible' ? prev.agentsVisible !== false : Boolean(prev[key]);
+      const next = {...prev, [key]: !current};
       if (key === 'roomLabels' && !next.roomLabels) {
         setProjectedLabels([]);
+      }
+      if (key === 'agentsVisible' && !next.agentsVisible) {
+        setProjectedAgentBadges([]);
       }
       return next;
     });
   };
 
+  const toggleFullscreen = (): void => {
+    if (typeof document === 'undefined') return;
+    if (document.fullscreenElement) {
+      void document.exitFullscreen?.();
+    } else if (shellRef.current?.requestFullscreen) {
+      void shellRef.current.requestFullscreen();
+    }
+  };
+
+  const applyZoomTier = (tier: 'company' | 'department' | 'desk'): void => {
+    setFollowSelectedAgent(false);
+    const dist =
+      tier === 'company'
+        ? viewScope === 'hq_unified'
+          ? 22.5
+          : 13.5
+        : tier === 'department'
+          ? viewScope === 'hq_unified'
+            ? 12.0
+            : 8.5
+          : 5.4;
+    flyToGoalRef.current = {
+      target:
+        tier === 'company'
+          ? (builtSceneRef.current?.floorCenter.clone() ?? cameraTargetRef.current.clone())
+          : cameraTargetRef.current.clone(),
+      distance: dist,
+    };
+  };
+
+  const jumpToStateAgent = (kind: 'pending' | 'error'): void => {
+    if (!activeLayer) return;
+    const matches = activeLayer.agents.filter(ag =>
+      kind === 'pending'
+        ? ag.operational_state === 'APPROVAL_PENDING'
+        : ag.operational_state === 'ERROR' || ag.operational_state === 'BLOCKED'
+    );
+    if (matches.length === 0) return;
+    const idx = jumpCursorRef.current[kind] % matches.length;
+    jumpCursorRef.current[kind] = idx + 1;
+    const target = matches[idx];
+    setSelectedZoneId(null);
+    onSelectAgent(target.agent_instance_id, target.floor_id);
+    focusSelectedAgent(target.agent_instance_id);
+    pushEvent(
+      `${kind === 'pending' ? 'Onay bekleyen' : 'Hatalı'} ajana odaklanıldı: ${target.display_name}`,
+      'warn'
+    );
+  };
+
   const resetCamera = (): void => {
     const built = builtSceneRef.current;
+    setFollowSelectedAgent(false);
     const defaultOrbit =
-      viewScope === 'tower_cutaway' ? {...DEFAULT_TOWER_ORBIT} : {...DEFAULT_SINGLE_ORBIT};
+      viewScope === 'hq_unified'
+        ? {...DEFAULT_HQ_ORBIT}
+        : viewScope === 'tower_cutaway'
+          ? {...DEFAULT_TOWER_ORBIT}
+          : {...DEFAULT_SINGLE_ORBIT};
     orbitRef.current.theta = defaultOrbit.theta;
     orbitRef.current.phi = defaultOrbit.phi;
     if (built) {
@@ -651,6 +946,18 @@ export default function AtriumCanvas({
     };
   };
 
+  const focusRoomZone = (roomId: string): void => {
+    const built = builtSceneRef.current;
+    if (!built) return;
+    const pos = built.getRoomWorldPosition(roomId);
+    if (!pos) return;
+    setFollowSelectedAgent(false);
+    flyToGoalRef.current = {
+      target: pos.clone(),
+      distance: viewScope === 'hq_unified' ? 10.5 : 7.5,
+    };
+  };
+
   const effectiveSource = dataSource ?? (isSyntheticPreview ? 'SYNTHETIC_PREVIEW' : 'LIVE_SNAPSHOT');
   const isAtelier = visualTheme === 'atelier';
   const canExecuteLiveActions =
@@ -668,6 +975,7 @@ export default function AtriumCanvas({
     setActionBusy(true);
     try {
       await onAuthorizedAgentAction(agentInstanceId, action);
+      pushEvent(`Yetkili aksiyon uygulandı: ${action.toUpperCase()} → ${agentInstanceId}`, 'ok');
     } finally {
       setActionBusy(false);
     }
@@ -675,6 +983,7 @@ export default function AtriumCanvas({
 
   return (
     <div
+      ref={shellRef}
       className="office-3d-shell atrium-3d-theme-scope"
       data-testid="atrium-3d-canvas-shell"
       data-atrium-theme={visualTheme}
@@ -718,7 +1027,13 @@ export default function AtriumCanvas({
       >
         <span
           data-testid="atrium-3d-engine-badge"
-          title={viewScope === 'tower_cutaway' ? `Kule (${layers.length} Kat)` : (activeLayer?.name ?? 'Kat yok')}
+          title={
+            viewScope === 'hq_unified'
+              ? 'Tek HQ Planı · 23 Bölge'
+              : viewScope === 'tower_cutaway'
+                ? `Kule (${layers.length} Kat)`
+                : (activeLayer?.name ?? 'Kat yok')
+          }
           style={{
             fontSize: '12px',
             fontWeight: 700,
@@ -729,7 +1044,12 @@ export default function AtriumCanvas({
             whiteSpace: 'nowrap',
           }}
         >
-          {webglLabel} · {viewScope === 'tower_cutaway' ? `Kule (${layers.length} Kat)` : (activeLayer?.name ?? 'Kat yok')}
+          {webglLabel} ·{' '}
+          {viewScope === 'hq_unified'
+            ? 'Tek HQ Planı · 23 Bölge'
+            : viewScope === 'tower_cutaway'
+              ? `Kule (${layers.length} Kat)`
+              : (activeLayer?.name ?? 'Kat yok')}
         </span>
 
         <span
@@ -766,17 +1086,17 @@ export default function AtriumCanvas({
           </button>
         </div>
 
-        {layers.length > 1 ? (
-          <div style={{display: 'inline-flex', gap: '4px'}}>
-            <button
-              type="button"
-              data-testid="atrium-scope-single-btn"
-              style={toolbarBtnStyle(viewScope === 'single_floor', isAtelier)}
-              onClick={() => setViewScope('single_floor')}
-              aria-pressed={viewScope === 'single_floor'}
-            >
-              Tek Kat
-            </button>
+        <div style={{display: 'inline-flex', gap: '4px', flexWrap: 'wrap'}}>
+          <button
+            type="button"
+            data-testid="atrium-scope-single-btn"
+            style={toolbarBtnStyle(viewScope === 'single_floor', isAtelier)}
+            onClick={() => setViewScope('single_floor')}
+            aria-pressed={viewScope === 'single_floor'}
+          >
+            Tek Kat
+          </button>
+          {layers.length > 1 ? (
             <button
               type="button"
               data-testid="atrium-scope-tower-btn"
@@ -786,8 +1106,17 @@ export default function AtriumCanvas({
             >
               Çok Katlı Kule
             </button>
-          </div>
-        ) : null}
+          ) : null}
+          <button
+            type="button"
+            data-testid="atrium-scope-hq-btn"
+            style={toolbarBtnStyle(viewScope === 'hq_unified', isAtelier)}
+            onClick={() => setViewScope('hq_unified')}
+            aria-pressed={viewScope === 'hq_unified'}
+          >
+            Tek HQ Planı (23 Bölge)
+          </button>
+        </div>
 
         {isSyntheticPreview && onScenarioChange ? (
           <div style={{display: 'inline-flex', gap: '4px'}}>
@@ -878,12 +1207,48 @@ export default function AtriumCanvas({
           </button>
           <button
             type="button"
+            data-testid="atrium-layer-agents-btn"
+            style={toolbarBtnStyle(layerVis.agentsVisible !== false, isAtelier)}
+            onClick={() => toggleLayer('agentsVisible')}
+            aria-pressed={layerVis.agentsVisible !== false}
+          >
+            Ajanlar
+          </button>
+          <button
+            type="button"
             data-testid="atrium-agent-motion-btn"
             style={toolbarBtnStyle(agentMotion, isAtelier)}
             onClick={() => setAgentMotion(prev => !prev)}
             aria-pressed={agentMotion}
           >
-            Ajan Hareketi
+            {agentMotion ? 'Akış: Açık' : 'Duraklatıldı'}
+          </button>
+          <button
+            type="button"
+            data-testid="atrium-zoom-company-btn"
+            style={toolbarBtnStyle(false, isAtelier)}
+            onClick={() => applyZoomTier('company')}
+            title="Kısayol: 1"
+          >
+            1:Şirket
+          </button>
+          <button
+            type="button"
+            data-testid="atrium-zoom-dept-btn"
+            style={toolbarBtnStyle(false, isAtelier)}
+            onClick={() => applyZoomTier('department')}
+            title="Kısayol: 2"
+          >
+            2:Dept
+          </button>
+          <button
+            type="button"
+            data-testid="atrium-zoom-desk-btn"
+            style={toolbarBtnStyle(false, isAtelier)}
+            onClick={() => applyZoomTier('desk')}
+            title="Kısayol: 3"
+          >
+            3:Masa
           </button>
           <button
             type="button"
@@ -893,9 +1258,57 @@ export default function AtriumCanvas({
           >
             Sıfırla
           </button>
+          <button
+            type="button"
+            data-testid="atrium-fullscreen-btn"
+            style={toolbarBtnStyle(isFullscreen, isAtelier)}
+            onClick={toggleFullscreen}
+            aria-pressed={isFullscreen}
+          >
+            {isFullscreen ? '✕ Tam Ekrandan Çık' : '⛶ Tam Ekran'}
+          </button>
         </div>
 
-        {layers.length > 1 ? (
+        {stateCounters.pending > 0 ? (
+          <button
+            type="button"
+            data-testid="atrium-jump-pending-btn"
+            onClick={() => jumpToStateAgent('pending')}
+            style={{
+              background: '#d97706',
+              color: '#ffffff',
+              border: '1px solid #fbbf24',
+              borderRadius: '8px',
+              padding: '4px 9px',
+              fontSize: '11px',
+              fontWeight: 700,
+              cursor: 'pointer',
+            }}
+          >
+            Onay Bekleyen ({stateCounters.pending})
+          </button>
+        ) : null}
+        {stateCounters.error > 0 ? (
+          <button
+            type="button"
+            data-testid="atrium-jump-error-btn"
+            onClick={() => jumpToStateAgent('error')}
+            style={{
+              background: '#dc2626',
+              color: '#ffffff',
+              border: '1px solid #f87171',
+              borderRadius: '8px',
+              padding: '4px 9px',
+              fontSize: '11px',
+              fontWeight: 700,
+              cursor: 'pointer',
+            }}
+          >
+            Hata / Blok ({stateCounters.error})
+          </button>
+        ) : null}
+
+        {layers.length > 1 && viewScope !== 'hq_unified' ? (
           <div style={{display: 'inline-flex', gap: '4px', flexWrap: 'wrap'}}>
             {layers.map(layer => (
               <button
@@ -912,9 +1325,77 @@ export default function AtriumCanvas({
         ) : null}
       </div>
 
+      {/* Unified HQ Wing Filter + Per-State Counters + Synthetic 8/50/267 Scale Bar (#05, #21, #27, #29) */}
+      <div
+        data-testid="atrium-wing-filter-bar"
+        style={{
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '8px',
+          padding: '6px 10px',
+          background: isAtelier ? '#e2e8f0' : '#0b1528',
+          borderBottom: isAtelier ? '1px solid #cbd5e1' : '1px solid rgba(148, 163, 184, 0.16)',
+          fontSize: '11px',
+          color: isAtelier ? '#0f172a' : '#cbd5e1',
+        }}
+      >
+        {viewScope === 'hq_unified' ? (
+          <div style={{display: 'inline-flex', gap: '4px', flexWrap: 'wrap', alignItems: 'center'}}>
+            {WING_FILTER_OPTIONS.map(opt => (
+              <button
+                key={opt.id}
+                type="button"
+                data-testid={`atrium-wing-${opt.id}-btn`}
+                style={toolbarBtnStyle(wingFilter === opt.id, isAtelier)}
+                onClick={() => {
+                  setWingFilter(opt.id);
+                  pushEvent(`Kanat filtresi: ${opt.label}`, 'info');
+                }}
+                aria-pressed={wingFilter === opt.id}
+              >
+                {opt.label}
+              </button>
+            ))}
+            {isSyntheticPreview ? (
+              <div style={{display: 'inline-flex', gap: '4px', marginLeft: '6px'}}>
+                {([8, 50, 267] as HqScalePreset[]).map(sc => (
+                  <button
+                    key={sc}
+                    type="button"
+                    data-testid={`atrium-hq-scale-${sc}-btn`}
+                    style={toolbarBtnStyle(hqScale === sc, isAtelier)}
+                    onClick={() => setHqScale(sc)}
+                    aria-pressed={hqScale === sc}
+                  >
+                    {sc} Ajan
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        ) : (
+          <span style={{opacity: 0.78}}>
+            İpucu: Sağ tık / Shift+Sürükle pan · WASD gezin · 1/2/3 yakınlaş · Space duraklat
+          </span>
+        )}
+
+        <div
+          data-testid="atrium-state-counters"
+          style={{display: 'inline-flex', gap: '8px', flexWrap: 'wrap', fontWeight: 700}}
+        >
+          <span style={{color: '#38bdf8'}}>Çalışan: {stateCounters.running}</span>
+          <span style={{color: '#f59e0b'}}>Onay: {stateCounters.pending}</span>
+          <span style={{color: '#ef4444'}}>Hata: {stateCounters.error}</span>
+          <span style={{color: '#94a3b8'}}>Boşta: {stateCounters.idle}</span>
+          <span style={{opacity: 0.8}}>Toplam: {stateCounters.total}</span>
+        </div>
+      </div>
+
       <div
         className="office-3d-canvas-wrap"
-        style={{position: 'relative', height: '560px', width: '100%', overflow: 'hidden'}}
+        style={{position: 'relative', height: isFullscreen ? 'calc(100vh - 108px)' : '560px', width: '100%', overflow: 'hidden'}}
       >
         <canvas
           ref={canvasRef}
@@ -939,17 +1420,22 @@ export default function AtriumCanvas({
                 key={lbl.roomId}
                 type="button"
                 onClick={() => {
-                  if (!selectedAgentId || !builtSceneRef.current) return;
-                  const res = builtSceneRef.current.dispatchAgentToRoom(selectedAgentId, lbl.roomId);
-                  if (res.ok) {
-                    setAgentMotion(true);
-                    setRouteStatus(
-                      `A* Rota → ${res.targetRoomName ?? lbl.name} (${res.distanceMeters ?? 0}m · ${res.waypointCount ?? 0} düğüm)`
-                    );
-                  } else if (res.reason === 'PASSIVE_ROOM_BLOCKED') {
-                    setRouteStatus(`Pasif oda kilitli: ${res.targetRoomName ?? lbl.name}`);
+                  if (!builtSceneRef.current) return;
+                  if (selectedAgentId) {
+                    const res = builtSceneRef.current.dispatchAgentToRoom(selectedAgentId, lbl.roomId);
+                    if (res.ok) {
+                      setAgentMotion(true);
+                      const msg = `A* Rota → ${res.targetRoomName ?? lbl.name} (${res.distanceMeters ?? 0}m · ${res.waypointCount ?? 0} düğüm)`;
+                      setRouteStatus(msg);
+                      pushEvent(msg, 'ok');
+                    } else if (res.reason === 'PASSIVE_ROOM_BLOCKED') {
+                      setRouteStatus(`Pasif oda kilitli: ${res.targetRoomName ?? lbl.name}`);
+                    } else {
+                      setSelectedZoneId(lbl.roomId);
+                    }
                   } else {
-                    setRouteStatus(`Rota oluşturulamadı (${res.reason ?? 'UNKNOWN'})`);
+                    setSelectedZoneId(lbl.roomId);
+                    focusRoomZone(lbl.roomId);
                   }
                 }}
                 style={{
@@ -965,8 +1451,8 @@ export default function AtriumCanvas({
                   fontSize: '11px',
                   fontWeight: 600,
                   whiteSpace: 'nowrap',
-                  pointerEvents: selectedAgentId ? 'auto' : 'none',
-                  cursor: selectedAgentId ? (lbl.isPassive ? 'not-allowed' : 'pointer') : 'default',
+                  pointerEvents: 'auto',
+                  cursor: lbl.isPassive ? 'not-allowed' : 'pointer',
                   background: isAtelier ? 'rgba(255, 255, 255, 0.92)' : 'rgba(15, 23, 42, 0.86)',
                   color: isAtelier ? '#0f172a' : '#f1f5f9',
                   border: `1px solid ${lbl.isPassive ? 'rgba(148,163,184,0.4)' : lbl.accentHex}`,
@@ -1064,17 +1550,22 @@ export default function AtriumCanvas({
                   />
                 );
               })}
-              {activeLayer.agents.map(ag => (
-                <circle
-                  key={ag.agent_instance_id}
-                  cx={ag.anchor_x}
-                  cy={ag.anchor_y}
-                  r={ag.agent_instance_id === selectedAgentId ? 0.28 : 0.16}
-                  fill={ag.agent_instance_id === selectedAgentId ? '#facc15' : '#f8fafc'}
-                  style={{cursor: 'pointer'}}
-                  onClick={() => onSelectAgent(ag.agent_instance_id, ag.floor_id)}
-                />
-              ))}
+              {activeLayer.agents.map(ag => {
+                const inWave = highlightedWaveAgents.has(ag.agent_instance_id);
+                return (
+                  <circle
+                    key={ag.agent_instance_id}
+                    cx={ag.anchor_x}
+                    cy={ag.anchor_y}
+                    r={ag.agent_instance_id === selectedAgentId ? 0.28 : inWave ? 0.24 : 0.16}
+                    fill={ag.agent_instance_id === selectedAgentId ? '#facc15' : inWave ? '#38bdf8' : '#f8fafc'}
+                    stroke={inWave ? '#0ea5e9' : 'none'}
+                    strokeWidth={inWave ? 0.08 : 0}
+                    style={{cursor: 'pointer'}}
+                    onClick={() => onSelectAgent(ag.agent_instance_id, ag.floor_id)}
+                  />
+                );
+              })}
             </svg>
           </div>
         ) : null}
@@ -1090,45 +1581,119 @@ export default function AtriumCanvas({
               overflow: 'hidden',
             }}
           >
-            {projectedAgentBadges.map(b => (
-              <button
-                key={b.agentId}
-                type="button"
-                onClick={() => onSelectAgent(b.agentId, b.floorId)}
-                style={{
-                  position: 'absolute',
-                  left: `${b.x}px`,
-                  top: `${b.y}px`,
-                  transform: 'translate(-50%, -100%)',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '5px',
-                  padding: '2px 7px',
-                  borderRadius: '999px',
-                  fontSize: '10px',
-                  fontWeight: 700,
-                  whiteSpace: 'nowrap',
-                  pointerEvents: 'auto',
-                  cursor: 'pointer',
-                  background: isAtelier ? 'rgba(255,255,255,0.95)' : 'rgba(9, 14, 28, 0.9)',
-                  color: isAtelier ? '#0f172a' : '#f8fafc',
-                  border: `1.5px solid ${b.isSelected ? '#facc15' : b.color}`,
-                  boxShadow: '0 3px 10px rgba(2, 6, 23, 0.45)',
-                }}
-              >
-                <span
+            {projectedAgentBadges.map(b => {
+              const inWave = highlightedWaveAgents.has(b.agentId);
+              return (
+                <button
+                  key={b.agentId}
+                  type="button"
+                  onClick={() => onSelectAgent(b.agentId, b.floorId)}
                   style={{
-                    width: '6px',
-                    height: '6px',
-                    borderRadius: '50%',
-                    background: b.color,
-                    display: 'inline-block',
+                    position: 'absolute',
+                    left: `${b.x}px`,
+                    top: `${b.y}px`,
+                    transform: 'translate(-50%, -100%)',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '5px',
+                    padding: '2px 7px',
+                    borderRadius: '999px',
+                    fontSize: '10px',
+                    fontWeight: 700,
+                    whiteSpace: 'nowrap',
+                    pointerEvents: 'auto',
+                    cursor: 'pointer',
+                    background: isAtelier ? 'rgba(255,255,255,0.95)' : 'rgba(9, 14, 28, 0.9)',
+                    color: isAtelier ? '#0f172a' : '#f8fafc',
+                    border: `1.5px solid ${b.isSelected ? '#facc15' : inWave ? '#38bdf8' : b.color}`,
+                    boxShadow: inWave
+                      ? '0 0 14px rgba(56, 189, 248, 0.72), 0 3px 10px rgba(2, 6, 23, 0.45)'
+                      : '0 3px 10px rgba(2, 6, 23, 0.45)',
                   }}
-                />
-                <span>{b.label}</span>
-                <span style={{color: b.color, fontSize: '9px'}}>{b.state}</span>
-              </button>
-            ))}
+                >
+                  <span
+                    style={{
+                      width: '6px',
+                      height: '6px',
+                      borderRadius: '50%',
+                      background: inWave ? '#38bdf8' : b.color,
+                      display: 'inline-block',
+                    }}
+                  />
+                  <span>{b.label}</span>
+                  {inWave && currentWaveObj ? (
+                    <span style={{color: '#38bdf8', fontSize: '9px'}}>D{currentWaveObj.wave}</span>
+                  ) : null}
+                  <span style={{color: b.color, fontSize: '9px'}}>{b.state}</span>
+                </button>
+              );
+            })}
+          </div>
+        ) : null}
+
+        {/* Live / Latest Multi-Agent Wave Highlight Banner (Top-Center) */}
+        {activeWaveHighlight ? (
+          <div
+            data-testid="atrium-live-wave-banner"
+            style={{
+              position: 'absolute',
+              top: '12px',
+              left: '50%',
+              transform: 'translateX(-50%)',
+              zIndex: 18,
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              gap: '6px',
+              padding: '6px 10px',
+              borderRadius: '10px',
+              maxWidth: 'min(92%, 680px)',
+              fontSize: '11px',
+              fontWeight: 600,
+              background: isAtelier ? 'rgba(255, 255, 255, 0.94)' : 'rgba(11, 21, 40, 0.92)',
+              color: isAtelier ? '#0f172a' : '#e2e8f0',
+              border: activeWaveHighlight.running
+                ? '1.5px solid #38bdf8'
+                : '1px solid rgba(16, 185, 129, 0.55)',
+              boxShadow: '0 6px 20px rgba(2, 6, 23, 0.42)',
+              backdropFilter: 'blur(8px)',
+            }}
+          >
+            <span
+              style={{
+                width: '8px',
+                height: '8px',
+                borderRadius: '50%',
+                background: activeWaveHighlight.running ? '#38bdf8' : '#10b981',
+                display: 'inline-block',
+              }}
+            />
+            <span>
+              {activeWaveHighlight.running ? 'CANLI DALGA YÜRÜTÜLÜYOR' : 'SON GÖREV DALGASI'} ·{' '}
+              {activeWaveHighlight.waveCount} dalga · {activeWaveHighlight.handoffCount} portal
+            </span>
+            {activeWaveHighlight.waves.map(w => {
+              const active = currentWaveObj?.wave === w.wave;
+              return (
+                <button
+                  key={w.wave}
+                  type="button"
+                  data-testid={`atrium-wave-step-${w.wave}`}
+                  style={toolbarBtnStyle(active, isAtelier)}
+                  onClick={() => {
+                    setFocusedWaveNo(w.wave);
+                    if (w.agentIds[0]) {
+                      const targetLayer = effectiveLayers.find(l => l.agents.some(a => a.agent_instance_id === w.agentIds[0]));
+                      if (targetLayer) {
+                        onSelectAgent(w.agentIds[0], targetLayer.floor_id);
+                      }
+                    }
+                  }}
+                >
+                  Dalga {w.wave} ({w.agentIds.length})
+                </button>
+              );
+            })}
           </div>
         ) : null}
 
@@ -1139,6 +1704,7 @@ export default function AtriumCanvas({
               position: 'absolute',
               left: '12px',
               top: '12px',
+              maxWidth: 'calc(100% - 300px)',
               padding: '5px 10px',
               borderRadius: '8px',
               fontSize: '11px',
@@ -1147,6 +1713,8 @@ export default function AtriumCanvas({
               color: isAtelier ? '#0369a1' : '#7dd3fc',
               border: isAtelier ? '1px solid #38bdf8' : '1px solid rgba(56, 189, 248, 0.45)',
               boxShadow: '0 4px 14px rgba(2, 6, 23, 0.35)',
+              backdropFilter: 'blur(8px)',
+              zIndex: 10,
               pointerEvents: 'none',
             }}
           >
@@ -1168,11 +1736,16 @@ export default function AtriumCanvas({
                 left: '12px',
                 bottom: '42px',
                 width: '256px',
+                maxWidth: 'calc(100% - 24px)',
+                maxHeight: '62%',
+                overflowY: 'auto',
                 padding: '10px 12px',
                 borderRadius: '10px',
                 background: isAtelier ? 'rgba(255,255,255,0.95)' : 'rgba(15, 23, 42, 0.92)',
                 border: isAtelier ? '1px solid #cbd5e1' : '1px solid rgba(56, 189, 248, 0.38)',
                 boxShadow: '0 10px 24px rgba(2, 6, 23, 0.5)',
+                backdropFilter: 'blur(8px)',
+                zIndex: 12,
                 color: isAtelier ? '#0f172a' : '#f1f5f9',
                 fontSize: '11px',
               }}
@@ -1196,6 +1769,23 @@ export default function AtriumCanvas({
                     }}
                   >
                     Odakla
+                  </button>
+                  <button
+                    type="button"
+                    data-testid="atrium-follow-agent-btn"
+                    onClick={() => setFollowSelectedAgent(prev => !prev)}
+                    style={{
+                      padding: '1px 6px',
+                      borderRadius: '6px',
+                      fontSize: '9px',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      background: followSelectedAgent ? '#0284c7' : (isAtelier ? '#f1f5f9' : 'rgba(30, 41, 59, 0.9)'),
+                      color: followSelectedAgent ? '#ffffff' : (isAtelier ? '#0f172a' : '#e2e8f0'),
+                      border: '1px solid rgba(56, 189, 248, 0.45)',
+                    }}
+                  >
+                    {followSelectedAgent ? 'Takibi Bırak' : 'Takip Et'}
                   </button>
                   <span
                     style={{
@@ -1352,6 +1942,147 @@ export default function AtriumCanvas({
             </div>
           );
         })() : null}
+
+        {/* Zone / Department Inspector Card (#06, #37) */}
+        {selectedZoneId && activeLayer ? (() => {
+          const hqZone = HQ_ZONE_BY_ID.get(selectedZoneId);
+          const roomObj = activeLayer.rooms.find(r => r.room_id === selectedZoneId);
+          if (!hqZone && !roomObj) return null;
+          const liveInZone = activeLayer.agents.filter(a => a.room_id === selectedZoneId);
+          return (
+            <div
+              data-testid="atrium-3d-zone-card"
+              style={{
+                position: 'absolute',
+                right: '12px',
+                top: '12px',
+                width: '268px',
+                maxWidth: 'calc(100% - 24px)',
+                maxHeight: '58%',
+                overflowY: 'auto',
+                padding: '10px 12px',
+                borderRadius: '10px',
+                background: isAtelier ? 'rgba(255,255,255,0.96)' : 'rgba(15, 23, 42, 0.94)',
+                border: `1px solid ${hqZone?.targetColor ?? '#38bdf8'}`,
+                boxShadow: '0 10px 24px rgba(2, 6, 23, 0.5)',
+                backdropFilter: 'blur(8px)',
+                zIndex: 11,
+                color: isAtelier ? '#0f172a' : '#f1f5f9',
+                fontSize: '11px',
+              }}
+            >
+              <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '6px'}}>
+                <strong style={{fontSize: '12px'}}>{hqZone?.name ?? roomObj?.name}</strong>
+                <div style={{display: 'inline-flex', gap: '4px'}}>
+                  <button
+                    type="button"
+                    data-testid="atrium-zone-flyto-btn"
+                    onClick={() => focusRoomZone(selectedZoneId)}
+                    style={{
+                      padding: '1px 6px',
+                      borderRadius: '6px',
+                      fontSize: '9px',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      background: '#0284c7',
+                      color: '#ffffff',
+                      border: 'none',
+                    }}
+                  >
+                    Yakınlaş
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedZoneId(null)}
+                    style={{
+                      padding: '1px 6px',
+                      borderRadius: '6px',
+                      fontSize: '9px',
+                      fontWeight: 700,
+                      cursor: 'pointer',
+                      background: 'transparent',
+                      color: isAtelier ? '#475569' : '#94a3b8',
+                      border: '1px solid rgba(148,163,184,0.35)',
+                    }}
+                  >
+                    ✕
+                  </button>
+                </div>
+              </div>
+              <div style={{marginTop: '4px', fontSize: '10px', opacity: 0.85}}>
+                Canlı Ajan: <strong>{liveInZone.length}</strong>
+                {hqZone && hqZone.roleCapacity > 0 ? ` · Katalog Kapasite: ${hqZone.roleCapacity} rol` : ' · Ortak Alan'}
+              </div>
+              {hqZone ? (
+                <>
+                  <div style={{marginTop: '5px', fontSize: '10px', opacity: 0.8}}>
+                    <strong>Donanım:</strong> {hqZone.furnitureSpec}
+                  </div>
+                  <div style={{marginTop: '4px', fontSize: '10px', opacity: 0.8}}>
+                    <strong>Göstergeler:</strong> {hqZone.kpiSpec}
+                  </div>
+                </>
+              ) : null}
+            </div>
+          );
+        })() : null}
+
+        {/* Expandable 20-Item Event Ticker (#07, #42) */}
+        {eventLog.length > 0 ? (
+          <div
+            data-testid="atrium-3d-event-ticker"
+            style={{
+              position: 'absolute',
+              left: selectedAgentId ? '280px' : '12px',
+              right: '12px',
+              bottom: '42px',
+              maxWidth: selectedAgentId ? 'calc(100% - 292px)' : '520px',
+              padding: '5px 9px',
+              borderRadius: '8px',
+              background: isAtelier ? 'rgba(255,255,255,0.93)' : 'rgba(9, 14, 28, 0.9)',
+              border: isAtelier ? '1px solid #cbd5e1' : '1px solid rgba(56, 189, 248, 0.28)',
+              boxShadow: '0 6px 18px rgba(2, 6, 23, 0.35)',
+              backdropFilter: 'blur(8px)',
+              zIndex: 10,
+              color: isAtelier ? '#0f172a' : '#e2e8f0',
+              fontSize: '10px',
+              pointerEvents: 'auto',
+            }}
+          >
+            <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px'}}>
+              <span style={{overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap'}}>
+                <strong>[{eventLog[0].ts}]</strong> {eventLog[0].text}
+              </span>
+              <button
+                type="button"
+                data-testid="atrium-ticker-toggle-btn"
+                onClick={() => setTickerExpanded(prev => !prev)}
+                style={{
+                  padding: '1px 6px',
+                  borderRadius: '6px',
+                  fontSize: '9px',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  background: 'transparent',
+                  color: '#38bdf8',
+                  border: '1px solid rgba(56, 189, 248, 0.4)',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {tickerExpanded ? 'Daralt' : `Akış (${eventLog.length}/20)`}
+              </button>
+            </div>
+            {tickerExpanded ? (
+              <div style={{marginTop: '5px', maxHeight: '130px', overflowY: 'auto', display: 'grid', gap: '3px'}}>
+                {eventLog.map(ev => (
+                  <div key={ev.id} style={{opacity: 0.88}}>
+                    <span style={{opacity: 0.65}}>[{ev.ts}]</span> {ev.text}
+                  </div>
+                ))}
+              </div>
+            ) : null}
+          </div>
+        ) : null}
 
         {/* Crisp Bottom Telemetry HUD */}
         <div

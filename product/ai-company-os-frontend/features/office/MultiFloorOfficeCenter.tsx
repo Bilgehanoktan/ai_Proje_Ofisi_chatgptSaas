@@ -19,6 +19,7 @@ import {
   executeAuthorizedAgentAction,
   type AuthorizedAgentActionType,
 } from './atrium3d/agentActionClient';
+import type {AtriumActiveWaveHighlight} from './atrium3d/AtriumCanvas';
 
 const AtriumCanvas = dynamic(() => import('./atrium3d/AtriumCanvas'), {ssr: false});
 
@@ -932,6 +933,24 @@ export default function MultiFloorOfficeCenter({
                 lastAppliedSeq={atriumSceneModel.lastAppliedSeq}
                 capacityReport={atriumSceneModel.capacityReport}
                 mutationCapabilities={atriumSceneModel.mutationCapabilities}
+                activeWaveHighlight={(
+                  running || lastRun
+                    ? ({
+                        workitemId: lastRun?.workitem_id ?? 'live-wave',
+                        blueprint: lastRun?.blueprint ?? 'multi_floor_company',
+                        running,
+                        waveCount: lastRun?.wave_count ?? 1,
+                        handoffCount: lastRun?.cross_floor_handoff_count ?? 0,
+                        waves: (lastRun?.waves ?? []).map(w => ({
+                          wave: w.wave,
+                          floors: w.floors_involved,
+                          agentIds: (lastRun?.stages ?? [])
+                            .filter(s => s.wave === w.wave)
+                            .map(s => s.agent_instance_id),
+                        })),
+                      } satisfies AtriumActiveWaveHighlight)
+                    : null
+                )}
                 onAuthorizedAgentAction={
                   isSyntheticPreview
                     ? undefined
