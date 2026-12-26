@@ -17,6 +17,7 @@ const ALLOWED_GET_PATTERNS = [
 
 const ALLOWED_POST_PATTERNS = [
   /^catalog\/recommend$/,
+  /^catalog\/hire-department-leads$/,
   /^catalog\/agents\/[a-zA-Z0-9_-]+\/hire$/,
   /^directives\/dispatch$/,
   /^directives\/simulate$/,

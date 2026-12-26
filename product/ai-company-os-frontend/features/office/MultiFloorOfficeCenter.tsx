@@ -264,7 +264,28 @@ export default function MultiFloorOfficeCenter({
   const [selectedFloorId, setSelectedFloorId] = useState<string>('floor-0');
   const [floorSnapshot, setFloorSnapshot] = useState<FloorSnapshot | null>(null);
   const [floorCache, setFloorCache] = useState<Record<string, FloorSnapshot>>({});
-  const [renderMode, setRenderMode] = useState<OfficeRenderMode>(isSyntheticPreview ? 'atrium3d' : 'atelier3d');
+  const [renderMode, setRenderMode] = useState<OfficeRenderMode>('atrium3d');
+
+  useEffect(() => {
+    if (isSyntheticPreview || typeof window === 'undefined') return;
+    try {
+      const saved = window.localStorage.getItem('aios.office.renderMode');
+      if (saved === 'atrium3d' || saved === 'atelier3d' || saved === '2d') {
+        setRenderMode(saved);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [isSyntheticPreview]);
+
+  useEffect(() => {
+    if (isSyntheticPreview || typeof window === 'undefined') return;
+    try {
+      window.localStorage.setItem('aios.office.renderMode', renderMode);
+    } catch {
+      // ignore storage errors
+    }
+  }, [isSyntheticPreview, renderMode]);
   const [syntheticScenario, setSyntheticScenario] = useState<SyntheticScenarioId>('baseline_8');
   const [webglFallbackNotice, setWebglFallbackNotice] = useState<string | null>(null);
   const [selectedAgentId, setSelectedAgentId] = useState<string | null>(null);
@@ -549,42 +570,6 @@ export default function MultiFloorOfficeCenter({
     }
   }
 
-  async function handleComputeCrossFloorRouteDemo() {
-    if (isSyntheticPreview || !overview) return;
-    setErrorMsg(null);
-    try {
-      const targetFloor = selectedFloorId === 'floor-0' ? 'floor-2' : 'floor-0';
-      const fromNode = selectedFloorId === 'floor-0' ? 'node-room-orchestrator' : 'node-room-exec-brief';
-      const toNode = targetFloor === 'floor-2' ? 'node-room-exec-brief' : 'node-room-orchestrator';
-      const res = await fetch('/api/office/route', {
-        method: 'POST',
-        cache: 'no-store',
-        headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-        body: JSON.stringify({
-          from_floor_id: selectedFloorId,
-          from_node_id: fromNode,
-          to_floor_id: targetFloor,
-          to_node_id: toNode,
-          expected_layout_revision: overview.active_revision,
-        }),
-      });
-      const data = (await res.json()) as {
-        routable?: boolean;
-        steps?: RouteStep[];
-        portal_transitions?: Array<{portal_id: string; from_floor_id: string; to_floor_id: string}>;
-        reason?: string;
-      };
-      if (res.status === 200 && data.routable && Array.isArray(data.steps)) {
-        setRouteSteps(data.steps.filter(s => s.floor_id === selectedFloorId));
-        const pInfo = (data.portal_transitions ?? []).map(p => `${p.portal_id} (${p.from_floor_id}→${p.to_floor_id})`).join(' · ');
-        setRouteSummary(`R05 Katlar Arası Rota Doğrulandı: ${data.steps.length} düğüm · ${pInfo}`);
-      } else {
-        setErrorMsg(String(data.reason ?? 'ROUTE_UNAVAILABLE'));
-      }
-    } catch {
-      setErrorMsg('ROUTE_REQUEST_FAILED');
-    }
-  }
 
   async function handleSearch(q: string) {
     setSearchQuery(q);
@@ -793,16 +778,6 @@ export default function MultiFloorOfficeCenter({
         >
           2D Kat Planı
         </button>
-        {!isSyntheticPreview && (
-          <>
-            <button type="button" onClick={() => void handleComputeCrossFloorRouteDemo()} data-testid="r05-route-button">
-              R05 Katlar Arası Portal Rotası Test Et
-            </button>
-            <button type="button" onClick={() => void refreshWorld(selectedFloorId)}>
-              Binayı Yenile
-            </button>
-          </>
-        )}
       </div>
 
       {searchResult && (

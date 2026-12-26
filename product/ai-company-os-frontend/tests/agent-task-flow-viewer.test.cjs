@@ -172,3 +172,24 @@ test('Faz 20 SSE stream, Critic review box, and MD/CSV/PDF export buttons are wi
   assert.match(viewer, /data-testid="export-pdf-btn"/);
   assert.match(viewer, /\/api\/ceo\/operations\/artifacts\/export/);
 });
+
+test('Persistent 18-department roster removes one-off hire button and dev office buttons', () => {
+  const catalog = fs.readFileSync(
+    path.join(ROOT, 'features/ceo-dashboard/AgentCatalog267Panel.tsx'),
+    'utf8'
+  );
+  const office = fs.readFileSync(
+    path.join(ROOT, 'features/office/MultiFloorOfficeCenter.tsx'),
+    'utf8'
+  );
+  const atrium = fs.readFileSync(
+    path.join(ROOT, 'features/office/atrium3d/AtriumCanvas.tsx'),
+    'utf8'
+  );
+  assert.doesNotMatch(catalog, /data-testid="hire-18-leads-button"/);
+  assert.match(catalog, /data-testid="catalog-persistent-roster-pill"/);
+  assert.doesNotMatch(office, /data-testid="r05-route-button"/);
+  assert.match(office, /aios\.office\.renderMode/);
+  assert.match(atrium, /aios\.atrium\.prefs/);
+  assert.doesNotMatch(atrium, /\bfetch\s*\(/);
+});

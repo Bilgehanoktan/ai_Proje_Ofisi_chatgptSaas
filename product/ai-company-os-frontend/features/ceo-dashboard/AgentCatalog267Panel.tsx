@@ -142,13 +142,18 @@ export default function AgentCatalog267Panel({onAgentHired}: {onAgentHired?: () 
         <div>
           <h2>Uzman Ajan Kataloğu (267 Uzman · 18 Departman)</h2>
           <p className="sub">
-            İstediğiniz uzmanı departman veya yeteneğe göre filtreleyip tek tıkla hedef kata yerleştirebilirsiniz.
+            İstediğiniz uzmanı departman veya yeteneğe göre filtreleyip tek tıkla hedef kata yerleştirebilirsiniz (kadro yeniden başlatmada kalıcıdır).
           </p>
         </div>
-        <span className="pill" data-testid="catalog-267-count-pill">
-          Toplam: {catalog?.catalog_total ?? 267} Ajan · {catalog?.departments_total ?? 18} Departman · Ofiste Aktif:{' '}
-          {catalog?.active_in_office_total ?? 8}
-        </span>
+        <div style={{display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap'}}>
+          <span className="pill" data-testid="catalog-persistent-roster-pill">
+            18 Departman Aktif · Kalıcı Kadro
+          </span>
+          <span className="pill" data-testid="catalog-267-count-pill">
+            Toplam: {catalog?.catalog_total ?? 267} Ajan · {catalog?.departments_total ?? 18} Departman · Ofiste Aktif:{' '}
+            {catalog?.active_in_office_total ?? 8}
+          </span>
+        </div>
       </div>
 
       {/* 18 Department Filter Pills */}

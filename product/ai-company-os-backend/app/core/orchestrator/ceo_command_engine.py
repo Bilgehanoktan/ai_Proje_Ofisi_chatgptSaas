@@ -51,7 +51,9 @@ class CeoCommandService:
 
     world: MultiFloorWorldService
     _lock: threading.RLock = field(default_factory=threading.RLock, repr=False)
+    state_file_path: str | None = None
     hired_catalog_map: dict[str, str] = field(default_factory=dict)  # catalog_id -> live agent_instance_id
+    _hired_records: list[dict[str, str]] = field(default_factory=list)
     directives: list[dict[str, Any]] = field(default_factory=list)
     decisions: dict[str, dict[str, Any]] = field(default_factory=dict)
     live_events: list[dict[str, Any]] = field(default_factory=list)
@@ -64,8 +66,75 @@ class CeoCommandService:
             if live_id and live_id in self.world.agents:
                 self.hired_catalog_map[item["catalog_id"]] = live_id
 
+        if self.state_file_path:
+            self._load_persisted_hires()
+
         if not self.decisions:
             self._seed_initial_decisions()
+
+    def _load_persisted_hires(self) -> None:
+        if not self.state_file_path:
+            return
+        try:
+            import pathlib
+            p = pathlib.Path(self.state_file_path)
+            if not p.exists():
+                self.hire_department_leads(
+                    approver_principal_id="human-ceo-h01",
+                    reason="ceo_auto_seed_18_departments",
+                )
+                return
+            data = json.loads(p.read_text(encoding="utf-8"))
+            items = data.get("hired", []) if isinstance(data, dict) else []
+            for entry in items:
+                cid = str(entry.get("catalog_id", "")).strip()
+                fid = str(entry.get("target_floor_id", "floor-1")).strip() or "floor-1"
+                approver = str(entry.get("approver_principal_id", "human-ceo-h01")).strip() or "human-ceo-h01"
+                reason = str(entry.get("reason", "restored_dec22a_hire")).strip() or "restored_dec22a_hire"
+                if cid and cid not in self.hired_catalog_map and cid in CATALOG_BY_ID:
+                    try:
+                        self.hire_catalog_agent(
+                            catalog_id=cid,
+                            target_floor_id=fid,
+                            approver_principal_id=approver,
+                            reason=reason,
+                            _persist=False,
+                        )
+                        self._hired_records.append({
+                            "catalog_id": cid,
+                            "target_floor_id": fid,
+                            "approver_principal_id": approver,
+                            "reason": reason,
+                        })
+                    except MultiFloorEngineError:
+                        continue
+            if isinstance(data, dict):
+                saved_dirs = data.get("directives")
+                if isinstance(saved_dirs, list):
+                    self.directives = [d for d in saved_dirs if isinstance(d, dict)][-50:]
+                saved_decs = data.get("decisions")
+                if isinstance(saved_decs, dict) and saved_decs:
+                    self.decisions = {str(k): v for k, v in saved_decs.items() if isinstance(v, dict)}
+        except Exception:
+            pass
+
+    def _save_persisted_hires(self) -> bool:
+        if not self.state_file_path:
+            return False
+        try:
+            import pathlib
+            p = pathlib.Path(self.state_file_path)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            payload = {
+                "version": 2,
+                "hired": self._hired_records,
+                "directives": self.directives[-50:],
+                "decisions": self.decisions,
+            }
+            p.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+            return True
+        except Exception:
+            return False
 
     def _seed_initial_decisions(self) -> None:
         now = _now_epoch()
@@ -259,6 +328,7 @@ class CeoCommandService:
         target_floor_id: str = "floor-1",
         approver_principal_id: str = "human-ceo-h01",
         reason: str = "ceo_dec22a_admission",
+        _persist: bool = True,
     ) -> dict[str, Any]:
         """Governed DEC-22A admission & placement of a specialist from the 267-agent catalog."""
         with self._lock:
@@ -353,6 +423,16 @@ class CeoCommandService:
                     approval_id=approver_principal_id,
                     reason=f"catalog_id={catalog_id}; {reason}",
                 )
+                persisted = False
+                if _persist:
+                    if not any(r.get("catalog_id") == catalog_id for r in self._hired_records):
+                        self._hired_records.append({
+                            "catalog_id": catalog_id,
+                            "target_floor_id": target_floor_id,
+                            "approver_principal_id": approver_principal_id,
+                            "reason": reason,
+                        })
+                    persisted = self._save_persisted_hires()
                 return {
                     "already_active": False,
                     "catalog_id": catalog_id,
@@ -363,11 +443,72 @@ class CeoCommandService:
                     "room_id": free_st["room_id"],
                     "station_id": free_st["station_id"],
                     "dec22a_admitted": True,
+                    "persisted": persisted,
                     "spend_allowed": False,
                     "external_egress": False,
                     "agent": created["agent"],
                     "placement": created["placement"],
                 }
+
+    def hire_department_leads(
+        self,
+        *,
+        approver_principal_id: str = "human-ceo-h01",
+        reason: str = "ceo_dec22a_18_department_leads",
+    ) -> dict[str, Any]:
+        """One-click H01 DEC-22A admission of 1 lead per department across all 18 departments."""
+        if not approver_principal_id or not approver_principal_id.strip():
+            raise MultiFloorEngineError("DEC22A_CEO_APPROVER_REQUIRED", status_code=403)
+        with self._lock:
+            active_depts = {
+                CATALOG_BY_ID[cid]["department_slug"]
+                for cid in self.hired_catalog_map
+                if cid in CATALOG_BY_ID
+            }
+            hired_now: list[dict[str, Any]] = []
+            skipped = 0
+            floor_cycle = ["floor-1", "floor-2", "floor-0"]
+            for idx, dep in enumerate(DEPARTMENTS_18):
+                slug = dep.slug
+                if slug in active_depts:
+                    skipped += 1
+                    continue
+                candidates = [a for a in MASTER_AGENT_CATALOG_267 if a["department_slug"] == slug]
+                lead = next((a for a in candidates if a.get("tier") == "LEAD"), candidates[0] if candidates else None)
+                if not lead:
+                    continue
+                target_floor = floor_cycle[idx % len(floor_cycle)]
+                res = self.hire_catalog_agent(
+                    catalog_id=lead["catalog_id"],
+                    target_floor_id=target_floor,
+                    approver_principal_id=approver_principal_id,
+                    reason=reason,
+                    _persist=False,
+                )
+                if not res.get("already_active"):
+                    if not any(r.get("catalog_id") == lead["catalog_id"] for r in self._hired_records):
+                        self._hired_records.append({
+                            "catalog_id": lead["catalog_id"],
+                            "target_floor_id": target_floor,
+                            "approver_principal_id": approver_principal_id,
+                            "reason": reason,
+                        })
+                    hired_now.append({
+                        "catalog_id": lead["catalog_id"],
+                        "display_name": lead["display_name"],
+                        "department_name": lead["department_name"],
+                        "floor_id": target_floor,
+                    })
+            persisted = self._save_persisted_hires()
+            return {
+                "outcome": "HIRED_DEPARTMENT_LEADS",
+                "hired_count": len(hired_now),
+                "skipped_already_active": skipped,
+                "total_active_in_office": len(self.hired_catalog_map),
+                "persisted": persisted,
+                "spend_allowed": False,
+                "hired_agents": hired_now,
+            }
 
     def dispatch_ceo_directive(
         self,
@@ -566,6 +707,7 @@ class CeoCommandService:
                     "h01_approval_required": True,
                 },
             )
+            self._save_persisted_hires()
             return {
                 "directive_record": deepcopy(record),
                 "decision_box_item": deepcopy(decision_item),
@@ -720,6 +862,7 @@ class CeoCommandService:
                     approval_id=ceo_principal_id.strip(),
                     reason=rationale.strip(),
                 )
+            self._save_persisted_hires()
             return {
                 "decision": deepcopy(d),
                 "outbox_seq": seq,

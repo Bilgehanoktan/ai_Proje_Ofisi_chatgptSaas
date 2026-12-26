@@ -13,6 +13,8 @@ from __future__ import annotations
 
 import json
 import os
+import pathlib
+import sys
 from typing import Any
 from urllib.parse import urlparse
 
@@ -33,19 +35,30 @@ from app.engines.office_engine.multi_floor_graph import MultiFloorEngineError
 router = APIRouter(prefix="/api/v1/ceo", tags=["ceo-command-center"])
 _NO_STORE = {"Cache-Control": "no-store"}
 
-_CEO_SERVICE = CeoCommandService(world=get_world_service())
+def _default_hired_state_path() -> str | None:
+    override = os.environ.get("AICOS_HIRED_AGENTS_STATE_PATH")
+    if override is not None:
+        val = override.strip()
+        return None if val.lower() in ("", "off", "none") else val
+    if "unittest" in sys.modules or "pytest" in sys.modules:
+        return None
+    repo_root = pathlib.Path(__file__).resolve().parents[4]
+    return str(repo_root / ".local-runtime" / "hired_agents_state.json")
+
+
+_CEO_SERVICE = CeoCommandService(world=get_world_service(), state_file_path=_default_hired_state_path())
 
 
 def get_ceo_service() -> CeoCommandService:
     global _CEO_SERVICE
     if _CEO_SERVICE.world is not get_world_service():
-        _CEO_SERVICE = CeoCommandService(world=get_world_service())
+        _CEO_SERVICE = CeoCommandService(world=get_world_service(), state_file_path=_default_hired_state_path())
     return _CEO_SERVICE
 
 
 def reset_ceo_service_for_tests() -> CeoCommandService:
     global _CEO_SERVICE
-    _CEO_SERVICE = CeoCommandService(world=get_world_service())
+    _CEO_SERVICE = CeoCommandService(world=get_world_service(), state_file_path=None)
     return _CEO_SERVICE
 
 
@@ -122,6 +135,21 @@ def ceo_hire_agent(catalog_id: str, body: dict[str, Any]) -> JSONResponse:
             reason=reason,
         )
         return JSONResponse(res, status_code=200 if res.get("already_active") else 201, headers=_NO_STORE)
+    except MultiFloorEngineError as exc:
+        return _err(exc)
+
+
+@router.post("/catalog/hire-department-leads")
+def ceo_hire_department_leads(body: dict[str, Any] | None = None) -> JSONResponse:
+    payload = body if isinstance(body, dict) else {}
+    approver = str(payload.get("approver_principal_id", "human-ceo-h01")).strip()
+    reason = str(payload.get("reason", "ceo_dec22a_18_department_leads")).strip() or "ceo_dec22a_18_department_leads"
+    try:
+        res = get_ceo_service().hire_department_leads(
+            approver_principal_id=approver,
+            reason=reason,
+        )
+        return JSONResponse(res, status_code=200, headers=_NO_STORE)
     except MultiFloorEngineError as exc:
         return _err(exc)
 

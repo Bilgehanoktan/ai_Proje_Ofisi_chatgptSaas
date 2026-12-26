@@ -263,6 +263,47 @@ class AgentTaskFlowUpgradeTests(unittest.TestCase):
             self.assertTrue(payload["filename"].endswith(ext))
             self.assertTrue(len(payload["content"]) > 40)
 
+    def test_07_bulk_hire_18_department_leads_and_disk_persistence(self) -> None:
+        import os
+        import tempfile
+        from app.core.orchestrator.ceo_command_engine import CeoCommandService
+        from app.core.orchestrator.multi_agent_system import MultiFloorWorldService
+
+        # 1. API endpoint: one-click 18 department leads hire (DEC-22A)
+        r_bulk = self.client.post(
+            "/api/v1/ceo/catalog/hire-department-leads",
+            json={"approver_principal_id": "human-ceo-h01", "reason": "test_bulk_18_leads"},
+        )
+        self.assertEqual(r_bulk.status_code, 200, r_bulk.text)
+        data = r_bulk.json()
+        self.assertEqual(data["outcome"], "HIRED_DEPARTMENT_LEADS")
+        self.assertGreaterEqual(data["hired_count"], 10)
+        self.assertGreaterEqual(data["total_active_in_office"], 18)
+        self.assertFalse(data["spend_allowed"])
+
+        # Re-calling is idempotent (all 18 departments already have an active lead)
+        r_bulk2 = self.client.post(
+            "/api/v1/ceo/catalog/hire-department-leads",
+            json={"approver_principal_id": "human-ceo-h01"},
+        )
+        self.assertEqual(r_bulk2.status_code, 200, r_bulk2.text)
+        self.assertEqual(r_bulk2.json()["hired_count"], 0)
+        self.assertEqual(r_bulk2.json()["skipped_already_active"], 18)
+
+        # 2. Live-mode auto-seed + disk persistence across restart
+        with tempfile.TemporaryDirectory() as tmpdir:
+            state_path = os.path.join(tmpdir, "hired_agents_state.json")
+            world1 = MultiFloorWorldService()
+            svc1 = CeoCommandService(world=world1, state_file_path=state_path)
+            self.assertTrue(os.path.exists(state_path))
+            expected_total = len(svc1.hired_catalog_map)
+            self.assertGreaterEqual(expected_total, 18)
+
+            # Simulate fresh server restart reading the same JSON file
+            world2 = MultiFloorWorldService()
+            svc2 = CeoCommandService(world=world2, state_file_path=state_path)
+            self.assertEqual(len(svc2.hired_catalog_map), expected_total)
+
 
 if __name__ == "__main__":
     unittest.main()

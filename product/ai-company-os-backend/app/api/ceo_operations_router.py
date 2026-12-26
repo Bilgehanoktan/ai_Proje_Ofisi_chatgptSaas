@@ -13,7 +13,11 @@ Fail-closed invariants:
 from __future__ import annotations
 
 import ipaddress
+import json
+import os
+import pathlib
 import re
+import sys
 import threading
 from typing import Any
 
@@ -69,6 +73,62 @@ _CONTROLS_STATE: dict[str, Any] = {
     "live_egress_requires_h01": True,
 }
 _SNOOZED_PROPOSALS: set[str] = set()
+
+
+def _ops_state_path() -> pathlib.Path | None:
+    override = os.environ.get("AICOS_OPS_STATE_PATH")
+    if override is not None:
+        val = override.strip()
+        return None if val.lower() in ("", "off", "none") else pathlib.Path(val)
+    if "unittest" in sys.modules or "pytest" in sys.modules:
+        return None
+    repo_root = pathlib.Path(__file__).resolve().parents[4]
+    return repo_root / ".local-runtime" / "ceo_operations_state.json"
+
+
+def _load_ops_state() -> None:
+    p = _ops_state_path()
+    if p is None or not p.exists():
+        return
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            return
+        saved_ctrl = data.get("controls")
+        if isinstance(saved_ctrl, dict):
+            for k in ("egress_draft_enabled", "allowed_domains", "alert_channel", "cooldown_minutes", "live_notify_draft"):
+                if k in saved_ctrl:
+                    _CONTROLS_STATE[k] = saved_ctrl[k]
+            if isinstance(saved_ctrl.get("events"), dict):
+                for ek in ("approvalPending", "agentError", "budgetWarn", "securityHold"):
+                    if ek in saved_ctrl["events"] and type(saved_ctrl["events"][ek]) is bool:
+                        _CONTROLS_STATE["events"][ek] = saved_ctrl["events"][ek]
+            _CONTROLS_STATE["outbound_send_allowed"] = False
+            _CONTROLS_STATE["live_egress_requires_h01"] = True
+        saved_snoozed = data.get("snoozed_proposals")
+        if isinstance(saved_snoozed, list):
+            _SNOOZED_PROPOSALS.update(str(x) for x in saved_snoozed if isinstance(x, str))
+    except Exception:
+        pass
+
+
+def _save_ops_state() -> None:
+    p = _ops_state_path()
+    if p is None:
+        return
+    try:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        payload = {
+            "version": 1,
+            "controls": _CONTROLS_STATE,
+            "snoozed_proposals": sorted(_SNOOZED_PROPOSALS),
+        }
+        p.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    except Exception:
+        pass
+
+
+_load_ops_state()
 
 
 def _validate_domain(raw: str) -> str:
@@ -227,6 +287,7 @@ def update_operations_controls(body: dict[str, Any]) -> JSONResponse:
         # Invariants never relax
         _CONTROLS_STATE["outbound_send_allowed"] = False
         _CONTROLS_STATE["live_egress_requires_h01"] = True
+        _save_ops_state()
         payload = _build_state_payload()
 
     return JSONResponse({"outcome": "SAVED_DRAFT", **payload}, status_code=200, headers=_NO_STORE)
@@ -243,6 +304,7 @@ def toggle_proposal_snooze(proposal_id: str) -> JSONResponse:
         else:
             _SNOOZED_PROPOSALS.add(proposal_id)
             snoozed = True
+        _save_ops_state()
         return JSONResponse(
             {"outcome": "UPDATED", "proposal_id": proposal_id, "snoozed": snoozed, "snoozed_ids": sorted(_SNOOZED_PROPOSALS)},
             status_code=200,

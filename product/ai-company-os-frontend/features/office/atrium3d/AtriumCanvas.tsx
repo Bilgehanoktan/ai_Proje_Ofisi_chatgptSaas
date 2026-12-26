@@ -236,10 +236,54 @@ export default function AtriumCanvas({
     startTargetZ: 4,
   });
 
-  const [viewScope, setViewScope] = useState<AtriumViewScope>('single_floor');
+  const [viewScope, setViewScope] = useState<AtriumViewScope>('hq_unified');
   const [visualTheme, setVisualTheme] = useState<AtriumVisualTheme>('cyber');
   const [layerVis, setLayerVis] = useState<AtriumLayerVisibility>(DEFAULT_LAYERS);
   const [agentMotion, setAgentMotion] = useState<boolean>(true);
+  const [prefsLoaded, setPrefsLoaded] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      const raw = window.localStorage.getItem('aios.atrium.prefs');
+      if (raw) {
+        const parsed = JSON.parse(raw) as Partial<{
+          viewScope: AtriumViewScope;
+          visualTheme: AtriumVisualTheme;
+          layerVis: Partial<AtriumLayerVisibility>;
+          agentMotion: boolean;
+        }>;
+        if (parsed.viewScope === 'single_floor' || parsed.viewScope === 'tower_cutaway' || parsed.viewScope === 'hq_unified') {
+          setViewScope(parsed.viewScope);
+        }
+        if (parsed.visualTheme === 'cyber' || parsed.visualTheme === 'atelier') {
+          setVisualTheme(parsed.visualTheme);
+        }
+        if (parsed.layerVis && typeof parsed.layerVis === 'object') {
+          setLayerVis(prev => ({...prev, ...parsed.layerVis}));
+        }
+        if (typeof parsed.agentMotion === 'boolean') {
+          setAgentMotion(parsed.agentMotion);
+        }
+      }
+    } catch {
+      // ignore storage errors
+    } finally {
+      setPrefsLoaded(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!prefsLoaded || typeof window === 'undefined') return;
+    try {
+      window.localStorage.setItem(
+        'aios.atrium.prefs',
+        JSON.stringify({viewScope, visualTheme, layerVis, agentMotion})
+      );
+    } catch {
+      // ignore storage errors
+    }
+  }, [prefsLoaded, viewScope, visualTheme, layerVis, agentMotion]);
   const [actionBusy, setActionBusy] = useState<boolean>(false);
   const [isFullscreen, setIsFullscreen] = useState<boolean>(false);
   const [wingFilter, setWingFilter] = useState<HqWingFilter>('all');
