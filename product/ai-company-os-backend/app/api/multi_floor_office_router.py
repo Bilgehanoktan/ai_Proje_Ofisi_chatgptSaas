@@ -352,3 +352,52 @@ def list_multi_agent_runs() -> JSONResponse:
         status_code=200,
         headers=_NO_STORE,
     )
+
+
+def _handle_agent_action(agent_instance_id: str, action: str, body: dict[str, Any], request: Request) -> JSONResponse:
+    if not isinstance(body, dict):
+        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
+    actor = body.get("actor_principal_id")
+    evidence_digest = body.get("evidence_digest")
+    reason = body.get("reason")
+    expected_rev = body.get("expected_layout_revision")
+    if not all(type(v) is str and v.strip() for v in (actor, evidence_digest, reason, expected_rev)):
+        return JSONResponse(
+            {
+                "outcome": "REJECTED",
+                "reason": "ACTOR_EVIDENCE_REASON_AND_REVISION_REQUIRED",
+                "spend_allowed": False,
+                "external_egress": False,
+            },
+            status_code=422,
+            headers=_NO_STORE,
+        )
+    scopes = _resolve_visibility_scopes(request)
+    try:
+        res = _WORLD_SERVICE.execute_agent_action(
+            agent_instance_id=agent_instance_id.strip(),
+            action=action,
+            actor_principal_id=actor.strip(),
+            evidence_digest=evidence_digest.strip(),
+            reason=reason.strip(),
+            expected_layout_revision=expected_rev.strip(),
+            allowed_scopes=scopes,
+        )
+        return JSONResponse(res, status_code=200, headers=_NO_STORE)
+    except MultiFloorEngineError as exc:
+        return _err(exc)
+
+
+@router.post("/agents/{agent_instance_id}/approve")
+def approve_agent_action(agent_instance_id: str, body: dict[str, Any], request: Request) -> JSONResponse:
+    return _handle_agent_action(agent_instance_id, "APPROVE", body, request)
+
+
+@router.post("/agents/{agent_instance_id}/reject")
+def reject_agent_action(agent_instance_id: str, body: dict[str, Any], request: Request) -> JSONResponse:
+    return _handle_agent_action(agent_instance_id, "REJECT", body, request)
+
+
+@router.post("/agents/{agent_instance_id}/retry")
+def retry_agent_action(agent_instance_id: str, body: dict[str, Any], request: Request) -> JSONResponse:
+    return _handle_agent_action(agent_instance_id, "RETRY", body, request)

@@ -1,5 +1,6 @@
 "use client";
 import {useCallback, useEffect, useId, useState} from 'react';
+import FormattedReport from './FormattedReport';
 
 type DeptSummary = {
   department_id: string;
@@ -179,7 +180,7 @@ export default function CeoCommandHeroPanel({
           <strong className="ceo-kpi-value" data-testid="kpi-catalog-total">
             {summary?.catalog_agents_total ?? 267}
           </strong>
-          <small>{summary?.departments_total ?? 18} departman · DEC-28B G5 ölçeği</small>
+          <small>{summary?.departments_total ?? 18} departman · uzman havuzu</small>
         </article>
         <article className="ceo-kpi-card">
           <span className="ceo-kpi-label">Ofiste Aktif Ajan</span>
@@ -307,7 +308,7 @@ export default function CeoCommandHeroPanel({
                 QA: {lastDispatch.qa_verdict.verdict} · {lastDispatch.total_tokens} token · Karar Kutusu açıldı
               </span>
             </div>
-            <p style={{whiteSpace: 'pre-wrap', marginTop: '0.5rem'}}>{lastDispatch.final_report}</p>
+            <FormattedReport text={lastDispatch.final_report} />
             <small>
               Karar ID: {lastDispatch.decision_id} · Gerçek Yerel AI: {String(lastDispatch.all_real_local_model)} · IV
               Verified: {String(lastDispatch.qa_verdict.iv_verified)} · Harcama: $0.00

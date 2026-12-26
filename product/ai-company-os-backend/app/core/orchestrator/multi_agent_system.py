@@ -863,6 +863,82 @@ class MultiFloorWorldService:
                 authorized_floors=self._authorized_floor_ids(allowed_scopes),
             )
 
+    def execute_agent_action(
+        self,
+        *,
+        agent_instance_id: str,
+        action: str,
+        actor_principal_id: str,
+        evidence_digest: str,
+        reason: str,
+        expected_layout_revision: str,
+        allowed_scopes: frozenset[str] = frozenset({"PUBLIC"}),
+    ) -> dict[str, Any]:
+        """Faz 5 — Authorized APPROVE / REJECT / RETRY with Policy Engine & SHA-256 evidence verification."""
+        from app.engines.office_engine.agent_action_policy import evaluate_agent_action_policy
+
+        with self._lock:
+            ag = self.agents.get(agent_instance_id)
+            if ag is None or ag["visibility_scope"] not in allowed_scopes:
+                raise MultiFloorEngineError("AGENT_NOT_FOUND", status_code=404)
+
+            verdict = evaluate_agent_action_policy(
+                agent_instance_id=agent_instance_id,
+                action=action,
+                current_state=str(ag.get("operational_state", "IDLE")),
+                actor_principal_id=actor_principal_id,
+                evidence_digest=evidence_digest,
+                reason=reason,
+                expected_layout_revision=expected_layout_revision,
+                active_layout_revision=self.active_revision,
+                expected_evidence_digest=ag.get("last_evidence_digest"),
+            )
+
+            ag["operational_state"] = verdict.next_state
+            ag["last_decision_evidence_digest"] = verdict.decision_evidence_digest
+
+            plc = self.placements.get(agent_instance_id)
+            floor_id = plc["floor_id"] if plc and plc.get("active") else "floor-0"
+
+            seq = self._emit_outbox(
+                floor_id=floor_id,
+                event_type=f"agent.action.{verdict.action.lower()}",
+                payload={
+                    "agent_instance_id": agent_instance_id,
+                    "action": verdict.action,
+                    "prior_state": verdict.prior_state,
+                    "next_state": verdict.next_state,
+                    "actor_principal_id": verdict.actor_principal_id,
+                    "evidence_digest": verdict.evidence_digest,
+                    "decision_evidence_digest": verdict.decision_evidence_digest,
+                    "policy_rule_id": verdict.policy_rule_id,
+                },
+                visibility_scope=ag["visibility_scope"],
+            )
+            self._write_audit(
+                entity_type="OfficeAgentAction",
+                entity_id=agent_instance_id,
+                action=f"AGENT_{verdict.action}",
+                actor_principal_id=verdict.actor_principal_id,
+                reason=f"{verdict.policy_rule_id}:{reason.strip()}",
+            )
+            return {
+                "outcome": "ALLOWED",
+                "policy_verdict": "ALLOW",
+                "policy_rule_id": verdict.policy_rule_id,
+                "agent_instance_id": agent_instance_id,
+                "action": verdict.action,
+                "prior_state": verdict.prior_state,
+                "next_state": verdict.next_state,
+                "actor_principal_id": verdict.actor_principal_id,
+                "evidence_digest": verdict.evidence_digest,
+                "decision_evidence_digest": verdict.decision_evidence_digest,
+                "layout_revision": self.active_revision,
+                "outbox_seq": seq,
+                "spend_allowed": False,
+                "external_egress": False,
+            }
+
     def execute_multi_agent_workflow(
         self,
         *,

@@ -16,6 +16,7 @@ const ALLOWED_POST_PATTERNS = [
   /^floors\/[a-zA-Z0-9_-]+\/transition$/,
   /^departments$/,
   /^agents$/,
+  /^agents\/[a-zA-Z0-9_-]+\/(approve|reject|retry)$/,
   /^placements\/move$/,
   /^route$/,
   /^multi-agent\/execute$/,

@@ -139,9 +139,9 @@ export default function AgentCatalog267Panel({onAgentHired}: {onAgentHired?: () 
     <section className="panel" aria-label="267 Uzman Ajan ve 18 Departman Kataloğu" data-testid="agent-catalog-267-panel">
       <div className="bar">
         <div>
-          <h2>267 Uzman Ajan & 18 Departman Kataloğu (DEC-28B G5)</h2>
+          <h2>Uzman Ajan Kataloğu (267 Uzman · 18 Departman)</h2>
           <p className="sub">
-            Katalog kapasitesi (267 uzman profili), ofisteki aktif yerleşim ve eşzamanlı run kotası birbirinden ayrıdır (B-01.3). İstediğiniz uzmanı H01 DEC-22A onayıyla aktif bir kata yerleştirebilirsiniz.
+            İstediğiniz uzmanı departman veya yeteneğe göre filtreleyip tek tıkla hedef kata yerleştirebilirsiniz.
           </p>
         </div>
         <span className="pill" data-testid="catalog-267-count-pill">
