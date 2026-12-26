@@ -297,7 +297,7 @@ def execute_multi_agent(body: dict[str, Any]) -> JSONResponse:
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_MODE_ALLOWED_OLLAMA_OR_MOCK"}, status_code=422, headers=_NO_STORE)
 
     blueprint = str(body.get("blueprint", "multi_floor_company")).strip()
-    if blueprint not in ("core_4", "multi_floor_company"):
+    if blueprint not in ("core_4", "multi_floor_company", "dynamic_delegation"):
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BLUEPRINT"}, status_code=422, headers=_NO_STORE)
 
     model_name = str(body.get("model_name", "qwen2.5-coder:3b" if mode == "ollama" else "mock-v1")).strip()

@@ -141,3 +141,26 @@ test('Faz 5 proxy allowlist permits approve/reject/retry routes', () => {
   );
   assert.match(routeSrc, /agents\\\/\[a-zA-Z0-9_-\]\+\\\/\(approve\|reject\|retry\)/);
 });
+
+test('Faz 5 3D floating card actions are callback-only, LIVE+FRESH gated, and zero-fetch in AtriumCanvas', () => {
+  const canvasSrc = fs.readFileSync(
+    path.join(ROOT, 'features/office/atrium3d/AtriumCanvas.tsx'),
+    'utf8'
+  );
+  const officeCenterSrc = fs.readFileSync(
+    path.join(ROOT, 'features/office/MultiFloorOfficeCenter.tsx'),
+    'utf8'
+  );
+
+  assert.equal(/\bfetch\s*\(/.test(canvasSrc), false, 'AtriumCanvas must keep zero fetch() calls');
+  assert.match(canvasSrc, /atrium-3d-card-faz5-actions/);
+  assert.match(canvasSrc, /atrium-3d-card-approve-btn/);
+  assert.match(canvasSrc, /atrium-3d-card-reject-btn/);
+  assert.match(canvasSrc, /atrium-3d-card-retry-btn/);
+  assert.match(canvasSrc, /atrium-3d-card-readonly-badge/);
+  assert.match(canvasSrc, /effectiveSource === 'LIVE_SNAPSHOT'/);
+  assert.match(canvasSrc, /freshness === 'FRESH'/);
+  assert.match(canvasSrc, /mutationCapabilities\?\.canApprove === true/);
+  assert.match(officeCenterSrc, /mutationCapabilities=\{atriumSceneModel\.mutationCapabilities\}/);
+  assert.match(officeCenterSrc, /onAuthorizedAgentAction=\{/);
+});

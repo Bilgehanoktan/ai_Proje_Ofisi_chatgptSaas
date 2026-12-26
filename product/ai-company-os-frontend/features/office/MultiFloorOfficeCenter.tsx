@@ -272,7 +272,7 @@ export default function MultiFloorOfficeCenter({
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   // Multi-Agent Execution State
-  const [blueprint, setBlueprint] = useState<'multi_floor_company' | 'core_4'>('multi_floor_company');
+  const [blueprint, setBlueprint] = useState<'multi_floor_company' | 'core_4' | 'dynamic_delegation'>('dynamic_delegation');
   const [mode, setMode] = useState<'ollama' | 'mock'>('ollama');
   const [modelName, setModelName] = useState('qwen2.5-coder:3b');
   const [userRequest, setUserRequest] = useState(
@@ -931,6 +931,17 @@ export default function MultiFloorOfficeCenter({
                 activeRevision={atriumSceneModel.activeRevision}
                 lastAppliedSeq={atriumSceneModel.lastAppliedSeq}
                 capacityReport={atriumSceneModel.capacityReport}
+                mutationCapabilities={atriumSceneModel.mutationCapabilities}
+                onAuthorizedAgentAction={
+                  isSyntheticPreview
+                    ? undefined
+                    : async (aid, action) => {
+                        const targetAgent = floorSnapshot?.agents.find(a => a.agent_instance_id === aid);
+                        if (targetAgent) {
+                          await handleAuthorizedAgentAction(targetAgent, action);
+                        }
+                      }
+                }
                 onSelectAgent={(aid, fid) => {
                   if (fid !== selectedFloorId) {
                     void handleSelectFloor(fid).then(() => setSelectedAgentId(aid));
@@ -1295,8 +1306,9 @@ export default function MultiFloorOfficeCenter({
               aria-label="Çoklu ajan mimari şablonu"
               data-testid="multi-agent-blueprint-select"
               value={blueprint}
-              onChange={e => setBlueprint(e.target.value as 'multi_floor_company' | 'core_4')}
+              onChange={e => setBlueprint(e.target.value as 'multi_floor_company' | 'core_4' | 'dynamic_delegation')}
             >
+              <option value="dynamic_delegation">Dinamik Alt-Delegasyon (Orkestratör → Göreve Göre Uzman Seçimi)</option>
               <option value="multi_floor_company">Çok Katlı Şirket (6 Ajan · 3 Kat · Paralel Dalgalar)</option>
               <option value="core_4">Çekirdek Kat G0 (4 Ajan · Kat 0 · Paralel Dalga)</option>
             </select>

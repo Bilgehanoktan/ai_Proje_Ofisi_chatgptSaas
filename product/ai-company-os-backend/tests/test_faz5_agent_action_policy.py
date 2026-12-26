@@ -141,6 +141,26 @@ class TestFaz5AgentActionPolicy(unittest.TestCase):
         self.assertEqual(r_retry.json()["prior_state"], "BLOCKED")
         self.assertEqual(r_retry.json()["next_state"], "RUNNING")
 
+    def test_dynamic_delegation_hierarchy_selects_specialists_and_enforces_sod(self) -> None:
+        resp = self.client.post(
+            "/api/v1/office/multi-agent/execute",
+            json={
+                "user_request": "Yeni API güvenliği, backend kod mimarisi ve uyum denetimi raporu hazırla",
+                "mode": "mock",
+                "blueprint": "dynamic_delegation",
+                "qa_reviewer_id": "qa-independent-auditor",
+            },
+        )
+        self.assertEqual(resp.status_code, 200)
+        body = resp.json()
+        self.assertEqual(body["blueprint"], "dynamic_delegation")
+        tree = body["delegation_tree"]
+        self.assertEqual(tree["root_authority"], "H01 (İnsan CEO)")
+        self.assertEqual(tree["orchestrator_id"], "agent-orchestrator-0")
+        self.assertGreaterEqual(len(tree["delegated_specialists"]), 2)
+        self.assertEqual(tree["independent_sod_qa_id"], "qa-independent-auditor")
+        self.assertEqual(body["qa_verdict"]["outcome"], "PASS")
+
 
 if __name__ == "__main__":
     unittest.main()

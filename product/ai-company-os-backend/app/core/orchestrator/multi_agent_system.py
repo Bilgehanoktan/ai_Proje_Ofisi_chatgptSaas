@@ -939,6 +939,110 @@ class MultiFloorWorldService:
                 "external_egress": False,
             }
 
+    def plan_dynamic_delegation(
+        self,
+        *,
+        user_request: str,
+        qa_reviewer_id: str,
+        max_specialists: int = 3,
+    ) -> tuple[list[tuple[str, str, tuple[str, ...], str]], dict[str, Any]]:
+        """Dynamically select admitted specialists across ACTIVE floors for H01 -> Orchestrator -> Specialists -> QA."""
+        req_low = user_request.lower()
+        domain_rules: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = [
+            ("engineering", ("kod", "code", "api", "backend", "frontend", "mühendis", "sistem", "mimari", "bug", "deploy", "app", "3d"), ("eng", "dev", "arch", "backend")),
+            ("research", ("araştır", "research", "pazar", "market", "rakip", "trend", "keşif", "literatür"), ("research", "analyst")),
+            ("analysis", ("veri", "data", "analiz", "metrik", "kpi", "finans", "bütçe", "maliyet", "risk"), ("anal", "data", "fin")),
+            ("compliance", ("güvenlik", "security", "uyum", "compliance", "politika", "policy", "denetim", "audit", "kvkk", "gdpr"), ("comp", "sec", "gov")),
+            ("report", ("rapor", "özet", "report", "sunum", "strateji", "plan", "yönetim", "ceo"), ("report", "exec", "prod")),
+            ("qa_summary", ("kalite", "qa", "test", "doğrula", "kanıt", "evidence"), ("qa", "test", "verif")),
+        ]
+
+        with self._lock:
+            active_floor_ids = {fid for fid, fl in self.floors.items() if fl.get("lifecycle") == "ACTIVE"}
+            eligible: list[tuple[int, str, dict[str, Any], str]] = []
+            orchestrator_id = "agent-orchestrator-0"
+            verifier_id: str | None = None
+
+            for aid, ag in self.agents.items():
+                if aid == qa_reviewer_id:
+                    continue
+                if not ag.get("dec22a_admitted") or not ag.get("grant_active"):
+                    continue
+                plc = self.placements.get(aid)
+                if not plc or not plc.get("active") or plc.get("floor_id") not in active_floor_ids:
+                    continue
+                role_low = f"{ag.get('role', '')} {ag.get('display_name', '')} {ag.get('department_id', '')}".lower()
+                if aid == orchestrator_id or "orch" in role_low:
+                    orchestrator_id = aid
+                    continue
+                if verifier_id is None and ("qa" in role_low or "comp" in role_low or "report" in role_low):
+                    verifier_id = aid
+
+                score = 1
+                matched_kind = "research"
+                for stage_kind, req_terms, role_terms in domain_rules:
+                    role_match = any(rt in role_low for rt in role_terms)
+                    if role_match:
+                        matched_kind = stage_kind
+                        hits = sum(1 for kw in req_terms if kw in req_low)
+                        score += 2 + hits * 3
+                        break
+                eligible.append((score, aid, ag, matched_kind))
+
+        eligible.sort(key=lambda item: (-item[0], item[1]))
+        chosen: list[tuple[int, str, dict[str, Any], str]] = []
+        seen_depts: set[str] = set()
+        for item in eligible:
+            if len(chosen) >= max_specialists:
+                break
+            dept = str(item[2].get("department_id", ""))
+            if dept not in seen_depts or len(chosen) < 2:
+                chosen.append(item)
+                seen_depts.add(dept)
+
+        if not chosen:
+            raise ExecutionCoordinatorError("NO_ELIGIBLE_ACTIVE_SPECIALISTS", decision="DENY")
+
+        chosen_ids = {c[1] for c in chosen}
+        if verifier_id is None or verifier_id in chosen_ids:
+            fallback_verifiers = [item[1] for item in eligible if item[1] not in chosen_ids]
+            verifier_id = fallback_verifiers[0] if fallback_verifiers else "agent-qa-0"
+            if verifier_id in chosen_ids and len(chosen) > 1:
+                chosen = [c for c in chosen if c[1] != verifier_id]
+
+        task_specs: list[tuple[str, str, tuple[str, ...], str]] = [
+            ("t1_orchestrate", orchestrator_id, (), "plan"),
+        ]
+        wave2_tids: list[str] = []
+        delegated_nodes: list[dict[str, Any]] = []
+        for idx, (score, aid, ag, stage_kind) in enumerate(chosen, start=1):
+            tid = f"t2_dyn_{idx}_{stage_kind}"
+            task_specs.append((tid, aid, ("t1_orchestrate",), stage_kind))
+            wave2_tids.append(tid)
+            delegated_nodes.append({
+                "level": "L2_SPECIALIST",
+                "agent_instance_id": aid,
+                "display_name": ag.get("display_name", aid),
+                "role": ag.get("role", "specialist"),
+                "department_id": ag.get("department_id", ""),
+                "stage_kind": stage_kind,
+                "match_score": score,
+                "reports_to": orchestrator_id,
+            })
+
+        if verifier_id and verifier_id != orchestrator_id and verifier_id not in {c[1] for c in chosen}:
+            task_specs.append(("t3_verify", verifier_id, tuple(wave2_tids), "qa_summary"))
+
+        delegation_tree = {
+            "mode": "dynamic_delegation",
+            "root_authority": "H01 (İnsan CEO)",
+            "orchestrator_id": orchestrator_id,
+            "delegated_specialists": delegated_nodes,
+            "synthesis_verifier_id": verifier_id,
+            "independent_sod_qa_id": qa_reviewer_id,
+        }
+        return task_specs, delegation_tree
+
     def execute_multi_agent_workflow(
         self,
         *,
@@ -960,6 +1064,7 @@ class MultiFloorWorldService:
           - `multi_floor_company` (G1): 6 agents across 3 ACTIVE floors (Floor 0 Orchestrator -> [Floor 0 Research ||
             Floor 1 Backend Engineer || Floor 1 Data Analyst] -> Floor 2 Executive Reporter -> Floor 2 Compliance Review)
             with exact R05 OfficeFloorPortal handoff routes and authoritative outbox events.
+          - `dynamic_delegation`: H01 -> Lead Orchestrator dynamically picks best-fit admitted specialists across ACTIVE floors.
         """
         if not user_request or not user_request.strip():
             raise ExecutionCoordinatorError("WORKFLOW_USER_REQUEST_EMPTY", decision="DENY")
@@ -967,18 +1072,32 @@ class MultiFloorWorldService:
             raise ExecutionCoordinatorError("QA_REVIEWER_REQUIRED", decision="DENY")
         if not 1 <= concurrent_run_quota <= 8:
             raise ExecutionCoordinatorError("CONCURRENT_RUN_QUOTA_INVALID", decision="DENY")
-        if blueprint not in ("core_4", "multi_floor_company"):
+        if blueprint not in ("core_4", "multi_floor_company", "dynamic_delegation"):
             raise ExecutionCoordinatorError(f"UNKNOWN_WORKFLOW_BLUEPRINT:{blueprint}", decision="DENY")
 
         wi_id = workitem_id or f"wi-ma-{int(time.time() * 1000)}"
+        delegation_tree: dict[str, Any]
 
-        if blueprint == "core_4":
+        if blueprint == "dynamic_delegation":
+            task_specs, delegation_tree = self.plan_dynamic_delegation(
+                user_request=user_request,
+                qa_reviewer_id=qa_reviewer_id,
+            )
+        elif blueprint == "core_4":
             task_specs = [
                 ("t1_plan", "agent-orchestrator-0", (), "plan"),
                 ("t2_research", "agent-research-0", ("t1_plan",), "research"),
                 ("t3_engineering", "agent-engineer-0", ("t1_plan",), "engineering"),
                 ("t4_qa_summary", "agent-qa-0", ("t2_research", "t3_engineering"), "qa_summary"),
             ]
+            delegation_tree = {
+                "mode": "core_4",
+                "root_authority": "H01 (İnsan CEO)",
+                "orchestrator_id": "agent-orchestrator-0",
+                "delegated_specialists": ["agent-research-0", "agent-engineer-0"],
+                "synthesis_verifier_id": "agent-qa-0",
+                "independent_sod_qa_id": qa_reviewer_id,
+            }
         else:
             task_specs = [
                 ("t1_orchestrate", "agent-orchestrator-0", (), "plan"),
@@ -988,6 +1107,14 @@ class MultiFloorWorldService:
                 ("t5_report_f2", "agent-reporter-2", ("t2_research_f0", "t3_engineer_f1", "t4_analyst_f1"), "report"),
                 ("t6_compliance_f2", "agent-compliance-2", ("t5_report_f2",), "compliance"),
             ]
+            delegation_tree = {
+                "mode": "multi_floor_company",
+                "root_authority": "H01 (İnsan CEO)",
+                "orchestrator_id": "agent-orchestrator-0",
+                "delegated_specialists": ["agent-research-0", "agent-backend-eng-1", "agent-analyst-1", "agent-reporter-2"],
+                "synthesis_verifier_id": "agent-compliance-2",
+                "independent_sod_qa_id": qa_reviewer_id,
+            }
 
         producer_ids = {aid for _, aid, _, _ in task_specs}
         if qa_reviewer_id in producer_ids:
@@ -1263,6 +1390,7 @@ class MultiFloorWorldService:
                 "concurrent_run_quota": concurrent_run_quota,
                 "wave_count": len(wave_summaries),
                 "waves": wave_summaries,
+                "delegation_tree": delegation_tree,
                 "floors_touched": floors_touched,
                 "departments_touched": departments_touched,
                 "cross_floor_handoff_count": len(portal_handoffs),

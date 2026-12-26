@@ -24,6 +24,7 @@ export type AtriumLayerVisibility = {
   wallKpi: boolean;
   heatmap: boolean;
   flowArcs: boolean;
+  hierarchyLinks: boolean;
   roomLabels: boolean;
 };
 
@@ -477,7 +478,8 @@ function populateFloorIntoScene(
   plantsGroup: THREE.Group,
   kpiGroup: THREE.Group,
   heatmapGroup: THREE.Group,
-  flowGroup: THREE.Group
+  flowGroup: THREE.Group,
+  hierarchyGroup: THREE.Group
 ): FloorBuildHandles {
   const isAtelier = theme === 'atelier';
   const boundsW = Math.max(8, layer.bounds_width || 12);
@@ -1369,6 +1371,75 @@ function populateFloorIntoScene(
     });
   });
 
+  // 6b. 3D Command & Reporting Hierarchy Layer (H01 -> Lead Orchestrator -> Department Specialists -> QA)
+  if (detailedAgents.length > 0) {
+    const h01BeaconPos = new THREE.Vector3(centerX, yOffset + 1.08, centerZ);
+    const h01BeaconGeo = trackGeo(resourceManager, new THREE.OctahedronGeometry(0.11, 0));
+    const h01BeaconMat = trackMat(
+      resourceManager,
+      new THREE.MeshStandardMaterial({
+        color: 0xfacc15,
+        emissive: 0xeab308,
+        emissiveIntensity: 0.95,
+        roughness: 0.15,
+        metalness: 0.5,
+      })
+    );
+    const h01Beacon = new THREE.Mesh(h01BeaconGeo, h01BeaconMat);
+    h01Beacon.position.copy(h01BeaconPos);
+    hierarchyGroup.add(h01Beacon);
+
+    const goldLineMat = trackMat(
+      resourceManager,
+      new THREE.LineBasicMaterial({color: 0xfacc15, transparent: true, opacity: 0.88})
+    );
+    const cyanLineMat = trackMat(
+      resourceManager,
+      new THREE.LineBasicMaterial({color: 0x38bdf8, transparent: true, opacity: 0.72})
+    );
+    const emeraldLineMat = trackMat(
+      resourceManager,
+      new THREE.LineBasicMaterial({color: 0x10b981, transparent: true, opacity: 0.78})
+    );
+
+    const orchAgent = detailedAgents.find(a => {
+      const rl = `${a.role} ${a.display_name}`.toLowerCase();
+      return rl.includes('orch') || rl.includes('ceo');
+    });
+    const orchPosRaw = orchAgent ? agentWorldPos.get(orchAgent.agent_instance_id) : null;
+    const commandAnchor = orchPosRaw
+      ? new THREE.Vector3(orchPosRaw.x, orchPosRaw.y + 0.58, orchPosRaw.z)
+      : h01BeaconPos;
+
+    if (orchPosRaw) {
+      const h01Mid = new THREE.Vector3(
+        (h01BeaconPos.x + commandAnchor.x) / 2,
+        Math.max(h01BeaconPos.y, commandAnchor.y) + 0.42,
+        (h01BeaconPos.z + commandAnchor.z) / 2
+      );
+      const h01Curve = new THREE.QuadraticBezierCurve3(h01BeaconPos, h01Mid, commandAnchor);
+      const h01Geo = trackGeo(resourceManager, new THREE.BufferGeometry().setFromPoints(h01Curve.getPoints(20)));
+      hierarchyGroup.add(new THREE.Line(h01Geo, goldLineMat));
+    }
+
+    detailedAgents.forEach((ag, hIdx) => {
+      if (orchAgent && ag.agent_instance_id === orchAgent.agent_instance_id) return;
+      const targetPos = agentWorldPos.get(ag.agent_instance_id);
+      if (!targetPos) return;
+      const endPt = new THREE.Vector3(targetPos.x, targetPos.y + 0.54, targetPos.z);
+      const midPt = new THREE.Vector3(
+        (commandAnchor.x + endPt.x) / 2,
+        Math.max(commandAnchor.y, endPt.y) + 0.48 + (hIdx % 3) * 0.1,
+        (commandAnchor.z + endPt.z) / 2
+      );
+      const rl = `${ag.role} ${ag.department_name}`.toLowerCase();
+      const isQa = rl.includes('qa') || rl.includes('comp') || rl.includes('sec') || rl.includes('verif');
+      const curve = new THREE.QuadraticBezierCurve3(commandAnchor, midPt, endPt);
+      const lineGeo = trackGeo(resourceManager, new THREE.BufferGeometry().setFromPoints(curve.getPoints(22)));
+      hierarchyGroup.add(new THREE.Line(lineGeo, isQa ? emeraldLineMat : cyanLineMat));
+    });
+  }
+
   let instancedPromenade: InstancedPromenadeGroup | null = null;
 
   if (instancedAgents.length > 0) {
@@ -1521,7 +1592,9 @@ export function buildAtriumWorldScene(
   heatmapGroup.name = 'layer-heatmap';
   const flowGroup = new THREE.Group();
   flowGroup.name = 'layer-flow-arcs';
-  scene.add(rootGroup, glassGroup, plantsGroup, kpiGroup, heatmapGroup, flowGroup);
+  const hierarchyGroup = new THREE.Group();
+  hierarchyGroup.name = 'layer-hierarchy';
+  scene.add(rootGroup, glassGroup, plantsGroup, kpiGroup, heatmapGroup, flowGroup, hierarchyGroup);
 
   const hubs: Array<{mesh: THREE.Mesh; baseY: number}> = [];
   const allDetailedVisuals: DetailedAgentAnim[] = [];
@@ -1549,7 +1622,8 @@ export function buildAtriumWorldScene(
       plantsGroup,
       kpiGroup,
       heatmapGroup,
-      flowGroup
+      flowGroup,
+      hierarchyGroup
     );
     if (isFocused || !activeNavGraph) {
       activeNavGraph = handles.navGraph;
@@ -1656,6 +1730,7 @@ export function buildAtriumWorldScene(
     kpiGroup.visible = vis.wallKpi;
     heatmapGroup.visible = vis.heatmap;
     flowGroup.visible = vis.flowArcs;
+    hierarchyGroup.visible = vis.hierarchyLinks;
   };
   setLayerVisibility(initialVisibility);
 

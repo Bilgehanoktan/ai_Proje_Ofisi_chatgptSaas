@@ -2,8 +2,9 @@
 import {useEffect, useMemo, useRef, useState, type CSSProperties} from 'react';
 import * as THREE from 'three';
 import type {Office3DFloorLayer} from '../office3dEngine';
+import type {AuthorizedAgentActionType} from './agentActionClient';
 import type {AtriumViewScope, BuildingCapacityReport} from './layoutSchema';
-import type {AtriumDataSource, AtriumFreshness} from './officeDataAdapter';
+import type {AtriumDataSource, AtriumFreshness, AtriumMutationCapabilities} from './officeDataAdapter';
 import {AtriumPerformanceMonitor} from './performanceMonitor';
 import {AtriumResourceManager, detectWebGLSupport} from './resourceManager';
 import {
@@ -30,6 +31,8 @@ export type AtriumCanvasProps = {
   activeRevision?: string;
   lastAppliedSeq?: number;
   capacityReport?: BuildingCapacityReport;
+  mutationCapabilities?: AtriumMutationCapabilities;
+  onAuthorizedAgentAction?: (agentInstanceId: string, action: AuthorizedAgentActionType) => Promise<void> | void;
 };
 
 type OrbitState = {
@@ -107,6 +110,7 @@ const DEFAULT_LAYERS: AtriumLayerVisibility = {
   wallKpi: true,
   heatmap: false,
   flowArcs: true,
+  hierarchyLinks: true,
   roomLabels: true,
 };
 
@@ -152,6 +156,8 @@ export default function AtriumCanvas({
   activeRevision = 'rev-1',
   lastAppliedSeq = 0,
   capacityReport,
+  mutationCapabilities,
+  onAuthorizedAgentAction,
 }: AtriumCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const builtSceneRef = useRef<BuiltAtriumScene | null>(null);
@@ -181,6 +187,7 @@ export default function AtriumCanvas({
   const [visualTheme, setVisualTheme] = useState<AtriumVisualTheme>('cyber');
   const [layerVis, setLayerVis] = useState<AtriumLayerVisibility>(DEFAULT_LAYERS);
   const [agentMotion, setAgentMotion] = useState<boolean>(true);
+  const [actionBusy, setActionBusy] = useState<boolean>(false);
   const [webglLabel, setWebglLabel] = useState<string>('WebGL doğrulanıyor...');
   const [hoveredAgentLabel, setHoveredAgentLabel] = useState<string | null>(null);
   const [routeStatus, setRouteStatus] = useState<string | null>(null);
@@ -646,6 +653,25 @@ export default function AtriumCanvas({
 
   const effectiveSource = dataSource ?? (isSyntheticPreview ? 'SYNTHETIC_PREVIEW' : 'LIVE_SNAPSHOT');
   const isAtelier = visualTheme === 'atelier';
+  const canExecuteLiveActions =
+    !isSyntheticPreview &&
+    effectiveSource === 'LIVE_SNAPSHOT' &&
+    freshness === 'FRESH' &&
+    mutationCapabilities?.canApprove === true &&
+    typeof onAuthorizedAgentAction === 'function';
+
+  const handleCardAgentAction = async (
+    agentInstanceId: string,
+    action: AuthorizedAgentActionType
+  ): Promise<void> => {
+    if (!canExecuteLiveActions || !onAuthorizedAgentAction || actionBusy) return;
+    setActionBusy(true);
+    try {
+      await onAuthorizedAgentAction(agentInstanceId, action);
+    } finally {
+      setActionBusy(false);
+    }
+  };
 
   return (
     <div
@@ -822,6 +848,15 @@ export default function AtriumCanvas({
             aria-pressed={layerVis.flowArcs}
           >
             Görev Akışları
+          </button>
+          <button
+            type="button"
+            data-testid="atrium-layer-hierarchy-btn"
+            style={toolbarBtnStyle(layerVis.hierarchyLinks, isAtelier)}
+            onClick={() => toggleLayer('hierarchyLinks')}
+            aria-pressed={layerVis.hierarchyLinks}
+          >
+            Hiyerarşi
           </button>
           <button
             type="button"
@@ -1179,9 +1214,104 @@ export default function AtriumCanvas({
               <div style={{opacity: 0.78, marginTop: '2px', fontSize: '10px'}}>
                 {selAg.department_name} · {selAg.role}
               </div>
+              <div style={{opacity: 0.85, marginTop: '2px', fontSize: '10px', color: isAtelier ? '#b45309' : '#fcd34d'}}>
+                {(() => {
+                  const rl = `${selAg.role} ${selAg.display_name}`.toLowerCase();
+                  if (rl.includes('orch') || rl.includes('ceo')) return "Hiyerarşi: L1 · Baş Orkestratör (H01'e bağlı)";
+                  if (rl.includes('qa') || rl.includes('comp') || rl.includes('sec')) return 'Hiyerarşi: L3 · Bağımsız Denetim / QA (SoD)';
+                  return 'Hiyerarşi: L2 · Uzman (Orkestratöre bağlı)';
+                })()}
+              </div>
               <div style={{opacity: 0.68, marginTop: '2px', fontSize: '10px'}}>
                 Oda: {selAg.room_id} · İstasyon: {selAg.station_id}
               </div>
+              {isSyntheticPreview ? (
+                <div
+                  data-testid="atrium-3d-card-readonly-badge"
+                  style={{marginTop: '6px', fontSize: '9px', opacity: 0.72}}
+                >
+                  Salt okunur önizleme · Faz 5 aksiyonları kapalı
+                </div>
+              ) : (selAg.operational_state === 'APPROVAL_PENDING' ||
+                  selAg.operational_state === 'ERROR' ||
+                  selAg.operational_state === 'BLOCKED') ? (
+                canExecuteLiveActions ? (
+                  <div
+                    data-testid="atrium-3d-card-faz5-actions"
+                    style={{display: 'flex', flexWrap: 'wrap', gap: '5px', marginTop: '7px'}}
+                  >
+                    {selAg.operational_state === 'APPROVAL_PENDING' ? (
+                      <>
+                        <button
+                          type="button"
+                          data-testid="atrium-3d-card-approve-btn"
+                          disabled={actionBusy}
+                          onClick={() => void handleCardAgentAction(selAg.agent_instance_id, 'approve')}
+                          style={{
+                            padding: '3px 8px',
+                            borderRadius: '6px',
+                            fontSize: '10px',
+                            fontWeight: 700,
+                            cursor: actionBusy ? 'wait' : 'pointer',
+                            background: '#059669',
+                            color: '#ffffff',
+                            border: '1px solid #34d399',
+                            opacity: actionBusy ? 0.6 : 1,
+                          }}
+                        >
+                          Onayla (H01)
+                        </button>
+                        <button
+                          type="button"
+                          data-testid="atrium-3d-card-reject-btn"
+                          disabled={actionBusy}
+                          onClick={() => void handleCardAgentAction(selAg.agent_instance_id, 'reject')}
+                          style={{
+                            padding: '3px 8px',
+                            borderRadius: '6px',
+                            fontSize: '10px',
+                            fontWeight: 700,
+                            cursor: actionBusy ? 'wait' : 'pointer',
+                            background: '#dc2626',
+                            color: '#ffffff',
+                            border: '1px solid #f87171',
+                            opacity: actionBusy ? 0.6 : 1,
+                          }}
+                        >
+                          Reddet (H01)
+                        </button>
+                      </>
+                    ) : (
+                      <button
+                        type="button"
+                        data-testid="atrium-3d-card-retry-btn"
+                        disabled={actionBusy}
+                        onClick={() => void handleCardAgentAction(selAg.agent_instance_id, 'retry')}
+                        style={{
+                          padding: '3px 8px',
+                          borderRadius: '6px',
+                          fontSize: '10px',
+                          fontWeight: 700,
+                          cursor: actionBusy ? 'wait' : 'pointer',
+                          background: '#0284c7',
+                          color: '#ffffff',
+                          border: '1px solid #38bdf8',
+                          opacity: actionBusy ? 0.6 : 1,
+                        }}
+                      >
+                        Yeniden Dene (Policy)
+                      </button>
+                    )}
+                  </div>
+                ) : (
+                  <div
+                    data-testid="atrium-3d-card-stale-lock"
+                    style={{marginTop: '6px', fontSize: '9px', color: '#f59e0b', fontWeight: 600}}
+                  >
+                    Canlı/FRESH bağlantı bekleniyor · aksiyonlar kilitli
+                  </div>
+                )
+              ) : null}
               {activeRoomsOnFloor.length > 0 ? (
                 <div style={{marginTop: '7px'}}>
                   <div style={{fontSize: '9px', fontWeight: 700, opacity: 0.75, marginBottom: '4px'}}>

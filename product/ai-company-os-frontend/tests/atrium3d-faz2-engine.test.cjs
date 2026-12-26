@@ -224,10 +224,13 @@ test('Atrium 3D click-to-walk A* dispatch, passive room guard, and floating agen
   assert.match(sceneBuilderSrc, /rackBodyGeo/);
   assert.match(sceneBuilderSrc, /holoDiscGeo/);
   assert.match(sceneBuilderSrc, /sofaSeatGeo/);
+  assert.match(sceneBuilderSrc, /layer-hierarchy/);
+  assert.match(canvasSrc, /atrium-layer-hierarchy-btn/);
 
   const officeCenterSrc = fs.readFileSync(
     path.join(ROOT, 'features/office/MultiFloorOfficeCenter.tsx'),
     'utf8'
   );
   assert.match(officeCenterSrc, /svg-agent-status-/);
+  assert.match(officeCenterSrc, /dynamic_delegation/);
 });
