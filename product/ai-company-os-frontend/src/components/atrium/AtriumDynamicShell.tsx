@@ -41,7 +41,7 @@ export interface AtriumSceneProps {
  */
 const DynamicAtriumCanvas = dynamic<AtriumSceneProps>(
   () =>
-    import("./AtriumSceneFallback").then((mod) => mod.AtriumSceneFallback),
+    import("./Atrium3DSceneAdapter").then((mod) => mod.Atrium3DSceneAdapter),
   {
     ssr: false,
     loading: () => (

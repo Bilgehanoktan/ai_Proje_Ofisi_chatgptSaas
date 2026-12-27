@@ -8,6 +8,8 @@ const ALLOWED_GET_PATTERNS = [
   /^projection$/,
   /^world\/overview$/,
   /^floors\/[a-zA-Z0-9_-]+\/snapshot$/,
+  /^stream$/,
+  /^themes$/,
   /^events$/,
   /^search$/,
   /^multi-agent\/runs$/,
@@ -22,6 +24,7 @@ const ALLOWED_POST_PATTERNS = [
   /^placements\/move$/,
   /^route$/,
   /^multi-agent\/execute$/,
+  /^themes\/validate$/,
 ];
 
 function joinSafePath(segments: string[] | undefined): string | null {
@@ -41,13 +44,25 @@ export async function GET(request: Request, context: {params: Promise<{path: str
   try {
     const url = new URL(request.url);
     const qs = url.search ? url.search : '';
+    const isSse = rel === 'stream';
     const res = await fetch(`${localBackendOrigin()}/api/v1/office/${rel}${qs}`, {
       method: 'GET',
-      headers: {...companyAuth(request), Accept: 'application/json'},
+      headers: {...companyAuth(request), Accept: isSse ? 'text/event-stream' : 'application/json'},
       cache: 'no-store',
       redirect: 'error',
-      signal: AbortSignal.timeout(10000),
+      signal: isSse ? request.signal : AbortSignal.timeout(10000),
     });
+    if (isSse) {
+      return new Response(res.body, {
+        status: res.status,
+        headers: {
+          'Content-Type': 'text/event-stream; charset=utf-8',
+          'Cache-Control': 'no-cache, no-transform',
+          Connection: 'keep-alive',
+          'X-Accel-Buffering': 'no',
+        },
+      });
+    }
     const text = await res.text();
     return new Response(text, {
       status: res.status,
