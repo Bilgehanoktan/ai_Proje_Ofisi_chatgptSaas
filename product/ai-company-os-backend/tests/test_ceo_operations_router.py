@@ -263,6 +263,38 @@ class CeoOperationsRouterTests(unittest.TestCase):
         self.assertFalse(pb_ok.json()["auto_execute"])
         self.assertTrue(pb_ok.json()["h01_approval_required"])
 
+    def test_production_readiness_gate_endpoints_fail_closed_by_default(self) -> None:
+        res = self.client.get("/api/v1/ceo/operations/readiness")
+        self.assertEqual(res.status_code, 200)
+        body = res.json()
+        self.assertEqual(body["verdict"], "HOLD_PRE_PRODUCTION")
+        self.assertFalse(body["production_grant"])
+        self.assertFalse(body["external_custody_verified"])
+        self.assertEqual(body["owner_signoffs_total"], 16)
+        self.assertEqual(body["witness_criteria_total"], 4)
+
+        # Premature H01 final signoff must fail closed with 403 HOLD
+        premature = self.client.post(
+            "/api/v1/ceo/operations/readiness/h01-final",
+            json={"h01_principal_id": "human-ceo-h01", "evidence_sha256": "b" * 64},
+        )
+        self.assertEqual(premature.status_code, 403)
+        self.assertEqual(premature.json()["outcome"], "HOLD")
+
+        # Recording 1 valid owner signoff still keeps production_grant=False
+        sign = self.client.post(
+            "/api/v1/ceo/operations/readiness/signoff",
+            json={
+                "pin": "KS-C1",
+                "owner_principal_id": "owner-kernel-01",
+                "evidence_sha256": "c" * 64,
+                "note": "KS-C1 kanıtı doğrulandı",
+            },
+        )
+        self.assertEqual(sign.status_code, 200)
+        self.assertEqual(sign.json()["outcome"], "SIGNOFF_RECORDED")
+        self.assertFalse(sign.json()["production_grant"])
+
 
 if __name__ == "__main__":
     unittest.main()

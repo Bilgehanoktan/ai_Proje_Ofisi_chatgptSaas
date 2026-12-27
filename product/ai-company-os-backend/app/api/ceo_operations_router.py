@@ -26,6 +26,10 @@ from fastapi import APIRouter
 from fastapi.responses import JSONResponse
 
 from app.api.ceo_command_router import get_ceo_service
+from app.core.contracts.production_readiness_gate import (
+    ProductionReadinessGate,
+    ReadinessGateError,
+)
 from app.core.orchestrator.proactive_advisor_loop import (
     AdvisorSignalSnapshot,
     ProactiveAdvisorLoop,
@@ -174,6 +178,20 @@ _PLAYBOOKS = PlaybookRegistry(storage_path=_playbooks_state_path(), sandbox=_SAN
 _PLAYBOOKS.seed_default_playbooks(tenant_id="default-ceo-tenant")
 
 
+def _readiness_state_path() -> pathlib.Path | None:
+    override = os.environ.get("AICOS_READINESS_STATE_PATH")
+    if override is not None:
+        val = override.strip()
+        return None if val.lower() in ("", "off", "none") else pathlib.Path(val)
+    if "unittest" in sys.modules or "pytest" in sys.modules:
+        return None
+    repo_root = pathlib.Path(__file__).resolve().parents[4]
+    return repo_root / ".local-runtime" / "production_readiness_gate.json"
+
+
+_READINESS_GATE = ProductionReadinessGate(storage_path=_readiness_state_path())
+
+
 def _load_ops_state() -> None:
     p = _ops_state_path()
     if p is None or not p.exists():
@@ -307,16 +325,23 @@ def _build_state_payload() -> dict[str, Any]:
                 for d in reversed(_COMMS.drafts)
             ],
         },
-        "authority_guard": {
-            "guard_version": "D-01..D-04",
-            "recovery_read_only": False,
-            "quarantined_count": 0,
-            "external_custody_verified": False,
-            "production_grant": False,
-            "pg_rls_schemas": 8,
-            "pg_rls_tables": 53,
-            "witness_status": "LOCAL_OFFLINE_GUARD_READY",
-        },
+        "authority_guard": (
+            lambda ev: {
+                "guard_version": "D-01..D-04",
+                "recovery_read_only": False,
+                "quarantined_count": 0,
+                "external_custody_verified": ev["external_custody_verified"],
+                "production_grant": ev["production_grant"],
+                "readiness_verdict": ev["verdict"],
+                "owner_signoffs_approved": ev["owner_signoffs_approved"],
+                "owner_signoffs_total": ev["owner_signoffs_total"],
+                "witness_criteria_verified": ev["witness_criteria_verified"],
+                "witness_criteria_total": ev["witness_criteria_total"],
+                "pg_rls_schemas": 8,
+                "pg_rls_tables": 53,
+                "witness_status": "EXTERNAL_WITNESS_VERIFIED" if ev["external_custody_verified"] else "LOCAL_OFFLINE_GUARD_READY",
+            }
+        )(_READINESS_GATE.evaluate_gate()),
         "research_egress": {
             "egress_enabled": False,
             "qa_h01_review_required": True,
@@ -827,6 +852,97 @@ def evaluate_isolated_python_sandbox(body: dict[str, Any]) -> JSONResponse:
             headers=_NO_STORE,
         )
     return JSONResponse({"outcome": res.status, **asdict(res)}, status_code=200, headers=_NO_STORE)
+
+
+@router.get("/readiness")
+def get_production_readiness_gate() -> JSONResponse:
+    with _LOCK:
+        gate_eval = _READINESS_GATE.evaluate_gate()
+    return JSONResponse({"source": "live_backend", **gate_eval}, status_code=200, headers=_NO_STORE)
+
+
+@router.post("/readiness/signoff")
+def record_contract_owner_signoff(body: dict[str, Any]) -> JSONResponse:
+    if not isinstance(body, dict):
+        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
+    with _LOCK:
+        try:
+            rec = _READINESS_GATE.record_owner_signoff(
+                pin=body.get("pin", ""),
+                owner_principal_id=body.get("owner_principal_id", ""),
+                evidence_sha256=body.get("evidence_sha256", ""),
+                note=str(body.get("note", "") or ""),
+            )
+            gate_eval = _READINESS_GATE.evaluate_gate()
+        except ReadinessGateError as exc:
+            return JSONResponse(
+                {"outcome": exc.decision, "reason": exc.code, "detail": exc.detail},
+                status_code=422,
+                headers=_NO_STORE,
+            )
+    return JSONResponse(
+        {"outcome": "SIGNOFF_RECORDED", "signoff": rec, "verdict": gate_eval["verdict"], "production_grant": gate_eval["production_grant"]},
+        status_code=200,
+        headers=_NO_STORE,
+    )
+
+
+@router.post("/readiness/witness-proof")
+def record_external_witness_proof(body: dict[str, Any]) -> JSONResponse:
+    if not isinstance(body, dict):
+        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
+    with _LOCK:
+        try:
+            proof = _READINESS_GATE.record_witness_proof(
+                criterion_id=body.get("criterion_id", ""),
+                verifier_principal_id=body.get("verifier_principal_id", ""),
+                witness_domain_id=body.get("witness_domain_id", ""),
+                evidence_sha256=body.get("evidence_sha256", ""),
+                note=str(body.get("note", "") or ""),
+            )
+            gate_eval = _READINESS_GATE.evaluate_gate()
+        except ReadinessGateError as exc:
+            return JSONResponse(
+                {"outcome": exc.decision, "reason": exc.code, "detail": exc.detail},
+                status_code=422,
+                headers=_NO_STORE,
+            )
+    return JSONResponse(
+        {
+            "outcome": "WITNESS_PROOF_RECORDED",
+            "proof": proof,
+            "external_custody_verified": gate_eval["external_custody_verified"],
+            "production_grant": gate_eval["production_grant"],
+        },
+        status_code=200,
+        headers=_NO_STORE,
+    )
+
+
+@router.post("/readiness/h01-final")
+def record_h01_final_production_signoff(body: dict[str, Any]) -> JSONResponse:
+    if not isinstance(body, dict):
+        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
+    with _LOCK:
+        try:
+            rec = _READINESS_GATE.record_h01_final_signoff(
+                h01_principal_id=body.get("h01_principal_id", ""),
+                evidence_sha256=body.get("evidence_sha256", ""),
+                note=str(body.get("note", "") or ""),
+            )
+            gate_eval = _READINESS_GATE.evaluate_gate()
+        except ReadinessGateError as exc:
+            status = 403 if exc.decision == "HOLD" else 422
+            return JSONResponse(
+                {"outcome": exc.decision, "reason": exc.code, "detail": exc.detail},
+                status_code=status,
+                headers=_NO_STORE,
+            )
+    return JSONResponse(
+        {"outcome": "H01_FINAL_RECORDED", "h01_final_signoff": rec, "verdict": gate_eval["verdict"], "production_grant": gate_eval["production_grant"]},
+        status_code=200,
+        headers=_NO_STORE,
+    )
 
 
 def record_workflow_usage(stages: list[dict[str, Any]]) -> int:
