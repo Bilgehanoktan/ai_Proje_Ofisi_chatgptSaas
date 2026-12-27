@@ -1409,6 +1409,8 @@ function populateFloorIntoScene(
     group.name = meshKey;
     group.userData.atriumAgentMeshKey = meshKey;
     group.position.set(pos.x, yOffset + 0.015, pos.y);
+    const agentVisualScale = layer.floor_id === 'hq-unified' ? 2.1 : 1.45;
+    group.scale.setScalar(agentVisualScale);
 
     const deptColor = parseHexColor(agent.department_color, 0x38bdf8);
     const stateColor = STATE_HEX[agent.operational_state] ?? 0x94a3b8;
@@ -1603,18 +1605,24 @@ function populateFloorIntoScene(
     const isUrgent = agent.operational_state === 'APPROVAL_PENDING' || agent.operational_state === 'ERROR' || agent.operational_state === 'BLOCKED';
 
     let statusGem: THREE.Mesh | null = null;
+    const gemIntensity = isActiveTask || isUrgent ? 1.05 : 0.65;
+    const gemMat = trackMat(
+      resourceManager,
+      new THREE.MeshStandardMaterial({
+        color: stateColor,
+        emissive: stateColor,
+        emissiveIntensity: gemIntensity,
+        roughness: 0.14,
+      })
+    );
+    statusGem = new THREE.Mesh(statusGemGeo, gemMat);
+    statusGem.position.set(0, 0.505, 0);
     if (isActiveTask || isUrgent) {
-      const gemMat = trackMat(
-        resourceManager,
-        new THREE.MeshStandardMaterial({color: stateColor, emissive: stateColor, emissiveIntensity: 0.95, roughness: 0.14})
-      );
-      statusGem = new THREE.Mesh(statusGemGeo, gemMat);
-      statusGem.position.set(0, 0.505, 0);
       const gemHalo = new THREE.Mesh(gemRingGeo, gemMat);
       gemHalo.rotation.x = Math.PI / 2.6;
       statusGem.add(gemHalo);
-      group.add(statusGem);
     }
+    group.add(statusGem);
 
     group.add(shadowDisc, innerGlow, legL, legR, armL, armR, torso, belt, buckle, neck, collar, badge, head, ring);
     agentsGroup.add(group);
