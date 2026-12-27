@@ -27,7 +27,7 @@ from typing import Any
 from urllib.parse import urlparse
 
 from fastapi import HTTPException, APIRouter, Query, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 
 from app.core.agent_runtime.execution_coordinator import ExecutionCoordinatorError
 from app.core.orchestrator.multi_agent_system import MultiFloorWorldService
@@ -38,6 +38,16 @@ from app.engines.model_gateway.local_adapters import (
     OllamaLocalAdapter,
 )
 from app.engines.office_engine.multi_floor_graph import MultiFloorEngineError
+from app.engines.office_engine.office_presentation_stream import (
+    iter_office_sse_events,
+    prepare_office_response,
+)
+from app.engines.office_engine.office_theme_pack import (
+    POLICY_TAG,
+    ThemePackValidationError,
+    build_default_atrium_theme_catalog,
+    validate_theme_manifest,
+)
 
 router = APIRouter(prefix="/api/v1/office", tags=["multi-floor-office"])
 _NO_STORE = {"Cache-Control": "no-store"}
@@ -93,30 +103,122 @@ def _err(exc: MultiFloorEngineError) -> JSONResponse:
 
 
 @router.get("/projection")
-def projection(session: Session, request: Request, since: int = Query(0, ge=0)) -> JSONResponse:
+def projection(
+    session: Session,
+    request: Request,
+    since: int = Query(0, ge=0),
+    redacted: bool = Query(default=False),
+) -> JSONResponse:
     world = session.ceo.world
     scopes = _resolve_visibility_scopes(request)
     if not since or since > len(world.outbox):
         data = world.resync_office_from_event_store(allowed_scopes=scopes)
     else:
         data = world.build_live_office_projection(allowed_scopes=scopes, since_seq=since)
-    return JSONResponse(data, headers=_NO_STORE)
+    prepared = prepare_office_response(data, redacted=redacted)
+    return JSONResponse(prepared, headers=_NO_STORE)
 
 
 @router.get("/world/overview")
-def world_overview(session: Session, request: Request) -> JSONResponse:
+def world_overview(
+    session: Session,
+    request: Request,
+    redacted: bool = Query(default=False),
+) -> JSONResponse:
     scopes = _resolve_visibility_scopes(request)
-    return JSONResponse(session.ceo.world.get_world_overview(allowed_scopes=scopes), status_code=200, headers=_NO_STORE)
+    data = session.ceo.world.get_world_overview(allowed_scopes=scopes)
+    prepared = prepare_office_response(data, redacted=redacted)
+    return JSONResponse(prepared, status_code=200, headers=_NO_STORE)
 
 
 @router.get("/floors/{floor_id}/snapshot")
-def floor_snapshot(session: Session, floor_id: str, request: Request) -> JSONResponse:
+def floor_snapshot(
+    session: Session,
+    floor_id: str,
+    request: Request,
+    redacted: bool = Query(default=False),
+) -> JSONResponse:
     scopes = _resolve_visibility_scopes(request)
     try:
         data = session.ceo.world.get_floor_snapshot(floor_id=floor_id, allowed_scopes=scopes)
-        return JSONResponse(data, status_code=200, headers=_NO_STORE)
+        prepared = prepare_office_response(data, redacted=redacted)
+        return JSONResponse(prepared, status_code=200, headers=_NO_STORE)
     except MultiFloorEngineError as exc:
         return _err(exc)
+
+
+@router.get("/stream")
+async def office_stream(
+    session: Session,
+    request: Request,
+    since: int = Query(default=0, ge=0),
+    redacted: bool = Query(default=False),
+    thinking_stall_s: float = Query(default=120.0, ge=10.0, le=3600.0),
+    tool_stall_s: float = Query(default=300.0, ge=10.0, le=3600.0),
+) -> StreamingResponse:
+    """Read-only SSE projection stream (replaces repeated client polling)."""
+    world = session.ceo.world
+    scopes = _resolve_visibility_scopes(request)
+    sse_headers = {
+        **_NO_STORE,
+        "Content-Type": "text/event-stream; charset=utf-8",
+        "Connection": "keep-alive",
+        "X-Accel-Buffering": "no",
+    }
+    generator = iter_office_sse_events(
+        fetch_projection=lambda seq: world.build_live_office_projection(
+            allowed_scopes=scopes, since_seq=seq
+        ),
+        fetch_resync=lambda: world.resync_office_from_event_store(allowed_scopes=scopes),
+        get_outbox_len=lambda: len(world.outbox),
+        is_disconnected=request.is_disconnected,
+        since_seq=since,
+        redacted=redacted,
+        thinking_threshold_s=thinking_stall_s,
+        tool_threshold_s=tool_stall_s,
+    )
+    return StreamingResponse(generator, media_type="text/event-stream", headers=sse_headers)
+
+
+@router.get("/themes")
+def get_office_themes() -> JSONResponse:
+    """Return built-in RES-02/RES-03 validated Atrium theme catalog."""
+    catalog = build_default_atrium_theme_catalog()
+    return JSONResponse(
+        content={
+            "policy": POLICY_TAG,
+            "spend_allowed": False,
+            "external_egress": False,
+            "themes": catalog,
+        },
+        headers=_NO_STORE,
+    )
+
+
+@router.post("/themes/validate")
+def validate_office_theme_manifest_endpoint(payload: dict[str, Any]) -> JSONResponse:
+    """Fail-closed RES-03 manifest validation (no disk write, no network egress)."""
+    try:
+        manifest = validate_theme_manifest(payload)
+    except ThemePackValidationError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail={
+                "error_code": exc.code,
+                "message": exc.message,
+                "policy": POLICY_TAG,
+            },
+        ) from exc
+    return JSONResponse(
+        content={
+            "valid": True,
+            "policy": POLICY_TAG,
+            "spend_allowed": False,
+            "external_egress": False,
+            "manifest": manifest.to_dict(),
+        },
+        headers=_NO_STORE,
+    )
 
 
 @router.get("/events")
