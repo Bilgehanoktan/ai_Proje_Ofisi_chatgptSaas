@@ -153,8 +153,10 @@ function createKpiCanvasTexture(
   mgr: AtriumResourceManager,
   roomName: string,
   activeCount: number,
-  pendingCount: number,
-  accentHex: string
+  approvalPendingCount: number,
+  errorCount: number,
+  accentHex: string,
+  isSyntheticPreview = false
 ): THREE.CanvasTexture | null {
   if (typeof document === 'undefined') return null;
   const canvas = document.createElement('canvas');
@@ -189,15 +191,18 @@ function createKpiCanvasTexture(
   ctx.stroke();
 
   ctx.fillStyle = '#38bdf8';
-  ctx.font = 'bold 14px monospace';
-  ctx.fillText(`AJAN ${activeCount}`, 144, 56);
+  ctx.font = 'bold 13px monospace';
+  ctx.fillText(`AJAN ${activeCount}`, 136, 54);
 
-  ctx.fillStyle = pendingCount > 0 ? '#f59e0b' : '#10b981';
-  ctx.fillText(`ONAY ${pendingCount}`, 144, 76);
+  ctx.fillStyle = approvalPendingCount > 0 ? '#f59e0b' : '#10b981';
+  ctx.fillText(`ONAY ${approvalPendingCount}`, 136, 72);
+
+  ctx.fillStyle = errorCount > 0 ? '#ef4444' : '#94a3b8';
+  ctx.fillText(`HATA ${errorCount}`, 198, 72);
 
   ctx.fillStyle = '#94a3b8';
   ctx.font = '10px monospace';
-  ctx.fillText('CANLI KPI · SALT OKUNUR', 12, 92);
+  ctx.fillText(isSyntheticPreview ? 'ÖRNEK VERİ · SALT OKUNUR' : 'CANLI KPI · SALT OKUNUR', 12, 92);
 
   const texture = new THREE.CanvasTexture(canvas);
   texture.needsUpdate = true;
@@ -844,9 +849,11 @@ function populateFloorIntoScene(
   visibleRooms.forEach((room, roomIdx) => {
     const isPassive = isPassiveRoomLifecycle(room.lifecycle);
     const roomAgents = agentsByRoom.get(room.room_id) ?? [];
-    const pendingCount = roomAgents.filter(
-      a => a.operational_state === 'APPROVAL_PENDING' || a.operational_state === 'ERROR'
+    const approvalPendingCount = roomAgents.filter(a => a.operational_state === 'APPROVAL_PENDING').length;
+    const errorCount = roomAgents.filter(
+      a => a.operational_state === 'ERROR' || a.operational_state === 'BLOCKED'
     ).length;
+    const pendingCount = approvalPendingCount + errorCount;
 
     const accentHex = isPassive ? '#64748b' : resolveRoomAccentHex(room, roomAgents, roomIdx);
     const accentNum = parseHexColor(accentHex, 0x38bdf8);
@@ -1060,8 +1067,10 @@ function populateFloorIntoScene(
           resourceManager,
           room.name,
           roomAgents.length,
-          pendingCount,
-          accentHex
+          approvalPendingCount,
+          errorCount,
+          accentHex,
+          isSyntheticPreview
         );
         if (tex) {
           const kpiHolder = new THREE.Group();
@@ -1106,7 +1115,7 @@ function populateFloorIntoScene(
       }
 
       // Heatmap density overlay (#35: 0-3 green, 4-8 orange, 9+ red, unknown slate)
-      const heatMetric = viewScope === 'hq_unified' ? pendingCount + roomAgents.length : pendingCount;
+      const heatMetric = approvalPendingCount + errorCount;
       const heatBand = computeHeatColorBand(heatMetric);
       const loadRatio = Math.min(1, heatMetric / 12);
       const heatGeo = trackGeo(resourceManager, new THREE.PlaneGeometry(room.w - 0.14, room.h - 0.14));

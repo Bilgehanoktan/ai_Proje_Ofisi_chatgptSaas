@@ -103,11 +103,11 @@ export default function CeoCommandHeroPanel({
     "Yeni kurumsal SaaS sürümü için mühendislik, güvenlik, pazarlama ve finans aksiyon özetini çıkar."
   );
   const [priority, setPriority] = useState<'STRATEGIC' | 'OPERATIONAL' | 'URGENT'>('STRATEGIC');
-  const [blueprint, setBlueprint] = useState<'multi_floor_company' | 'dynamic_delegation' | 'core_4'>('multi_floor_company');
+  const [blueprint, setBlueprint] = useState<'multi_floor_company' | 'dynamic_delegation' | 'core_4'>('dynamic_delegation');
   const [mode, setMode] = useState<'ollama' | 'mock'>('ollama');
   const [modelName, setModelName] = useState('qwen2.5-coder:3b');
   const [maxTokensPerStage, setMaxTokensPerStage] = useState<number>(192);
-  const [concurrentQuota, setConcurrentQuota] = useState<number>(3);
+  const [concurrentQuota, setConcurrentQuota] = useState<number>(0);
   const [recommended, setRecommended] = useState<RecommendedSpecialist[]>([]);
   const [attachments, setAttachments] = useState<PendingAttachment[]>([]);
   const [dispatching, setDispatching] = useState(false);
@@ -449,8 +449,8 @@ export default function CeoCommandHeroPanel({
             value={blueprint}
             onChange={e => setBlueprint(e.target.value as 'multi_floor_company' | 'dynamic_delegation' | 'core_4')}
           >
+            <option value="dynamic_delegation">Otonom Ekip (Ajanlar Kendisi Seçsin)</option>
             <option value="multi_floor_company">Çok Katlı Şirket (6 Ajan · 3 Kat)</option>
-            <option value="dynamic_delegation">Akıllı Dinamik Delegasyon (Otomatik Ekip)</option>
             <option value="core_4">Çekirdek Kat (4 Ajan · Kat 0)</option>
           </select>
           <select
@@ -469,9 +469,12 @@ export default function CeoCommandHeroPanel({
             value={concurrentQuota}
             onChange={e => setConcurrentQuota(Number(e.target.value))}
           >
-            <option value={2}>2 Paralel Ajan</option>
-            <option value={3}>3 Paralel Ajan</option>
+            <option value={0}>Otonom (Ajanlar Kendisi Seçsin)</option>
             <option value={4}>4 Paralel Ajan</option>
+            <option value={6}>6 Paralel Ajan</option>
+            <option value={8}>8 Paralel Ajan</option>
+            <option value={12}>12 Paralel Ajan</option>
+            <option value={16}>16 Paralel Ajan</option>
           </select>
           <select
             aria-label="Model motoru"

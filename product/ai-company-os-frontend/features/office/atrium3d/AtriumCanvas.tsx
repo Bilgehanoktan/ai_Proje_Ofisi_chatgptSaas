@@ -52,7 +52,10 @@ export type AtriumCanvasProps = {
   lastAppliedSeq?: number;
   capacityReport?: BuildingCapacityReport;
   mutationCapabilities?: AtriumMutationCapabilities;
-  onAuthorizedAgentAction?: (agentInstanceId: string, action: AuthorizedAgentActionType) => Promise<void> | void;
+  onAuthorizedAgentAction?: (
+    agentInstanceId: string,
+    action: AuthorizedAgentActionType
+  ) => Promise<{ok: boolean; reason?: string} | void> | void;
   activeWaveHighlight?: AtriumActiveWaveHighlight | null;
 };
 
@@ -136,8 +139,8 @@ const DEFAULT_LAYERS: AtriumLayerVisibility = {
   atriumPlants: true,
   wallKpi: true,
   heatmap: false,
-  flowArcs: true,
-  hierarchyLinks: true,
+  flowArcs: false,
+  hierarchyLinks: false,
   roomLabels: true,
   agentsVisible: true,
 };
@@ -362,19 +365,29 @@ export default function AtriumCanvas({
   );
 
   const stateCounters = useMemo(() => {
-    const list = activeLayer?.agents ?? [];
+    const rawList = activeLayer?.agents ?? [];
+    const list =
+      viewScope === 'hq_unified' && wingFilter !== 'all'
+        ? rawList.filter(ag => isZoneVisibleForWing(ag.room_id, wingFilter))
+        : rawList;
     let running = 0;
+    let handoff = 0;
+    let meeting = 0;
     let pending = 0;
     let error = 0;
+    let completed = 0;
     let idle = 0;
     for (const ag of list) {
       if (ag.operational_state === 'APPROVAL_PENDING') pending += 1;
       else if (ag.operational_state === 'ERROR' || ag.operational_state === 'BLOCKED') error += 1;
-      else if (ag.operational_state === 'RUNNING' || ag.operational_state === 'HANDOFF' || ag.operational_state === 'MEETING') running += 1;
+      else if (ag.operational_state === 'HANDOFF') handoff += 1;
+      else if (ag.operational_state === 'MEETING') meeting += 1;
+      else if (ag.operational_state === 'COMPLETED') completed += 1;
+      else if (ag.operational_state === 'RUNNING') running += 1;
       else idle += 1;
     }
-    return {total: list.length, running, pending, error, idle};
-  }, [activeLayer]);
+    return {total: list.length, running, handoff, meeting, pending, error, completed, idle};
+  }, [activeLayer, viewScope, wingFilter]);
 
   useEffect(() => {
     orbitRef.current =
@@ -1018,8 +1031,24 @@ export default function AtriumCanvas({
     if (!canExecuteLiveActions || !onAuthorizedAgentAction || actionBusy) return;
     setActionBusy(true);
     try {
-      await onAuthorizedAgentAction(agentInstanceId, action);
-      pushEvent(`Yetkili aksiyon uygulandı: ${action.toUpperCase()} → ${agentInstanceId}`, 'ok');
+      const result = await onAuthorizedAgentAction(agentInstanceId, action);
+      if (result && typeof result === 'object' && 'ok' in result) {
+        if (result.ok) {
+          pushEvent(`Yetkili aksiyon uygulandı: ${action.toUpperCase()} → ${agentInstanceId}`, 'ok');
+        } else {
+          pushEvent(
+            `Aksiyon reddedildi (${result.reason ?? 'UNKNOWN'}): ${action.toUpperCase()} → ${agentInstanceId}`,
+            'warn'
+          );
+        }
+      } else {
+        pushEvent(
+          `Aksiyon sonucu doğrulanamadı: ${action.toUpperCase()} → ${agentInstanceId}`,
+          'warn'
+        );
+      }
+    } catch {
+      pushEvent(`Aksiyon hatası: ${action.toUpperCase()} → ${agentInstanceId}`, 'warn');
     } finally {
       setActionBusy(false);
     }
@@ -1034,8 +1063,11 @@ export default function AtriumCanvas({
       style={{
         background: isAtelier ? '#f8fafc' : '#0b1324',
         border: isAtelier ? '1px solid #cbd5e1' : '1px solid rgba(56, 189, 248, 0.25)',
-        borderRadius: '14px',
+        borderRadius: isFullscreen ? '0px' : '14px',
         overflow: 'hidden',
+        display: 'flex',
+        flexDirection: 'column',
+        height: isFullscreen ? '100dvh' : undefined,
       }}
     >
       <style>{`
@@ -1162,7 +1194,7 @@ export default function AtriumCanvas({
           </button>
         </div>
 
-        {isSyntheticPreview && onScenarioChange ? (
+        {isSyntheticPreview && onScenarioChange && viewScope !== 'hq_unified' ? (
           <div style={{display: 'inline-flex', gap: '4px'}}>
             <button
               type="button"
@@ -1430,8 +1462,11 @@ export default function AtriumCanvas({
           style={{display: 'inline-flex', gap: '8px', flexWrap: 'wrap', fontWeight: 700}}
         >
           <span style={{color: '#38bdf8'}}>Çalışan: {stateCounters.running}</span>
+          <span style={{color: '#a78bfa'}}>Devir: {stateCounters.handoff}</span>
+          <span style={{color: '#2dd4bf'}}>Toplantı: {stateCounters.meeting}</span>
           <span style={{color: '#f59e0b'}}>Onay: {stateCounters.pending}</span>
           <span style={{color: '#ef4444'}}>Hata: {stateCounters.error}</span>
+          <span style={{color: '#10b981'}}>Bitti: {stateCounters.completed}</span>
           <span style={{color: '#94a3b8'}}>Boşta: {stateCounters.idle}</span>
           <span style={{opacity: 0.8}}>Toplam: {stateCounters.total}</span>
         </div>
@@ -1439,7 +1474,14 @@ export default function AtriumCanvas({
 
       <div
         className="office-3d-canvas-wrap"
-        style={{position: 'relative', height: isFullscreen ? 'calc(100vh - 108px)' : '560px', width: '100%', overflow: 'hidden'}}
+        style={{
+          position: 'relative',
+          flex: isFullscreen ? '1 1 0' : undefined,
+          minHeight: isFullscreen ? '0' : undefined,
+          height: isFullscreen ? 'auto' : 'min(560px, 68vh)',
+          width: '100%',
+          overflow: 'hidden',
+        }}
       >
         <canvas
           ref={canvasRef}
@@ -1564,52 +1606,62 @@ export default function AtriumCanvas({
                 stroke="#38bdf8"
                 strokeWidth={0.1}
               />
-              {activeLayer.rooms.map(room => {
-                const passive = room.lifecycle !== 'ACTIVE';
-                return (
-                  <rect
-                    key={room.room_id}
-                    x={room.x}
-                    y={room.y}
-                    width={room.w}
-                    height={room.h}
-                    rx={0.18}
-                    fill={passive ? '#475569' : '#38bdf8'}
-                    fillOpacity={passive ? 0.25 : 0.32}
-                    stroke={passive ? '#64748b' : '#38bdf8'}
-                    strokeWidth={0.1}
-                    style={{cursor: selectedAgentId && !passive ? 'pointer' : 'default'}}
-                    onClick={() => {
-                      if (!selectedAgentId || !builtSceneRef.current) return;
-                      const res = builtSceneRef.current.dispatchAgentToRoom(selectedAgentId, room.room_id);
-                      if (res.ok) {
-                        setAgentMotion(true);
-                        setRouteStatus(
-                          `A* Rota → ${res.targetRoomName ?? room.name} (${res.distanceMeters ?? 0}m · ${res.waypointCount ?? 0} düğüm)`
-                        );
-                      } else if (res.reason === 'PASSIVE_ROOM_BLOCKED') {
-                        setRouteStatus(`Pasif oda kilitli: ${res.targetRoomName ?? room.name}`);
-                      }
-                    }}
-                  />
-                );
-              })}
-              {activeLayer.agents.map(ag => {
-                const inWave = highlightedWaveAgents.has(ag.agent_instance_id);
-                return (
-                  <circle
-                    key={ag.agent_instance_id}
-                    cx={ag.anchor_x}
-                    cy={ag.anchor_y}
-                    r={ag.agent_instance_id === selectedAgentId ? 0.28 : inWave ? 0.24 : 0.16}
-                    fill={ag.agent_instance_id === selectedAgentId ? '#facc15' : inWave ? '#38bdf8' : '#f8fafc'}
-                    stroke={inWave ? '#0ea5e9' : 'none'}
-                    strokeWidth={inWave ? 0.08 : 0}
-                    style={{cursor: 'pointer'}}
-                    onClick={() => onSelectAgent(ag.agent_instance_id, ag.floor_id)}
-                  />
-                );
-              })}
+              {activeLayer.rooms
+                .filter(room => viewScope !== 'hq_unified' || wingFilter === 'all' || isZoneVisibleForWing(room.room_id, wingFilter))
+                .map(room => {
+                  const passive = room.lifecycle !== 'ACTIVE';
+                  const zoneHex = viewScope === 'hq_unified' ? (HQ_ZONE_BY_ID.get(room.room_id)?.targetColor ?? '#38bdf8') : '#38bdf8';
+                  return (
+                    <rect
+                      key={room.room_id}
+                      x={room.x}
+                      y={room.y}
+                      width={room.w}
+                      height={room.h}
+                      rx={0.18}
+                      fill={passive ? '#475569' : zoneHex}
+                      fillOpacity={passive ? 0.25 : 0.28}
+                      stroke={passive ? '#64748b' : zoneHex}
+                      strokeWidth={0.1}
+                      style={{cursor: 'pointer'}}
+                      onClick={() => {
+                        if (!selectedAgentId || !builtSceneRef.current) {
+                          focusRoomZone(room.room_id);
+                          return;
+                        }
+                        const res = builtSceneRef.current.dispatchAgentToRoom(selectedAgentId, room.room_id);
+                        if (res.ok) {
+                          setAgentMotion(true);
+                          setRouteStatus(
+                            `A* Rota → ${res.targetRoomName ?? room.name} (${res.distanceMeters ?? 0}m · ${res.waypointCount ?? 0} düğüm)`
+                          );
+                        } else if (res.reason === 'PASSIVE_ROOM_BLOCKED') {
+                          setRouteStatus(`Pasif oda kilitli: ${res.targetRoomName ?? room.name}`);
+                        }
+                      }}
+                    />
+                  );
+                })}
+              {layerVis.agentsVisible !== false
+                ? activeLayer.agents
+                    .filter(ag => viewScope !== 'hq_unified' || wingFilter === 'all' || isZoneVisibleForWing(ag.room_id, wingFilter))
+                    .map(ag => {
+                      const inWave = highlightedWaveAgents.has(ag.agent_instance_id);
+                      return (
+                        <circle
+                          key={ag.agent_instance_id}
+                          cx={ag.anchor_x}
+                          cy={ag.anchor_y}
+                          r={ag.agent_instance_id === selectedAgentId ? 0.28 : inWave ? 0.24 : 0.16}
+                          fill={ag.agent_instance_id === selectedAgentId ? '#facc15' : inWave ? '#38bdf8' : '#f8fafc'}
+                          stroke={inWave ? '#0ea5e9' : 'none'}
+                          strokeWidth={inWave ? 0.08 : 0}
+                          style={{cursor: 'pointer'}}
+                          onClick={() => onSelectAgent(ag.agent_instance_id, ag.floor_id)}
+                        />
+                      );
+                    })
+                : null}
             </svg>
           </div>
         ) : null}
@@ -2157,7 +2209,11 @@ export default function AtriumCanvas({
           <span>
             Ajan: {perf.detailedAgents} detaylı + {perf.instancedAgents} instanced
           </span>
-          {capacityReport ? (
+          {viewScope === 'hq_unified' && activeLayer ? (
+            <span data-testid="atrium-3d-capacity-hud">
+              HQ Bölge: {activeLayer.rooms.length} · İstasyon: {activeLayer.stations.length} · Ajan: {stateCounters.total}
+            </span>
+          ) : capacityReport ? (
             <span data-testid="atrium-3d-capacity-hud">
               Oda: {capacityReport.activeRooms} aktif / {capacityReport.passiveRooms} pasif · İstasyon: {capacityReport.totalStations}
               {capacityReport.totalOverflowAgents > 0 ? ` · Taşma: ${capacityReport.totalOverflowAgents}` : ''}

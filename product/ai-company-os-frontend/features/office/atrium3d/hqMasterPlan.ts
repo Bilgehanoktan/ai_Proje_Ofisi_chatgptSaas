@@ -465,28 +465,28 @@ export const HQ_SAMPLE_HANDOFFS_12: readonly HqHandoffLink[] = [
  * Fixes the 4 naming mismatches (pm, spatial, gamedev, paidmedia) + qa/testing mapping.
  */
 export function resolveHqZoneId(raw: string | undefined | null): string {
-  const s = (raw ?? '').trim().toLowerCase();
+  const s = (raw ?? '').trim().toLocaleLowerCase('tr-TR');
   if (!s) return 'ceo';
   if (HQ_ZONE_BY_ID.has(s)) return s;
-  if (s.includes('orch') || s.includes('ceo') || s.includes('command')) return 'ceo';
-  if (s.includes('project_management') || s.includes('project-management') || s === 'pm') return 'pm';
-  if (s.includes('spatial')) return 'spatial';
-  if (s.includes('game')) return 'gamedev';
-  if (s.includes('paid_media') || s.includes('paid-media') || s.includes('paidmedia')) return 'paidmedia';
-  if (s.includes('qa') || s.includes('test') || s.includes('verif') || s.includes('evidence')) return 'testing';
-  if (s.includes('eng') || s.includes('backend') || s.includes('frontend') || s.includes('platform') || s.includes('arch')) return 'engineering';
-  if (s.includes('research') || s.includes('anal')) return 'research';
-  if (s.includes('academic')) return 'academic';
-  if (s.includes('gis')) return 'gis';
-  if (s.includes('product')) return 'product';
-  if (s.includes('design')) return 'design';
-  if (s.includes('market')) return 'marketing';
-  if (s.includes('sales') || s.includes('growth')) return 'sales';
-  if (s.includes('support') || s.includes('customer')) return 'support';
-  if (s.includes('sec') || s.includes('comp') || s.includes('gov')) return 'security';
-  if (s.includes('fin') || s.includes('bill') || s.includes('report')) return 'finance';
-  if (s.includes('health')) return 'healthcare';
-  if (s.includes('special')) return 'specialized';
+  if (s.includes('special') || s.includes('özel uzmanlık') || s.includes('ozel uzmanlik')) return 'specialized';
+  if (s.includes('project_management') || s.includes('project-management') || s.includes('proje yönetimi') || s.includes('proje yonetimi') || s === 'pm') return 'pm';
+  if (s.includes('spatial') || s.includes('mekânsal') || s.includes('mekansal') || s.includes(' xr')) return 'spatial';
+  if (s.includes('game') || s.includes('oyun')) return 'gamedev';
+  if (s.includes('paid_media') || s.includes('paid-media') || s.includes('paidmedia') || s.includes('ücretli medya') || s.includes('ucretli medya')) return 'paidmedia';
+  if (s.includes('academic') || s.includes('akademik') || s.includes('bilimsel')) return 'academic';
+  if (s.includes('gis') || s.includes('coğrafi') || s.includes('cografi')) return 'gis';
+  if (s.includes('qa') || s.includes('test') || s.includes('verif') || s.includes('evidence') || s.includes('kalite') || s.includes('doğrulama') || s.includes('kanıt')) return 'testing';
+  if (s.includes('eng') || s.includes('mühendislik') || s.includes('muhendislik') || s.includes('backend') || s.includes('frontend') || s.includes('platform') || s.includes('arch')) return 'engineering';
+  if (s.includes('research') || s.includes('araştırma') || s.includes('arastirma') || s.includes('anal')) return 'research';
+  if (s.includes('product') || s.includes('ürün') || s.includes('urun')) return 'product';
+  if (s.includes('design') || s.includes('tasarım') || s.includes('tasarim') || s.includes('deneyim')) return 'design';
+  if (s.includes('market') || s.includes('pazarlama')) return 'marketing';
+  if (s.includes('sales') || s.includes('satış') || s.includes('satis') || s.includes('gelir') || s.includes('growth')) return 'sales';
+  if (s.includes('support') || s.includes('destek') || s.includes('müşteri') || s.includes('musteri') || s.includes('customer')) return 'support';
+  if (s.includes('sec') || s.includes('güvenlik') || s.includes('guvenlik') || s.includes('comp') || s.includes('gov')) return 'security';
+  if (s.includes('fin') || s.includes('bütçe') || s.includes('butce') || s.includes('faturalama') || s.includes('bill') || s.includes('report')) return 'finance';
+  if (s.includes('health') || s.includes('sağlık') || s.includes('saglik') || s.includes('klinik')) return 'healthcare';
+  if (s.includes('orch') || s.includes('orkestrat') || s.includes('koordinasyon') || s.includes('ceo') || s.includes('command')) return 'ceo';
   return 'ceo';
 }
 
@@ -575,7 +575,9 @@ export function buildUnifiedHqLayer(
       for (const ag of fl.agents) {
         if (seenIds.has(ag.agent_instance_id)) continue;
         seenIds.add(ag.agent_instance_id);
-        const zoneId = resolveHqZoneId(ag.department_name || ag.role || ag.room_id);
+        const zoneId = resolveHqZoneId(
+          `${ag.department_name ?? ''} ${ag.agent_instance_id ?? ''} ${ag.role ?? ''} ${ag.room_id ?? ''}`
+        );
         const z = HQ_ZONE_BY_ID.get(zoneId) ?? HQ_ZONES_23[0];
         const countInZone = perZoneCounter.get(zoneId) ?? 0;
         perZoneCounter.set(zoneId, countInZone + 1);

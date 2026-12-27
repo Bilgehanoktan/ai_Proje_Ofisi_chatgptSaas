@@ -264,12 +264,12 @@ export default function MultiFloorOfficeCenter({
   const [selectedFloorId, setSelectedFloorId] = useState<string>('floor-0');
   const [floorSnapshot, setFloorSnapshot] = useState<FloorSnapshot | null>(null);
   const [floorCache, setFloorCache] = useState<Record<string, FloorSnapshot>>({});
-  const [renderMode, setRenderMode] = useState<OfficeRenderMode>('atrium3d');
+  const [renderMode, setRenderMode] = useState<OfficeRenderMode>(isSyntheticPreview ? 'atrium3d' : 'atelier3d');
 
   useEffect(() => {
     if (isSyntheticPreview || typeof window === 'undefined') return;
     try {
-      const saved = window.localStorage.getItem('aios.office.renderMode');
+      const saved = window.localStorage.getItem('aios.office.renderMode.v2');
       if (saved === 'atrium3d' || saved === 'atelier3d' || saved === '2d') {
         setRenderMode(saved);
       }
@@ -281,7 +281,7 @@ export default function MultiFloorOfficeCenter({
   useEffect(() => {
     if (isSyntheticPreview || typeof window === 'undefined') return;
     try {
-      window.localStorage.setItem('aios.office.renderMode', renderMode);
+      window.localStorage.setItem('aios.office.renderMode.v2', renderMode);
     } catch {
       // ignore storage errors
     }
@@ -399,6 +399,10 @@ export default function MultiFloorOfficeCenter({
 
   // B-AT-16: Switching floor clears prior floor visual state & lazy-loads ONLY selected floor snapshot
   async function handleSelectFloor(floorId: string) {
+    // Virtual unified HQ view is never a physical floor snapshot
+    if (!floorId || floorId === 'hq-unified') {
+      return;
+    }
     setSelectedFloorId(floorId);
     setSelectedAgentId(null);
     setRouteSteps([]);
@@ -538,8 +542,13 @@ export default function MultiFloorOfficeCenter({
     }
   }
 
-  async function handleAuthorizedAgentAction(agent: FloorAgent, action: AuthorizedAgentActionType) {
-    if (isSyntheticPreview || !overview || !atriumSceneModel.mutationCapabilities.canApprove) return;
+  async function handleAuthorizedAgentAction(
+    agent: FloorAgent,
+    action: AuthorizedAgentActionType
+  ): Promise<{ok: boolean; reason?: string}> {
+    if (isSyntheticPreview || !overview || !atriumSceneModel.mutationCapabilities.canApprove) {
+      return {ok: false, reason: 'MUTATION_DISABLED_IN_CURRENT_MODE'};
+    }
     setErrorMsg(null);
     setStatusMsg(null);
     try {
@@ -562,11 +571,14 @@ export default function MultiFloorOfficeCenter({
           `Yetkili işlem doğrulandı (${result.policyRuleId ?? action.toUpperCase()}): ${agent.display_name} (${result.priorState} → ${result.nextState}) · Kanıt: ${result.decisionEvidenceDigest?.slice(0, 22) ?? 'sha256'}...`
         );
         await refreshWorld(selectedFloorId);
-      } else {
-        setErrorMsg(result.reason ?? `ACTION_DENIED_${result.status}`);
+        return {ok: true};
       }
+      const failReason = result.reason ?? `ACTION_DENIED_${result.status}`;
+      setErrorMsg(failReason);
+      return {ok: false, reason: failReason};
     } catch {
       setErrorMsg('AGENT_ACTION_EXECUTION_FAILED');
+      return {ok: false, reason: 'AGENT_ACTION_EXECUTION_FAILED'};
     }
   }
 
@@ -697,11 +709,13 @@ export default function MultiFloorOfficeCenter({
       {isSyntheticPreview && (
         <div
           className="notice"
-          style={{marginBottom: '0.7rem', borderLeft: '3px solid #f59e0b'}}
+          style={{marginBottom: '0.6rem', borderLeft: '3px solid #f59e0b', display: 'block'}}
           data-testid="atrium-synthetic-banner"
         >
-          <strong>İzole Atrium 3D Önizleme (?preview=atrium3d):</strong> Gösterilen kat, oda ve ajan verileri{' '}
-          <strong>sentetiktir</strong>. Canlı Office API çağrıları ile onay, ret, transfer ve yeniden deneme işlemleri bu modda kapalıdır.
+          <div>
+            <strong>İzole Atrium 3D Önizleme (?preview=atrium3d):</strong> Gösterilen kat, oda ve ajan verileri{' '}
+            <strong>sentetiktir</strong>. Canlı Office API çağrıları ile onay, ret, transfer ve yeniden deneme işlemleri bu modda kapalıdır.
+          </div>
         </div>
       )}
 
@@ -930,21 +944,28 @@ export default function MultiFloorOfficeCenter({
                   isSyntheticPreview
                     ? undefined
                     : async (aid, action) => {
-                        const targetAgent = floorSnapshot?.agents.find(a => a.agent_instance_id === aid);
-                        if (targetAgent) {
-                          await handleAuthorizedAgentAction(targetAgent, action);
+                        const allCachedAgents = Object.values(floorCache).flatMap(s => s.agents);
+                        const targetAgent =
+                          floorSnapshot?.agents.find(a => a.agent_instance_id === aid) ??
+                          allCachedAgents.find(a => a.agent_instance_id === aid);
+                        if (!targetAgent) {
+                          setErrorMsg(`AGENT_NOT_FOUND_${aid}`);
+                          return {ok: false, reason: 'AGENT_NOT_FOUND'};
                         }
+                        return await handleAuthorizedAgentAction(targetAgent, action);
                       }
                 }
                 onSelectAgent={(aid, fid) => {
-                  if (fid !== selectedFloorId) {
-                    void handleSelectFloor(fid).then(() => setSelectedAgentId(aid));
-                  } else {
+                  if (fid === 'hq-unified' || fid === selectedFloorId) {
                     setSelectedAgentId(aid);
+                  } else {
+                    void handleSelectFloor(fid).then(() => setSelectedAgentId(aid));
                   }
                 }}
                 onSelectFloor={fid => {
-                  if (fid !== selectedFloorId) void handleSelectFloor(fid);
+                  if (fid !== 'hq-unified' && fid !== selectedFloorId) {
+                    void handleSelectFloor(fid);
+                  }
                 }}
                 onWebGLFallback={reason => {
                   setWebglFallbackNotice(`WebGL kullanılamadı (${reason}); otomatik olarak 2D Kat Planı görünümüne geçildi.`);

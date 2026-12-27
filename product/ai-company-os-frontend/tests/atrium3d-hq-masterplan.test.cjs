@@ -200,3 +200,33 @@ test('HQ_SAMPLE_HANDOFFS_12 is strictly synthetic-only and UI controls + zero-fe
   // HUD anti-overlap guard: event ticker shifts right when an agent card is open
   assert.equal(canvasSrc.includes("left: selectedAgentId ? '280px' : '12px'"), true);
 });
+
+test('resolveHqZoneId maps all 18 Turkish department names to their 18 distinct HQ zones (zero fallback to ceo)', () => {
+  const cases = [
+    ['Mühendislik & Sistem', 'engineering'],
+    ['Pazarlama & Büyüme', 'marketing'],
+    ['Özel Uzmanlık & Orkestrasyon', 'specialized'],
+    ['Ürün Yönetimi', 'product'],
+    ['Proje Yönetimi', 'pm'],
+    ['Araştırma & Analiz', 'research'],
+    ['Kalite, Test & Doğrulama', 'testing'],
+    ['Tasarım & Deneyim', 'design'],
+    ['Güvenlik & Yönetişim', 'security'],
+    ['Satış & Gelir Operasyonları', 'sales'],
+    ['Akademik & Bilimsel Araştırma', 'academic'],
+    ['Ücretli Medya & Performans', 'paidmedia'],
+    ['Müşteri Destek & Başarı', 'support'],
+    ['Finans, Bütçe & Faturalama', 'finance'],
+    ['Oyun & Etkileşimli Sahne', 'gamedev'],
+    ['Sağlık Teknolojileri & Klinik', 'healthcare'],
+    ['Mekânsal Bilişim & XR', 'spatial'],
+    ['Coğrafi Bilgi Sistemleri (GIS)', 'gis'],
+  ];
+  const resolved = new Set();
+  for (const [trName, expected] of cases) {
+    const got = hq.resolveHqZoneId(trName);
+    assert.equal(got, expected, `Expected "${trName}" -> "${expected}", got "${got}"`);
+    resolved.add(got);
+  }
+  assert.equal(resolved.size, 18);
+});
