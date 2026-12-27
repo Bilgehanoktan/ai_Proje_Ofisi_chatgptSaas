@@ -380,13 +380,16 @@ def execute_multi_agent(session: Session, body: dict[str, Any]) -> JSONResponse:
             concurrent_run_quota=quota,
             total_budget_micro_usd=budget,
             max_output_tokens_per_stage=max_tokens,
-            timeout_seconds=60.0,
+            timeout_seconds=120.0,
             agent_budget_limit_micro_usd=session.max_agent_budget,
             task_budget_limit_micro_usd=session.max_task_budget,
         )
         return JSONResponse(res, status_code=200, headers=_NO_STORE)
     except ModelAdapterError as exc:
-        return JSONResponse({"outcome": "HOLD", "reason": exc.code, "spend_allowed": False}, status_code=503, headers=_NO_STORE)
+        payload: dict[str, Any] = {"outcome": "HOLD", "reason": exc.code, "spend_allowed": False}
+        if exc.detail:
+            payload["detail"] = exc.detail
+        return JSONResponse(payload, status_code=503, headers=_NO_STORE)
     except ExecutionCoordinatorError as exc:
         return JSONResponse({"outcome": "DENIED", "reason": exc.code, "spend_allowed": False}, status_code=400, headers=_NO_STORE)
     except MultiFloorEngineError as exc:

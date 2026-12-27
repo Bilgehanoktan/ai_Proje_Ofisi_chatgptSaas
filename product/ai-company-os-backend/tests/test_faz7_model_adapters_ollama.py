@@ -85,6 +85,31 @@ class Faz7ModelAdapterUnitTests(unittest.TestCase):
         with self.assertRaisesRegex(ModelAdapterError, "EXTERNAL_PROVIDER_EGRESS_HOLD:OPENAI"):
             router.invoke_with_budget_and_fallback(_req())
 
+    def test_ollama_invoke_preserves_timeout_http_and_connection_causes(self) -> None:
+        from unittest.mock import patch
+        from urllib.error import HTTPError, URLError
+
+        adapter = OllamaLocalAdapter(base_url="http://" + "127.0.0.1:11434")
+
+        with patch("app.engines.model_gateway.local_adapters.urlopen", side_effect=TimeoutError("timed out")):
+            with self.assertRaises(ModelAdapterError) as ctx:
+                adapter.invoke(_req(timeout_seconds=120.0))
+            self.assertEqual(ctx.exception.code, "OLLAMA_INVOKE_FAILED_HOLD:TIMEOUT")
+            self.assertIn("120.0", ctx.exception.detail)
+
+        http_err = HTTPError("http://" + "127.0.0.1:11434/api/generate", 404, "Not Found", {}, None)
+        with patch("app.engines.model_gateway.local_adapters.urlopen", side_effect=http_err):
+            with self.assertRaises(ModelAdapterError) as ctx:
+                adapter.invoke(_req(model_name="missing:latest"))
+            self.assertEqual(ctx.exception.code, "OLLAMA_INVOKE_FAILED_HOLD:HTTP_404")
+            self.assertIn("missing:latest", ctx.exception.detail)
+
+        with patch("app.engines.model_gateway.local_adapters.urlopen", side_effect=URLError("Connection refused")):
+            with self.assertRaises(ModelAdapterError) as ctx:
+                adapter.invoke(_req())
+            self.assertEqual(ctx.exception.code, "OLLAMA_INVOKE_FAILED_HOLD:CONNECTION")
+            self.assertIn("Connection refused", ctx.exception.detail)
+
 
 @unittest.skipUnless(RUN_LIVE_OLLAMA, "AIOS_LIVE_OLLAMA_TEST!=1")
 class Faz7LiveLocalOllamaTests(unittest.TestCase):

@@ -28,10 +28,11 @@ _LOOPBACK_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
 class ModelAdapterError(ValueError):
     """Deterministic fail-closed denial or HOLD in Faz 7 model adapters."""
 
-    def __init__(self, code: str, decision: str = "HOLD") -> None:
+    def __init__(self, code: str, decision: str = "HOLD", detail: str = "") -> None:
         super().__init__(code)
         self.code = code
         self.decision = decision
+        self.detail = detail
 
 
 def _sha256_json(payload: Any) -> str:
@@ -214,8 +215,27 @@ class OllamaLocalAdapter:
             with urlopen(req, timeout=request.timeout_seconds) as resp:
                 raw = resp.read().decode("utf-8")
                 data = json.loads(raw)
-        except (URLError, HTTPError, TimeoutError, OSError) as exc:
-            raise ModelAdapterError("OLLAMA_INVOKE_FAILED_HOLD") from exc
+        except HTTPError as exc:
+            raise ModelAdapterError(
+                f"OLLAMA_INVOKE_FAILED_HOLD:HTTP_{exc.code}",
+                detail=f"http_status={exc.code} model={request.model_name}",
+            ) from exc
+        except TimeoutError as exc:
+            raise ModelAdapterError(
+                "OLLAMA_INVOKE_FAILED_HOLD:TIMEOUT",
+                detail=f"timeout={request.timeout_seconds}s model={request.model_name}",
+            ) from exc
+        except (URLError, OSError) as exc:
+            reason_obj = getattr(exc, "reason", exc)
+            if isinstance(reason_obj, TimeoutError) or "timed out" in str(reason_obj).lower():
+                raise ModelAdapterError(
+                    "OLLAMA_INVOKE_FAILED_HOLD:TIMEOUT",
+                    detail=f"timeout={request.timeout_seconds}s model={request.model_name}",
+                ) from exc
+            raise ModelAdapterError(
+                "OLLAMA_INVOKE_FAILED_HOLD:CONNECTION",
+                detail=f"{type(reason_obj).__name__}: {str(reason_obj)[:160]}",
+            ) from exc
         except json.JSONDecodeError as exc:
             raise ModelAdapterError("OLLAMA_RESPONSE_INVALID_HOLD") from exc
 
