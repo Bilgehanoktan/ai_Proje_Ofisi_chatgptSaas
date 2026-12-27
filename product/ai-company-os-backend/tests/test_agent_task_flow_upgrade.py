@@ -290,14 +290,16 @@ class AgentTaskFlowUpgradeTests(unittest.TestCase):
         self.assertEqual(r_bulk2.json()["hired_count"], 0)
         self.assertEqual(r_bulk2.json()["skipped_already_active"], 18)
 
-        # 2. Live-mode auto-seed + disk persistence across restart
+        # 2. Live-mode auto-seed (3 per dept = 54+ active, 0 in room-reserve) + disk persistence
         with tempfile.TemporaryDirectory() as tmpdir:
             state_path = os.path.join(tmpdir, "hired_agents_state.json")
             world1 = MultiFloorWorldService()
             svc1 = CeoCommandService(world=world1, state_file_path=state_path)
             self.assertTrue(os.path.exists(state_path))
             expected_total = len(svc1.hired_catalog_map)
-            self.assertGreaterEqual(expected_total, 18)
+            self.assertGreaterEqual(expected_total, 54)
+            reserve_placements = [p for p in world1.placements.values() if p.get("room_id") == "room-reserve"]
+            self.assertEqual(len(reserve_placements), 0)
 
             # Simulate fresh server restart reading the same JSON file
             world2 = MultiFloorWorldService()

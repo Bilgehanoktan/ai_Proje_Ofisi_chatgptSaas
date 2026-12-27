@@ -945,15 +945,18 @@ class MultiFloorWorldService:
         user_request: str,
         qa_reviewer_id: str,
         max_specialists: int = 3,
+        autonomous_sizing: bool = False,
     ) -> tuple[list[tuple[str, str, tuple[str, ...], str]], dict[str, Any]]:
         """Dynamically select admitted specialists across ACTIVE floors for H01 -> Orchestrator -> Specialists -> QA."""
         req_low = user_request.lower()
         domain_rules: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = [
-            ("engineering", ("kod", "code", "api", "backend", "frontend", "mühendis", "sistem", "mimari", "bug", "deploy", "app", "3d"), ("eng", "dev", "arch", "backend")),
-            ("research", ("araştır", "research", "pazar", "market", "rakip", "trend", "keşif", "literatür"), ("research", "analyst")),
-            ("analysis", ("veri", "data", "analiz", "metrik", "kpi", "finans", "bütçe", "maliyet", "risk"), ("anal", "data", "fin")),
-            ("compliance", ("güvenlik", "security", "uyum", "compliance", "politika", "policy", "denetim", "audit", "kvkk", "gdpr"), ("comp", "sec", "gov")),
-            ("report", ("rapor", "özet", "report", "sunum", "strateji", "plan", "yönetim", "ceo"), ("report", "exec", "prod")),
+            ("engineering", ("kod", "code", "api", "backend", "frontend", "mühendis", "sistem", "mimari", "bug", "deploy", "app", "saas", "yazılım"), ("eng", "dev", "arch", "backend", "frontend", "fullstack", "python", "react")),
+            ("compliance", ("güvenlik", "security", "uyum", "compliance", "politika", "policy", "denetim", "audit", "kvkk", "gdpr", "risk"), ("comp", "sec", "gov", "ciso", "appsec")),
+            ("analysis", ("veri", "data", "analiz", "metrik", "kpi", "finans", "bütçe", "maliyet", "fiyat", "gelir", "roi"), ("anal", "data", "fin", "budget")),
+            ("research", ("araştır", "research", "pazar", "market", "rakip", "trend", "keşif", "literatür", "akademik", "bilimsel"), ("research", "analyst", "academic")),
+            ("report", ("pazarlama", "marketing", "büyüme", "growth", "kampanya", "seo", "reklam", "medya", "lansman", "satış", "sales", "müşteri", "destek", "support"), ("market", "growth", "paid", "sales", "support", "report", "exec")),
+            ("report", ("ürün", "product", "tasarım", "design", "ui", "ux", "proje", "project", "yol haritası", "sprint", "plan", "strateji", "özet", "rapor"), ("prod", "design", "pm", "project", "special")),
+            ("engineering", ("oyun", "game", "3d", "xr", "ar", "vr", "mekânsal", "spatial", "harita", "gis", "sağlık", "health", "klinik"), ("game", "spatial", "gis", "health")),
             ("qa_summary", ("kalite", "qa", "test", "doğrula", "kanıt", "evidence"), ("qa", "test", "verif")),
         ]
 
@@ -985,20 +988,35 @@ class MultiFloorWorldService:
                     if role_match:
                         matched_kind = stage_kind
                         hits = sum(1 for kw in req_terms if kw in req_low)
-                        score += 2 + hits * 3
+                        score += 2 + hits * 4
                         break
                 eligible.append((score, aid, ag, matched_kind))
 
         eligible.sort(key=lambda item: (-item[0], item[1]))
+        if autonomous_sizing:
+            # Orchestrator autonomously picks every strongly matched department (4..12 specialists)
+            strong_depts = {str(it[2].get("department_id", "")) for it in eligible if it[0] >= 7}
+            effective_cap = max(4, min(12, max(len(strong_depts) + 2, 6))) if len(eligible) >= 6 else max_specialists
+        else:
+            effective_cap = max_specialists
+
         chosen: list[tuple[int, str, dict[str, Any], str]] = []
         seen_depts: set[str] = set()
         for item in eligible:
-            if len(chosen) >= max_specialists:
+            if len(chosen) >= effective_cap:
                 break
             dept = str(item[2].get("department_id", ""))
             if dept not in seen_depts or len(chosen) < 2:
                 chosen.append(item)
                 seen_depts.add(dept)
+        if len(chosen) < effective_cap:
+            chosen_set = {c[1] for c in chosen}
+            for item in eligible:
+                if len(chosen) >= effective_cap:
+                    break
+                if item[1] not in chosen_set:
+                    chosen.append(item)
+                    chosen_set.add(item[1])
 
         if not chosen:
             raise ExecutionCoordinatorError("NO_ELIGIBLE_ACTIVE_SPECIALISTS", decision="DENY")
@@ -1072,7 +1090,8 @@ class MultiFloorWorldService:
             raise ExecutionCoordinatorError("WORKFLOW_USER_REQUEST_EMPTY", decision="DENY")
         if not qa_reviewer_id or not qa_reviewer_id.strip():
             raise ExecutionCoordinatorError("QA_REVIEWER_REQUIRED", decision="DENY")
-        if not 1 <= concurrent_run_quota <= 8:
+        autonomous_quota = concurrent_run_quota == 0
+        if not autonomous_quota and not 1 <= concurrent_run_quota <= 16:
             raise ExecutionCoordinatorError("CONCURRENT_RUN_QUOTA_INVALID", decision="DENY")
         if blueprint not in ("core_4", "multi_floor_company", "dynamic_delegation"):
             raise ExecutionCoordinatorError(f"UNKNOWN_WORKFLOW_BLUEPRINT:{blueprint}", decision="DENY")
@@ -1084,8 +1103,14 @@ class MultiFloorWorldService:
             task_specs, delegation_tree = self.plan_dynamic_delegation(
                 user_request=user_request,
                 qa_reviewer_id=qa_reviewer_id,
+                max_specialists=12 if autonomous_quota else max(3, min(14, concurrent_run_quota)),
+                autonomous_sizing=autonomous_quota,
             )
+            if autonomous_quota:
+                concurrent_run_quota = max(4, min(12, len(delegation_tree.get("delegated_specialists", []))))
         elif blueprint == "core_4":
+            if autonomous_quota:
+                concurrent_run_quota = 4
             task_specs = [
                 ("t1_plan", "agent-orchestrator-0", (), "plan"),
                 ("t2_research", "agent-research-0", ("t1_plan",), "research"),
@@ -1101,6 +1126,8 @@ class MultiFloorWorldService:
                 "independent_sod_qa_id": qa_reviewer_id,
             }
         else:
+            if autonomous_quota:
+                concurrent_run_quota = 6
             task_specs = [
                 ("t1_orchestrate", "agent-orchestrator-0", (), "plan"),
                 ("t2_research_f0", "agent-research-0", ("t1_orchestrate",), "research"),

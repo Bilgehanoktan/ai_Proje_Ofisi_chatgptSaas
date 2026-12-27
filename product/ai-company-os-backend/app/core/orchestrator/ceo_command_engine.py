@@ -81,7 +81,8 @@ class CeoCommandService:
             if not p.exists():
                 self.hire_department_leads(
                     approver_principal_id="human-ceo-h01",
-                    reason="ceo_auto_seed_18_departments",
+                    reason="ceo_auto_seed_18_departments_v3",
+                    per_department=3,
                 )
                 return
             data = json.loads(p.read_text(encoding="utf-8"))
@@ -115,6 +116,12 @@ class CeoCommandService:
                 saved_decs = data.get("decisions")
                 if isinstance(saved_decs, dict) and saved_decs:
                     self.decisions = {str(k): v for k, v in saved_decs.items() if isinstance(v, dict)}
+                if int(data.get("version", 1)) < 3:
+                    self.hire_department_leads(
+                        approver_principal_id="human-ceo-h01",
+                        reason="ceo_auto_seed_18_departments_v3",
+                        per_department=3,
+                    )
         except Exception:
             pass
 
@@ -126,7 +133,7 @@ class CeoCommandService:
             p = pathlib.Path(self.state_file_path)
             p.parent.mkdir(parents=True, exist_ok=True)
             payload = {
-                "version": 2,
+                "version": 3,
                 "hired": self._hired_records,
                 "directives": self.directives[-50:],
                 "decisions": self.decisions,
@@ -369,26 +376,47 @@ class CeoCommandService:
                     p["station_id"] for p in self.world.placements.values()
                     if p["active"] and p["floor_id"] == target_floor_id
                 }
+                active_work_room_ids = {
+                    r["room_id"]
+                    for (rfid, _), r in self.world.rooms.items()
+                    if rfid == target_floor_id
+                    and r.get("lifecycle") == "ACTIVE"
+                    and r["room_type"] not in ("BRIEFING", "RESERVE")
+                }
                 free_st = next(
                     (
                         s for (sfid, sid), s in self.world.stations.items()
-                        if sfid == target_floor_id and sid not in occupied_stations and s["station_type"] == "WORKSTATION"
+                        if sfid == target_floor_id
+                        and sid not in occupied_stations
+                        and s["station_type"] == "WORKSTATION"
+                        and s["room_id"] in active_work_room_ids
                     ),
                     None,
                 )
                 if free_st is None:
-                    # Allocate an expansion desk inside an active room on that floor
+                    # Allocate an expansion desk inside an active work room on that floor
                     work_rooms = [
                         r for (rfid, _), r in self.world.rooms.items()
-                        if rfid == target_floor_id and r["room_type"] not in ("BRIEFING", "RESERVE")
+                        if rfid == target_floor_id
+                        and r.get("lifecycle") == "ACTIVE"
+                        and r["room_type"] not in ("BRIEFING", "RESERVE")
                     ]
                     if not work_rooms:
                         raise MultiFloorEngineError("TARGET_FLOOR_NO_WORK_ROOM", status_code=409)
                     rm = work_rooms[len(occupied_stations) % len(work_rooms)]
                     idx = len(self.world.stations) + 1
+                    room_station_count = sum(
+                        1 for (sfid, _), st in self.world.stations.items()
+                        if sfid == target_floor_id and st.get("room_id") == rm["room_id"]
+                    )
+                    cols = max(2, int(rm["w"]))
+                    rows = max(2, int(rm["h"]))
+                    slot = room_station_count
+                    col_i = slot % cols
+                    row_i = (slot // cols) % rows
+                    ax = round(rm["x"] + 0.45 + (col_i / max(1, cols - 1)) * max(0.6, rm["w"] - 0.9), 2)
+                    ay = round(rm["y"] + 0.45 + (row_i / max(1, rows - 1)) * max(0.6, rm["h"] - 0.9), 2)
                     new_sid = f"st-{rm['room_id']}-exp-{idx}"
-                    ax = rm["x"] + (idx % max(1, rm["w"]))
-                    ay = rm["y"] + ((idx // max(1, rm["w"])) % max(1, rm["h"]))
                     free_st = {
                         "station_id": new_sid,
                         "floor_id": target_floor_id,
@@ -455,50 +483,57 @@ class CeoCommandService:
         *,
         approver_principal_id: str = "human-ceo-h01",
         reason: str = "ceo_dec22a_18_department_leads",
+        per_department: int = 3,
     ) -> dict[str, Any]:
-        """One-click H01 DEC-22A admission of 1 lead per department across all 18 departments."""
+        """H01 DEC-22A admission of active specialists per department across all 18 departments."""
         if not approver_principal_id or not approver_principal_id.strip():
             raise MultiFloorEngineError("DEC22A_CEO_APPROVER_REQUIRED", status_code=403)
+        target_per_dept = max(1, min(6, int(per_department))) if per_department else 1
         with self._lock:
-            active_depts = {
-                CATALOG_BY_ID[cid]["department_slug"]
-                for cid in self.hired_catalog_map
-                if cid in CATALOG_BY_ID
-            }
+            dept_counts: dict[str, int] = {}
+            for cid in self.hired_catalog_map:
+                if cid in CATALOG_BY_ID:
+                    sl = CATALOG_BY_ID[cid]["department_slug"]
+                    dept_counts[sl] = dept_counts.get(sl, 0) + 1
             hired_now: list[dict[str, Any]] = []
             skipped = 0
             floor_cycle = ["floor-1", "floor-2", "floor-0"]
             for idx, dep in enumerate(DEPARTMENTS_18):
                 slug = dep.slug
-                if slug in active_depts:
+                existing_cnt = dept_counts.get(slug, 0)
+                if existing_cnt >= target_per_dept:
                     skipped += 1
                     continue
-                candidates = [a for a in MASTER_AGENT_CATALOG_267 if a["department_slug"] == slug]
-                lead = next((a for a in candidates if a.get("tier") == "LEAD"), candidates[0] if candidates else None)
-                if not lead:
-                    continue
-                target_floor = floor_cycle[idx % len(floor_cycle)]
-                res = self.hire_catalog_agent(
-                    catalog_id=lead["catalog_id"],
-                    target_floor_id=target_floor,
-                    approver_principal_id=approver_principal_id,
-                    reason=reason,
-                    _persist=False,
-                )
-                if not res.get("already_active"):
-                    if not any(r.get("catalog_id") == lead["catalog_id"] for r in self._hired_records):
-                        self._hired_records.append({
-                            "catalog_id": lead["catalog_id"],
-                            "target_floor_id": target_floor,
-                            "approver_principal_id": approver_principal_id,
-                            "reason": reason,
+                needed = target_per_dept - existing_cnt
+                candidates = [
+                    a for a in MASTER_AGENT_CATALOG_267
+                    if a["department_slug"] == slug and a["catalog_id"] not in self.hired_catalog_map
+                ]
+                # Prioritize LEAD first, then SPECIALIST/CORE
+                candidates.sort(key=lambda a: (0 if a.get("tier") == "LEAD" else 1, int(a.get("catalog_index", 999))))
+                for pick_i, candidate in enumerate(candidates[:needed]):
+                    target_floor = floor_cycle[(idx + pick_i) % len(floor_cycle)]
+                    res = self.hire_catalog_agent(
+                        catalog_id=candidate["catalog_id"],
+                        target_floor_id=target_floor,
+                        approver_principal_id=approver_principal_id,
+                        reason=reason,
+                        _persist=False,
+                    )
+                    if not res.get("already_active"):
+                        if not any(r.get("catalog_id") == candidate["catalog_id"] for r in self._hired_records):
+                            self._hired_records.append({
+                                "catalog_id": candidate["catalog_id"],
+                                "target_floor_id": target_floor,
+                                "approver_principal_id": approver_principal_id,
+                                "reason": reason,
+                            })
+                        hired_now.append({
+                            "catalog_id": candidate["catalog_id"],
+                            "display_name": candidate["display_name"],
+                            "department_name": candidate["department_name"],
+                            "floor_id": target_floor,
                         })
-                    hired_now.append({
-                        "catalog_id": lead["catalog_id"],
-                        "display_name": lead["display_name"],
-                        "department_name": lead["department_name"],
-                        "floor_id": target_floor,
-                    })
             persisted = self._save_persisted_hires()
             return {
                 "outcome": "HIRED_DEPARTMENT_LEADS",

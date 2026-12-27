@@ -62,6 +62,31 @@ class CeoOperationsRouterTests(unittest.TestCase):
         self.assertEqual(r2.status_code, 200)
         self.assertFalse(r2.json()["snoozed"])
 
+    def test_notifier_sync_and_h01_event_helper_default_local_only(self) -> None:
+        from app.api import ceo_operations_router as ops
+
+        res = self.client.post(
+            "/api/v1/ceo/operations/controls",
+            json={"alert_channel": "slack", "cooldown_minutes": 10, "live_notify_draft": True},
+        )
+        self.assertEqual(res.status_code, 200)
+        controls = res.json()["controls"]
+        self.assertIn("alert_sender_configured", controls)
+        # Without AICOS_H01_LIVE_ALERT_DISPATCH=1 env opt-in, live dispatch stays False
+        self.assertFalse(controls["alert_live_dispatch_enabled"])
+        self.assertEqual(ops._NOTIFIER.default_channel, "slack")
+        self.assertEqual(ops._NOTIFIER.cooldown_seconds, 600)
+
+        msg = ops.notify_h01_event(
+            event_type="APPROVAL_PENDING",
+            severity="WARNING",
+            title="Test Onay Bildirimi",
+            detail="H01 incelemesi gerekli",
+            now_epoch=9_999_000,
+        )
+        self.assertIsNotNone(msg)
+        self.assertFalse(msg.dispatched_live)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,9 +1,11 @@
 """Offline unit tests for the 6 operational company adapters."""
 from __future__ import annotations
 
+import os
 from pathlib import Path
 import tempfile
 import unittest
+from unittest import mock
 
 from app.core.orchestrator.proactive_advisor_loop import (
     AdvisorSignalSnapshot,
@@ -18,7 +20,12 @@ from app.engines.integrations.document_readonly_intake import (
     DocumentIntakeError,
     ReadOnlyDocumentIntake,
 )
-from app.engines.integrations.h01_alert_notifier import H01AlertNotifier
+from app.engines.integrations.h01_alert_notifier import (
+    AlertNotifierError,
+    H01AlertNotifier,
+    build_env_alert_sender,
+    build_slack_webhook_sender_from_env,
+)
 from app.engines.knowledge_engine.artifact_archive import (
     ArtifactArchiveError,
     VersionedArtifactArchive,
@@ -123,6 +130,55 @@ class CompanyOperationalAdaptersTests(unittest.TestCase):
         self.assertFalse(first.dispatched_live)
         self.assertIsNone(dup)
         self.assertEqual(len(called), 0)
+
+    def test_env_alert_sender_routes_telegram_and_slack_and_validates_slack_host(self) -> None:
+        posts: list[tuple[str, dict[str, object]]] = []
+
+        def fake_post(url: str, payload: dict[str, object], timeout: float) -> int:
+            posts.append((url, payload))
+            return 200
+
+        env = {
+            "AICOS_TELEGRAM_BOT_TOKEN": "test-token",
+            "AICOS_TELEGRAM_CHAT_ID": "123456",
+            "AICOS_SLACK_WEBHOOK_URL": "https://hooks.slack.com/services/T00/B00/XXX",
+        }
+        with mock.patch.dict(os.environ, env, clear=False):
+            sender = build_env_alert_sender(post_fn=fake_post)
+            self.assertIsNotNone(sender)
+            notifier = H01AlertNotifier(
+                default_channel="telegram",
+                cooldown_seconds=60,
+                live_dispatch_enabled=True,
+                sender=sender,
+            )
+            m_tg = notifier.notify(
+                event_type="APPROVAL_PENDING",
+                severity="WARNING",
+                title="Onay",
+                detail="Detay",
+                channel="telegram",
+                now_epoch=2000,
+            )
+            m_sl = notifier.notify(
+                event_type="SECURITY_HOLD",
+                severity="CRITICAL",
+                title="Guvenlik",
+                detail="Detay",
+                channel="slack",
+                now_epoch=2000,
+            )
+            self.assertIsNotNone(m_tg)
+            self.assertTrue(m_tg.dispatched_live)
+            self.assertIsNotNone(m_sl)
+            self.assertTrue(m_sl.dispatched_live)
+            self.assertEqual(len(posts), 2)
+            self.assertIn("api.telegram.org/bottest-token/sendMessage", posts[0][0])
+            self.assertEqual(posts[1][0], "https://hooks.slack.com/services/T00/B00/XXX")
+
+        with mock.patch.dict(os.environ, {"AICOS_SLACK_WEBHOOK_URL": "https://evil.example.com/hook"}, clear=False):
+            with self.assertRaisesRegex(AlertNotifierError, "SLACK_WEBHOOK_URL_INVALID_HOST"):
+                build_slack_webhook_sender_from_env(post_fn=fake_post)
 
     def test_artifact_archive_versions_isolates_tenant_and_requires_h01_approval(self) -> None:
         archive = VersionedArtifactArchive()

@@ -32,7 +32,14 @@ from app.core.orchestrator.proactive_advisor_loop import (
 from app.engines.budget_engine.live_usage_meter import LiveUsageMeter
 from app.engines.integrations.comms_readonly_adapter import CommsAdapterError, ReadOnlyCommsAdapter
 from app.engines.integrations.document_readonly_intake import ALLOWED_EXTENSIONS
-from app.engines.integrations.h01_alert_notifier import ALLOWED_CHANNELS, H01AlertNotifier
+from app.engines.integrations.h01_alert_notifier import (
+    ALLOWED_CHANNELS,
+    AlertMessage,
+    AlertNotifierError,
+    AlertSender,
+    H01AlertNotifier,
+    build_env_alert_sender,
+)
 from app.engines.knowledge_engine.artifact_archive import VersionedArtifactArchive
 
 router = APIRouter(prefix="/api/v1/ceo/operations", tags=["ceo-operations"])
@@ -41,9 +48,29 @@ _NO_STORE = {"Cache-Control": "no-store"}
 _DOMAIN_RE = re.compile(r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$")
 _LOCK = threading.Lock()
 
+_EVENT_FLAG_MAP = {
+    "APPROVAL_PENDING": "approvalPending",
+    "AGENT_ERROR": "agentError",
+    "BUDGET_WARNING": "budgetWarn",
+    "SECURITY_HOLD": "securityHold",
+}
+
+
+def _init_env_alert_sender() -> AlertSender | None:
+    try:
+        return build_env_alert_sender()
+    except AlertNotifierError:
+        return None
+
+
 _ADVISOR = ProactiveAdvisorLoop()
 _BUDGET_METER = LiveUsageMeter(tenant_id="default-ceo-tenant", hard_cap_micro_usd=20_000_000)
-_NOTIFIER = H01AlertNotifier(default_channel="local_log", cooldown_seconds=300, live_dispatch_enabled=False)
+_NOTIFIER = H01AlertNotifier(
+    default_channel="local_log",
+    cooldown_seconds=300,
+    live_dispatch_enabled=False,
+    sender=_init_env_alert_sender(),
+)
 _ARCHIVE = VersionedArtifactArchive()
 _COMMS = ReadOnlyCommsAdapter(tenant_id="default-ceo-tenant", agent_id="agent-comms-0", max_drafts_per_session=50)
 _COMMS.prepare_email_reply_draft(
@@ -128,7 +155,18 @@ def _save_ops_state() -> None:
         pass
 
 
+def _sync_notifier_from_controls() -> None:
+    chan = str(_CONTROLS_STATE.get("alert_channel", "local_log")).strip().lower()
+    if chan in ALLOWED_CHANNELS:
+        _NOTIFIER.default_channel = chan
+    cm = int(_CONTROLS_STATE.get("cooldown_minutes", 5) or 5)
+    _NOTIFIER.cooldown_seconds = max(60, min(7200, cm * 60))
+    env_opt_in = os.environ.get("AICOS_H01_LIVE_ALERT_DISPATCH", "").strip() == "1"
+    _NOTIFIER.live_dispatch_enabled = bool(env_opt_in and _CONTROLS_STATE.get("live_notify_draft", False))
+
+
 _load_ops_state()
+_sync_notifier_from_controls()
 
 
 def _validate_domain(raw: str) -> str:
@@ -160,8 +198,8 @@ def _build_state_payload() -> dict[str, Any]:
         tenant_id="default-ceo-tenant",
         budget_used_ratio=float(meter_snap["used_ratio"]),
         pending_approvals=pending_decisions,
-        errored_agents=0,
-        stale_tasks_over_24h=0,
+        errored_agents=int(summary.get("errored_agents_count", summary.get("errored_agents", 0)) or 0),
+        stale_tasks_over_24h=int(summary.get("stale_tasks_over_24h", 0) or 0),
         open_role_gaps=max(0, 18 - active_agents) if active_agents < 18 else 0,
     )
     evaluated = _ADVISOR.to_learning_policy_records(_ADVISOR.evaluate(snapshot))
@@ -182,6 +220,8 @@ def _build_state_payload() -> dict[str, Any]:
             **_CONTROLS_STATE,
             "allowed_extensions": sorted(ALLOWED_EXTENSIONS),
             "alert_history_count": len(_NOTIFIER.history),
+            "alert_sender_configured": _NOTIFIER._sender is not None,
+            "alert_live_dispatch_enabled": _NOTIFIER.live_dispatch_enabled,
         },
         "archive_summary": {
             "h01_approval_required": True,
@@ -287,6 +327,7 @@ def update_operations_controls(body: dict[str, Any]) -> JSONResponse:
         # Invariants never relax
         _CONTROLS_STATE["outbound_send_allowed"] = False
         _CONTROLS_STATE["live_egress_requires_h01"] = True
+        _sync_notifier_from_controls()
         _save_ops_state()
         payload = _build_state_payload()
 
@@ -452,3 +493,28 @@ def approve_archived_report(*, artifact_id: str, approver_principal_id: str) -> 
             return True
         except Exception:
             return False
+
+
+def notify_h01_event(
+    *,
+    event_type: str,
+    severity: str,
+    title: str,
+    detail: str,
+    channel: str | None = None,
+    now_epoch: int | None = None,
+) -> AlertMessage | None:
+    """Route an operational event through the env-backed H01 notifier respecting event toggles."""
+    with _LOCK:
+        flag_key = _EVENT_FLAG_MAP.get(event_type.upper().strip())
+        if flag_key and not _CONTROLS_STATE.get("events", {}).get(flag_key, True):
+            return None
+        _sync_notifier_from_controls()
+        return _NOTIFIER.notify(
+            event_type=event_type,
+            severity=severity,
+            title=title,
+            detail=detail,
+            channel=channel,
+            now_epoch=now_epoch,
+        )
