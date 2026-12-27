@@ -578,6 +578,19 @@ export default function AtriumCanvas({
           y: Math.round(sy),
         });
       }
+      // Ekran uzayında çakışan oda etiketlerini (ör. Paid Media / Sales) dikeyde ayır.
+      next.sort((a, b) => a.y - b.y || a.x - b.x);
+      const minGapY = 24;
+      const minGapX = 112;
+      for (let i = 1; i < next.length; i += 1) {
+        const cur = next[i];
+        for (let j = 0; j < i; j += 1) {
+          const prev = next[j];
+          if (Math.abs(cur.x - prev.x) < minGapX && cur.y - prev.y < minGapY) {
+            cur.y = Math.min(h - 52, prev.y + minGapY);
+          }
+        }
+      }
       projectedLabelsRef.current = next;
       setProjectedLabels(next);
     };
