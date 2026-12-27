@@ -17,6 +17,10 @@ const ALLOWED_GET_PATTERNS = [
   /^operations\/artifacts$/,
   /^operations\/artifacts\/export$/,
   /^operations\/scorecard$/,
+  /^operations\/rag\/documents$/,
+  /^operations\/routines$/,
+  /^operations\/playbooks$/,
+  /^operations\/readiness$/,
 ];
 
 const ALLOWED_POST_PATTERNS = [
@@ -31,6 +35,15 @@ const ALLOWED_POST_PATTERNS = [
   /^operations\/controls$/,
   /^operations\/proposals\/[a-zA-Z0-9_-]+\/snooze$/,
   /^operations\/comms\/drafts$/,
+  /^operations\/rag\/index$/,
+  /^operations\/rag\/search$/,
+  /^operations\/routines$/,
+  /^operations\/routines\/tick$/,
+  /^operations\/routines\/[a-zA-Z0-9_-]+\/(pause|run)$/,
+  /^operations\/playbooks$/,
+  /^operations\/playbooks\/[a-zA-Z0-9_-]+\/run$/,
+  /^operations\/sandbox\/eval$/,
+  /^operations\/readiness\/(signoff|witness-proof|h01-final)$/,
 ];
 
 function joinSafePath(segments: string[] | undefined): string | null {

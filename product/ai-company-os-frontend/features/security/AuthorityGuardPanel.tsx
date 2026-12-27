@@ -7,6 +7,11 @@ type AuthorityGuardSnapshot = {
   quarantined_count: number;
   external_custody_verified: boolean;
   production_grant: boolean;
+  readiness_verdict?: string;
+  owner_signoffs_approved?: number;
+  owner_signoffs_total?: number;
+  witness_criteria_verified?: number;
+  witness_criteria_total?: number;
   pg_rls_schemas: number;
   pg_rls_tables: number;
   witness_status: string;
@@ -75,9 +80,13 @@ export default function AuthorityGuardPanel() {
           <small>{guard?.pg_rls_schemas ?? 8} şema · canlı pg16 testi bekliyor</small>
         </article>
         <article className="ceo-kpi-card ceo-kpi-amber">
-          <span className="ceo-kpi-label">Dış Witness / KMS</span>
+          <span className="ceo-kpi-label">Dış Witness / KMS &amp; 16 İmza</span>
           <strong className="ceo-kpi-value">{guard?.external_custody_verified ? 'Doğrulandı' : 'Beklemede'}</strong>
-          <small>Üretim izni kapalı (production_grant=false)</small>
+          <small>
+            İmza: {guard?.owner_signoffs_approved ?? 0}/{guard?.owner_signoffs_total ?? 16} · Witness:{' '}
+            {guard?.witness_criteria_verified ?? 0}/{guard?.witness_criteria_total ?? 4} · production_grant=
+            {String(guard?.production_grant ?? false)}
+          </small>
         </article>
         <article className="ceo-kpi-card">
           <span className="ceo-kpi-label">Web Araştırma Kapısı</span>
