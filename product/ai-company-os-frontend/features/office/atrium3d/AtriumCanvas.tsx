@@ -2,6 +2,7 @@
 import {useEffect, useMemo, useRef, useState, type CSSProperties} from 'react';
 import * as THREE from 'three';
 import type {Office3DFloorLayer} from '../office3dEngine';
+import {isTemplate, isTemplateId} from './hqRoster';
 import {
   HQ_ACTIVITY_PAVILIONS,
   getActivityPavilionCenter,
@@ -48,6 +49,8 @@ export type AtriumActiveWaveHighlight = {
 
 export type AtriumCanvasProps = {
   layers: Office3DFloorLayer[];
+  companyHq?: Office3DFloorLayer;
+  onHqWingChange?: (wing: HqWingFilter | null) => void;
   selectedFloorId: string;
   selectedAgentId: string | null;
   isSyntheticPreview: boolean;
@@ -201,6 +204,8 @@ function toolbarBtnStyle(active: boolean, isAtelier: boolean): CSSProperties {
 
 export default function AtriumCanvas({
   layers,
+  companyHq,
+  onHqWingChange,
   selectedFloorId,
   selectedAgentId,
   isSyntheticPreview,
@@ -219,6 +224,9 @@ export default function AtriumCanvas({
   activeWaveHighlight = null,
 }: AtriumCanvasProps) {
   const shellRef = useRef<HTMLDivElement | null>(null);
+  // Keep the scene and camera alive when selecting a roster entry in the parent.
+  const callbacks = useRef({onSelectAgent, onWebGLFallback});
+  callbacks.current = {onSelectAgent, onWebGLFallback};
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const builtSceneRef = useRef<BuiltAtriumScene | null>(null);
   const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
@@ -341,9 +349,13 @@ export default function AtriumCanvas({
     setEventLog(prev => [{id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, ts, text, tone}, ...prev].slice(0, 20));
   };
 
+  useEffect(() => {
+    onHqWingChange?.(viewScope === 'hq_unified' ? wingFilter : null);
+  }, [onHqWingChange, viewScope, wingFilter]);
+
   const unifiedHqLayer = useMemo(
-    () => buildUnifiedHqLayer(layers, isSyntheticPreview, hqScale),
-    [layers, isSyntheticPreview, hqScale]
+    () => companyHq ?? buildUnifiedHqLayer(layers, isSyntheticPreview, hqScale),
+    [companyHq, layers, isSyntheticPreview, hqScale]
   );
 
   const effectiveLayers = useMemo(
@@ -388,8 +400,10 @@ export default function AtriumCanvas({
     let error = 0;
     let completed = 0;
     let idle = 0;
+    let catalog = 0;
     for (const ag of list) {
-      if (ag.operational_state === 'APPROVAL_PENDING') pending += 1;
+      if (isTemplate(ag)) catalog += 1;
+      else if (ag.operational_state === 'APPROVAL_PENDING') pending += 1;
       else if (ag.operational_state === 'ERROR' || ag.operational_state === 'BLOCKED') error += 1;
       else if (ag.operational_state === 'HANDOFF') handoff += 1;
       else if (ag.operational_state === 'MEETING') meeting += 1;
@@ -397,7 +411,7 @@ export default function AtriumCanvas({
       else if (ag.operational_state === 'RUNNING') running += 1;
       else idle += 1;
     }
-    return {total: list.length, running, handoff, meeting, pending, error, completed, idle};
+    return {total: list.length, catalog, running, handoff, meeting, pending, error, completed, idle};
   }, [activeLayer, viewScope, wingFilter]);
 
   useEffect(() => {
@@ -513,7 +527,7 @@ export default function AtriumCanvas({
   useEffect(() => {
     const report = detectWebGLSupport();
     if (!report.supported) {
-      onWebGLFallback(report.reason ?? 'WEBGL_CONTEXT_UNAVAILABLE');
+      callbacks.current.onWebGLFallback(report.reason ?? 'WEBGL_CONTEXT_UNAVAILABLE');
       return;
     }
     setWebglLabel(report.contextType === 'webgl2' ? 'WebGL2 · Three.js' : 'WebGL · Three.js');
@@ -536,7 +550,7 @@ export default function AtriumCanvas({
       });
     } catch {
       mgr.disposeAll();
-      onWebGLFallback('THREE_WEBGL_INIT_FAILED');
+      callbacks.current.onWebGLFallback('THREE_WEBGL_INIT_FAILED');
       return;
     }
 
@@ -663,7 +677,7 @@ export default function AtriumCanvas({
           agentId: ag.agent_instance_id,
           floorId: ag.floor_id,
           label: ag.display_name,
-          state: ag.operational_state,
+          state: isTemplate(ag) ? 'Katalog' : ag.operational_state,
           color: stateBadgeColor(ag.operational_state),
           isSelected: ag.agent_instance_id === selId,
           x: Math.round(sx),
@@ -709,7 +723,7 @@ export default function AtriumCanvas({
 
     const handleContextLost = (ev: Event): void => {
       ev.preventDefault();
-      onWebGLFallback('WEBGL_CONTEXT_LOST');
+      callbacks.current.onWebGLFallback('WEBGL_CONTEXT_LOST');
     };
     mgr.addListener(canvas, 'webglcontextlost', handleContextLost, false);
 
@@ -802,7 +816,7 @@ export default function AtriumCanvas({
         const hit = pickAgentAtClient(e.clientX, e.clientY);
         if (hit) {
           setSelectedZoneId(null);
-          onSelectAgent(hit.agentInstanceId, hit.floorId);
+          callbacks.current.onSelectAgent(hit.agentInstanceId, hit.floorId);
           setRouteStatus(null);
           pushEvent(`Ajan seçildi: ${hit.displayName} (${hit.operationalState})`, 'info');
           return;
@@ -810,7 +824,7 @@ export default function AtriumCanvas({
         const roomMeta = pickRoomAtClient(e.clientX, e.clientY);
         if (roomMeta) {
           const activeId = selectedAgentIdRef.current;
-          if (activeId && !e.altKey) {
+          if (activeId && !isTemplateId(activeId) && !e.altKey) {
             const res = built.dispatchAgentToRoom(activeId, roomMeta.roomId);
             if (res.ok) {
               setAgentMotion(true);
@@ -932,7 +946,7 @@ export default function AtriumCanvas({
       built.registry.clear();
       mgr.disposeAll();
     };
-  }, [effectiveLayers, effectiveFloorId, viewScope, visualTheme, wingFilter, isSyntheticPreview, onSelectAgent, onWebGLFallback]);
+  }, [effectiveLayers, effectiveFloorId, viewScope, visualTheme, wingFilter, isSyntheticPreview]);
 
   const toggleLayer = (key: keyof AtriumLayerVisibility): void => {
     setLayerVis(prev => {
@@ -963,8 +977,9 @@ export default function AtriumCanvas({
   };
 
   const activitySummary = useMemo(
-    () => summarizeActivityZones(activeLayer?.agents ?? []),
-    [activeLayer]
+    () => summarizeActivityZones((activeLayer?.agents ?? []).filter(a =>
+      !isTemplate(a) && (viewScope !== 'hq_unified' || isZoneVisibleForWing(a.room_id, wingFilter)))),
+    [activeLayer, viewScope, wingFilter]
   );
 
   const focusActivityPavilion = (pavilionId: ActivityPavilionId): void => {
@@ -1003,6 +1018,7 @@ export default function AtriumCanvas({
   const jumpToStateAgent = (kind: 'pending' | 'error'): void => {
     if (!activeLayer) return;
     const matches = activeLayer.agents.filter(ag =>
+      viewScope !== 'hq_unified' || isZoneVisibleForWing(ag.room_id, wingFilter)).filter(ag =>
       kind === 'pending'
         ? ag.operational_state === 'APPROVAL_PENDING'
         : ag.operational_state === 'ERROR' || ag.operational_state === 'BLOCKED'
@@ -1551,6 +1567,7 @@ export default function AtriumCanvas({
           <span style={{color: '#ef4444'}}>Hata: {stateCounters.error}</span>
           <span style={{color: '#10b981'}}>Bitti: {stateCounters.completed}</span>
           <span style={{color: '#94a3b8'}}>Boşta: {stateCounters.idle}</span>
+          {stateCounters.catalog > 0 && <span style={{color: isAtelier ? '#475569' : '#c4b5fd'}}>Katalog: {stateCounters.catalog}</span>}
           <span style={{opacity: 0.8}}>Toplam: {stateCounters.total}</span>
         </div>
       </div>
@@ -1708,7 +1725,7 @@ export default function AtriumCanvas({
                       strokeWidth={0.1}
                       style={{cursor: 'pointer'}}
                       onClick={() => {
-                        if (!selectedAgentId || !builtSceneRef.current) {
+                        if (!selectedAgentId || isTemplateId(selectedAgentId) || !builtSceneRef.current) {
                           focusRoomZone(room.room_id);
                           return;
                         }
@@ -1735,8 +1752,8 @@ export default function AtriumCanvas({
                           key={ag.agent_instance_id}
                           cx={ag.anchor_x}
                           cy={ag.anchor_y}
-                          r={ag.agent_instance_id === selectedAgentId ? 0.28 : inWave ? 0.24 : 0.16}
-                          fill={ag.agent_instance_id === selectedAgentId ? '#facc15' : inWave ? '#38bdf8' : '#f8fafc'}
+                          r={ag.agent_instance_id === selectedAgentId ? 0.28 : inWave ? 0.24 : isTemplate(ag) ? 0.1 : 0.16}
+                          fill={ag.agent_instance_id === selectedAgentId ? '#facc15' : inWave ? '#38bdf8' : isTemplate(ag) ? ag.department_color : '#f8fafc'}
                           stroke={inWave ? '#0ea5e9' : 'none'}
                           strokeWidth={inWave ? 0.08 : 0}
                           style={{cursor: 'pointer'}}
@@ -1904,7 +1921,7 @@ export default function AtriumCanvas({
         {/* Floating Interactive Agent Detail & Quick A* Dispatch Card */}
         {selectedAgentId && activeLayer ? (() => {
           const selAg = activeLayer.agents.find(a => a.agent_instance_id === selectedAgentId);
-          if (!selAg) return null;
+          if (!selAg || (viewScope === 'hq_unified' && !isZoneVisibleForWing(selAg.room_id, wingFilter))) return null;
           const activeRoomsOnFloor = activeLayer.rooms.filter(r => r.lifecycle === 'ACTIVE');
           const stColor = stateBadgeColor(selAg.operational_state);
           return (
@@ -1976,13 +1993,19 @@ export default function AtriumCanvas({
                       background: stColor,
                     }}
                   >
-                    {selAg.operational_state}
+                    {isTemplate(selAg) ? 'Katalog' : selAg.operational_state}
                   </span>
                 </div>
               </div>
               <div style={{opacity: 0.78, marginTop: '2px', fontSize: '10px'}}>
                 {selAg.department_name} · {selAg.role}
               </div>
+              {isTemplate(selAg) ? (
+                <div data-testid="hq-template-info" style={{marginTop: 6}}>
+                  Atanmamış uzman rolü · {selAg.agent_instance_id.slice('hq-template:'.length)}
+                  <div>Temsili konum · Görev ve işlem yetkisi yok</div>
+                </div>
+              ) : <>
               <div
                 data-testid="atrium-agent-activity-reason"
                 style={{
@@ -2132,6 +2155,7 @@ export default function AtriumCanvas({
                   </div>
                 </div>
               ) : null}
+              </>}
             </div>
           );
         })() : null}
@@ -2141,7 +2165,8 @@ export default function AtriumCanvas({
           const hqZone = HQ_ZONE_BY_ID.get(selectedZoneId);
           const roomObj = activeLayer.rooms.find(r => r.room_id === selectedZoneId);
           if (!hqZone && !roomObj) return null;
-          const liveInZone = activeLayer.agents.filter(a => a.room_id === selectedZoneId);
+          const inZone = activeLayer.agents.filter(a => a.room_id === selectedZoneId);
+          const liveInZone = inZone.filter(a => !isTemplate(a));
           return (
             <div
               data-testid="atrium-3d-zone-card"
@@ -2203,7 +2228,8 @@ export default function AtriumCanvas({
                 </div>
               </div>
               <div style={{marginTop: '4px', fontSize: '10px', opacity: 0.85}}>
-                Canlı Ajan: <strong>{liveInZone.length}</strong>
+                Atanmış ajan: <strong>{liveInZone.length}</strong>
+                {inZone.length > liveInZone.length && <> · Katalog: {inZone.length - liveInZone.length}</>}
                 {hqZone && hqZone.roleCapacity > 0 ? ` · Katalog Kapasite: ${hqZone.roleCapacity} rol` : ' · Ortak Alan'}
               </div>
               {hqZone ? (
@@ -2308,7 +2334,7 @@ export default function AtriumCanvas({
           </span>
           {viewScope === 'hq_unified' && activeLayer ? (
             <span data-testid="atrium-3d-capacity-hud">
-              HQ Bölge: {activeLayer.rooms.length} · İstasyon: {activeLayer.stations.length} · Ajan: {stateCounters.total}
+              HQ Bölge: {activeLayer.rooms.length} · İstasyon: {activeLayer.stations.length} · Toplam: {stateCounters.total}
             </span>
           ) : capacityReport ? (
             <span data-testid="atrium-3d-capacity-hud">

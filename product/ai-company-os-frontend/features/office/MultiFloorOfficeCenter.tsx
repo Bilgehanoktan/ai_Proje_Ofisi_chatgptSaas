@@ -26,6 +26,9 @@ import {
   summarizeActivityZones,
 } from './atrium3d/activityZones';
 import type {AtriumActiveWaveHighlight} from './atrium3d/AtriumCanvas';
+import HqRosterPanel, {useHqRoster} from './atrium3d/HqRosterPanel';
+import {isTemplateId} from './atrium3d/hqRoster';
+import {isZoneVisibleForWing, type HqWingFilter} from './atrium3d/hqMasterPlan';
 
 const AtriumCanvas = dynamic(() => import('./atrium3d/AtriumCanvas'), {ssr: false});
 
@@ -273,7 +276,8 @@ export default function MultiFloorOfficeCenter({
   const [selectedFloorId, setSelectedFloorId] = useState<string>('floor-0');
   const [floorSnapshot, setFloorSnapshot] = useState<FloorSnapshot | null>(null);
   const [floorCache, setFloorCache] = useState<Record<string, FloorSnapshot>>({});
-  const [renderMode, setRenderMode] = useState<OfficeRenderMode>(isSyntheticPreview ? 'atrium3d' : 'atelier3d');
+  const [renderMode, setRenderMode] = useState<OfficeRenderMode>(preview ? 'atelier3d' : 'atrium3d');
+  const [hqWing, setHqWing] = useState<HqWingFilter | null>('all');
 
   useEffect(() => {
     if (isSyntheticPreview || typeof window === 'undefined') return;
@@ -799,6 +803,16 @@ export default function MultiFloorOfficeCenter({
     [layers3D, overview, isSyntheticPreview, preview, connectivity]
   );
 
+  const showCompanyHq = renderMode === 'atrium3d' && hqWing !== null && !preview && !isSyntheticPreview;
+  const roster = useHqRoster(atriumSceneModel.layers, showCompanyHq && overview && floorSnapshot
+    ? JSON.stringify([overview.world_id, overview.active_revision, overview.last_applied_seq, overview.visible_agent_count])
+    : null);
+  useEffect(() => {
+    if (!isTemplateId(selectedAgentId)) return;
+    const match = roster.hq?.agents.find(a => a.agent_instance_id === selectedAgentId);
+    if (!match || !hqWing || !isZoneVisibleForWing(match.room_id, hqWing)) setSelectedAgentId(null);
+  }, [roster.hq, selectedAgentId, hqWing]);
+
   // SVG scale: 12 cols x 8 rows -> 720 x 480 (60px per cell)
   const cellPx = 60;
 
@@ -865,7 +879,10 @@ export default function MultiFloorOfficeCenter({
         <div style={{fontSize: '0.8rem', opacity: 0.85}}>
           Aktif Kat: <strong>{overview?.active_floor_count ?? 0}</strong>/{overview?.floor_count ?? 0}
           {' · '}
-          Ajan: <strong>{overview?.visible_agent_count ?? 0}</strong>
+          Atanmış ajan: <strong>{overview?.visible_agent_count ?? 0}</strong>
+          {roster.hq && roster.enabled && roster.templates > 0 && (
+            <> · Katalog rolü: <strong>{roster.templates}</strong> · HQ toplamı: <strong>{roster.hq.agents.length}</strong></>
+          )}
 
         </div>
       </div>
@@ -1042,6 +1059,8 @@ export default function MultiFloorOfficeCenter({
             ) : renderMode === 'atrium3d' ? (
               <AtriumCanvas
                 layers={atriumSceneModel.layers}
+                companyHq={roster.hq}
+                onHqWingChange={setHqWing}
                 selectedFloorId={selectedFloorId}
                 selectedAgentId={selectedAgentId}
                 isSyntheticPreview={isSyntheticPreview}
@@ -1300,7 +1319,10 @@ export default function MultiFloorOfficeCenter({
         </div>
 
         {/* Right Column: Floor Agent List + Selected Agent Context & Cross-Floor Transfer */}
-        <div style={{display: 'grid', gap: '0.65rem'}}>
+        <div style={{display: 'grid', gap: '0.65rem', alignContent: 'start'}}>
+          {roster.hq && hqWing && (
+            <HqRosterPanel roster={roster} wing={hqWing} selected={selectedAgentId} onSelect={setSelectedAgentId} />
+          )}
           <div className="item" data-testid="floor-agent-list">
             {(() => {
               const floorAgents = floorSnapshot?.agents ?? [];

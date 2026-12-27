@@ -527,7 +527,8 @@ export function isZoneVisibleForWing(zoneId: string, wingFilter: HqWingFilter): 
 export function buildUnifiedHqLayer(
   liveLayers: Office3DFloorLayer[],
   isSyntheticPreview: boolean,
-  scalePreset: HqScalePreset = 50
+  scalePreset: HqScalePreset = 50,
+  catalogZones?: ReadonlyMap<string, string>
 ): Office3DFloorLayer {
   const rooms: Office3DRoom[] = HQ_ZONES_23.map(z => ({
     room_id: z.id,
@@ -575,7 +576,7 @@ export function buildUnifiedHqLayer(
       for (const ag of fl.agents) {
         if (seenIds.has(ag.agent_instance_id)) continue;
         seenIds.add(ag.agent_instance_id);
-        const zoneId = resolveHqZoneId(
+        const zoneId = catalogZones?.get(ag.agent_instance_id) ?? resolveHqZoneId(
           `${ag.department_name ?? ''} ${ag.agent_instance_id ?? ''} ${ag.role ?? ''} ${ag.room_id ?? ''}`
         );
         const z = HQ_ZONE_BY_ID.get(zoneId) ?? HQ_ZONES_23[0];

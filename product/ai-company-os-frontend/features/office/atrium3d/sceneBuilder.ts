@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {isTemplate, isTemplateId} from './hqRoster';
 import type {Office3DAgent, Office3DFloorLayer, Office3DRoom, Office3DStation} from '../office3dEngine';
 import {
   HQ_ACTIVITY_PAVILIONS,
@@ -852,6 +853,7 @@ function populateFloorIntoScene(
   }
 
   const agentsByRoom = new Map<string, Office3DAgent[]>();
+  const rolesByRoom = new Map<string, number>();
   const validAgents: Office3DAgent[] = [];
   for (const agent of layer.agents) {
     const room = roomById.get(agent.room_id);
@@ -862,6 +864,10 @@ function populateFloorIntoScene(
       continue;
     }
     validAgents.push(agent);
+    if (isTemplate(agent)) {
+      rolesByRoom.set(agent.room_id, (rolesByRoom.get(agent.room_id) ?? 0) + 1);
+      continue;
+    }
     const list = agentsByRoom.get(agent.room_id) ?? [];
     list.push(agent);
     agentsByRoom.set(agent.room_id, list);
@@ -981,7 +987,7 @@ function populateFloorIntoScene(
         name: room.name,
         accentHex,
         isPassive,
-        agentCount: roomAgents.length,
+        agentCount: roomAgents.length + (rolesByRoom.get(room.room_id) ?? 0),
         lifecycle: room.lifecycle,
         worldPos: new THREE.Vector3(rcx, yOffset + 0.88, labelZ),
       });
@@ -1397,16 +1403,17 @@ function populateFloorIntoScene(
   }
 
   // 5. Architectural Agent Placement + Living/Activity Pavilions (RES-01 visual-only)
+  const assignedAgents = validAgents.filter(a => !isTemplate(a));
   const agentPositionById = assignArchitecturalAgentPositions(
-    validAgents,
+    assignedAgents,
     layer.stations,
     boundsW,
     boundsH
   );
   if (viewScope === 'hq_unified' || layer.floor_id === 'hq-unified') {
     buildActivityPavilionsIntoGroup(activityGroup, boundsW, boundsH, yOffset, isAtelier, resourceManager);
-    const activityAssignments = assignAgentsToActivityZones(validAgents);
-    for (const agent of validAgents) {
+    const activityAssignments = assignAgentsToActivityZones(assignedAgents);
+    for (const agent of assignedAgents) {
       const assigned = activityAssignments.get(agent.agent_instance_id);
       if (!assigned || assigned.zoneId === 'department_desk') continue;
       const slotPos = computeActivityPavilionSlot(assigned.zoneId, assigned.slotIndex, boundsW, boundsH);
@@ -1423,8 +1430,10 @@ function populateFloorIntoScene(
 
   // 6. Tailored Executive & Specialist Humanoid Agents (Hybrid 50 Detailed + InstancedMesh)
   const detailedLimit = isFocusedFloor ? DETAILED_AGENT_LIMIT : 16;
-  const detailedAgents = validAgents.slice(0, detailedLimit);
-  const instancedAgents = validAgents.slice(detailedLimit);
+  const detailedAgents = assignedAgents.slice(0, detailedLimit);
+  // Visual roles have no station or activity. Their fixed department coordinates
+  // are shared by the instanced geometry, hit testing and minimap.
+  const instancedAgents = [...assignedAgents.slice(detailedLimit), ...validAgents.filter(isTemplate)];
 
   const shadowGeo = trackGeo(resourceManager, new THREE.CircleGeometry(0.128, 20));
   const legGeo = trackGeo(resourceManager, new THREE.CylinderGeometry(0.024, 0.019, 0.145, 10));
@@ -2187,6 +2196,7 @@ export function buildAtriumWorldScene(
   };
 
   const dispatchAgentToRoom = (agentInstanceId: string, targetRoomId: string): AgentRouteResult => {
+    if (isTemplateId(agentInstanceId)) return {ok: false, reason: 'AGENT_NOT_ON_FLOOR', targetRoomId};
     const meta = roomMetaById.get(targetRoomId);
     if (!meta) {
       return {ok: false, reason: 'ROOM_NOT_FOUND', targetRoomId};
