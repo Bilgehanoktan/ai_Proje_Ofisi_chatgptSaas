@@ -12,6 +12,7 @@ Fail-closed invariants:
 """
 from __future__ import annotations
 
+from dataclasses import asdict
 import ipaddress
 import json
 import os
@@ -41,6 +42,8 @@ from app.engines.integrations.h01_alert_notifier import (
     build_env_alert_sender,
 )
 from app.engines.knowledge_engine.artifact_archive import VersionedArtifactArchive
+from app.engines.knowledge_engine.corporate_rag import CorporateRagIndex, RagAccessError
+from app.engines.security.pii_and_injection_guard import scan_and_sanitize_untrusted_text
 
 router = APIRouter(prefix="/api/v1/ceo/operations", tags=["ceo-operations"])
 _NO_STORE = {"Cache-Control": "no-store"}
@@ -111,6 +114,24 @@ def _ops_state_path() -> pathlib.Path | None:
         return None
     repo_root = pathlib.Path(__file__).resolve().parents[4]
     return repo_root / ".local-runtime" / "ceo_operations_state.json"
+
+
+def _rag_index_path() -> pathlib.Path | None:
+    override = os.environ.get("AICOS_RAG_INDEX_PATH")
+    if override is not None:
+        val = override.strip()
+        return None if val.lower() in ("", "off", "none") else pathlib.Path(val)
+    if "unittest" in sys.modules or "pytest" in sys.modules:
+        return None
+    repo_root = pathlib.Path(__file__).resolve().parents[4]
+    return repo_root / ".local-runtime" / "corporate_rag_index.json"
+
+
+def _sanitize_rag_text(text: str) -> str:
+    return scan_and_sanitize_untrusted_text(text, mask_pii=True).sanitized_text
+
+
+_RAG = CorporateRagIndex(storage_path=_rag_index_path(), sanitizer_fn=_sanitize_rag_text)
 
 
 def _load_ops_state() -> None:
@@ -262,6 +283,12 @@ def _build_state_payload() -> dict[str, Any]:
             "allowed_domains": list(_CONTROLS_STATE["allowed_domains"]),
             "audit_log_count": 0,
             "recent_entries": [],
+        },
+        "rag_summary": {
+            "indexed_documents": sum(1 for (tid, _did) in _RAG._docs if tid == "default-ceo-tenant"),
+            "retrieval_authorization_required": True,
+            "tenant_isolated": True,
+            "department_acl_enforced": True,
         },
         "auto_execute": False,
         "decision_owner": "human-ceo-h01",
@@ -441,6 +468,101 @@ def create_comms_draft(body: dict[str, Any]) -> JSONResponse:
             status_code=201,
             headers=_NO_STORE,
         )
+
+
+@router.post("/rag/index")
+def index_corporate_rag_document(body: dict[str, Any]) -> JSONResponse:
+    if not isinstance(body, dict):
+        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
+    with _LOCK:
+        try:
+            res = _RAG.index_document(
+                tenant_id="default-ceo-tenant",
+                department_slug=body.get("department_slug", ""),
+                doc_id=body.get("doc_id", ""),
+                title=body.get("title", ""),
+                text=body.get("text", ""),
+                source_path=str(body.get("source_path", "") or ""),
+                metadata=body.get("metadata") if isinstance(body.get("metadata"), dict) else None,
+            )
+        except RagAccessError as exc:
+            return JSONResponse(
+                {"outcome": exc.decision, "reason": exc.code, "detail": exc.detail},
+                status_code=422,
+                headers=_NO_STORE,
+            )
+    return JSONResponse({"outcome": "INDEXED", **res}, status_code=201, headers=_NO_STORE)
+
+
+@router.post("/rag/search")
+def search_corporate_rag(body: dict[str, Any]) -> JSONResponse:
+    if not isinstance(body, dict):
+        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
+    allowed = body.get("allowed_departments", [])
+    if not isinstance(allowed, list):
+        return JSONResponse(
+            {"outcome": "DENY", "reason": "RAG_INVALID_INPUT_DENY", "detail": "allowed_departments"},
+            status_code=422,
+            headers=_NO_STORE,
+        )
+    try:
+        top_k = int(body.get("top_k", 5))
+    except (TypeError, ValueError):
+        top_k = 5
+    with _LOCK:
+        try:
+            hits = _RAG.search(
+                tenant_id="default-ceo-tenant",
+                allowed_departments=allowed,
+                query=body.get("query", ""),
+                retrieval_authorized=body.get("retrieval_authorized", False) is True,
+                top_k=top_k,
+            )
+        except RagAccessError as exc:
+            status = 422 if exc.code == "RAG_INVALID_INPUT_DENY" else 403
+            return JSONResponse(
+                {"outcome": exc.decision, "reason": exc.code, "detail": exc.detail},
+                status_code=status,
+                headers=_NO_STORE,
+            )
+    return JSONResponse(
+        {
+            "outcome": "OK",
+            "count": len(hits),
+            "hits": [asdict(h) for h in hits],
+            "formatted_context": CorporateRagIndex.format_context(hits),
+            "untrusted_source": True,
+        },
+        status_code=200,
+        headers=_NO_STORE,
+    )
+
+
+@router.get("/rag/documents")
+def list_corporate_rag_documents(
+    departments: str = "",
+    retrieval_authorized: bool = False,
+) -> JSONResponse:
+    dept_list = [d.strip() for d in departments.split(",") if d.strip()]
+    with _LOCK:
+        try:
+            docs = _RAG.list_documents(
+                tenant_id="default-ceo-tenant",
+                allowed_departments=dept_list,
+                retrieval_authorized=retrieval_authorized is True,
+            )
+        except RagAccessError as exc:
+            status = 422 if exc.code == "RAG_INVALID_INPUT_DENY" else 403
+            return JSONResponse(
+                {"outcome": exc.decision, "reason": exc.code, "detail": exc.detail},
+                status_code=status,
+                headers=_NO_STORE,
+            )
+    return JSONResponse(
+        {"outcome": "OK", "count": len(docs), "documents": docs},
+        status_code=200,
+        headers=_NO_STORE,
+    )
 
 
 def record_workflow_usage(stages: list[dict[str, Any]]) -> int:

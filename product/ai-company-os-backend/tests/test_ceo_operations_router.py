@@ -87,6 +87,77 @@ class CeoOperationsRouterTests(unittest.TestCase):
         self.assertIsNotNone(msg)
         self.assertFalse(msg.dispatched_live)
 
+    def test_rag_endpoints_enforce_authorization_department_acl_and_pii_sanitization(self) -> None:
+        state_res = self.client.get("/api/v1/ceo/operations/state")
+        self.assertEqual(state_res.status_code, 200)
+        rag_summary = state_res.json()["rag_summary"]
+        self.assertTrue(rag_summary["retrieval_authorization_required"])
+        self.assertTrue(rag_summary["tenant_isolated"])
+        self.assertTrue(rag_summary["department_acl_enforced"])
+
+        r_fin = self.client.post(
+            "/api/v1/ceo/operations/rag/index",
+            json={
+                "doc_id": "rag-fin-2026",
+                "department_slug": "finance",
+                "title": "Finans Onay Rehberi",
+                "text": "Harcama limiti 500 USD olup iletişim ceo@sirket.com üzerinden yürütülür.",
+            },
+        )
+        self.assertEqual(r_fin.status_code, 201)
+        self.assertEqual(r_fin.json()["outcome"], "INDEXED")
+
+        r_leg = self.client.post(
+            "/api/v1/ceo/operations/rag/index",
+            json={
+                "doc_id": "rag-leg-2026",
+                "department_slug": "legal",
+                "title": "Hukuk Gizlilik Notu",
+                "text": "Harcama limiti uyuşmazlıklarında tahkim şartı geçerlidir.",
+            },
+        )
+        self.assertEqual(r_leg.status_code, 201)
+
+        # Fail-closed: retrieval_authorized=False -> 403 HOLD
+        unauth = self.client.post(
+            "/api/v1/ceo/operations/rag/search",
+            json={
+                "query": "harcama limiti",
+                "allowed_departments": ["finance"],
+                "retrieval_authorized": False,
+            },
+        )
+        self.assertEqual(unauth.status_code, 403)
+        self.assertEqual(unauth.json()["outcome"], "HOLD")
+        self.assertEqual(unauth.json()["reason"], "RAG_RETRIEVAL_NOT_AUTHORIZED_HOLD")
+
+        # Authorized finance-only search must NOT leak legal doc and must mask PII
+        auth = self.client.post(
+            "/api/v1/ceo/operations/rag/search",
+            json={
+                "query": "harcama limiti",
+                "allowed_departments": ["finance"],
+                "retrieval_authorized": True,
+            },
+        )
+        self.assertEqual(auth.status_code, 200)
+        data = auth.json()
+        self.assertEqual([h["doc_id"] for h in data["hits"]], ["rag-fin-2026"])
+        self.assertNotIn("ceo@sirket.com", data["hits"][0]["excerpt"])
+        self.assertIn("[MASKELI_EPOSTA]", data["hits"][0]["excerpt"])
+        self.assertTrue(data["untrusted_source"])
+        self.assertIn("SALT OKUNUR VERİ", data["formatted_context"])
+
+        # GET /rag/documents enforces retrieval_authorized and department ACL
+        docs_denied = self.client.get("/api/v1/ceo/operations/rag/documents?departments=finance")
+        self.assertEqual(docs_denied.status_code, 403)
+
+        docs_ok = self.client.get(
+            "/api/v1/ceo/operations/rag/documents?departments=finance&retrieval_authorized=true"
+        )
+        self.assertEqual(docs_ok.status_code, 200)
+        self.assertEqual([d["doc_id"] for d in docs_ok.json()["documents"]], ["rag-fin-2026"])
+
 
 if __name__ == "__main__":
     unittest.main()
