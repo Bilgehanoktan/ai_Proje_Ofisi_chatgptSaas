@@ -2,6 +2,16 @@
 import {useEffect, useMemo, useRef, useState, type CSSProperties} from 'react';
 import * as THREE from 'three';
 import type {Office3DFloorLayer} from '../office3dEngine';
+import {
+  HQ_ACTIVITY_PAVILIONS,
+  getActivityPavilionCenter,
+  getActivityReasonText,
+  getActivityZoneColor,
+  getActivityZoneShortLabel,
+  resolveAgentActivityZone,
+  summarizeActivityZones,
+  type ActivityPavilionId,
+} from './activityZones';
 import type {AuthorizedAgentActionType} from './agentActionClient';
 import {
   HQ_ZONE_BY_ID,
@@ -143,6 +153,7 @@ const DEFAULT_LAYERS: AtriumLayerVisibility = {
   hierarchyLinks: false,
   roomLabels: true,
   agentsVisible: true,
+  activityZones: true,
 };
 
 const WING_FILTER_OPTIONS: ReadonlyArray<{id: HqWingFilter; label: string}> = [
@@ -925,7 +936,12 @@ export default function AtriumCanvas({
 
   const toggleLayer = (key: keyof AtriumLayerVisibility): void => {
     setLayerVis(prev => {
-      const current = key === 'agentsVisible' ? prev.agentsVisible !== false : Boolean(prev[key]);
+      const current =
+        key === 'agentsVisible'
+          ? prev.agentsVisible !== false
+          : key === 'activityZones'
+            ? prev.activityZones !== false
+            : Boolean(prev[key]);
       const next = {...prev, [key]: !current};
       if (key === 'roomLabels' && !next.roomLabels) {
         setProjectedLabels([]);
@@ -944,6 +960,23 @@ export default function AtriumCanvas({
     } else if (shellRef.current?.requestFullscreen) {
       void shellRef.current.requestFullscreen();
     }
+  };
+
+  const activitySummary = useMemo(
+    () => summarizeActivityZones(activeLayer?.agents ?? []),
+    [activeLayer]
+  );
+
+  const focusActivityPavilion = (pavilionId: ActivityPavilionId): void => {
+    setFollowSelectedAgent(false);
+    const bw = activeLayer?.bounds_width || 26;
+    const bh = activeLayer?.bounds_height || 18;
+    const center = getActivityPavilionCenter(pavilionId, bw, bh);
+    flyToGoalRef.current = {
+      target: new THREE.Vector3(center.x, 0.35, center.z),
+      distance: 7.4,
+    };
+    pushEvent(`Pavyon odağı: ${getActivityZoneShortLabel(pavilionId)}`, 'info');
   };
 
   const applyZoomTier = (tier: 'company' | 'department' | 'desk'): void => {
@@ -1309,6 +1342,15 @@ export default function AtriumCanvas({
           </button>
           <button
             type="button"
+            data-testid="atrium-layer-activity-btn"
+            style={toolbarBtnStyle(layerVis.activityZones !== false, isAtelier)}
+            onClick={() => toggleLayer('activityZones')}
+            aria-pressed={layerVis.activityZones !== false}
+          >
+            Yaşam Alanları
+          </button>
+          <button
+            type="button"
             data-testid="atrium-agent-motion-btn"
             style={toolbarBtnStyle(agentMotion, isAtelier)}
             onClick={() => setAgentMotion(prev => !prev)}
@@ -1467,6 +1509,29 @@ export default function AtriumCanvas({
                 ))}
               </div>
             ) : null}
+            <div
+              data-testid="atrium-activity-pavilion-bar"
+              style={{display: 'inline-flex', gap: '4px', flexWrap: 'wrap', alignItems: 'center', marginLeft: '6px'}}
+            >
+              {HQ_ACTIVITY_PAVILIONS.map(pav => {
+                const count = activitySummary[pav.id];
+                return (
+                  <button
+                    key={pav.id}
+                    type="button"
+                    data-testid={`atrium-pavilion-focus-${pav.id}`}
+                    onClick={() => focusActivityPavilion(pav.id)}
+                    title={pav.description}
+                    style={{
+                      ...toolbarBtnStyle(count > 0, isAtelier),
+                      borderColor: count > 0 ? pav.accentHex : undefined,
+                    }}
+                  >
+                    {pav.shortLabel} ({count})
+                  </button>
+                );
+              })}
+            </div>
           </div>
         ) : (
           <span style={{opacity: 0.78}}>
@@ -1916,6 +1981,20 @@ export default function AtriumCanvas({
               </div>
               <div style={{opacity: 0.78, marginTop: '2px', fontSize: '10px'}}>
                 {selAg.department_name} · {selAg.role}
+              </div>
+              <div
+                data-testid="atrium-agent-activity-reason"
+                style={{
+                  marginTop: '4px',
+                  padding: '3px 6px',
+                  borderRadius: '6px',
+                  fontSize: '10px',
+                  background: isAtelier ? '#f1f5f9' : 'rgba(15, 23, 42, 0.72)',
+                  borderLeft: `3px solid ${getActivityZoneColor(resolveAgentActivityZone(selAg))}`,
+                }}
+              >
+                <strong>{getActivityZoneShortLabel(resolveAgentActivityZone(selAg))}</strong>:{' '}
+                {getActivityReasonText(selAg)}
               </div>
               <div style={{opacity: 0.85, marginTop: '2px', fontSize: '10px', color: isAtelier ? '#b45309' : '#fcd34d'}}>
                 {(() => {

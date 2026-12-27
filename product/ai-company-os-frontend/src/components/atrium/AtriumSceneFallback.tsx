@@ -1,6 +1,11 @@
 "use client";
 
 import React from "react";
+import {
+  getActivityZoneColor,
+  getActivityZoneShortLabel,
+  resolveAgentActivityZone,
+} from "../../../features/office/atrium3d/activityZones";
 import { resolveTriageBucket } from "../../lib/atrium/triage";
 import type { AtriumSceneProps } from "./AtriumDynamicShell";
 
@@ -34,6 +39,8 @@ export function AtriumSceneFallback({
       <div className="my-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
         {agents.map((agent) => {
           const bucket = resolveTriageBucket(agent);
+          const zoneId = resolveAgentActivityZone(agent);
+          const zoneColor = getActivityZoneColor(zoneId);
           const dot =
             bucket === "needs_you"
               ? "#ef4444"
@@ -43,14 +50,22 @@ export function AtriumSceneFallback({
           return (
             <div
               key={agent.agent_id}
-              className="flex items-center gap-2 rounded-lg bg-slate-950/85 px-2.5 py-2 text-xs text-slate-100"
+              className="flex items-center justify-between gap-2 rounded-lg bg-slate-950/85 px-2.5 py-2 text-xs text-slate-100"
             >
+              <div className="flex min-w-0 items-center gap-2">
+                <span
+                  className="h-2.5 w-2.5 shrink-0 rounded-full"
+                  style={{ backgroundColor: dot }}
+                />
+                <span className="truncate">
+                  {redacted ? agent.agent_id : agent.display_name || agent.agent_id}
+                </span>
+              </div>
               <span
-                className="h-2.5 w-2.5 shrink-0 rounded-full"
-                style={{ backgroundColor: dot }}
-              />
-              <span className="truncate">
-                {redacted ? agent.agent_id : agent.display_name || agent.agent_id}
+                className="shrink-0 rounded-full border px-1.5 py-0.5 text-[10px]"
+                style={{ borderColor: zoneColor, color: zoneColor }}
+              >
+                {getActivityZoneShortLabel(zoneId)}
               </span>
             </div>
           );

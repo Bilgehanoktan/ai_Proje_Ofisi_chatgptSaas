@@ -1,5 +1,10 @@
 import * as THREE from 'three';
 import type {Office3DAgent, Office3DFloorLayer, Office3DRoom, Office3DStation} from '../office3dEngine';
+import {
+  HQ_ACTIVITY_PAVILIONS,
+  assignAgentsToActivityZones,
+  computeActivityPavilionSlot,
+} from './activityZones';
 import {AgentRegistry} from './agentRegistry';
 import {
   HQ_SAMPLE_HANDOFFS_12,
@@ -34,6 +39,7 @@ export type AtriumLayerVisibility = {
   hierarchyLinks: boolean;
   roomLabels: boolean;
   agentsVisible?: boolean;
+  activityZones?: boolean;
 };
 
 export type RoomLabelAnchor = {
@@ -476,6 +482,110 @@ function assignArchitecturalAgentPositions(
   return result;
 }
 
+function buildActivityPavilionsIntoGroup(
+  activityGroup: THREE.Group,
+  boundsW: number,
+  boundsH: number,
+  yOffset: number,
+  isAtelier: boolean,
+  resourceManager: AtriumResourceManager
+): void {
+  const scaleX = boundsW / 26;
+  const scaleY = boundsH / 18;
+
+  const bistroTopGeo = trackGeo(resourceManager, new THREE.CylinderGeometry(0.24, 0.24, 0.03, 16));
+  const bistroLegGeo = trackGeo(resourceManager, new THREE.CylinderGeometry(0.035, 0.05, 0.26, 10));
+  const counterGeo = trackGeo(resourceManager, new THREE.BoxGeometry(1.5, 0.34, 0.38));
+  const shelfGeo = trackGeo(resourceManager, new THREE.BoxGeometry(0.82, 0.62, 0.16));
+  const podGeo = trackGeo(resourceManager, new THREE.CylinderGeometry(0.14, 0.14, 0.56, 14));
+  const podMat = trackMat(
+    resourceManager,
+    new THREE.MeshStandardMaterial({
+      color: 0x94a3b8,
+      emissive: 0x38bdf8,
+      emissiveIntensity: 0.28,
+      transparent: true,
+      opacity: 0.42,
+      roughness: 0.2,
+    })
+  );
+  const woodMat = trackMat(
+    resourceManager,
+    new THREE.MeshStandardMaterial({
+      color: isAtelier ? 0xc28e5c : 0x78350f,
+      roughness: 0.45,
+      metalness: 0.08,
+    })
+  );
+  const shelfMat = trackMat(
+    resourceManager,
+    new THREE.MeshStandardMaterial({
+      color: isAtelier ? 0x1e3a5f : 0x0f2942,
+      emissive: 0x0284c7,
+      emissiveIntensity: 0.25,
+      roughness: 0.35,
+    })
+  );
+
+  for (const pav of HQ_ACTIVITY_PAVILIONS) {
+    const px = pav.x * scaleX;
+    const py = pav.y * scaleY;
+    const pw = pav.w * scaleX;
+    const ph = pav.h * scaleY;
+    const cx = px + pw * 0.5;
+    const cz = py + ph * 0.5;
+    const accent = parseHexColor(pav.accentHex, 0x38bdf8);
+
+    const padGeo = trackGeo(resourceManager, new THREE.BoxGeometry(pw, 0.025, ph));
+    const padMat = trackMat(
+      resourceManager,
+      new THREE.MeshStandardMaterial({
+        color: accent,
+        emissive: accent,
+        emissiveIntensity: isAtelier ? 0.12 : 0.26,
+        transparent: true,
+        opacity: isAtelier ? 0.24 : 0.28,
+        roughness: 0.55,
+        polygonOffset: true,
+        polygonOffsetFactor: -1,
+        polygonOffsetUnits: -1,
+      })
+    );
+    const pad = new THREE.Mesh(padGeo, padMat);
+    pad.position.set(cx, yOffset + 0.018, cz);
+    activityGroup.add(pad);
+
+    if (pav.id === 'cafe_lounge') {
+      const counter = new THREE.Mesh(counterGeo, woodMat);
+      counter.position.set(cx, yOffset + 0.19, py + 0.34 * scaleY);
+      activityGroup.add(counter);
+      for (let i = 0; i < 4; i += 1) {
+        const bx = px + (0.75 + i * 1.05) * scaleX;
+        const bz = cz + 0.35 * scaleY;
+        const top = new THREE.Mesh(bistroTopGeo, woodMat);
+        top.position.set(bx, yOffset + 0.28, bz);
+        const leg = new THREE.Mesh(bistroLegGeo, shelfMat);
+        leg.position.set(bx, yOffset + 0.14, bz);
+        activityGroup.add(top, leg);
+      }
+    } else if (pav.id === 'rag_library') {
+      for (let i = 0; i < 3; i += 1) {
+        const sx = px + (0.95 + i * 1.35) * scaleX;
+        const shelf = new THREE.Mesh(shelfGeo, shelfMat);
+        shelf.position.set(sx, yOffset + 0.33, py + 0.34 * scaleY);
+        activityGroup.add(shelf);
+      }
+    } else if (pav.id === 'standby_pods') {
+      for (let i = 0; i < 4; i += 1) {
+        const pz = py + (0.45 + i * 0.7) * scaleY;
+        const pod = new THREE.Mesh(podGeo, podMat);
+        pod.position.set(cx, yOffset + 0.29, pz);
+        activityGroup.add(pod);
+      }
+    }
+  }
+}
+
 function populateFloorIntoScene(
   layer: Office3DFloorLayer,
   yOffset: number,
@@ -497,7 +607,8 @@ function populateFloorIntoScene(
   kpiGroup: THREE.Group,
   heatmapGroup: THREE.Group,
   flowGroup: THREE.Group,
-  hierarchyGroup: THREE.Group
+  hierarchyGroup: THREE.Group,
+  activityGroup: THREE.Group
 ): FloorBuildHandles {
   const isAtelier = theme === 'atelier';
   const boundsW = Math.max(8, layer.bounds_width || 12);
@@ -1285,13 +1396,30 @@ function populateFloorIntoScene(
     rootGroup.add(deskBases, deskTops, monitorsLeft, monitorsRight, chairs, keyboards, coffeeMugs, deskLamps);
   }
 
-  // 5. Architectural Agent Placement: Seated at Workstations + Promenade Oval Flow
+  // 5. Architectural Agent Placement + Living/Activity Pavilions (RES-01 visual-only)
   const agentPositionById = assignArchitecturalAgentPositions(
     validAgents,
     layer.stations,
     boundsW,
     boundsH
   );
+  if (viewScope === 'hq_unified' || layer.floor_id === 'hq-unified') {
+    buildActivityPavilionsIntoGroup(activityGroup, boundsW, boundsH, yOffset, isAtelier, resourceManager);
+    const activityAssignments = assignAgentsToActivityZones(validAgents);
+    for (const agent of validAgents) {
+      const assigned = activityAssignments.get(agent.agent_instance_id);
+      if (!assigned || assigned.zoneId === 'department_desk') continue;
+      const slotPos = computeActivityPavilionSlot(assigned.zoneId, assigned.slotIndex, boundsW, boundsH);
+      const prevPlacement = agentPositionById.get(agent.agent_instance_id);
+      if (prevPlacement) {
+        agentPositionById.set(agent.agent_instance_id, {
+          ...prevPlacement,
+          pos: slotPos,
+          isPromenade: assigned.zoneId === 'cafe_lounge' || assigned.zoneId === 'rag_library',
+        });
+      }
+    }
+  }
 
   // 6. Tailored Executive & Specialist Humanoid Agents (Hybrid 50 Detailed + InstancedMesh)
   const detailedLimit = isFocusedFloor ? DETAILED_AGENT_LIMIT : 16;
@@ -1894,7 +2022,9 @@ export function buildAtriumWorldScene(
   flowGroup.name = 'layer-flow-arcs';
   const hierarchyGroup = new THREE.Group();
   hierarchyGroup.name = 'layer-hierarchy';
-  scene.add(rootGroup, agentsGroup, glassGroup, plantsGroup, kpiGroup, heatmapGroup, flowGroup, hierarchyGroup);
+  const activityGroup = new THREE.Group();
+  activityGroup.name = 'layer-activity-pavilions';
+  scene.add(rootGroup, activityGroup, agentsGroup, glassGroup, plantsGroup, kpiGroup, heatmapGroup, flowGroup, hierarchyGroup);
 
   const hubs: Array<{mesh: THREE.Mesh; baseY: number}> = [];
   const allDetailedVisuals: DetailedAgentAnim[] = [];
@@ -1927,7 +2057,8 @@ export function buildAtriumWorldScene(
       kpiGroup,
       heatmapGroup,
       flowGroup,
-      hierarchyGroup
+      hierarchyGroup,
+      activityGroup
     );
     if (isFocused || !activeNavGraph) {
       activeNavGraph = handles.navGraph;
@@ -2036,6 +2167,7 @@ export function buildAtriumWorldScene(
     flowGroup.visible = vis.flowArcs;
     hierarchyGroup.visible = vis.hierarchyLinks;
     agentsGroup.visible = vis.agentsVisible !== false;
+    activityGroup.visible = vis.activityZones !== false;
   };
   setLayerVisibility(initialVisibility);
 

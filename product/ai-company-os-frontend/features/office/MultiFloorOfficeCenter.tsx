@@ -19,6 +19,12 @@ import {
   executeAuthorizedAgentAction,
   type AuthorizedAgentActionType,
 } from './atrium3d/agentActionClient';
+import {
+  getActivityZoneColor,
+  getActivityZoneShortLabel,
+  resolveAgentActivityZone,
+  summarizeActivityZones,
+} from './atrium3d/activityZones';
 import type {AtriumActiveWaveHighlight} from './atrium3d/AtriumCanvas';
 
 const AtriumCanvas = dynamic(() => import('./atrium3d/AtriumCanvas'), {ssr: false});
@@ -291,6 +297,7 @@ export default function MultiFloorOfficeCenter({
   const [syntheticScenario, setSyntheticScenario] = useState<SyntheticScenarioId>('baseline_8');
   const [webglFallbackNotice, setWebglFallbackNotice] = useState<string | null>(null);
   const [selectedAgentId, setSelectedAgentId] = useState<string | null>(null);
+  const [activityFilter, setActivityFilter] = useState<'all' | 'urgent' | 'working' | 'cafe_lounge' | 'rag_library'>('all');
   const [connectivity, setConnectivity] = useState<'FRESH' | 'STALE'>('FRESH');
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -1285,42 +1292,114 @@ export default function MultiFloorOfficeCenter({
         {/* Right Column: Floor Agent List + Selected Agent Context & Cross-Floor Transfer */}
         <div style={{display: 'grid', gap: '0.65rem'}}>
           <div className="item" data-testid="floor-agent-list">
-            <h3>
-              Bu Kattaki Ajanlar ({floorSnapshot?.agents.length ?? 0})
-            </h3>
-            {(floorSnapshot?.agents ?? []).length === 0 ? (
-              <p style={{fontSize: '0.82rem', opacity: 0.8}}>
-                Bu kata henüz ajan atanmadı.
-              </p>
-            ) : (
-              <div style={{display: 'grid', gap: '0.45rem'}}>
-                {(floorSnapshot?.agents ?? []).map(ag => (
-                  <button
-                    key={ag.agent_instance_id}
-                    type="button"
-                    data-testid={`floor-agent-card-${ag.agent_instance_id}`}
-                    onClick={() => setSelectedAgentId(ag.agent_instance_id)}
-                    style={{
-                      textAlign: 'left',
-                      padding: '0.45rem 0.6rem',
-                      borderLeft: `4px solid ${ag.department_color}`,
-                      border: ag.agent_instance_id === selectedAgentId ? '2px solid #38bdf8' : undefined,
-                    }}
-                  >
-                    <div style={{fontWeight: 700, fontSize: '0.85rem'}}>
-                      {ag.display_name} · <span style={{color: stateColor(running ? 'RUNNING' : ag.operational_state)}}>{running || ag.operational_state==='RUNNING' ? 'Çalışıyor' : ag.operational_state==='IDLE' ? 'Hazır' : ag.operational_state}</span>
+            {(() => {
+              const floorAgents = floorSnapshot?.agents ?? [];
+              const floorSummary = summarizeActivityZones(
+                floorAgents.map(a => ({
+                  ...a,
+                  operational_state: running ? 'RUNNING' : a.operational_state,
+                }))
+              );
+              const filteredAgents = floorAgents.filter(ag => {
+                const z = resolveAgentActivityZone({
+                  ...ag,
+                  operational_state: running ? 'RUNNING' : ag.operational_state,
+                });
+                if (activityFilter === 'all') return true;
+                if (activityFilter === 'urgent') {
+                  return z === 'ceo_approval_gate' || z === 'diagnostics_bay';
+                }
+                if (activityFilter === 'working') {
+                  return z === 'department_desk' || z === 'sandbox_lab' || z === 'war_room';
+                }
+                return z === activityFilter;
+              });
+              const filterOptions: Array<{id: typeof activityFilter; label: string; count: number}> = [
+                {id: 'all', label: 'Tümü', count: floorSummary.total},
+                {id: 'urgent', label: 'Acil', count: floorSummary.ceo_approval_gate + floorSummary.diagnostics_bay},
+                {id: 'working', label: 'Çalışıyor', count: floorSummary.department_desk + floorSummary.sandbox_lab + floorSummary.war_room},
+                {id: 'cafe_lounge', label: 'Kafe', count: floorSummary.cafe_lounge + floorSummary.standby_pods},
+                {id: 'rag_library', label: 'Kütüphane', count: floorSummary.rag_library},
+              ];
+              return (
+                <>
+                  <h3>
+                    Bu Kattaki Ajanlar ({filteredAgents.length}/{floorAgents.length})
+                  </h3>
+                  <div style={{display: 'flex', flexWrap: 'wrap', gap: '0.3rem', marginBottom: '0.55rem'}}>
+                    {filterOptions.map(opt => (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        onClick={() => setActivityFilter(opt.id)}
+                        style={{
+                          fontSize: '0.72rem',
+                          padding: '0.2rem 0.45rem',
+                          borderRadius: '999px',
+                          border: activityFilter === opt.id ? '1px solid #38bdf8' : '1px solid rgba(148,163,184,0.35)',
+                          background: activityFilter === opt.id ? 'rgba(56,189,248,0.18)' : 'transparent',
+                          cursor: 'pointer',
+                        }}
+                      >
+                        {opt.label} ({opt.count})
+                      </button>
+                    ))}
+                  </div>
+                  {filteredAgents.length === 0 ? (
+                    <p style={{fontSize: '0.82rem', opacity: 0.8}}>
+                      {floorAgents.length === 0 ? 'Bu kata henüz ajan atanmadı.' : 'Bu aktivite filtresinde ajan yok.'}
+                    </p>
+                  ) : (
+                    <div style={{display: 'grid', gap: '0.45rem'}}>
+                      {filteredAgents.map(ag => {
+                        const effectiveState = running ? 'RUNNING' : ag.operational_state;
+                        const zoneId = resolveAgentActivityZone({...ag, operational_state: effectiveState});
+                        const zoneColor = getActivityZoneColor(zoneId);
+                        return (
+                          <button
+                            key={ag.agent_instance_id}
+                            type="button"
+                            data-testid={`floor-agent-card-${ag.agent_instance_id}`}
+                            onClick={() => setSelectedAgentId(ag.agent_instance_id)}
+                            style={{
+                              textAlign: 'left',
+                              padding: '0.45rem 0.6rem',
+                              borderLeft: `4px solid ${ag.department_color}`,
+                              border: ag.agent_instance_id === selectedAgentId ? '2px solid #38bdf8' : undefined,
+                            }}
+                          >
+                            <div style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.4rem'}}>
+                              <span style={{fontWeight: 700, fontSize: '0.85rem'}}>
+                                {ag.display_name} · <span style={{color: stateColor(effectiveState)}}>{effectiveState==='RUNNING' ? 'Çalışıyor' : effectiveState==='IDLE' ? 'Hazır' : effectiveState}</span>
+                              </span>
+                              <span
+                                style={{
+                                  fontSize: '0.68rem',
+                                  padding: '0.1rem 0.4rem',
+                                  borderRadius: '999px',
+                                  border: `1px solid ${zoneColor}`,
+                                  color: zoneColor,
+                                  whiteSpace: 'nowrap',
+                                }}
+                              >
+                                {getActivityZoneShortLabel(zoneId)}
+                              </span>
+                            </div>
+                            <div style={{fontSize: '0.76rem', opacity: 0.85}}>
+                              {ag.department_name}
+                            </div>
+                            {!preview && selectedAgentId===ag.agent_instance_id && <div style={{fontSize: '0.73rem', opacity: 0.75}}>
+                              Token: {ag.last_tokens} · {ag.last_latency_ms} ms
+                              {ag.is_real_local_model === true ? ' · Gerçek Yerel AI' : ag.is_real_local_model === false ? ' · Mock' : ''}
+                            </div>}
+                          </button>
+                        );
+                      })}
                     </div>
-                    <div style={{fontSize: '0.76rem', opacity: 0.85}}>
-                      {ag.department_name}
-                    </div>
-                    {!preview && selectedAgentId===ag.agent_instance_id && <div style={{fontSize: '0.73rem', opacity: 0.75}}>
-                      Token: {ag.last_tokens} · {ag.last_latency_ms} ms
-                      {ag.is_real_local_model === true ? ' · Gerçek Yerel AI' : ag.is_real_local_model === false ? ' · Mock' : ''}
-                    </div>}
-                  </button>
-                ))}
-              </div>
-            )}
+                  )}
+                </>
+              );
+            })()}
           </div>
 
           {!preview && selectedAgent && (

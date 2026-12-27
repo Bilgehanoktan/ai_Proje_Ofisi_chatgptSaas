@@ -4,6 +4,12 @@ import dynamic from "next/dynamic";
 import React, { useEffect, useMemo, useState } from "react";
 import { createPortal } from "react-dom";
 import {
+  getActivityZoneColor,
+  getActivityZoneShortLabel,
+  resolveAgentActivityZone,
+  summarizeActivityZones,
+} from "../../../features/office/atrium3d/activityZones";
+import {
   computeTriageCounts,
   getVisualStatusLabel,
   resolveTriageBucket,
@@ -71,6 +77,8 @@ function TriageSidebar({
       ) : (
         agents.map((agent) => {
           const bucket = resolveTriageBucket(agent);
+          const zoneId = resolveAgentActivityZone(agent);
+          const zoneColor = getActivityZoneColor(zoneId);
           const badgeColor =
             bucket === "needs_you"
               ? "bg-red-500/20 text-red-300 border-red-500/40"
@@ -85,13 +93,21 @@ function TriageSidebar({
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="truncate text-sm font-medium text-slate-100">
-                  {agent.display_name || agent.agent_id}
+                  {redacted ? agent.agent_id : agent.display_name || agent.agent_id}
                 </span>
-                <span
-                  className={`shrink-0 rounded border px-1.5 py-0.5 text-[11px] ${badgeColor}`}
-                >
-                  {getVisualStatusLabel(agent)}
-                </span>
+                <div className="flex shrink-0 items-center gap-1">
+                  <span
+                    className="rounded-full border px-1.5 py-0.5 text-[10px]"
+                    style={{ borderColor: zoneColor, color: zoneColor }}
+                  >
+                    {getActivityZoneShortLabel(zoneId)}
+                  </span>
+                  <span
+                    className={`rounded border px-1.5 py-0.5 text-[11px] ${badgeColor}`}
+                  >
+                    {getVisualStatusLabel(agent)}
+                  </span>
+                </div>
               </div>
               {agent.task_summary && !redacted && (
                 <p className="mt-1 line-clamp-2 text-xs text-slate-400">
@@ -114,6 +130,7 @@ export function AtriumDynamicShell({
   const [redacted, setRedacted] = useState(false);
   const [themes, setThemes] = useState<AtriumThemeSummary[]>([]);
   const [selectedThemeId, setSelectedThemeId] = useState<string>("");
+  const [zoneFilter, setZoneFilter] = useState<"all" | "urgent" | "working" | "cafe_lounge" | "rag_library">("all");
 
   const { agents, connectionState } = useAtriumStream({
     apiBaseUrl,
@@ -125,6 +142,23 @@ export function AtriumDynamicShell({
     () => computeTriageCounts(sortedAgents),
     [sortedAgents]
   );
+  const zoneSummary = useMemo(
+    () => summarizeActivityZones(sortedAgents),
+    [sortedAgents]
+  );
+  const visibleSidebarAgents = useMemo(() => {
+    if (zoneFilter === "all") return sortedAgents;
+    return sortedAgents.filter((ag) => {
+      const z = resolveAgentActivityZone(ag);
+      if (zoneFilter === "urgent") {
+        return z === "ceo_approval_gate" || z === "diagnostics_bay";
+      }
+      if (zoneFilter === "working") {
+        return z === "department_desk" || z === "sandbox_lab" || z === "war_room";
+      }
+      return z === zoneFilter;
+    });
+  }, [sortedAgents, zoneFilter]);
 
   useAtriumTabBadge(counts, { redacted });
   const { pipMode, pipSupported, pipContainer, openPip } = useAtriumPip(
@@ -225,11 +259,40 @@ export function AtriumDynamicShell({
         </div>
         <aside className="rounded-xl border border-slate-800 bg-slate-950/60 p-3">
           <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400">
-            Öncelik Sırası (Needs you → Working → Finished)
+            Öncelik & Yaşam Alanları ({visibleSidebarAgents.length}/{sortedAgents.length})
           </h3>
-          <TriageSidebar agents={sortedAgents} redacted={redacted} />
+          <div className="mb-2.5 flex flex-wrap gap-1">
+            {([
+              { id: "all", label: `Tümü (${zoneSummary.total})` },
+              { id: "urgent", label: `Acil (${zoneSummary.ceo_approval_gate + zoneSummary.diagnostics_bay})` },
+              { id: "working", label: `Çalışıyor (${zoneSummary.department_desk + zoneSummary.sandbox_lab + zoneSummary.war_room})` },
+              { id: "cafe_lounge", label: `Kafe (${zoneSummary.cafe_lounge + zoneSummary.standby_pods})` },
+              { id: "rag_library", label: `Kütüphane (${zoneSummary.rag_library})` },
+            ] as const).map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setZoneFilter(tab.id)}
+                className={`rounded-full border px-2 py-0.5 text-[11px] ${
+                  zoneFilter === tab.id
+                    ? "border-sky-400 bg-sky-500/20 text-sky-200"
+                    : "border-slate-700 bg-slate-900/70 text-slate-300"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+          <TriageSidebar agents={visibleSidebarAgents} redacted={redacted} />
         </aside>
       </div>
+
+      <footer className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800/80 bg-slate-950/60 px-3 py-1.5 text-[11px] text-slate-300">
+        <span>
+          Yaşam Alanları: Kafe {zoneSummary.cafe_lounge} · Kütüphane {zoneSummary.rag_library} · Podlar {zoneSummary.standby_pods} · Onay Kapısı {zoneSummary.ceo_approval_gate} · Lab {zoneSummary.sandbox_lab} · Teşhis {zoneSummary.diagnostics_bay}
+        </span>
+        <span className="text-slate-400">RES-01 görsel yerleşim (Kernel salt-okunur)</span>
+      </footer>
 
       {pipMode === "document_pip" &&
         pipContainer &&
