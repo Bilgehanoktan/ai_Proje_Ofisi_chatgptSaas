@@ -2,21 +2,22 @@
 
 Bu dosya, bilgisayar başına geçildiğinde hiçbir adımın atlanmaması için oluşturulmuştur.
 
-## 1. Bilgisayar Başında Çalıştırılacak Toplu Test (`NOT_RUN`)
+## 1. Bilgisayar Başında Çalıştırılacak Toplu Test (Güncel — 27.12.2026)
 
 ```powershell
-# 1) Backend testleri (gorev akisi + Faz 19 + CEO operations router + 6 adaptor + D-01..D-04 guard + Faz 5 QA policy)
-cd C:\AIOS\ag-prod-multi-floor-20261220\product\ai-company-os-backend
-pytest tests/test_agent_task_flow_upgrade.py tests/test_faz19_ceo_command_and_catalog_267.py tests/test_ceo_operations_router.py tests/test_company_operational_adapters.py tests/test_authority_witness_guard_d01_d04.py tests/test_faz5_agent_action_policy.py -v
+# 1) Backend testleri (8 paket: gorev akisi + Faz 19 + CEO operations + 6 adaptor + web egress + KS/NS sozlesme sicili + D-01..D-04 guard + Faz 5 QA policy)
+cd E:\Projeler\AiOs\product\ai-company-os-backend
+E:\Projeler\AiOs\.venv\Scripts\python.exe -m unittest tests/test_agent_task_flow_upgrade.py tests/test_faz19_ceo_command_and_catalog_267.py tests/test_ceo_operations_router.py tests/test_company_operational_adapters.py tests/test_research_web_egress.py tests/test_ks_ns_contract_registry.py tests/test_authority_witness_guard_d01_d04.py tests/test_faz5_agent_action_policy.py -v
 
-# 2) Frontend: typecheck + gorev akisi + 23 bolgeli HQ + yonetici & kontrol paneli testleri + build
-cd C:\AIOS\ag-prod-multi-floor-20261220\product\ai-company-os-frontend
+# 2) Frontend: once calisan pilotu durdur, sonra typecheck + 21 test + build
+E:\Projeler\AiOs\durdur.bat
+cd E:\Projeler\AiOs\product\ai-company-os-frontend
 npm.cmd run typecheck
 node --test tests/agent-task-flow-viewer.test.cjs tests/atrium3d-hq-masterplan.test.cjs tests/executive-section-overview.test.cjs tests/executive-operational-panels.test.cjs
 npm.cmd run build
 
 # 3) Git durumu kontrol
-cd C:\AIOS\ag-prod-multi-floor-20261220
+cd E:\Projeler\AiOs
 git status -s
 ```
 
@@ -42,12 +43,13 @@ git status -s
 
 ## 3. Toplu Test Geçtikten Sonra Canlıya Bağlanacaklar (Unutulmayacaklar)
 
-- [ ] **Canlı PostgreSQL (`pg16`) & RLS Doğrulaması**: `test_h01_hold_*_pg16.py` serisini canlı PostgreSQL üzerinde çalıştır ve `authority_witness_candidate` DDL'ini uygula.
+- [x] **Canlı PostgreSQL (`pg16`) & RLS Doğrulaması**: `test_h01_hold_01_02`..`12` + `test_h01_multi_floor_office_pg16.py` (19/19 OK) ve `authority_witness_candidate` DDL (3/3 `FORCE RLS`) `127.0.0.1:55432` üzerinde doğrulandı.
 - [ ] **Gerçek Dış Witness / KMS**: `authority_witness_guard.py` içindeki `external_custody_verified` için ayrı yönetim alanlı dış witness bağlantısını kur.
-- [ ] **Pazar Araştırması Web İzin Listesi**: `research_web_egress.py` için izinli alan adlarını (`allowed_domains`) belirle, HTTP `transport` bağla ve `egress_enabled=True` aç; yerel testini (`test_research_web_egress.py`) ekle.
-- [ ] **Proaktif Öneri Döngüsünü CEO Router'a Bağla**: `proactive_advisor_loop.py` çıktılarını `ceo_command_router.py` ve `learning_policy_proposals` ile bağla.
-- [ ] **Canlı Maliyet Sayacı → FinanceStudio**: `live_usage_meter.py` çıktısını `FinanceStudio` ekranına bağla.
-- [ ] **H01 Bildirim Kanalı**: `h01_alert_notifier.py` için tercih edilen kanalı (Telegram / Slack / mobil bildirim) seçip `live_dispatch_enabled=True` ile aç.
-- [ ] **Belge Okuma & E-posta/Takvim Taslak Köprüsü**: `document_readonly_intake.py` ve `comms_readonly_adapter.py` için izinli klasör ve salt-okunur okuma bağlayıcısını ekle (gönderim daima H01 onaylı kalacak).
-- [ ] **3D Ofis Canlı Görsel İnceleme**: `Atrium3D_Baslat.bat` ile tarayıcıda açıp etiket okunabilirliği, ışık dengesi ve kamera açılarını kontrol et.
-- [ ] **GitHub Push**: Tüm testler yeşil olunca `feature/faz18-multi-agent-multi-floor-20261220` dalına commit + push yap.
+- [x] **Pazar Araştırması Web İzin Listesi & Güvenli Taşıyıcı**: `research_web_egress.py` için DNS/redirect SSRF korumalı `build_safe_http_get_transport` ve `tests/test_research_web_egress.py` eklendi (canlıda `egress_enabled=True` H01 opt-in ile açılır).
+- [x] **Proaktif Öneri Döngüsü → CEO Router**: `ceo_operations_router.py` dinamik `errored_agents` / `stale_tasks_over_24h` okumalarıyla bağlandı.
+- [x] **Canlı Maliyet Sayacı → FinanceStudio**: `LiveBudgetMeterPanel` + güncellenmiş `FinanceStudio.tsx` başlığı bağlandı.
+- [x] **H01 Bildirim Kanalı (Telegram / Slack)**: `h01_alert_notifier.py` env göndericileri ve `ceo_operations_router.py` `_NOTIFIER` / `notify_h01_event` bağlandı (canlı gönderim için `AICOS_H01_LIVE_ALERT_DISPATCH=1` + env anahtarları gerekir).
+- [x] **KS-C1..C8 / NS-C1..C8 Sözleşme Çakışması**: `contracts/registry/KS_NS_COLLISION_RESOLUTION_V1.json`, `app/core/contracts/ks_ns_registry.py` ve `tests/test_ks_ns_contract_registry.py` eklendi.
+- [ ] **Belge Okuma & E-posta/Takvim Taslak Köprüsü**: `document_readonly_intake.py` ve `comms_readonly_adapter.py` için ikili dosya metin çıkarımı ve salt-okunur kutu bağlayıcısını ekle (gönderim daima H01 onaylı kalacak).
+- [ ] **3D Ofis Canlı Görsel İnceleme**: `baslat.bat` sonrası tarayıcıda açıp (`localStorage.removeItem('aios.atrium.prefs')` ile bir kez sıfırlayarak) Aşama 2–4 düzeltmelerini doğrula.
+- [ ] **GitHub Push**: Tüm testler ve build yeşil olunca `feature/faz18-multi-agent-multi-floor-20261220` dalına commit + push yap.
