@@ -208,6 +208,61 @@ class CeoOperationsRouterTests(unittest.TestCase):
         self.assertFalse(list_res.json()["auto_execute"])
         self.assertTrue(any(r["routine_id"] == "custom-eng-digest" for r in list_res.json()["routines"]))
 
+    def test_playbook_builder_and_isolated_python_sandbox_endpoints(self) -> None:
+        state_res = self.client.get("/api/v1/ceo/operations/state")
+        self.assertEqual(state_res.status_code, 200)
+        ps = state_res.json()["playbooks_summary"]
+        self.assertGreaterEqual(ps["total_playbooks"], 2)
+        self.assertTrue(ps["sandbox_authorization_required"])
+        self.assertFalse(ps["network_access"])
+        self.assertFalse(ps["filesystem_access"])
+
+        # Direct sandbox eval: unauthorized -> 403 HOLD
+        unauth = self.client.post(
+            "/api/v1/ceo/operations/sandbox/eval",
+            json={"code": "result = 6 * 7", "sandbox_authorized": False},
+        )
+        self.assertEqual(unauth.status_code, 403)
+        self.assertEqual(unauth.json()["outcome"], "HOLD")
+
+        # Direct sandbox eval: unsafe import -> 422 DENY
+        unsafe = self.client.post(
+            "/api/v1/ceo/operations/sandbox/eval",
+            json={"code": "import os\nresult = 1", "sandbox_authorized": True},
+        )
+        self.assertEqual(unsafe.status_code, 422)
+        self.assertEqual(unsafe.json()["outcome"], "DENY")
+
+        # Direct sandbox eval: authorized pure calculation -> 200 OK
+        ok_eval = self.client.post(
+            "/api/v1/ceo/operations/sandbox/eval",
+            json={
+                "code": "result = round(inputs['a'] * inputs['b'], 2)",
+                "inputs": {"a": 12.5, "b": 4},
+                "sandbox_authorized": True,
+            },
+        )
+        self.assertEqual(ok_eval.status_code, 200)
+        self.assertEqual(ok_eval.json()["result"], 50.0)
+        self.assertFalse(ok_eval.json()["network_access"])
+
+        # Playbook dry-run requires sandbox_authorized=True
+        pb_hold = self.client.post(
+            "/api/v1/ceo/operations/playbooks/monthly-budget-variance/run",
+            json={"inputs": {"planned_usd": 1000, "actual_usd": 800}, "sandbox_authorized": False},
+        )
+        self.assertEqual(pb_hold.status_code, 403)
+
+        pb_ok = self.client.post(
+            "/api/v1/ceo/operations/playbooks/monthly-budget-variance/run",
+            json={"inputs": {"planned_usd": 1000, "actual_usd": 800}, "sandbox_authorized": True},
+        )
+        self.assertEqual(pb_ok.status_code, 200)
+        self.assertEqual(pb_ok.json()["status"], "COMPLETED_DRY_RUN")
+        self.assertEqual(pb_ok.json()["step_results"][0]["result"]["variance_usd"], 200.0)
+        self.assertFalse(pb_ok.json()["auto_execute"])
+        self.assertTrue(pb_ok.json()["h01_approval_required"])
+
 
 if __name__ == "__main__":
     unittest.main()

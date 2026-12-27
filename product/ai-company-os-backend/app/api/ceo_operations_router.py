@@ -48,6 +48,11 @@ from app.engines.integrations.h01_alert_notifier import (
 from app.engines.knowledge_engine.artifact_archive import VersionedArtifactArchive
 from app.engines.knowledge_engine.corporate_rag import CorporateRagIndex, RagAccessError
 from app.engines.security.pii_and_injection_guard import scan_and_sanitize_untrusted_text
+from app.engines.skill_engine.playbook_sandbox import (
+    IsolatedPythonSandbox,
+    PlaybookRegistry,
+    PlaybookSandboxError,
+)
 
 router = APIRouter(prefix="/api/v1/ceo/operations", tags=["ceo-operations"])
 _NO_STORE = {"Cache-Control": "no-store"}
@@ -151,6 +156,22 @@ def _routine_state_path() -> pathlib.Path | None:
 
 _ROUTINES = CompanyRoutineScheduler(storage_path=_routine_state_path())
 _ROUTINES.seed_default_routines(tenant_id="default-ceo-tenant")
+
+
+def _playbooks_state_path() -> pathlib.Path | None:
+    override = os.environ.get("AICOS_PLAYBOOKS_STATE_PATH")
+    if override is not None:
+        val = override.strip()
+        return None if val.lower() in ("", "off", "none") else pathlib.Path(val)
+    if "unittest" in sys.modules or "pytest" in sys.modules:
+        return None
+    repo_root = pathlib.Path(__file__).resolve().parents[4]
+    return repo_root / ".local-runtime" / "company_playbooks.json"
+
+
+_SANDBOX = IsolatedPythonSandbox()
+_PLAYBOOKS = PlaybookRegistry(storage_path=_playbooks_state_path(), sandbox=_SANDBOX)
+_PLAYBOOKS.seed_default_playbooks(tenant_id="default-ceo-tenant")
 
 
 def _load_ops_state() -> None:
@@ -310,6 +331,7 @@ def _build_state_payload() -> dict[str, Any]:
             "department_acl_enforced": True,
         },
         "routines_summary": _ROUTINES.summary(tenant_id="default-ceo-tenant"),
+        "playbooks_summary": _PLAYBOOKS.summary(tenant_id="default-ceo-tenant"),
         "auto_execute": False,
         "decision_owner": "human-ceo-h01",
     }
@@ -713,6 +735,98 @@ def run_company_routine_preview(routine_id: str) -> JSONResponse:
         status_code=200,
         headers=_NO_STORE,
     )
+
+
+@router.get("/playbooks")
+def list_company_playbooks() -> JSONResponse:
+    with _LOCK:
+        playbooks = _PLAYBOOKS.list_playbooks(tenant_id="default-ceo-tenant")
+        summary = _PLAYBOOKS.summary(tenant_id="default-ceo-tenant")
+    return JSONResponse(
+        {
+            "source": "live_backend",
+            "summary": summary,
+            "playbooks": playbooks,
+            "auto_execute": False,
+            "h01_approval_required": True,
+        },
+        status_code=200,
+        headers=_NO_STORE,
+    )
+
+
+@router.post("/playbooks")
+def create_company_playbook(body: dict[str, Any]) -> JSONResponse:
+    if not isinstance(body, dict):
+        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
+    with _LOCK:
+        try:
+            pb = _PLAYBOOKS.create_playbook(
+                tenant_id="default-ceo-tenant",
+                playbook_id=body.get("playbook_id", ""),
+                title=body.get("title", ""),
+                department_slug=body.get("department_slug", ""),
+                description=body.get("description", ""),
+                steps=body.get("steps", []),
+            )
+        except PlaybookSandboxError as exc:
+            return JSONResponse(
+                {"outcome": exc.decision, "reason": exc.code, "detail": exc.detail},
+                status_code=422,
+                headers=_NO_STORE,
+            )
+    return JSONResponse(
+        {"outcome": "PLAYBOOK_CREATED", "playbook": pb, "auto_execute": False, "h01_approval_required": True},
+        status_code=201,
+        headers=_NO_STORE,
+    )
+
+
+@router.post("/playbooks/{playbook_id}/run")
+def run_company_playbook_dry_run(playbook_id: str, body: dict[str, Any] | None = None) -> JSONResponse:
+    payload = body if isinstance(body, dict) else {}
+    inputs = payload.get("inputs") if isinstance(payload.get("inputs"), dict) else {}
+    sandbox_authorized = payload.get("sandbox_authorized", False) is True
+    with _LOCK:
+        try:
+            run = _PLAYBOOKS.run_playbook_dry_run(
+                tenant_id="default-ceo-tenant",
+                playbook_id=playbook_id,
+                inputs=inputs,
+                sandbox_authorized=sandbox_authorized,
+            )
+        except PlaybookSandboxError as exc:
+            if exc.decision == "NOT_FOUND":
+                status = 404
+            elif exc.decision == "HOLD":
+                status = 403
+            else:
+                status = 422
+            return JSONResponse(
+                {"outcome": exc.decision, "reason": exc.code, "detail": exc.detail},
+                status_code=status,
+                headers=_NO_STORE,
+            )
+    return JSONResponse({"outcome": "OK", **run}, status_code=200, headers=_NO_STORE)
+
+
+@router.post("/sandbox/eval")
+def evaluate_isolated_python_sandbox(body: dict[str, Any]) -> JSONResponse:
+    if not isinstance(body, dict):
+        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
+    code = body.get("code", "")
+    inputs = body.get("inputs") if isinstance(body.get("inputs"), dict) else {}
+    sandbox_authorized = body.get("sandbox_authorized", False) is True
+    try:
+        res = _SANDBOX.execute(code, inputs=inputs, sandbox_authorized=sandbox_authorized)
+    except PlaybookSandboxError as exc:
+        status = 403 if exc.decision == "HOLD" else 422
+        return JSONResponse(
+            {"outcome": exc.decision, "reason": exc.code, "detail": exc.detail},
+            status_code=status,
+            headers=_NO_STORE,
+        )
+    return JSONResponse({"outcome": res.status, **asdict(res)}, status_code=200, headers=_NO_STORE)
 
 
 def record_workflow_usage(stages: list[dict[str, Any]]) -> int:
