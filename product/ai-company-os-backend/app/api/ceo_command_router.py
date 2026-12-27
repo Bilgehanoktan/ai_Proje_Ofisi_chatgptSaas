@@ -239,6 +239,23 @@ def ceo_hire_department_leads(body: dict[str, Any] | None = None) -> JSONRespons
         return _err(exc)
 
 
+@router.post("/catalog/hire-all")
+@transactional
+def ceo_hire_all_catalog(session: Session, body: dict[str, Any] | None = None) -> JSONResponse:
+    payload = body if isinstance(body, dict) else {}
+    if payload.get("approver_principal_id", session.principal) != session.principal:
+        raise HTTPException(403, "APPROVER_MISMATCH")
+    reason = str(payload.get("reason", "ceo_dec22a_activate_all_267")).strip() or "ceo_dec22a_activate_all_267"
+    try:
+        res = session.ceo.hire_all_catalog_agents(
+            approver_principal_id=session.principal,
+            reason=reason,
+        )
+        return JSONResponse(res, status_code=200, headers=_NO_STORE)
+    except MultiFloorEngineError as exc:
+        return _err(exc)
+
+
 def _sync_operations_meter(stages: list[dict[str, Any]]) -> None:
     try:
         from app.api.ceo_operations_router import record_workflow_usage

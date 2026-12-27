@@ -572,6 +572,7 @@ export function buildUnifiedHqLayer(
   if (!isSyntheticPreview) {
     // Map real live agents across all ACTIVE floors into their canonical HQ zones (no duplicates, no fake agents)
     const seenIds = new Set<string>();
+    const liveByZone = new Map<string, Office3DAgent[]>();
     for (const fl of liveLayers) {
       for (const ag of fl.agents) {
         if (seenIds.has(ag.agent_instance_id)) continue;
@@ -579,21 +580,37 @@ export function buildUnifiedHqLayer(
         const zoneId = catalogZones?.get(ag.agent_instance_id) ?? resolveHqZoneId(
           `${ag.department_name ?? ''} ${ag.agent_instance_id ?? ''} ${ag.role ?? ''} ${ag.room_id ?? ''}`
         );
-        const z = HQ_ZONE_BY_ID.get(zoneId) ?? HQ_ZONES_23[0];
-        const countInZone = perZoneCounter.get(zoneId) ?? 0;
-        perZoneCounter.set(zoneId, countInZone + 1);
-        const zoneStations = stations.filter(s => s.room_id === zoneId);
-        const st = zoneStations[countInZone % Math.max(1, zoneStations.length)];
+        const bucket = liveByZone.get(zoneId) ?? [];
+        bucket.push(ag);
+        liveByZone.set(zoneId, bucket);
+      }
+    }
+    for (const [zoneId, zoneAgents] of liveByZone) {
+      const z = HQ_ZONE_BY_ID.get(zoneId) ?? HQ_ZONES_23[0];
+      const zoneStations = stations.filter(s => s.room_id === zoneId);
+      const useGrid = zoneAgents.length > zoneStations.length;
+      const cols = useGrid ? Math.max(2, Math.ceil(Math.sqrt((zoneAgents.length * z.w) / Math.max(0.5, z.h)))) : 1;
+      const rows = useGrid ? Math.max(1, Math.ceil(zoneAgents.length / cols)) : 1;
+      for (let i = 0; i < zoneAgents.length; i += 1) {
+        const ag = zoneAgents[i];
+        const st = zoneStations[i % Math.max(1, zoneStations.length)];
+        const ax = useGrid
+          ? Number((z.x + 0.22 + ((i % cols) + 0.5) * (Math.max(0.4, z.w - 0.44) / cols)).toFixed(2))
+          : (st ? st.anchor_x : z.x + z.w / 2);
+        const ay = useGrid
+          ? Number((z.y + 0.22 + (Math.floor(i / cols) + 0.5) * (Math.max(0.4, z.h - 0.44) / rows)).toFixed(2))
+          : (st ? st.anchor_y + 0.25 : z.y + z.h / 2);
         agents.push({
           ...ag,
           floor_id: 'hq-unified',
           room_id: zoneId,
           station_id: st?.station_id ?? `hq-st-${zoneId}-1`,
           department_color: z.targetColor,
-          anchor_x: st ? st.anchor_x : z.x + z.w / 2,
-          anchor_y: st ? st.anchor_y + 0.25 : z.y + z.h / 2,
+          anchor_x: ax,
+          anchor_y: ay,
         });
       }
+      perZoneCounter.set(zoneId, zoneAgents.length);
     }
   } else {
     // Synthetic preview scale: 8, 50, or 267 (18 department managers placed first so Prototype Risk #2 never occurs)

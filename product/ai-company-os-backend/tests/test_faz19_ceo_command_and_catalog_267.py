@@ -186,6 +186,37 @@ class Faz19CeoCommandAndCatalog267Tests(unittest.TestCase):
         depts = set(wf["departments_touched"])
         self.assertTrue(any(d in depts for d in ("dept-marketing", "dept-security", "dept-finance")))
 
+    def test_06_hire_all_267_catalog_agents_idempotent_across_18_departments(self) -> None:
+        r1 = self.client.post(
+            "/api/v1/ceo/catalog/hire-all",
+            json={"reason": "test_activate_all_267"},
+        )
+        self.assertEqual(r1.status_code, 200, r1.text)
+        body1 = r1.json()
+        self.assertEqual(body1["outcome"], "HIRED_ALL_CATALOG_267")
+        self.assertEqual(body1["total_active_in_office"], 267)
+        self.assertEqual(body1["hired_count"], 259)
+        self.assertEqual(body1["skipped_already_active"], 8)
+        self.assertEqual(body1["departments_active_count"], 18)
+        self.assertEqual(sum(body1["by_department"].values()), 267)
+        self.assertFalse(body1["spend_allowed"])
+        self.assertFalse(body1["external_egress"])
+
+        # Idempotent second call: zero new hires, still exact 267 active
+        r2 = self.client.post(
+            "/api/v1/ceo/catalog/hire-all",
+            json={"reason": "test_activate_all_267_repeat"},
+        )
+        self.assertEqual(r2.status_code, 200, r2.text)
+        body2 = r2.json()
+        self.assertEqual(body2["hired_count"], 0)
+        self.assertEqual(body2["total_active_in_office"], 267)
+
+        # Office overview reflects all 267 live public agents
+        ov = self.client.get("/api/v1/office/world/overview")
+        self.assertEqual(ov.status_code, 200, ov.text)
+        self.assertEqual(ov.json()["visible_agent_count"], 267)
+
 
 if __name__ == "__main__":
     unittest.main()

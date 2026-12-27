@@ -1321,7 +1321,13 @@ export default function MultiFloorOfficeCenter({
         {/* Right Column: Floor Agent List + Selected Agent Context & Cross-Floor Transfer */}
         <div style={{display: 'grid', gap: '0.65rem', alignContent: 'start'}}>
           {roster.hq && hqWing && (
-            <HqRosterPanel roster={roster} wing={hqWing} selected={selectedAgentId} onSelect={setSelectedAgentId} />
+            <HqRosterPanel
+              roster={roster}
+              wing={hqWing}
+              selected={selectedAgentId}
+              onSelect={setSelectedAgentId}
+              onActivatedAll={!preview && !isSyntheticPreview ? () => refreshWorld(selectedFloorId) : undefined}
+            />
           )}
           <div className="item" data-testid="floor-agent-list">
             {(() => {

@@ -27,6 +27,7 @@ const ALLOWED_POST_PATTERNS = [
   /^operations\/(plan|halt|resume)$/,
   /^catalog\/recommend$/,
   /^catalog\/hire-department-leads$/,
+  /^catalog\/hire-all$/,
   /^catalog\/agents\/[a-zA-Z0-9_-]+\/hire$/,
   /^directives\/dispatch$/,
   /^directives\/simulate$/,
@@ -89,7 +90,12 @@ export async function POST(request: Request, context: {params: Promise<{path: st
   }
   try {
     const raw = await request.text();
-    const timeoutMs = rel === 'directives/dispatch' || rel.endsWith('/revise') ? 480000 : 10000;
+    const timeoutMs =
+      rel === 'directives/dispatch' || rel.endsWith('/revise')
+        ? 480000
+        : rel === 'catalog/hire-all'
+          ? 30000
+          : 10000;
     const res = await fetch(`${localBackendOrigin()}/api/v1/ceo/${rel}`, {
       method: 'POST',
       headers: {...companyAuth(request), 'Content-Type': 'application/json', Accept: 'application/json'},

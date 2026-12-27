@@ -94,3 +94,41 @@ test('Partial pages, conflicting identities and rejected reads never produce a p
     await assert.rejects(load('hqRoster', fetch).readOfficeCatalog(new AbortController().signal));
   }
 });
+
+test('267 live assigned agents distribute cleanly inside all 18 department zones without stacking', () => {
+  const allAssigned = [];
+  const zoneMap = new Map();
+  let idx = 0;
+  for (const z of HQ_ZONES_23.filter(z => z.wing !== 'core')) {
+    for (let i = 0; i < z.roleCapacity; i += 1) {
+      const id = `agent-live-${++idx}`;
+      allAssigned.push({
+        agent_instance_id: id,
+        display_name: `Live ${z.name} ${i + 1}`,
+        role: z.catalogCode,
+        department_name: z.name,
+        floor_id: 'floor-1',
+        room_id: 'room-backend',
+        station_id: `st-${id}`,
+        anchor_x: 1,
+        anchor_y: 1,
+        operational_state: 'IDLE',
+        last_tokens: 0,
+      });
+      zoneMap.set(id, z.id);
+    }
+  }
+  const hq = buildUnifiedHqLayer([{agents: allAssigned}], false, undefined, zoneMap);
+  assert.equal(hq.agents.length, 267);
+  const coords = new Set();
+  for (const ag of hq.agents) {
+    const z = HQ_ZONES_23.find(z => z.id === ag.room_id);
+    assert.ok(z && z.wing !== 'core');
+    assert.ok(ag.anchor_x > z.x && ag.anchor_x < z.x + z.w);
+    assert.ok(ag.anchor_y > z.y && ag.anchor_y < z.y + z.h);
+    coords.add(`${ag.room_id}:${ag.anchor_x},${ag.anchor_y}`);
+  }
+  assert.equal(coords.size, 267);
+  const proxySrc = fs.readFileSync(path.join(__dirname, '..', 'app', 'api', 'ceo', '[...path]', 'route.ts'), 'utf8');
+  assert.match(proxySrc, /catalog\\\/hire-all/);
+});

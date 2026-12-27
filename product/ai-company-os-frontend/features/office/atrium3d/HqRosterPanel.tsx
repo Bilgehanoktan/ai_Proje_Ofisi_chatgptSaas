@@ -38,15 +38,42 @@ function normalize(text: string) {
   return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replaceAll('ı', 'i');
 }
 
-export default function HqRosterPanel({roster, wing, selected, onSelect}: {
+export default function HqRosterPanel({roster, wing, selected, onSelect, onActivatedAll}: {
   roster: ReturnType<typeof useHqRoster>;
   wing: HqWingFilter;
   selected: string | null;
   onSelect: (id: string | null) => void;
+  onActivatedAll?: () => void | Promise<void>;
 }) {
   const [query, setQuery] = useState('');
   const [limit, setLimit] = useState(20);
+  const [activatingAll, setActivatingAll] = useState(false);
+  const [activateFeedback, setActivateFeedback] = useState<string | null>(null);
   useEffect(() => {setQuery(''); setLimit(20);}, [wing, roster.enabled]);
+  const handleActivateAll = async () => {
+    if (activatingAll) return;
+    setActivatingAll(true);
+    setActivateFeedback(null);
+    try {
+      const res = await fetch('/api/ceo/catalog/hire-all', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({reason: 'ceo_dec22a_activate_all_267'}),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setActivateFeedback(`Aktifleştirme reddedildi (${res.status}): ${data?.detail ?? data?.reason ?? 'Bilinmeyen hata'}`);
+        return;
+      }
+      setActivateFeedback(`+${data.hired_count ?? 0} uzman aktif edildi · Toplam ${data.total_active_in_office ?? 267} ajan`);
+      if (onActivatedAll) await onActivatedAll();
+      roster.reload();
+    } catch {
+      setActivateFeedback('Sunucuya erişilemedi · Tekrar deneyin');
+    } finally {
+      setActivatingAll(false);
+    }
+  };
   const members = (roster.hq?.agents ?? []).filter(a => isZoneVisibleForWing(a.room_id, wing));
   const assigned = members.filter(a => !isTemplate(a)).length;
   const term = normalize(query.trim());
@@ -58,6 +85,20 @@ export default function HqRosterPanel({roster, wing, selected, onSelect}: {
       <div style={{fontSize: '0.78rem', marginBlock: 6}} aria-live="polite">
         {assigned} atanmış · {members.length - assigned} katalog rolü
       </div>
+      {roster.templates > 0 && onActivatedAll && (
+        <div style={{marginBottom: 8, display: 'grid', gap: 4}}>
+          <button
+            type="button"
+            disabled={activatingAll}
+            onClick={() => void handleActivateAll()}
+            data-testid="hq-activate-all-267"
+            style={{fontSize: '0.76rem', fontWeight: 700, padding: '6px 10px', borderRadius: 6}}
+          >
+            {activatingAll ? '267 ajan aktif ediliyor…' : `Tüm 267 Ajanı Aktif Et (+${roster.templates})`}
+          </button>
+          {activateFeedback && <small style={{opacity: 0.9}}>{activateFeedback}</small>}
+        </div>
+      )}
       {roster.loading ? <small>Katalog yükleniyor…</small> : roster.failed ? (
         <button type="button" onClick={roster.reload}>Katalog alınamadı · Tekrar dene</button>
       ) : (

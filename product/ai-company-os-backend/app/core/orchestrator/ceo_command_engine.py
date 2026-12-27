@@ -550,6 +550,81 @@ class CeoCommandService:
                 "hired_agents": hired_now,
             }
 
+    def hire_all_catalog_agents(
+        self,
+        *,
+        approver_principal_id: str = "human-ceo-h01",
+        reason: str = "ceo_dec22a_activate_all_267",
+    ) -> dict[str, Any]:
+        """H01 DEC-22A governed admission of all 267 catalog specialists into active floors & departments."""
+        if not approver_principal_id or not approver_principal_id.strip():
+            raise MultiFloorEngineError("DEC22A_CEO_APPROVER_REQUIRED", status_code=403)
+        template_to_floor = {
+            "CORE_OPERATIONS": "floor-0",
+            "ENGINEERING_HUB": "floor-1",
+            "RESEARCH_PRODUCT": "floor-1",
+            "BUSINESS_OPERATIONS": "floor-2",
+            "SECURITY_COMPLIANCE": "floor-2",
+            "SPECIALIZED_LABS": "floor-2",
+        }
+        with self._lock:
+            floor3 = self.world.floors.get("floor-3")
+            if floor3 and floor3.get("lifecycle") == "ACTIVE" and floor3.get("visibility_scope") == "PUBLIC":
+                template_to_floor["SPECIALIZED_LABS"] = "floor-3"
+            dept_template_by_slug = {d.slug: d.recommended_floor_template for d in DEPARTMENTS_18}
+            hired_now: list[dict[str, Any]] = []
+            skipped = 0
+            for item in MASTER_AGENT_CATALOG_267:
+                cid = item["catalog_id"]
+                if cid in self.hired_catalog_map:
+                    skipped += 1
+                    continue
+                tpl = dept_template_by_slug.get(item["department_slug"], "ENGINEERING_HUB")
+                target_floor = template_to_floor.get(tpl, "floor-1")
+                res = self.hire_catalog_agent(
+                    catalog_id=cid,
+                    target_floor_id=target_floor,
+                    approver_principal_id=approver_principal_id,
+                    reason=reason,
+                    _persist=False,
+                )
+                if not res.get("already_active"):
+                    if not any(r.get("catalog_id") == cid for r in self._hired_records):
+                        self._hired_records.append({
+                            "catalog_id": cid,
+                            "target_floor_id": target_floor,
+                            "approver_principal_id": approver_principal_id,
+                            "reason": reason,
+                        })
+                    hired_now.append({
+                        "catalog_id": cid,
+                        "agent_instance_id": res["agent_instance_id"],
+                        "display_name": item["display_name"],
+                        "department_slug": item["department_slug"],
+                        "department_name": item["department_name"],
+                        "floor_id": target_floor,
+                    })
+                else:
+                    skipped += 1
+            persisted = self._save_persisted_hires()
+            by_department: dict[str, int] = {}
+            for cid in self.hired_catalog_map:
+                cat = CATALOG_BY_ID.get(cid)
+                if cat:
+                    slug = cat["department_slug"]
+                    by_department[slug] = by_department.get(slug, 0) + 1
+            return {
+                "outcome": "HIRED_ALL_CATALOG_267",
+                "hired_count": len(hired_now),
+                "skipped_already_active": skipped,
+                "total_active_in_office": len(self.hired_catalog_map),
+                "departments_active_count": len(by_department),
+                "by_department": by_department,
+                "persisted": persisted,
+                "spend_allowed": False,
+                "external_egress": False,
+            }
+
     def dispatch_ceo_directive(
         self,
         *,
