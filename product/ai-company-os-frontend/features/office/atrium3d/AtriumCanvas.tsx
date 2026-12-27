@@ -210,7 +210,7 @@ export default function AtriumCanvas({
   onSelectFloor,
   onWebGLFallback,
   dataSource,
-  freshness = 'FRESH',
+  freshness = 'UNKNOWN',
   activeRevision = 'rev-1',
   lastAppliedSeq = 0,
   capacityReport,
@@ -1192,7 +1192,8 @@ export default function AtriumCanvas({
         >
           {effectiveSource === 'SYNTHETIC_PREVIEW'
             ? 'SENTETİK · SALT OKUNUR'
-            : `CANLI · ${freshness} · ${activeRevision} · seq ${lastAppliedSeq}`}
+            : freshness === 'FRESH' ? `CANLI · ${activeRevision} · seq ${lastAppliedSeq}`
+            : freshness === 'STALE' ? 'ESKİ VERİ · BAĞLANTIYI KONTROL ET' : 'VERİ BEKLENİYOR'}
         </span>
 
         <div style={{display: 'inline-flex', gap: '4px'}}>

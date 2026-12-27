@@ -116,6 +116,7 @@ export function Atrium3DSceneAdapter({
   agents,
   theme,
   redacted,
+  freshness = 'UNKNOWN',
 }: AtriumSceneProps) {
   const [webglFallbackReason, setWebglFallbackReason] = useState<string | null>(
     null
@@ -157,7 +158,7 @@ export function Atrium3DSceneAdapter({
         selectedAgentId={selectedAgentId}
         isSyntheticPreview={false}
         dataSource="LIVE_SNAPSHOT"
-        freshness="FRESH"
+        freshness={freshness}
         onSelectAgent={(aid, fid) => {
           setSelectedAgentId(aid);
           if (fid && fid !== "hq-unified") {

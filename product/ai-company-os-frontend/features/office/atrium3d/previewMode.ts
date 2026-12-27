@@ -17,11 +17,11 @@ export const OFFICE_PREVIEW_POLICIES: Readonly<Record<'atrium3d' | 'atelier', Of
     badgeLabel: 'SENTETİK ÖNİZLEME · SALT OKUNUR · CANLI API KAPALI',
   }),
   atelier: Object.freeze({
-    readOnly: false,
-    allowLiveApi: true,
-    allowMutations: true,
-    syntheticData: false,
-    badgeLabel: 'ATELIER ÖNİZLEME',
+    readOnly: true,
+    allowLiveApi: false,
+    allowMutations: false,
+    syntheticData: true,
+    badgeLabel: 'ATELIER · ÖRNEK · SALT OKUNUR',
   }),
 });
 

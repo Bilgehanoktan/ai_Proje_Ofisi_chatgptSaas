@@ -69,6 +69,7 @@ type WorldOverview = {
   building_id: string;
   building_name: string;
   active_revision: string;
+  action_context?: {actor_principal_id: string; evidence_by_agent: Record<string, string>};
   asset_bundle_version: string;
   last_applied_seq: number;
   floor_count: number;
@@ -265,7 +266,7 @@ export default function MultiFloorOfficeCenter({
   previewMode?: OfficePreviewMode;
 }) {
   const uid = useId();
-  const [preview, setPreview] = useState(false);
+  const [preview, setPreview] = useState(previewMode === 'atelier');
   const [sampleRoute, setSampleRoute] = useState<RouteStep[]>([]);
   const isSyntheticPreview = isSyntheticAtriumPreview(previewMode);
   const [overview, setOverview] = useState<WorldOverview | null>(null);
@@ -424,10 +425,10 @@ export default function MultiFloorOfficeCenter({
     }
     void refreshWorld('floor-0');
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isSyntheticPreview, syntheticScenario]);
+  }, [isSyntheticPreview, previewMode, syntheticScenario]);
 
   useEffect(() => {
-    if (new URLSearchParams(window.location.search).get('preview') === 'atelier') return;
+    if (isSyntheticPreview || previewMode === 'atelier') return;
     let cursor=0, stopped=false, running=false;
     const controller = new AbortController();
     const sync = async () => {
@@ -437,7 +438,12 @@ export default function MultiFloorOfficeCenter({
         const response=await fetch('/api/office/projection?since='+cursor,
           {cache:'no-store',signal:controller.signal});
         if (!response.ok) {
-          if (!stopped && (response.status===401 || response.status===403)) setOverview(null);
+          if (!stopped) setConnectivity('STALE');
+          if (!stopped && (response.status===401 || response.status===403)) {
+            setOverview(null);
+            setFloorCache({});
+            setFloorSnapshot(null);
+          }
           cursor=0;
           return;
         }
@@ -447,7 +453,7 @@ export default function MultiFloorOfficeCenter({
           await refreshWorld(selectedFloorId);
           cursor=projection.last_seq;
         }
-      } catch {cursor=0;}
+      } catch {cursor=0; if (!stopped) setConnectivity('STALE');}
       finally {running=false;}
     };
     const timer=window.setInterval(sync,5000);
@@ -460,7 +466,7 @@ export default function MultiFloorOfficeCenter({
       window.removeEventListener('online',sync);
       document.removeEventListener('visibilitychange',sync);
     };
-  },[refreshWorld,selectedFloorId]);
+  },[refreshWorld,selectedFloorId,isSyntheticPreview,previewMode]);
 
   // B-AT-16: Switching floor clears prior floor visual state & lazy-loads ONLY selected floor snapshot
   async function handleSelectFloor(floorId: string) {
@@ -650,11 +656,15 @@ export default function MultiFloorOfficeCenter({
     setErrorMsg(null);
     setStatusMsg(null);
     try {
-      const actorPrincipalId = action === 'retry' ? 'human-operator-office' : 'human-h01-approver';
+      const actorPrincipalId =
+        overview.action_context?.actor_principal_id ??
+        (action === 'retry' ? 'human-operator-office' : 'human-h01-approver');
       const reason = `office_ui_${action}_${agent.agent_instance_id}`;
-      const evidenceDigest = await computeSha256EvidenceDigest(
-        `${agent.agent_instance_id}:${action}:${overview.active_revision}:${agent.operational_state}`
-      );
+      const evidenceDigest =
+        overview.action_context?.evidence_by_agent?.[agent.agent_instance_id] ??
+        (await computeSha256EvidenceDigest(
+          `${agent.agent_instance_id}:${action}:${overview.active_revision}:${agent.operational_state}`
+        ));
       const result = await executeAuthorizedAgentAction({
         agentInstanceId: agent.agent_instance_id,
         action,
@@ -781,12 +791,12 @@ export default function MultiFloorOfficeCenter({
       adaptOfficeSnapshotsToAtrium({
         layers: layers3D,
         portals: overview?.portals,
-        isSyntheticPreview,
+        isSyntheticPreview: isSyntheticPreview || preview,
         connectivity,
         activeRevision: overview?.active_revision,
         lastAppliedSeq: overview?.last_applied_seq,
       }),
-    [layers3D, overview, isSyntheticPreview, connectivity]
+    [layers3D, overview, isSyntheticPreview, preview, connectivity]
   );
 
   // SVG scale: 12 cols x 8 rows -> 720 x 480 (60px per cell)

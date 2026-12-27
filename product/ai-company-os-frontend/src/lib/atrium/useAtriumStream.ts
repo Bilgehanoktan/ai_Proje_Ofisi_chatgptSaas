@@ -51,7 +51,8 @@ function normalizeStreamAgent(raw: Record<string, unknown>, idx: number): Atrium
 }
 
 function normalizeProjectionPayload(raw: AtriumProjectionPayload): AtriumProjectionPayload {
-  const rawAgents = Array.isArray(raw.agents) ? raw.agents : [];
+  if (!raw || !Array.isArray(raw.agents)) throw new Error('MISSING_AGENTS');
+  const rawAgents = raw.agents;
   return {
     ...raw,
     agents: rawAgents.map((item, idx) =>
@@ -77,10 +78,14 @@ export function useAtriumStream(options: UseAtriumStreamOptions = {}) {
   const [connectionState, setConnectionState] =
     useState<AtriumConnectionState>("connecting");
   const [lastError, setLastError] = useState<string | null>(null);
+  const [receivedAt, setReceivedAt] = useState<number | null>(null);
   const pollTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     let active = true;
+    setProjection(null);
+    setReceivedAt(null);
+    setLastError(null);
     let eventSource: EventSource | null = null;
 
     const query = redacted ? "?redacted=true" : "?redacted=false";
@@ -107,6 +112,7 @@ export function useAtriumStream(options: UseAtriumStreamOptions = {}) {
           (await res.json()) as AtriumProjectionPayload
         );
         if (active) {
+          setReceivedAt(Date.now());
           setProjection(data);
           setLastError(null);
         }
@@ -132,12 +138,13 @@ export function useAtriumStream(options: UseAtriumStreamOptions = {}) {
           JSON.parse(raw) as AtriumProjectionPayload
         );
         if (active) {
+          setReceivedAt(Date.now());
           setProjection(parsed);
           setConnectionState("live");
           setLastError(null);
         }
       } catch {
-        // Ignore malformed frame; wait for next resync/projection event.
+        if (active) setLastError('INVALID_PROJECTION');
       }
     };
 
@@ -182,6 +189,7 @@ export function useAtriumStream(options: UseAtriumStreamOptions = {}) {
     projection,
     agents: projection?.agents ?? [],
     connectionState,
+    receivedAt,
     lastError,
   };
 }
