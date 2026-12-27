@@ -24,6 +24,42 @@ export interface UseAtriumStreamOptions {
   pollFallbackMs?: number;
 }
 
+function normalizeStreamAgent(raw: Record<string, unknown>, idx: number): AtriumAgentState {
+  const agentId =
+    (typeof raw.agent_id === "string" && raw.agent_id.trim()) ||
+    (typeof raw.agent_instance_id === "string" && raw.agent_instance_id.trim()) ||
+    `agent-${idx + 1}`;
+  const status =
+    (typeof raw.status === "string" && raw.status.trim()) ||
+    (typeof raw.operational_state === "string" && raw.operational_state.trim()) ||
+    (typeof raw.ui_state === "string" && raw.ui_state.trim()) ||
+    "IDLE";
+  const displayName =
+    typeof raw.display_name === "string" && raw.display_name.trim()
+      ? raw.display_name
+      : agentId;
+  return {
+    ...(raw as Partial<AtriumAgentState>),
+    agent_id: agentId,
+    display_name: displayName,
+    status,
+    floor_id:
+      typeof raw.floor_id === "string" && raw.floor_id.trim()
+        ? raw.floor_id
+        : "floor-0",
+  };
+}
+
+function normalizeProjectionPayload(raw: AtriumProjectionPayload): AtriumProjectionPayload {
+  const rawAgents = Array.isArray(raw.agents) ? raw.agents : [];
+  return {
+    ...raw,
+    agents: rawAgents.map((item, idx) =>
+      normalizeStreamAgent((item ?? {}) as unknown as Record<string, unknown>, idx)
+    ),
+  };
+}
+
 /**
  * Connects to PR-1 SSE endpoint `/api/v1/office/stream?redacted=<bool>` with
  * automatic RES-02 fallback polling to `/api/v1/office/projection`.
@@ -67,7 +103,9 @@ export function useAtriumStream(options: UseAtriumStreamOptions = {}) {
         if (!res.ok) {
           throw new Error(`HTTP ${res.status}`);
         }
-        const data = (await res.json()) as AtriumProjectionPayload;
+        const data = normalizeProjectionPayload(
+          (await res.json()) as AtriumProjectionPayload
+        );
         if (active) {
           setProjection(data);
           setLastError(null);
@@ -90,7 +128,9 @@ export function useAtriumStream(options: UseAtriumStreamOptions = {}) {
 
     const handlePayload = (raw: string) => {
       try {
-        const parsed = JSON.parse(raw) as AtriumProjectionPayload;
+        const parsed = normalizeProjectionPayload(
+          JSON.parse(raw) as AtriumProjectionPayload
+        );
         if (active) {
           setProjection(parsed);
           setConnectionState("live");

@@ -604,7 +604,7 @@ export default function AtriumCanvas({
       const w = canvas.clientWidth || 960;
       const h = canvas.clientHeight || 520;
       const selId = selectedAgentIdRef.current;
-      const candidates = focusedFloorLayer.agents.filter(
+      const priorityCandidates = focusedFloorLayer.agents.filter(
         ag =>
           ag.agent_instance_id === selId ||
           ag.operational_state === 'APPROVAL_PENDING' ||
@@ -612,6 +612,10 @@ export default function AtriumCanvas({
           ag.operational_state === 'BLOCKED' ||
           ag.operational_state === 'RUNNING'
       );
+      const candidates =
+        priorityCandidates.length > 0
+          ? priorityCandidates
+          : focusedFloorLayer.agents;
       const capped = candidates.slice(0, 8);
       if (selId && !capped.some(c => c.agent_instance_id === selId)) {
         const selAgent = focusedFloorLayer.agents.find(a => a.agent_instance_id === selId);
