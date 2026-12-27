@@ -873,6 +873,36 @@ class MultiFloorWorldService:
                 authorized_floors=self._authorized_floor_ids(allowed_scopes),
             )
 
+    def build_action_context(
+        self,
+        *,
+        actor_principal_id: str,
+        allowed_scopes: frozenset[str] = frozenset({"PUBLIC"}),
+    ) -> dict[str, Any]:
+        """Return server-authoritative principal & per-agent SHA-256 evidence digests for visible agents."""
+        from app.engines.office_engine.agent_action_policy import compute_agent_evidence_digest
+
+        with self._lock:
+            evidence_by_agent: dict[str, str] = {}
+            for aid, ag in self.agents.items():
+                if ag.get("visibility_scope") not in allowed_scopes:
+                    continue
+                digest = ag.get("last_evidence_digest")
+                if not isinstance(digest, str) or not digest.startswith("sha256:"):
+                    digest = compute_agent_evidence_digest(
+                        agent_instance_id=aid,
+                        operational_state=str(ag.get("operational_state", "IDLE")),
+                        layout_revision=self.active_revision,
+                        last_workitem_id=ag.get("last_workitem_id"),
+                        active_run_id=ag.get("active_run_id"),
+                        last_decision_evidence_digest=ag.get("last_decision_evidence_digest"),
+                    )
+                evidence_by_agent[aid] = digest
+            return {
+                "actor_principal_id": actor_principal_id,
+                "evidence_by_agent": evidence_by_agent,
+            }
+
     def execute_agent_action(
         self,
         *,
@@ -885,12 +915,26 @@ class MultiFloorWorldService:
         allowed_scopes: frozenset[str] = frozenset({"PUBLIC"}),
     ) -> dict[str, Any]:
         """Faz 5 — Authorized APPROVE / REJECT / RETRY with Policy Engine & SHA-256 evidence verification."""
-        from app.engines.office_engine.agent_action_policy import evaluate_agent_action_policy
+        from app.engines.office_engine.agent_action_policy import (
+            compute_agent_evidence_digest,
+            evaluate_agent_action_policy,
+        )
 
         with self._lock:
             ag = self.agents.get(agent_instance_id)
             if ag is None or ag["visibility_scope"] not in allowed_scopes:
                 raise MultiFloorEngineError("AGENT_NOT_FOUND", status_code=404)
+
+            expected_digest = ag.get("last_evidence_digest")
+            if not isinstance(expected_digest, str) or not expected_digest.startswith("sha256:"):
+                expected_digest = compute_agent_evidence_digest(
+                    agent_instance_id=agent_instance_id,
+                    operational_state=str(ag.get("operational_state", "IDLE")),
+                    layout_revision=self.active_revision,
+                    last_workitem_id=ag.get("last_workitem_id"),
+                    active_run_id=ag.get("active_run_id"),
+                    last_decision_evidence_digest=ag.get("last_decision_evidence_digest"),
+                )
 
             verdict = evaluate_agent_action_policy(
                 agent_instance_id=agent_instance_id,
@@ -901,11 +945,12 @@ class MultiFloorWorldService:
                 reason=reason,
                 expected_layout_revision=expected_layout_revision,
                 active_layout_revision=self.active_revision,
-                expected_evidence_digest=ag.get("last_evidence_digest"),
+                expected_evidence_digest=expected_digest,
             )
 
             ag["operational_state"] = verdict.next_state
             ag["last_decision_evidence_digest"] = verdict.decision_evidence_digest
+            ag["last_evidence_digest"] = None
 
             plc = self.placements.get(agent_instance_id)
             floor_id = plc["floor_id"] if plc and plc.get("active") else "floor-0"

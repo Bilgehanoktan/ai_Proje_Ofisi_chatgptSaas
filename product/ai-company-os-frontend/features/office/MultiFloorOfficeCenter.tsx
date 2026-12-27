@@ -15,7 +15,6 @@ import {
 } from './atrium3d/syntheticFixture';
 import {adaptOfficeSnapshotsToAtrium} from './atrium3d/officeDataAdapter';
 import {
-  computeSha256EvidenceDigest,
   executeAuthorizedAgentAction,
   type AuthorizedAgentActionType,
 } from './atrium3d/agentActionClient';
@@ -660,15 +659,13 @@ export default function MultiFloorOfficeCenter({
     setErrorMsg(null);
     setStatusMsg(null);
     try {
-      const actorPrincipalId =
-        overview.action_context?.actor_principal_id ??
-        (action === 'retry' ? 'human-operator-office' : 'human-h01-approver');
+      const actorPrincipalId = overview.action_context?.actor_principal_id?.trim() ?? '';
+      const evidenceDigest = overview.action_context?.evidence_by_agent?.[agent.agent_instance_id]?.trim() ?? '';
+      if (!actorPrincipalId || !evidenceDigest) {
+        setErrorMsg('ACTION_CONTEXT_UNAVAILABLE');
+        return {ok: false, reason: 'ACTION_CONTEXT_UNAVAILABLE'};
+      }
       const reason = `office_ui_${action}_${agent.agent_instance_id}`;
-      const evidenceDigest =
-        overview.action_context?.evidence_by_agent?.[agent.agent_instance_id] ??
-        (await computeSha256EvidenceDigest(
-          `${agent.agent_instance_id}:${action}:${overview.active_revision}:${agent.operational_state}`
-        ));
       const result = await executeAuthorizedAgentAction({
         agentInstanceId: agent.agent_instance_id,
         action,

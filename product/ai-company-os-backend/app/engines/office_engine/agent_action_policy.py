@@ -48,6 +48,30 @@ def is_valid_sha256_digest(value: object) -> bool:
     return isinstance(value, str) and bool(_SHA256_RE.match(value.strip()))
 
 
+def compute_agent_evidence_digest(
+    *,
+    agent_instance_id: str,
+    operational_state: str,
+    layout_revision: str,
+    last_workitem_id: str | None = None,
+    active_run_id: str | None = None,
+    last_decision_evidence_digest: str | None = None,
+) -> str:
+    canonical = json.dumps(
+        {
+            "active_run_id": active_run_id or "",
+            "agent_instance_id": agent_instance_id,
+            "last_decision_evidence_digest": last_decision_evidence_digest or "",
+            "last_workitem_id": last_workitem_id or "",
+            "layout_revision": layout_revision,
+            "operational_state": (operational_state or "IDLE").strip().upper(),
+        },
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode("utf-8")
+    return f"sha256:{hashlib.sha256(canonical).hexdigest()}"
+
+
 def compute_decision_evidence_digest(
     *,
     agent_instance_id: str,

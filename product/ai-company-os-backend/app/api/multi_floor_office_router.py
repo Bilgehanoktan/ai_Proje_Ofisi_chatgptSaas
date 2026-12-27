@@ -127,6 +127,10 @@ def world_overview(
 ) -> JSONResponse:
     scopes = _resolve_visibility_scopes(request)
     data = session.ceo.world.get_world_overview(allowed_scopes=scopes)
+    data["action_context"] = session.ceo.world.build_action_context(
+        actor_principal_id=session.principal,
+        allowed_scopes=scopes,
+    )
     prepared = prepare_office_response(data, redacted=redacted)
     return JSONResponse(prepared, status_code=200, headers=_NO_STORE)
 
@@ -514,7 +518,13 @@ def list_multi_agent_runs(session: Session) -> JSONResponse:
     )
 
 
-def _handle_agent_action(agent_instance_id: str, action: str, body: dict[str, Any], request: Request) -> JSONResponse:
+def _handle_agent_action(
+    session: Session,
+    agent_instance_id: str,
+    action: str,
+    body: dict[str, Any],
+    request: Request,
+) -> JSONResponse:
     if not isinstance(body, dict):
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
     actor = body.get("actor_principal_id")
@@ -532,12 +542,23 @@ def _handle_agent_action(agent_instance_id: str, action: str, body: dict[str, An
             status_code=422,
             headers=_NO_STORE,
         )
+    if actor.strip() != session.principal:
+        return JSONResponse(
+            {
+                "outcome": "DENIED",
+                "reason": "ACTOR_PRINCIPAL_MISMATCH_DENY",
+                "spend_allowed": False,
+                "external_egress": False,
+            },
+            status_code=403,
+            headers=_NO_STORE,
+        )
     scopes = _resolve_visibility_scopes(request)
     try:
-        res = _WORLD_SERVICE.execute_agent_action(
+        res = session.ceo.world.execute_agent_action(
             agent_instance_id=agent_instance_id.strip(),
             action=action,
-            actor_principal_id=actor.strip(),
+            actor_principal_id=session.principal,
             evidence_digest=evidence_digest.strip(),
             reason=reason.strip(),
             expected_layout_revision=expected_rev.strip(),
@@ -549,15 +570,24 @@ def _handle_agent_action(agent_instance_id: str, action: str, body: dict[str, An
 
 
 @router.post("/agents/{agent_instance_id}/approve")
-def approve_agent_action(agent_instance_id: str, body: dict[str, Any], request: Request) -> JSONResponse:
-    return _handle_agent_action(agent_instance_id, "APPROVE", body, request)
+@transactional
+def approve_agent_action(
+    session: Session, agent_instance_id: str, body: dict[str, Any], request: Request
+) -> JSONResponse:
+    return _handle_agent_action(session, agent_instance_id, "APPROVE", body, request)
 
 
 @router.post("/agents/{agent_instance_id}/reject")
-def reject_agent_action(agent_instance_id: str, body: dict[str, Any], request: Request) -> JSONResponse:
-    return _handle_agent_action(agent_instance_id, "REJECT", body, request)
+@transactional
+def reject_agent_action(
+    session: Session, agent_instance_id: str, body: dict[str, Any], request: Request
+) -> JSONResponse:
+    return _handle_agent_action(session, agent_instance_id, "REJECT", body, request)
 
 
 @router.post("/agents/{agent_instance_id}/retry")
-def retry_agent_action(agent_instance_id: str, body: dict[str, Any], request: Request) -> JSONResponse:
-    return _handle_agent_action(agent_instance_id, "RETRY", body, request)
+@transactional
+def retry_agent_action(
+    session: Session, agent_instance_id: str, body: dict[str, Any], request: Request
+) -> JSONResponse:
+    return _handle_agent_action(session, agent_instance_id, "RETRY", body, request)
