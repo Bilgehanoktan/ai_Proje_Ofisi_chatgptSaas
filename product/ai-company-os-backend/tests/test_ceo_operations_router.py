@@ -158,6 +158,56 @@ class CeoOperationsRouterTests(unittest.TestCase):
         self.assertEqual(docs_ok.status_code, 200)
         self.assertEqual([d["doc_id"] for d in docs_ok.json()["documents"]], ["rag-fin-2026"])
 
+    def test_scheduled_company_routines_endpoints_are_fail_closed(self) -> None:
+        state_res = self.client.get("/api/v1/ceo/operations/state")
+        self.assertEqual(state_res.status_code, 200)
+        rs = state_res.json()["routines_summary"]
+        self.assertGreaterEqual(rs["total_routines"], 3)
+        self.assertFalse(rs["auto_execute"])
+        self.assertTrue(rs["h01_approval_required"])
+        self.assertFalse(rs["outbound_send_allowed"])
+
+        # Create a custom routine
+        created = self.client.post(
+            "/api/v1/ceo/operations/routines",
+            json={
+                "routine_id": "custom-eng-digest",
+                "title": "Mühendislik Günlük Özeti",
+                "routine_kind": "department_digest",
+                "department_slug": "engineering",
+                "cadence": "daily",
+            },
+        )
+        self.assertEqual(created.status_code, 201)
+        self.assertEqual(created.json()["outcome"], "ROUTINE_CREATED")
+        self.assertFalse(created.json()["auto_execute"])
+
+        # Manual preview run produces COMPLETED_DRAFT with fail-closed locks
+        run_res = self.client.post("/api/v1/ceo/operations/routines/custom-eng-digest/run")
+        self.assertEqual(run_res.status_code, 200)
+        run_data = run_res.json()["run"]
+        self.assertEqual(run_data["status"], "COMPLETED_DRAFT")
+        self.assertFalse(run_data["auto_execute"])
+        self.assertTrue(run_data["h01_approval_required"])
+
+        # Pause routine -> manual run returns SKIPPED_PAUSED
+        pause_res = self.client.post(
+            "/api/v1/ceo/operations/routines/custom-eng-digest/pause",
+            json={"paused": True},
+        )
+        self.assertEqual(pause_res.status_code, 200)
+        self.assertTrue(pause_res.json()["routine"]["paused"])
+
+        skipped_res = self.client.post("/api/v1/ceo/operations/routines/custom-eng-digest/run")
+        self.assertEqual(skipped_res.status_code, 200)
+        self.assertEqual(skipped_res.json()["run"]["status"], "SKIPPED_PAUSED")
+
+        # List endpoint includes routines and recent_runs
+        list_res = self.client.get("/api/v1/ceo/operations/routines")
+        self.assertEqual(list_res.status_code, 200)
+        self.assertFalse(list_res.json()["auto_execute"])
+        self.assertTrue(any(r["routine_id"] == "custom-eng-digest" for r in list_res.json()["routines"]))
+
 
 if __name__ == "__main__":
     unittest.main()

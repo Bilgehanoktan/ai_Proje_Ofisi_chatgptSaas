@@ -30,6 +30,10 @@ from app.core.orchestrator.proactive_advisor_loop import (
     AdvisorSignalSnapshot,
     ProactiveAdvisorLoop,
 )
+from app.core.orchestrator.scheduled_company_routines import (
+    CompanyRoutineScheduler,
+    RoutineSchedulerError,
+)
 from app.engines.budget_engine.live_usage_meter import LiveUsageMeter
 from app.engines.integrations.comms_readonly_adapter import CommsAdapterError, ReadOnlyCommsAdapter
 from app.engines.integrations.document_readonly_intake import ALLOWED_EXTENSIONS
@@ -132,6 +136,21 @@ def _sanitize_rag_text(text: str) -> str:
 
 
 _RAG = CorporateRagIndex(storage_path=_rag_index_path(), sanitizer_fn=_sanitize_rag_text)
+
+
+def _routine_state_path() -> pathlib.Path | None:
+    override = os.environ.get("AICOS_ROUTINES_STATE_PATH")
+    if override is not None:
+        val = override.strip()
+        return None if val.lower() in ("", "off", "none") else pathlib.Path(val)
+    if "unittest" in sys.modules or "pytest" in sys.modules:
+        return None
+    repo_root = pathlib.Path(__file__).resolve().parents[4]
+    return repo_root / ".local-runtime" / "company_routines.json"
+
+
+_ROUTINES = CompanyRoutineScheduler(storage_path=_routine_state_path())
+_ROUTINES.seed_default_routines(tenant_id="default-ceo-tenant")
 
 
 def _load_ops_state() -> None:
@@ -290,6 +309,7 @@ def _build_state_payload() -> dict[str, Any]:
             "tenant_isolated": True,
             "department_acl_enforced": True,
         },
+        "routines_summary": _ROUTINES.summary(tenant_id="default-ceo-tenant"),
         "auto_execute": False,
         "decision_owner": "human-ceo-h01",
     }
@@ -560,6 +580,136 @@ def list_corporate_rag_documents(
             )
     return JSONResponse(
         {"outcome": "OK", "count": len(docs), "documents": docs},
+        status_code=200,
+        headers=_NO_STORE,
+    )
+
+
+def _routine_live_context() -> dict[str, Any]:
+    summary = get_ceo_service().get_ceo_summary()
+    meter_snap = _BUDGET_METER.finance_snapshot()
+    return {
+        "pending_decisions_count": int(summary.get("pending_decisions_count", 0) or 0),
+        "active_office_agents": int(summary.get("active_office_agents", 0) or 0),
+        "errored_agents": int(summary.get("errored_agents_count", summary.get("errored_agents", 0)) or 0),
+        "budget_used_ratio": float(meter_snap.get("used_ratio", 0.0) or 0.0),
+        "indexed_rag_documents": sum(1 for (tid, _did) in _RAG._docs if tid == "default-ceo-tenant"),
+    }
+
+
+@router.get("/routines")
+def list_company_routines(limit: int = 20) -> JSONResponse:
+    with _LOCK:
+        routines = _ROUTINES.list_routines(tenant_id="default-ceo-tenant")
+        recent_runs = _ROUTINES.list_runs(tenant_id="default-ceo-tenant", limit=limit)
+        summary = _ROUTINES.summary(tenant_id="default-ceo-tenant")
+    return JSONResponse(
+        {
+            "source": "live_backend",
+            "summary": summary,
+            "routines": routines,
+            "recent_runs": recent_runs,
+            "auto_execute": False,
+            "h01_approval_required": True,
+        },
+        status_code=200,
+        headers=_NO_STORE,
+    )
+
+
+@router.post("/routines")
+def create_company_routine(body: dict[str, Any]) -> JSONResponse:
+    if not isinstance(body, dict):
+        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
+    with _LOCK:
+        try:
+            routine = _ROUTINES.create_routine(
+                tenant_id="default-ceo-tenant",
+                routine_id=body.get("routine_id", ""),
+                title=body.get("title", ""),
+                routine_kind=body.get("routine_kind", ""),
+                department_slug=body.get("department_slug", ""),
+                cadence=body.get("cadence", ""),
+                interval_minutes=body.get("interval_minutes"),
+                enabled=body.get("enabled", True),
+                metadata=body.get("metadata") if isinstance(body.get("metadata"), dict) else None,
+            )
+        except RoutineSchedulerError as exc:
+            return JSONResponse(
+                {"outcome": exc.decision, "reason": exc.code, "detail": exc.detail},
+                status_code=422,
+                headers=_NO_STORE,
+            )
+    return JSONResponse(
+        {"outcome": "ROUTINE_CREATED", "routine": routine, "auto_execute": False, "h01_approval_required": True},
+        status_code=201,
+        headers=_NO_STORE,
+    )
+
+
+@router.post("/routines/tick")
+def tick_due_company_routines(body: dict[str, Any] | None = None) -> JSONResponse:
+    now_epoch = body.get("now_epoch") if isinstance(body, dict) else None
+    if now_epoch is not None and type(now_epoch) is not int:
+        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_NOW_EPOCH"}, status_code=422, headers=_NO_STORE)
+    with _LOCK:
+        executed = _ROUTINES.run_due_routines(
+            tenant_id="default-ceo-tenant",
+            now_epoch=now_epoch,
+            context_provider=_routine_live_context,
+        )
+    return JSONResponse(
+        {
+            "outcome": "OK",
+            "executed_count": len(executed),
+            "runs": executed,
+            "auto_execute": False,
+            "h01_approval_required": True,
+        },
+        status_code=200,
+        headers=_NO_STORE,
+    )
+
+
+@router.post("/routines/{routine_id}/pause")
+def set_company_routine_paused(routine_id: str, body: dict[str, Any]) -> JSONResponse:
+    if not isinstance(body, dict) or type(body.get("paused")) is not bool:
+        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_PAUSED_FLAG"}, status_code=422, headers=_NO_STORE)
+    with _LOCK:
+        try:
+            routine = _ROUTINES.set_paused(
+                tenant_id="default-ceo-tenant",
+                routine_id=routine_id,
+                paused=body["paused"],
+            )
+        except RoutineSchedulerError as exc:
+            status = 404 if exc.decision == "NOT_FOUND" else 422
+            return JSONResponse(
+                {"outcome": exc.decision, "reason": exc.code, "detail": exc.detail},
+                status_code=status,
+                headers=_NO_STORE,
+            )
+    return JSONResponse({"outcome": "UPDATED", "routine": routine}, status_code=200, headers=_NO_STORE)
+
+
+@router.post("/routines/{routine_id}/run")
+def run_company_routine_preview(routine_id: str) -> JSONResponse:
+    with _LOCK:
+        try:
+            run_rec = _ROUTINES.run_routine_now(
+                tenant_id="default-ceo-tenant",
+                routine_id=routine_id,
+                context_provider=_routine_live_context,
+            )
+        except RoutineSchedulerError as exc:
+            status = 404 if exc.decision == "NOT_FOUND" else 422
+            return JSONResponse(
+                {"outcome": exc.decision, "reason": exc.code, "detail": exc.detail},
+                status_code=status,
+                headers=_NO_STORE,
+            )
+    return JSONResponse(
+        {"outcome": "OK", "run": run_rec, "auto_execute": False, "h01_approval_required": True},
         status_code=200,
         headers=_NO_STORE,
     )
