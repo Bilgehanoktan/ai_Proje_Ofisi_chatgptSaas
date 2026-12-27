@@ -26,7 +26,13 @@ from app.core.orchestrator.agent_catalog_267 import (
     recommend_specialists_for_directive,
 )
 from app.core.orchestrator.multi_agent_system import MultiFloorWorldService
+from app.engines.integrations.document_readonly_intake import (
+    DocumentIntakeError,
+    format_attachments_context,
+    sanitize_inline_attachments,
+)
 from app.engines.model_gateway.local_adapters import LocalModelGatewayRouter
+from app.engines.security.pii_and_injection_guard import scan_and_sanitize_untrusted_text
 from app.engines.office_engine.multi_floor_graph import MultiFloorEngineError
 
 
@@ -45,13 +51,17 @@ class CeoCommandService:
 
     world: MultiFloorWorldService
     _lock: threading.RLock = field(default_factory=threading.RLock, repr=False)
+    state_file_path: str | None = None
     hired_catalog_map: dict[str, str] = field(default_factory=dict)  # catalog_id -> live agent_instance_id
     pending_workitems: dict[str, dict[str, Any]] = field(default_factory=dict)
+    _hired_records: list[dict[str, str]] = field(default_factory=list)
     directives: list[dict[str, Any]] = field(default_factory=list)
     decisions: dict[str, dict[str, Any]] = field(default_factory=dict)
     operations_halted: bool = False
     halt_reason: str | None = None
     operation_plans: list[dict[str, Any]] = field(default_factory=list)
+    live_events: list[dict[str, Any]] = field(default_factory=list)
+    _live_event_seq: int = 0
 
     def __post_init__(self) -> None:
         # Bind the 8 already-bootstrapped active multi-floor agents to their catalog entries
@@ -60,8 +70,82 @@ class CeoCommandService:
             if live_id and live_id in self.world.agents:
                 self.hired_catalog_map[item["catalog_id"]] = live_id
 
+        if self.state_file_path:
+            self._load_persisted_hires()
+
         if not self.decisions:
             self._seed_initial_decisions()
+
+    def _load_persisted_hires(self) -> None:
+        if not self.state_file_path:
+            return
+        try:
+            import pathlib
+            p = pathlib.Path(self.state_file_path)
+            if not p.exists():
+                self.hire_department_leads(
+                    approver_principal_id="human-ceo-h01",
+                    reason="ceo_auto_seed_18_departments_v3",
+                    per_department=3,
+                )
+                return
+            data = json.loads(p.read_text(encoding="utf-8"))
+            items = data.get("hired", []) if isinstance(data, dict) else []
+            for entry in items:
+                cid = str(entry.get("catalog_id", "")).strip()
+                fid = str(entry.get("target_floor_id", "floor-1")).strip() or "floor-1"
+                approver = str(entry.get("approver_principal_id", "human-ceo-h01")).strip() or "human-ceo-h01"
+                reason = str(entry.get("reason", "restored_dec22a_hire")).strip() or "restored_dec22a_hire"
+                if cid and cid not in self.hired_catalog_map and cid in CATALOG_BY_ID:
+                    try:
+                        self.hire_catalog_agent(
+                            catalog_id=cid,
+                            target_floor_id=fid,
+                            approver_principal_id=approver,
+                            reason=reason,
+                            _persist=False,
+                        )
+                        self._hired_records.append({
+                            "catalog_id": cid,
+                            "target_floor_id": fid,
+                            "approver_principal_id": approver,
+                            "reason": reason,
+                        })
+                    except MultiFloorEngineError:
+                        continue
+            if isinstance(data, dict):
+                saved_dirs = data.get("directives")
+                if isinstance(saved_dirs, list):
+                    self.directives = [d for d in saved_dirs if isinstance(d, dict)][-50:]
+                saved_decs = data.get("decisions")
+                if isinstance(saved_decs, dict) and saved_decs:
+                    self.decisions = {str(k): v for k, v in saved_decs.items() if isinstance(v, dict)}
+                if int(data.get("version", 1)) < 3:
+                    self.hire_department_leads(
+                        approver_principal_id="human-ceo-h01",
+                        reason="ceo_auto_seed_18_departments_v3",
+                        per_department=3,
+                    )
+        except Exception:
+            pass
+
+    def _save_persisted_hires(self) -> bool:
+        if not self.state_file_path:
+            return False
+        try:
+            import pathlib
+            p = pathlib.Path(self.state_file_path)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            payload = {
+                "version": 3,
+                "hired": self._hired_records,
+                "directives": self.directives[-50:],
+                "decisions": self.decisions,
+            }
+            p.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+            return True
+        except Exception:
+            return False
 
     def _seed_initial_decisions(self) -> None:
         now = _now_epoch()
@@ -256,6 +340,7 @@ class CeoCommandService:
         target_floor_id: str = "floor-1",
         approver_principal_id: str = "human-ceo-h01",
         reason: str = "ceo_dec22a_admission",
+        _persist: bool = True,
     ) -> dict[str, Any]:
         """Governed DEC-22A admission & placement of a specialist from the 267-agent catalog."""
         with self._lock:
@@ -296,26 +381,47 @@ class CeoCommandService:
                     p["station_id"] for p in self.world.placements.values()
                     if p["active"] and p["floor_id"] == target_floor_id
                 }
+                active_work_room_ids = {
+                    r["room_id"]
+                    for (rfid, _), r in self.world.rooms.items()
+                    if rfid == target_floor_id
+                    and r.get("lifecycle") == "ACTIVE"
+                    and r["room_type"] not in ("BRIEFING", "RESERVE")
+                }
                 free_st = next(
                     (
                         s for (sfid, sid), s in self.world.stations.items()
-                        if sfid == target_floor_id and sid not in occupied_stations and s["station_type"] == "WORKSTATION"
+                        if sfid == target_floor_id
+                        and sid not in occupied_stations
+                        and s["station_type"] == "WORKSTATION"
+                        and s["room_id"] in active_work_room_ids
                     ),
                     None,
                 )
                 if free_st is None:
-                    # Allocate an expansion desk inside an active room on that floor
+                    # Allocate an expansion desk inside an active work room on that floor
                     work_rooms = [
                         r for (rfid, _), r in self.world.rooms.items()
-                        if rfid == target_floor_id and r["room_type"] not in ("BRIEFING", "RESERVE")
+                        if rfid == target_floor_id
+                        and r.get("lifecycle") == "ACTIVE"
+                        and r["room_type"] not in ("BRIEFING", "RESERVE")
                     ]
                     if not work_rooms:
                         raise MultiFloorEngineError("TARGET_FLOOR_NO_WORK_ROOM", status_code=409)
                     rm = work_rooms[len(occupied_stations) % len(work_rooms)]
                     idx = len(self.world.stations) + 1
+                    room_station_count = sum(
+                        1 for (sfid, _), st in self.world.stations.items()
+                        if sfid == target_floor_id and st.get("room_id") == rm["room_id"]
+                    )
+                    cols = max(2, int(rm["w"]))
+                    rows = max(2, int(rm["h"]))
+                    slot = room_station_count
+                    col_i = slot % cols
+                    row_i = (slot // cols) % rows
+                    ax = round(rm["x"] + 0.45 + (col_i / max(1, cols - 1)) * max(0.6, rm["w"] - 0.9), 2)
+                    ay = round(rm["y"] + 0.45 + (row_i / max(1, rows - 1)) * max(0.6, rm["h"] - 0.9), 2)
                     new_sid = f"st-{rm['room_id']}-exp-{idx}"
-                    ax = rm["x"] + (idx % max(1, rm["w"]))
-                    ay = rm["y"] + ((idx // max(1, rm["w"])) % max(1, rm["h"]))
                     free_st = {
                         "station_id": new_sid,
                         "floor_id": target_floor_id,
@@ -350,6 +456,16 @@ class CeoCommandService:
                     approval_id=approver_principal_id,
                     reason=f"catalog_id={catalog_id}; {reason}",
                 )
+                persisted = False
+                if _persist:
+                    if not any(r.get("catalog_id") == catalog_id for r in self._hired_records):
+                        self._hired_records.append({
+                            "catalog_id": catalog_id,
+                            "target_floor_id": target_floor_id,
+                            "approver_principal_id": approver_principal_id,
+                            "reason": reason,
+                        })
+                    persisted = self._save_persisted_hires()
                 return {
                     "already_active": False,
                     "catalog_id": catalog_id,
@@ -360,11 +476,79 @@ class CeoCommandService:
                     "room_id": free_st["room_id"],
                     "station_id": free_st["station_id"],
                     "dec22a_admitted": True,
+                    "persisted": persisted,
                     "spend_allowed": False,
                     "external_egress": False,
                     "agent": created["agent"],
                     "placement": created["placement"],
                 }
+
+    def hire_department_leads(
+        self,
+        *,
+        approver_principal_id: str = "human-ceo-h01",
+        reason: str = "ceo_dec22a_18_department_leads",
+        per_department: int = 3,
+    ) -> dict[str, Any]:
+        """H01 DEC-22A admission of active specialists per department across all 18 departments."""
+        if not approver_principal_id or not approver_principal_id.strip():
+            raise MultiFloorEngineError("DEC22A_CEO_APPROVER_REQUIRED", status_code=403)
+        target_per_dept = max(1, min(6, int(per_department))) if per_department else 1
+        with self._lock:
+            dept_counts: dict[str, int] = {}
+            for cid in self.hired_catalog_map:
+                if cid in CATALOG_BY_ID:
+                    sl = CATALOG_BY_ID[cid]["department_slug"]
+                    dept_counts[sl] = dept_counts.get(sl, 0) + 1
+            hired_now: list[dict[str, Any]] = []
+            skipped = 0
+            floor_cycle = ["floor-1", "floor-2", "floor-0"]
+            for idx, dep in enumerate(DEPARTMENTS_18):
+                slug = dep.slug
+                existing_cnt = dept_counts.get(slug, 0)
+                if existing_cnt >= target_per_dept:
+                    skipped += 1
+                    continue
+                needed = target_per_dept - existing_cnt
+                candidates = [
+                    a for a in MASTER_AGENT_CATALOG_267
+                    if a["department_slug"] == slug and a["catalog_id"] not in self.hired_catalog_map
+                ]
+                # Prioritize LEAD first, then SPECIALIST/CORE
+                candidates.sort(key=lambda a: (0 if a.get("tier") == "LEAD" else 1, int(a.get("catalog_index", 999))))
+                for pick_i, candidate in enumerate(candidates[:needed]):
+                    target_floor = floor_cycle[(idx + pick_i) % len(floor_cycle)]
+                    res = self.hire_catalog_agent(
+                        catalog_id=candidate["catalog_id"],
+                        target_floor_id=target_floor,
+                        approver_principal_id=approver_principal_id,
+                        reason=reason,
+                        _persist=False,
+                    )
+                    if not res.get("already_active"):
+                        if not any(r.get("catalog_id") == candidate["catalog_id"] for r in self._hired_records):
+                            self._hired_records.append({
+                                "catalog_id": candidate["catalog_id"],
+                                "target_floor_id": target_floor,
+                                "approver_principal_id": approver_principal_id,
+                                "reason": reason,
+                            })
+                        hired_now.append({
+                            "catalog_id": candidate["catalog_id"],
+                            "display_name": candidate["display_name"],
+                            "department_name": candidate["department_name"],
+                            "floor_id": target_floor,
+                        })
+            persisted = self._save_persisted_hires()
+            return {
+                "outcome": "HIRED_DEPARTMENT_LEADS",
+                "hired_count": len(hired_now),
+                "skipped_already_active": skipped,
+                "total_active_in_office": len(self.hired_catalog_map),
+                "persisted": persisted,
+                "spend_allowed": False,
+                "hired_agents": hired_now,
+            }
 
     def dispatch_ceo_directive(
         self,
@@ -380,6 +564,10 @@ class CeoCommandService:
         workitem_id: str | None = None,
         agent_budget_limit_micro_usd: int | None = None,
         task_budget_limit_micro_usd: int | None = None,
+        revision_of_directive_id: str | None = None,
+        revision_note: str | None = None,
+        revision_number: int = 1,
+        attachments: list[dict[str, Any]] | None = None,
     ) -> dict[str, Any]:
         """Execute a CEO strategic directive across active floors and generate a CEO-03 Decision Box item."""
         if self.operations_halted:
@@ -388,6 +576,25 @@ class CeoCommandService:
             raise MultiFloorEngineError("CEO_DIRECTIVE_EMPTY", status_code=422)
         if priority not in ("STRATEGIC", "OPERATIONAL", "URGENT"):
             raise MultiFloorEngineError("CEO_DIRECTIVE_PRIORITY_INVALID", status_code=422)
+
+        sanitized_attachments: list[dict[str, Any]] = []
+        blocked_injections = 0
+        pii_masked = 0
+        injection_flags: list[str] = []
+        if attachments:
+            try:
+                sanitized_attachments = sanitize_inline_attachments(attachments)
+            except DocumentIntakeError as exc:
+                raise MultiFloorEngineError(exc.code, status_code=422) from exc
+            for att in sanitized_attachments:
+                scan = scan_and_sanitize_untrusted_text(str(att.get("content_excerpt", "")), mask_pii=True)
+                att["content_excerpt"] = scan.sanitized_text
+                blocked_injections += scan.blocked_injection_count
+                pii_masked += scan.total_pii_masked
+                for fl in scan.injection_flags:
+                    if fl not in injection_flags:
+                        injection_flags.append(fl)
+        attachments_ctx = format_attachments_context(sanitized_attachments) if sanitized_attachments else None
 
         recommended = recommend_specialists_for_directive(directive.strip(), limit=6)
         custom_specs = None
@@ -419,9 +626,11 @@ class CeoCommandService:
                     )
                 custom_specs.append((rt["task_id"], aid, tuple(rt["depends_on"]), rt["stage_kind"]))
 
+        rev_prefix = f"[REV #{revision_number}] " if revision_of_directive_id else ""
         run_res = self.world.execute_multi_agent_workflow(
-            total_budget_micro_usd=total_budget_micro_usd, workitem_id=workitem_id,
-            user_request=f"[CEO {priority} DIRECTIVE] {directive.strip()}",
+            total_budget_micro_usd=total_budget_micro_usd,
+            workitem_id=workitem_id,
+            user_request=f"[CEO {priority} DIRECTIVE] {rev_prefix}{directive.strip()}",
             router=router,
             model_name=model_name,
             blueprint=blueprint,
@@ -431,23 +640,28 @@ class CeoCommandService:
             agent_budget_limit_micro_usd=agent_budget_limit_micro_usd,
             task_budget_limit_micro_usd=task_budget_limit_micro_usd,
             custom_task_specs=custom_specs,
+            revision_note=revision_note,
+            attachments_context=attachments_ctx,
         )
 
         with self._lock:
             dir_id = f"dir-ceo-{len(self.directives) + 1}-{_now_epoch()}"
             dec_id = f"dec-ceo-{run_res['workitem_id']}"
+            title_prefix = f"CEO Revizyon #{revision_number} Onayı" if revision_of_directive_id else "CEO Çıktı Onayı"
             decision_item = {
                 "decision_id": dec_id,
-                "title": f"CEO Çıktı Onayı · {directive.strip()[:72]}",
+                "title": f"{title_prefix} · {directive.strip()[:68]}",
                 "category": "DELIVERABLE_SIGNOFF",
                 "risk_level": "HIGH" if priority == "URGENT" else "MEDIUM",
                 "status": "PENDING_H01",
                 "revision": 1,
                 "source_ref": run_res["workitem_id"],
+                "directive_id": dir_id,
+                "artifact_id": revision_of_directive_id or dir_id,
                 "summary": (
                     f"{len(run_res['stages'])} ajan, {len(run_res['floors_touched'])} kat ve "
-                    f"{run_res['cross_floor_handoff_count']} portal geçişiyle üretilen rapor QA={run_res['qa_verdict']['verdict']} "
-                    f"(IV Verified=false). H01 CEO onayı bekleniyor."
+                    f"{run_res['cross_floor_handoff_count']} portal geçişiyle üretilen rapor QA={run_res['qa_verdict']['verdict']}. "
+                    f"QA + teknik kanıt hazır, H01 nihai CEO onayı bekleniyor (IV N/A)."
                 ),
                 "options": [
                     {"id": "APPROVE_DELIVERABLE", "label": "Raporu & aksiyon planını onayla"},
@@ -458,6 +672,7 @@ class CeoCommandService:
                     "workitem_id": run_res["workitem_id"],
                     "final_report": run_res["final_report"],
                     "qa_verdict": run_res["qa_verdict"],
+                    "revision_of": revision_of_directive_id,
                 }),
                 "created_at_epoch": _now_epoch(),
                 "resolved_at_epoch": None,
@@ -467,6 +682,25 @@ class CeoCommandService:
                 "auto_signed": False,
                 "spend_impact_usd": 0,
             }
+            security_scan = {
+                "blocked_injections": blocked_injections,
+                "pii_masked": pii_masked,
+                "flags": injection_flags,
+            }
+            from app.core.orchestrator.critic_review_loop import run_critic_review
+
+            critic_report = run_critic_review(
+                directive=directive.strip(),
+                priority=priority,
+                stages=run_res["stages"],
+                security_scan=security_scan,
+            )
+            final_report_text = str(run_res["final_report"])
+            if critic_report.get("revised_summary_note"):
+                final_report_text = f"{final_report_text}\n\n{critic_report['revised_summary_note']}"
+                decision_item["summary"] = (
+                    f"{decision_item['summary']} | Eleştirmen skoru: {critic_report['quality_score']}/100 ({critic_report['verdict']})"
+                )
             self.decisions[dec_id] = decision_item
 
             record = {
@@ -474,8 +708,25 @@ class CeoCommandService:
                 "directive": directive.strip(),
                 "priority": priority,
                 "blueprint": blueprint,
+                "model_name": model_name,
                 "workitem_id": run_res["workitem_id"],
                 "decision_id": dec_id,
+                "revision_number": revision_number,
+                "revision_of_directive_id": revision_of_directive_id,
+                "revision_note": revision_note.strip() if revision_note and revision_note.strip() else None,
+                "attachments": [
+                    {
+                        "filename": a["filename"],
+                        "extension": a["extension"],
+                        "byte_size": a["byte_size"],
+                        "content_sha256": a["content_sha256"],
+                        "read_only": True,
+                        "qa_h01_review_required": True,
+                    }
+                    for a in sanitized_attachments
+                ],
+                "security_scan": security_scan,
+                "critic_report": critic_report,
                 "recommended_specialists": [
                     {
                         "catalog_id": r["catalog_id"],
@@ -488,19 +739,58 @@ class CeoCommandService:
                 "floors_touched": run_res["floors_touched"],
                 "cross_floor_handoff_count": run_res["cross_floor_handoff_count"],
                 "wave_count": run_res["wave_count"],
+                "waves": run_res["waves"],
+                "stages": run_res["stages"],
+                "portal_handoffs": run_res["portal_handoffs"],
+                "delegation_tree": run_res["delegation_tree"],
                 "total_tokens": run_res["total_tokens"],
                 "total_estimated_cost_micro_usd": run_res["total_estimated_cost_micro_usd"],
                 "status": "COMPLETED",
                 "all_real_local_model": run_res["all_real_local_model"],
                 "any_mock_used": run_res["any_mock_used"],
                 "qa_verdict": run_res["qa_verdict"],
-                "final_report": run_res["final_report"],
+                "final_report": final_report_text,
                 "created_at_epoch": _now_epoch(),
                 "spend_allowed": False,
                 "external_egress": False,
             }
             self.pending_workitems.pop(run_res["workitem_id"], None)
             self.directives.append(record)
+            self._emit_live_event_unlocked(
+                "directive_started",
+                {"directive_id": dir_id, "priority": priority, "blueprint": blueprint, "wave_count": run_res["wave_count"]},
+            )
+            for st in run_res["stages"]:
+                self._emit_live_event_unlocked(
+                    "wave_stage_completed",
+                    {
+                        "directive_id": dir_id,
+                        "wave": st.get("wave", 1),
+                        "floor_id": st.get("floor_id", ""),
+                        "agent_instance_id": st.get("agent_instance_id", ""),
+                        "display_name": st.get("display_name", ""),
+                        "latency_ms": st.get("latency_ms", 0),
+                    },
+                )
+            self._emit_live_event_unlocked(
+                "critic_review_completed",
+                {
+                    "directive_id": dir_id,
+                    "verdict": critic_report["verdict"],
+                    "quality_score": critic_report["quality_score"],
+                    "issue_count": len(critic_report["issues"]),
+                },
+            )
+            self._emit_live_event_unlocked(
+                "directive_completed",
+                {
+                    "directive_id": dir_id,
+                    "decision_id": dec_id,
+                    "total_tokens": run_res["total_tokens"],
+                    "h01_approval_required": True,
+                },
+            )
+            self._save_persisted_hires()
             return {
                 "directive_record": deepcopy(record),
                 "decision_box_item": deepcopy(decision_item),
@@ -515,6 +805,76 @@ class CeoCommandService:
                 "budget_ledger": deepcopy(self.world.budget_ledger),
             }
 
+    def _emit_live_event_unlocked(self, event_type: str, payload: dict[str, Any]) -> dict[str, Any]:
+        self._live_event_seq += 1
+        ev = {
+            "seq": self._live_event_seq,
+            "event_type": event_type,
+            "ts_epoch": _now_epoch(),
+            "payload": payload,
+        }
+        self.live_events.append(ev)
+        if len(self.live_events) > 200:
+            del self.live_events[:-200]
+        return ev
+
+    def get_live_events(self, *, after_seq: int = 0, limit: int = 40) -> list[dict[str, Any]]:
+        with self._lock:
+            lim = max(1, min(100, int(limit)))
+            matched = [e for e in self.live_events if int(e["seq"]) > int(after_seq)]
+            return deepcopy(matched[-lim:])
+
+    def get_directive(self, directive_id: str) -> dict[str, Any] | None:
+        with self._lock:
+            found = next((d for d in self.directives if d["directive_id"] == directive_id), None)
+            return deepcopy(found) if found is not None else None
+
+    def list_directives(self, *, limit: int = 12) -> dict[str, Any]:
+        with self._lock:
+            lim = max(1, min(50, int(limit)))
+            items = deepcopy(self.directives[-lim:])[::-1]
+            return {
+                "total": len(self.directives),
+                "count": len(items),
+                "items": items,
+            }
+
+    def revise_directive(
+        self,
+        *,
+        directive_id: str,
+        revision_note: str,
+        router: LocalModelGatewayRouter,
+        model_name: str,
+        blueprint: str | None = None,
+        concurrent_run_quota: int = 3,
+        max_output_tokens_per_stage: int = 160,
+    ) -> dict[str, Any]:
+        """Run a linked H01 revision pass on an existing directive with explicit feedback."""
+        note = revision_note.strip() if isinstance(revision_note, str) else ""
+        if len(note) < 3 or len(note) > 1000:
+            raise MultiFloorEngineError("CEO_REVISION_NOTE_REQUIRED", status_code=422)
+        with self._lock:
+            parent = next((d for d in self.directives if d["directive_id"] == directive_id), None)
+            if parent is None:
+                raise MultiFloorEngineError(f"DIRECTIVE_NOT_FOUND:{directive_id}", status_code=404)
+            parent_directive = parent["directive"]
+            parent_priority = parent["priority"]
+            parent_blueprint = blueprint or parent["blueprint"]
+            next_rev = int(parent.get("revision_number", 1)) + 1
+
+        return self.dispatch_ceo_directive(
+            directive=parent_directive,
+            priority=parent_priority,
+            blueprint=parent_blueprint,
+            router=router,
+            model_name=model_name,
+            concurrent_run_quota=concurrent_run_quota,
+            max_output_tokens_per_stage=max_output_tokens_per_stage,
+            revision_of_directive_id=directive_id,
+            revision_note=note,
+            revision_number=next_rev,
+        )
     def list_decisions(self, *, status_filter: str = "ALL") -> dict[str, Any]:
         with self._lock:
             st = status_filter.strip().upper()
@@ -602,6 +962,7 @@ class CeoCommandService:
                     approval_id=ceo_principal_id.strip(),
                     reason=rationale.strip(),
                 )
+            self._save_persisted_hires()
             return {
                 "decision": deepcopy(d),
                 "outbox_seq": seq,
@@ -791,3 +1152,86 @@ class CeoCommandService:
             "human_supervision_required": True,
             "operations_halted": self.operations_halted,
         }
+
+    def simulate_directive(
+        self,
+        *,
+        directive: str,
+        blueprint: str = "multi_floor_company",
+        max_output_tokens_per_stage: int = 192,
+        mode: str = "ollama",
+    ) -> dict[str, Any]:
+        """Dry-run cost, token, wave, and latency estimator before launching a directive."""
+        if not directive or not directive.strip():
+            raise MultiFloorEngineError("CEO_DIRECTIVE_EMPTY", status_code=422)
+        if blueprint not in ("multi_floor_company", "core_4", "dynamic", "dynamic_delegation"):
+            raise MultiFloorEngineError(f"UNKNOWN_WORKFLOW_BLUEPRINT:{blueprint}", status_code=422)
+        stage_counts = {"core_4": (4, 3, 1), "multi_floor_company": (6, 4, 3), "dynamic": (5, 3, 2), "dynamic_delegation": (5, 3, 2)}
+        est_agents, est_waves, est_floors = stage_counts[blueprint]
+        input_est = max(64, len(directive.strip().split()) * 2 + 90)
+        est_tokens = est_agents * (input_est + int(max_output_tokens_per_stage))
+        est_latency_sec = round(est_waves * (1.8 if mode == "ollama" else 0.15), 1)
+        est_hybrid_cloud_usd = round((est_tokens / 1_000_000) * 1.5, 4)
+        return {
+            "blueprint": blueprint,
+            "mode": mode,
+            "estimated_agents": est_agents,
+            "estimated_waves": est_waves,
+            "estimated_floors": est_floors,
+            "estimated_tokens": est_tokens,
+            "estimated_latency_sec": est_latency_sec,
+            "local_cost_usd": 0.0,
+            "estimated_hybrid_cloud_usd": est_hybrid_cloud_usd,
+            "spend_allowed": False,
+        }
+
+    def get_agent_scorecard(self) -> dict[str, Any]:
+        """Aggregate per-agent execution & H01 approval performance metrics."""
+        with self._lock:
+            decision_by_dir = {
+                d.get("directive_id"): d
+                for d in self.decisions.values()
+                if d.get("directive_id")
+            }
+            stats: dict[str, dict[str, Any]] = {}
+            for rec in self.directives:
+                dec = decision_by_dir.get(rec["directive_id"])
+                approved = dec is not None and dec.get("status") == "APPROVED_H01"
+                revised = dec is not None and dec.get("chosen_option") == "REQUEST_REVISION"
+                for st in rec.get("stages", []):
+                    aid = str(st.get("agent_instance_id", "unknown"))
+                    row = stats.setdefault(aid, {
+                        "agent_instance_id": aid,
+                        "display_name": st.get("display_name", aid),
+                        "role": st.get("role", ""),
+                        "department_id": st.get("department_id", ""),
+                        "runs": 0,
+                        "total_tokens": 0,
+                        "total_latency_ms": 0,
+                        "h01_approved_runs": 0,
+                        "revision_requested_runs": 0,
+                    })
+                    row["runs"] += 1
+                    row["total_tokens"] += int(st.get("input_tokens", 0)) + int(st.get("output_tokens", 0))
+                    row["total_latency_ms"] += int(st.get("latency_ms", 0))
+                    if approved:
+                        row["h01_approved_runs"] += 1
+                    if revised:
+                        row["revision_requested_runs"] += 1
+            items: list[dict[str, Any]] = []
+            for row in stats.values():
+                runs = max(1, row["runs"])
+                items.append({
+                    "agent_instance_id": row["agent_instance_id"],
+                    "display_name": row["display_name"],
+                    "role": row["role"],
+                    "department_id": row["department_id"],
+                    "runs": row["runs"],
+                    "total_tokens": row["total_tokens"],
+                    "avg_latency_ms": round(row["total_latency_ms"] / runs),
+                    "h01_approved_runs": row["h01_approved_runs"],
+                    "revision_requested_runs": row["revision_requested_runs"],
+                    "approval_rate_pct": round((row["h01_approved_runs"] / runs) * 100),
+                })
+            items.sort(key=lambda x: (-x["runs"], -x["approval_rate_pct"]))
+            return {"total_agents_measured": len(items), "items": items}

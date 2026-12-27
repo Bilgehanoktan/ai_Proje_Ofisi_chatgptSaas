@@ -1,6 +1,6 @@
 "use client";
 import {useCallback, useEffect, useId, useState} from 'react';
-import FormattedReport from './FormattedReport';
+import AgentTaskFlowViewer, {type DirectiveFlowRecord} from './AgentTaskFlowViewer';
 
 type DeptSummary = {
   department_id: string;
@@ -41,22 +41,52 @@ type RecommendedSpecialist = {
 };
 
 type DirectiveDispatchResult = {
-  directive_record: {
-    directive_id: string;
-    directive: string;
-    priority: string;
-    workitem_id: string;
-    decision_id: string;
-    floors_touched: string[];
-    cross_floor_handoff_count: number;
-    wave_count: number;
-    total_tokens: number;
-    all_real_local_model: boolean;
-    any_mock_used: boolean;
-    qa_verdict: {verdict: string; iv_verified: boolean; human_approval_required: boolean};
-    final_report: string;
-  };
+  directive_record: DirectiveFlowRecord;
 };
+
+type PendingAttachment = {
+  filename: string;
+  byte_size: number;
+  content_excerpt: string;
+};
+
+const TEXT_READABLE_EXTS = new Set(['.txt', '.md', '.csv']);
+
+const CEO_DIRECTIVE_TEMPLATES: readonly {
+  id: string;
+  label: string;
+  priority: 'STRATEGIC' | 'OPERATIONAL' | 'URGENT';
+  directive: string;
+}[] = [
+  {
+    id: 'market-research',
+    label: 'Pazar & Rakip Analizi',
+    priority: 'STRATEGIC',
+    directive:
+      'Hedef sektördeki ilk 5 rakibi fiyatlandırma, ürün kapsamı ve müşteri şikayetleri açısından kıyaslayıp stratejik fırsat özeti çıkar.',
+  },
+  {
+    id: 'weekly-risk-qa',
+    label: 'Haftalık Risk & QA Özeti',
+    priority: 'URGENT',
+    directive:
+      'Aktif görevlerdeki gecikme, güvenlik açığı ve QA onay darboğazlarını tarayıp H01 için öncelikli aksiyon listesi hazırla.',
+  },
+  {
+    id: 'product-launch',
+    label: 'Yeni Ürün Lansman Planı',
+    priority: 'STRATEGIC',
+    directive:
+      'Yeni kurumsal SaaS sürümü için mühendislik, tasarım, pazarlama ve satış ekiplerinin 4 haftalık lansman planını çıkar.',
+  },
+  {
+    id: 'budget-optimization',
+    label: 'Bütçe & Maliyet Optimizasyonu',
+    priority: 'OPERATIONAL',
+    directive:
+      'Departman bazlı token, araç ve operasyon giderlerini analiz edip tasarruf ve bütçe tavanı önerisi sun.',
+  },
+];
 
 export default function CeoCommandHeroPanel({
   onOpenCatalog,
@@ -72,12 +102,27 @@ export default function CeoCommandHeroPanel({
   const [directive, setDirective] = useState('');
   const [needsLogin,setNeedsLogin] = useState(false);
   const [priority, setPriority] = useState<'STRATEGIC' | 'OPERATIONAL' | 'URGENT'>('STRATEGIC');
-  const [blueprint, setBlueprint] = useState<'dynamic' | 'multi_floor_company' | 'core_4'>('dynamic');
+  const [blueprint, setBlueprint] = useState<'multi_floor_company' | 'dynamic_delegation' | 'dynamic' | 'core_4'>('dynamic_delegation');
   const [mode, setMode] = useState<'ollama' | 'mock'>('ollama');
   const [modelName, setModelName] = useState('qwen2.5-coder:3b');
+  const [maxTokensPerStage, setMaxTokensPerStage] = useState<number>(192);
+  const [concurrentQuota, setConcurrentQuota] = useState<number>(0);
   const [recommended, setRecommended] = useState<RecommendedSpecialist[]>([]);
+  const [attachments, setAttachments] = useState<PendingAttachment[]>([]);
   const [dispatching, setDispatching] = useState(false);
-  const [lastDispatch, setLastDispatch] = useState<DirectiveDispatchResult['directive_record'] | null>(null);
+  const [simulating, setSimulating] = useState(false);
+  const [simResult, setSimResult] = useState<{
+    estimated_agents: number;
+    estimated_waves: number;
+    estimated_floors: number;
+    estimated_tokens: number;
+    estimated_latency_sec: number;
+    local_cost_usd: number;
+    estimated_hybrid_cloud_usd: number;
+  } | null>(null);
+  const [revising, setRevising] = useState(false);
+  const [directiveHistory, setDirectiveHistory] = useState<DirectiveFlowRecord[]>([]);
+  const [lastDispatch, setLastDispatch] = useState<DirectiveFlowRecord | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const loadSummary = useCallback(async () => {
@@ -113,8 +158,24 @@ export default function CeoCommandHeroPanel({
     }
   }, []);
 
+  const loadDirectives = useCallback(async () => {
+    try {
+      const res = await fetch('/api/ceo/directives?limit=12', {method: 'GET', cache: 'no-store'});
+      if (res.status === 200) {
+        const data = (await res.json()) as {items?: DirectiveFlowRecord[]};
+        if (Array.isArray(data.items) && data.items.length > 0) {
+          setDirectiveHistory(data.items);
+          setLastDispatch(prev => prev ?? data.items![0]);
+        }
+      }
+    } catch {
+      // keep prior history cleanly
+    }
+  }, []);
+
   useEffect(() => {
     void loadSummary();
+    void loadDirectives();
     void loadRecommendations(directive);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -133,14 +194,16 @@ export default function CeoCommandHeroPanel({
           blueprint,
           mode,
           model_name: mode === 'ollama' ? modelName : 'mock-v1',
-          concurrent_run_quota: 3,
-          max_output_tokens_per_stage: 96,
+          concurrent_run_quota: concurrentQuota,
+          max_output_tokens_per_stage: maxTokensPerStage,
+          attachments: attachments.length > 0 ? attachments : undefined,
         }),
       });
       const data = (await res.json()) as Record<string, unknown>;
       if (res.status === 200 && data.directive_record) {
         const rec = data.directive_record as DirectiveDispatchResult['directive_record'];
         setLastDispatch(rec);
+        setDirectiveHistory(prev => [rec, ...prev.filter(item => item.directive_id !== rec.directive_id)].slice(0, 12));
         await loadSummary();
         onDataChanged?.();
       } else {
@@ -154,6 +217,77 @@ export default function CeoCommandHeroPanel({
       setErrorMsg('CEO_BACKEND_UNREACHABLE');
     } finally {
       setDispatching(false);
+    }
+  }
+
+  async function handleSimulate() {
+    if (!directive.trim()) return;
+    setSimulating(true);
+    setErrorMsg(null);
+    try {
+      const res = await fetch('/api/ceo/directives/simulate', {
+        method: 'POST',
+        cache: 'no-store',
+        headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+        body: JSON.stringify({
+          directive,
+          blueprint,
+          mode,
+          max_output_tokens_per_stage: maxTokensPerStage,
+        }),
+      });
+      const data = (await res.json()) as Record<string, unknown>;
+      if (res.status === 200 && typeof data.estimated_tokens === 'number') {
+        setSimResult({
+          estimated_agents: Number(data.estimated_agents ?? 0),
+          estimated_waves: Number(data.estimated_waves ?? 0),
+          estimated_floors: Number(data.estimated_floors ?? 0),
+          estimated_tokens: Number(data.estimated_tokens ?? 0),
+          estimated_latency_sec: Number(data.estimated_latency_sec ?? 0),
+          local_cost_usd: Number(data.local_cost_usd ?? 0),
+          estimated_hybrid_cloud_usd: Number(data.estimated_hybrid_cloud_usd ?? 0),
+        });
+      } else {
+        setErrorMsg(String(data.reason ?? `HTTP ${res.status}`));
+      }
+    } catch {
+      setErrorMsg('CEO_BACKEND_UNREACHABLE');
+    } finally {
+      setSimulating(false);
+    }
+  }
+
+  async function handleRevise(directiveId: string, revisionNote: string) {
+    setRevising(true);
+    setErrorMsg(null);
+    try {
+      const res = await fetch(`/api/ceo/directives/${encodeURIComponent(directiveId)}/revise`, {
+        method: 'POST',
+        cache: 'no-store',
+        headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+        body: JSON.stringify({
+          revision_note: revisionNote,
+          blueprint,
+          mode,
+          model_name: mode === 'ollama' ? modelName : 'mock-v1',
+          concurrent_run_quota: concurrentQuota,
+          max_output_tokens_per_stage: maxTokensPerStage,
+        }),
+      });
+      const data = (await res.json()) as Record<string, unknown>;
+      if (res.status === 200 && data.directive_record) {
+        const rec = data.directive_record as DirectiveDispatchResult['directive_record'];
+        setLastDispatch(rec);
+        setDirectiveHistory(prev => [rec, ...prev.filter(item => item.directive_id !== rec.directive_id)].slice(0, 12));
+        await loadSummary();
+        onDataChanged?.();
+      } else {
+        setErrorMsg(String(data.reason ?? `HTTP ${res.status}`));
+      }
+    } catch {
+      setErrorMsg('CEO_BACKEND_UNREACHABLE');
+    } finally {
+      setRevising(false);
     }
   }
 
@@ -188,7 +322,7 @@ export default function CeoCommandHeroPanel({
           <strong className="ceo-kpi-value" data-testid="kpi-catalog-total">
             {summary?.catalog_agents_total ?? 267}
           </strong>
-          <small>{summary?.departments_total ?? 18} departman · DEC-28B G5 ölçeği</small>
+          <small>{summary?.departments_total ?? 18} departman · uzman havuzu</small>
         </article>
         <article className="ceo-kpi-card">
           <span className="ceo-kpi-label">Ofiste Aktif Ajan</span>
@@ -223,6 +357,21 @@ export default function CeoCommandHeroPanel({
           </label>
           <span className="ceo-badge-soft">Yerel model</span>
         </div>
+        <div className="chips" style={{marginBottom: '0.55rem'}} data-testid="ceo-directive-templates">
+          {CEO_DIRECTIVE_TEMPLATES.map(tpl => (
+            <button
+              key={tpl.id}
+              type="button"
+              onClick={() => {
+                setDirective(tpl.directive);
+                setPriority(tpl.priority);
+                void loadRecommendations(tpl.directive);
+              }}
+            >
+              ⚡ {tpl.label}
+            </button>
+          ))}
+        </div>
         <textarea
           id={`${uid}-dir`}
           data-testid="company-directive-input"
@@ -233,6 +382,51 @@ export default function CeoCommandHeroPanel({
           className="ceo-textarea"
           placeholder="Örn. Yeni ürün için bir haftalık satış planı hazırla."
         />
+
+        <div className="chips" style={{marginTop: '0.5rem', alignItems: 'center'}} data-testid="ceo-attachment-bar">
+          <label style={{fontSize: '0.8rem', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', gap: '0.35rem'}}>
+            <span>📎 Salt-Okunur Belge Ekle (en fazla 3 · .pdf/.xlsx/.docx/.csv/.md/.txt)</span>
+            <input
+              type="file"
+              multiple
+              accept=".pdf,.xlsx,.docx,.csv,.md,.txt"
+              data-testid="ceo-attachment-input"
+              style={{display: 'none'}}
+              onChange={async e => {
+                const files = Array.from(e.target.files ?? []).slice(0, 3);
+                const next: PendingAttachment[] = [];
+                for (const file of files) {
+                  const dotIdx = file.name.lastIndexOf('.');
+                  const ext = dotIdx >= 0 ? file.name.slice(dotIdx).toLowerCase() : '';
+                  let excerpt = '';
+                  if (TEXT_READABLE_EXTS.has(ext)) {
+                    try {
+                      excerpt = (await file.text()).slice(0, 4000);
+                    } catch {
+                      excerpt = '';
+                    }
+                  }
+                  next.push({filename: file.name, byte_size: file.size, content_excerpt: excerpt});
+                }
+                setAttachments(prev => [...prev, ...next].slice(0, 3));
+                e.target.value = '';
+              }}
+            />
+          </label>
+          {attachments.map(att => (
+            <span key={att.filename} className="pill">
+              📄 {att.filename} ({Math.max(1, Math.round(att.byte_size / 1024))} KB){' '}
+              <button
+                type="button"
+                aria-label={`${att.filename} ekini kaldır`}
+                style={{marginLeft: '0.3rem', border: 'none', background: 'transparent', cursor: 'pointer', padding: 0}}
+                onClick={() => setAttachments(prev => prev.filter(x => x.filename !== att.filename))}
+              >
+                ×
+              </button>
+            </span>
+          ))}
+        </div>
 
         {recommended.length > 0 && (
           <div className="ceo-rec-strip" data-testid="ceo-recommended-specialists">
@@ -261,11 +455,35 @@ export default function CeoCommandHeroPanel({
             aria-label="Yürütme şablonu"
             data-testid="ceo-blueprint-select"
             value={blueprint}
-            onChange={e => setBlueprint(e.target.value as 'dynamic' | 'multi_floor_company' | 'core_4')}
+            onChange={e => setBlueprint(e.target.value as 'multi_floor_company' | 'dynamic_delegation' | 'dynamic' | 'core_4')}
           >
+            <option value="dynamic_delegation">Otonom Ekip (Ajanlar Kendisi Seçsin)</option>
             <option value="dynamic">Dinamik uzman ekibi</option>
-              <option value="multi_floor_company">Çok Katlı Şirket (6 Ajan · 3 Kat)</option>
+            <option value="multi_floor_company">Çok Katlı Şirket (6 Ajan · 3 Kat)</option>
             <option value="core_4">Çekirdek Kat (4 Ajan · Kat 0)</option>
+          </select>
+          <select
+            aria-label="Yanıt derinliği"
+            data-testid="ceo-depth-select"
+            value={maxTokensPerStage}
+            onChange={e => setMaxTokensPerStage(Number(e.target.value))}
+          >
+            <option value={96}>Kısa Özet (96 token/aşama)</option>
+            <option value={192}>Dengeli (192 token/aşama)</option>
+            <option value={384}>Detaylı (384 token/aşama)</option>
+          </select>
+          <select
+            aria-label="Paralel dalga kotası"
+            data-testid="ceo-quota-select"
+            value={concurrentQuota}
+            onChange={e => setConcurrentQuota(Number(e.target.value))}
+          >
+            <option value={0}>Otonom (Ajanlar Kendisi Seçsin)</option>
+            <option value={4}>4 Paralel Ajan</option>
+            <option value={6}>6 Paralel Ajan</option>
+            <option value={8}>8 Paralel Ajan</option>
+            <option value={12}>12 Paralel Ajan</option>
+            <option value={16}>16 Paralel Ajan</option>
           </select>
           <select
             aria-label="Model motoru"
@@ -295,10 +513,30 @@ export default function CeoCommandHeroPanel({
           >
             {dispatching ? 'Görev başlatılıyor…' : 'Görevi başlat'}
           </button>
+          <button
+            type="button"
+            data-testid="ceo-simulate-button"
+            disabled={needsLogin || simulating || !directive.trim()}
+            onClick={() => void handleSimulate()}
+          >
+            {simulating ? 'Hesaplanıyor...' : 'Ön Simülasyon (Dry-Run)'}
+          </button>
           <button type="button" disabled={needsLogin || !directive.trim()} onClick={() => void loadRecommendations(directive)}>
             Uzmanları Eşleştir
           </button>
         </div>
+
+        {simResult && (
+          <div
+            className="notice"
+            style={{borderLeft: '3px solid #38bdf8', marginTop: '0.55rem'}}
+            data-testid="ceo-simulation-preview"
+          >
+            <strong>Ön Simülasyon (Dry-Run):</strong> {simResult.estimated_agents} ajan · {simResult.estimated_waves} dalga ·{' '}
+            {simResult.estimated_floors} kat · ~{simResult.estimated_tokens.toLocaleString('tr-TR')} token ·{' '}
+            ~{simResult.estimated_latency_sec} sn · Yerel: ${simResult.local_cost_usd.toFixed(2)} (Hibrit bulut tahmini: ${simResult.estimated_hybrid_cloud_usd.toFixed(4)} — harcama kapalı)
+          </div>
+        )}
 
         {errorMsg && (
           <div className="notice" style={{borderLeft: '3px solid #ef4444'}} data-testid="ceo-directive-error">
@@ -307,21 +545,14 @@ export default function CeoCommandHeroPanel({
         )}
 
         {lastDispatch && (
-          <div className="ceo-dispatch-result" data-testid="company-directive-result">
-            <div className="bar">
-              <strong>
-                Direktif tamamlandı ({lastDispatch.workitem_id}) · {lastDispatch.wave_count} dalga ·{' '}
-                {lastDispatch.floors_touched.length} kat · {lastDispatch.cross_floor_handoff_count} portal geçişi
-              </strong>
-              <span className="pill">
-                QA: {lastDispatch.qa_verdict.verdict} · {lastDispatch.total_tokens} token · Karar Kutusu açıldı
-              </span>
-            </div>
-            <FormattedReport text={lastDispatch.final_report} />
-            <small>
-              Karar ID: {lastDispatch.decision_id} · Gerçek Yerel AI: {String(lastDispatch.all_real_local_model)} · IV
-              Verified: {String(lastDispatch.qa_verdict.iv_verified)} · Harcama: $0.00
-            </small>
+          <div className="ceo-dispatch-result" data-testid="ceo-directive-result">
+            <AgentTaskFlowViewer
+              activeRecord={lastDispatch}
+              history={directiveHistory}
+              revising={revising}
+              onSelectRecord={rec => setLastDispatch(rec)}
+              onRevise={handleRevise}
+            />
           </div>
         )}
       </div>

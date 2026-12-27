@@ -28,7 +28,7 @@ export default function FormattedReport({
   function flushList(keyBase: string) {
     if (listItems.length > 0) {
       blocks.push(
-        <ul key={`ul-${keyBase}`} style={{margin: '4px 0 8px', paddingLeft: '20px', display: 'grid', gap: '4px'}}>
+        <ul key={`ul-${keyBase}`} className="formatted-report-list">
           {listItems}
         </ul>
       );
@@ -51,7 +51,7 @@ export default function FormattedReport({
     const headingMatch = line.match(/^#{1,3}\s+(.*)$/);
     if (headingMatch) {
       blocks.push(
-        <h4 key={`h-${i}`} style={{margin: '8px 0 2px', fontSize: '0.95rem', fontWeight: 700}}>
+        <h4 key={`h-${i}`} className="formatted-report-heading">
           {renderInlineBold(headingMatch[1])}
         </h4>
       );
@@ -60,14 +60,15 @@ export default function FormattedReport({
     const numberedMatch = line.match(/^(\d+\.)\s+(.*)$/);
     if (numberedMatch) {
       blocks.push(
-        <p key={`n-${i}`} style={{margin: '4px 0'}}>
-          <strong style={{color: '#b6a6ff'}}>{numberedMatch[1]}</strong> {renderInlineBold(numberedMatch[2])}
+        <p key={`n-${i}`} className="formatted-report-step">
+          <span className="formatted-report-num">{numberedMatch[1]}</span>{' '}
+          {renderInlineBold(numberedMatch[2])}
         </p>
       );
       return;
     }
     blocks.push(
-      <p key={`p-${i}`} style={{margin: '4px 0'}}>
+      <p key={`p-${i}`} className="formatted-report-p">
         {renderInlineBold(line)}
       </p>
     );
@@ -76,7 +77,7 @@ export default function FormattedReport({
   flushList('end');
 
   return (
-    <div className={className} data-testid={testId}>
+    <div className={className ? `formatted-report ${className}` : 'formatted-report'} data-testid={testId}>
       {blocks}
     </div>
   );

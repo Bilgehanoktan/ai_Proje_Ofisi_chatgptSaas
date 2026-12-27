@@ -1,7 +1,29 @@
 "use client";
+import dynamic from 'next/dynamic';
 import {useCallback, useEffect, useId, useMemo, useState} from 'react';
 import Office3DViewport from './Office3DViewport';
 import type {Office3DFloorLayer} from './office3dEngine';
+import FormattedReport from '../ceo-dashboard/FormattedReport';
+import {
+  isSyntheticAtriumPreview,
+  OFFICE_PREVIEW_POLICIES,
+  type OfficePreviewMode,
+} from './atrium3d/previewMode';
+import {
+  createSyntheticAtriumDataset,
+  type SyntheticScenarioId,
+} from './atrium3d/syntheticFixture';
+import {adaptOfficeSnapshotsToAtrium} from './atrium3d/officeDataAdapter';
+import {
+  computeSha256EvidenceDigest,
+  executeAuthorizedAgentAction,
+  type AuthorizedAgentActionType,
+} from './atrium3d/agentActionClient';
+import type {AtriumActiveWaveHighlight} from './atrium3d/AtriumCanvas';
+
+const AtriumCanvas = dynamic(() => import('./atrium3d/AtriumCanvas'), {ssr: false});
+
+type OfficeRenderMode = 'atelier3d' | 'atrium3d' | '2d';
 
 type FloorSummary = {
   floor_id: string;
@@ -229,22 +251,52 @@ function stateColor(state: string): string {
 }
 
 /** DEC-28B & R05 Interactive Multi-Floor Virtual Office & Multi-Agent System Command Center. */
-export default function MultiFloorOfficeCenter({compact = false}: {compact?: boolean}) {
+export default function MultiFloorOfficeCenter({
+  compact = false,
+  previewMode = null,
+}: {
+  compact?: boolean;
+  previewMode?: OfficePreviewMode;
+}) {
   const uid = useId();
   const [preview, setPreview] = useState(false);
   const [sampleRoute, setSampleRoute] = useState<RouteStep[]>([]);
+  const isSyntheticPreview = isSyntheticAtriumPreview(previewMode);
   const [overview, setOverview] = useState<WorldOverview | null>(null);
   const [selectedFloorId, setSelectedFloorId] = useState<string>('floor-0');
   const [floorSnapshot, setFloorSnapshot] = useState<FloorSnapshot | null>(null);
   const [floorCache, setFloorCache] = useState<Record<string, FloorSnapshot>>({});
-  const [renderMode, setRenderMode] = useState<'3d' | '2d'>('3d');
+  const [renderMode, setRenderMode] = useState<OfficeRenderMode>(isSyntheticPreview ? 'atrium3d' : 'atelier3d');
+
+  useEffect(() => {
+    if (isSyntheticPreview || typeof window === 'undefined') return;
+    try {
+      const saved = window.localStorage.getItem('aios.office.renderMode.v2');
+      if (saved === 'atrium3d' || saved === 'atelier3d' || saved === '2d') {
+        setRenderMode(saved);
+      }
+    } catch {
+      // ignore storage errors
+    }
+  }, [isSyntheticPreview]);
+
+  useEffect(() => {
+    if (isSyntheticPreview || typeof window === 'undefined') return;
+    try {
+      window.localStorage.setItem('aios.office.renderMode.v2', renderMode);
+    } catch {
+      // ignore storage errors
+    }
+  }, [isSyntheticPreview, renderMode]);
+  const [syntheticScenario, setSyntheticScenario] = useState<SyntheticScenarioId>('baseline_8');
+  const [webglFallbackNotice, setWebglFallbackNotice] = useState<string | null>(null);
   const [selectedAgentId, setSelectedAgentId] = useState<string | null>(null);
   const [connectivity, setConnectivity] = useState<'FRESH' | 'STALE'>('FRESH');
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   // Multi-Agent Execution State
-  const [blueprint, setBlueprint] = useState<'multi_floor_company' | 'core_4'>('multi_floor_company');
+  const [blueprint, setBlueprint] = useState<'multi_floor_company' | 'core_4' | 'dynamic_delegation'>('dynamic_delegation');
   const [mode, setMode] = useState<'ollama' | 'mock'>('ollama');
   const [modelName, setModelName] = useState('qwen2.5-coder:3b');
   const [userRequest, setUserRequest] = useState(
@@ -263,6 +315,14 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
   const [searchResult, setSearchResult] = useState<SearchResult | null>(null);
 
   const loadFloorSnapshot = useCallback(async (floorId: string) => {
+    if (isSyntheticPreview) {
+      setFloorCache(prev => {
+        const cached = prev[floorId];
+        if (cached) setFloorSnapshot(cached);
+        return prev;
+      });
+      return;
+    }
     try {
       const res = await fetch(`/api/office/floors/${encodeURIComponent(floorId)}/snapshot`, {
         method: 'GET',
@@ -279,9 +339,10 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
     } catch {
       setConnectivity('STALE');
     }
-  }, []);
+  }, [isSyntheticPreview]);
 
   const refreshWorld = useCallback(async (floorToLoad?: string) => {
+    if (isSyntheticPreview) return;
     try {
       const res = await fetch('/api/office/world/overview', {method: 'GET', cache: 'no-store'});
       if (res.status === 200) {
@@ -318,26 +379,45 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
     } catch {
       setConnectivity('STALE');
     }
-  }, [loadFloorSnapshot, selectedFloorId]);
+  }, [isSyntheticPreview, loadFloorSnapshot, selectedFloorId]);
 
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get('preview') === 'atelier') {
       setPreview(true);
       const controller = new AbortController();
-      fetch('/atelier-preview.json', {signal:controller.signal, cache:'no-store'})
-        .then(r => { if (!r.ok) throw Error(); return r.json(); })
+      fetch('/atelier-preview.json', {signal: controller.signal, cache: 'no-store'})
+        .then(r => {
+          if (!r.ok) throw Error();
+          return r.json();
+        })
         .then(data => {
           if (controller.signal.aborted) return;
           setOverview(data.overview);
           setFloorCache(data.floors);
           setFloorSnapshot(data.floors['floor-0']);
           setSampleRoute(data.route.steps);
-        }).catch(() => { if (!controller.signal.aborted) setErrorMsg('PREVIEW_UNAVAILABLE'); });
+        })
+        .catch(() => {
+          if (!controller.signal.aborted) setErrorMsg('PREVIEW_UNAVAILABLE');
+        });
       return () => controller.abort();
+    }
+    if (isSyntheticPreview) {
+      const dataset = createSyntheticAtriumDataset(syntheticScenario);
+      const snaps = dataset.snapshots as Record<string, FloorSnapshot>;
+      setOverview(dataset.overview as WorldOverview);
+      setFloorCache(snaps);
+      setSelectedFloorId('floor-0');
+      setFloorSnapshot(snaps['floor-0'] ?? null);
+      setSelectedAgentId(null);
+      setSearchQuery('');
+      setSearchResult(null);
+      setConnectivity('FRESH');
+      return;
     }
     void refreshWorld('floor-0');
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [isSyntheticPreview, syntheticScenario]);
 
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get('preview') === 'atelier') return;
@@ -377,17 +457,34 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
 
   // B-AT-16: Switching floor clears prior floor visual state & lazy-loads ONLY selected floor snapshot
   async function handleSelectFloor(floorId: string) {
+    // Virtual unified HQ view is never a physical floor snapshot
+    if (!floorId || floorId === 'hq-unified') {
+      return;
+    }
     setSelectedFloorId(floorId);
     setSelectedAgentId(null);
-    setFloorSnapshot(null);
     setRouteSteps([]);
     setRouteSummary(null);
-    if (preview) {setSearchQuery("");setSearchResult(null);setFloorSnapshot(floorCache[floorId] ?? null); return;}
+    if (preview) {
+      setSearchQuery('');
+      setSearchResult(null);
+      setFloorSnapshot(floorCache[floorId] ?? null);
+      return;
+    }
+    if (isSyntheticPreview) {
+      setFloorSnapshot(floorCache[floorId] ?? null);
+      return;
+    }
+    setFloorSnapshot(null);
     await loadFloorSnapshot(floorId);
   }
 
   async function handleExecuteMultiAgent() {
-    if (preview) {setErrorMsg('PREVIEW_READ_ONLY'); return;}
+    if (preview) {
+      setErrorMsg('PREVIEW_READ_ONLY');
+      return;
+    }
+    if (isSyntheticPreview) return;
     setRunning(true);
     setErrorMsg(null);
     setStatusMsg(null);
@@ -425,7 +522,11 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
   }
 
   async function handleTransitionFloor(floor: FloorSummary) {
-    if (preview) {setErrorMsg('PREVIEW_READ_ONLY'); return;}
+    if (preview) {
+      setErrorMsg('PREVIEW_READ_ONLY');
+      return;
+    }
+    if (isSyntheticPreview) return;
     const next = NEXT_LIFECYCLE_STEP[floor.lifecycle];
     if (!next || !overview) return;
     setErrorMsg(null);
@@ -457,8 +558,11 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
   }
 
   async function handleCrossFloorTransfer(agent: FloorAgent) {
-    if (preview) {setErrorMsg('PREVIEW_READ_ONLY'); return;}
-    if (!overview) return;
+    if (preview) {
+      setErrorMsg('PREVIEW_READ_ONLY');
+      return;
+    }
+    if (isSyntheticPreview || !overview) return;
     setErrorMsg(null);
     setStatusMsg(null);
     // Load target floor snapshot to pick first available station
@@ -515,62 +619,109 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
 
   async function handleComputeCrossFloorRouteDemo() {
     if (preview) {
-      if (selectedFloorId !== 'floor-0') {setErrorMsg('PREVIEW_ROUTE_FLOOR_0'); return;}
+      if (selectedFloorId !== 'floor-0') {
+        setErrorMsg('PREVIEW_ROUTE_FLOOR_0');
+        return;
+      }
       setRouteSteps(sampleRoute.filter(s => s.floor_id === selectedFloorId));
-      setRouteSummary('Katlar arası rota \u00b7 ' + sampleRoute.length + ' d\u00fc\u011f\u00fcm \u00b7 Kat 0 \u2192 Kat 2');
+      setRouteSummary('Katlar arası rota · ' + sampleRoute.length + ' düğüm · Kat 0 → Kat 2');
       return;
     }
-    if (!overview) return;
+    if (isSyntheticPreview || !overview) return;
     setErrorMsg(null);
+    setStatusMsg(null);
+    setRouteSummary('Katlar arası rota için lütfen ajan seçip hedef kata transfer başlatın.');
+  }
+
+  async function handleAuthorizedAgentAction(
+    agent: FloorAgent,
+    action: AuthorizedAgentActionType
+  ): Promise<{ok: boolean; reason?: string}> {
+    if (preview || isSyntheticPreview || !overview || !atriumSceneModel.mutationCapabilities.canApprove) {
+      return {ok: false, reason: 'MUTATION_DISABLED_IN_CURRENT_MODE'};
+    }
+    setErrorMsg(null);
+    setStatusMsg(null);
     try {
-      const targetFloor = selectedFloorId === 'floor-0' ? 'floor-2' : 'floor-0';
-      const fromNode = selectedFloorId === 'floor-0' ? 'node-room-orchestrator' : 'node-room-exec-brief';
-      const toNode = targetFloor === 'floor-2' ? 'node-room-exec-brief' : 'node-room-orchestrator';
-      const res = await fetch('/api/office/route', {
-        method: 'POST',
-        cache: 'no-store',
-        headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-        body: JSON.stringify({
-          from_floor_id: selectedFloorId,
-          from_node_id: fromNode,
-          to_floor_id: targetFloor,
-          to_node_id: toNode,
-          expected_layout_revision: overview.active_revision,
-        }),
+      const actorPrincipalId = action === 'retry' ? 'human-operator-office' : 'human-h01-approver';
+      const reason = `office_ui_${action}_${agent.agent_instance_id}`;
+      const evidenceDigest = await computeSha256EvidenceDigest(
+        `${agent.agent_instance_id}:${action}:${overview.active_revision}:${agent.operational_state}`
+      );
+      const result = await executeAuthorizedAgentAction({
+        agentInstanceId: agent.agent_instance_id,
+        action,
+        actorPrincipalId,
+        evidenceDigest,
+        reason,
+        expectedLayoutRevision: overview.active_revision,
+        isSyntheticPreview,
       });
-      const data = (await res.json()) as {
-        routable?: boolean;
-        steps?: RouteStep[];
-        portal_transitions?: Array<{portal_id: string; from_floor_id: string; to_floor_id: string}>;
-        reason?: string;
-      };
-      if (res.status === 200 && data.routable && Array.isArray(data.steps)) {
-        setRouteSteps(data.steps.filter(s => s.floor_id === selectedFloorId));
-        const pInfo = (data.portal_transitions ?? []).map(p => `${p.portal_id} (${p.from_floor_id}→${p.to_floor_id})`).join(' · ');
-        setRouteSummary(`R05 Katlar Arası Rota Doğrulandı: ${data.steps.length} düğüm · ${pInfo}`);
-      } else {
-        setErrorMsg(String(data.reason ?? 'ROUTE_UNAVAILABLE'));
+      if (result.ok) {
+        setStatusMsg(
+          `Yetkili işlem doğrulandı (${result.policyRuleId ?? action.toUpperCase()}): ${agent.display_name} (${result.priorState} → ${result.nextState}) · Kanıt: ${result.decisionEvidenceDigest?.slice(0, 22) ?? 'sha256'}...`
+        );
+        await refreshWorld(selectedFloorId);
+        return {ok: true};
       }
+      const failReason = result.reason ?? `ACTION_DENIED_${result.status}`;
+      setErrorMsg(failReason);
+      return {ok: false, reason: failReason};
     } catch {
-      setErrorMsg('ROUTE_REQUEST_FAILED');
+      setErrorMsg('AGENT_ACTION_EXECUTION_FAILED');
+      return {ok: false, reason: 'AGENT_ACTION_EXECUTION_FAILED'};
     }
   }
+
 
   async function handleSearch(q: string) {
     setSearchQuery(q);
     if (preview) {
-      const term=q.trim().toLocaleLowerCase('tr');
-      const agents=Object.values(floorCache).flatMap(f=>f.agents.filter(a=>
-        [f.floor.name,a.display_name,a.department_name,a.role].join(' ').toLocaleLowerCase('tr').includes(term)));
-      setSearchResult(term?{query:q,agents,agent_count:agents.length,floor_count:new Set(agents.map(a=>a.floor_id)).size}:null);
+      const term = q.trim().toLocaleLowerCase('tr');
+      const agents = Object.values(floorCache).flatMap(f =>
+        f.agents.filter(a =>
+          [f.floor.name, a.display_name, a.department_name, a.role].join(' ').toLocaleLowerCase('tr').includes(term)
+        )
+      );
+      setSearchResult(
+        term ? {query: q, agents, agent_count: agents.length, floor_count: new Set(agents.map(a => a.floor_id)).size} : null
+      );
       return;
     }
-    if (!q.trim()) {
+    const trimmed = q.trim();
+    if (!trimmed) {
       setSearchResult(null);
       return;
     }
+    if (isSyntheticPreview) {
+      const needle = trimmed.toLowerCase();
+      const allAgents = Object.values(floorCache).flatMap(s => s.agents);
+      const matched = allAgents.filter(
+        a =>
+          a.display_name.toLowerCase().includes(needle) ||
+          a.agent_instance_id.toLowerCase().includes(needle) ||
+          a.department_name.toLowerCase().includes(needle) ||
+          a.role.toLowerCase().includes(needle)
+      );
+      const floors = new Set(matched.map(a => a.floor_id));
+      setSearchResult({
+        query: trimmed,
+        agent_count: matched.length,
+        floor_count: floors.size,
+        agents: matched.map(a => ({
+          agent_instance_id: a.agent_instance_id,
+          display_name: a.display_name,
+          role: a.role,
+          department_name: a.department_name,
+          floor_id: a.floor_id,
+          room_id: a.room_id,
+          operational_state: a.operational_state,
+        })),
+      });
+      return;
+    }
     try {
-      const res = await fetch(`/api/office/search?q=${encodeURIComponent(q.trim())}`, {
+      const res = await fetch(`/api/office/search?q=${encodeURIComponent(trimmed)}`, {
         method: 'GET',
         cache: 'no-store',
       });
@@ -618,6 +769,19 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
       }));
   }, [floorCache, floorSnapshot]);
 
+  const atriumSceneModel = useMemo(
+    () =>
+      adaptOfficeSnapshotsToAtrium({
+        layers: layers3D,
+        portals: overview?.portals,
+        isSyntheticPreview,
+        connectivity,
+        activeRevision: overview?.active_revision,
+        lastAppliedSeq: overview?.last_applied_seq,
+      }),
+    [layers3D, overview, isSyntheticPreview, connectivity]
+  );
+
   // SVG scale: 12 cols x 8 rows -> 720 x 480 (60px per cell)
   const cellPx = 60;
 
@@ -629,16 +793,38 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
     >
       <div className="bar">
         <div>
-          <h2>Katlar ve ekip</h2>
+          <div className="eyebrow">ÇOK KATLI SANAL OFİS</div>
+          <h2>
+            {compact
+              ? 'Çok Katlı Ofis Görünümü'
+              : 'Çok Katlı AI Şirketi Binası'}
+          </h2>
         </div>
         {preview && <a className="pill" href="/office">Şirket ofisine geç</a>}
         {!preview && !overview && <a className="pill" href="/office?preview=atelier">Örnek ofisi aç →</a>}
         <span className="pill" data-testid="multi-floor-connectivity-pill">
-          {preview ? 'Örnek ofis · Salt okunur' : overview && connectivity === 'FRESH'
-            ? `CANLI · ${overview?.active_revision ?? 'rev-1'} · seq ${overview?.last_applied_seq ?? 0}`
-            : 'Canlı bağlantı yok'}
+          {preview
+            ? 'Örnek ofis · Salt okunur'
+            : isSyntheticPreview
+              ? OFFICE_PREVIEW_POLICIES.atrium3d.badgeLabel
+              : overview && connectivity === 'FRESH'
+                ? `CANLI · ${overview?.active_revision ?? 'rev-1'} · seq ${overview?.last_applied_seq ?? 0}`
+                : 'STALE · YENİDEN EŞİTLEME GEREKLİ'}
         </span>
       </div>
+
+      {isSyntheticPreview && (
+        <div
+          className="notice"
+          style={{marginBottom: '0.6rem', borderLeft: '3px solid #f59e0b', display: 'block'}}
+          data-testid="atrium-synthetic-banner"
+        >
+          <div>
+            <strong>İzole Atrium 3D Önizleme (?preview=atrium3d):</strong> Gösterilen kat, oda ve ajan verileri{' '}
+            <strong>sentetiktir</strong>. Canlı Office API çağrıları ile onay, ret, transfer ve yeniden deneme işlemleri bu modda kapalıdır.
+          </div>
+        </div>
+      )}
 
       {/* B-08.3 Breadcrumb: Building -> Floor -> Department/Room -> Agent */}
       <div
@@ -687,11 +873,22 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
         />
         <button
           type="button"
-          aria-pressed={renderMode === '3d'}
+          aria-pressed={renderMode === 'atelier3d'}
           data-testid="toggle-3d-office-btn"
-          onClick={() => setRenderMode('3d')}
+          onClick={() => setRenderMode('atelier3d')}
         >
-          3D Sanal Ofis
+          Atelier 3D
+        </button>
+        <button
+          type="button"
+          aria-pressed={renderMode === 'atrium3d'}
+          data-testid="toggle-atrium-3d-office-btn"
+          onClick={() => {
+            setWebglFallbackNotice(null);
+            setRenderMode('atrium3d');
+          }}
+        >
+          Atrium 3D
         </button>
         <button
           type="button"
@@ -701,12 +898,14 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
         >
           2D Kat Planı
         </button>
-        <button type="button" disabled={!overview || (preview && selectedFloorId!=='floor-0')} onClick={() => void handleComputeCrossFloorRouteDemo()} data-testid="r05-route-button">
+        <button type="button" disabled={!overview || (preview && selectedFloorId !== 'floor-0')} onClick={() => void handleComputeCrossFloorRouteDemo()} data-testid="r05-route-button">
           Rotayı göster
         </button>
-        {!preview && <button type="button" onClick={() => void refreshWorld(selectedFloorId)}>
-          Binayı yenile
-        </button>}
+        {!preview && !isSyntheticPreview && (
+          <button type="button" onClick={() => void refreshWorld(selectedFloorId)}>
+            Binayı yenile
+          </button>
+        )}
       </div>
 
       {searchResult && (
@@ -746,9 +945,14 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
               type="button"
               aria-pressed={isSelected}
               data-testid={`floor-tab-${f.floor_id}`}
+              className="floor-tab-btn"
               onClick={() => void handleSelectFloor(f.floor_id)}
             >
-              {f.name} {f.lifecycle==='PLANNED'&&!f.name.includes('Planlanan')?'· Planlanan':''} ({f.visible_agent_count})
+              <span
+                className={`floor-status-dot ${f.lifecycle === 'ACTIVE' ? 'is-active' : 'is-planned'}`}
+                aria-hidden="true"
+              />
+              {f.name} {f.lifecycle === 'PLANNED' && !f.name.includes('Planlanan') ? '· Planlanan ' : ''}({f.visible_agent_count} ajan)
             </button>
           );
         })}
@@ -771,7 +975,7 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
       )}
 
       {/* Floor Lifecycle Advancement Bar for non-ACTIVE floors (B-06.1) */}
-      {!preview && selectedFloorSummary && NEXT_LIFECYCLE_STEP[selectedFloorSummary.lifecycle] && (
+      {!preview && !isSyntheticPreview && selectedFloorSummary && NEXT_LIFECYCLE_STEP[selectedFloorSummary.lifecycle] && (
         <div
           className="notice"
           style={{display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '0.8rem'}}
@@ -790,11 +994,17 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
         </div>
       )}
 
-      {/* Interactive 3D Atelier Virtual Office (default) or 2D Architectural SVG Floor Plan */}
+      {webglFallbackNotice && (
+        <div className="notice" style={{marginBottom: '0.7rem', borderLeft: '3px solid #f59e0b'}} data-testid="atrium-webgl-fallback-notice">
+          {webglFallbackNotice}
+        </div>
+      )}
+
+      {/* Interactive Atelier 3D, Atrium 3D, or 2D Architectural SVG Floor Plan */}
       <div className="office-stage-layout">
         <div className="office-stage-frame">
           {floorSnapshot ? (
-            renderMode === '3d' ? (
+            renderMode === 'atelier3d' ? (
               <Office3DViewport
                 layers={layers3D}
                 selectedFloorId={selectedFloorId}
@@ -810,6 +1020,70 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
                 }}
                 onSelectFloor={fid => {
                   if (fid !== selectedFloorId) void handleSelectFloor(fid);
+                }}
+              />
+            ) : renderMode === 'atrium3d' ? (
+              <AtriumCanvas
+                layers={atriumSceneModel.layers}
+                selectedFloorId={selectedFloorId}
+                selectedAgentId={selectedAgentId}
+                isSyntheticPreview={isSyntheticPreview}
+                scenario={syntheticScenario}
+                onScenarioChange={isSyntheticPreview ? setSyntheticScenario : undefined}
+                dataSource={atriumSceneModel.dataSource}
+                freshness={atriumSceneModel.freshness}
+                activeRevision={atriumSceneModel.activeRevision}
+                lastAppliedSeq={atriumSceneModel.lastAppliedSeq}
+                capacityReport={atriumSceneModel.capacityReport}
+                mutationCapabilities={atriumSceneModel.mutationCapabilities}
+                activeWaveHighlight={(
+                  running || lastRun
+                    ? ({
+                        workitemId: lastRun?.workitem_id ?? 'live-wave',
+                        blueprint: lastRun?.blueprint ?? 'multi_floor_company',
+                        running,
+                        waveCount: lastRun?.wave_count ?? 1,
+                        handoffCount: lastRun?.cross_floor_handoff_count ?? 0,
+                        waves: (lastRun?.waves ?? []).map(w => ({
+                          wave: w.wave,
+                          floors: w.floors_involved,
+                          agentIds: (lastRun?.stages ?? [])
+                            .filter(s => s.wave === w.wave)
+                            .map(s => s.agent_instance_id),
+                        })),
+                      } satisfies AtriumActiveWaveHighlight)
+                    : null
+                )}
+                onAuthorizedAgentAction={
+                  isSyntheticPreview
+                    ? undefined
+                    : async (aid, action) => {
+                        const allCachedAgents = Object.values(floorCache).flatMap(s => s.agents);
+                        const targetAgent =
+                          floorSnapshot?.agents.find(a => a.agent_instance_id === aid) ??
+                          allCachedAgents.find(a => a.agent_instance_id === aid);
+                        if (!targetAgent) {
+                          setErrorMsg(`AGENT_NOT_FOUND_${aid}`);
+                          return {ok: false, reason: 'AGENT_NOT_FOUND'};
+                        }
+                        return await handleAuthorizedAgentAction(targetAgent, action);
+                      }
+                }
+                onSelectAgent={(aid, fid) => {
+                  if (fid === 'hq-unified' || fid === selectedFloorId) {
+                    setSelectedAgentId(aid);
+                  } else {
+                    void handleSelectFloor(fid).then(() => setSelectedAgentId(aid));
+                  }
+                }}
+                onSelectFloor={fid => {
+                  if (fid !== 'hq-unified' && fid !== selectedFloorId) {
+                    void handleSelectFloor(fid);
+                  }
+                }}
+                onWebGLFallback={reason => {
+                  setWebglFallbackNotice(`WebGL kullanılamadı (${reason}); otomatik olarak 2D Kat Planı görünümüne geçildi.`);
+                  setRenderMode('2d');
                 }}
               />
             ) : (
@@ -913,7 +1187,31 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
                 const cx = ag.anchor_x * cellPx + 30;
                 const cy = ag.anchor_y * cellPx + 30;
                 const isSel = ag.agent_instance_id === selectedAgentId;
-                const ring = stateColor(running ? 'RUNNING' : ag.operational_state);
+                const effectiveState = running ? 'RUNNING' : ag.operational_state;
+                const ring = stateColor(effectiveState);
+                const isPriorityState =
+                  effectiveState === 'APPROVAL_PENDING' ||
+                  effectiveState === 'ERROR' ||
+                  effectiveState === 'BLOCKED' ||
+                  effectiveState === 'RUNNING';
+                const statusTag =
+                  effectiveState === 'APPROVAL_PENDING'
+                    ? 'ONAY'
+                    : effectiveState === 'ERROR'
+                      ? 'HATA'
+                      : effectiveState === 'BLOCKED'
+                        ? 'BLOK'
+                        : effectiveState === 'RUNNING'
+                          ? 'AKTİF'
+                          : null;
+                const words = ag.display_name.trim().split(/\s+/).filter(w => w !== '&' && w !== 've');
+                const shortName =
+                  ag.display_name.length <= 13
+                    ? ag.display_name
+                    : words.length >= 2
+                      ? `${words[0]} ${words[1].slice(0, 3)}.`
+                      : `${ag.display_name.slice(0, 12)}…`;
+
                 return (
                   <g
                     key={ag.agent_instance_id}
@@ -921,6 +1219,18 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
                     style={{cursor: 'pointer'}}
                     data-testid={`svg-agent-${ag.agent_instance_id}`}
                   >
+                    {isPriorityState ? (
+                      <circle
+                        cx={cx}
+                        cy={cy}
+                        r={isSel ? 25 : 21}
+                        fill="none"
+                        stroke={ring}
+                        strokeWidth={2}
+                        strokeOpacity={0.75}
+                        strokeDasharray={effectiveState === 'RUNNING' ? undefined : '4 2.5'}
+                      />
+                    ) : null}
                     <circle
                       cx={cx}
                       cy={cy}
@@ -929,12 +1239,37 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
                       stroke={ring}
                       strokeWidth={isSel ? 4 : 3}
                     />
+                    {isPriorityState ? (
+                      <circle
+                        cx={cx + 13}
+                        cy={cy - 13}
+                        r={5}
+                        fill={ring}
+                        stroke="#0b1220"
+                        strokeWidth={1.5}
+                      />
+                    ) : null}
                     <text x={cx} y={cy + 4} textAnchor="middle" fill="#0b1220" fontSize={10} fontWeight={800}>
                       {ag.role.slice(0, 3).toUpperCase()}
                     </text>
                     <text x={cx} y={cy + 30} textAnchor="middle" fill="#f8fafc" fontSize={10} fontWeight={600}>
-                      {ag.display_name.split(' ')[0]}
+                      {shortName}
                     </text>
+                    {statusTag ? (
+                      <g data-testid={`svg-agent-status-${ag.agent_instance_id}`}>
+                        <rect
+                          x={cx - 21}
+                          y={cy + 35}
+                          width={42}
+                          height={13}
+                          rx={6.5}
+                          fill={ring}
+                        />
+                        <text x={cx} y={cy + 44.5} textAnchor="middle" fill="#0b1220" fontSize={8} fontWeight={800}>
+                          {statusTag}
+                        </text>
+                      </g>
+                    ) : null}
                   </g>
                 );
               })}
@@ -997,50 +1332,91 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
               <p style={{fontSize: '0.76rem', opacity: 0.8, marginBottom: '0.5rem'}}>
                 Beceriler: {selectedAgent.allowed_skills.join(', ')} · Yetki transferde değişmez (B-AT-15).
               </p>
-              <div style={{display: 'flex', gap: '0.4rem', flexWrap: 'wrap', alignItems: 'center'}}>
-                <select
-                  aria-label="Hedef aktif kat"
-                  data-testid="transfer-target-floor-select"
-                  value={transferTargetFloor}
-                  onChange={e => setTransferTargetFloor(e.target.value)}
-                >
-                  {activeFloors
-                    .filter(f => f.floor_id !== selectedAgent.floor_id)
-                    .map(f => (
-                      <option key={f.floor_id} value={f.floor_id}>
-                        {f.name}
-                      </option>
-                    ))}
-                </select>
-                <button
-                  type="button"
-                  data-testid="transfer-agent-button"
-                  onClick={() => void handleCrossFloorTransfer(selectedAgent)}
-                >
-                  Portalla Kata Taşı
-                </button>
-              </div>
+              {isSyntheticPreview ? (
+                <p style={{fontSize: '0.76rem', opacity: 0.85}} data-testid="atrium-readonly-mutation-notice">
+                  Salt okunur önizleme: kat transferi, onay, ret ve yeniden deneme işlemleri kapalıdır.
+                </p>
+              ) : (
+                <div style={{display: 'flex', flexDirection: 'column', gap: '0.5rem'}}>
+                  {atriumSceneModel.mutationCapabilities.canApprove && (
+                    <div style={{display: 'flex', gap: '0.4rem', flexWrap: 'wrap'}} data-testid="faz5-policy-actions">
+                      {selectedAgent.operational_state === 'APPROVAL_PENDING' && (
+                        <>
+                          <button
+                            type="button"
+                            data-testid="agent-approve-btn"
+                            onClick={() => void handleAuthorizedAgentAction(selectedAgent, 'approve')}
+                          >
+                            Onayla (H01)
+                          </button>
+                          <button
+                            type="button"
+                            data-testid="agent-reject-btn"
+                            onClick={() => void handleAuthorizedAgentAction(selectedAgent, 'reject')}
+                          >
+                            Reddet (H01)
+                          </button>
+                        </>
+                      )}
+                      {(selectedAgent.operational_state === 'ERROR' || selectedAgent.operational_state === 'BLOCKED') && (
+                        <button
+                          type="button"
+                          data-testid="agent-retry-btn"
+                          onClick={() => void handleAuthorizedAgentAction(selectedAgent, 'retry')}
+                        >
+                          Yeniden Dene (Policy)
+                        </button>
+                      )}
+                    </div>
+                  )}
+                  <div style={{display: 'flex', gap: '0.4rem', flexWrap: 'wrap', alignItems: 'center'}}>
+                    <select
+                      aria-label="Hedef aktif kat"
+                      data-testid="transfer-target-floor-select"
+                      value={transferTargetFloor}
+                      onChange={e => setTransferTargetFloor(e.target.value)}
+                    >
+                      {activeFloors
+                        .filter(f => f.floor_id !== selectedAgent.floor_id)
+                        .map(f => (
+                          <option key={f.floor_id} value={f.floor_id}>
+                            {f.name}
+                          </option>
+                        ))}
+                    </select>
+                    <button
+                      type="button"
+                      data-testid="transfer-agent-button"
+                      onClick={() => void handleCrossFloorTransfer(selectedAgent)}
+                    >
+                      Portalla Kata Taşı
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
           )}
         </div>
       </div>
 
-      {!preview && overview && <details><summary>Ekibe görev ver</summary>
-      <div
-        className="panel"
-        style={{marginTop: '0.9rem', border: '1px solid #2a3a59'}}
+      {/* Multi-Agent Parallel-Wave Multi-Floor Execution Runner (hidden in isolated read-only preview) */}
+      {!preview && !isSyntheticPreview && (
+      <details
+        className="office-runner-drawer"
+        open={Boolean(lastRun) || running}
         data-testid="multi-agent-runner-box"
       >
-        <div className="bar">
-          <h3>Çoklu görev</h3>
+        <summary>
+          <span>Çoklu Ajan Paralel Dalga Yürütücüsü</span>
           <span className="pill">
             {lastRun
               ? lastRun.all_real_local_model
                 ? 'GERÇEK YEREL OLLAMA · ÜCRETSİZ'
                 : 'SENTETİK MOCK · GERÇEK AI DEĞİL'
-              : 'PARALEL DAG · SoD QA'}
+              : 'İsteğe bağlı araç · Aç'}
           </span>
-        </div>
+        </summary>
+        <div className="office-runner-body">
 
         <div style={{display: 'grid', gap: '0.55rem'}}>
           <label htmlFor={`${uid}-req`} style={{fontSize: '0.82rem', fontWeight: 600}}>
@@ -1059,8 +1435,9 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
               aria-label="Çoklu ajan mimari şablonu"
               data-testid="multi-agent-blueprint-select"
               value={blueprint}
-              onChange={e => setBlueprint(e.target.value as 'multi_floor_company' | 'core_4')}
+              onChange={e => setBlueprint(e.target.value as 'multi_floor_company' | 'core_4' | 'dynamic_delegation')}
             >
+              <option value="dynamic_delegation">Dinamik Alt-Delegasyon (Orkestratör → Göreve Göre Uzman Seçimi)</option>
               <option value="multi_floor_company">Çok Katlı Şirket (6 Ajan · 3 Kat · Paralel Dalgalar)</option>
               <option value="core_4">Çekirdek Kat G0 (4 Ajan · Kat 0 · Paralel Dalga)</option>
             </select>
@@ -1136,9 +1513,7 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
 
             <div className="item">
               <h4>Nihai Yönetici Raporu</h4>
-              <p style={{whiteSpace: 'pre-wrap', lineHeight: 1.5}} data-testid="multi-agent-final-report">
-                {lastRun.final_report}
-              </p>
+              <FormattedReport text={lastRun.final_report} testId="multi-agent-final-report" />
               <small>
                 Model: {lastRun.model_name} · Gerçek Yerel AI: {String(lastRun.all_real_local_model)} · Mock:{' '}
                 {String(lastRun.any_mock_used)} · SoD QA: {String(lastRun.qa_verdict.separation_of_duties_verified)} ·
@@ -1147,7 +1522,9 @@ export default function MultiFloorOfficeCenter({compact = false}: {compact?: boo
             </div>
           </div>
         )}
-      </div></details>}
+        </div>
+      </details>
+      )}
     </section>
   );
 }

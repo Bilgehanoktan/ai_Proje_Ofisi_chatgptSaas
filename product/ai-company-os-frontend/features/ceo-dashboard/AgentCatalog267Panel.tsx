@@ -1,5 +1,6 @@
 "use client";
 import {useCallback, useEffect, useState} from 'react';
+import AgentAvatarBadge from './AgentAvatarBadge';
 
 type DeptStat = {
   department_id: string;
@@ -141,15 +142,20 @@ export default function AgentCatalog267Panel({onAgentHired}: {onAgentHired?: () 
     <section className="panel" aria-label="267 Uzman Ajan ve 18 Departman Kataloğu" data-testid="agent-catalog-267-panel">
       <div className="bar">
         <div>
-          <h2>Uzman bul</h2>
+          <h2>Uzman Ajan Kataloğu (267 Uzman · 18 Departman)</h2>
           <p className="sub">
-            Katalog kapasitesi (267 uzman profili), ofisteki aktif yerleşim ve eşzamanlı run kotası birbirinden ayrıdır (B-01.3). İstediğiniz uzmanı H01 DEC-22A onayıyla aktif bir kata yerleştirebilirsiniz.
+            İstediğiniz uzmanı departman veya yeteneğe göre filtreleyip tek tıkla hedef kata yerleştirebilirsiniz (kadro yeniden başlatmada kalıcıdır).
           </p>
         </div>
-        <span className="pill" data-testid="catalog-267-count-pill">
-          Toplam: {catalog?.catalog_total ?? 267} Ajan · {catalog?.departments_total ?? 18} Departman · Ofiste Aktif:{' '}
-          {catalog?.active_in_office_total ?? '—'}
-        </span>
+        <div style={{display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap'}}>
+          <span className="pill" data-testid="catalog-persistent-roster-pill">
+            18 Departman Aktif · Kalıcı Kadro
+          </span>
+          <span className="pill" data-testid="catalog-267-count-pill">
+            Toplam: {catalog?.catalog_total ?? 267} Ajan · {catalog?.departments_total ?? 18} Departman · Ofiste Aktif:{' '}
+            {catalog?.active_in_office_total ?? '—'}
+          </span>
+        </div>
       </div>
 
       <label>Departman <select data-testid="catalog-18-departments" value={department} onChange={e=>{setDepartment(e.target.value);setPage(1)}}>
@@ -248,12 +254,20 @@ export default function AgentCatalog267Panel({onAgentHired}: {onAgentHired?: () 
               style={{borderTop: `3px solid ${ag.color_token}`}}
               data-testid={`catalog-card-${ag.catalog_id}`}
             >
-              <div className="bar" style={{alignItems: 'flex-start', gap: '0.4rem'}}>
-                <div>
-                  <h3 style={{fontSize: '0.92rem', margin: 0}}>{ag.display_name}</h3>
-                  <small style={{display: 'block'}}>
-                    #{ag.catalog_index} · {ag.department_name} · {ag.tier}
-                  </small>
+              <div className="bar" style={{alignItems: 'flex-start', gap: '0.55rem'}}>
+                <div style={{display: 'flex', alignItems: 'center', gap: '0.6rem', minWidth: 0}}>
+                  <AgentAvatarBadge
+                    role={ag.role}
+                    departmentSlug={ag.department_slug}
+                    colorToken={ag.color_token}
+                    seed={ag.catalog_index}
+                  />
+                  <div style={{minWidth: 0}}>
+                    <h3 style={{fontSize: '0.92rem', margin: 0}}>{ag.display_name}</h3>
+                    <small style={{display: 'block'}}>
+                      #{ag.catalog_index} · {ag.department_name} · {ag.tier}
+                    </small>
+                  </div>
                 </div>
                 <span className={`ceo-status-tag ${active ? 'tag-emerald' : 'tag-slate'}`}>
                   {active ? 'OFİSTE AKTİF' : 'KATALOG'}

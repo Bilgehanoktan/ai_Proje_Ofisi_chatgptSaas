@@ -30,7 +30,7 @@
       "department": "Kalite",
       "initials": "QA",
       "color": "#f0c780",
-      "description": "Kalite incelemesi; bağımsız IV değildir"
+      "description": "Kalite ve teknik kanıt doğrulaması (H01 kararı: ayrı IV N/A)"
     }
   ],
   "nav": [
@@ -91,7 +91,7 @@
     "İş ve Denetim": [
       {
         "title": "Orchestrator / DAG",
-        "description": "Planlama → delegasyon → QA → IV → release",
+        "description": "Planlama → delegasyon → QA + teknik kanıt → H01 karar → release",
         "status": "Gerçek görev ve run yok"
       },
       {
@@ -130,7 +130,7 @@
       },
       {
         "title": "Excel W1",
-        "description": "Kaynak → staging → commit → IV",
+        "description": "Kaynak → staging → commit → QA + H01 karar",
         "status": "RELEASE_HOLD"
       },
       {
@@ -139,16 +139,16 @@
         "status": "RELEASE_HOLD"
       },
       {
-        "title": "Independent Verifier",
-        "description": "QA’dan ayrı güven kökü",
-        "status": "IV_PASS_DENY"
+        "title": "H01 Nihai Karar (IV N/A)",
+        "description": "14.12.2026 H01 kararı ile ayrı IV onayı kaldırıldı; QA + teknik kanıt doğrulaması geçerlidir",
+        "status": "H01_ACTIVE"
       }
     ],
     "Hedefler": [
       {
-        "title": "Kasım 2026",
-        "description": "1.000.000 TRY · tarihsel stratejik hedef",
-        "status": "Gerçekleşen: bilinmiyor"
+        "title": "Kasım 2026 (Tarihsel Dönem)",
+        "description": "1.000.000 TRY · dönem kapandı; tarihsel referans hedefi",
+        "status": "Dönem kapandı · doğrulama bekliyor"
       },
       {
         "title": "Nisan 2027",
@@ -164,8 +164,8 @@
     "Karar Kutusu": [
       {
         "title": "İnsan CEO / H01",
-        "description": "Gerçek karar vakası bulunmuyor",
-        "status": "HOLD"
+        "description": "QA + teknik kanıt doğrulaması sonrası nihai karar otoritesi",
+        "status": "H01_ACTIVE"
       },
       {
         "title": "Yetki",
@@ -225,7 +225,7 @@
     "Raporlar": [
       {
         "title": "Kanıt görünümü",
-        "description": "QA, IV ve release ayrı",
+        "description": "QA + teknik kanıt → H01 karar → release (ayrı IV N/A)",
         "status": "Gerçek kanıt yok"
       },
       {

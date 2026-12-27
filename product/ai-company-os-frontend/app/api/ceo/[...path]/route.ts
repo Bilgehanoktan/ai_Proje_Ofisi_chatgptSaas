@@ -10,15 +10,27 @@ const ALLOWED_GET_PATTERNS = [
   /^knowledge$/,
   /^services$/,
   /^catalog\/agents$/,
+  /^directives$/,
+  /^directives\/stream$/,
   /^decisions$/,
+  /^operations\/state$/,
+  /^operations\/artifacts$/,
+  /^operations\/artifacts\/export$/,
+  /^operations\/scorecard$/,
 ];
 
 const ALLOWED_POST_PATTERNS = [
   /^operations\/(plan|halt|resume)$/,
   /^catalog\/recommend$/,
+  /^catalog\/hire-department-leads$/,
   /^catalog\/agents\/[a-zA-Z0-9_-]+\/hire$/,
   /^directives\/dispatch$/,
+  /^directives\/simulate$/,
+  /^directives\/[a-zA-Z0-9_-]+\/revise$/,
   /^decisions\/[a-zA-Z0-9_-]+\/resolve$/,
+  /^operations\/controls$/,
+  /^operations\/proposals\/[a-zA-Z0-9_-]+\/snooze$/,
+  /^operations\/comms\/drafts$/,
 ];
 
 function joinSafePath(segments: string[] | undefined): string | null {
@@ -38,9 +50,10 @@ export async function GET(request: Request, context: {params: Promise<{path: str
   try {
     const url = new URL(request.url);
     const qs = url.search ? url.search : '';
+    const isSse = rel === 'directives/stream';
     const res = await fetch(`${localBackendOrigin()}/api/v1/ceo/${rel}${qs}`, {
       method: 'GET',
-      headers: {...companyAuth(request), Accept: 'application/json'},
+      headers: {...companyAuth(request), Accept: isSse ? 'text/event-stream' : 'application/json'},
       cache: 'no-store',
       redirect: 'error',
       signal: AbortSignal.timeout(10000),
@@ -48,7 +61,7 @@ export async function GET(request: Request, context: {params: Promise<{path: str
     const text = await res.text();
     return new Response(text, {
       status: res.status,
-      headers: {...headers, 'Content-Type': 'application/json'},
+      headers: {...headers, 'Content-Type': isSse ? 'text/event-stream; charset=utf-8' : 'application/json'},
     });
   } catch {
     return Response.json({outcome: 'HOLD', reason: 'CEO_BACKEND_UNREACHABLE'}, {status: 503, headers});
@@ -63,7 +76,7 @@ export async function POST(request: Request, context: {params: Promise<{path: st
   }
   try {
     const raw = await request.text();
-    const timeoutMs = rel === 'directives/dispatch' ? 480000 : 10000;
+    const timeoutMs = rel === 'directives/dispatch' || rel.endsWith('/revise') ? 480000 : 10000;
     const res = await fetch(`${localBackendOrigin()}/api/v1/ceo/${rel}`, {
       method: 'POST',
       headers: {...companyAuth(request), 'Content-Type': 'application/json', Accept: 'application/json'},

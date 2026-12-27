@@ -873,6 +873,204 @@ class MultiFloorWorldService:
                 authorized_floors=self._authorized_floor_ids(allowed_scopes),
             )
 
+    def execute_agent_action(
+        self,
+        *,
+        agent_instance_id: str,
+        action: str,
+        actor_principal_id: str,
+        evidence_digest: str,
+        reason: str,
+        expected_layout_revision: str,
+        allowed_scopes: frozenset[str] = frozenset({"PUBLIC"}),
+    ) -> dict[str, Any]:
+        """Faz 5 — Authorized APPROVE / REJECT / RETRY with Policy Engine & SHA-256 evidence verification."""
+        from app.engines.office_engine.agent_action_policy import evaluate_agent_action_policy
+
+        with self._lock:
+            ag = self.agents.get(agent_instance_id)
+            if ag is None or ag["visibility_scope"] not in allowed_scopes:
+                raise MultiFloorEngineError("AGENT_NOT_FOUND", status_code=404)
+
+            verdict = evaluate_agent_action_policy(
+                agent_instance_id=agent_instance_id,
+                action=action,
+                current_state=str(ag.get("operational_state", "IDLE")),
+                actor_principal_id=actor_principal_id,
+                evidence_digest=evidence_digest,
+                reason=reason,
+                expected_layout_revision=expected_layout_revision,
+                active_layout_revision=self.active_revision,
+                expected_evidence_digest=ag.get("last_evidence_digest"),
+            )
+
+            ag["operational_state"] = verdict.next_state
+            ag["last_decision_evidence_digest"] = verdict.decision_evidence_digest
+
+            plc = self.placements.get(agent_instance_id)
+            floor_id = plc["floor_id"] if plc and plc.get("active") else "floor-0"
+
+            seq = self._emit_outbox(
+                floor_id=floor_id,
+                event_type=f"agent.action.{verdict.action.lower()}",
+                payload={
+                    "agent_instance_id": agent_instance_id,
+                    "action": verdict.action,
+                    "prior_state": verdict.prior_state,
+                    "next_state": verdict.next_state,
+                    "actor_principal_id": verdict.actor_principal_id,
+                    "evidence_digest": verdict.evidence_digest,
+                    "decision_evidence_digest": verdict.decision_evidence_digest,
+                    "policy_rule_id": verdict.policy_rule_id,
+                },
+                visibility_scope=ag["visibility_scope"],
+            )
+            self._write_audit(
+                entity_type="OfficeAgentAction",
+                entity_id=agent_instance_id,
+                action=f"AGENT_{verdict.action}",
+                actor_principal_id=verdict.actor_principal_id,
+                reason=f"{verdict.policy_rule_id}:{reason.strip()}",
+            )
+            return {
+                "outcome": "ALLOWED",
+                "policy_verdict": "ALLOW",
+                "policy_rule_id": verdict.policy_rule_id,
+                "agent_instance_id": agent_instance_id,
+                "action": verdict.action,
+                "prior_state": verdict.prior_state,
+                "next_state": verdict.next_state,
+                "actor_principal_id": verdict.actor_principal_id,
+                "evidence_digest": verdict.evidence_digest,
+                "decision_evidence_digest": verdict.decision_evidence_digest,
+                "layout_revision": self.active_revision,
+                "outbox_seq": seq,
+                "spend_allowed": False,
+                "external_egress": False,
+            }
+
+    def plan_dynamic_delegation(
+        self,
+        *,
+        user_request: str,
+        qa_reviewer_id: str,
+        max_specialists: int = 3,
+        autonomous_sizing: bool = False,
+    ) -> tuple[list[tuple[str, str, tuple[str, ...], str]], dict[str, Any]]:
+        """Dynamically select admitted specialists across ACTIVE floors for H01 -> Orchestrator -> Specialists -> QA."""
+        req_low = user_request.lower()
+        domain_rules: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = [
+            ("engineering", ("kod", "code", "api", "backend", "frontend", "mühendis", "sistem", "mimari", "bug", "deploy", "app", "saas", "yazılım"), ("eng", "dev", "arch", "backend", "frontend", "fullstack", "python", "react")),
+            ("compliance", ("güvenlik", "security", "uyum", "compliance", "politika", "policy", "denetim", "audit", "kvkk", "gdpr", "risk"), ("comp", "sec", "gov", "ciso", "appsec")),
+            ("analysis", ("veri", "data", "analiz", "metrik", "kpi", "finans", "bütçe", "maliyet", "fiyat", "gelir", "roi"), ("anal", "data", "fin", "budget")),
+            ("research", ("araştır", "research", "pazar", "market", "rakip", "trend", "keşif", "literatür", "akademik", "bilimsel"), ("research", "analyst", "academic")),
+            ("report", ("pazarlama", "marketing", "büyüme", "growth", "kampanya", "seo", "reklam", "medya", "lansman", "satış", "sales", "müşteri", "destek", "support"), ("market", "growth", "paid", "sales", "support", "report", "exec")),
+            ("report", ("ürün", "product", "tasarım", "design", "ui", "ux", "proje", "project", "yol haritası", "sprint", "plan", "strateji", "özet", "rapor"), ("prod", "design", "pm", "project", "special")),
+            ("engineering", ("oyun", "game", "3d", "xr", "ar", "vr", "mekânsal", "spatial", "harita", "gis", "sağlık", "health", "klinik"), ("game", "spatial", "gis", "health")),
+            ("qa_summary", ("kalite", "qa", "test", "doğrula", "kanıt", "evidence"), ("qa", "test", "verif")),
+        ]
+
+        with self._lock:
+            active_floor_ids = {fid for fid, fl in self.floors.items() if fl.get("lifecycle") == "ACTIVE"}
+            eligible: list[tuple[int, str, dict[str, Any], str]] = []
+            orchestrator_id = "agent-orchestrator-0"
+            verifier_id: str | None = None
+
+            for aid, ag in self.agents.items():
+                if aid == qa_reviewer_id:
+                    continue
+                if not ag.get("dec22a_admitted") or not ag.get("grant_active"):
+                    continue
+                plc = self.placements.get(aid)
+                if not plc or not plc.get("active") or plc.get("floor_id") not in active_floor_ids:
+                    continue
+                role_low = f"{ag.get('role', '')} {ag.get('display_name', '')} {ag.get('department_id', '')}".lower()
+                if aid == orchestrator_id or "orch" in role_low:
+                    orchestrator_id = aid
+                    continue
+                if verifier_id is None and ("qa" in role_low or "comp" in role_low or "report" in role_low):
+                    verifier_id = aid
+
+                score = 1
+                matched_kind = "research"
+                for stage_kind, req_terms, role_terms in domain_rules:
+                    role_match = any(rt in role_low for rt in role_terms)
+                    if role_match:
+                        matched_kind = stage_kind
+                        hits = sum(1 for kw in req_terms if kw in req_low)
+                        score += 2 + hits * 4
+                        break
+                eligible.append((score, aid, ag, matched_kind))
+
+        eligible.sort(key=lambda item: (-item[0], item[1]))
+        if autonomous_sizing:
+            # Orchestrator autonomously picks every strongly matched department (4..12 specialists)
+            strong_depts = {str(it[2].get("department_id", "")) for it in eligible if it[0] >= 7}
+            effective_cap = max(4, min(12, max(len(strong_depts) + 2, 6))) if len(eligible) >= 6 else max_specialists
+        else:
+            effective_cap = max_specialists
+
+        chosen: list[tuple[int, str, dict[str, Any], str]] = []
+        seen_depts: set[str] = set()
+        for item in eligible:
+            if len(chosen) >= effective_cap:
+                break
+            dept = str(item[2].get("department_id", ""))
+            if dept not in seen_depts or len(chosen) < 2:
+                chosen.append(item)
+                seen_depts.add(dept)
+        if len(chosen) < effective_cap:
+            chosen_set = {c[1] for c in chosen}
+            for item in eligible:
+                if len(chosen) >= effective_cap:
+                    break
+                if item[1] not in chosen_set:
+                    chosen.append(item)
+                    chosen_set.add(item[1])
+
+        if not chosen:
+            raise ExecutionCoordinatorError("NO_ELIGIBLE_ACTIVE_SPECIALISTS", decision="DENY")
+
+        chosen_ids = {c[1] for c in chosen}
+        if verifier_id is None or verifier_id in chosen_ids:
+            fallback_verifiers = [item[1] for item in eligible if item[1] not in chosen_ids]
+            verifier_id = fallback_verifiers[0] if fallback_verifiers else "agent-qa-0"
+            if verifier_id in chosen_ids and len(chosen) > 1:
+                chosen = [c for c in chosen if c[1] != verifier_id]
+
+        task_specs: list[tuple[str, str, tuple[str, ...], str]] = [
+            ("t1_orchestrate", orchestrator_id, (), "plan"),
+        ]
+        wave2_tids: list[str] = []
+        delegated_nodes: list[dict[str, Any]] = []
+        for idx, (score, aid, ag, stage_kind) in enumerate(chosen, start=1):
+            tid = f"t2_dyn_{idx}_{stage_kind}"
+            task_specs.append((tid, aid, ("t1_orchestrate",), stage_kind))
+            wave2_tids.append(tid)
+            delegated_nodes.append({
+                "level": "L2_SPECIALIST",
+                "agent_instance_id": aid,
+                "display_name": ag.get("display_name", aid),
+                "role": ag.get("role", "specialist"),
+                "department_id": ag.get("department_id", ""),
+                "stage_kind": stage_kind,
+                "match_score": score,
+                "reports_to": orchestrator_id,
+            })
+
+        if verifier_id and verifier_id != orchestrator_id and verifier_id not in {c[1] for c in chosen}:
+            task_specs.append(("t3_verify", verifier_id, tuple(wave2_tids), "qa_summary"))
+
+        delegation_tree = {
+            "mode": "dynamic_delegation",
+            "root_authority": "H01 (İnsan CEO)",
+            "orchestrator_id": orchestrator_id,
+            "delegated_specialists": delegated_nodes,
+            "synthesis_verifier_id": verifier_id,
+            "independent_sod_qa_id": qa_reviewer_id,
+        }
+        return task_specs, delegation_tree
+
     def execute_multi_agent_workflow(
         self,
         *,
@@ -889,6 +1087,8 @@ class MultiFloorWorldService:
         agent_budget_limit_micro_usd: int | None = None,
         task_budget_limit_micro_usd: int | None = None,
         custom_task_specs: list[tuple[str, str, tuple[str, ...], str]] | None = None,
+        revision_note: str | None = None,
+        attachments_context: str | None = None,
     ) -> dict[str, Any]:
         """Execute a full multi-agent, multi-floor parallel-wave DAG workflow.
 
@@ -899,27 +1099,57 @@ class MultiFloorWorldService:
             with exact R05 OfficeFloorPortal handoff routes and authoritative outbox events.
           - `dynamic`: Automatically decomposes the request, matches specialists across the 267-agent catalog/18 departments,
             and executes a dynamically generated parallel-wave DAG without fixed template lock-in.
+          - `dynamic_delegation`: H01 -> Lead Orchestrator dynamically picks best-fit admitted specialists across ACTIVE floors.
         """
         if not user_request or not user_request.strip():
             raise ExecutionCoordinatorError("WORKFLOW_USER_REQUEST_EMPTY", decision="DENY")
         if not qa_reviewer_id or not qa_reviewer_id.strip():
             raise ExecutionCoordinatorError("QA_REVIEWER_REQUIRED", decision="DENY")
-        if not 1 <= concurrent_run_quota <= 8:
+        autonomous_quota = concurrent_run_quota == 0
+        if not autonomous_quota and not 1 <= concurrent_run_quota <= 16:
             raise ExecutionCoordinatorError("CONCURRENT_RUN_QUOTA_INVALID", decision="DENY")
-        if blueprint not in ("core_4", "multi_floor_company", "dynamic"):
+        if blueprint not in ("core_4", "multi_floor_company", "dynamic", "dynamic_delegation"):
             raise ExecutionCoordinatorError(f"UNKNOWN_WORKFLOW_BLUEPRINT:{blueprint}", decision="DENY")
 
         wi_id = workitem_id or f"wi-ma-{int(time.time() * 1000)}"
+        delegation_tree: dict[str, Any]
 
         if custom_task_specs:
             task_specs = list(custom_task_specs)
+            delegation_tree = {
+                "mode": blueprint,
+                "root_authority": "H01 (İnsan CEO)",
+                "orchestrator_id": "agent-orchestrator-0",
+                "delegated_specialists": [s[1] for s in task_specs[1:-1]],
+                "synthesis_verifier_id": "agent-qa-0",
+                "independent_sod_qa_id": qa_reviewer_id,
+            }
+        elif blueprint == "dynamic_delegation":
+            task_specs, delegation_tree = self.plan_dynamic_delegation(
+                user_request=user_request,
+                qa_reviewer_id=qa_reviewer_id,
+                max_specialists=12 if autonomous_quota else max(3, min(14, concurrent_run_quota)),
+                autonomous_sizing=autonomous_quota,
+            )
+            if autonomous_quota:
+                concurrent_run_quota = max(4, min(12, len(delegation_tree.get("delegated_specialists", []))))
         elif blueprint == "core_4":
+            if autonomous_quota:
+                concurrent_run_quota = 4
             task_specs = [
                 ("t1_plan", "agent-orchestrator-0", (), "plan"),
                 ("t2_research", "agent-research-0", ("t1_plan",), "research"),
                 ("t3_engineering", "agent-engineer-0", ("t1_plan",), "engineering"),
                 ("t4_qa_summary", "agent-qa-0", ("t2_research", "t3_engineering"), "qa_summary"),
             ]
+            delegation_tree = {
+                "mode": "core_4",
+                "root_authority": "H01 (İnsan CEO)",
+                "orchestrator_id": "agent-orchestrator-0",
+                "delegated_specialists": ["agent-research-0", "agent-engineer-0"],
+                "synthesis_verifier_id": "agent-qa-0",
+                "independent_sod_qa_id": qa_reviewer_id,
+            }
         elif blueprint == "dynamic":
             from app.core.orchestrator.agent_catalog_267 import decompose_directive_to_tasks, match_specialist_for_task
             raw_tasks = decompose_directive_to_tasks(user_request)
@@ -937,7 +1167,17 @@ class MultiFloorWorldService:
                             "agent-reporter-2" if rt["stage_kind"] == "report" and "agent-reporter-2" in self.agents else "agent-research-0"
                         )
                     task_specs.append((rt["task_id"], aid, tuple(rt["depends_on"]), rt["stage_kind"]))
+            delegation_tree = {
+                "mode": "dynamic",
+                "root_authority": "H01 (İnsan CEO)",
+                "orchestrator_id": "agent-orchestrator-0",
+                "delegated_specialists": [s[1] for s in task_specs[1:-1]],
+                "synthesis_verifier_id": "agent-qa-0",
+                "independent_sod_qa_id": qa_reviewer_id,
+            }
         else:
+            if autonomous_quota:
+                concurrent_run_quota = 6
             task_specs = [
                 ("t1_orchestrate", "agent-orchestrator-0", (), "plan"),
                 ("t2_research_f0", "agent-research-0", ("t1_orchestrate",), "research"),
@@ -946,6 +1186,14 @@ class MultiFloorWorldService:
                 ("t5_report_f2", "agent-reporter-2", ("t2_research_f0", "t3_engineer_f1", "t4_analyst_f1"), "report"),
                 ("t6_compliance_f2", "agent-compliance-2", ("t5_report_f2",), "compliance"),
             ]
+            delegation_tree = {
+                "mode": "multi_floor_company",
+                "root_authority": "H01 (İnsan CEO)",
+                "orchestrator_id": "agent-orchestrator-0",
+                "delegated_specialists": ["agent-research-0", "agent-backend-eng-1", "agent-analyst-1", "agent-reporter-2"],
+                "synthesis_verifier_id": "agent-compliance-2",
+                "independent_sod_qa_id": qa_reviewer_id,
+            }
 
         producer_ids = {aid for _, aid, _, _ in task_specs}
         if qa_reviewer_id in producer_ids:
@@ -1079,7 +1327,17 @@ class MultiFloorWorldService:
                     )
 
                 dep_context = "\n".join(f"[{d}]: {stage_outputs[d]}" for d in deps if d in stage_outputs)
-                prompt = _build_stage_prompt(stage_kind, user_request.strip(), dep_context)
+                loc_info = agent_locations[aid]
+                prompt = _build_stage_prompt(
+                    stage_kind,
+                    user_request.strip(),
+                    dep_context,
+                    agent_name=loc_info["display_name"],
+                    department_id=loc_info["department_id"],
+                    role=prof.role,
+                    revision_note=revision_note,
+                    attachments_context=attachments_context,
+                )
                 wave_tasks_info.append((tid, run_id, aid, stage_kind, prompt))
 
             # Execute tasks in this wave in parallel, bounded by concurrent_run_quota (GROW-11)
@@ -1239,6 +1497,7 @@ class MultiFloorWorldService:
                 "concurrent_run_quota": concurrent_run_quota,
                 "wave_count": len(wave_summaries),
                 "waves": wave_summaries,
+                "delegation_tree": delegation_tree,
                 "floors_touched": floors_touched,
                 "departments_touched": departments_touched,
                 "cross_floor_handoff_count": len(portal_handoffs),
@@ -1632,21 +1891,66 @@ class MultiFloorWorldService:
             }
 
 
-def _build_stage_prompt(stage_kind: str, user_request: str, dep_context: str) -> str:
+def _build_stage_prompt(
+    stage_kind: str,
+    user_request: str,
+    dep_context: str,
+    *,
+    agent_name: str = "",
+    department_id: str = "",
+    role: str = "",
+    revision_note: str | None = None,
+    attachments_context: str | None = None,
+) -> str:
+    identity = f"{agent_name} ({role or stage_kind}, {department_id})" if agent_name else stage_kind
+    rev_block = f"\nH01 Revizyon Notu (öncelikli dikkate al): {revision_note.strip()}" if revision_note and revision_note.strip() else ""
+    att_block = (
+        f"\nEkli Salt-Okunur Belgeler (yalnızca okuma/analiz):\n{attachments_context.strip()}"
+        if attachments_context and attachments_context.strip()
+        else ""
+    )
+    ctx_block = f"\nÖnceki Aşama Çıktıları:\n{dep_context}" if dep_context else ""
+    lang_rule = "Yanıtı kısa, net ve yönetici odaklı Türkçe maddeler halinde yaz."
+    rev_block = f"{rev_block}{att_block}"
+
     if stage_kind == "plan":
-        return f"As Lead Orchestrator, break down this executive request into 2 concise workstreams: {user_request}"
+        return (
+            f"Rol: {identity}. Baş Orkestratör olarak şu CEO direktifini 2-3 somut iş paketine ve sorumluluk sırasına böl: "
+            f"{user_request}{rev_block}\n{lang_rule}"
+        )
     if stage_kind == "research":
-        return f"As Research Specialist, list 2 concise domain findings for: {user_request}\nPlan:\n{dep_context}"
+        return (
+            f"Rol: {identity}. Araştırma Uzmanı olarak şu direktif için 2 somut pazar/alan bulgusu ve fırsat çıkar: "
+            f"{user_request}{rev_block}{ctx_block}\n{lang_rule}"
+        )
     if stage_kind == "engineering":
-        return f"As Systems Engineer, propose 2 concise technical implementation steps for: {user_request}\nPlan:\n{dep_context}"
+        return (
+            f"Rol: {identity}. Sistem Mühendisi olarak 2 uygulanabilir teknik adım ve entegrasyon riskini belirt: "
+            f"{user_request}{rev_block}{ctx_block}\n{lang_rule}"
+        )
     if stage_kind == "analysis":
-        return f"As Data Analyst, identify 2 key metrics or risks for: {user_request}\nPlan:\n{dep_context}"
+        return (
+            f"Rol: {identity}. Veri & Finans Analisti olarak 2 ölçülebilir KPI, maliyet veya darboğaz riski çıkar: "
+            f"{user_request}{rev_block}{ctx_block}\n{lang_rule}"
+        )
     if stage_kind == "report":
-        return f"As Executive Reporter, write a concise 2-sentence executive summary combining:\n{dep_context}"
+        return (
+            f"Rol: {identity}. Yönetici Raporlayıcı olarak önceki çıktıları birleştirip H01 CEO için net bir karar özeti ve aksiyon listesi yaz."
+            f"{rev_block}{ctx_block}\n{lang_rule}"
+        )
     if stage_kind == "compliance":
-        return f"As Governance Reviewer, confirm 2 concise risk/compliance checkpoints for:\n{dep_context}"
+        return (
+            f"Rol: {identity}. Yönetişim & Uyum Denetçisi olarak güvenlik, yetki (H01) ve uyum açısından 2 kritik kontrol noktasını doğrula."
+            f"{rev_block}{ctx_block}\n{lang_rule}"
+        )
     from app.core.orchestrator.agent_catalog_267 import DEPARTMENTS_18
     dept = next((d for d in DEPARTMENTS_18 if d.slug == stage_kind), None)
     if dept is not None:
-        return f"As {dept.name_en} Specialist ({dept.mission_tr}), provide 2 concise deliverables for: {user_request}\nContext:\n{dep_context}"
-    return f"As QA Evidence Reviewer, verify completeness in 2 concise points:\n{dep_context}"
+        return (
+            f"Rol: {identity}. {dept.name_tr} ({dept.name_en}) Uzmanı ({dept.mission_tr}) olarak '{user_request}' için 2 somut çıktı ver."
+            f"{rev_block}{ctx_block}\n{lang_rule}"
+        )
+    return (
+        f"Rol: {identity}. Bağımsız QA Kanıt İnceleyicisi olarak kapsam tamlığını, tutarlılığı ve H01 onayına hazır olup olmadığını 2 kısa maddede değerlendir."
+        f"{rev_block}{ctx_block}\n{lang_rule}"
+    )

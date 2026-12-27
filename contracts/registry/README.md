@@ -1,2 +1,2 @@
 # Contract registry
-Tek aday asıl kaynak product/ai-company-os-backend/contracts/source; 9 hash eşleşmesi contracts/PIN_REGISTRY_0159B.json. 16 A0 schema custody docs/0158/KURTARILAN_A0_SEMALAR ve R06_SCHEMA_CUSTODY_0149.json. Normatif sahiplik HOLD.
+Tek aday asıl kaynak product/ai-company-os-backend/contracts/source; 9 hash eşleşmesi contracts/PIN_REGISTRY_0159B.json. 16 A0 schema custody docs/0158/KURTARILAN_A0_SEMALAR ve R06_SCHEMA_CUSTODY_0149.json. KS-C1..C8 / NS-C1..C8 çakışma çözüm sicili: contracts/registry/KS_NS_COLLISION_RESOLUTION_V1.json (çalışma zamanı denetimi: app/core/contracts/ks_ns_registry.py). Normatif insan sahipliği HOLD.
