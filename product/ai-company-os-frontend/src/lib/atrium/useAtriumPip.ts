@@ -103,12 +103,12 @@ export function useAtriumPip(
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  const hasDocumentPip =
-    typeof window !== "undefined" && Boolean(window.documentPictureInPicture);
-  const hasVideoPip =
-    typeof document !== "undefined" &&
-    "pictureInPictureEnabled" in document &&
-    Boolean(document.pictureInPictureEnabled);
+  const [supported, setSupported] = useState({document: false, video: false});
+  useEffect(() => {
+    setSupported({document: Boolean(window.documentPictureInPicture), video: Boolean(document.pictureInPictureEnabled)});
+  }, []);
+  const hasDocumentPip = supported.document;
+  const hasVideoPip = supported.video;
 
   const closePip = useCallback(async () => {
     if (pipWindowRef.current && !pipWindowRef.current.closed) {

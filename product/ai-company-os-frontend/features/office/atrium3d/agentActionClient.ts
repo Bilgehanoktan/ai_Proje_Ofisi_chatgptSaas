@@ -123,12 +123,24 @@ export async function executeAuthorizedAgentAction(
     body: JSON.stringify(checked.payload),
   });
 
-  const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+  const raw: unknown = await res.json().catch(() => null);
+  const data = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
   if (res.status === 200) {
+    const prior = input.action === 'retry' ? ['BLOCKED','ERROR'] : ['APPROVAL_PENDING'];
+    if (data.outcome !== 'ALLOWED' || data.policy_verdict !== 'ALLOW' ||
+        data.agent_instance_id !== input.agentInstanceId.trim() || data.action !== input.action.toUpperCase() ||
+        data.actor_principal_id !== checked.payload.actor_principal_id ||
+        data.evidence_digest !== checked.payload.evidence_digest ||
+        data.layout_revision !== checked.payload.expected_layout_revision ||
+        !prior.includes(String(data.prior_state)) || data.next_state !== (input.action === 'reject' ? 'BLOCKED' : 'RUNNING') ||
+        typeof data.policy_rule_id !== 'string' || !data.policy_rule_id.trim() ||
+        typeof data.decision_evidence_digest !== 'string' || !isValidSha256EvidenceDigest(data.decision_evidence_digest)) {
+      return {ok:false,status:200,outcome:'UNKNOWN',reason:'ACTION_RESPONSE_UNCONFIRMED'};
+    }
     return {
       ok: true,
       status: 200,
-      outcome: String(data.outcome ?? 'ALLOWED'),
+      outcome: data.outcome,
       priorState: typeof data.prior_state === 'string' ? data.prior_state : undefined,
       nextState: typeof data.next_state === 'string' ? data.next_state : undefined,
       policyRuleId: typeof data.policy_rule_id === 'string' ? data.policy_rule_id : undefined,

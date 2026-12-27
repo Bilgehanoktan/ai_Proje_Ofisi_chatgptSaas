@@ -36,6 +36,7 @@ export interface AtriumSceneProps {
   agents: AtriumAgentState[];
   theme: AtriumThemeSummary | null;
   redacted: boolean;
+  freshness?: 'FRESH' | 'STALE' | 'UNKNOWN';
 }
 
 /**
@@ -132,11 +133,19 @@ export function AtriumDynamicShell({
   const [selectedThemeId, setSelectedThemeId] = useState<string>("");
   const [zoneFilter, setZoneFilter] = useState<"all" | "urgent" | "working" | "cafe_lounge" | "rag_library">("all");
 
-  const { agents, connectionState } = useAtriumStream({
+  const { agents, connectionState, receivedAt, lastError } = useAtriumStream({
     apiBaseUrl,
     redacted,
   });
 
+  const [expired,setExpired]=useState(false);
+  useEffect(()=>{
+    setExpired(false);
+    if (!receivedAt) return;
+    const timer=window.setTimeout(()=>setExpired(true),30000);
+    return ()=>window.clearTimeout(timer);
+  },[receivedAt]);
+  const freshness = lastError || expired ? 'STALE' : !receivedAt ? 'UNKNOWN' : 'FRESH';
   const sortedAgents = useMemo(() => sortAgentsActionFirst(agents), [agents]);
   const counts = useMemo(
     () => computeTriageCounts(sortedAgents),
@@ -200,7 +209,8 @@ export function AtriumDynamicShell({
         <div className="flex items-center gap-2">
           <h2 className="text-base font-semibold">AI Company OS — Atrium</h2>
           <span className="rounded bg-slate-800 px-2 py-0.5 text-xs text-slate-300">
-            {connectionState === "live" ? "SSE Canlı" : connectionState}
+            {connectionState === "live" && freshness==='FRESH' ? "SSE Canlı" : connectionState}
+            {receivedAt && ' · Son okuma '+new Date(receivedAt).toLocaleTimeString('tr-TR')}
           </span>
           {counts.needsYou > 0 && (
             <span className="rounded bg-red-600/80 px-2 py-0.5 text-xs font-semibold text-white">
@@ -253,6 +263,7 @@ export function AtriumDynamicShell({
         <div className="lg:col-span-2">
           <DynamicAtriumCanvas
             agents={sortedAgents}
+            freshness={freshness}
             theme={activeTheme}
             redacted={redacted}
           />
