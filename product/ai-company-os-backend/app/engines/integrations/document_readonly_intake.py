@@ -4,13 +4,19 @@ Enforces:
   - Explicit allowed base directory & symlink/path-traversal rejection.
   - Strict extension allowlist and byte size cap.
   - SHA-256 provenance digest and quarantine flag (`qa_h01_review_required=True`).
+  - Bounded stdlib-only text preview extraction for PDF / XLSX / DOCX / CSV / MD / TXT.
 """
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 import hashlib
+import io
 from pathlib import Path
+import re
 import time
+import xml.etree.ElementTree as ET
+import zipfile
+import zlib
 
 
 class DocumentIntakeError(ValueError):
@@ -21,6 +27,9 @@ class DocumentIntakeError(ValueError):
 
 
 ALLOWED_EXTENSIONS = frozenset({".pdf", ".xlsx", ".docx", ".csv", ".md", ".txt"})
+_MAX_ZIP_UNCOMPRESSED_BYTES = 20 * 1024 * 1024
+_PDF_STREAM_RE = re.compile(rb"stream\r?\n(.*?)\r?\nendstream", re.DOTALL)
+_PDF_PAREN_STR_RE = re.compile(rb"\(([^()\\]*(?:\\.[^()\\]*)*)\)")
 
 
 @dataclass(frozen=True)
@@ -32,8 +41,141 @@ class DocumentIntakeRecord:
     byte_size: int
     content_sha256: str
     ingested_at_epoch: int
+    extracted_text_preview: str = ""
     read_only: bool = field(default=True, init=False)
     qa_h01_review_required: bool = field(default=True, init=False)
+
+
+def _safe_zip_read(zf: zipfile.ZipFile, member: str, remaining_budget: int) -> tuple[bytes, int]:
+    info = zf.getinfo(member)
+    if info.file_size > remaining_budget:
+        raise DocumentIntakeError("DOC_ZIP_BOMB_GUARD_DENY")
+    data = zf.read(member)
+    return data, remaining_budget - len(data)
+
+
+def _extract_docx_text(raw: bytes, max_chars: int) -> str:
+    budget = _MAX_ZIP_UNCOMPRESSED_BYTES
+    with zipfile.ZipFile(io.BytesIO(raw), "r") as zf:
+        if "word/document.xml" not in zf.namelist():
+            return ""
+        xml_bytes, _ = _safe_zip_read(zf, "word/document.xml", budget)
+    root = ET.fromstring(xml_bytes)
+    paragraphs: list[str] = []
+    for p in root.iter():
+        if not (p.tag.endswith("}p") or p.tag == "p"):
+            continue
+        texts = [t.text for t in p.iter() if (t.tag.endswith("}t") or t.tag == "t") and t.text]
+        if texts:
+            paragraphs.append("".join(texts).strip())
+        if sum(len(x) for x in paragraphs) >= max_chars:
+            break
+    return "\n".join(paragraphs)[:max_chars].strip()
+
+
+def _extract_xlsx_text(raw: bytes, max_chars: int) -> str:
+    budget = _MAX_ZIP_UNCOMPRESSED_BYTES
+    with zipfile.ZipFile(io.BytesIO(raw), "r") as zf:
+        names = set(zf.namelist())
+        shared: list[str] = []
+        if "xl/sharedStrings.xml" in names:
+            ss_bytes, budget = _safe_zip_read(zf, "xl/sharedStrings.xml", budget)
+            ss_root = ET.fromstring(ss_bytes)
+            for si in ss_root.iter():
+                if si.tag.endswith("}si") or si.tag == "si":
+                    parts = [t.text for t in si.iter() if (t.tag.endswith("}t") or t.tag == "t") and t.text]
+                    shared.append("".join(parts))
+        sheet_names = sorted(n for n in names if n.startswith("xl/worksheets/sheet") and n.endswith(".xml"))
+        rows_out: list[str] = []
+        for sn in sheet_names[:5]:
+            s_bytes, budget = _safe_zip_read(zf, sn, budget)
+            s_root = ET.fromstring(s_bytes)
+            for row in s_root.iter():
+                if not (row.tag.endswith("}row") or row.tag == "row"):
+                    continue
+                vals: list[str] = []
+                for c in row:
+                    if not (c.tag.endswith("}c") or c.tag == "c"):
+                        continue
+                    cell_type = c.attrib.get("t", "")
+                    v_text = ""
+                    for child in c:
+                        if child.tag.endswith("}v") or child.tag == "v":
+                            v_text = child.text or ""
+                            break
+                        if child.tag.endswith("}is") or child.tag == "is":
+                            v_text = "".join(t.text or "" for t in child.iter() if t.tag.endswith("}t") or t.tag == "t")
+                            break
+                    if cell_type == "s" and v_text.isdigit():
+                        idx = int(v_text)
+                        if 0 <= idx < len(shared):
+                            vals.append(shared[idx])
+                    elif v_text:
+                        vals.append(v_text)
+                if vals:
+                    rows_out.append(" | ".join(vals))
+                if sum(len(x) for x in rows_out) >= max_chars:
+                    return "\n".join(rows_out)[:max_chars].strip()
+    return "\n".join(rows_out)[:max_chars].strip()
+
+
+def _extract_pdf_text(raw: bytes, max_chars: int) -> str:
+    # Optional pypdf when installed; otherwise pure-stdlib PDF BT..ET stream fallback.
+    try:
+        from pypdf import PdfReader  # type: ignore[import-not-found]
+
+        reader = PdfReader(io.BytesIO(raw))
+        chunks: list[str] = []
+        for page in reader.pages[:20]:
+            chunks.append(page.extract_text() or "")
+            if sum(len(c) for c in chunks) >= max_chars:
+                break
+        text = "\n".join(chunks).strip()[:max_chars]
+        if text:
+            return text
+    except Exception:
+        pass
+
+    extracted: list[str] = []
+    total = 0
+    for match in _PDF_STREAM_RE.finditer(raw):
+        stream_data = match.group(1)
+        try:
+            decoded = zlib.decompress(stream_data)
+        except Exception:
+            decoded = stream_data
+        if b"BT" not in decoded or b"ET" not in decoded:
+            continue
+        for str_m in _PDF_PAREN_STR_RE.finditer(decoded):
+            part = str_m.group(1).replace(rb"\(", b"(").replace(rb"\)", b")").replace(rb"\\", b"\\")
+            txt = part.decode("latin-1", errors="ignore").strip()
+            if txt:
+                extracted.append(txt)
+                total += len(txt) + 1
+                if total >= max_chars:
+                    return " ".join(extracted)[:max_chars].strip()
+    return " ".join(extracted)[:max_chars].strip()
+
+
+def extract_text_preview(raw: bytes, extension: str, *, max_chars: int = 8000) -> str:
+    """Extract a bounded read-only text preview from PDF/XLSX/DOCX/CSV/MD/TXT bytes."""
+    ext = extension.lower().strip()
+    if max_chars <= 0:
+        return ""
+    try:
+        if ext in (".txt", ".md", ".csv"):
+            return raw.decode("utf-8", errors="replace").strip()[:max_chars]
+        if ext == ".docx":
+            return _extract_docx_text(raw, max_chars)
+        if ext == ".xlsx":
+            return _extract_xlsx_text(raw, max_chars)
+        if ext == ".pdf":
+            return _extract_pdf_text(raw, max_chars)
+    except DocumentIntakeError:
+        raise
+    except Exception:
+        return ""
+    return ""
 
 
 class ReadOnlyDocumentIntake:
@@ -77,7 +219,13 @@ class ReadOnlyDocumentIntake:
             raise DocumentIntakeError("DOC_NOT_FOUND")
         return resolved
 
-    def ingest_file(self, relative_path: str) -> DocumentIntakeRecord:
+    def ingest_file(
+        self,
+        relative_path: str,
+        *,
+        extract_text: bool = True,
+        max_preview_chars: int = 8000,
+    ) -> DocumentIntakeRecord:
         path = self._resolve_safe(relative_path)
         ext = path.suffix.lower()
         if ext not in self.allowed_extensions:
@@ -86,6 +234,7 @@ class ReadOnlyDocumentIntake:
         if len(raw) > self.max_bytes:
             raise DocumentIntakeError("DOC_SIZE_LIMIT_EXCEEDED")
         digest = "sha256:" + hashlib.sha256(raw).hexdigest()
+        preview = extract_text_preview(raw, ext, max_chars=max_preview_chars) if extract_text else ""
         return DocumentIntakeRecord(
             tenant_id=self.tenant_id,
             agent_id=self.agent_id,
@@ -94,6 +243,7 @@ class ReadOnlyDocumentIntake:
             byte_size=len(raw),
             content_sha256=digest,
             ingested_at_epoch=int(time.time()),
+            extracted_text_preview=preview,
         )
 
 
