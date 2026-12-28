@@ -2,6 +2,8 @@
 import {useCallback, useEffect, useId, useState} from 'react';
 import AgentTaskFlowViewer, {type DirectiveFlowRecord} from './AgentTaskFlowViewer';
 
+import {dispatchOptions, directiveError, type DispatchLimits} from './dispatchOptions';
+
 type DeptSummary = {
   department_id: string;
   slug: string;
@@ -13,6 +15,7 @@ type DeptSummary = {
 };
 
 type CeoSummary = {
+  dispatch_limits?: DispatchLimits;
   ceo_role: string;
   operating_mode: string;
   catalog_agents_total: number;
@@ -105,8 +108,13 @@ export default function CeoCommandHeroPanel({
   const [blueprint, setBlueprint] = useState<'multi_floor_company' | 'dynamic_delegation' | 'dynamic' | 'core_4'>('dynamic_delegation');
   const [mode, setMode] = useState<'ollama' | 'mock'>('ollama');
   const [modelName, setModelName] = useState('qwen2.5-coder:3b');
-  const [maxTokensPerStage, setMaxTokensPerStage] = useState<number>(192);
-  const [concurrentQuota, setConcurrentQuota] = useState<number>(0);
+  const [depth, setDepth] = useState<number>();
+  const [quota, setQuota] = useState<number>();
+  const {quotas, depths, defaultQuota, defaultDepth} = dispatchOptions(summary?.dispatch_limits);
+  const concurrentQuota = quota !== undefined && quotas.includes(quota) ? quota : defaultQuota;
+  const maxTokensPerStage = depth !== undefined && depths.includes(depth) ? depth : defaultDepth;
+  const noCapacity = !quotas.length || !depths.length;
+  const [onHold, setOnHold] = useState(false);
   const [recommended, setRecommended] = useState<RecommendedSpecialist[]>([]);
   const [attachments, setAttachments] = useState<PendingAttachment[]>([]);
   const [dispatching, setDispatching] = useState(false);
@@ -181,6 +189,8 @@ export default function CeoCommandHeroPanel({
   }, []);
 
   async function handleDispatch() {
+    if (noCapacity) return;
+    setOnHold(false);
     setDispatching(true);
     setErrorMsg(null);
     try {
@@ -209,12 +219,15 @@ export default function CeoCommandHeroPanel({
       } else {
         if (res.status === 202 && data.outcome === 'HOLD') {
           setLastDispatch(null);
-          setErrorMsg('Görev kaydedildi. Yürütme yetkisi bekleniyor.');
-          onDataChanged?.();
-        } else setErrorMsg(String(data.reason ?? `HTTP ${res.status}`));
+          setOnHold(true);
+          void loadSummary();
+        } else {
+          setErrorMsg(directiveError(res.status, data));
+          if (res.status === 403) void loadSummary();
+        }
       }
     } catch {
-      setErrorMsg('CEO_BACKEND_UNREACHABLE');
+      setErrorMsg('Görev hizmetine ulaşılamadı.');
     } finally {
       setDispatching(false);
     }
@@ -222,6 +235,7 @@ export default function CeoCommandHeroPanel({
 
   async function handleSimulate() {
     if (!directive.trim()) return;
+    setOnHold(false);
     setSimulating(true);
     setErrorMsg(null);
     try {
@@ -248,16 +262,18 @@ export default function CeoCommandHeroPanel({
           estimated_hybrid_cloud_usd: Number(data.estimated_hybrid_cloud_usd ?? 0),
         });
       } else {
-        setErrorMsg(String(data.reason ?? `HTTP ${res.status}`));
+        setErrorMsg('Ön simülasyon yapılamadı. ' + directiveError(res.status, data));
       }
     } catch {
-      setErrorMsg('CEO_BACKEND_UNREACHABLE');
+      setErrorMsg('Ön simülasyon hizmetine ulaşılamadı.');
     } finally {
       setSimulating(false);
     }
   }
 
   async function handleRevise(directiveId: string, revisionNote: string) {
+    if (noCapacity) return;
+    setOnHold(false);
     setRevising(true);
     setErrorMsg(null);
     try {
@@ -282,10 +298,10 @@ export default function CeoCommandHeroPanel({
         await loadSummary();
         onDataChanged?.();
       } else {
-        setErrorMsg(String(data.reason ?? `HTTP ${res.status}`));
+        setErrorMsg('Revizyon başlatılamadı. ' + directiveError(res.status, data));
       }
     } catch {
-      setErrorMsg('CEO_BACKEND_UNREACHABLE');
+      setErrorMsg('Revizyon hizmetine ulaşılamadı.');
     } finally {
       setRevising(false);
     }
@@ -466,24 +482,23 @@ export default function CeoCommandHeroPanel({
             aria-label="Yanıt derinliği"
             data-testid="ceo-depth-select"
             value={maxTokensPerStage}
-            onChange={e => setMaxTokensPerStage(Number(e.target.value))}
+            onChange={e => setDepth(Number(e.target.value))}
           >
-            <option value={96}>Kısa Özet (96 token/aşama)</option>
-            <option value={192}>Dengeli (192 token/aşama)</option>
-            <option value={384}>Detaylı (384 token/aşama)</option>
+            {depths.map(n => (
+              <option key={n} value={n}>
+                {n <= 96 ? 'Kısa Özet' : n <= 192 ? 'Dengeli' : 'Detaylı'} ({n} token/aşama)
+              </option>
+            ))}
           </select>
           <select
             aria-label="Paralel dalga kotası"
             data-testid="ceo-quota-select"
             value={concurrentQuota}
-            onChange={e => setConcurrentQuota(Number(e.target.value))}
+            onChange={e => setQuota(Number(e.target.value))}
           >
-            <option value={0}>Otonom (Ajanlar Kendisi Seçsin)</option>
-            <option value={4}>4 Paralel Ajan</option>
-            <option value={6}>6 Paralel Ajan</option>
-            <option value={8}>8 Paralel Ajan</option>
-            <option value={12}>12 Paralel Ajan</option>
-            <option value={16}>16 Paralel Ajan</option>
+            {quotas.map(n => (
+              <option key={n} value={n}>{n} paralel ajan{n === defaultQuota ? ' (varsayılan)' : ''}</option>
+            ))}
           </select>
           <select
             aria-label="Model motoru"
@@ -508,7 +523,7 @@ export default function CeoCommandHeroPanel({
             type="button"
             className="btn-accent"
             data-testid="company-dispatch-button"
-            disabled={needsLogin || dispatching || !directive.trim()}
+            disabled={needsLogin || noCapacity || dispatching || !directive.trim()}
             onClick={() => void handleDispatch()}
           >
             {dispatching ? 'Görev başlatılıyor…' : 'Görevi başlat'}
@@ -516,7 +531,7 @@ export default function CeoCommandHeroPanel({
           <button
             type="button"
             data-testid="ceo-simulate-button"
-            disabled={needsLogin || simulating || !directive.trim()}
+            disabled={needsLogin || noCapacity || simulating || !directive.trim()}
             onClick={() => void handleSimulate()}
           >
             {simulating ? 'Hesaplanıyor...' : 'Ön Simülasyon (Dry-Run)'}
@@ -538,11 +553,17 @@ export default function CeoCommandHeroPanel({
           </div>
         )}
 
-        {errorMsg && (
-          <div className="notice" style={{borderLeft: '3px solid #ef4444'}} data-testid="ceo-directive-error">
-            Görev başlatılamadı. <strong>{errorMsg}</strong>
-          </div>
-        )}
+      {noCapacity && <p role="alert">Oturum kotası görev yürütmek için yetersiz.</p>}
+      {onHold && (
+        <div className="notice" role="status" data-testid="ceo-directive-hold">
+          Görev kaydedildi. Yürütme yetkisi bekleniyor.
+        </div>
+      )}
+      {errorMsg && (
+        <div className="notice" role="alert" style={{borderLeft: '3px solid #ef4444'}} data-testid="ceo-directive-error">
+          <strong>{errorMsg}</strong>
+        </div>
+      )}
 
         {lastDispatch && (
           <div className="ceo-dispatch-result" data-testid="ceo-directive-result">

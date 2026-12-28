@@ -168,7 +168,8 @@ def history(session: Session) -> JSONResponse:
 
 @router.get("/summary")
 def ceo_summary(session: Session) -> JSONResponse:
-    return JSONResponse(session.ceo.get_ceo_summary(), status_code=200, headers=_NO_STORE)
+    summary = {**session.ceo.get_ceo_summary(), "dispatch_limits": session.dispatch_limits}
+    return JSONResponse(summary, status_code=200, headers=_NO_STORE)
 
 
 @router.get("/catalog/agents")
