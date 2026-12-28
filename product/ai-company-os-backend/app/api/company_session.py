@@ -72,6 +72,13 @@ class CompanySession:
     memory_departments: frozenset[str] = frozenset()
     report_skills: frozenset[str] = frozenset()
 
+    @property
+    def dispatch_limits(self) -> dict[str, int]:
+        return {
+            "max_parallel": min(8, self.max_parallel),
+            "max_stage_tokens": min(256, self.max_stage_tokens),
+        }
+
     def check_limits(self, parallel, tokens):
         if not 1 <= parallel <= self.max_parallel or tokens > self.max_stage_tokens:
             raise HTTPException(403, "COMPANY_LIMIT")
@@ -208,9 +215,10 @@ def company_session(request: Request, _payload=Depends(capture_payload)):
                     if any(k in payload for k in ("tenant_id", "company_id", "project_id",
                             "grant", "authz_revision", "issuer_ref", "principal_id", "session_id")):
                         raise HTTPException(403, "SERVER_SCOPE_REQUIRED")
+                    limits = session.dispatch_limits
                     for field, minimum, maximum in (
-                        ("concurrent_run_quota", 1, min(8, policy.max_parallel)),
-                        ("max_output_tokens_per_stage", 16, min(256, policy.max_stage_tokens)),
+                        ("concurrent_run_quota", 1, limits["max_parallel"]),
+                        ("max_output_tokens_per_stage", 16, limits["max_stage_tokens"]),
                         ("total_budget_micro_usd", 100, min(500000, policy.max_budget_micro_usd)),
                     ):
                         if field in payload and (type(payload[field]) is not int or

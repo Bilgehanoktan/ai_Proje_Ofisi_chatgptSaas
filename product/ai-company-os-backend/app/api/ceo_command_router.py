@@ -168,7 +168,8 @@ def history(session: Session) -> JSONResponse:
 
 @router.get("/summary")
 def ceo_summary(session: Session) -> JSONResponse:
-    return JSONResponse(session.ceo.get_ceo_summary(), status_code=200, headers=_NO_STORE)
+    summary = {**session.ceo.get_ceo_summary(), "dispatch_limits": session.dispatch_limits}
+    return JSONResponse(summary, status_code=200, headers=_NO_STORE)
 
 
 @router.get("/catalog/agents")
@@ -296,8 +297,8 @@ def _sync_archive_on_approve(decision: dict[str, Any], approver_principal_id: st
 
 
 @router.get("/directives")
-def ceo_list_directives(limit: int = Query(default=12, ge=1, le=50)) -> JSONResponse:
-    return JSONResponse(get_ceo_service().list_directives(limit=limit), status_code=200, headers=_NO_STORE)
+def ceo_list_directives(session: Session, limit: int = Query(default=12, ge=1, le=50)) -> JSONResponse:
+    return JSONResponse(session.ceo.list_directives(limit=limit), status_code=200, headers=_NO_STORE)
 
 
 @router.get("/directives/stream")

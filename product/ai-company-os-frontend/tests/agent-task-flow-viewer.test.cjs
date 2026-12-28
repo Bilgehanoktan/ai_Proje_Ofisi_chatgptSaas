@@ -5,6 +5,42 @@ const path = require('node:path');
 
 const ROOT = path.resolve(__dirname, '..');
 
+function loadDispatchOptions() {
+  const ts = require('typescript');
+  const source = fs.readFileSync(path.join(ROOT, 'features/ceo-dashboard/dispatchOptions.ts'), 'utf8');
+  const {outputText} = ts.transpileModule(source, {
+    compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020},
+  });
+  const api = {};
+  new Function('exports', outputText)(api);
+  return api;
+}
+
+test('dispatch and revision offer only legal parallelism and depth under the active policy', () => {
+  const {dispatchOptions} = loadDispatchOptions();
+  assert.deepEqual(dispatchOptions({max_parallel: 4, max_stage_tokens: 256}), {
+    quotas: [1, 2, 3, 4], depths: [96, 192, 256], defaultQuota: 4, defaultDepth: 192,
+  });
+  assert.deepEqual(dispatchOptions({max_parallel: 2, max_stage_tokens: 64}), {
+    quotas: [1, 2], depths: [64], defaultQuota: 2, defaultDepth: 64,
+  });
+  const wide = dispatchOptions({max_parallel: 16, max_stage_tokens: 512});
+  assert.equal(wide.quotas.at(-1), 8);
+  assert.equal(wide.depths.at(-1), 256);
+  const blocked = dispatchOptions({max_parallel: 0, max_stage_tokens: 15});
+  assert.deepEqual(blocked.quotas, []);
+  assert.deepEqual(blocked.depths, []);
+  assert.equal(dispatchOptions().defaultQuota, 3);
+});
+
+test('dispatch explains FastAPI detail and reason codes without reflecting arbitrary details', () => {
+  const {directiveError} = loadDispatchOptions();
+  assert.match(directiveError(403, {detail: 'COMPANY_LIMIT'}), /paralel ajan/);
+  assert.match(directiveError(403, {reason: 'BUDGET_LIMIT'}), /bütçe/);
+  assert.match(directiveError(403, {detail: 'COMPANY_DENIED'}), /yetkinizi/);
+  assert.doesNotMatch(directiveError(403, {detail: 'internal details'}), /internal/);
+});
+
 test('AgentTaskFlowViewer exists with wave grid, portal handoffs, history bar, revision loop, and H01 IV N/A wording', () => {
   const tsx = fs.readFileSync(
     path.join(ROOT, 'features/ceo-dashboard/AgentTaskFlowViewer.tsx'),
@@ -33,7 +69,11 @@ test('CeoCommandHeroPanel exposes dynamic_delegation, response depth, parallel q
   );
   assert.match(hero, /value="dynamic_delegation"/);
   assert.match(hero, /data-testid="ceo-depth-select"/);
-  assert.match(hero, /value=\{384\}/);
+  assert.match(hero, /dispatchOptions\(summary\?\.dispatch_limits\)/);
+  assert.match(hero, /depths\.map/);
+  assert.match(hero, /quotas\.map/);
+  assert.equal(hero.match(/concurrent_run_quota: concurrentQuota/g).length, 2);
+  assert.doesNotMatch(hero, /<option value=\{(0|384|12|16)\}>/);
   assert.match(hero, /data-testid="ceo-quota-select"/);
   assert.match(hero, /\/api\/ceo\/directives\?limit=12/);
   assert.match(hero, /\/revise/);

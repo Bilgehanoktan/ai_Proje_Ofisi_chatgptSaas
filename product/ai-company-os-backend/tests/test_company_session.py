@@ -31,6 +31,9 @@ class CompanySessionTests(TestCase):
         self.headers = {"Authorization": "Bearer synthetic"}
         self.path = "/api/v1/ceo/summary"
 
+    def test_history_requires_session(self):
+        self.assertEqual(self.client.get("/api/v1/ceo/directives").status_code, 401)
+
     def test_no_session_or_body_grant(self):
         r = self.client.post("/api/v1/ceo/decisions/demo/resolve", json={"ceo_principal_id":"owner"})
         self.assertEqual(r.status_code, 401)
@@ -51,6 +54,34 @@ class CompanySessionTests(TestCase):
         self.check.side_effect = store.T02AuthzDeniedError("denied")
         self.assertEqual(self.client.get(self.path, headers=self.headers).status_code, 403)
         self.assertTrue(self.db.__exit__.call_args.args[0])
+
+    def test_summary_reports_effective_dispatch_limits(self):
+        from dataclasses import replace
+
+        for parallel, tokens, expected in [(3, 96, (3, 96)), (4, 256, (4, 256)), (16, 512, (8, 256))]:
+            with self.subTest(parallel=parallel, tokens=tokens):
+                self.cur.fetchone.side_effect = [(10,), (0, None)]
+                self.app.state.company_policy = replace(
+                    self.app.state.company_policy, max_parallel=parallel, max_stage_tokens=tokens)
+                response = self.client.get(self.path, headers=self.headers)
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.json()["dispatch_limits"],
+                                 {"max_parallel": expected[0], "max_stage_tokens": expected[1]})
+
+    def test_dispatch_rejects_invalid_form_values_before_binding(self):
+        from dataclasses import replace
+
+        self.app.state.company_policy = replace(
+            self.app.state.company_policy, max_parallel=4, max_stage_tokens=256)
+        for quota, tokens in [(0, 192), (6, 192), (4, 384), (True, 96), (1, 15)]:
+            with self.subTest(quota=quota, tokens=tokens):
+                self.cur.fetchone.side_effect = [(10,), (0, None)]
+                response = self.client.post("/api/v1/ceo/directives/dispatch", headers=self.headers,
+                    json={"directive": "synthetic", "mode": "mock", "blueprint": "dynamic_delegation",
+                          "concurrent_run_quota": quota, "max_output_tokens_per_stage": tokens})
+                self.assertEqual(response.status_code, 403)
+                self.assertEqual(response.json()["detail"], "COMPANY_LIMIT")
+                self.app.state.company_policy.bind_workitem.assert_not_called()
 
     def test_budget_rejected_before_binding(self):
         r = self.client.post("/api/v1/ceo/directives/dispatch", headers=self.headers,
@@ -141,6 +172,19 @@ class CompanySessionTests(TestCase):
         self.app.state.company_policy.bind_workitem.assert_not_called()
 
     def test_authorized_dispatch_completes_directive_and_reloads_dag(self):
+        reloaded = self._dispatch_and_reload({"blueprint": "core_4"})
+        self.assertEqual(reloaded[0]["task_count"], 4)
+        self.assertEqual(reloaded[0]["stage_count"], 4)
+
+    def test_local_dashboard_default_dispatch(self):
+        from dataclasses import replace
+
+        self.app.state.company_policy = replace(self.app.state.company_policy,
+            max_parallel=4, max_stage_tokens=256, worker_capacity=4)
+        self._dispatch_and_reload({"blueprint": "dynamic_delegation", "concurrent_run_quota": 4,
+                                   "max_output_tokens_per_stage": 192})
+
+    def _dispatch_and_reload(self, options):
         from dataclasses import fields, replace
         self.cur.fetchone.side_effect = [(10,), (0, None), (11,), (100,)]
         self.cur.rowcount = 1
@@ -170,7 +214,7 @@ class CompanySessionTests(TestCase):
         with patch.object(store, "authorize_and_persist_workitem_atomic", side_effect=persist), \
                 patch.object(store, "_emit_outbox"), patch.object(store, "_write_audit"):
             r = self.client.post("/api/v1/ceo/directives/dispatch", headers=self.headers,
-                                 json={"directive": "Test persistence", "mode": "mock", "blueprint": "core_4"})
+                                 json={"directive": "Test persistence", "mode": "mock", **options})
         self.assertEqual(r.status_code, 200)
         restored = store.restore(saved["state"], self.scope)
         hist = restored.get_directive_history()
@@ -178,10 +222,15 @@ class CompanySessionTests(TestCase):
         self.assertEqual(hist["completed_directives"][0]["status"], "COMPLETED")
         self.assertEqual(hist["pending_workitems"], {})
         self.assertGreater(hist["budget_ledger"]["company_spent_micro_usd"], 0)
+        self.cur.fetchone.side_effect = [(10,), (1, saved["state"])]
+        response = self.client.get("/api/v1/ceo/directives?limit=1", headers=self.headers)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.headers["cache-control"], "no-store")
+        self.assertEqual(response.json()["items"], hist["completed_directives"])
+        self.assertTrue(response.json()["items"][0]["final_report"])
         reloaded = restored.world.reload_dag_runs()
         self.assertEqual(len(reloaded), 1)
-        self.assertEqual(reloaded[0]["task_count"], 4)
-        self.assertEqual(reloaded[0]["stage_count"], 4)
+        return reloaded
 
     def test_worker_admission_and_event_store_replay(self):
         from app.engines.model_gateway.local_adapters import LocalModelGatewayRouter, MockModelAdapter
