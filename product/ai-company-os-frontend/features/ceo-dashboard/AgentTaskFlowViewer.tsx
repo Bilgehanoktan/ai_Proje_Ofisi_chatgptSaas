@@ -69,6 +69,7 @@ export type CriticReport = {
 
 export type DirectiveFlowRecord = {
   directive_id: string;
+  status?: string;
   directive: string;
   priority: string;
   blueprint?: string;
@@ -218,14 +219,17 @@ export default function AgentTaskFlowViewer({
 
   return (
     <div className={styles.flowWrap} data-testid="agent-task-flow-viewer">
-      {history.length > 1 && (
+      {history.length > 0 && (
         <div className={styles.historyBar} aria-label="Son direktif akışları" data-testid="directive-history-bar">
-          {history.slice(0, 6).map(item => {
+          <strong>Görev geçmişi</strong>
+          {history.map(item => {
             const isCurrent = item.directive_id === activeRecord.directive_id;
             const rNum = item.revision_number ?? 1;
             return (
               <button
                 key={item.directive_id}
+                aria-pressed={isCurrent}
+                title={item.directive}
                 type="button"
                 className={`${styles.historyBtn} ${isCurrent ? styles.historyBtnActive : ''}`}
                 onClick={() => onSelectRecord(item)}
@@ -239,12 +243,14 @@ export default function AgentTaskFlowViewer({
         </div>
       )}
 
+      <p data-testid="directive-title">{activeRecord.directive}</p>
       <div className={styles.flowHeader}>
         <h3 className={styles.flowTitle}>
           Görev Akışı ({activeRecord.workitem_id}) · {blueprintLabel}
         </h3>
         <div className={styles.flowMeta}>
           {revNo > 1 && <span className={`${styles.badge} ${styles.badgeRev}`}>Revizyon #{revNo}</span>}
+          {activeRecord.status === 'COMPLETED' && <span className={styles.badge}>Tamamlandı</span>}
           <span className={styles.badge}>{activeRecord.wave_count} dalga</span>
           <span className={styles.badge}>{activeRecord.floors_touched.length} kat</span>
           <span className={styles.badge}>{activeRecord.cross_floor_handoff_count} portal geçişi</span>
@@ -345,7 +351,8 @@ export default function AgentTaskFlowViewer({
         </div>
       )}
 
-      <FormattedReport text={activeRecord.final_report} />
+      <h3>Görev raporu</h3>
+      <FormattedReport text={activeRecord.final_report} testId="directive-final-report" />
 
       <div className={styles.handoffStrip} data-testid="task-flow-export-bar" style={{marginTop: '0.5rem'}}>
         <strong>Raporu Dışa Aktar:</strong>

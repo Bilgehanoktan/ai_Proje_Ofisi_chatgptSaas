@@ -297,8 +297,8 @@ def _sync_archive_on_approve(decision: dict[str, Any], approver_principal_id: st
 
 
 @router.get("/directives")
-def ceo_list_directives(limit: int = Query(default=12, ge=1, le=50)) -> JSONResponse:
-    return JSONResponse(get_ceo_service().list_directives(limit=limit), status_code=200, headers=_NO_STORE)
+def ceo_list_directives(session: Session, limit: int = Query(default=12, ge=1, le=50)) -> JSONResponse:
+    return JSONResponse(session.ceo.list_directives(limit=limit), status_code=200, headers=_NO_STORE)
 
 
 @router.get("/directives/stream")

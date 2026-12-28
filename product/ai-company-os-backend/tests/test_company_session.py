@@ -31,6 +31,9 @@ class CompanySessionTests(TestCase):
         self.headers = {"Authorization": "Bearer synthetic"}
         self.path = "/api/v1/ceo/summary"
 
+    def test_history_requires_session(self):
+        self.assertEqual(self.client.get("/api/v1/ceo/directives").status_code, 401)
+
     def test_no_session_or_body_grant(self):
         r = self.client.post("/api/v1/ceo/decisions/demo/resolve", json={"ceo_principal_id":"owner"})
         self.assertEqual(r.status_code, 401)
@@ -219,6 +222,12 @@ class CompanySessionTests(TestCase):
         self.assertEqual(hist["completed_directives"][0]["status"], "COMPLETED")
         self.assertEqual(hist["pending_workitems"], {})
         self.assertGreater(hist["budget_ledger"]["company_spent_micro_usd"], 0)
+        self.cur.fetchone.side_effect = [(10,), (1, saved["state"])]
+        response = self.client.get("/api/v1/ceo/directives?limit=1", headers=self.headers)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.headers["cache-control"], "no-store")
+        self.assertEqual(response.json()["items"], hist["completed_directives"])
+        self.assertTrue(response.json()["items"][0]["final_report"])
         reloaded = restored.world.reload_dag_runs()
         self.assertEqual(len(reloaded), 1)
         return reloaded
