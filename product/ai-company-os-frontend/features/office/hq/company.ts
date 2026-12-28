@@ -40,9 +40,9 @@ export async function readCompany(signal: AbortSignal): Promise<Reading> {
     const rooms = new Map(rows(snapshot.rooms).map(r => [text(r.room_id), text(r.department_slug)]));
     for (const agent of rows(snapshot.agents)) {
       const id = text(agent.agent_instance_id);
-      const dept = rooms.get(text(agent.room_id)) || text(agent.department_name) || text(agent.department_id);
+      const dept = text(agent.department_id) || text(agent.department_name) || rooms.get(text(agent.room_id)) || '';
       const zoneId = resolveHqZoneId(dept.toLowerCase().replaceAll(' ', '_'));
-      if (!id || !dept || !HQ_ZONE_BY_ID.has(zoneId) || (zoneId === 'ceo' && !/ceo|orchestrator|executive/i.test(dept))) {
+      if (!id || !dept || !HQ_ZONE_BY_ID.has(zoneId) || (zoneId === 'ceo' && !/ceo|orchestrator|executive|koordinasyon|orkestrat/i.test(dept))) {
         unmatched++;
         continue;
       }

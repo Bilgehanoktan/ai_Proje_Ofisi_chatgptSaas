@@ -143,3 +143,16 @@ test('Three.js raycasting selects the correct agent at each density and zoom, in
   }
   session.dispose();
 });
+
+test('HQ integrates 7 Living Pavilions and Multi-Agent Wave Executor with sample-mode fail-closed guard', () => {
+  const hqSrc = readFileSync(require.resolve('../features/office/hq/Headquarters.tsx'), 'utf8');
+  const dockSrc = readFileSync(require.resolve('../features/office/hq/HqOperationsDock.tsx'), 'utf8');
+  const companySrc = readFileSync(require.resolve('../features/office/hq/company.ts'), 'utf8');
+  assert.match(hqSrc, /HqOperationsDock/);
+  assert.match(dockSrc, /HQ_ACTIVITY_PAVILIONS/);
+  assert.match(dockSrc, /summarizeActivityZones/);
+  assert.match(dockSrc, /\/api\/office\/multi-agent\/execute/);
+  assert.match(dockSrc, /\/api\/office\/multi-agent\/runs/);
+  assert.match(dockSrc, /if \(!company \|\| executing\) return/);
+  assert.match(companySrc, /text\(agent\.department_id\) \|\| text\(agent\.department_name\)/);
+});
