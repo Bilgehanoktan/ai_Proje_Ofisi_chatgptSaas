@@ -75,9 +75,9 @@ export const EXECUTIVE_VIEW_SPECS: Readonly<Record<string, ExecutiveViewSpec>> =
       },
       {
         title: 'Yükümlülük ve Termin Takibi',
-        summary: 'Sözleşme, teslim tarihi ve kritik aksiyonların takip ve uyarı hattı.',
-        stateLabel: 'Canlı PG Bekliyor',
-        tone: 'pending',
+        summary: 'Sözleşme, teslim tarihi ve kritik aksiyonların takip hattı aşağıdaki canlı WorkType çalıştırıcısından başlatılır.',
+        stateLabel: 'H01 Onay Kapılı',
+        tone: 'guarded',
       },
     ],
     quickLinks: [
@@ -139,9 +139,9 @@ export const EXECUTIVE_VIEW_SPECS: Readonly<Record<string, ExecutiveViewSpec>> =
       },
       {
         title: 'PostgreSQL Zorunlu RLS',
-        summary: '8 şema ve 53+ tablo için kiracı izolasyonu DDL olarak hazır; canlı pg16 doğrulaması PC başında yapılacak.',
-        stateLabel: 'PG Testi Bekliyor',
-        tone: 'pending',
+        summary: '8 şema ve 53+ tablo için kiracı izolasyonu (RLS) yerel PostgreSQL üzerinde aktiftir; canlıya geçiş kapısı aşağıdan izlenir.',
+        stateLabel: 'Aktif · RLS Zorunlu',
+        tone: 'ready',
       },
     ],
     quickLinks: [
@@ -249,13 +249,13 @@ export const EXECUTIVE_VIEW_SPECS: Readonly<Record<string, ExecutiveViewSpec>> =
     eyebrow: 'CANLI AKIŞ VE MÜDAHALE',
     title: 'Şirket Olay Akışı ve Uyarılar',
     subtitle:
-      'Ajan durum geçişleri, bekleyen onaylar ve güvenlik durdurmaları tekilleştirilmiş (cooldown) akışta takip edilir.',
-    badgeLabel: 'SSE Pilot Akışı Hazır',
+      'Ajan durum geçişleri, çoklu ajan dalga koşuları ve H01 direktif kayıtları aşağıdaki canlı zaman çizgisinde izlenir.',
+    badgeLabel: 'Canlı Olay Akışı Aktif',
     badgeTone: 'ready',
     cards: [
       {
         title: 'Ofis ve Ajan Olayları',
-        summary: '3D Sanal Ofis alt bandındaki 20 maddelik akış ve pilot SSE yayını ajan geçişlerini canlı gösterir.',
+        summary: 'Gerçek outbox olayları, çoklu ajan dalga koşuları ve CEO geçmişi aşağıdaki filtreli akışta birleştirilir.',
         stateLabel: 'Aktif',
         tone: 'ready',
       },
