@@ -16,11 +16,13 @@
 export type Vec3 = {x: number; y: number; z: number};
 export type Projected2D = {sx: number; sy: number; depth: number; scale: number};
 export type Office3DTheme = 'atelier' | 'cyber';
+export type AtelierLabelMode = 'smart' | 'all' | 'off';
+export type AtelierLayoutScale = 'auto' | 'expanded' | 'compact';
 
 export type Camera3D = {
   yaw: number;    // radians around Z axis
   pitch: number;  // radians elevation (0.28 .. 1.38)
-  zoom: number;   // 0.55 .. 2.2
+  zoom: number;   // 0.45 .. 2.8
   panX: number;
   panY: number;
 };
@@ -891,6 +893,141 @@ function getAtelierFloorPalette(rm: Office3DRoom): {
   return {fill: '#aeb9bf', plank: false, isExecutive: false};
 }
 
+/** Deterministically expands an Atelier floorplate (12x8 -> 20x14 or 26x18) so 40-117 agents never stack. */
+export function expandAtelierFloorLayer(
+  layer: Office3DFloorLayer,
+  layoutScale: AtelierLayoutScale = 'auto'
+): {layer: Office3DFloorLayer; scaleX: number; scaleY: number; expanded: boolean} {
+  const baseW = Math.max(12, layer.bounds_width || 12);
+  const baseH = Math.max(8, layer.bounds_height || 8);
+  const count = layer.agents.length;
+
+  let targetW = baseW;
+  let targetH = baseH;
+  if (layoutScale === 'expanded') {
+    targetW = Math.max(baseW, 26);
+    targetH = Math.max(baseH, 18);
+  } else if (layoutScale === 'auto') {
+    if (count > 50) {
+      targetW = Math.max(baseW, 26);
+      targetH = Math.max(baseH, 18);
+    } else if (count > 12) {
+      targetW = Math.max(baseW, 20);
+      targetH = Math.max(baseH, 14);
+    }
+  }
+
+  const scaleX = targetW / baseW;
+  const scaleY = targetH / baseH;
+  const expanded = scaleX > 1.01 || scaleY > 1.01;
+  if (!expanded) {
+    return {layer, scaleX: 1, scaleY: 1, expanded: false};
+  }
+
+  const rooms: Office3DRoom[] = layer.rooms.map(rm => ({
+    ...rm,
+    x: rm.x * scaleX,
+    y: rm.y * scaleY,
+    w: rm.w * scaleX,
+    h: rm.h * scaleY,
+  }));
+  const roomById = new Map(rooms.map(r => [r.room_id, r]));
+  const portal_anchor = {
+    x: layer.portal_anchor.x * scaleX,
+    y: layer.portal_anchor.y * scaleY,
+  };
+
+  const byRoom = new Map<string, Office3DAgent[]>();
+  const unplaced: Office3DAgent[] = [];
+  for (const ag of layer.agents) {
+    if (roomById.has(ag.room_id)) {
+      const arr = byRoom.get(ag.room_id) ?? [];
+      arr.push(ag);
+      byRoom.set(ag.room_id, arr);
+    } else {
+      unplaced.push(ag);
+    }
+  }
+
+  const placedAgents: Office3DAgent[] = [];
+  const expandedStations: Office3DStation[] = [];
+  const MAX_SYNTH_DESKS = 38;
+
+  for (const [roomId, roomAgents] of byRoom.entries()) {
+    const rm = roomById.get(roomId)!;
+    const padX = Math.min(0.75, rm.w * 0.1);
+    const padY = Math.min(0.75, rm.h * 0.12);
+    const innerW = Math.max(1.2, rm.w - padX * 2);
+    const innerH = Math.max(1.0, rm.h - padY * 2);
+    const aspect = innerW / innerH;
+    const cols = Math.max(1, Math.ceil(Math.sqrt(roomAgents.length * aspect)));
+    const rows = Math.max(1, Math.ceil(roomAgents.length / cols));
+    const stepX = innerW / cols;
+    const stepY = innerH / rows;
+
+    roomAgents.forEach((ag, idx) => {
+      const col = idx % cols;
+      const row = Math.floor(idx / cols);
+      const gx = rm.x + padX + (col + 0.5) * stepX - 0.48;
+      const gy = rm.y + padY + (row + 0.5) * stepY - 0.74;
+      placedAgents.push({
+        ...ag,
+        anchor_x: gx,
+        anchor_y: gy,
+      });
+      if (expandedStations.length < MAX_SYNTH_DESKS && (roomAgents.length <= 16 || idx % 2 === 0)) {
+        expandedStations.push({
+          station_id: `exp-st-${ag.agent_instance_id}`,
+          floor_id: layer.floor_id,
+          room_id: roomId,
+          anchor_x: gx + 0.04,
+          anchor_y: Math.max(rm.y + 0.25, gy - 0.16),
+          station_type: 'WORKSTATION',
+        });
+      }
+    });
+  }
+
+  if (unplaced.length > 0) {
+    const spineY0 = targetH * (3.15 / 8);
+    const spineY1 = targetH * (4.85 / 8);
+    const cols = Math.max(2, Math.ceil(unplaced.length / 2));
+    unplaced.forEach((ag, idx) => {
+      const col = idx % cols;
+      const row = Math.floor(idx / cols) % 2;
+      let gx = 1.2 + ((col + 0.5) / cols) * (targetW - 2.4);
+      if (Math.abs(gx - portal_anchor.x) < 1.35) {
+        gx += gx < portal_anchor.x ? -1.4 : 1.4;
+      }
+      const gy = row === 0 ? spineY0 : spineY1 - 0.6;
+      placedAgents.push({...ag, anchor_x: gx - 0.48, anchor_y: gy - 0.74});
+    });
+  }
+
+  const stations = expandedStations.length > 0
+    ? expandedStations
+    : layer.stations.map(st => ({
+        ...st,
+        anchor_x: st.anchor_x * scaleX,
+        anchor_y: st.anchor_y * scaleY,
+      }));
+
+  return {
+    layer: {
+      ...layer,
+      bounds_width: targetW,
+      bounds_height: targetH,
+      portal_anchor,
+      rooms,
+      stations,
+      agents: placedAgents,
+    },
+    scaleX,
+    scaleY,
+    expanded: true,
+  };
+}
+
 export function renderOffice3DFrame(params: {
   ctx: CanvasRenderingContext2D;
   width: number;
@@ -899,6 +1036,8 @@ export function renderOffice3DFrame(params: {
   layers: Office3DFloorLayer[];
   towerMode: boolean;
   theme?: Office3DTheme;
+  labelMode?: AtelierLabelMode;
+  layoutScale?: AtelierLayoutScale;
   selectedFloorId: string;
   selectedAgentId: string | null;
   hoveredAgentId: string | null;
@@ -915,6 +1054,8 @@ export function renderOffice3DFrame(params: {
     layers,
     towerMode,
     theme = 'atelier',
+    labelMode = 'smart',
+    layoutScale = 'auto',
     selectedFloorId,
     selectedAgentId,
     hoveredAgentId,
@@ -952,25 +1093,37 @@ export function renderOffice3DFrame(params: {
   }
 
   const floorSpacing = 5.4;
-  const visibleLayers = towerMode
+  const rawVisible = towerMode
     ? [...layers].sort((a, b) => a.floor_index - b.floor_index)
     : layers.filter(l => l.floor_id === selectedFloorId).slice(0, 1);
-  if (visibleLayers.length === 0) visibleLayers.push(layers[0]);
+  if (rawVisible.length === 0) rawVisible.push(layers[0]);
 
+  const expandedEntries = rawVisible.map(l =>
+    expandAtelierFloorLayer(l, towerMode ? 'compact' : layoutScale)
+  );
+  const visibleLayers = expandedEntries.map(e => e.layer);
+  const scaleByFloor = new Map(
+    expandedEntries.map(e => [e.layer.floor_id, {sx: e.scaleX, sy: e.scaleY}])
+  );
+
+  const maxW = Math.max(...visibleLayers.map(l => l.bounds_width || 12));
+  const maxH = Math.max(...visibleLayers.map(l => l.bounds_height || 8));
   const zOfLayer = (layer: Office3DFloorLayer) => (towerMode ? layer.floor_index * floorSpacing : 0);
   const avgZ = visibleLayers.reduce((acc, l) => acc + zOfLayer(l), 0) / visibleLayers.length;
-  const centerWorld: Vec3 = {x: 6, y: 4, z: avgZ + 0.8};
-  const proj = (v: Vec3) => projectPoint3D(v, camera, width, height, centerWorld);
+  const centerWorld: Vec3 = {x: maxW * 0.5, y: maxH * 0.5, z: avgZ + 0.8};
+  const fitFactor = maxW > 12 ? 12 / (maxW * 0.82) : 1;
+  const effectiveCam: Camera3D = {...camera, zoom: camera.zoom * fitFactor};
+  const proj = (v: Vec3) => projectPoint3D(v, effectiveCam, width, height, centerWorld);
 
   const cmds: DrawCmd[] = [];
   const agentHits: AgentHitBox[] = [];
   const floorLabels: FloorHitLabel[] = [];
 
   // Determine which two perimeter walls are at the back from current camera angle
-  const testNorth = proj({x: 6, y: 0, z: avgZ}).depth;
-  const testSouth = proj({x: 6, y: 8, z: avgZ}).depth;
-  const testWest = proj({x: 0, y: 4, z: avgZ}).depth;
-  const testEast = proj({x: 12, y: 4, z: avgZ}).depth;
+  const testNorth = proj({x: maxW * 0.5, y: 0, z: avgZ}).depth;
+  const testSouth = proj({x: maxW * 0.5, y: maxH, z: avgZ}).depth;
+  const testWest = proj({x: 0, y: maxH * 0.5, z: avgZ}).depth;
+  const testEast = proj({x: maxW, y: maxH * 0.5, z: avgZ}).depth;
   const backYIsNorth = testNorth <= testSouth;
   const backXIsWest = testWest <= testEast;
 
@@ -982,27 +1135,27 @@ export function renderOffice3DFrame(params: {
       c.save();
       if (isAtelier) {
         // Soft architectural drop shadow under the isometric building slab
-        const s0 = proj({x: -0.2, y: -0.2, z: baseZ});
-        const s1 = proj({x: 12.3, y: -0.2, z: baseZ});
-        const s2 = proj({x: 12.3, y: 8.3, z: baseZ});
-        const s3 = proj({x: -0.2, y: 8.3, z: baseZ});
+        const s0 = proj({x: -0.25, y: -0.25, z: baseZ});
+        const s1 = proj({x: maxW + 0.3, y: -0.25, z: baseZ});
+        const s2 = proj({x: maxW + 0.3, y: maxH + 0.3, z: baseZ});
+        const s3 = proj({x: -0.25, y: maxH + 0.3, z: baseZ});
         c.filter = 'blur(12px)';
         drawQuad(c, [s0, s1, s2, s3], 'rgba(3, 7, 14, 0.56)');
         c.filter = 'none';
       } else {
         c.strokeStyle = 'rgba(56, 189, 248, 0.08)';
         c.lineWidth = 1;
-        for (let gx = -2; gx <= 14; gx += 2) {
+        for (let gx = -2; gx <= maxW + 2; gx += 2) {
           const p0 = proj({x: gx, y: -2, z: baseZ});
-          const p1 = proj({x: gx, y: 10, z: baseZ});
+          const p1 = proj({x: gx, y: maxH + 2, z: baseZ});
           c.beginPath();
           c.moveTo(p0.sx, p0.sy);
           c.lineTo(p1.sx, p1.sy);
           c.stroke();
         }
-        for (let gy = -2; gy <= 10; gy += 2) {
+        for (let gy = -2; gy <= maxH + 2; gy += 2) {
           const p0 = proj({x: -2, y: gy, z: baseZ});
-          const p1 = proj({x: 14, y: gy, z: baseZ});
+          const p1 = proj({x: maxW + 2, y: gy, z: baseZ});
           c.beginPath();
           c.moveTo(p0.sx, p0.sy);
           c.lineTo(p1.sx, p1.sy);
@@ -1024,6 +1177,9 @@ export function renderOffice3DFrame(params: {
     const slabAlpha = towerMode && !isSelFloor ? 0.8 : 0.98;
     const bw = layer.bounds_width;
     const bh = layer.bounds_height;
+    const corridorY0 = bh * (3.04 / 8);
+    const corridorY1 = bh * (4.96 / 8);
+    const floorScale = scaleByFloor.get(layer.floor_id) ?? {sx: 1, sy: 1};
 
     // 1. 3D Architectural Floor Slab
     enqueueBox3D(
@@ -1051,20 +1207,21 @@ export function renderOffice3DFrame(params: {
       -2.5
     );
 
-    // Subtle stone tile grid + main corridor spine
+    // Subtle stone tile grid + main corridor spine (scales with expanded Atelier floorplate)
     cmds.push({
       depth: proj({x: bw * 0.5, y: bh * 0.5, z: fz}).depth - 2.0,
       draw: c => {
         if (isAtelier) {
           // Corridor architectural concrete strip
-          const cp0 = proj({x: 0.14, y: 3.04, z: fz + 0.015});
-          const cp1 = proj({x: bw - 0.14, y: 3.04, z: fz + 0.015});
-          const cp2 = proj({x: bw - 0.14, y: 4.96, z: fz + 0.015});
-          const cp3 = proj({x: 0.14, y: 4.96, z: fz + 0.015});
+          const cp0 = proj({x: 0.14, y: corridorY0, z: fz + 0.015});
+          const cp1 = proj({x: bw - 0.14, y: corridorY0, z: fz + 0.015});
+          const cp2 = proj({x: bw - 0.14, y: corridorY1, z: fz + 0.015});
+          const cp3 = proj({x: 0.14, y: corridorY1, z: fz + 0.015});
           drawQuad(c, [cp0, cp1, cp2, cp3], isPlanned ? '#8f9daa' : '#bcc4cc', 'rgba(101,117,132,0.25)', 0.8);
           c.strokeStyle = 'rgba(101, 117, 132, 0.22)';
           c.lineWidth = 0.7;
-          for (let gx = 1; gx < bw; gx += 1) {
+          const gridStep = bw > 16 ? 2 : 1;
+          for (let gx = gridStep; gx < bw; gx += gridStep) {
             const a = proj({x: gx, y: 0.14, z: fz + 0.018});
             const b = proj({x: gx, y: bh - 0.14, z: fz + 0.018});
             c.beginPath();
@@ -1073,10 +1230,10 @@ export function renderOffice3DFrame(params: {
             c.stroke();
           }
         } else {
-          const p0 = proj({x: 0.15, y: 3.05, z: fz + 0.015});
-          const p1 = proj({x: bw - 0.15, y: 3.05, z: fz + 0.015});
-          const p2 = proj({x: bw - 0.15, y: 4.95, z: fz + 0.015});
-          const p3 = proj({x: 0.15, y: 4.95, z: fz + 0.015});
+          const p0 = proj({x: 0.15, y: corridorY0, z: fz + 0.015});
+          const p1 = proj({x: bw - 0.15, y: corridorY0, z: fz + 0.015});
+          const p2 = proj({x: bw - 0.15, y: corridorY1, z: fz + 0.015});
+          const p3 = proj({x: 0.15, y: corridorY1, z: fz + 0.015});
           drawQuad(c, [p0, p1, p2, p3], 'rgba(30, 50, 78, 0.55)', 'rgba(56, 189, 248, 0.22)', 1);
         }
       },
@@ -1282,18 +1439,20 @@ export function renderOffice3DFrame(params: {
       // Crisp Dark-Navy Architectural Room Nameplate (only in single-floor view so 4-floor tower stays clean)
       if (!towerMode) {
         const isBriefing = rm.room_type === 'BRIEFING';
+        const roomAgentCount = layer.agents.filter(a => a.room_id === rm.room_id).length;
+        const roomLabel = roomAgentCount > 0 ? `${rm.name} · ${roomAgentCount}` : rm.name;
         const lblPos = proj({
           x: rm.x + rm.w * (isBriefing ? 0.62 : 0.5),
           y: rm.y + (isBriefing ? 0.55 : rm.y === 0 ? rm.h + 0.12 : rm.h + 0.24),
           z: fz + (isAtelier ? (isBriefing ? 0.95 : 0.16) : wallH + 0.28),
         });
         cmds.push({
-          depth: lblPos.depth + 0.35,
+          depth: lblPos.depth + 0.45,
           draw: c => {
             c.save();
             c.font = '700 10.5px system-ui, -apple-system, sans-serif';
             c.textAlign = 'center';
-            const tw = Math.max(96, c.measureText(rm.name).width + 20);
+            const tw = Math.max(96, c.measureText(roomLabel).width + 20);
             c.fillStyle = isAtelier ? 'rgba(23, 33, 50, 0.94)' : 'rgba(9, 15, 26, 0.82)';
             c.strokeStyle = isAtelier ? '#b6a6ff' : hexToRgba(accent, 0.65);
             c.lineWidth = 1.25;
@@ -1302,7 +1461,7 @@ export function renderOffice3DFrame(params: {
             c.fill();
             c.stroke();
             c.fillStyle = isAtelier ? '#eeeaff' : '#e6f0f9';
-            c.fillText(rm.name, lblPos.sx, lblPos.sy + 3.5);
+            c.fillText(roomLabel, lblPos.sx, lblPos.sy + 3.5);
             c.restore();
           },
         });
@@ -1366,7 +1525,7 @@ export function renderOffice3DFrame(params: {
     const floorSteps = routeSteps.filter(s => s.floor_id === layer.floor_id);
     if (floorSteps.length >= 2) {
       cmds.push({
-        depth: proj({x: 6, y: 4, z: fz + 0.3}).depth + 0.85,
+        depth: proj({x: bw * 0.5, y: bh * 0.5, z: fz + 0.3}).depth + 0.85,
         draw: c => {
           c.save();
           c.strokeStyle = isAtelier ? '#7c3aed' : '#38bdf8';
@@ -1377,7 +1536,7 @@ export function renderOffice3DFrame(params: {
           c.lineDashOffset = reducedMotion ? 0 : -timeSec * 28;
           c.beginPath();
           floorSteps.forEach((st, idx) => {
-            const p = proj({x: st.x + 0.5, y: st.y + 0.5, z: fz + 0.24});
+            const p = proj({x: (st.x + 0.5) * floorScale.sx, y: (st.y + 0.5) * floorScale.sy, z: fz + 0.24});
             if (idx === 0) c.moveTo(p.sx, p.sy);
             else c.lineTo(p.sx, p.sy);
           });
@@ -1388,16 +1547,19 @@ export function renderOffice3DFrame(params: {
     }
 
     // 7. Live Agents — Realistic Articulated Corporate Characters (Atelier) OR Cyber Avatars
+    const densityFactor = bw > 20 ? 0.82 : bw > 14 ? 0.9 : 1.0;
+    const isDenseFloor = layer.agents.length > 14;
     for (const ag of layer.agents) {
       const ax = ag.anchor_x + 0.48;
       const ay = ag.anchor_y + 0.74;
       const isSelected = ag.agent_instance_id === selectedAgentId;
       const isHovered = ag.agent_instance_id === hoveredAgentId;
       const effState = running ? 'RUNNING' : ag.operational_state;
+      const isPriorityState = effState === 'RUNNING' || effState === 'BLOCKED' || effState === 'APPROVAL_PENDING' || effState === 'ERROR';
       const haloColor = stateHaloColor(effState);
       const feet = proj({x: ax, y: ay, z: fz + 0.03});
       const badge = proj({x: ax, y: ay, z: fz + 1.85});
-      const bodyScale = Math.max(0.58, Math.min(1.55, feet.scale / 33));
+      const bodyScale = Math.max(0.46, Math.min(1.55, (feet.scale / 33) * densityFactor));
 
       agentHits.push({
         agent_instance_id: ag.agent_instance_id,
@@ -1452,8 +1614,13 @@ export function renderOffice3DFrame(params: {
             c.restore();
           }
 
-          // Floating crisp agent pill (shown on selected floor, hover, or selected agent)
-          if (!towerMode || isSelected || isHovered) {
+          // Smart Nameplate LOD: prevents 117-pill overlap wall on dense floors while keeping hover/selected/active crystal clear
+          const showPill =
+            isSelected ||
+            isHovered ||
+            (labelMode === 'all' && !towerMode) ||
+            (labelMode === 'smart' && !towerMode && (!isDenseFloor || isPriorityState || camera.zoom >= 1.65));
+          if (showPill) {
             c.save();
             const parts = ag.display_name.split(' ').filter(Boolean);
             const shortName =

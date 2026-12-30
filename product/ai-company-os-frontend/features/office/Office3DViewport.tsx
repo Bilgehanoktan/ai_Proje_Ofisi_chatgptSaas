@@ -3,6 +3,8 @@ import {useEffect, useRef, useState} from 'react';
 import {
   renderOffice3DFrame,
   type AgentHitBox,
+  type AtelierLabelMode,
+  type AtelierLayoutScale,
   type Camera3D,
   type FloorHitLabel,
   type Office3DFloorLayer,
@@ -48,8 +50,9 @@ export default function Office3DViewport({
     agentHits: [],
     floorLabels: [],
   });
-  const dragRef = useRef<{active: boolean; moved: boolean; startX: number; startY: number; startCam: Camera3D}>({
+  const dragRef = useRef<{active: boolean; pan: boolean; moved: boolean; startX: number; startY: number; startCam: Camera3D}>({
     active: false,
+    pan: false,
     moved: false,
     startX: 0,
     startY: 0,
@@ -58,6 +61,8 @@ export default function Office3DViewport({
 
   const [towerMode, setTowerMode] = useState(false);
   const [theme, setTheme] = useState<Office3DTheme>('atelier');
+  const [layoutScale, setLayoutScale] = useState<AtelierLayoutScale>('auto');
+  const [labelMode, setLabelMode] = useState<AtelierLabelMode>('smart');
   const [autoOrbit, setAutoOrbit] = useState(false);
   const [camera, setCamera] = useState<Camera3D>(DEFAULT_CAMERA);
   const [hoveredAgentId, setHoveredAgentId] = useState<string | null>(null);
@@ -101,6 +106,8 @@ export default function Office3DViewport({
         layers,
         towerMode,
         theme,
+        labelMode,
+        layoutScale,
         selectedFloorId,
         selectedAgentId,
         hoveredAgentId,
@@ -120,7 +127,7 @@ export default function Office3DViewport({
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
     };
-  }, [layers, towerMode, theme, autoOrbit, selectedFloorId, selectedAgentId, hoveredAgentId, running, routeSteps, camera]);
+  }, [layers, towerMode, theme, layoutScale, labelMode, autoOrbit, selectedFloorId, selectedAgentId, hoveredAgentId, running, routeSteps, camera]);
 
   function switchTower(enable: boolean) {
     setTowerMode(enable);
@@ -131,6 +138,7 @@ export default function Office3DViewport({
     e.currentTarget.setPointerCapture(e.pointerId);
     dragRef.current = {
       active: true,
+      pan: e.shiftKey || e.button === 2,
       moved: false,
       startX: e.clientX,
       startY: e.clientY,
@@ -145,11 +153,19 @@ export default function Office3DViewport({
       const dx = e.clientX - dragRef.current.startX;
       const dy = e.clientY - dragRef.current.startY;
       if (Math.hypot(dx, dy) > 4) dragRef.current.moved = true;
-      setCamera({
-        ...dragRef.current.startCam,
-        yaw: dragRef.current.startCam.yaw + dx * 0.0085,
-        pitch: Math.max(0.28, Math.min(1.38, dragRef.current.startCam.pitch + dy * 0.0065)),
-      });
+      if (dragRef.current.pan) {
+        setCamera({
+          ...dragRef.current.startCam,
+          panX: dragRef.current.startCam.panX + dx,
+          panY: dragRef.current.startCam.panY + dy,
+        });
+      } else {
+        setCamera({
+          ...dragRef.current.startCam,
+          yaw: dragRef.current.startCam.yaw + dx * 0.0085,
+          pitch: Math.max(0.28, Math.min(1.38, dragRef.current.startCam.pitch + dy * 0.0065)),
+        });
+      }
       return;
     }
 
@@ -187,10 +203,10 @@ export default function Office3DViewport({
 
   function handleWheel(e: React.WheelEvent<HTMLCanvasElement>) {
     e.preventDefault();
-    const delta = e.deltaY > 0 ? -0.09 : 0.09;
+    const delta = e.deltaY > 0 ? -0.1 : 0.1;
     setCamera(prev => ({
       ...prev,
-      zoom: Math.max(0.55, Math.min(2.15, prev.zoom + delta)),
+      zoom: Math.max(0.45, Math.min(2.8, prev.zoom + delta)),
     }));
   }
 
@@ -234,6 +250,24 @@ export default function Office3DViewport({
           </button>
           <button
             type="button"
+            aria-pressed={layoutScale !== 'compact'}
+            data-testid="office-3d-layout-scale-btn"
+            onClick={() => setLayoutScale(v => (v === 'auto' ? 'expanded' : v === 'expanded' ? 'compact' : 'auto'))}
+            title="Kat yoğunluğuna göre Atelier kat planını 20x14 / 26x18 genişletir"
+          >
+            Plan: {layoutScale === 'auto' ? 'Akıllı Geniş' : layoutScale === 'expanded' ? 'Geniş (26×18)' : 'Kompakt (12×8)'}
+          </button>
+          <button
+            type="button"
+            aria-pressed={labelMode !== 'off'}
+            data-testid="office-3d-label-mode-btn"
+            onClick={() => setLabelMode(v => (v === 'smart' ? 'all' : v === 'all' ? 'off' : 'smart'))}
+            title="Ajan isim etiketlerini akıllı, tümü veya kapalı modda gösterir"
+          >
+            Etiketler: {labelMode === 'smart' ? 'Akıllı' : labelMode === 'all' ? 'Tümü' : 'Kapalı'}
+          </button>
+          <button
+            type="button"
             aria-pressed={autoOrbit}
             data-testid="office-3d-orbit-btn"
             onClick={() => setAutoOrbit(v => !v)}
@@ -252,7 +286,7 @@ export default function Office3DViewport({
           </button>
           <button
             type="button"
-            onClick={() => setCamera(prev => ({...prev, pitch: 1.32, yaw: 0.0}))}
+            onClick={() => setCamera(prev => ({...prev, pitch: 1.32, yaw: 0.0, panX: 0, panY: 0}))}
             title="Kuşbakışı 3D açı"
           >
             Kuşbakışı
@@ -266,14 +300,14 @@ export default function Office3DViewport({
           </button>
           <button
             type="button"
-            onClick={() => setCamera(prev => ({...prev, zoom: Math.min(2.15, prev.zoom + 0.16)}))}
+            onClick={() => setCamera(prev => ({...prev, zoom: Math.min(2.8, prev.zoom + 0.2)}))}
             aria-label="Yakınlaştır"
           >
             +
           </button>
           <button
             type="button"
-            onClick={() => setCamera(prev => ({...prev, zoom: Math.max(0.55, prev.zoom - 0.16)}))}
+            onClick={() => setCamera(prev => ({...prev, zoom: Math.max(0.45, prev.zoom - 0.2)}))}
             aria-label="Uzaklaştır"
           >
             −
@@ -281,13 +315,14 @@ export default function Office3DViewport({
         </div>
       </div>
 
-      <div className="office-3d-canvas-wrap">
+      <div className="office-3d-canvas-wrap" style={{height: 'clamp(580px, 74vh, 860px)'}}>
         <canvas
           ref={canvasRef}
           data-testid="office-3d-canvas"
           aria-label="3D Çok Katlı Atelier Sanal Ofis Sahnesi"
           className="office-3d-canvas"
-          style={{cursor: hoveredAgentId ? 'pointer' : 'grab'}}
+          style={{cursor: hoveredAgentId ? 'pointer' : 'grab', width: '100%', height: '100%', display: 'block'}}
+          onContextMenu={e => e.preventDefault()}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
@@ -298,10 +333,10 @@ export default function Office3DViewport({
         />
         <div className="office-3d-hud">
           <span>
-            {theme === 'atelier' ? 'Atelier Mimari 3D' : 'Gece Siber 3D'} ·{' '}
+            {theme === 'atelier' ? 'Genişletilmiş Atelier Mimari 3D' : 'Gece Siber 3D'} ·{' '}
             {towerMode ? `Çok Katlı Kule (${layers.length} kat)` : 'Aktif Kat Kesiti'}
           </span>
-          <span>Sürükle: 360° döndür · Tekerlek: yakınlaştır · Karaktere tıkla: ajan detayı</span>
+          <span>Sürükle: 360° döndür · Shift+Sürükle: kaydır · Tekerlek: yakınlaştır · Karaktere tıkla: detay</span>
         </div>
       </div>
     </div>
