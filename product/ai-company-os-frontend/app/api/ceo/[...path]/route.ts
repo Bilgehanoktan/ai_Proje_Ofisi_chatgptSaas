@@ -21,6 +21,7 @@ const ALLOWED_GET_PATTERNS = [
   /^operations\/agents$/,
   /^operations\/agents\/[a-zA-Z0-9_-]+\/dossier$/,
   /^operations\/ai-ceo-monitor$/,
+  /^operations\/technical-audit$/,
   /^operations\/rag\/documents$/,
   /^operations\/routines$/,
   /^operations\/playbooks$/,

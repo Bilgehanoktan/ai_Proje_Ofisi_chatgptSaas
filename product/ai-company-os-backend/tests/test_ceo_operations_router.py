@@ -580,6 +580,28 @@ class CeoOperationsRouterTests(unittest.TestCase):
         self.assertFalse(mbody["governance"]["ai_ceo_can_override_security_or_iv"])
         self.assertIn("security_iv", mbody["role_kpi_weights"])
 
+    def test_technical_audit_control_center_endpoint(self) -> None:
+        # Dispatch a mock directive to populate live workflow_runs, model calls, tools, and SoD authority trails
+        r_disp = self.client.post(
+            "/api/v1/ceo/directives/dispatch",
+            json={"directive": "Teknik denetim trace testi", "blueprint": "core_4", "mode": "mock"},
+        )
+        self.assertEqual(r_disp.status_code, 200, r_disp.text)
+
+        res = self.client.get("/api/v1/ceo/operations/technical-audit")
+        self.assertEqual(res.status_code, 200, res.text)
+        body = res.json()
+        self.assertEqual(body["source"], "live_backend")
+        self.assertEqual(body["otel_schema"], "aios.otel.trace.v1")
+        self.assertGreater(body["summary"]["total_spans"], 0)
+        self.assertGreater(body["summary"]["total_model_calls"], 0)
+        self.assertGreater(len(body["traces"]), 0)
+        self.assertGreater(len(body["model_calls"]), 0)
+        self.assertGreater(len(body["authority_trails"]), 0)
+        self.assertFalse(body["governance"]["auto_execute"])
+        self.assertTrue(body["governance"]["h01_approval_required"])
+        self.assertFalse(body["governance"]["ai_ceo_can_override_security_or_iv"])
+
 
 if __name__ == "__main__":
     unittest.main()

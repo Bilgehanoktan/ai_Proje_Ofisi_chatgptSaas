@@ -35,6 +35,9 @@ from app.core.orchestrator.ai_ceo_operational_monitor import (
     compute_role_weighted_kpi_profile,
     evaluate_ai_ceo_monitoring_rules,
 )
+from app.core.orchestrator.technical_audit_projector import (
+    build_technical_audit_projection,
+)
 from app.core.orchestrator.multi_agent_system import (
     CANONICAL_AGENT_STATES,
     enrich_agent_runtime_fields,
@@ -1008,6 +1011,38 @@ def get_ai_ceo_operational_monitor(session: Session) -> JSONResponse:
         status_code=200,
         headers=_NO_STORE,
     )
+
+
+@router.get("/technical-audit")
+def get_technical_audit_control_center(
+    session: Session,
+    agent_id: str | None = None,
+    status: str | None = None,
+    model: str | None = None,
+) -> JSONResponse:
+    """Technical Control Center: OTel spans, model calls, tool usage, authority trails & errors."""
+    world = session.ceo.world
+    with world._lock:
+        agents = deepcopy(world.agents)
+        departments = deepcopy(world.departments)
+        workflow_runs = list(world.workflow_runs)
+        outbox_events = list(world.outbox[-100:])
+
+    directives = [asdict(d) if hasattr(d, "__dataclass_fields__") else dict(d) for d in getattr(session.ceo, "directives", [])]
+    decisions = [asdict(d) if hasattr(d, "__dataclass_fields__") else dict(d) for d in getattr(session.ceo, "decisions", [])]
+
+    projection = build_technical_audit_projection(
+        agents=agents,
+        departments=departments,
+        workflow_runs=workflow_runs,
+        outbox_events=outbox_events,
+        directives=directives,
+        decisions=decisions,
+        agent_filter=agent_id,
+        status_filter=status,
+        model_filter=model,
+    )
+    return JSONResponse(projection, status_code=200, headers=_NO_STORE)
 
 
 @router.post("/comms/drafts")
