@@ -303,6 +303,7 @@ export default function MultiFloorOfficeCenter({
   const [selectedAgentId, setSelectedAgentId] = useState<string | null>(null);
   const [activityFilter, setActivityFilter] = useState<'all' | 'urgent' | 'working' | 'cafe_lounge' | 'rag_library'>('all');
   const [connectivity, setConnectivity] = useState<'FRESH' | 'STALE'>('FRESH');
+  const [authRequired, setAuthRequired] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
@@ -356,8 +357,14 @@ export default function MultiFloorOfficeCenter({
     if (isSyntheticPreview) return;
     try {
       const res = await fetch('/api/office/world/overview', {method: 'GET', cache: 'no-store'});
+      if (res.status === 401 || res.status === 403) {
+        setAuthRequired(true);
+        setConnectivity('STALE');
+        return;
+      }
       if (res.status === 200) {
         const data = (await res.json()) as WorldOverview;
+        setAuthRequired(false);
         setOverview(data);
         setConnectivity('FRESH');
         const target = floorToLoad ?? selectedFloorId;
@@ -443,6 +450,7 @@ export default function MultiFloorOfficeCenter({
         if (!response.ok) {
           if (!stopped) setConnectivity('STALE');
           if (!stopped && (response.status===401 || response.status===403)) {
+            setAuthRequired(true);
             setOverview(null);
             setFloorCache({});
             setFloorSnapshot(null);
@@ -1309,14 +1317,16 @@ export default function MultiFloorOfficeCenter({
             </svg>
             )
           ) : (
-            <div className="empty" role="status">
-              Kat anlık görüntüsü yükleniyor ({selectedFloorId})...
+            <div className="empty" role="status" data-testid="office-stage-empty-state">
+              {authRequired
+                ? 'Canlı ofisi görüntülemek için sağ üstten H01 CEO Girişi yapın.'
+                : `Kat anlık görüntüsü yükleniyor (${selectedFloorId})...`}
             </div>
           )}
         </div>
 
         {/* Right Column: Floor Agent List + Selected Agent Context & Cross-Floor Transfer */}
-        <div style={{display: 'grid', gap: '0.65rem', alignContent: 'start'}}>
+        <div style={{display: 'grid', gap: '0.65rem', alignContent: 'start', maxHeight: 'clamp(620px, 78vh, 920px)', overflowY: 'auto', paddingRight: '0.2rem'}}>
           {roster.hq && hqWing && (
             <HqRosterPanel
               roster={roster}
@@ -1385,7 +1395,7 @@ export default function MultiFloorOfficeCenter({
                       {floorAgents.length === 0 ? 'Bu kata henüz ajan atanmadı.' : 'Bu aktivite filtresinde ajan yok.'}
                     </p>
                   ) : (
-                    <div style={{display: 'grid', gap: '0.45rem'}}>
+                    <div style={{display: 'grid', gap: '0.45rem', maxHeight: 'clamp(340px, 46vh, 520px)', overflowY: 'auto', paddingRight: '0.2rem'}}>
                       {filteredAgents.map(ag => {
                         const effectiveState = running ? 'RUNNING' : ag.operational_state;
                         const zoneId = resolveAgentActivityZone({...ag, operational_state: effectiveState});

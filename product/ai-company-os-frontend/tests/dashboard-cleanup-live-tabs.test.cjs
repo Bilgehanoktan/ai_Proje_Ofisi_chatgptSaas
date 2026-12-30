@@ -19,6 +19,7 @@ test('Faz 1: Dashboard gates legacy D0 studios behind showDebug and promotes Ope
     /currentView==='Beceriler'&&<><OperationsSuitePanel initialTab="playbooks"\/>\{showDebug&&<CapabilityReadback\/>\}<\/>/,
   );
   assert.match(src, /workSection==='audit'&&<><ArtifactArchivePanel\/><AgentScorecardPanel\/>\{showDebug&&<details/);
+  assert.match(src, /currentView==='AI Çalışanlar'&&<><AgentCatalog267Panel[^]+?\{showDebug&&<section className="panel"><h2>Çekirdek rol şablonları/);
   assert.doesNotMatch(src, /Canlı PG\/Witness Doğrulaması Bekliyor/);
 });
 
@@ -61,4 +62,14 @@ test('Faz 2: WorkTypeRunnerPanel, CompanyGoalsPanel, LiveEventsPanel, and LivePr
   assert.match(projects, /\/api\/ceo\/history/);
   assert.match(projects, /\/api\/office\/multi-agent\/runs/);
   assert.match(projects, /\/api\/ceo\/operations\/playbooks/);
+});
+
+test('Office layout bounds right sidebar scroll and clarifies 401 login state', () => {
+  const office = read('features/office/MultiFloorOfficeCenter.tsx');
+  const canvas = read('features/office/atrium3d/AtriumCanvas.tsx');
+
+  assert.match(canvas, /clamp\(580px,\s*74vh,\s*860px\)/);
+  assert.match(office, /maxHeight:\s*'clamp\(620px,\s*78vh,\s*920px\)'/);
+  assert.match(office, /maxHeight:\s*'clamp\(340px,\s*46vh,\s*520px\)'/);
+  assert.match(office, /Canlı ofisi görüntülemek için sağ üstten H01 CEO Girişi yapın/);
 });

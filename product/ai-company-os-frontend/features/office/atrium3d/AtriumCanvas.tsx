@@ -1578,7 +1578,7 @@ export default function AtriumCanvas({
           position: 'relative',
           flex: isFullscreen ? '1 1 0' : undefined,
           minHeight: isFullscreen ? '0' : undefined,
-          height: isFullscreen ? 'auto' : 'min(560px, 68vh)',
+          height: isFullscreen ? 'auto' : 'clamp(580px, 74vh, 860px)',
           width: '100%',
           overflow: 'hidden',
         }}
