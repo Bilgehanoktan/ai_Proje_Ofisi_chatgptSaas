@@ -4,6 +4,7 @@ import {useCallback, useEffect, useId, useMemo, useState} from 'react';
 import Office3DViewport from './Office3DViewport';
 import type {Office3DFloorLayer} from './office3dEngine';
 import FormattedReport from '../ceo-dashboard/FormattedReport';
+import DigitalPersonnelDrawer from '../ceo-dashboard/DigitalPersonnelDrawer';
 import {
   isSyntheticAtriumPreview,
   OFFICE_PREVIEW_POLICIES,
@@ -277,6 +278,7 @@ export default function MultiFloorOfficeCenter({
   const [floorCache, setFloorCache] = useState<Record<string, FloorSnapshot>>({});
   const [renderMode, setRenderMode] = useState<OfficeRenderMode>(preview ? 'atelier3d' : 'atrium3d');
   const [hqWing, setHqWing] = useState<HqWingFilter | null>('all');
+  const [dossierOpen, setDossierOpen] = useState(false);
 
   useEffect(() => {
     if (isSyntheticPreview || typeof window === 'undefined') return;
@@ -1465,6 +1467,15 @@ export default function MultiFloorOfficeCenter({
               <p style={{fontSize: '0.76rem', opacity: 0.8, marginBottom: '0.5rem'}}>
                 Beceriler: {selectedAgent.allowed_skills.join(', ')} · Yetki transferde değişmez (B-AT-15).
               </p>
+              <div style={{marginBottom: '0.5rem'}}>
+                <button
+                  type="button"
+                  data-testid="open-agent-dossier-btn"
+                  onClick={() => setDossierOpen(true)}
+                >
+                  Dijital Personel Dosyası (8 Sekme)
+                </button>
+              </div>
               {isSyntheticPreview ? (
                 <p style={{fontSize: '0.76rem', opacity: 0.85}} data-testid="atrium-readonly-mutation-notice">
                   Salt okunur önizleme: kat transferi, onay, ret ve yeniden deneme işlemleri kapalıdır.
@@ -1663,6 +1674,30 @@ export default function MultiFloorOfficeCenter({
         </div>
       </details>
       )}
+
+      <DigitalPersonnelDrawer
+        open={dossierOpen && Boolean(selectedAgent)}
+        readOnly={Boolean(preview || isSyntheticPreview)}
+        agent={
+          selectedAgent
+            ? {
+                agent_instance_id: selectedAgent.agent_instance_id,
+                display_name: selectedAgent.display_name,
+                role: selectedAgent.role,
+                department_name: selectedAgent.department_name,
+                department_color: selectedAgent.department_color,
+                floor_id: selectedAgent.floor_id,
+                room_id: selectedAgent.room_id,
+                operational_state: running ? 'RUNNING' : selectedAgent.operational_state,
+                allowed_skills: selectedAgent.allowed_skills,
+                last_tokens: selectedAgent.last_tokens,
+                last_latency_ms: selectedAgent.last_latency_ms,
+                is_real_local_model: selectedAgent.is_real_local_model,
+              }
+            : null
+        }
+        onClose={() => setDossierOpen(false)}
+      />
     </section>
   );
 }

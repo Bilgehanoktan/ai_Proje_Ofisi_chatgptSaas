@@ -416,6 +416,170 @@ class CeoOperationsRouterTests(unittest.TestCase):
                 self.assertEqual(exp.status_code, 200, exp.text)
                 self.assertTrue(len(exp.json()["content"]) > 40)
 
+    def test_faz3_canonical_9_states_agents_list_and_dossier_with_security_iv_independence(self) -> None:
+        from app.core.orchestrator.multi_agent_system import (
+            compute_lease_status,
+            is_independent_oversight_department,
+            normalize_canonical_agent_state,
+        )
+
+        # 1. Verify 9-state normalization & expired/lost lease -> OFFLINE
+        self.assertEqual(normalize_canonical_agent_state("RUNNING"), "RUNNING")
+        self.assertEqual(normalize_canonical_agent_state("WORKING"), "RUNNING")
+        self.assertEqual(normalize_canonical_agent_state("WAITING"), "WAITING")
+        self.assertEqual(normalize_canonical_agent_state("HANDOFF"), "HANDOFF")
+        self.assertEqual(normalize_canonical_agent_state("MEETING"), "MEETING")
+        self.assertEqual(normalize_canonical_agent_state("VERIFYING"), "VERIFYING")
+        self.assertEqual(normalize_canonical_agent_state("APPROVAL_PENDING"), "APPROVAL_PENDING")
+        self.assertEqual(normalize_canonical_agent_state("BLOCKED"), "ERROR")
+        self.assertEqual(normalize_canonical_agent_state("OFFLINE"), "OFFLINE")
+        self.assertEqual(normalize_canonical_agent_state("IDLE"), "IDLE")
+        self.assertEqual(normalize_canonical_agent_state("RUNNING", "EXPIRED"), "OFFLINE")
+        self.assertEqual(normalize_canonical_agent_state("RUNNING", "LOST"), "OFFLINE")
+
+        self.assertEqual(compute_lease_status(None, 1000), "ACTIVE")
+        self.assertEqual(compute_lease_status(950, 1000), "ACTIVE")
+        self.assertEqual(compute_lease_status(850, 1000), "STALE")
+        self.assertEqual(compute_lease_status(600, 1000), "EXPIRED")
+
+        self.assertTrue(is_independent_oversight_department("security", "Güvenlik"))
+        self.assertTrue(is_independent_oversight_department("iv", "Bağımsız Doğrulama (IV)"))
+        self.assertFalse(is_independent_oversight_department("engineering", "Mühendislik"))
+
+        # 2. Seed an expired lease & a Security agent in live world to verify API projection
+        world = self.fixture.ceo.world
+        first_aid = next(iter(world.agents.keys()))
+        world.agents[first_aid]["operational_state"] = "RUNNING"
+        world.agents[first_aid]["lease_status"] = "EXPIRED"
+        world.agents[first_aid]["active_model"] = "qwen2.5-coder:7b"
+
+        world.agents["agent-sec-audit-1"] = {
+            "agent_instance_id": "agent-sec-audit-1",
+            "display_name": "SOC Güvenlik Denetçisi",
+            "role": "security_auditor",
+            "department_id": "security",
+            "operational_state": "VERIFYING",
+            "allowed_skills": ["policy_audit"],
+            "visibility_scope": "PUBLIC",
+            "last_tokens": 120,
+            "last_latency_ms": 85,
+            "is_real_local_model": True,
+        }
+
+        res = self.client.get("/api/v1/ceo/operations/agents")
+        self.assertEqual(res.status_code, 200, res.text)
+        body = res.json()
+        self.assertEqual(body["source"], "live_backend")
+        self.assertEqual(body["target_roster"], 267)
+        self.assertGreaterEqual(body["summary"]["offline"], 1)
+        self.assertGreaterEqual(body["summary"]["independent_count"], 1)
+
+        by_id = {row["agent_instance_id"]: row for row in body["items"]}
+        self.assertEqual(by_id[first_aid]["canonical_state"], "OFFLINE")
+        self.assertEqual(by_id[first_aid]["lease_status"], "EXPIRED")
+        self.assertEqual(by_id[first_aid]["active_model"], "qwen2.5-coder:7b")
+        self.assertEqual(by_id["agent-sec-audit-1"]["canonical_state"], "VERIFYING")
+        self.assertFalse(by_id["agent-sec-audit-1"]["ai_ceo_managed"])
+
+        # 3. Verify GET /agents/{agent_id}/dossier + 404 on unknown agent
+        dos = self.client.get("/api/v1/ceo/operations/agents/agent-sec-audit-1/dossier")
+        self.assertEqual(dos.status_code, 200, dos.text)
+        dbody = dos.json()
+        self.assertEqual(dbody["agent_instance_id"], "agent-sec-audit-1")
+        self.assertEqual(dbody["canonical_state"], "VERIFYING")
+        self.assertFalse(dbody["ai_ceo_managed"])
+        self.assertFalse(dbody["policy"]["auto_execute"])
+        self.assertTrue(dbody["policy"]["h01_approval_required"])
+        self.assertFalse(dbody["policy"]["outbound_send_allowed"])
+        self.assertFalse(dbody["policy"]["spend_allowed"])
+        self.assertIn("agent/agent-sec-audit-1", dbody["memory_namespaces"])
+
+        missing = self.client.get("/api/v1/ceo/operations/agents/does-not-exist/dossier")
+        self.assertEqual(missing.status_code, 404)
+
+        # 4. Verify floor snapshot carries canonical_state, lease_status, ai_ceo_managed
+        snap = world.get_floor_snapshot(floor_id="floor-0", allowed_scopes=frozenset({"PUBLIC"}))
+        self.assertGreater(len(snap["agents"]), 0)
+        for ag in snap["agents"]:
+            self.assertIn("canonical_state", ag)
+            self.assertIn("lease_status", ag)
+            self.assertIn("ai_ceo_managed", ag)
+
+    def test_faz4_ai_ceo_monitoring_rules_and_role_weighted_kpi(self) -> None:
+        from app.core.orchestrator.ai_ceo_operational_monitor import (
+            ROLE_KPI_WEIGHTS,
+            compute_role_weighted_kpi_profile,
+            evaluate_ai_ceo_monitoring_rules,
+        )
+
+        # 1. Role-weighted KPI families sum to 1.0 and differentiate Security/IV vs Research
+        for fam, weights in ROLE_KPI_WEIGHTS.items():
+            self.assertAlmostEqual(sum(weights.values()), 1.0, places=6, msg=f"Weights must sum to 1.0 for {fam}")
+
+        sec_kpi = compute_role_weighted_kpi_profile({
+            "department_id": "security",
+            "role": "security_auditor",
+            "operational_state": "VERIFYING",
+            "runs": 5,
+            "h01_approved_runs": 5,
+            "revision_requested_runs": 0,
+            "total_tokens": 2000,
+            "avg_latency_ms": 600,
+        })
+        res_kpi = compute_role_weighted_kpi_profile({
+            "department_id": "research",
+            "role": "research_specialist",
+            "operational_state": "RUNNING",
+            "runs": 10,
+            "h01_approved_runs": 9,
+            "revision_requested_runs": 1,
+            "total_tokens": 8000,
+            "avg_latency_ms": 1200,
+        })
+        self.assertEqual(sec_kpi["role_family"], "security_iv")
+        self.assertEqual(res_kpi["role_family"], "research_analytics")
+        self.assertIn("authority_compliance", sec_kpi["weights"])
+        self.assertNotIn("authority_compliance", res_kpi["weights"])
+        self.assertIsNotNone(sec_kpi["weighted_score"])
+        self.assertIsNotNone(res_kpi["weighted_score"])
+
+        # 2. All monitoring rules emit bounded fail-closed actions
+        synthetic_agents = [
+            {"agent_instance_id": "a1", "display_name": "Operasyon 1", "department_id": "operations", "operational_state": "RUNNING", "lease_status": "EXPIRED", "total_tokens": 15000},
+            {"agent_instance_id": "a2", "display_name": "Araştırma 2", "department_id": "research", "operational_state": "RUNNING", "lease_status": "ACTIVE", "current_task": "rakip-analizi"},
+            {"agent_instance_id": "a3", "display_name": "Araştırma 3", "department_id": "research", "operational_state": "RUNNING", "lease_status": "ACTIVE", "current_task": "rakip-analizi"},
+            {"agent_instance_id": "a4", "display_name": "Yazılım 1", "department_id": "engineering", "operational_state": "BLOCKED", "lease_status": "ACTIVE"},
+            {"agent_instance_id": "a5", "display_name": "Finans 1", "department_id": "finance", "operational_state": "APPROVAL_PENDING", "lease_status": "ACTIVE"},
+            {"agent_instance_id": "a6", "display_name": "SOC 1", "department_id": "security", "operational_state": "ERROR", "lease_status": "ACTIVE"},
+            {"agent_instance_id": "a7", "display_name": "QA 1", "department_id": "qa", "operational_state": "VERIFYING", "lease_status": "ACTIVE"},
+        ]
+        actions = evaluate_ai_ceo_monitoring_rules(synthetic_agents, budget_used_ratio=0.82)
+        codes = {a["rule_code"] for a in actions}
+        self.assertTrue({
+            "AGENT_STALLED",
+            "CAPACITY_OVERLOAD",
+            "TASK_FAILED_RETRY_CANDIDATE",
+            "DUPLICATE_WORK_DETECTED",
+            "MODEL_COST_DRIFT",
+            "SECURITY_ESCALATION",
+            "NEW_AUTHORITY_H01_REQUIRED",
+            "QA_ACCEPTANCE_ROUTING",
+        }.issubset(codes))
+        for act in actions:
+            self.assertFalse(act["auto_execute"])
+            self.assertFalse(act["outbound_send_allowed"])
+            self.assertFalse(act["spend_allowed"])
+            self.assertFalse(act["ai_ceo_can_override_security_or_iv"])
+
+        # 3. Live endpoint GET /api/v1/ceo/operations/ai-ceo-monitor
+        mon = self.client.get("/api/v1/ceo/operations/ai-ceo-monitor")
+        self.assertEqual(mon.status_code, 200, mon.text)
+        mbody = mon.json()
+        self.assertEqual(mbody["source"], "live_backend")
+        self.assertFalse(mbody["governance"]["auto_execute"])
+        self.assertFalse(mbody["governance"]["ai_ceo_can_override_security_or_iv"])
+        self.assertIn("security_iv", mbody["role_kpi_weights"])
+
 
 if __name__ == "__main__":
     unittest.main()

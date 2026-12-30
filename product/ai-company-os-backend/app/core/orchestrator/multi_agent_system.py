@@ -14,6 +14,7 @@ from __future__ import annotations
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from copy import deepcopy
 from dataclasses import dataclass, field
+import re
 import threading
 import time
 from typing import Any
@@ -43,6 +44,117 @@ from app.engines.office_engine.multi_floor_graph import (
 
 def _now_epoch() -> int:
     return int(time.time())
+
+
+CANONICAL_AGENT_STATES: tuple[str, ...] = (
+    "RUNNING",
+    "WAITING",
+    "HANDOFF",
+    "MEETING",
+    "VERIFYING",
+    "APPROVAL_PENDING",
+    "ERROR",
+    "OFFLINE",
+    "IDLE",
+)
+
+_IV_TOKEN_RE = re.compile(r"\biv\b")
+
+
+def normalize_canonical_agent_state(
+    raw_state: str | None,
+    lease_status: str | None = None,
+) -> str:
+    """Normalize runtime operational states + lease health into the 9-state canonical contract."""
+    lease = (lease_status or "").strip().upper()
+    if lease in ("EXPIRED", "LOST"):
+        return "OFFLINE"
+    s = (raw_state or "IDLE").strip().upper()
+    if s in ("RUNNING", "WORKING", "EXECUTING", "TOOL_RUNNING", "IN_PROGRESS"):
+        return "RUNNING"
+    if s in ("WAITING", "THINKING", "PLANNING", "QUEUED_LLM"):
+        return "WAITING"
+    if s in ("HANDOFF", "DELEGATING"):
+        return "HANDOFF"
+    if s in ("MEETING", "HUDDLE"):
+        return "MEETING"
+    if s in ("VERIFYING", "QA_REVIEW"):
+        return "VERIFYING"
+    if s in ("APPROVAL_PENDING", "NEEDS_APPROVAL", "WAITING_FOR_YOU", "HOLD"):
+        return "APPROVAL_PENDING"
+    if s in ("ERROR", "BLOCKED", "FAILED"):
+        return "ERROR"
+    if s in ("OFFLINE", "DISCONNECTED"):
+        return "OFFLINE"
+    return "IDLE"
+
+
+def is_independent_oversight_department(
+    department_id: str | None,
+    department_name: str | None = None,
+) -> bool:
+    """Return True for Security and Independent Verification (IV), which are NOT AI CEO-managed."""
+    hay = f"{department_id or ''} {department_name or ''}".lower()
+    return (
+        "security" in hay
+        or "güvenlik" in hay
+        or "guvenlik" in hay
+        or "soc" in hay
+        or "independent_verification" in hay
+        or "bağımsız doğrulama" in hay
+        or "bagimsiz dogrulama" in hay
+        or bool(_IV_TOKEN_RE.search(hay))
+    )
+
+
+def compute_lease_status(
+    last_heartbeat_at: float | int | None,
+    now_epoch: float | int | None = None,
+    *,
+    stale_after_s: float = 120.0,
+    expire_after_s: float = 300.0,
+) -> str:
+    """Compute lease health (ACTIVE, STALE, EXPIRED) from last heartbeat timestamp."""
+    if last_heartbeat_at is None:
+        return "ACTIVE"
+    now = float(_now_epoch() if now_epoch is None else now_epoch)
+    age = max(0.0, now - float(last_heartbeat_at))
+    if age >= expire_after_s:
+        return "EXPIRED"
+    if age >= stale_after_s:
+        return "STALE"
+    return "ACTIVE"
+
+
+def enrich_agent_runtime_fields(
+    ag: dict[str, Any],
+    dept: dict[str, Any] | None = None,
+    now_epoch: float | int | None = None,
+) -> dict[str, Any]:
+    """Compute canonical 9-state runtime, lease, model, and governance fields for an agent."""
+    raw_hb = ag.get("last_heartbeat_at")
+    explicit_lease = ag.get("lease_status")
+    lease_status = (
+        str(explicit_lease).strip().upper()
+        if explicit_lease
+        else compute_lease_status(raw_hb if isinstance(raw_hb, (int, float)) else None, now_epoch)
+    )
+    raw_state = str(ag.get("operational_state", "IDLE"))
+    canonical_state = normalize_canonical_agent_state(raw_state, lease_status)
+    dept_id = str(ag.get("department_id", ""))
+    dept_name = str((dept or {}).get("name", dept_id))
+    ai_ceo_managed = not is_independent_oversight_department(dept_id, dept_name)
+    active_model = ag.get("active_model") or ag.get("model_name")
+    if not active_model and ag.get("is_real_local_model") is True:
+        active_model = "ollama/local"
+    return {
+        "canonical_state": canonical_state,
+        "lease_status": lease_status,
+        "last_heartbeat_at": raw_hb,
+        "active_model": active_model,
+        "handoff_target_room_id": ag.get("handoff_target_room_id"),
+        "ai_ceo_managed": ai_ceo_managed,
+    }
 
 
 @dataclass
@@ -437,6 +549,7 @@ class MultiFloorWorldService:
                 dept = self.departments.get(ag["department_id"], {})
                 floor_agents.append({
                     **deepcopy(ag),
+                    **enrich_agent_runtime_fields(ag, dept),
                     "department_name": dept.get("name", ag["department_id"]),
                     "department_color": dept.get("color_token", "#38bdf8"),
                     "placement_id": plc["placement_id"],
@@ -528,6 +641,7 @@ class MultiFloorWorldService:
                         "room_id": plc["room_id"] if plc else None,
                         "station_id": plc["station_id"] if plc else None,
                         "operational_state": ag["operational_state"],
+                        **enrich_agent_runtime_fields(ag, dept),
                     })
             matched_floors = [
                 {"floor_id": f["floor_id"], "name": f["name"], "lifecycle": f["lifecycle"], "floor_index": f["floor_index"]}
@@ -1633,6 +1747,7 @@ class MultiFloorWorldService:
                 if plc is None or plc["floor_id"] not in auth_floors:
                     continue
                 raw_state = ag.get("operational_state", "IDLE")
+                dept = self.departments.get(ag["department_id"], {})
                 agents_view.append({
                     "agent_instance_id": aid,
                     "display_name": ag["display_name"],
@@ -1641,6 +1756,7 @@ class MultiFloorWorldService:
                     "dec22a_admitted": bool(ag.get("dec22a_admitted")),
                     "operational_state": raw_state,
                     "ui_state": state_map.get(raw_state, "WAITING"),
+                    **enrich_agent_runtime_fields(ag, dept),
                     "floor_id": plc["floor_id"],
                     "room_id": plc["room_id"],
                     "station_id": plc["station_id"],

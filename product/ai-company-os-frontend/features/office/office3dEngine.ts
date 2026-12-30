@@ -16,8 +16,37 @@
 export type Vec3 = {x: number; y: number; z: number};
 export type Projected2D = {sx: number; sy: number; depth: number; scale: number};
 export type Office3DTheme = 'atelier' | 'cyber';
+export type Office3DViewStyle = 'rotunda' | 'architectural';
 export type AtelierLabelMode = 'smart' | 'all' | 'off';
 export type AtelierLayoutScale = 'auto' | 'expanded' | 'compact';
+export type CanonicalAgentState =
+  | 'RUNNING'
+  | 'WAITING'
+  | 'HANDOFF'
+  | 'MEETING'
+  | 'VERIFYING'
+  | 'APPROVAL_PENDING'
+  | 'ERROR'
+  | 'OFFLINE'
+  | 'IDLE';
+
+export function normalizeCanonicalAgentState(
+  rawState?: string | null,
+  leaseStatus?: string | null
+): CanonicalAgentState {
+  const lease = (leaseStatus || '').trim().toUpperCase();
+  if (lease === 'EXPIRED' || lease === 'LOST') return 'OFFLINE';
+  const s = (rawState || 'IDLE').trim().toUpperCase();
+  if (s === 'RUNNING' || s === 'WORKING' || s === 'EXECUTING' || s === 'TOOL_RUNNING' || s === 'IN_PROGRESS') return 'RUNNING';
+  if (s === 'WAITING' || s === 'THINKING' || s === 'PLANNING' || s === 'QUEUED_LLM') return 'WAITING';
+  if (s === 'HANDOFF' || s === 'DELEGATING') return 'HANDOFF';
+  if (s === 'MEETING' || s === 'HUDDLE') return 'MEETING';
+  if (s === 'VERIFYING' || s === 'QA_REVIEW') return 'VERIFYING';
+  if (s === 'APPROVAL_PENDING' || s === 'NEEDS_APPROVAL' || s === 'WAITING_FOR_YOU' || s === 'HOLD') return 'APPROVAL_PENDING';
+  if (s === 'ERROR' || s === 'BLOCKED' || s === 'FAILED') return 'ERROR';
+  if (s === 'OFFLINE' || s === 'DISCONNECTED') return 'OFFLINE';
+  return 'IDLE';
+}
 
 export type Camera3D = {
   yaw: number;    // radians around Z axis
@@ -62,6 +91,10 @@ export type Office3DAgent = {
   anchor_y: number;
   operational_state: string;
   last_tokens: number;
+  canonical_state?: CanonicalAgentState;
+  active_model?: string;
+  lease_status?: 'ACTIVE' | 'STALE' | 'EXPIRED';
+  handoff_target_room_id?: string | null;
 };
 
 export type Office3DFloorLayer = {
@@ -150,9 +183,16 @@ export function shadeHex(hex: string, factor: number): string {
 }
 
 export function stateHaloColor(state: string): string {
-  if (state === 'RUNNING') return '#f59e0b';
-  if (state === 'COMPLETED') return '#10b981';
-  if (state === 'BLOCKED') return '#ef4444';
+  const norm = normalizeCanonicalAgentState(state);
+  if (norm === 'RUNNING') return '#10b981';
+  if (norm === 'HANDOFF') return '#22d3ee';
+  if (norm === 'VERIFYING') return '#2dd4bf';
+  if (norm === 'WAITING') return '#60a5fa';
+  if (norm === 'MEETING') return '#a78bfa';
+  if (norm === 'APPROVAL_PENDING') return '#f59e0b';
+  if (norm === 'ERROR') return '#ef4444';
+  if (norm === 'OFFLINE') return '#94a3b8';
+  if ((state || '').toUpperCase() === 'COMPLETED') return '#10b981';
   return '#b6a6ff';
 }
 
@@ -632,7 +672,7 @@ function enqueueGlassPartition(
 }
 
 /** Realistic corporate human character rig matching the Executive Atelier reference aesthetic. */
-function drawAtelierCharacter(
+export function drawAtelierCharacter(
   c: CanvasRenderingContext2D,
   feet: Projected2D,
   scale: number,
@@ -644,14 +684,17 @@ function drawAtelierCharacter(
   reducedMotion: boolean
 ) {
   const prof = characterProfile(ag);
+  const normState = normalizeCanonicalAgentState(ag.canonical_state ?? effState, ag.lease_status);
   const ink = '#252c39';
   const s = scale * 0.56;
-  const working = effState === 'RUNNING';
-  const wave = reducedMotion ? 0 : Math.sin(timeSec * (working ? 7.5 : 2.2) + feet.sx * 0.03);
-  const bob = reducedMotion ? 0 : (working ? Math.abs(wave) * 1.4 : wave * 0.7);
+  const working = normState === 'RUNNING' || normState === 'HANDOFF' || normState === 'VERIFYING';
+  const offline = normState === 'OFFLINE';
+  const wave = reducedMotion || offline ? 0 : Math.sin(timeSec * (working ? 7.5 : 2.2) + feet.sx * 0.03);
+  const bob = reducedMotion || offline ? 0 : (working ? Math.abs(wave) * 1.4 : wave * 0.7);
   const armWave = working && !reducedMotion ? wave * 2.4 : 0;
 
   c.save();
+  if (offline) c.globalAlpha *= 0.42;
   c.translate(feet.sx, feet.sy);
 
   // Soft contact shadow

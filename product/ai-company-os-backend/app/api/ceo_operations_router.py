@@ -30,6 +30,17 @@ from app.core.contracts.production_readiness_gate import (
     ReadinessGateError,
     WitnessCriterionProof,
 )
+from app.core.orchestrator.ai_ceo_operational_monitor import (
+    ROLE_KPI_WEIGHTS,
+    compute_role_weighted_kpi_profile,
+    evaluate_ai_ceo_monitoring_rules,
+)
+from app.core.orchestrator.multi_agent_system import (
+    CANONICAL_AGENT_STATES,
+    enrich_agent_runtime_fields,
+    is_independent_oversight_department,
+    normalize_canonical_agent_state,
+)
 from app.core.orchestrator.proactive_advisor_loop import (
     AdvisorSignalSnapshot,
     ProactiveAdvisorLoop,
@@ -730,6 +741,270 @@ def export_archived_directive(
 def get_agent_scorecard(session: Session) -> JSONResponse:
     return JSONResponse(
         {"source": "live_backend", **session.ceo.get_agent_scorecard()},
+        status_code=200,
+        headers=_NO_STORE,
+    )
+
+
+@router.get("/agents")
+def list_operational_agents(
+    session: Session,
+    state: str | None = None,
+    department: str | None = None,
+    q: str | None = None,
+) -> JSONResponse:
+    """Centralized live 9-state Agent Operations Center projection with Security/IV independence."""
+    world = session.ceo.world
+    scorecard_items = session.ceo.get_agent_scorecard().get("items", [])
+    score_by_id = {str(r.get("agent_instance_id", "")): r for r in scorecard_items}
+
+    state_filter = (state or "").strip().upper()
+    dept_filter = (department or "").strip().lower()
+    query_filter = (q or "").strip().lower()
+
+    summary: dict[str, int] = {st.lower(): 0 for st in CANONICAL_AGENT_STATES}
+    summary["blocked"] = 0
+    summary["independent_count"] = 0
+
+    items: list[dict[str, Any]] = []
+    with world._lock:
+        for aid, ag in sorted(world.agents.items()):
+            dept = world.departments.get(ag.get("department_id", ""), {})
+            plc = world.placements.get(aid) or {}
+            enriched = enrich_agent_runtime_fields(ag, dept)
+            canonical = enriched["canonical_state"]
+            summary[canonical.lower()] = summary.get(canonical.lower(), 0) + 1
+            if canonical in ("ERROR", "APPROVAL_PENDING"):
+                summary["blocked"] += 1
+            if not enriched["ai_ceo_managed"]:
+                summary["independent_count"] += 1
+
+            dept_name = str(dept.get("name", ag.get("department_id", "")))
+            sc = score_by_id.get(aid, {})
+            row = {
+                "agent_instance_id": aid,
+                "display_name": ag.get("display_name", aid),
+                "role": ag.get("role", "specialist"),
+                "department_id": ag.get("department_id", ""),
+                "department_name": dept_name,
+                "department_color": dept.get("color_token", "#38bdf8"),
+                "floor_id": plc.get("floor_id"),
+                "room_id": plc.get("room_id"),
+                "station_id": plc.get("station_id"),
+                "operational_state": ag.get("operational_state", "IDLE"),
+                **enriched,
+                "allowed_skills": list(ag.get("allowed_skills", [])),
+                "last_tokens": int(ag.get("last_tokens", 0) or 0),
+                "last_latency_ms": int(ag.get("last_latency_ms", 0) or 0),
+                "is_real_local_model": ag.get("is_real_local_model"),
+                "runs": int(sc.get("runs", 0) or 0),
+                "total_tokens": int(sc.get("total_tokens", ag.get("last_tokens", 0)) or 0),
+                "avg_latency_ms": int(sc.get("avg_latency_ms", ag.get("last_latency_ms", 0)) or 0),
+                "h01_approved_runs": int(sc.get("h01_approved_runs", 0) or 0),
+                "revision_requested_runs": int(sc.get("revision_requested_runs", 0) or 0),
+                "approval_rate_pct": sc.get("approval_rate_pct"),
+            }
+
+            if state_filter and state_filter != "ALL":
+                if state_filter == "INTERVENTION":
+                    if canonical not in ("ERROR", "APPROVAL_PENDING", "OFFLINE", "WAITING"):
+                        continue
+                elif canonical != state_filter:
+                    continue
+            if dept_filter and dept_filter != "all":
+                if dept_filter not in f"{row['department_id']} {dept_name}".lower():
+                    continue
+            if query_filter:
+                hay = f"{aid} {row['display_name']} {row['role']} {dept_name} {row.get('active_model') or ''}".lower()
+                if query_filter not in hay:
+                    continue
+            items.append(row)
+
+    return JSONResponse(
+        {
+            "source": "live_backend",
+            "target_roster": 267,
+            "total_registered": len(world.agents),
+            "summary": summary,
+            "count": len(items),
+            "items": items,
+        },
+        status_code=200,
+        headers=_NO_STORE,
+    )
+
+
+@router.get("/agents/{agent_id}/dossier")
+def get_agent_dossier(session: Session, agent_id: str) -> JSONResponse:
+    """8-tab Digital Personnel File (identity decoupled from active LLM model)."""
+    world = session.ceo.world
+    with world._lock:
+        ag = world.agents.get(agent_id)
+        if ag is None:
+            return JSONResponse(
+                {"outcome": "NOT_FOUND", "reason": f"AGENT_NOT_FOUND:{agent_id}"},
+                status_code=404,
+                headers=_NO_STORE,
+            )
+        dept = world.departments.get(ag.get("department_id", ""), {})
+        plc = world.placements.get(agent_id) or {}
+        enriched = enrich_agent_runtime_fields(ag, dept)
+        workflow_runs = list(world.workflow_runs)
+        all_agents_meta = {k: v.get("display_name", k) for k, v in world.agents.items()}
+
+    scorecard_items = session.ceo.get_agent_scorecard().get("items", [])
+    sc = next((r for r in scorecard_items if r.get("agent_instance_id") == agent_id), {})
+
+    recent_tasks: list[dict[str, Any]] = []
+    error_logs: list[dict[str, Any]] = []
+    partner_counts: dict[tuple[str, str], int] = {}
+    for run in reversed(workflow_runs[-30:]):
+        for st in run.get("stages", []):
+            if st.get("agent_instance_id") == agent_id:
+                recent_tasks.append({
+                    "task_id": str(st.get("task_id") or run.get("workitem_id") or "task"),
+                    "title": str(run.get("user_request") or run.get("directive") or st.get("role") or "Görev"),
+                    "status": str(st.get("status") or "COMPLETED"),
+                    "latency_ms": int(st.get("latency_ms", 0) or 0),
+                    "model_name": st.get("model_name"),
+                })
+                if str(st.get("status", "")).upper() in ("ERROR", "BLOCKED", "FAILED"):
+                    error_logs.append({
+                        "code": str(st.get("error_code") or "STAGE_BLOCKED"),
+                        "message": str(st.get("error") or "Aşama yürütmesi engellendi."),
+                    })
+        for hf in run.get("handoffs", []):
+            if hf.get("from_agent_id") == agent_id and hf.get("to_agent_id"):
+                key = (str(hf["to_agent_id"]), "outgoing")
+                partner_counts[key] = partner_counts.get(key, 0) + 1
+            elif hf.get("to_agent_id") == agent_id and hf.get("from_agent_id"):
+                key = (str(hf["from_agent_id"]), "incoming")
+                partner_counts[key] = partner_counts.get(key, 0) + 1
+
+    handoff_partners = [
+        {
+            "agent_id": pid,
+            "display_name": all_agents_meta.get(pid, pid),
+            "direction": direction,
+            "count": cnt,
+        }
+        for (pid, direction), cnt in sorted(partner_counts.items(), key=lambda kv: -kv[1])
+    ]
+    dept_id = str(ag.get("department_id", "company"))
+    dept_name = str(dept.get("name", dept_id))
+    is_local = ag.get("is_real_local_model") is True
+
+    return JSONResponse(
+        {
+            "source": "live_backend",
+            "agent_instance_id": agent_id,
+            "display_name": ag.get("display_name", agent_id),
+            "role": ag.get("role", "specialist"),
+            "department_id": dept_id,
+            "department_name": dept_name,
+            "floor_id": plc.get("floor_id"),
+            "room_id": plc.get("room_id"),
+            "station_id": plc.get("station_id"),
+            "operational_state": ag.get("operational_state", "IDLE"),
+            **enriched,
+            "provider": "ollama" if is_local else "model_gateway",
+            "allowed_skills": list(ag.get("allowed_skills", [])),
+            "memory_namespaces": [f"org/{dept_id}", f"agent/{agent_id}"],
+            "recent_tasks": recent_tasks[:15],
+            "error_logs": error_logs[:15],
+            "handoff_partners": handoff_partners[:15],
+            "scorecard": {
+                "runs": int(sc.get("runs", 0) or 0),
+                "total_tokens": int(sc.get("total_tokens", ag.get("last_tokens", 0)) or 0),
+                "avg_latency_ms": int(sc.get("avg_latency_ms", ag.get("last_latency_ms", 0)) or 0),
+                "h01_approved_runs": int(sc.get("h01_approved_runs", 0) or 0),
+                "revision_requested_runs": int(sc.get("revision_requested_runs", 0) or 0),
+                "approval_rate_pct": sc.get("approval_rate_pct"),
+            },
+            "kpi_profile": compute_role_weighted_kpi_profile({
+                "department_id": dept_id,
+                "department_name": dept_name,
+                "role": ag.get("role", "specialist"),
+                "operational_state": ag.get("operational_state", "IDLE"),
+                **enriched,
+                "runs": int(sc.get("runs", 0) or 0),
+                "h01_approved_runs": int(sc.get("h01_approved_runs", 0) or 0),
+                "revision_requested_runs": int(sc.get("revision_requested_runs", 0) or 0),
+                "total_tokens": int(sc.get("total_tokens", ag.get("last_tokens", 0)) or 0),
+                "avg_latency_ms": int(sc.get("avg_latency_ms", ag.get("last_latency_ms", 0)) or 0),
+            }),
+            "cost_usd": 0.0 if is_local else None,
+            "policy": {
+                "auto_execute": False,
+                "h01_approval_required": True,
+                "outbound_send_allowed": False,
+                "spend_allowed": False,
+                "ai_ceo_managed": enriched["ai_ceo_managed"],
+            },
+        },
+        status_code=200,
+        headers=_NO_STORE,
+    )
+
+
+@router.get("/ai-ceo-monitor")
+def get_ai_ceo_operational_monitor(session: Session) -> JSONResponse:
+    """Faz 4: Bounded AI CEO automatic monitoring queue + role-weighted KPI profiles."""
+    world = session.ceo.world
+    scorecard_items = session.ceo.get_agent_scorecard().get("items", [])
+    score_by_id = {str(r.get("agent_instance_id", "")): r for r in scorecard_items}
+
+    rows: list[dict[str, Any]] = []
+    kpi_profiles: list[dict[str, Any]] = []
+    with world._lock:
+        for aid, ag in sorted(world.agents.items()):
+            dept = world.departments.get(ag.get("department_id", ""), {})
+            enriched = enrich_agent_runtime_fields(ag, dept)
+            sc = score_by_id.get(aid, {})
+            row = {
+                "agent_instance_id": aid,
+                "display_name": ag.get("display_name", aid),
+                "role": ag.get("role", "specialist"),
+                "department_id": ag.get("department_id", ""),
+                "department_name": str(dept.get("name", ag.get("department_id", ""))),
+                "operational_state": ag.get("operational_state", "IDLE"),
+                **enriched,
+                "last_workitem_id": ag.get("last_workitem_id"),
+                "current_task": ag.get("current_task"),
+                "runs": int(sc.get("runs", 0) or 0),
+                "h01_approved_runs": int(sc.get("h01_approved_runs", 0) or 0),
+                "revision_requested_runs": int(sc.get("revision_requested_runs", 0) or 0),
+                "total_tokens": int(sc.get("total_tokens", ag.get("last_tokens", 0)) or 0),
+                "avg_latency_ms": int(sc.get("avg_latency_ms", ag.get("last_latency_ms", 0)) or 0),
+            }
+            rows.append(row)
+            kpi_profiles.append({
+                "agent_instance_id": aid,
+                "display_name": row["display_name"],
+                "department_name": row["department_name"],
+                "ai_ceo_managed": row["ai_ceo_managed"],
+                **compute_role_weighted_kpi_profile(row),
+            })
+
+    meter = _build_session_budget_meter(session)
+    budget_ratio = float(meter.get("budget_used_ratio", 0.0) or 0.0)
+    actions = evaluate_ai_ceo_monitoring_rules(rows, budget_used_ratio=budget_ratio)
+
+    return JSONResponse(
+        {
+            "source": "live_backend",
+            "action_count": len(actions),
+            "actions": actions,
+            "role_kpi_weights": ROLE_KPI_WEIGHTS,
+            "kpi_profiles": kpi_profiles,
+            "governance": {
+                "auto_execute": False,
+                "h01_approval_required": True,
+                "outbound_send_allowed": False,
+                "spend_allowed": False,
+                "ai_ceo_can_override_security_or_iv": False,
+            },
+        },
         status_code=200,
         headers=_NO_STORE,
     )

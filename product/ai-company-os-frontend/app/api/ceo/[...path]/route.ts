@@ -18,10 +18,14 @@ const ALLOWED_GET_PATTERNS = [
   /^operations\/artifacts$/,
   /^operations\/artifacts\/export$/,
   /^operations\/scorecard$/,
+  /^operations\/agents$/,
+  /^operations\/agents\/[a-zA-Z0-9_-]+\/dossier$/,
+  /^operations\/ai-ceo-monitor$/,
   /^operations\/rag\/documents$/,
   /^operations\/routines$/,
   /^operations\/playbooks$/,
   /^operations\/readiness$/,
+  /^ai-ceo\/policy$/,
 ];
 
 const ALLOWED_POST_PATTERNS = [
@@ -46,6 +50,7 @@ const ALLOWED_POST_PATTERNS = [
   /^operations\/playbooks\/[a-zA-Z0-9_-]+\/run$/,
   /^operations\/sandbox\/eval$/,
   /^operations\/readiness\/(signoff|witness-proof|h01-final)$/,
+  /^ai-ceo\/(policy|plan|execute)$/,
 ];
 
 function joinSafePath(segments: string[] | undefined): string | null {
@@ -92,7 +97,7 @@ export async function POST(request: Request, context: {params: Promise<{path: st
   try {
     const raw = await request.text();
     const timeoutMs =
-      rel === 'directives/dispatch' || rel.endsWith('/revise')
+      rel === 'directives/dispatch' || rel === 'ai-ceo/execute' || rel.endsWith('/revise')
         ? 480000
         : rel === 'catalog/hire-all'
           ? 30000
