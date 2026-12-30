@@ -12,7 +12,7 @@ export async function POST(request: Request) {
     if (body.length>8000) return Response.json({}, {status:413});
     const response=await fetch(localBackendOrigin()+'/api/v1/pilot/guide',{
       method:'POST',body,headers:{'Content-Type':'application/json'},cache:'no-store',
-      redirect:'error',signal:AbortSignal.timeout(200000)
+      redirect:'error',signal:AbortSignal.timeout(300000)
     });
     return new Response(await response.text(),{status:response.status,
       headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});

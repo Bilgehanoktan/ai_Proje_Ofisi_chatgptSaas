@@ -106,8 +106,16 @@ export default function CeoCommandHeroPanel({
   const [needsLogin,setNeedsLogin] = useState(false);
   const [priority, setPriority] = useState<'STRATEGIC' | 'OPERATIONAL' | 'URGENT'>('STRATEGIC');
   const [blueprint, setBlueprint] = useState<'multi_floor_company' | 'dynamic_delegation' | 'dynamic' | 'core_4'>('dynamic_delegation');
-  const [mode, setMode] = useState<'ollama' | 'mock'>('ollama');
+  const [mode, setMode] = useState<'ollama' | 'cmux_auto' | 'cmux_codex' | 'cmux_agy' | 'mock'>('ollama');
   const [modelName, setModelName] = useState('qwen2.5-coder:3b');
+
+  function resolvedModelForMode(m: typeof mode): string {
+    if (m === 'ollama') return modelName;
+    if (m === 'cmux_auto') return `cmux:auto+${modelName}`;
+    if (m === 'cmux_codex') return 'cmux:codex';
+    if (m === 'cmux_agy') return 'cmux:agy';
+    return 'mock-v1';
+  }
   const [depth, setDepth] = useState<number>();
   const [quota, setQuota] = useState<number>();
   const {quotas, depths, defaultQuota, defaultDepth} = dispatchOptions(summary?.dispatch_limits);
@@ -203,7 +211,7 @@ export default function CeoCommandHeroPanel({
           priority,
           blueprint,
           mode,
-          model_name: mode === 'ollama' ? modelName : 'mock-v1',
+          model_name: resolvedModelForMode(mode),
           concurrent_run_quota: concurrentQuota,
           max_output_tokens_per_stage: maxTokensPerStage,
           attachments: attachments.length > 0 ? attachments : undefined,
@@ -285,7 +293,7 @@ export default function CeoCommandHeroPanel({
           revision_note: revisionNote,
           blueprint,
           mode,
-          model_name: mode === 'ollama' ? modelName : 'mock-v1',
+          model_name: resolvedModelForMode(mode),
           concurrent_run_quota: concurrentQuota,
           max_output_tokens_per_stage: maxTokensPerStage,
         }),
@@ -504,12 +512,15 @@ export default function CeoCommandHeroPanel({
             aria-label="Model motoru"
             data-testid="ceo-mode-select"
             value={mode}
-            onChange={e => setMode(e.target.value as 'ollama' | 'mock')}
+            onChange={e => setMode(e.target.value as 'ollama' | 'cmux_auto' | 'cmux_codex' | 'cmux_agy' | 'mock')}
           >
-            <option value="ollama">Yerel Ollama (Gerçek AI)</option>
+            <option value="ollama">Yerel Ollama (Gerçek AI · Ücretsiz)</option>
+            <option value="cmux_auto">CMUX Otomatik Hibrit (Ollama + Codex + Antigravity)</option>
+            <option value="cmux_codex">CMUX · Codex</option>
+            <option value="cmux_agy">CMUX · Antigravity</option>
             <option value="mock">Deneme (örnek yanıt)</option>
           </select>
-          {mode === 'ollama' && (
+          {(mode === 'ollama' || mode === 'cmux_auto') && (
             <select
               aria-label="Yerel model"
               value={modelName}

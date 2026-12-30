@@ -13,6 +13,7 @@ class ProviderKind(str, Enum):
     ANTHROPIC = 'ANTHROPIC'
     GOOGLE = 'GOOGLE'
     OLLAMA = 'OLLAMA'
+    CMUX = 'CMUX'
 
 
 @dataclass(frozen=True)

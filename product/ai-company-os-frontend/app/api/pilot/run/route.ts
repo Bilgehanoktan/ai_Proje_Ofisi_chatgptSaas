@@ -12,7 +12,7 @@ export async function POST(request: Request) {
       body: raw,
       cache: 'no-store',
       redirect: 'error',
-      signal: AbortSignal.timeout(90000),
+      signal: AbortSignal.timeout(300000),
     });
     const text = await res.text();
     return new Response(text, {

@@ -44,7 +44,7 @@ export default function HqOperationsDock({
   const [blueprint, setBlueprint] = useState<'multi_floor_company' | 'core_4' | 'dynamic_delegation'>(
     'multi_floor_company'
   );
-  const [mode, setMode] = useState<'ollama' | 'mock'>('ollama');
+  const [mode, setMode] = useState<'ollama' | 'cmux_auto' | 'cmux_codex' | 'cmux_agy' | 'mock'>('ollama');
   const [quota, setQuota] = useState(3);
   const [executing, setExecuting] = useState(false);
   const [waveError, setWaveError] = useState<string | null>(null);
@@ -422,6 +422,9 @@ export default function HqOperationsDock({
                       }}
                     >
                       <option value="ollama">Yerel Ollama</option>
+                      <option value="cmux_auto">CMUX Otomatik (Hibrit)</option>
+                      <option value="cmux_codex">CMUX · Codex</option>
+                      <option value="cmux_agy">CMUX · Antigravity</option>
                       <option value="mock">Hızlı Mock</option>
                     </select>
                     <input

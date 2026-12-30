@@ -39,7 +39,7 @@ export default function LivePilotOfficePanel({compact = false}: {compact?: boole
   const [userRequest, setUserRequest] = useState(
     "Türkiye'de yapay zekâ destekli proje yönetimi yazılımları için kısa pazar araştırması yap ve yönetici özeti hazırla."
   );
-  const [mode, setMode] = useState<'ollama' | 'mock'>('ollama');
+  const [mode, setMode] = useState<'ollama' | 'cmux_auto' | 'cmux_codex' | 'cmux_agy' | 'mock'>('ollama');
   const [modelName, setModelName] = useState('qwen2.5-coder:3b');
   const [running, setRunning] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
@@ -91,7 +91,16 @@ export default function LivePilotOfficePanel({compact = false}: {compact?: boole
         body: JSON.stringify({
           user_request: userRequest,
           mode,
-          model_name: mode === 'ollama' ? modelName : 'mock-v1',
+          model_name:
+            mode === 'ollama'
+              ? modelName
+              : mode === 'cmux_auto'
+                ? `cmux:auto+${modelName}`
+                : mode === 'cmux_codex'
+                  ? 'cmux:codex'
+                  : mode === 'cmux_agy'
+                    ? 'cmux:agy'
+                    : 'mock-v1',
           max_output_tokens_per_stage: 96,
         }),
       });
@@ -115,10 +124,12 @@ export default function LivePilotOfficePanel({compact = false}: {compact?: boole
         <h2>{compact ? 'Sanal Ofis · Canlı Ajan Durumu ve Yerel AI' : 'Canlı Yerel AI Görev Merkezi & Sanal Ofis'}</h2>
         <span className="pill">
           {lastResult
-            ? lastResult.all_real_local_model
-              ? 'GERÇEK YEREL OLLAMA · ÜCRETSİZ'
-              : 'SENTETİK MOCK · GERÇEK AI DEĞİL'
-            : 'FAZ 13–14 · YEREL PİLOT'}
+            ? lastResult.any_mock_used
+              ? 'SENTETİK MOCK · GERÇEK AI DEĞİL'
+              : lastResult.mode.startsWith('cmux')
+                ? 'CMUX AKTİF · CODEX / ANTIGRAVITY / HİBRİT'
+                : 'GERÇEK YEREL OLLAMA · ÜCRETSİZ'
+            : 'FAZ 13–14 · YEREL & CMUX PİLOT'}
         </span>
       </div>
       <p className="sub">
@@ -144,12 +155,15 @@ export default function LivePilotOfficePanel({compact = false}: {compact?: boole
             id={`${id}-mode`}
             data-testid="pilot-mode-select"
             value={mode}
-            onChange={e => setMode(e.target.value as 'ollama' | 'mock')}
+            onChange={e => setMode(e.target.value as 'ollama' | 'cmux_auto' | 'cmux_codex' | 'cmux_agy' | 'mock')}
           >
             <option value="ollama">Yerel Ollama (Gerçek AI · Ücretsiz)</option>
+            <option value="cmux_auto">CMUX Otomatik Hibrit (Ollama + Codex + Antigravity)</option>
+            <option value="cmux_codex">CMUX · Codex</option>
+            <option value="cmux_agy">CMUX · Antigravity</option>
             <option value="mock">Sentetik Mock (Test Amaçlı)</option>
           </select>
-          {mode === 'ollama' && (
+          {(mode === 'ollama' || mode === 'cmux_auto') && (
             <select
               aria-label="Yerel Ollama modeli"
               data-testid="pilot-model-select"

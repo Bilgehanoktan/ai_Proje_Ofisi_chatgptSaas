@@ -5,6 +5,7 @@ export const dynamic = 'force-dynamic';
 const headers = {'Cache-Control': 'no-store'};
 
 const ALLOWED_GET_PATTERNS = [
+  /^cmux-status$/,
   /^summary$/,
   /^history$/,
   /^knowledge$/,

@@ -11,9 +11,10 @@ const starterPrompts=[
   'Yeni ürün lansmanı için 3 günlük aksiyon planı hazırla.',
 ];
 type Depth='smart'|'fast';
-type Plan={key:string;goal:string;team:string[];depth?:Depth;suggestions?:string[]};
-type Result={workitem_id:string;final_report:string;model_name:string;total_tokens:number;
-  stages:{role:string;output_text:string;latency_ms:number}[];qa_verdict:{verdict:string};
+type GuideMode='ollama'|'cmux_auto'|'cmux_codex'|'cmux_agy';
+type Plan={key:string;goal:string;team:string[];depth?:Depth;mode?:GuideMode;suggestions?:string[]};
+type Result={workitem_id:string;mode?:string;final_report:string;model_name:string;total_tokens:number;
+  stages:{role:string;provider?:string;model_name?:string;output_text:string;latency_ms:number}[];qa_verdict:{verdict:string};
   next_suggestions?:string[]};
 
 async function send(body:object){
@@ -26,6 +27,7 @@ async function send(body:object){
 export default function TaskGuide(){
   const [goal,setGoal]=useState('');
   const [depth,setDepth]=useState<Depth>('smart');
+  const [mode,setMode]=useState<GuideMode>('ollama');
   const [followUp,setFollowUp]=useState('');
   const [contextSummary,setContextSummary]=useState('');
   const [plan,setPlan]=useState<Plan|null>(null);
@@ -69,7 +71,7 @@ export default function TaskGuide(){
     locked.current=true;setBusy(true);setError('');
     const ctx=(priorContext??contextSummary).trim();
     try{
-      const payload:Record<string,unknown>={action:'plan',goal:text,depth};
+      const payload:Record<string,unknown>={action:'plan',goal:text,depth,mode};
       if(ctx)payload.follow_up_context=ctx;
       const data=await send(payload);
       if(!data.key||data.team?.length!==3)throw Error();
@@ -92,13 +94,14 @@ export default function TaskGuide(){
     locked.current=true;setBusy(true);setStep(3);setError('');
     try{
       const data=await send({...plan,action:'approve',approved:true});
-      if(!data.all_real_local_model||data.any_mock_used||!data.final_report?.trim()||
+      const isCmux=typeof data.mode==='string'&&data.mode.startsWith('cmux');
+      if((!isCmux&&!data.all_real_local_model)||data.any_mock_used||!data.final_report?.trim()||
         data.stages?.length!==3||data.qa_verdict?.verdict!=='PASS')throw Error('invalid');
       setResult(data);
     }catch(e){
       const reason=e instanceof Error?e.message:'';
       setError(reason==='410'||reason==='409'?'Öneri süresi doldu veya daha önce kullanıldı. Ekibi yeniden oluşturun.':
-        'Sonuç doğrulanamadı. Ollama bağlantısını ve görev geçmişini kontrol edin. Otomatik tekrar yapılmadı.');
+        'Sonuç doğrulanamadı. Seçilen motor (Ollama / CMUX) bağlantısını ve görev geçmişini kontrol edin. Otomatik tekrar yapılmadı.');
     }finally{locked.current=false;setBusy(false)}
   }
 
@@ -112,10 +115,21 @@ export default function TaskGuide(){
       <span>{step>i?'✓':i+1}</span>{s}</li>)}</ol>
     <div className={styles.body}>
       <div className={styles.metaBar}>
-        <small>Yerel pilot · Ollama ({depth==='smart'?'Akıllı 7B':'Hızlı 3B'}) · Şirket kayıtlarından ayrı</small>
-        {step<3&&<div className={styles.modeSwitch} role="group" aria-label="Model derinliği">
-          <button type="button" className={depth==='smart'?styles.modeActive:''} disabled={busy} onClick={()=>setDepth('smart')}>Akıllı (7B)</button>
-          <button type="button" className={depth==='fast'?styles.modeActive:''} disabled={busy} onClick={()=>setDepth('fast')}>Hızlı (3B)</button>
+        <small>
+          {mode==='ollama'
+            ? `Yerel pilot · Ollama (${depth==='smart'?'Akıllı 7B':'Hızlı 3B'}) · Şirket kayıtlarından ayrı`
+            : mode==='cmux_auto'
+              ? 'CMUX Otomatik Hibrit (Ollama + Codex + Antigravity) · Şirket kayıtlarından ayrı'
+              : mode==='cmux_codex'
+                ? 'CMUX · Codex (Salt okunur sandbox) · Şirket kayıtlarından ayrı'
+                : 'CMUX · Antigravity · Şirket kayıtlarından ayrı'}
+        </small>
+        {step<3&&<div className={styles.modeSwitch} role="group" aria-label="Çalışma motoru ve derinlik">
+          <button type="button" className={mode==='cmux_auto'?styles.modeActive:''} disabled={busy} onClick={()=>setMode('cmux_auto')}>CMUX Oto</button>
+          <button type="button" className={mode==='cmux_codex'?styles.modeActive:''} disabled={busy} onClick={()=>setMode('cmux_codex')}>Codex</button>
+          <button type="button" className={mode==='cmux_agy'?styles.modeActive:''} disabled={busy} onClick={()=>setMode('cmux_agy')}>Antigravity</button>
+          <button type="button" className={mode==='ollama'&&depth==='smart'?styles.modeActive:''} disabled={busy} onClick={()=>{setMode('ollama');setDepth('smart');}}>Akıllı (7B)</button>
+          <button type="button" className={mode==='ollama'&&depth==='fast'?styles.modeActive:''} disabled={busy} onClick={()=>{setMode('ollama');setDepth('fast');}}>Hızlı (3B)</button>
         </div>}
       </div>
       {step===0?<form onSubmit={e=>{e.preventDefault();void propose()}}>
@@ -136,7 +150,7 @@ export default function TaskGuide(){
           <small>{jobs[i]} {result||stage>i+1?'✓':busy&&stage===i+1?'· Çalışıyor':''}</small>
           <strong>{name}</strong></article>)}</div>
         {step===1&&<p>Hedefinizle eşleşen bu üç uzmanlık, sırasıyla araştırma, analiz ve somut önerili rapor yazımında kullanılacak.</p>}
-        {step===2&&<p>Onayınızla yerel model ({depth==='smart'?'qwen2.5-coder:7b':'qwen2.5-coder:3b'}) üç aşamayı çalıştıracak. Dışarıya gönderim veya ödeme yapılmaz.</p>}
+        {step===2&&<p>Onayınızla seçili motor ({mode==='ollama'?(depth==='smart'?'qwen2.5-coder:7b':'qwen2.5-coder:3b'):mode==='cmux_auto'?'CMUX Hibrit (Ollama + Codex + Antigravity)':mode==='cmux_codex'?'CMUX · Codex':'CMUX · Antigravity'}) üç aşamayı çalıştıracak.</p>}
         {step<3&&<div className={styles.row}><button onClick={()=>reset()}>Hedefi düzenle</button>
           {step===1?<button className={styles.primary} onClick={()=>setStep(2)}>Onaya geç →</button>:
           <button className={styles.primary} data-testid="ceo-dispatch-button" onClick={execute}>Onayla ve çalıştır</button>}</div>}
@@ -155,7 +169,7 @@ export default function TaskGuide(){
             <button type="submit" className={styles.primary} disabled={!followUp.trim()||busy}>Bağlamla devam et →</button>
           </form>
           <details><summary>Çalışma adımları ve görev numarası</summary>
-            {result.stages.map((s,i)=><div key={i}><strong>{jobs[i]} · {(s.latency_ms/1000).toFixed(1)} sn</strong>
+            {result.stages.map((s,i)=><div key={i}><strong>{jobs[i]}{s.model_name?` · ${s.model_name}`:''} · {(s.latency_ms/1000).toFixed(1)} sn</strong>
               <p className={styles.report}>{s.output_text}</p></div>)}
             <small>{result.workitem_id}</small></details>
           <div className={styles.row}><button onClick={()=>reset()}>Hedefi değiştir</button>

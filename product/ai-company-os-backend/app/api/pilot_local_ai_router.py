@@ -19,6 +19,11 @@ from fastapi.responses import JSONResponse, StreamingResponse
 
 from app.core.agent_runtime.execution_coordinator import ExecutionCoordinatorError
 from app.core.orchestrator.local_ai_workflow import run_multi_agent_local_ai_workflow
+from app.engines.model_gateway.cmux_adapter import (
+    cmux_runtime_status,
+    normalize_execution_mode,
+    resolve_execution_gateway,
+)
 from app.engines.model_gateway.local_adapters import (
     LocalModelGatewayRouter,
     MockModelAdapter,
@@ -51,6 +56,11 @@ def _resolve_ollama_adapter() -> OllamaLocalAdapter:
     return OllamaLocalAdapter(base_url=raw_url)
 
 
+@router.get("/cmux-status")
+def get_pilot_cmux_status() -> JSONResponse:
+    return JSONResponse(cmux_runtime_status(), status_code=200, headers=_NO_STORE)
+
+
 @router.post("/run")
 def run_pilot_task(body: dict[str, Any]) -> JSONResponse:
     return _execute(body)
@@ -69,11 +79,12 @@ def _execute(body, specialists=None, progress=None):
     if type(user_request) is not str or not user_request.strip() or len(user_request) > 2000:
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_USER_REQUEST"}, status_code=422, headers=_NO_STORE)
 
-    mode = str(body.get("mode", "ollama")).lower().strip()
-    if mode not in ("ollama", "mock"):
-        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_MODE_ALLOWED_OLLAMA_OR_MOCK"}, status_code=422, headers=_NO_STORE)
+    raw_mode = str(body.get("mode", "ollama")).lower().strip()
+    mode = normalize_execution_mode(raw_mode)
+    if mode is None:
+        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_MODE_ALLOWED_OLLAMA_CMUX_OR_MOCK"}, status_code=422, headers=_NO_STORE)
 
-    model_name = str(body.get("model_name", "qwen2.5-coder:3b" if mode == "ollama" else "mock-v1")).strip()
+    requested_model = body.get("model_name")
     max_tokens = int(body.get("max_output_tokens_per_stage", 96))
     if not 16 <= max_tokens <= 512:
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_MAX_TOKENS"}, status_code=422, headers=_NO_STORE)
@@ -85,8 +96,11 @@ def _execute(body, specialists=None, progress=None):
         context_hint = None
 
     try:
-        adapter = _resolve_ollama_adapter() if mode == "ollama" else MockModelAdapter()
-        gateway = LocalModelGatewayRouter(primary=adapter)
+        gateway, mode, model_name = resolve_execution_gateway(
+            mode,
+            model_name=requested_model,
+            ollama_factory=_resolve_ollama_adapter,
+        )
         wi_id = f"wi-pilot-{int(time.time() * 1000)}"
         result = run_multi_agent_local_ai_workflow(
             tenant_id=str(body.get("tenant_id", "pilot-local")),
@@ -98,7 +112,7 @@ def _execute(body, specialists=None, progress=None):
             qa_reviewer_id="qa-independent-pilot",
             total_budget_micro_usd=budget,
             max_output_tokens_per_stage=max_tokens,
-            timeout_seconds=90.0,
+            timeout_seconds=110.0 if mode.startswith("cmux") else 90.0,
             specialists=specialists,
             progress=progress,
             context_hint=context_hint,

@@ -27,6 +27,12 @@ from app.engines.skill_engine.local_tool_executor import CanonicalToolGateway, T
 from app.api.multi_floor_office_router import get_world_service
 from app.core.agent_runtime.execution_coordinator import ExecutionCoordinatorError
 from app.core.orchestrator.ceo_command_engine import CeoCommandService
+from app.engines.model_gateway.cmux_adapter import (
+    REAL_EXECUTION_MODES,
+    cmux_runtime_status,
+    normalize_execution_mode,
+    resolve_execution_gateway,
+)
 from app.engines.model_gateway.local_adapters import (
     LocalModelGatewayRouter,
     MockModelAdapter,
@@ -164,6 +170,11 @@ def history(session: Session) -> JSONResponse:
                    usage={"tokens":sum(r["total_tokens"] for r in ceo.world.workflow_runs),
                           "completed":len(ceo.world.workflow_runs)})
     return JSONResponse(history, headers=_NO_STORE)
+
+
+@router.get("/cmux-status")
+def ceo_cmux_status() -> JSONResponse:
+    return JSONResponse(cmux_runtime_status(), status_code=200, headers=_NO_STORE)
 
 
 @router.get("/summary")
@@ -364,10 +375,10 @@ def ceo_dispatch_directive(session: Session, body: dict[str, Any]) -> JSONRespon
 
     priority = str(body.get("priority", "STRATEGIC")).upper().strip()
     blueprint = str(body.get("blueprint", "multi_floor_company")).strip()
-    mode = str(body.get("mode", "ollama")).lower().strip()
-    if mode not in ("ollama", "mock"):
-        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_MODE_ALLOWED_OLLAMA_OR_MOCK"}, status_code=422, headers=_NO_STORE)
-    model_name = str(body.get("model_name", "qwen2.5-coder:3b" if mode == "ollama" else "mock-v1")).strip()
+    mode = normalize_execution_mode(str(body.get("mode", "ollama")).lower().strip())
+    if mode is None:
+        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_MODE_ALLOWED_OLLAMA_CMUX_OR_MOCK"}, status_code=422, headers=_NO_STORE)
+    requested_model = body.get("model_name")
     quota = int(body.get("concurrent_run_quota", 3))
     max_tokens = int(body.get("max_output_tokens_per_stage", 96))
     session.check_limits(quota, max_tokens)
@@ -377,7 +388,7 @@ def ceo_dispatch_directive(session: Session, body: dict[str, Any]) -> JSONRespon
     parent = None
     if "revision_of" in body:
         link = body["revision_of"]
-        if type(link) is not str or mode != "ollama":
+        if type(link) is not str or mode not in REAL_EXECUTION_MODES:
             raise HTTPException(422, "INVALID_REVISION")
         parent = session.ceo.decisions.get(link)
         original = next((item for item in session.ceo.directives
@@ -398,8 +409,11 @@ def ceo_dispatch_directive(session: Session, body: dict[str, Any]) -> JSONRespon
         return JSONResponse({"outcome": "REJECTED", "reason": "DOC_ATTACHMENTS_INVALID"}, status_code=422, headers=_NO_STORE)
 
     try:
-        adapter = _resolve_ollama_adapter() if mode == "ollama" else MockModelAdapter()
-        gateway = LocalModelGatewayRouter(primary=adapter)
+        gateway, mode, model_name = resolve_execution_gateway(
+            mode,
+            model_name=requested_model,
+            ollama_factory=_resolve_ollama_adapter,
+        )
         res = session.ceo.dispatch_ceo_directive(
             directive=directive.strip(),
             priority=priority,
@@ -461,10 +475,10 @@ def ceo_revise_directive(directive_id: str, body: dict[str, Any]) -> JSONRespons
     revision_note = body.get("revision_note", "")
     if type(revision_note) is not str or len(revision_note.strip()) < 3 or len(revision_note) > 1000:
         return JSONResponse({"outcome": "REJECTED", "reason": "CEO_REVISION_NOTE_REQUIRED"}, status_code=422, headers=_NO_STORE)
-    mode = str(body.get("mode", "ollama")).lower().strip()
-    if mode not in ("ollama", "mock"):
-        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_MODE_ALLOWED_OLLAMA_OR_MOCK"}, status_code=422, headers=_NO_STORE)
-    model_name = str(body.get("model_name", "qwen2.5-coder:3b" if mode == "ollama" else "mock-v1")).strip()
+    mode = normalize_execution_mode(str(body.get("mode", "ollama")).lower().strip())
+    if mode is None:
+        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_MODE_ALLOWED_OLLAMA_CMUX_OR_MOCK"}, status_code=422, headers=_NO_STORE)
+    requested_model = body.get("model_name")
     blueprint_raw = body.get("blueprint")
     blueprint = str(blueprint_raw).strip() if isinstance(blueprint_raw, str) and blueprint_raw.strip() else None
     quota = int(body.get("concurrent_run_quota", 3))
@@ -473,8 +487,11 @@ def ceo_revise_directive(directive_id: str, body: dict[str, Any]) -> JSONRespons
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_MAX_TOKENS"}, status_code=422, headers=_NO_STORE)
 
     try:
-        adapter = _resolve_ollama_adapter() if mode == "ollama" else MockModelAdapter()
-        gateway = LocalModelGatewayRouter(primary=adapter)
+        gateway, mode, model_name = resolve_execution_gateway(
+            mode,
+            model_name=requested_model,
+            ollama_factory=_resolve_ollama_adapter,
+        )
         res = get_ceo_service().revise_directive(
             directive_id=directive_id,
             revision_note=revision_note.strip(),

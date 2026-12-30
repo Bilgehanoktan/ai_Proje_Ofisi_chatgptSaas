@@ -309,7 +309,7 @@ export default function MultiFloorOfficeCenter({
 
   // Multi-Agent Execution State
   const [blueprint, setBlueprint] = useState<'multi_floor_company' | 'core_4' | 'dynamic_delegation'>('dynamic_delegation');
-  const [mode, setMode] = useState<'ollama' | 'mock'>('ollama');
+  const [mode, setMode] = useState<'ollama' | 'cmux_auto' | 'cmux_codex' | 'cmux_agy' | 'mock'>('ollama');
   const [modelName, setModelName] = useState('qwen2.5-coder:3b');
   const [userRequest, setUserRequest] = useState(
     "AI Company OS çok katlı ve çoklu ajan mimarisi için teknik geçiş, pazar konumu ve risk/uyum özetini hazırla."
@@ -521,7 +521,16 @@ export default function MultiFloorOfficeCenter({
           user_request: userRequest,
           blueprint,
           mode,
-          model_name: mode === 'ollama' ? modelName : 'mock-v1',
+          model_name:
+            mode === 'ollama'
+              ? modelName
+              : mode === 'cmux_auto'
+                ? `cmux:auto+${modelName}`
+                : mode === 'cmux_codex'
+                  ? 'cmux:codex'
+                  : mode === 'cmux_agy'
+                    ? 'cmux:agy'
+                    : 'mock-v1',
           concurrent_run_quota: 3,
           max_output_tokens_per_stage: 96,
         }),
@@ -1534,9 +1543,11 @@ export default function MultiFloorOfficeCenter({
           <span>Çoklu Ajan Paralel Dalga Yürütücüsü</span>
           <span className="pill">
             {lastRun
-              ? lastRun.all_real_local_model
-                ? 'GERÇEK YEREL OLLAMA · ÜCRETSİZ'
-                : 'SENTETİK MOCK · GERÇEK AI DEĞİL'
+              ? lastRun.any_mock_used
+                ? 'SENTETİK MOCK · GERÇEK AI DEĞİL'
+                : lastRun.all_real_local_model
+                  ? 'GERÇEK YEREL OLLAMA · ÜCRETSİZ'
+                  : 'CMUX AKTİF · CODEX / ANTIGRAVITY / HİBRİT'
               : 'İsteğe bağlı araç · Aç'}
           </span>
         </summary>
@@ -1569,12 +1580,15 @@ export default function MultiFloorOfficeCenter({
               aria-label="Model motoru"
               data-testid="multi-agent-mode-select"
               value={mode}
-              onChange={e => setMode(e.target.value as 'ollama' | 'mock')}
+              onChange={e => setMode(e.target.value as 'ollama' | 'cmux_auto' | 'cmux_codex' | 'cmux_agy' | 'mock')}
             >
               <option value="ollama">Yerel Ollama (Gerçek AI · Ücretsiz)</option>
+              <option value="cmux_auto">CMUX Otomatik Hibrit (Ollama + Codex + Antigravity)</option>
+              <option value="cmux_codex">CMUX · Codex</option>
+              <option value="cmux_agy">CMUX · Antigravity</option>
               <option value="mock">Sentetik Mock (Hızlı Doğrulama)</option>
             </select>
-            {mode === 'ollama' && (
+            {(mode === 'ollama' || mode === 'cmux_auto') && (
               <select
                 aria-label="Yerel Ollama modeli"
                 data-testid="multi-agent-model-select"

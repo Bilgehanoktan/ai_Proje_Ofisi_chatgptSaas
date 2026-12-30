@@ -17,13 +17,18 @@ from app.core.orchestrator.agent_catalog_267 import (
     MASTER_AGENT_CATALOG_267,
     recommend_specialists_for_directive,
 )
+from app.engines.model_gateway.cmux_adapter import (
+    REAL_EXECUTION_MODES,
+    default_model_for_mode,
+    normalize_execution_mode,
+)
 
 _lock = Lock()
 _proposals: dict[str, dict] = {}
 
 _SYSTEM_CONTEXT = (
     "Sistem özeti (AI Company OS): 4 katlı 3D/2D Sanal Ofis, 18 departman / 267 uzman ajan kataloğu, "
-    "yerel Ollama (qwen2.5-coder:7b ve 3b) + PostgreSQL destekli Komuta Merkezi ve 4 adımlı Yerel Pilot Rehberi. "
+    "yerel Ollama (qwen2.5-coder:7b ve 3b) + CMUX Hibrit (Codex / Antigravity) + PostgreSQL destekli Komuta Merkezi ve 4 adımlı Pilot Rehberi. "
     "Açık geliştirme alanları: akıllı niyet tabanlı ekip seçimi, çok turlu kurumsal hafıza, "
     "otomatik test/onay iş akışları, performans ve kullanıcı deneyimi sadeleştirmesi."
 )
@@ -131,6 +136,10 @@ def guide(body, execute):
         depth = str(body.get("depth", "fast")).strip().lower()
         if depth not in ("fast", "smart"):
             depth = "fast"
+        raw_mode = body.get("mode", "ollama")
+        mode = normalize_execution_mode(raw_mode)
+        if mode is None or mode not in REAL_EXECUTION_MODES:
+            mode = "ollama"
         follow_up_context = body.get("follow_up_context")
         if not isinstance(follow_up_context, str):
             follow_up_context = ""
@@ -151,6 +160,7 @@ def guide(body, execute):
                 goal=goal,
                 team=team,
                 depth=depth,
+                mode=mode,
                 follow_up_context=follow_up_context,
                 state="ready",
                 stage=0,
@@ -161,6 +171,7 @@ def guide(body, execute):
             team=team,
             goal=goal,
             depth=depth,
+            mode=mode,
             suggestions=_build_next_suggestions(goal),
         )
 
@@ -191,7 +202,9 @@ def guide(body, execute):
             job["stage"] = stage
 
     depth = job.get("depth", "fast")
-    model_name = "qwen2.5-coder:7b" if depth == "smart" else "qwen2.5-coder:3b"
+    mode = job.get("mode", "ollama")
+    ollama_hint = "qwen2.5-coder:7b" if depth == "smart" else "qwen2.5-coder:3b"
+    model_name = default_model_for_mode(mode, ollama_hint)
     max_tokens = 384 if depth == "smart" else 256
 
     context_parts: list[str] = []
@@ -203,7 +216,7 @@ def guide(body, execute):
 
     exec_body = dict(
         user_request=goal,
-        mode="ollama",
+        mode=mode,
         model_name=model_name,
         max_output_tokens_per_stage=max_tokens,
     )

@@ -81,7 +81,7 @@ export async function POST(request: Request, context: {params: Promise<{path: st
   }
   try {
     const raw = await request.text();
-    const timeoutMs = rel === 'multi-agent/execute' ? 120000 : 10000;
+    const timeoutMs = rel === 'multi-agent/execute' ? 360000 : 10000;
     const res = await fetch(`${localBackendOrigin()}/api/v1/office/${rel}`, {
       method: 'POST',
       headers: {...companyAuth(request), 'Content-Type': 'application/json', Accept: 'application/json'},

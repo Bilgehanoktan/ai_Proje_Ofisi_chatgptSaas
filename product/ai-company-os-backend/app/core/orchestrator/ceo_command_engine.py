@@ -1245,7 +1245,10 @@ class CeoCommandService:
         est_agents, est_waves, est_floors = stage_counts[blueprint]
         input_est = max(64, len(directive.strip().split()) * 2 + 90)
         est_tokens = est_agents * (input_est + int(max_output_tokens_per_stage))
-        est_latency_sec = round(est_waves * (1.8 if mode == "ollama" else 0.15), 1)
+        est_latency_sec = round(
+            est_waves * (6.5 if mode.startswith("cmux") else 1.8 if mode == "ollama" else 0.15),
+            1,
+        )
         est_hybrid_cloud_usd = round((est_tokens / 1_000_000) * 1.5, 4)
         return {
             "blueprint": blueprint,

@@ -31,6 +31,10 @@ from fastapi.responses import JSONResponse, StreamingResponse
 
 from app.core.agent_runtime.execution_coordinator import ExecutionCoordinatorError
 from app.core.orchestrator.multi_agent_system import MultiFloorWorldService
+from app.engines.model_gateway.cmux_adapter import (
+    normalize_execution_mode,
+    resolve_execution_gateway,
+)
 from app.engines.model_gateway.local_adapters import (
     LocalModelGatewayRouter,
     MockModelAdapter,
@@ -441,15 +445,15 @@ def execute_multi_agent(session: Session, body: dict[str, Any]) -> JSONResponse:
     if type(user_request) is not str or not user_request.strip() or len(user_request) > 2000:
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_USER_REQUEST"}, status_code=422, headers=_NO_STORE)
 
-    mode = str(body.get("mode", "ollama")).lower().strip()
-    if mode not in ("ollama", "mock"):
-        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_MODE_ALLOWED_OLLAMA_OR_MOCK"}, status_code=422, headers=_NO_STORE)
+    mode = normalize_execution_mode(str(body.get("mode", "ollama")).lower().strip())
+    if mode is None:
+        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_MODE_ALLOWED_OLLAMA_CMUX_OR_MOCK"}, status_code=422, headers=_NO_STORE)
 
     blueprint = str(body.get("blueprint", "multi_floor_company")).strip()
     if blueprint not in ("core_4", "multi_floor_company", "dynamic_delegation"):
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BLUEPRINT"}, status_code=422, headers=_NO_STORE)
 
-    model_name = str(body.get("model_name", "qwen2.5-coder:3b" if mode == "ollama" else "mock-v1")).strip()
+    requested_model = body.get("model_name")
     max_tokens = int(body.get("max_output_tokens_per_stage", 96))
     if not 16 <= max_tokens <= 256:
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_MAX_TOKENS"}, status_code=422, headers=_NO_STORE)
@@ -474,8 +478,11 @@ def execute_multi_agent(session: Session, body: dict[str, Any]) -> JSONResponse:
                             status_code=400, headers=_NO_STORE)
 
     try:
-        adapter = _resolve_ollama_adapter() if mode == "ollama" else MockModelAdapter()
-        gateway = LocalModelGatewayRouter(primary=adapter)
+        gateway, mode, model_name = resolve_execution_gateway(
+            mode,
+            model_name=requested_model,
+            ollama_factory=_resolve_ollama_adapter,
+        )
         res = session.ceo.world.execute_multi_agent_workflow(
             user_request=user_request.strip(),
             router=gateway,
