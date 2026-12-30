@@ -1,14 +1,24 @@
 """Unit tests for CEO Operations Router (live advisor, budget meter & safe controls)."""
 from __future__ import annotations
 
+import json
 import unittest
+from unittest.mock import patch
 from fastapi.testclient import TestClient
 
+from app.api.ceo_command_router import get_ceo_service, reset_ceo_service_for_tests
+from app.api.company_session import CompanySession, company_session, restore, snapshot
+from app.api.multi_floor_office_router import reset_world_service_for_tests
+from app.core.transaction.postgres_t03_workitem_store import T03Scope
 from app.main import app
 
 
 class CeoOperationsRouterTests(unittest.TestCase):
     def setUp(self) -> None:
+        reset_world_service_for_tests()
+        reset_ceo_service_for_tests()
+        self.fixture = CompanySession(get_ceo_service(), "human-ceo-h01", 4, 256, t1_dispatch_authorized=True)
+        self.enterContext(patch.dict(app.dependency_overrides, {company_session: lambda: self.fixture}))
         self.client = TestClient(app)
 
     def test_get_operations_state_returns_advisor_budget_and_controls(self) -> None:
@@ -294,6 +304,117 @@ class CeoOperationsRouterTests(unittest.TestCase):
         self.assertEqual(sign.status_code, 200)
         self.assertEqual(sign.json()["outcome"], "SIGNOFF_RECORDED")
         self.assertFalse(sign.json()["production_grant"])
+
+    def test_all_operations_and_ceo_endpoints_require_session_401(self) -> None:
+        with patch.dict(app.dependency_overrides, {}, clear=True):
+            anon = TestClient(app)
+            get_routes = [
+                "/api/v1/ceo/operations/state",
+                "/api/v1/ceo/operations/artifacts",
+                "/api/v1/ceo/operations/artifacts/export?directive_id=d1&format=md",
+                "/api/v1/ceo/operations/scorecard",
+                "/api/v1/ceo/operations/rag/documents?departments=finance&retrieval_authorized=true",
+                "/api/v1/ceo/operations/routines",
+                "/api/v1/ceo/operations/playbooks",
+                "/api/v1/ceo/operations/readiness",
+                "/api/v1/ceo/directives/stream?once=true&after_seq=0",
+            ]
+            for url in get_routes:
+                with self.subTest(method="GET", url=url):
+                    self.assertEqual(anon.get(url).status_code, 401)
+
+            post_routes = [
+                ("/api/v1/ceo/operations/controls", {"alert_channel": "local_log"}),
+                ("/api/v1/ceo/operations/proposals/prop-test-1/snooze", {}),
+                ("/api/v1/ceo/operations/comms/drafts", {"kind": "email_reply", "recipient_label": "a", "subject": "b", "body": "c"}),
+                ("/api/v1/ceo/operations/rag/index", {"doc_id": "d1", "department_slug": "finance", "title": "t", "text": "body"}),
+                ("/api/v1/ceo/operations/rag/search", {"query": "q", "allowed_departments": ["finance"], "retrieval_authorized": True}),
+                ("/api/v1/ceo/operations/routines", {"routine_id": "r1", "title": "t", "routine_kind": "department_digest", "department_slug": "engineering", "cadence": "daily"}),
+                ("/api/v1/ceo/operations/routines/tick", {}),
+                ("/api/v1/ceo/operations/routines/daily-exec-briefing/pause", {"paused": True}),
+                ("/api/v1/ceo/operations/routines/daily-exec-briefing/run", {}),
+                ("/api/v1/ceo/operations/playbooks", {"playbook_id": "pb1", "title": "t", "department_slug": "finance", "steps": []}),
+                ("/api/v1/ceo/operations/playbooks/monthly-budget-variance/run", {"sandbox_authorized": True}),
+                ("/api/v1/ceo/operations/sandbox/eval", {"code": "result = 1", "sandbox_authorized": True}),
+                ("/api/v1/ceo/operations/readiness/signoff", {"pin": "KS-C1", "owner_principal_id": "owner-1", "evidence_sha256": "a" * 64}),
+                ("/api/v1/ceo/operations/readiness/witness-proof", {"criterion_id": "w1", "verifier_principal_id": "v1", "witness_domain_id": "d1", "evidence_sha256": "a" * 64}),
+                ("/api/v1/ceo/operations/readiness/h01-final", {"h01_principal_id": "human-ceo-h01", "evidence_sha256": "a" * 64}),
+                ("/api/v1/ceo/catalog/hire-department-leads", {"approver_principal_id": "human-ceo-h01"}),
+                ("/api/v1/ceo/directives/simulate", {"directive": "test", "mode": "mock"}),
+                ("/api/v1/ceo/directives/dir-1/revise", {"revision_note": "detay ekle", "mode": "mock"}),
+            ]
+            for url, payload in post_routes:
+                with self.subTest(method="POST", url=url):
+                    self.assertEqual(anon.post(url, json=payload).status_code, 401)
+
+    def test_two_company_isolation_and_restart_roundtrip(self) -> None:
+        scope_a = T03Scope("ten_a", "cmp_a", "TEST")
+        scope_b = T03Scope("ten_b", "cmp_b", "TEST")
+        ceo_a = restore(None, scope_a)
+        ceo_a.world.project_id = "proj_a"
+        ceo_b = restore(None, scope_b)
+        ceo_b.world.project_id = "proj_b"
+
+        sess_a = CompanySession(ceo_a, "human-ceo-h01", 4, 256, t1_dispatch_authorized=True)
+        sess_b = CompanySession(ceo_b, "human-ceo-h01", 4, 256, t1_dispatch_authorized=True)
+
+        # Company A dispatches a directive, updates controls, indexes a RAG doc, and adds a routine
+        with patch.dict(app.dependency_overrides, {company_session: lambda: sess_a}):
+            r_disp = self.client.post(
+                "/api/v1/ceo/directives/dispatch",
+                json={"directive": "Sirket A strateji raporu", "blueprint": "core_4", "mode": "mock"},
+            )
+            self.assertEqual(r_disp.status_code, 200, r_disp.text)
+            dir_a_id = r_disp.json()["directive_record"]["directive_id"]
+            tokens_a = self.client.get("/api/v1/ceo/summary").json()["total_tokens_used"]
+            self.assertGreater(tokens_a, 0)
+
+            self.assertEqual(
+                self.client.post("/api/v1/ceo/operations/controls", json={"alert_channel": "telegram", "cooldown_minutes": 30}).status_code,
+                200,
+            )
+            self.assertEqual(
+                self.client.post(
+                    "/api/v1/ceo/operations/rag/index",
+                    json={"doc_id": "secret-a", "department_slug": "finance", "title": "A Gizli", "text": "Sirket A ozel gizli belge"},
+                ).status_code,
+                201,
+            )
+
+        # Company B must NOT see Company A's directive, artifacts, scorecard, tokens, controls, or RAG doc
+        with patch.dict(app.dependency_overrides, {company_session: lambda: sess_b}):
+            st_b = self.client.get("/api/v1/ceo/operations/state").json()
+            self.assertEqual(st_b["budget_meter"]["ceo_total_tokens_used"], 0)
+            self.assertEqual(st_b["controls"]["alert_channel"], "local_log")
+            self.assertEqual(st_b["rag_summary"]["indexed_documents"], 0)
+            self.assertEqual(self.client.get("/api/v1/ceo/operations/artifacts").json()["count"], 0)
+            self.assertEqual(self.client.get("/api/v1/ceo/operations/scorecard").json()["total_agents_measured"], 0)
+            self.assertEqual(
+                self.client.get(f"/api/v1/ceo/operations/artifacts/export?directive_id={dir_a_id}&format=md").status_code,
+                404,
+            )
+
+        # Simulated server restart for Company A via snapshot -> restore
+        restarted_a = restore(json.loads(snapshot(ceo_a)), scope_a)
+        sess_a_restarted = CompanySession(restarted_a, "human-ceo-h01", 4, 256, t1_dispatch_authorized=True)
+        with patch.dict(app.dependency_overrides, {company_session: lambda: sess_a_restarted}):
+            st_a = self.client.get("/api/v1/ceo/operations/state").json()
+            self.assertEqual(st_a["budget_meter"]["ceo_total_tokens_used"], tokens_a)
+            self.assertGreater(st_a["budget_meter"]["event_count"], 0)
+            self.assertEqual(st_a["controls"]["alert_channel"], "telegram")
+            self.assertEqual(st_a["rag_summary"]["indexed_documents"], 1)
+
+            art_a = self.client.get("/api/v1/ceo/operations/artifacts").json()
+            self.assertEqual(art_a["count"], 1)
+            self.assertEqual(art_a["items"][0]["artifact_id"], dir_a_id)
+
+            sc_a = self.client.get("/api/v1/ceo/operations/scorecard").json()
+            self.assertGreater(sc_a["total_agents_measured"], 0)
+
+            for fmt in ("md", "csv", "html"):
+                exp = self.client.get(f"/api/v1/ceo/operations/artifacts/export?directive_id={dir_a_id}&format={fmt}")
+                self.assertEqual(exp.status_code, 200, exp.text)
+                self.assertTrue(len(exp.json()["content"]) > 40)
 
 
 if __name__ == "__main__":

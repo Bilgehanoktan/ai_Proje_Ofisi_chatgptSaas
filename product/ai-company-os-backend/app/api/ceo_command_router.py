@@ -237,13 +237,15 @@ def ceo_hire_agent(session: Session, catalog_id: str, body: dict[str, Any]) -> J
 
 
 @router.post("/catalog/hire-department-leads")
-def ceo_hire_department_leads(body: dict[str, Any] | None = None) -> JSONResponse:
+@transactional
+def ceo_hire_department_leads(session: Session, body: dict[str, Any] | None = None) -> JSONResponse:
     payload = body if isinstance(body, dict) else {}
-    approver = str(payload.get("approver_principal_id", "human-ceo-h01")).strip()
+    if payload.get("approver_principal_id", session.principal) != session.principal:
+        raise HTTPException(403, "APPROVER_MISMATCH")
     reason = str(payload.get("reason", "ceo_dec22a_18_department_leads")).strip() or "ceo_dec22a_18_department_leads"
     try:
-        res = get_ceo_service().hire_department_leads(
-            approver_principal_id=approver,
+        res = session.ceo.hire_department_leads(
+            approver_principal_id=session.principal,
             reason=reason,
         )
         return JSONResponse(res, status_code=200, headers=_NO_STORE)
@@ -314,14 +316,29 @@ def ceo_list_directives(session: Session, limit: int = Query(default=12, ge=1, l
 
 @router.get("/directives/stream")
 def ceo_stream_directives(
+    session: Session,
     after_seq: int = Query(default=0, ge=0),
     once: bool = Query(default=True),
 ) -> StreamingResponse:
     """Server-Sent Events (SSE) stream for live multi-floor wave & critic events."""
-    svc = get_ceo_service()
+    events = session.ceo.get_live_events(after_seq=after_seq, limit=40)
+    if not events and after_seq == 0 and session.ceo.directives:
+        events = [
+            {
+                "seq": idx + 1,
+                "event_type": "directive_completed",
+                "ts_epoch": int(d.get("created_at_epoch", 0) or 0),
+                "payload": {
+                    "directive_id": d.get("directive_id"),
+                    "decision_id": d.get("decision_id"),
+                    "total_tokens": d.get("total_tokens", 0),
+                    "h01_approval_required": True,
+                },
+            }
+            for idx, d in enumerate(session.ceo.directives[-20:])
+        ]
 
     def _event_gen():
-        events = svc.get_live_events(after_seq=after_seq, limit=40)
         if not events:
             hb = {"seq": after_seq, "event_type": "heartbeat", "payload": {"status": "LIVE_READY"}}
             yield f"id: {after_seq}\nevent: heartbeat\ndata: {json.dumps(hb, ensure_ascii=False)}\n\n"
@@ -343,7 +360,7 @@ def ceo_stream_directives(
 
 
 @router.post("/directives/simulate")
-def ceo_simulate_directive(body: dict[str, Any]) -> JSONResponse:
+def ceo_simulate_directive(session: Session, body: dict[str, Any]) -> JSONResponse:
     if not isinstance(body, dict):
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
     directive = str(body.get("directive", "")).strip()
@@ -353,7 +370,7 @@ def ceo_simulate_directive(body: dict[str, Any]) -> JSONResponse:
     if not 16 <= max_tokens <= 512:
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_MAX_TOKENS"}, status_code=422, headers=_NO_STORE)
     try:
-        res = get_ceo_service().simulate_directive(
+        res = session.ceo.simulate_directive(
             directive=directive,
             blueprint=blueprint,
             max_output_tokens_per_stage=max_tokens,
@@ -469,7 +486,8 @@ def ceo_dispatch_directive(session: Session, body: dict[str, Any]) -> JSONRespon
 
 
 @router.post("/directives/{directive_id}/revise")
-def ceo_revise_directive(directive_id: str, body: dict[str, Any]) -> JSONResponse:
+@transactional
+def ceo_revise_directive(session: Session, directive_id: str, body: dict[str, Any]) -> JSONResponse:
     if not isinstance(body, dict):
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
     revision_note = body.get("revision_note", "")
@@ -481,8 +499,18 @@ def ceo_revise_directive(directive_id: str, body: dict[str, Any]) -> JSONRespons
     requested_model = body.get("model_name")
     blueprint_raw = body.get("blueprint")
     blueprint = str(blueprint_raw).strip() if isinstance(blueprint_raw, str) and blueprint_raw.strip() else None
-    quota = int(body.get("concurrent_run_quota", 3))
-    max_tokens = int(body.get("max_output_tokens_per_stage", 160))
+    quota = int(body.get("concurrent_run_quota", min(3, session.max_parallel)))
+    max_tokens = int(body.get("max_output_tokens_per_stage", min(160, session.max_stage_tokens)))
+    session.check_limits(quota, max_tokens)
+    budget = body.get("total_budget_micro_usd", min(40000, session.max_budget))
+    if type(budget) is not int or not 100 <= budget <= min(500000, session.max_budget):
+        raise HTTPException(403, "BUDGET_LIMIT")
+    if session.hold:
+        return JSONResponse(
+            {"outcome": "HOLD", "workitem_id": session.workitem_id, "spend_allowed": False},
+            status_code=202,
+            headers=_NO_STORE,
+        )
     if not 16 <= max_tokens <= 512:
         return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_MAX_TOKENS"}, status_code=422, headers=_NO_STORE)
 
@@ -492,23 +520,30 @@ def ceo_revise_directive(directive_id: str, body: dict[str, Any]) -> JSONRespons
             model_name=requested_model,
             ollama_factory=_resolve_ollama_adapter,
         )
-        res = get_ceo_service().revise_directive(
+        res = session.ceo.revise_directive(
             directive_id=directive_id,
             revision_note=revision_note.strip(),
             router=gateway,
             model_name=model_name,
             blueprint=blueprint,
+            total_budget_micro_usd=budget,
+            workitem_id=session.workitem_id,
             concurrent_run_quota=quota,
             max_output_tokens_per_stage=max_tokens,
+            agent_budget_limit_micro_usd=session.max_agent_budget,
+            task_budget_limit_micro_usd=session.max_task_budget,
         )
         _sync_operations_meter(res.get("workflow_run", {}).get("stages", []))
         _sync_archive_on_dispatch(res)
         return JSONResponse(res, status_code=200, headers=_NO_STORE)
     except ModelAdapterError as exc:
+        session.rejected = True
         return JSONResponse({"outcome": "HOLD", "reason": exc.code, "spend_allowed": False}, status_code=503, headers=_NO_STORE)
     except ExecutionCoordinatorError as exc:
+        session.rejected = True
         return JSONResponse({"outcome": "DENIED", "reason": exc.code, "spend_allowed": False}, status_code=400, headers=_NO_STORE)
     except MultiFloorEngineError as exc:
+        session.rejected = True
         return _err(exc)
 
 

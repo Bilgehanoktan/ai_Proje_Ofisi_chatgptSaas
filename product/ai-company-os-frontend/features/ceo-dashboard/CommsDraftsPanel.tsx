@@ -18,6 +18,7 @@ export default function CommsDraftsPanel() {
   const [recipient, setRecipient] = useState('');
   const [subject, setSubject] = useState('');
   const [body, setBody] = useState('');
+  const [authorized, setAuthorized] = useState(false);
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
@@ -25,18 +26,26 @@ export default function CommsDraftsPanel() {
     try {
       const res = await fetch('/api/ceo/operations/state', {method: 'GET', cache: 'no-store'});
       if (res.status === 200) {
+        setAuthorized(true);
         const data = (await res.json()) as {comms_drafts?: {items?: CommsDraftItem[]}};
         if (Array.isArray(data.comms_drafts?.items)) {
           setDrafts(data.comms_drafts.items);
         }
+      } else {
+        setAuthorized(false);
+        setDrafts([]);
       }
     } catch {
-      // keep existing state cleanly
+      setAuthorized(false);
+      setDrafts([]);
     }
   }, []);
 
   useEffect(() => {
     void loadDrafts();
+    const onAuth = () => void loadDrafts();
+    window.addEventListener('aicos:auth-changed', onAuth);
+    return () => window.removeEventListener('aicos:auth-changed', onAuth);
   }, [loadDrafts]);
 
   async function handleCreateDraft() {
@@ -127,7 +136,7 @@ export default function CommsDraftsPanel() {
           type="button"
           className="btn-accent"
           data-testid="comms-draft-create-btn"
-          disabled={saving || !recipient.trim() || !subject.trim() || !body.trim()}
+          disabled={!authorized || saving || !recipient.trim() || !subject.trim() || !body.trim()}
           onClick={() => void handleCreateDraft()}
         >
           {saving ? 'Kaydediliyor...' : 'Taslak Hazırla'}

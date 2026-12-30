@@ -64,6 +64,7 @@ export default function WorkTypeRunnerPanel({
   const [brief, setBrief] = useState<string>(WORKTYPE_SPECS[0].defaultPrompt);
   const [mode, setMode] = useState<'ollama' | 'mock'>('ollama');
   const [limits, setLimits] = useState<DispatchLimits | undefined>(undefined);
+  const [authorized, setAuthorized] = useState(false);
   const [playbooks, setPlaybooks] = useState<PlaybookSummary[]>([]);
   const [running, setRunning] = useState(false);
   const [playbookRunningId, setPlaybookRunningId] = useState<string | null>(null);
@@ -83,18 +84,28 @@ export default function WorkTypeRunnerPanel({
       if (summaryRes.status === 200) {
         const data = (await summaryRes.json()) as {dispatch_limits?: DispatchLimits};
         setLimits(data.dispatch_limits);
+        setAuthorized(true);
+      } else {
+        setAuthorized(false);
+        setLimits(undefined);
       }
       if (pbRes.status === 200) {
         const pbData = (await pbRes.json()) as {playbooks?: PlaybookSummary[]};
         setPlaybooks(Array.isArray(pbData.playbooks) ? pbData.playbooks : []);
+      } else {
+        setPlaybooks([]);
       }
     } catch {
-      // keep safe defaults
+      setAuthorized(false);
+      setPlaybooks([]);
     }
   }, []);
 
   useEffect(() => {
     void loadContext();
+    const onAuth = () => void loadContext();
+    window.addEventListener('aicos:auth-changed', onAuth);
+    return () => window.removeEventListener('aicos:auth-changed', onAuth);
   }, [loadContext]);
 
   function selectWorkType(spec: WorkTypeSpec) {
@@ -133,7 +144,11 @@ export default function WorkTypeRunnerPanel({
         );
         onDataChanged?.();
       } else if (res.status === 202 && data.outcome === 'HOLD') {
-        setErrorMsg('Sistem HOLD modunda: Çalıştırma durduruldu. Tercihler veya Güvenlik ekranından kontrol edin.');
+        setErrorMsg(
+          `Yürütme izni beklemede (HOLD · ${String(data.workitem_id ?? 'workitem')}): Bu iş kalemi ayrı yürütme kabulü bekliyor; otomatik başlatılmadı.`,
+        );
+      } else if (res.status === 423) {
+        setErrorMsg('Operasyonlar H01 tarafından durdurulmuş (HOLD). Devam etmek için Genel Bakış üzerinden sürdürün.');
       } else {
         setErrorMsg(directiveError(res.status, data));
       }
@@ -175,7 +190,7 @@ export default function WorkTypeRunnerPanel({
           <div className="eyebrow">CANLI WORKTYPE ÇALIŞTIRICI</div>
           <h2>Standart İş Akışı Başlat (H01 Onay Kapılı)</h2>
           <p className="sub">
-            Bir iş tipi seçin, kapsamı özelleştirin ve yerel model üzerinden doğrudan H01 onaylı direktif hattına gönderin.
+            Bir iş tipi şablonu seçin, kapsamı özelleştirin ve yerel model üzerinden H01 onaylı genel direktif hattına gönderin. Özel dosya/Excel işleme ve dış termin entegrasyonları ayrı kabul kapsamındadır.
           </p>
         </div>
         <div className="chips">
@@ -183,6 +198,12 @@ export default function WorkTypeRunnerPanel({
           <span className="pill">Dış Gönderim: Kapalı</span>
         </div>
       </div>
+
+      {!authorized && (
+        <div className="empty" style={{marginTop: '0.7rem'}} data-testid="worktype-auth-notice">
+          WorkType akışı veya Playbook çalıştırmak için üst çubuktan H01 CEO oturumu açın.
+        </div>
+      )}
 
       <div className="sectiongrid" style={{marginTop: '0.75rem'}}>
         {WORKTYPE_SPECS.map(spec => {
@@ -233,7 +254,7 @@ export default function WorkTypeRunnerPanel({
             type="button"
             className="btn-accent"
             onClick={() => void handleRunWorkType()}
-            disabled={running || !brief.trim() || noCapacity}
+            disabled={!authorized || running || !brief.trim() || noCapacity}
           >
             {running ? 'Çalıştırılıyor…' : 'H01 Onaylı İş Akışı Başlat'}
           </button>
@@ -273,7 +294,7 @@ export default function WorkTypeRunnerPanel({
                 <div className="chips" style={{marginTop: '0.45rem'}}>
                   <button
                     type="button"
-                    disabled={playbookRunningId === pb.playbook_id}
+                    disabled={!authorized || playbookRunningId === pb.playbook_id}
                     onClick={() => void handleDryRunPlaybook(pb.playbook_id)}
                   >
                     {playbookRunningId === pb.playbook_id

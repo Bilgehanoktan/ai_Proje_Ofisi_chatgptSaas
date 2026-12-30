@@ -38,14 +38,21 @@ export default function AuthorityGuardPanel() {
         };
         if (data.authority_guard) setGuard(data.authority_guard);
         if (data.research_egress) setEgress(data.research_egress);
+      } else {
+        setGuard(null);
+        setEgress(null);
       }
     } catch {
-      // keep prior state cleanly
+      setGuard(null);
+      setEgress(null);
     }
   }, []);
 
   useEffect(() => {
     void loadState();
+    const onAuth = () => void loadState();
+    window.addEventListener('aicos:auth-changed', onAuth);
+    return () => window.removeEventListener('aicos:auth-changed', onAuth);
   }, [loadState]);
 
   return (

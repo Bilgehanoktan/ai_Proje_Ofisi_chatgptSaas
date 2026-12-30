@@ -46,8 +46,11 @@ export default function HqOperationsDock({
   );
   const [mode, setMode] = useState<'ollama' | 'cmux_auto' | 'cmux_codex' | 'cmux_agy' | 'mock'>('ollama');
   const [quota, setQuota] = useState(3);
+  const [maxParallel, setMaxParallel] = useState(4);
+  const [maxStageTokens, setMaxStageTokens] = useState(192);
   const [executing, setExecuting] = useState(false);
   const [waveError, setWaveError] = useState<string | null>(null);
+  const [waveHoldNotice, setWaveHoldNotice] = useState<string | null>(null);
   const [lastRun, setLastRun] = useState<WaveRunSummary | null>(null);
   const [recentRuns, setRecentRuns] = useState<WaveRunSummary[]>([]);
 
@@ -74,14 +77,34 @@ export default function HqOperationsDock({
   const loadRecentRuns = useCallback(async () => {
     if (!company) return;
     try {
-      const res = await fetch('/api/office/multi-agent/runs', {
-        cache: 'no-store',
-        credentials: 'same-origin',
-      });
-      if (!res.ok) return;
-      const data = await res.json();
-      if (Array.isArray(data?.runs)) {
-        setRecentRuns([...data.runs].reverse().slice(0, 6));
+      const [runsRes, sumRes] = await Promise.all([
+        fetch('/api/office/multi-agent/runs', {
+          cache: 'no-store',
+          credentials: 'same-origin',
+        }),
+        fetch('/api/ceo/summary', {
+          cache: 'no-store',
+          credentials: 'same-origin',
+        }),
+      ]);
+      if (runsRes.ok) {
+        const data = await runsRes.json();
+        if (Array.isArray(data?.runs)) {
+          setRecentRuns([...data.runs].reverse().slice(0, 6));
+        }
+      }
+      if (sumRes.ok) {
+        const sumData = await sumRes.json();
+        const limParallel = Number(sumData?.dispatch_limits?.max_parallel);
+        const limTokens = Number(sumData?.dispatch_limits?.max_stage_tokens);
+        if (Number.isFinite(limParallel) && limParallel >= 1) {
+          const clampedMax = Math.min(8, Math.floor(limParallel));
+          setMaxParallel(clampedMax);
+          setQuota(prev => Math.max(1, Math.min(clampedMax, prev)));
+        }
+        if (Number.isFinite(limTokens) && limTokens >= 16) {
+          setMaxStageTokens(Math.min(256, Math.floor(limTokens)));
+        }
       }
     } catch {
       // Keep previous runs on transient network error
@@ -103,7 +126,10 @@ export default function HqOperationsDock({
     }
     setExecuting(true);
     setWaveError(null);
+    setWaveHoldNotice(null);
     try {
+      const safeQuota = Math.max(1, Math.min(maxParallel, quota));
+      const safeTokens = Math.max(16, Math.min(maxStageTokens, 96));
       const res = await fetch('/api/office/multi-agent/execute', {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
@@ -112,12 +138,18 @@ export default function HqOperationsDock({
           user_request: trimmed,
           blueprint,
           mode,
-          concurrent_run_quota: quota,
-          max_output_tokens_per_stage: 96,
+          concurrent_run_quota: safeQuota,
+          max_output_tokens_per_stage: safeTokens,
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
+      if (res.status === 202 || data?.outcome === 'HOLD') {
+        setWaveHoldNotice(
+          `Yürütme izni beklemede (HOLD · ${String(data?.workitem_id ?? 'workitem')}): Bu dalga ayrı yürütme onayı bekliyor; tamamlanmış koşu olarak kaydedilmedi.`
+        );
+        return;
+      }
+      if (res.status !== 200) {
         setWaveError(`Dalga reddedildi (${res.status}): ${data?.reason ?? data?.detail ?? 'Hata'}`);
         return;
       }
@@ -430,10 +462,10 @@ export default function HqOperationsDock({
                     <input
                       type="number"
                       min={1}
-                      max={8}
-                      aria-label="Eşzamanlı kota"
+                      max={maxParallel}
+                      aria-label={`Eşzamanlı kota (en fazla ${maxParallel})`}
                       value={quota}
-                      onChange={e => setQuota(Math.max(1, Math.min(8, Number(e.target.value) || 1)))}
+                      onChange={e => setQuota(Math.max(1, Math.min(maxParallel, Number(e.target.value) || 1)))}
                       style={{
                         padding: '5px 6px',
                         borderRadius: 7,
@@ -444,6 +476,22 @@ export default function HqOperationsDock({
                       }}
                     />
                   </div>
+                  {waveHoldNotice && (
+                    <div
+                      role="status"
+                      data-testid="hq-wave-hold-notice"
+                      style={{
+                        padding: '6px 8px',
+                        borderRadius: 7,
+                        background: 'rgba(245, 158, 11, 0.16)',
+                        border: '1px solid rgba(245, 158, 11, 0.45)',
+                        fontSize: 11,
+                        color: '#fde68a',
+                      }}
+                    >
+                      {waveHoldNotice}
+                    </div>
+                  )}
                   <button
                     type="button"
                     data-testid="hq-wave-execute-btn"

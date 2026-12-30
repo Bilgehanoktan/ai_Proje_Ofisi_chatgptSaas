@@ -12,6 +12,8 @@ type DirectiveItem = {
   estimated_cost_usd?: number;
   created_at?: string;
   updated_at?: string;
+  created_at_epoch?: number;
+  updated_at_epoch?: number;
   executive_summary?: string;
   final_report?: string;
   stages?: {stage_id?: string; agent_name?: string; role?: string; status?: string}[];
@@ -19,13 +21,18 @@ type DirectiveItem = {
 
 type WaveRunItem = {
   run_id?: string;
+  workitem_id?: string;
   workflow_id?: string;
+  user_request?: string;
   directive?: string;
   goal?: string;
   status?: string;
   total_tokens?: number;
   created_at?: string;
   started_at?: string;
+  completed_at_epoch?: number;
+  started_at_epoch?: number;
+  created_at_epoch?: number;
 };
 
 type PlaybookItem = {
@@ -40,10 +47,19 @@ type PlaybookItem = {
 
 type StatusFilter = 'ALL' | 'STRATEGIC' | 'OPERATIONAL' | 'URGENT';
 
-function formatDate(value?: string): string {
-  if (!value) return '—';
-  const ts = Date.parse(value);
-  if (Number.isNaN(ts)) return value;
+function formatDate(epochVal?: number, isoVal?: string): string {
+  if (typeof epochVal === 'number' && Number.isFinite(epochVal) && epochVal > 0) {
+    const ms = epochVal < 1e12 ? epochVal * 1000 : epochVal;
+    return new Date(ms).toLocaleString('tr-TR', {
+      day: '2-digit',
+      month: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+  }
+  if (!isoVal) return '—';
+  const ts = Date.parse(isoVal);
+  if (Number.isNaN(ts)) return isoVal;
   return new Date(ts).toLocaleString('tr-TR', {
     day: '2-digit',
     month: '2-digit',
@@ -83,6 +99,13 @@ export default function LiveProjectsPanel({
 
       if (dirRes.status === 401 || histRes.status === 401) {
         setAuthNotice('Canlı proje ve direktif panosunu görmek için üst çubuktan H01 CEO oturumu açın.');
+        setDirectives([]);
+        setRuns([]);
+        setPlaybooks([]);
+        setHalted(null);
+        setTotalTokens(0);
+        setSelectedId(null);
+        return;
       }
 
       const mergedDirectives: DirectiveItem[] = [];
@@ -102,6 +125,7 @@ export default function LiveProjectsPanel({
 
       if (histRes.status === 200) {
         const h = (await histRes.json()) as {
+          completed_directives?: DirectiveItem[];
           directives?: DirectiveItem[];
           items?: DirectiveItem[];
           operations_halted?: boolean;
@@ -109,7 +133,13 @@ export default function LiveProjectsPanel({
         };
         if (typeof h.operations_halted === 'boolean') setHalted(h.operations_halted);
         if (typeof h.usage?.tokens === 'number') setTotalTokens(h.usage.tokens);
-        const list = Array.isArray(h.directives) ? h.directives : Array.isArray(h.items) ? h.items : [];
+        const list = Array.isArray(h.completed_directives)
+          ? h.completed_directives
+          : Array.isArray(h.directives)
+            ? h.directives
+            : Array.isArray(h.items)
+              ? h.items
+              : [];
         for (const item of list) {
           const id = item.directive_id ?? `hist-${mergedDirectives.length}`;
           if (!seenIds.has(id)) {
@@ -127,10 +157,16 @@ export default function LiveProjectsPanel({
       if (pbRes.status === 200) {
         const p = (await pbRes.json()) as {playbooks?: PlaybookItem[]};
         setPlaybooks(Array.isArray(p.playbooks) ? p.playbooks : []);
+      } else {
+        setPlaybooks([]);
       }
 
       setDirectives(mergedDirectives);
-      setSelectedId(prev => (prev && mergedDirectives.some(item => item.directive_id === prev) ? prev : mergedDirectives[0]?.directive_id ?? null));
+      setSelectedId(prev =>
+        prev && mergedDirectives.some(item => item.directive_id === prev)
+          ? prev
+          : (mergedDirectives[0]?.directive_id ?? null),
+      );
     } catch {
       setAuthNotice('Canlı proje verilerine ulaşılamadı; backend servisini kontrol edin.');
     } finally {
@@ -140,6 +176,9 @@ export default function LiveProjectsPanel({
 
   useEffect(() => {
     void loadProjects();
+    const onAuth = () => void loadProjects();
+    window.addEventListener('aicos:auth-changed', onAuth);
+    return () => window.removeEventListener('aicos:auth-changed', onAuth);
   }, [loadProjects]);
 
   const filteredDirectives = useMemo(() => {
@@ -155,10 +194,10 @@ export default function LiveProjectsPanel({
     });
   }, [directives, query, filter]);
 
-  const selectedDirective = useMemo(
-    () => directives.find(item => item.directive_id === selectedId) ?? null,
-    [directives, selectedId],
-  );
+  const selectedDirective = useMemo(() => {
+    if (filteredDirectives.length === 0) return null;
+    return filteredDirectives.find(item => item.directive_id === selectedId) ?? filteredDirectives[0] ?? null;
+  }, [filteredDirectives, selectedId]);
 
   return (
     <section className="panel" aria-label="Canlı Proje ve Direktif Panosu" data-testid="live-projects-panel">
@@ -218,7 +257,7 @@ export default function LiveProjectsPanel({
       ) : (
         <div className="sectiongrid" style={{marginTop: '0.8rem'}} data-testid="live-projects-directives">
           {filteredDirectives.slice(0, 18).map(item => {
-            const active = item.directive_id === selectedId;
+            const active = item.directive_id === selectedDirective?.directive_id;
             return (
               <article className="item" key={item.directive_id}>
                 <div className="bar">
@@ -227,7 +266,7 @@ export default function LiveProjectsPanel({
                 </div>
                 <p style={{marginTop: '0.35rem'}}>{item.directive ?? item.directive_id}</p>
                 <small>
-                  {item.directive_id} · {formatDate(item.updated_at ?? item.created_at)}
+                  {item.directive_id} · {formatDate(item.updated_at_epoch ?? item.created_at_epoch, item.updated_at ?? item.created_at)}
                   {typeof item.total_tokens === 'number' ? ` · ${item.total_tokens} token` : ''}
                 </small>
                 <div className="chips" style={{marginTop: '0.5rem'}}>
@@ -272,15 +311,15 @@ export default function LiveProjectsPanel({
           </div>
           <div className="sectiongrid" style={{marginTop: '0.55rem'}}>
             {runs.slice(-6).reverse().map((run, idx) => (
-              <article className="item" key={run.run_id ?? run.workflow_id ?? idx}>
+              <article className="item" key={run.workitem_id ?? run.run_id ?? run.workflow_id ?? idx}>
                 <div className="bar">
-                  <h3 style={{margin: 0}}>{run.run_id ?? 'Dalga Koşusu'}</h3>
+                  <h3 style={{margin: 0}}>{run.workitem_id ?? run.run_id ?? 'Dalga Koşusu'}</h3>
                   <span className="pill">{run.status ?? 'COMPLETED'}</span>
                 </div>
-                <p style={{marginTop: '0.3rem'}}>{run.directive ?? run.goal ?? 'Paralel ajan yürütmesi'}</p>
+                <p style={{marginTop: '0.3rem'}}>{run.user_request ?? run.directive ?? run.goal ?? 'Paralel ajan yürütmesi'}</p>
                 <small>
                   {typeof run.total_tokens === 'number' ? `${run.total_tokens} token` : '0 token'} ·{' '}
-                  {formatDate(run.created_at ?? run.started_at)}
+                  {formatDate(run.completed_at_epoch ?? run.started_at_epoch ?? run.created_at_epoch, run.created_at ?? run.started_at)}
                 </small>
               </article>
             ))}
@@ -299,8 +338,8 @@ export default function LiveProjectsPanel({
             <button type="button" onClick={() => onNavigate('Karar Kutusu')}>
               Karar Kutusuna Git →
             </button>
-            <button type="button" onClick={() => onNavigate('WorkType')}>
-              WorkType Çalıştırıcısı →
+            <button type="button" onClick={() => onNavigate('Olaylar')}>
+              Canlı Olay Akışı →
             </button>
           </>
         )}

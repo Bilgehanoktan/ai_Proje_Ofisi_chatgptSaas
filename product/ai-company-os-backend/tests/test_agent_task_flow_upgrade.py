@@ -15,8 +15,14 @@ from app.main import app
 
 class AgentTaskFlowUpgradeTests(unittest.TestCase):
     def setUp(self) -> None:
+        from unittest.mock import patch
+        from app.api.ceo_command_router import get_ceo_service
+        from app.api.company_session import CompanySession, company_session
+
         reset_world_service_for_tests()
         reset_ceo_service_for_tests()
+        fixture = CompanySession(get_ceo_service(), "human-ceo-h01", 8, 512, t1_dispatch_authorized=True)
+        self.enterContext(patch.dict(app.dependency_overrides, {company_session: lambda: fixture}))
         self.client = TestClient(app)
 
     def test_01_turkish_role_aware_stage_prompt_and_backcompat(self) -> None:

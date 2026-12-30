@@ -570,3 +570,79 @@ class CompanySessionTests(TestCase):
             company_budget_limit_micro_usd=200000,
         )
         self.assertEqual(op3["projects_completed"], 1)
+
+    def test_session_backed_revise_directive_and_limits(self):
+        from dataclasses import fields, replace
+        from app.engines.model_gateway.local_adapters import LocalModelGatewayRouter, MockModelAdapter
+
+        # 1. Anonymous revise -> 401
+        self.assertEqual(
+            self.client.post("/api/v1/ceo/directives/dir-1/revise", json={"revision_note": "Detay ekle", "mode": "mock"}).status_code,
+            401,
+        )
+
+        # 2. Seed persisted directive in company snapshot
+        ceo = store.restore(None, self.scope)
+        ceo.world.project_id = "project"
+        first = ceo.dispatch_ceo_directive(
+            directive="İlk strateji raporu",
+            priority="STRATEGIC",
+            blueprint="core_4",
+            router=LocalModelGatewayRouter(primary=MockModelAdapter()),
+            model_name="mock-v1",
+        )
+        dir_id = first["directive_record"]["directive_id"]
+        encoded = json.loads(store.snapshot(ceo))
+
+        # 3. Quota above policy -> 403 COMPANY_LIMIT before binding
+        self.cur.fetchone.side_effect = [(10,), (1, encoded)]
+        r_lim = self.client.post(
+            f"/api/v1/ceo/directives/{dir_id}/revise",
+            headers=self.headers,
+            json={"revision_note": "Detay ekle", "mode": "mock", "concurrent_run_quota": 8},
+        )
+        self.assertEqual(r_lim.status_code, 403)
+        self.assertEqual(r_lim.json()["detail"], "COMPANY_LIMIT")
+
+        # 4. Authorized revise persists Rev #2 into company_world
+        self.cur.fetchone.side_effect = [(10,), (1, encoded), (11,), (100,)]
+        self.cur.rowcount = 1
+        saved = {}
+
+        def bind(ctx, digest, payload):
+            values = {f.name: "sample" for f in fields(store.T03WorkItemPersistCommand)}
+            for key in ("plan_revision", "creation_anchor", "org_membership_digest",
+                        "payload_digest", "fence_digest", "audit_digest"):
+                values[key] = "sha256:" + "a" * 64
+            values.update(scope=ctx.scope, project_id=ctx.project_id, request_digest=digest,
+                          project_revision_no=1, project_revision_ref="project-v1",
+                          policy_epoch=1, witness_epoch=1)
+            return store.T03WorkItemPersistCommand(**values)
+
+        def persist(cur, *, command, **kw):
+            return self.auth.return_value, SimpleNamespace(
+                workitem_id=command.workitem_id, event_id="event",
+                request_digest=command.request_digest, idempotent_replay=False, dispatch_allowed=False)
+
+        def capture_execute(sql, params=None):
+            if "UPDATE company_world SET state=" in sql:
+                saved["state"] = json.loads(params[0])
+
+        self.cur.execute.side_effect = capture_execute
+        self.app.state.company_policy = replace(
+            self.app.state.company_policy,
+            bind_workitem=MagicMock(side_effect=bind),
+            authorize_dispatch=lambda cur, ctx, receipt, payload: True,
+        )
+        with patch.object(store, "authorize_and_persist_workitem_atomic", side_effect=persist), \
+                patch.object(store, "_emit_outbox"), patch.object(store, "_write_audit"):
+            r_rev = self.client.post(
+                f"/api/v1/ceo/directives/{dir_id}/revise",
+                headers=self.headers,
+                json={"revision_note": "Maliyet kırılımı ekle", "mode": "mock", "concurrent_run_quota": 2, "max_output_tokens_per_stage": 96},
+            )
+        self.assertEqual(r_rev.status_code, 200, r_rev.text)
+        self.assertEqual(r_rev.json()["directive_record"]["revision_number"], 2)
+        self.assertEqual(r_rev.json()["directive_record"]["revision_of_directive_id"], dir_id)
+        restored = store.restore(saved["state"], self.scope)
+        self.assertEqual(len(restored.directives), 2)

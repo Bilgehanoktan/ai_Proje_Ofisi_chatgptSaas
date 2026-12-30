@@ -78,6 +78,7 @@ const TABS: {id: OperationsSuiteTab; label: string}[] = [
 
 export default function OperationsSuitePanel({initialTab = 'rag'}: {initialTab?: OperationsSuiteTab}) {
   const [tab, setTab] = useState<OperationsSuiteTab>(initialTab);
+  const [authorized, setAuthorized] = useState(false);
   const [statusMsg, setStatusMsg] = useState<string>('');
 
   // RAG state
@@ -108,16 +109,32 @@ export default function OperationsSuitePanel({initialTab = 'rag'}: {initialTab?:
   const [signOwner, setSignOwner] = useState('owner-kernel-01');
   const [signSha, setSignSha] = useState('');
 
+  const loadAuthState = useCallback(async () => {
+    try {
+      const res = await fetch('/api/ceo/operations/state', {method: 'GET', cache: 'no-store'});
+      setAuthorized(res.status === 200);
+    } catch {
+      setAuthorized(false);
+    }
+  }, []);
+
   const loadRoutines = useCallback(async () => {
     try {
       const res = await fetch('/api/ceo/operations/routines', {method: 'GET', cache: 'no-store'});
       if (res.status === 200) {
         const data = (await res.json()) as {routines?: RoutineItem[]; recent_runs?: RoutineRun[]};
+        setAuthorized(true);
         setRoutines(data.routines ?? []);
         setRoutineRuns(data.recent_runs ?? []);
+      } else {
+        setAuthorized(false);
+        setRoutines([]);
+        setRoutineRuns([]);
       }
     } catch {
-      // backend offline
+      setAuthorized(false);
+      setRoutines([]);
+      setRoutineRuns([]);
     }
   }, []);
 
@@ -126,10 +143,15 @@ export default function OperationsSuitePanel({initialTab = 'rag'}: {initialTab?:
       const res = await fetch('/api/ceo/operations/playbooks', {method: 'GET', cache: 'no-store'});
       if (res.status === 200) {
         const data = (await res.json()) as {playbooks?: PlaybookItem[]};
+        setAuthorized(true);
         setPlaybooks(data.playbooks ?? []);
+      } else {
+        setAuthorized(false);
+        setPlaybooks([]);
       }
     } catch {
-      // backend offline
+      setAuthorized(false);
+      setPlaybooks([]);
     }
   }, []);
 
@@ -138,18 +160,29 @@ export default function OperationsSuitePanel({initialTab = 'rag'}: {initialTab?:
       const res = await fetch('/api/ceo/operations/readiness', {method: 'GET', cache: 'no-store'});
       if (res.status === 200) {
         const data = (await res.json()) as ReadinessState;
+        setAuthorized(true);
         setReadiness(data);
+      } else {
+        setAuthorized(false);
+        setReadiness(null);
       }
     } catch {
-      // backend offline
+      setAuthorized(false);
+      setReadiness(null);
     }
   }, []);
 
   useEffect(() => {
-    if (tab === 'routines') void loadRoutines();
-    if (tab === 'playbooks') void loadPlaybooks();
-    if (tab === 'readiness') void loadReadiness();
-  }, [tab, loadRoutines, loadPlaybooks, loadReadiness]);
+    const refresh = () => {
+      if (tab === 'rag') void loadAuthState();
+      if (tab === 'routines') void loadRoutines();
+      if (tab === 'playbooks') void loadPlaybooks();
+      if (tab === 'readiness') void loadReadiness();
+    };
+    refresh();
+    window.addEventListener('aicos:auth-changed', refresh);
+    return () => window.removeEventListener('aicos:auth-changed', refresh);
+  }, [tab, loadAuthState, loadRoutines, loadPlaybooks, loadReadiness]);
 
   async function handleRagIndex() {
     setStatusMsg('');
@@ -310,6 +343,12 @@ export default function OperationsSuitePanel({initialTab = 'rag'}: {initialTab?:
         </div>
       </div>
 
+      {!authorized && (
+        <div className="empty" style={{marginTop: '0.65rem'}} data-testid="ops-suite-auth-notice">
+          Kurumsal belge hafızası, rutinler, Playbook sandbox ve canlıya geçiş kapısı için üst çubuktan H01 CEO oturumu açın.
+        </div>
+      )}
+
       {statusMsg && (
         <div className="pill" style={{marginTop: '0.6rem', display: 'inline-block'}} data-testid="ops-suite-status">
           {statusMsg}
@@ -325,7 +364,7 @@ export default function OperationsSuitePanel({initialTab = 'rag'}: {initialTab?:
               <input value={ragDept} onChange={e => setRagDept(e.target.value)} placeholder="Departman (ör. finance)" />
               <input value={ragTitle} onChange={e => setRagTitle(e.target.value)} placeholder="Başlık" />
               <textarea rows={3} value={ragText} onChange={e => setRagText(e.target.value)} />
-              <button type="button" className="btn-accent" onClick={() => void handleRagIndex()}>
+              <button type="button" className="btn-accent" disabled={!authorized} onClick={() => void handleRagIndex()}>
                 Belgeyi İndeksle
               </button>
             </div>
@@ -339,7 +378,7 @@ export default function OperationsSuitePanel({initialTab = 'rag'}: {initialTab?:
                 <input type="checkbox" checked={ragAuthorized} onChange={e => setRagAuthorized(e.target.checked)} />
                 <span>Arama yetkisini açıkça onayla (retrieval_authorized=true)</span>
               </label>
-              <button type="button" onClick={() => void handleRagSearch()}>
+              <button type="button" disabled={!authorized} onClick={() => void handleRagSearch()}>
                 Güvenli Ara
               </button>
               {ragHits.map(h => (
@@ -363,10 +402,10 @@ export default function OperationsSuitePanel({initialTab = 'rag'}: {initialTab?:
                   {r.department_slug} · {r.cadence} · {r.paused ? 'DURAKLATILDI' : 'AKTİF'}
                 </p>
                 <div className="chips" style={{marginTop: '0.45rem'}}>
-                  <button type="button" onClick={() => void handleRunRoutine(r.routine_id)}>
+                  <button type="button" disabled={!authorized} onClick={() => void handleRunRoutine(r.routine_id)}>
                     Önizle (Taslak)
                   </button>
-                  <button type="button" onClick={() => void handleToggleRoutine(r.routine_id, !r.paused)}>
+                  <button type="button" disabled={!authorized} onClick={() => void handleToggleRoutine(r.routine_id, !r.paused)}>
                     {r.paused ? 'Devam Et' : 'Duraklat'}
                   </button>
                 </div>
@@ -402,7 +441,7 @@ export default function OperationsSuitePanel({initialTab = 'rag'}: {initialTab?:
                 <div key={pb.playbook_id} style={{padding: '0.5rem', border: '1px solid var(--line)', borderRadius: 6}}>
                   <strong>{pb.title}</strong>
                   <p style={{fontSize: '0.82rem', margin: '0.25rem 0'}}>{pb.description}</p>
-                  <button type="button" onClick={() => void handleRunPlaybook(pb.playbook_id)}>
+                  <button type="button" disabled={!authorized} onClick={() => void handleRunPlaybook(pb.playbook_id)}>
                     Dry-Run Çalıştır ({pb.steps.length} adım)
                   </button>
                 </div>
@@ -413,7 +452,7 @@ export default function OperationsSuitePanel({initialTab = 'rag'}: {initialTab?:
             <h3>İzole Python Sandbox (Sıfır Ağ / Sıfır Disk)</h3>
             <textarea rows={5} style={{width: '100%', fontFamily: 'monospace', marginTop: '0.4rem'}} value={sandboxCode} onChange={e => setSandboxCode(e.target.value)} />
             <div className="chips" style={{marginTop: '0.45rem'}}>
-              <button type="button" className="btn-accent" onClick={() => void handleSandboxEval()}>
+              <button type="button" className="btn-accent" disabled={!authorized} onClick={() => void handleSandboxEval()}>
                 Sandbox Hesapla
               </button>
             </div>
@@ -463,7 +502,7 @@ export default function OperationsSuitePanel({initialTab = 'rag'}: {initialTab?:
                 </select>
                 <input value={signOwner} onChange={e => setSignOwner(e.target.value)} placeholder="Sahip kimliği (ör. owner-kernel-01)" />
                 <input value={signSha} onChange={e => setSignSha(e.target.value)} placeholder="64 haneli SHA-256 kanıt özeti" />
-                <button type="button" className="btn-accent" onClick={() => void handleRecordSignoff()}>
+                <button type="button" className="btn-accent" disabled={!authorized} onClick={() => void handleRecordSignoff()}>
                   İmzayı Kaydet
                 </button>
               </div>

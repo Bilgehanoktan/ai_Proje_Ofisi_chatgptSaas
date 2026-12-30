@@ -27,14 +27,21 @@ export default function LiveBudgetMeterPanel() {
           setMeter(data.budget_meter);
           setLive(true);
         }
+      } else {
+        setMeter(null);
+        setLive(false);
       }
     } catch {
+      setMeter(null);
       setLive(false);
     }
   }, []);
 
   useEffect(() => {
     void loadMeter();
+    const onAuth = () => void loadMeter();
+    window.addEventListener('aicos:auth-changed', onAuth);
+    return () => window.removeEventListener('aicos:auth-changed', onAuth);
   }, [loadMeter]);
 
   const pct = Math.min(100, Math.round((meter?.used_ratio ?? 0) * 100));

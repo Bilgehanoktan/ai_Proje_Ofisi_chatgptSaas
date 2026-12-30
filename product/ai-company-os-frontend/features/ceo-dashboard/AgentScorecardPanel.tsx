@@ -23,14 +23,19 @@ export default function AgentScorecardPanel() {
       if (res.status === 200) {
         const data = (await res.json()) as {items?: AgentScoreRow[]};
         if (Array.isArray(data.items)) setRows(data.items);
+      } else {
+        setRows([]);
       }
     } catch {
-      // keep prior state cleanly
+      setRows([]);
     }
   }, []);
 
   useEffect(() => {
     void loadScorecard();
+    const onAuth = () => void loadScorecard();
+    window.addEventListener('aicos:auth-changed', onAuth);
+    return () => window.removeEventListener('aicos:auth-changed', onAuth);
   }, [loadScorecard]);
 
   return (

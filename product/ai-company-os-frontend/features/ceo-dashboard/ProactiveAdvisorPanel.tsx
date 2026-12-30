@@ -110,10 +110,19 @@ export default function ProactiveAdvisorPanel({
 
   useEffect(() => {
     let active = true;
-    (async () => {
+    async function loadAdvisor() {
       try {
         const res = await fetch('/api/ceo/operations/state', {method: 'GET', cache: 'no-store'});
-        if (!active || res.status !== 200) return;
+        if (!active) return;
+        if (res.status !== 200) {
+          setLiveSynced(false);
+          setProposals(INITIAL_PROPOSALS);
+          setSnoozed({});
+          setSpentUsd(0);
+          setCapUsd(20);
+          setTokensUsed(0);
+          return;
+        }
         const data = (await res.json()) as OperationsStateResponse;
         setLiveSynced(data.source === 'live_backend');
         if (Array.isArray(data.advisor_proposals) && data.advisor_proposals.length > 0) {
@@ -130,11 +139,15 @@ export default function ProactiveAdvisorPanel({
           setTokensUsed(data.budget_meter.ceo_total_tokens_used ?? 0);
         }
       } catch {
-        // graceful offline fallback
+        if (active) setLiveSynced(false);
       }
-    })();
+    }
+    void loadAdvisor();
+    const onAuth = () => void loadAdvisor();
+    window.addEventListener('aicos:auth-changed', onAuth);
     return () => {
       active = false;
+      window.removeEventListener('aicos:auth-changed', onAuth);
     };
   }, []);
 
@@ -153,14 +166,20 @@ export default function ProactiveAdvisorPanel({
   }
 
   async function toggleSnooze(id: string) {
+    if (!liveSynced) return;
     setSnoozed(prev => ({...prev, [id]: !prev[id]}));
     try {
-      await fetch(`/api/ceo/operations/proposals/${encodeURIComponent(id)}/snooze`, {
+      const res = await fetch(`/api/ceo/operations/proposals/${encodeURIComponent(id)}/snooze`, {
         method: 'POST',
         cache: 'no-store',
       });
+      if (res.status === 401 || res.status === 403) {
+        setLiveSynced(false);
+        setSnoozed(prev => ({...prev, [id]: !prev[id]}));
+      }
     } catch {
-      // keep optimistic local state when backend is offline
+      // revert optimistic toggle if backend unreachable
+      setSnoozed(prev => ({...prev, [id]: !prev[id]}));
     }
   }
 
@@ -238,7 +257,7 @@ export default function ProactiveAdvisorPanel({
                   <button type="button" onClick={() => handleAction(item.target)}>
                     {item.actionLabel} →
                   </button>
-                  <button type="button" onClick={() => void toggleSnooze(item.id)}>
+                  <button type="button" disabled={!liveSynced} onClick={() => void toggleSnooze(item.id)}>
                     {isSnoozed ? 'Geri Al' : 'Ertele'}
                   </button>
                 </div>

@@ -61,9 +61,9 @@ test('audit never retains a stale timeline or digest and uses existing shared ca
  for(const phase of ['idle','loading','hold']){state(s(phase,auditSnapshot));x=render(false,true);assert.ok(auditEvidence(x));assert.equal(nodes(auditEvidence(x),'li').length,0);assert.doesNotMatch(words(x),new RegExp(auditDigest));assert.match(words(auditEvidence(x)),/Tarihsel görev kaydı yok/);}
  state();button(render(false,true),'Snapshot yeniden oku').props.onClick();assert.deepEqual(actions,['snapshot-reset','snapshot-read']);
 });
-test('existing CEO evidence and work audit mount the shared panel without creating another provider',()=>{
+test('existing CEO evidence and work audit mount live archive/scorecard and debug-gated shared panel without creating another provider',()=>{
  const dashboard=fs.readFileSync(path.join(dir,'features/ceo-dashboard/Dashboard.tsx'),'utf8');
- assert.match(dashboard,/ceoSection==='evidence'&&<><SharedSnapshotPanel audit\/>/);
- assert.match(dashboard,/workSection==='audit'&&<><SharedSnapshotPanel audit\/>/);
+ assert.match(dashboard,/ceoSection==='evidence'&&\(showDebug\?<><SharedSnapshotPanel audit\/>[\s\S]*?:<><ArtifactArchivePanel\/><AgentScorecardPanel\/><\/>\)/);
+ assert.match(dashboard,/workSection==='audit'&&<><ArtifactArchivePanel\/><AgentScorecardPanel\/>\{showDebug&&[\s\S]*?<SharedSnapshotPanel audit\/>/);
  assert.doesNotMatch(dashboard,/<SharedSnapshotProvider/);
 });

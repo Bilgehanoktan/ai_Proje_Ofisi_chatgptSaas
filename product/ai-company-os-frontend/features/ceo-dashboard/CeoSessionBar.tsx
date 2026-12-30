@@ -64,6 +64,7 @@ export default function CeoSessionBar({onAuthChanged}: {onAuthChanged: () => voi
         setPassword('');
         setConfirm('');
         setOpen(false);
+        if (typeof window !== 'undefined') window.dispatchEvent(new Event('aicos:auth-changed'));
         onAuthChanged();
       } else if (res.status === 401) {
         setError('Parola hatalı.');
@@ -85,6 +86,7 @@ export default function CeoSessionBar({onAuthChanged}: {onAuthChanged: () => voi
     try {
       await fetch('/api/auth/logout', {method: 'POST', cache: 'no-store'});
       setState(prev => ({configured: prev?.configured ?? true, authenticated: false, principal_id: null}));
+      if (typeof window !== 'undefined') window.dispatchEvent(new Event('aicos:auth-changed'));
       onAuthChanged();
     } finally {
       setBusy(false);

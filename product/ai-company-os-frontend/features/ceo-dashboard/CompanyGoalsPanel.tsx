@@ -62,6 +62,8 @@ export default function CompanyGoalsPanel({onNavigate}: {onNavigate?: (view: str
           total_tokens_used: Number(s.total_tokens_used ?? 0),
           estimated_cost_usd: Number(s.estimated_cost_usd ?? 0),
         });
+      } else {
+        setSummary(null);
       }
 
       if (scoreRes.status === 200) {
@@ -74,6 +76,9 @@ export default function CompanyGoalsPanel({onNavigate}: {onNavigate?: (view: str
         } else {
           setAvgApprovalPct(null);
         }
+      } else {
+        setMeasuredAgents(0);
+        setAvgApprovalPct(null);
       }
 
       if (readyRes.status === 200) {
@@ -87,6 +92,8 @@ export default function CompanyGoalsPanel({onNavigate}: {onNavigate?: (view: str
           witness_criteria_total: Number(r.witness_criteria_total ?? 0),
           blocking_reasons: Array.isArray(r.blocking_reasons) ? r.blocking_reasons.map(String) : [],
         });
+      } else {
+        setReadiness(null);
       }
     } catch {
       // fail closed cleanly
@@ -97,6 +104,9 @@ export default function CompanyGoalsPanel({onNavigate}: {onNavigate?: (view: str
 
   useEffect(() => {
     void loadGoals();
+    const onAuth = () => void loadGoals();
+    window.addEventListener('aicos:auth-changed', onAuth);
+    return () => window.removeEventListener('aicos:auth-changed', onAuth);
   }, [loadGoals]);
 
   const activationPct =

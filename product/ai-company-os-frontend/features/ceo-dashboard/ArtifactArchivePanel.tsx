@@ -27,14 +27,21 @@ export default function ArtifactArchivePanel() {
           setItems(data.items);
           setLoaded(true);
         }
+      } else {
+        setItems([]);
+        setLoaded(false);
       }
     } catch {
+      setItems([]);
       setLoaded(false);
     }
   }, []);
 
   useEffect(() => {
     void loadArchive();
+    const onAuth = () => void loadArchive();
+    window.addEventListener('aicos:auth-changed', onAuth);
+    return () => window.removeEventListener('aicos:auth-changed', onAuth);
   }, [loadArchive]);
 
   return (

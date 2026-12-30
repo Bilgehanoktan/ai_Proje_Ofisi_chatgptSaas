@@ -90,7 +90,9 @@ def snapshot(ceo):
         world[name] = [[*key, value] for key, value in world[name].items()]
     return json.dumps(dict(version=1, world=world, hired=ceo.hired_catalog_map,
                            operations_halted=ceo.operations_halted, halt_reason=ceo.halt_reason,
-                           operation_plans=ceo.operation_plans, directives=ceo.directives, pending=ceo.pending_workitems, decisions=ceo.decisions), allow_nan=False)
+                           operation_plans=ceo.operation_plans, directives=ceo.directives, pending=ceo.pending_workitems,
+                           decisions=ceo.decisions, live_events=ceo.live_events, live_event_seq=ceo._live_event_seq,
+                           operations_state=ceo.operations_state), allow_nan=False)
 
 
 def restore(data, scope):
@@ -118,6 +120,11 @@ def restore(data, scope):
     ceo.directives = data["directives"]
     ceo.pending_workitems = data["pending"]
     ceo.decisions = data["decisions"]
+    live_events = data.get("live_events")
+    ceo.live_events = list(live_events) if isinstance(live_events, list) else []
+    ceo._live_event_seq = int(data.get("live_event_seq", len(ceo.live_events)) or 0)
+    ops_state = data.get("operations_state")
+    ceo.operations_state = json.loads(json.dumps(ops_state)) if isinstance(ops_state, dict) else {}
     return ceo
 
 
@@ -149,7 +156,7 @@ def transactional(endpoint):
 
 
 async def capture_payload(request: Request):
-    if request.scope["route"].path.endswith(("/dispatch", "/execute")):
+    if request.scope["route"].path.endswith(("/dispatch", "/execute", "/revise")):
         body = await request.json()
         if not isinstance(body, dict):
             raise HTTPException(422, "INVALID_BODY")
@@ -166,7 +173,7 @@ def company_session(request: Request, _payload=Depends(capture_payload)):
     scope = policy.scope
     key = (scope.tenant_id, scope.company_id, scope.environment_id, policy.project)
     route = request.scope["route"].path
-    write = request.method == "POST" and not route.endswith(("/recommend", "/route"))
+    write = request.method == "POST" and not route.endswith(("/recommend", "/route", "/simulate", "/rag/search", "/sandbox/eval"))
     try:
         with policy.connect() as db:
             if db.autocommit:
@@ -203,12 +210,18 @@ def company_session(request: Request, _payload=Depends(capture_payload)):
                                          report_skills=policy.report_skills,
                                          max_agent_budget=policy.max_agent_budget_micro_usd,
                                          max_task_budget=policy.max_task_budget_micro_usd)
-                if route.endswith(("/dispatch", "/execute")):
+                if route.endswith(("/dispatch", "/execute", "/revise")):
                     if ceo.operations_halted:
                         raise HTTPException(423, "OPERATIONS_HALTED")
                     # The canonical receipt is HOLD until separate dispatch admission.
                     payload = request.state.company_payload
-                    key_name = "directive" if route.endswith("/dispatch") else "user_request"
+                    key_name = (
+                        "directive"
+                        if route.endswith("/dispatch")
+                        else "revision_note"
+                        if route.endswith("/revise")
+                        else "user_request"
+                    )
                     instruction = payload.get(key_name)
                     if type(instruction) is not str or not instruction.strip() or len(instruction) > 2000:
                         raise HTTPException(422, "INVALID_INSTRUCTION")

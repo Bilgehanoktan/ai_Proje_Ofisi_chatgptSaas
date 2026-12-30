@@ -246,10 +246,15 @@ class CmuxCompanyBridgeTests(unittest.TestCase):
             self.assertEqual(r.status_code, 200)
             self.assertEqual(r.json()["recommended_primary"], "agy")
 
-        sim = client.post(
-            "/api/v1/ceo/directives/simulate",
-            json={"directive": "Pazar stratejisi çıkar", "blueprint": "core_4", "mode": "cmux_auto"},
-        )
+        from app.api.ceo_command_router import get_ceo_service
+        from app.api.company_session import CompanySession, company_session
+
+        fixture = CompanySession(get_ceo_service(), "human-ceo-h01", 4, 256, t1_dispatch_authorized=True)
+        with patch.dict(app.dependency_overrides, {company_session: lambda: fixture}):
+            sim = client.post(
+                "/api/v1/ceo/directives/simulate",
+                json={"directive": "Pazar stratejisi çıkar", "blueprint": "core_4", "mode": "cmux_auto"},
+            )
         self.assertEqual(sim.status_code, 200)
         self.assertEqual(sim.json()["mode"], "cmux_auto")
         self.assertGreater(sim.json()["estimated_latency_sec"], 0)

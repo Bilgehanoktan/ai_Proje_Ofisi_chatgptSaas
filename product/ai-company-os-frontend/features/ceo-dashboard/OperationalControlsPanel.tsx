@@ -39,14 +39,24 @@ export default function OperationalControlsPanel() {
     budgetWarn: true,
     securityHold: true,
   });
+  const [authorized, setAuthorized] = useState(false);
   const [syncNotice, setSyncNotice] = useState<string | null>(null);
 
   useEffect(() => {
     let active = true;
-    (async () => {
+    async function loadControls() {
       try {
         const res = await fetch('/api/ceo/operations/state', {method: 'GET', cache: 'no-store'});
-        if (!active || res.status !== 200) return;
+        if (!active) return;
+        if (res.status === 401 || res.status === 403) {
+          setAuthorized(false);
+          setSyncNotice('Tercihleri görüntülemek ve değiştirmek için üst çubuktan H01 CEO oturumu açın.');
+          return;
+        }
+        if (res.status !== 200) {
+          setAuthorized(false);
+          return;
+        }
         const data = (await res.json()) as {
           controls?: {
             egress_draft_enabled?: boolean;
@@ -58,6 +68,8 @@ export default function OperationalControlsPanel() {
           };
         };
         const c = data.controls;
+        setAuthorized(true);
+        setSyncNotice(null);
         if (!c) return;
         if (typeof c.egress_draft_enabled === 'boolean') setEgressDraftEnabled(c.egress_draft_enabled);
         if (Array.isArray(c.allowed_domains)) setDomains(c.allowed_domains);
@@ -66,11 +78,15 @@ export default function OperationalControlsPanel() {
         if (typeof c.live_notify_draft === 'boolean') setLiveNotifyDraft(c.live_notify_draft);
         if (c.events) setEvents(c.events);
       } catch {
-        // graceful offline fallback
+        if (active) setAuthorized(false);
       }
-    })();
+    }
+    void loadControls();
+    const onAuth = () => void loadControls();
+    window.addEventListener('aicos:auth-changed', onAuth);
     return () => {
       active = false;
+      window.removeEventListener('aicos:auth-changed', onAuth);
     };
   }, []);
 
@@ -82,6 +98,10 @@ export default function OperationalControlsPanel() {
     live_notify_draft?: boolean;
     events?: typeof events;
   }) {
+    if (!authorized) {
+      setSyncNotice('Değişiklik yapmak için H01 CEO oturumu gerekli.');
+      return;
+    }
     try {
       const res = await fetch('/api/ceo/operations/controls', {
         method: 'POST',
@@ -90,12 +110,15 @@ export default function OperationalControlsPanel() {
         body: JSON.stringify(next),
       });
       if (res.status === 200) {
-        setSyncNotice('Taslak ayarlar canlı backend ile eşitlendi.');
+        setSyncNotice('Taslak ayarlar canlı şirket oturumuyla eşitlendi.');
+      } else if (res.status === 401 || res.status === 403) {
+        setAuthorized(false);
+        setSyncNotice('Yetki gerekli: H01 CEO oturumu açılmadan ayar değiştirilemez.');
       } else {
-        setSyncNotice('Ayarlar yerel olarak tutuldu (backend doğrulaması bekleniyor).');
+        setSyncNotice('Ayarlar kaydedilemedi (backend doğrulaması reddedildi).');
       }
     } catch {
-      setSyncNotice('Ayarlar yerel taslak olarak kaydedildi (backend kapalı).');
+      setSyncNotice('Backend erişilemiyor; değişiklik kaydedilmedi.');
     }
   }
 
@@ -136,6 +159,7 @@ export default function OperationalControlsPanel() {
           </div>
           <button
             type="button"
+            disabled={!authorized}
             aria-pressed={egressDraftEnabled}
             onClick={() => {
               const nextVal = !egressDraftEnabled;
@@ -157,6 +181,7 @@ export default function OperationalControlsPanel() {
           <input
             id={domainInputId}
             type="text"
+            disabled={!authorized}
             value={domainInput}
             onChange={e => setDomainInput(e.target.value)}
             onKeyDown={e => {
@@ -167,7 +192,7 @@ export default function OperationalControlsPanel() {
             }}
             placeholder="ör. statista.com"
           />
-          <button type="button" onClick={addDomain}>Ekle</button>
+          <button type="button" disabled={!authorized} onClick={addDomain}>Ekle</button>
         </div>
 
         {domainError && <div className={styles.error} role="alert">{domainError}</div>}
@@ -176,7 +201,7 @@ export default function OperationalControlsPanel() {
           {domains.map(d => (
             <span className={styles.tag} key={d}>
               {d}
-              <button type="button" aria-label={`${d} kaldır`} onClick={() => removeDomain(d)}>×</button>
+              <button type="button" disabled={!authorized} aria-label={`${d} kaldır`} onClick={() => removeDomain(d)}>×</button>
             </span>
           ))}
         </div>
@@ -196,6 +221,7 @@ export default function OperationalControlsPanel() {
           </div>
           <button
             type="button"
+            disabled={!authorized}
             aria-pressed={liveNotifyDraft}
             onClick={() => {
               const nextVal = !liveNotifyDraft;
@@ -216,6 +242,7 @@ export default function OperationalControlsPanel() {
           <label className="skip-link" htmlFor={channelId}>Bildirim kanalı</label>
           <select
             id={channelId}
+            disabled={!authorized}
             className={styles.select}
             value={channel}
             onChange={e => {
@@ -233,6 +260,7 @@ export default function OperationalControlsPanel() {
           <label className="skip-link" htmlFor={cooldownId}>Tekilleştirme süresi</label>
           <select
             id={cooldownId}
+            disabled={!authorized}
             className={styles.select}
             value={cooldownMin}
             onChange={e => {
@@ -250,6 +278,7 @@ export default function OperationalControlsPanel() {
           <label className={styles.checkItem}>
             <input
               type="checkbox"
+              disabled={!authorized}
               checked={events.approvalPending}
               onChange={e => {
                 const nextEv = {...events, approvalPending: e.target.checked};
@@ -262,6 +291,7 @@ export default function OperationalControlsPanel() {
           <label className={styles.checkItem}>
             <input
               type="checkbox"
+              disabled={!authorized}
               checked={events.agentError}
               onChange={e => {
                 const nextEv = {...events, agentError: e.target.checked};
@@ -274,6 +304,7 @@ export default function OperationalControlsPanel() {
           <label className={styles.checkItem}>
             <input
               type="checkbox"
+              disabled={!authorized}
               checked={events.budgetWarn}
               onChange={e => {
                 const nextEv = {...events, budgetWarn: e.target.checked};
@@ -286,6 +317,7 @@ export default function OperationalControlsPanel() {
           <label className={styles.checkItem}>
             <input
               type="checkbox"
+              disabled={!authorized}
               checked={events.securityHold}
               onChange={e => {
                 const nextEv = {...events, securityHold: e.target.checked};

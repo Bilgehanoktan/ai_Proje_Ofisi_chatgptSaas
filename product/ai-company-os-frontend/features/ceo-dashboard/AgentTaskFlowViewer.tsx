@@ -121,6 +121,38 @@ export default function AgentTaskFlowViewer({
   const [exportingFmt, setExportingFmt] = useState<string | null>(null);
   const [exportMsg, setExportMsg] = useState<string | null>(null);
   const [streamEvents, setStreamEvents] = useState<Array<{seq: number; event_type: string}>>([]);
+  const [streamUpdatedAt, setStreamUpdatedAt] = useState<string>('');
+  const [streamRefreshing, setStreamRefreshing] = useState(false);
+
+  const loadSseSnapshot = async () => {
+    if (!activeRecord?.directive_id) return;
+    setStreamRefreshing(true);
+    try {
+      const res = await fetch('/api/ceo/directives/stream?once=true&after_seq=0', {
+        method: 'GET',
+        cache: 'no-store',
+      });
+      if (!res.ok) return;
+      const raw = await res.text();
+      const parsed: Array<{seq: number; event_type: string}> = [];
+      for (const line of raw.split('\n')) {
+        if (line.startsWith('data:')) {
+          try {
+            const obj = JSON.parse(line.slice(5).trim()) as {seq?: number; event_type?: string};
+            if (obj.event_type) parsed.push({seq: Number(obj.seq ?? 0), event_type: obj.event_type});
+          } catch {
+            // ignore malformed SSE line
+          }
+        }
+      }
+      setStreamEvents(parsed.slice(-6));
+      setStreamUpdatedAt(new Date().toLocaleTimeString('tr-TR'));
+    } catch {
+      // non-blocking SSE snapshot
+    } finally {
+      setStreamRefreshing(false);
+    }
+  };
 
   useEffect(() => {
     if (!activeRecord?.directive_id) return;
@@ -144,7 +176,10 @@ export default function AgentTaskFlowViewer({
             }
           }
         }
-        if (!cancelled) setStreamEvents(parsed.slice(-6));
+        if (!cancelled) {
+          setStreamEvents(parsed.slice(-6));
+          setStreamUpdatedAt(new Date().toLocaleTimeString('tr-TR'));
+        }
       } catch {
         // non-blocking SSE snapshot
       }
@@ -342,12 +377,16 @@ export default function AgentTaskFlowViewer({
 
       {streamEvents.length > 0 && (
         <div className={styles.handoffStrip} data-testid="live-wave-stream-bar">
-          <strong>Canlı SSE Akışı:</strong>
+          <strong>Olay Anlık Kopyası (SSE):</strong>
           {streamEvents.map((ev, idx) => (
             <span key={`${ev.seq}-${ev.event_type}-${idx}`} className={styles.handoffChip}>
               #{ev.seq} {ev.event_type}
             </span>
           ))}
+          {streamUpdatedAt && <small style={{opacity: 0.8}}>Okuma: {streamUpdatedAt}</small>}
+          <button type="button" disabled={streamRefreshing} onClick={() => void loadSseSnapshot()}>
+            {streamRefreshing ? 'Yenileniyor…' : 'Akışı Yenile'}
+          </button>
         </div>
       )}
 

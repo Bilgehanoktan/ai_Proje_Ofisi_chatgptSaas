@@ -213,7 +213,7 @@ test('Faz 20 SSE stream, Critic review box, and MD/CSV/PDF export buttons are wi
   assert.match(viewer, /\/api\/ceo\/operations\/artifacts\/export/);
 });
 
-test('Persistent 18-department roster removes one-off hire button and dev office buttons', () => {
+test('Persistent 18-department roster removes one-off hire button and preserves authorized office route button', () => {
   const catalog = fs.readFileSync(
     path.join(ROOT, 'features/ceo-dashboard/AgentCatalog267Panel.tsx'),
     'utf8'
@@ -228,8 +228,45 @@ test('Persistent 18-department roster removes one-off hire button and dev office
   );
   assert.doesNotMatch(catalog, /data-testid="hire-18-leads-button"/);
   assert.match(catalog, /data-testid="catalog-persistent-roster-pill"/);
-  assert.doesNotMatch(office, /data-testid="r05-route-button"/);
+  assert.match(office, /data-testid="r05-route-button"/);
   assert.match(office, /aios\.office\.renderMode/);
   assert.match(atrium, /aios\.atrium\.prefs/);
   assert.doesNotMatch(atrium, /\bfetch\s*\(/);
+});
+
+test('Audit P0/P1/P2 fixes: auth-gated UI controls, epoch events, filtered project selection, and HQ wave limits', () => {
+  const controls = fs.readFileSync(path.join(ROOT, 'features/ceo-dashboard/OperationalControlsPanel.tsx'), 'utf8');
+  const worktype = fs.readFileSync(path.join(ROOT, 'features/ceo-dashboard/WorkTypeRunnerPanel.tsx'), 'utf8');
+  const suite = fs.readFileSync(path.join(ROOT, 'features/ceo-dashboard/OperationsSuitePanel.tsx'), 'utf8');
+  const events = fs.readFileSync(path.join(ROOT, 'features/ceo-dashboard/LiveEventsPanel.tsx'), 'utf8');
+  const projects = fs.readFileSync(path.join(ROOT, 'features/ceo-dashboard/LiveProjectsPanel.tsx'), 'utf8');
+  const hqDock = fs.readFileSync(path.join(ROOT, 'features/office/hq/HqOperationsDock.tsx'), 'utf8');
+  const viewer = fs.readFileSync(path.join(ROOT, 'features/ceo-dashboard/AgentTaskFlowViewer.tsx'), 'utf8');
+
+  // P0-2: controls disabled until authenticated session loads
+  assert.match(controls, /const \[authorized, setAuthorized\] = useState\(false\)/);
+  assert.match(controls, /disabled=\{!authorized\}/);
+  assert.match(worktype, /const \[authorized, setAuthorized\] = useState\(false\)/);
+  assert.match(worktype, /disabled=\{!authorized \|\| running/);
+  assert.match(suite, /const \[authorized, setAuthorized\] = useState\(false\)/);
+  assert.match(suite, /disabled=\{!authorized\}/);
+
+  // P1 Events: reads completed_directives and normalizes numeric epoch timestamps
+  assert.match(events, /completed_directives/);
+  assert.match(events, /created_at_epoch/);
+  assert.match(events, /completed_at_epoch/);
+  assert.match(events, /data-testid="live-events-count-pill"/);
+
+  // P2 Projects: fallback reads completed_directives and selectedDirective derives from filteredDirectives
+  assert.match(projects, /h\.completed_directives/);
+  assert.match(projects, /if \(filteredDirectives\.length === 0\) return null/);
+
+  // P1 HQ Dock: quota bounded by session dispatch_limits and 202 HOLD handled separately
+  assert.match(hqDock, /dispatch_limits\?\.max_parallel/);
+  assert.match(hqDock, /max=\{maxParallel\}/);
+  assert.match(hqDock, /res\.status === 202 \|\| data\?\.outcome === 'HOLD'/);
+  assert.match(hqDock, /data-testid="hq-wave-hold-notice"/);
+
+  // P2 Viewer: explicit SSE snapshot timestamp and refresh action
+  assert.match(viewer, /Akışı Yenile/);
 });

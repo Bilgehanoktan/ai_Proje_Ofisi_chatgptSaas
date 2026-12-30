@@ -62,6 +62,7 @@ class CeoCommandService:
     operation_plans: list[dict[str, Any]] = field(default_factory=list)
     live_events: list[dict[str, Any]] = field(default_factory=list)
     _live_event_seq: int = 0
+    operations_state: dict[str, Any] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
         # Bind the 8 already-bootstrapped active multi-floor agents to their catalog entries
@@ -922,8 +923,12 @@ class CeoCommandService:
         router: LocalModelGatewayRouter,
         model_name: str,
         blueprint: str | None = None,
+        total_budget_micro_usd: int = 40_000,
+        workitem_id: str | None = None,
         concurrent_run_quota: int = 3,
         max_output_tokens_per_stage: int = 160,
+        agent_budget_limit_micro_usd: int | None = None,
+        task_budget_limit_micro_usd: int | None = None,
     ) -> dict[str, Any]:
         """Run a linked H01 revision pass on an existing directive with explicit feedback."""
         note = revision_note.strip() if isinstance(revision_note, str) else ""
@@ -941,11 +946,15 @@ class CeoCommandService:
         return self.dispatch_ceo_directive(
             directive=parent_directive,
             priority=parent_priority,
+            total_budget_micro_usd=total_budget_micro_usd,
             blueprint=parent_blueprint,
             router=router,
             model_name=model_name,
+            workitem_id=workitem_id,
             concurrent_run_quota=concurrent_run_quota,
             max_output_tokens_per_stage=max_output_tokens_per_stage,
+            agent_budget_limit_micro_usd=agent_budget_limit_micro_usd,
+            task_budget_limit_micro_usd=task_budget_limit_micro_usd,
             revision_of_directive_id=directive_id,
             revision_note=note,
             revision_number=next_rev,
