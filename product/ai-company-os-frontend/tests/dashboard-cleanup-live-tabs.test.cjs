@@ -28,17 +28,20 @@ test('Faz 1: ExecutiveSectionOverview removes stale PG pending labels', () => {
   assert.doesNotMatch(src, /PG Testi Bekliyor/);
 });
 
-test('Faz 2: Dashboard mounts live panels for WorkType, Hedefler, and Olaylar', () => {
+test('Faz 2: Dashboard mounts live panels for WorkType, Hedefler, Olaylar, and Projects', () => {
   const src = read('features/ceo-dashboard/Dashboard.tsx');
   assert.match(src, /currentView==='WorkType'&&<WorkTypeRunnerPanel/);
   assert.match(src, /currentView==='Hedefler'&&<CompanyGoalsPanel/);
   assert.match(src, /currentView==='Olaylar'&&<LiveEventsPanel/);
+  assert.match(src, /workSection==='projects'&&<><LiveProjectsPanel/);
+  assert.match(src, /\{showDebug&&<details className="legacy-drawer"><summary><span>Eski D0 Proje Stüdyosu/);
 });
 
-test('Faz 2: WorkTypeRunnerPanel, CompanyGoalsPanel, and LiveEventsPanel enforce live endpoints and fail-closed guards', () => {
+test('Faz 2: WorkTypeRunnerPanel, CompanyGoalsPanel, LiveEventsPanel, and LiveProjectsPanel enforce live endpoints and fail-closed guards', () => {
   const workType = read('features/ceo-dashboard/WorkTypeRunnerPanel.tsx');
   const goals = read('features/ceo-dashboard/CompanyGoalsPanel.tsx');
   const events = read('features/ceo-dashboard/LiveEventsPanel.tsx');
+  const projects = read('features/ceo-dashboard/LiveProjectsPanel.tsx');
 
   assert.match(workType, /\/api\/ceo\/directives\/dispatch/);
   assert.match(workType, /\/api\/ceo\/operations\/playbooks/);
@@ -53,4 +56,9 @@ test('Faz 2: WorkTypeRunnerPanel, CompanyGoalsPanel, and LiveEventsPanel enforce
   assert.match(events, /\/api\/office\/events\?since_seq=0/);
   assert.match(events, /\/api\/office\/multi-agent\/runs/);
   assert.match(events, /\/api\/ceo\/history/);
+
+  assert.match(projects, /\/api\/ceo\/directives\?limit=24/);
+  assert.match(projects, /\/api\/ceo\/history/);
+  assert.match(projects, /\/api\/office\/multi-agent\/runs/);
+  assert.match(projects, /\/api\/ceo\/operations\/playbooks/);
 });
