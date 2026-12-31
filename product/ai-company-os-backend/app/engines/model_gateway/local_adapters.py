@@ -344,6 +344,121 @@ class LocalModelGatewayRouter:
         return res
 
 
+class DynamicLocalTieredAdapter:
+    """Stage 8: 16 GB RAM / RTX 4070 8 GB VRAM dynamic 3B/7B stage router over shared ModelGateway.
+
+    Routes fast/summary/lead stages to `qwen2.5-coder:3b` and technical/strategic specialist stages
+    to `qwen2.5-coder:7b` when installed locally, with automatic fallback to `3b` and zero cloud spend.
+    """
+
+    def __init__(
+        self,
+        *,
+        delegate: ModelAdapter,
+        fast_model: str = "qwen2.5-coder:3b",
+        specialist_model: str = "qwen2.5-coder:7b",
+        task_model_map: dict[str, str] | None = None,
+        available_models: list[str] | None = None,
+    ) -> None:
+        self.delegate = delegate
+        self.provider = delegate.provider
+        self.micro_usd_per_token = delegate.micro_usd_per_token
+        self.fast_model = fast_model
+        self.specialist_model = specialist_model
+        self.task_model_map: dict[str, str] = dict(task_model_map or {})
+        self._available_models: set[str] | None = set(available_models) if available_models is not None else None
+
+    def _resolve_available_models(self) -> set[str]:
+        if self._available_models is not None:
+            return self._available_models
+        if isinstance(self.delegate, OllamaLocalAdapter):
+            try:
+                self._available_models = set(self.delegate.list_local_models(timeout_seconds=2.5))
+                return self._available_models
+            except ModelAdapterError:
+                self._available_models = {self.fast_model}
+                return self._available_models
+        # Mock or synthetic test delegate simulates both local tiers cleanly
+        self._available_models = {self.fast_model, self.specialist_model}
+        return self._available_models
+
+    def select_model_for_task(self, task_id: str) -> str:
+        tid = (task_id or "").strip().lower()
+        preferred = self.task_model_map.get(task_id)
+        if not preferred:
+            if any(k in tid for k in ("report", "summary", "synthesis", "triage", "routine", "lead_")):
+                preferred = self.fast_model
+            elif any(k in tid for k in ("spec_", "plan", "eng", "sec", "fin", "arch", "analysis")):
+                preferred = self.specialist_model
+            else:
+                preferred = self.fast_model
+
+        available = self._resolve_available_models()
+        if preferred in available:
+            return preferred
+        # Match prefix tag if Ollama returns :latest or minor tag suffix
+        base = preferred.split(":")[0]
+        if any(m == preferred or m.startswith(preferred) for m in available):
+            return preferred
+        if any(m.startswith(self.fast_model) for m in available):
+            return self.fast_model
+        if any(m.startswith(base) for m in available):
+            return next(sorted(m for m in available if m.startswith(base)))
+        return self.fast_model
+
+    def invoke(self, request: AdapterInvocationRequest) -> AdapterInvocationResult:
+        request.validate()
+        chosen = self.select_model_for_task(request.task_id)
+        effective_name = f"mock:{chosen}" if isinstance(self.delegate, MockModelAdapter) else chosen
+        tiered_req = AdapterInvocationRequest(
+            tenant_id=request.tenant_id,
+            project_id=request.project_id,
+            workitem_id=request.workitem_id,
+            task_id=request.task_id,
+            prompt=request.prompt,
+            system_prompt=request.system_prompt,
+            model_name=effective_name,
+            max_output_tokens=request.max_output_tokens,
+            max_budget_micro_usd=request.max_budget_micro_usd,
+            timeout_seconds=request.timeout_seconds,
+        )
+        try:
+            return self.delegate.invoke(tiered_req)
+        except ModelAdapterError:
+            if chosen == self.fast_model or isinstance(self.delegate, MockModelAdapter):
+                raise
+            # Graceful 7B -> 3B fallback under 16 GB RAM / 8 GB VRAM pressure
+            fb_req = AdapterInvocationRequest(
+                tenant_id=request.tenant_id,
+                project_id=request.project_id,
+                workitem_id=request.workitem_id,
+                task_id=request.task_id,
+                prompt=request.prompt,
+                system_prompt=request.system_prompt,
+                model_name=self.fast_model,
+                max_output_tokens=request.max_output_tokens,
+                max_budget_micro_usd=request.max_budget_micro_usd,
+                timeout_seconds=request.timeout_seconds,
+            )
+            fb_res = self.delegate.invoke(fb_req)
+            return AdapterInvocationResult(
+                provider=fb_res.provider,
+                model_name=fb_res.model_name,
+                output_text=fb_res.output_text,
+                input_tokens=fb_res.input_tokens,
+                output_tokens=fb_res.output_tokens,
+                estimated_cost_micro_usd=fb_res.estimated_cost_micro_usd,
+                latency_ms=fb_res.latency_ms,
+                is_mock=fb_res.is_mock,
+                is_real_local_model=fb_res.is_real_local_model,
+                provenance_digest=fb_res.provenance_digest,
+                reason=f"TIER_FALLBACK_3B:{fb_res.reason}",
+                fallback_used=True,
+                spend_allowed=False,
+                external_egress=False,
+            )
+
+
 APPROVED_CLOUD_PROVIDERS = frozenset({"openai", "anthropic", "google_gemini"})
 
 

@@ -11,6 +11,7 @@ Exposes:
 """
 from __future__ import annotations
 
+from dataclasses import asdict
 import json
 import os
 import pathlib
@@ -576,4 +577,236 @@ def ceo_resolve_decision(session: Session, decision_id: str, body: dict[str, Any
         _sync_archive_on_approve(res.get("decision", {}), ceo_principal_id)
         return JSONResponse(res, status_code=200, headers=_NO_STORE)
     except MultiFloorEngineError as exc:
+        return _err(exc)
+
+
+# ------------------------------------------------------------------
+# Faz A (Stages 2-5 & 8): AI CEO Autonomy Policy, Auto-Plan & Execution
+# ------------------------------------------------------------------
+def _load_session_playbooks_for_ai_ceo(session: Session) -> list[dict[str, Any]]:
+    try:
+        from app.api.ceo_operations_router import _load_playbooks, _session_tenant_id
+
+        tid = _session_tenant_id(session)
+        return _load_playbooks(session).list_playbooks(tenant_id=tid)
+    except Exception:
+        return []
+
+
+@router.get("/ai-ceo/policy")
+def ceo_get_ai_ceo_policy(session: Session) -> JSONResponse:
+    return JSONResponse(
+        {"source": "live_backend", **session.ceo.get_ai_ceo_policy_view()},
+        status_code=200,
+        headers=_NO_STORE,
+    )
+
+
+@router.post("/ai-ceo/policy")
+@transactional
+def ceo_update_ai_ceo_policy(session: Session, body: dict[str, Any]) -> JSONResponse:
+    if not isinstance(body, dict):
+        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
+    if body.get("actor_principal_id", session.principal) != session.principal:
+        raise HTTPException(403, "PRINCIPAL_MISMATCH")
+    reset_defaults = body.get("reset_defaults", False) is True
+    toggles = body.get("toggles")
+    if not reset_defaults and not isinstance(toggles, dict):
+        return JSONResponse({"outcome": "REJECTED", "reason": "TOGGLES_DICT_OR_RESET_REQUIRED"}, status_code=422, headers=_NO_STORE)
+    try:
+        updated = session.ceo.update_ai_ceo_policy(
+            actor_principal_id=session.principal,
+            updates=toggles if isinstance(toggles, dict) else None,
+            reset_defaults=reset_defaults,
+        )
+        return JSONResponse({"outcome": "POLICY_UPDATED", **updated}, status_code=200, headers=_NO_STORE)
+    except MultiFloorEngineError as exc:
+        session.rejected = True
+        return _err(exc)
+
+
+@router.post("/ai-ceo/plan")
+def ceo_plan_goal_as_ai_ceo(session: Session, body: dict[str, Any]) -> JSONResponse:
+    if not isinstance(body, dict):
+        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
+    goal = body.get("goal", "")
+    if type(goal) is not str or len(goal.strip()) < 3 or len(goal.strip()) > 2000:
+        return JSONResponse({"outcome": "REJECTED", "reason": "AI_CEO_GOAL_REQUIRED"}, status_code=422, headers=_NO_STORE)
+    limits = session.dispatch_limits
+    skills = session.report_skills or frozenset({"skill_analysis", "skill_report"})
+    playbooks = _load_session_playbooks_for_ai_ceo(session)
+    try:
+        plan = session.ceo.plan_goal_as_ai_ceo(
+            goal=goal.strip(),
+            max_parallel=limits["max_parallel"],
+            max_stage_tokens=limits["max_stage_tokens"],
+            available_playbooks=playbooks,
+            allowed_skills=skills,
+        )
+        return JSONResponse({"outcome": "PLANNED", **plan}, status_code=200, headers=_NO_STORE)
+    except MultiFloorEngineError as exc:
+        return _err(exc)
+
+
+@router.post("/ai-ceo/execute")
+@transactional
+def ceo_execute_goal_as_ai_ceo(session: Session, body: dict[str, Any]) -> JSONResponse:
+    if not isinstance(body, dict):
+        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
+    goal = body.get("goal", "")
+    if type(goal) is not str or len(goal.strip()) < 3 or len(goal.strip()) > 2000:
+        return JSONResponse({"outcome": "REJECTED", "reason": "AI_CEO_GOAL_REQUIRED"}, status_code=422, headers=_NO_STORE)
+
+    raw_mode = str(body.get("mode", "auto_local")).lower().strip()
+    mode = normalize_execution_mode(raw_mode)
+    if mode is None:
+        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_MODE_ALLOWED_AUTO_LOCAL_OLLAMA_CMUX_OR_MOCK"}, status_code=422, headers=_NO_STORE)
+
+    limits = session.dispatch_limits
+    budget = body.get("total_budget_micro_usd", min(40000, session.max_budget))
+    if type(budget) is not int or not 100 <= budget <= min(500000, session.max_budget):
+        raise HTTPException(403, "BUDGET_LIMIT")
+    if session.hold:
+        return JSONResponse(
+            {"outcome": "HOLD", "workitem_id": session.workitem_id, "spend_allowed": False},
+            status_code=202,
+            headers=_NO_STORE,
+        )
+    attachments = body.get("attachments")
+    if attachments is not None and not isinstance(attachments, list):
+        return JSONResponse({"outcome": "REJECTED", "reason": "DOC_ATTACHMENTS_INVALID"}, status_code=422, headers=_NO_STORE)
+
+    try:
+        from app.engines.model_gateway.local_adapters import DynamicLocalTieredAdapter
+
+        if mode == "mock":
+            gateway = LocalModelGatewayRouter(primary=DynamicLocalTieredAdapter(delegate=MockModelAdapter()))
+            model_name = "mock:auto-3b-7b"
+        else:
+            gateway, mode, model_name = resolve_execution_gateway(
+                mode,
+                model_name=body.get("model_name"),
+                ollama_factory=_resolve_ollama_adapter,
+            )
+
+        skills = session.report_skills or frozenset({"skill_analysis", "skill_report"})
+        playbooks = _load_session_playbooks_for_ai_ceo(session)
+        res = session.ceo.execute_goal_as_ai_ceo(
+            goal=goal.strip(),
+            router=gateway,
+            model_name=model_name,
+            workitem_id=session.workitem_id,
+            max_parallel=limits["max_parallel"],
+            max_stage_tokens=limits["max_stage_tokens"],
+            total_budget_micro_usd=budget,
+            agent_budget_limit_micro_usd=session.max_agent_budget,
+            task_budget_limit_micro_usd=session.max_task_budget,
+            available_playbooks=playbooks,
+            allowed_skills=skills,
+            attachments=attachments,
+        )
+        if session.report_skills:
+            world = session.ceo.world
+            report = res["workflow_run"]
+            agent_id = "agent-orchestrator-0"
+            agent = world.agents[agent_id]
+            try:
+                stats = CanonicalToolGateway().invoke_with_grant(
+                    tenant_id=world.tenant_id,
+                    agent_id=agent_id,
+                    grant_active=agent.get("grant_active") is True,
+                    dec22a_admitted=agent.get("dec22a_admitted") is True,
+                    allowed_skills=session.report_skills,
+                    tool_name="text_stats",
+                    args={"text": report["final_report"]},
+                )
+            except ToolSandboxError:
+                raise HTTPException(403, "REPORT_TOOL_DENIED") from None
+            res["report_statistics"] = stats["output"]
+            world._write_audit(
+                entity_type="WORKITEM",
+                entity_id=report["workitem_id"],
+                action="REPORT_TOOL",
+                actor_principal_id=agent_id,
+                reason="text_stats",
+                details=stats["audit"],
+            )
+        _sync_operations_meter(res.get("workflow_run", {}).get("stages", []))
+        _sync_archive_on_dispatch(res)
+        return JSONResponse(res, status_code=200, headers=_NO_STORE)
+    except ModelAdapterError as exc:
+        session.rejected = True
+        return JSONResponse({"outcome": "HOLD", "reason": exc.code, "spend_allowed": False}, status_code=503, headers=_NO_STORE)
+    except ExecutionCoordinatorError as exc:
+        session.rejected = True
+        return JSONResponse({"outcome": "DENIED", "reason": exc.code, "spend_allowed": False}, status_code=400, headers=_NO_STORE)
+    except MultiFloorEngineError as exc:
+        session.rejected = True
+        return _err(exc)
+
+
+# ------------------------------------------------------------------
+# Faz B (Stages 6 & 7): Proactive AI CEO Operations & Unified H01 Queue
+# ------------------------------------------------------------------
+def _build_unified_queue_for_session(session: Session) -> dict[str, Any]:
+    from app.api.ceo_operations_router import _build_state_payload
+    from app.core.orchestrator.ai_ceo_autonomy import build_unified_h01_approval_queue
+
+    ops_payload = _build_state_payload(session)
+    decisions_list = session.ceo.list_decisions(status_filter="ALL").get("items", [])
+    return build_unified_h01_approval_queue(
+        decisions=decisions_list,
+        advisor_proposals=ops_payload.get("advisor_proposals") or [],
+        comms_drafts=(ops_payload.get("comms_drafts") or {}).get("items") or [],
+        authority_guard=ops_payload.get("authority_guard"),
+    )
+
+
+@router.get("/ai-ceo/approval-queue")
+def ceo_get_unified_h01_approval_queue(session: Session) -> JSONResponse:
+    queue = _build_unified_queue_for_session(session)
+    return JSONResponse({"source": "live_backend", **queue}, status_code=200, headers=_NO_STORE)
+
+
+@router.get("/ai-ceo/briefing")
+def ceo_get_ai_ceo_briefing(session: Session) -> JSONResponse:
+    from app.core.orchestrator.ai_ceo_autonomy import PROACTIVE_TRIGGER_SPECS
+
+    queue = _build_unified_queue_for_session(session)
+    briefing = session.ceo.get_ai_ceo_executive_briefing(
+        pending_queue_count_override=int(queue.get("pending_count", 0))
+    )
+    return JSONResponse(
+        {
+            "source": "live_backend",
+            "briefing": briefing,
+            "pending_queue_preview": [i for i in queue.get("items", []) if i.get("is_pending")][:5],
+            "proactive_triggers": [asdict(t) for t in PROACTIVE_TRIGGER_SPECS],
+            "operations_halted": session.ceo.operations_halted,
+            "halt_reason": session.ceo.halt_reason,
+        },
+        status_code=200,
+        headers=_NO_STORE,
+    )
+
+
+@router.post("/ai-ceo/proactive/trigger")
+@transactional
+def ceo_trigger_proactive_ai_ceo_event(session: Session, body: dict[str, Any]) -> JSONResponse:
+    if not isinstance(body, dict):
+        return JSONResponse({"outcome": "REJECTED", "reason": "INVALID_BODY"}, status_code=422, headers=_NO_STORE)
+    trigger_id = body.get("trigger_id", "")
+    if type(trigger_id) is not str or not trigger_id.strip():
+        return JSONResponse({"outcome": "REJECTED", "reason": "PROACTIVE_TRIGGER_ID_REQUIRED"}, status_code=422, headers=_NO_STORE)
+    ctx = body.get("context")
+    if ctx is not None and not isinstance(ctx, dict):
+        return JSONResponse({"outcome": "REJECTED", "reason": "PROACTIVE_CONTEXT_INVALID"}, status_code=422, headers=_NO_STORE)
+    try:
+        res = session.ceo.trigger_proactive_ai_ceo_event(
+            trigger_id=trigger_id.strip(),
+            context=ctx,
+        )
+        return JSONResponse(res, status_code=200, headers=_NO_STORE)
+    except MultiFloorEngineError as exc:
+        session.rejected = True
         return _err(exc)

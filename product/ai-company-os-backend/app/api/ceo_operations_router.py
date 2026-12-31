@@ -1028,8 +1028,20 @@ def get_technical_audit_control_center(
         workflow_runs = list(world.workflow_runs)
         outbox_events = list(world.outbox[-100:])
 
-    directives = [asdict(d) if hasattr(d, "__dataclass_fields__") else dict(d) for d in getattr(session.ceo, "directives", [])]
-    decisions = [asdict(d) if hasattr(d, "__dataclass_fields__") else dict(d) for d in getattr(session.ceo, "decisions", [])]
+    raw_directives = getattr(session.ceo, "directives", [])
+    raw_decisions = getattr(session.ceo, "decisions", [])
+    iter_directives = raw_directives.values() if isinstance(raw_directives, dict) else raw_directives
+    iter_decisions = raw_decisions.values() if isinstance(raw_decisions, dict) else raw_decisions
+    directives = [
+        asdict(d) if hasattr(d, "__dataclass_fields__") else dict(d)
+        for d in iter_directives
+        if isinstance(d, dict) or hasattr(d, "__dataclass_fields__")
+    ]
+    decisions = [
+        asdict(d) if hasattr(d, "__dataclass_fields__") else dict(d)
+        for d in iter_decisions
+        if isinstance(d, dict) or hasattr(d, "__dataclass_fields__")
+    ]
 
     projection = build_technical_audit_projection(
         agents=agents,

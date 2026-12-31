@@ -644,6 +644,8 @@ class CeoCommandService:
         revision_note: str | None = None,
         revision_number: int = 1,
         attachments: list[dict[str, Any]] | None = None,
+        custom_task_specs_override: list[tuple[str, str, tuple[str, ...], str]] | None = None,
+        ai_ceo_plan_metadata: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         """Execute a CEO strategic directive across active floors and generate a CEO-03 Decision Box item."""
         if self.operations_halted:
@@ -673,8 +675,8 @@ class CeoCommandService:
         attachments_ctx = format_attachments_context(sanitized_attachments) if sanitized_attachments else None
 
         recommended = recommend_specialists_for_directive(directive.strip(), limit=6)
-        custom_specs = None
-        if blueprint == "dynamic":
+        custom_specs = custom_task_specs_override
+        if custom_specs is None and blueprint == "dynamic":
             from app.core.orchestrator.agent_catalog_267 import decompose_directive_to_tasks, match_specialist_for_task
             raw_tasks = decompose_directive_to_tasks(directive.strip())
             custom_specs = []
@@ -827,6 +829,7 @@ class CeoCommandService:
                 "qa_verdict": run_res["qa_verdict"],
                 "final_report": final_report_text,
                 "created_at_epoch": _now_epoch(),
+                "ai_ceo_plan": deepcopy(ai_ceo_plan_metadata) if ai_ceo_plan_metadata else None,
                 "spend_allowed": False,
                 "external_egress": False,
             }
@@ -997,7 +1000,7 @@ class CeoCommandService:
                     decision="CONFLICT",
                 )
             valid_opts = {o["id"] for o in d["options"]}
-            if chosen_option == "APPROVE_DELIVERABLE":
+            if chosen_option == "APPROVE_DELIVERABLE" and d.get("category", "DELIVERABLE_SIGNOFF") == "DELIVERABLE_SIGNOFF":
                 source = next((run for run in self.world.workflow_runs
                                if run["workitem_id"] == d["source_ref"]), None)
                 if not source or source.get("qa_verdict", {}).get("verdict") != "PASS":
@@ -1008,6 +1011,22 @@ class CeoCommandService:
                 raise MultiFloorEngineError("CEO_PRINCIPAL_REQUIRED", status_code=403)
             if not rationale or len(rationale.strip()) < 3:
                 raise MultiFloorEngineError("CEO_DECISION_RATIONALE_REQUIRED", status_code=422)
+
+            hired_on_approval: list[str] = []
+            if "APPROVE" in chosen_option and d.get("category") == "A3_STAFFING_PROPOSAL":
+                for cat_id in d.get("recommended_catalog_ids") or []:
+                    try:
+                        hired_res = self.hire_catalog_agent(
+                            catalog_id=str(cat_id),
+                            approver_principal_id=ceo_principal_id.strip(),
+                        )
+                        aid = hired_res.get("agent_instance_id")
+                        if aid:
+                            hired_on_approval.append(str(aid))
+                    except MultiFloorEngineError:
+                        continue
+                if hired_on_approval:
+                    d["hired_agent_ids"] = hired_on_approval
 
             if chosen_option == "DEFER_HOLD":
                 d["revision"] = int(d["revision"]) + 1
@@ -1322,3 +1341,354 @@ class CeoCommandService:
                 })
             items.sort(key=lambda x: (-x["runs"], -x["approval_rate_pct"]))
             return {"total_agents_measured": len(items), "items": items}
+
+    # ------------------------------------------------------------------
+    # Faz A (Stages 2-5 & 8): AI CEO Autonomy Matrix & Hierarchical Execution
+    # ------------------------------------------------------------------
+    def get_ai_ceo_toggles(self) -> dict[str, bool]:
+        from app.core.orchestrator.ai_ceo_autonomy import normalize_autonomy_toggles
+
+        with self._lock:
+            saved = self.operations_state.get("ai_ceo_toggles") if isinstance(self.operations_state, dict) else None
+            return normalize_autonomy_toggles(saved)
+
+    def get_ai_ceo_policy_view(self) -> dict[str, Any]:
+        from app.core.orchestrator.ai_ceo_autonomy import serialize_policy_view
+
+        with self._lock:
+            return serialize_policy_view(
+                toggles=self.get_ai_ceo_toggles(),
+                active_agents=self.world.agents,
+                hired_catalog_map=self.hired_catalog_map,
+            )
+
+    def update_ai_ceo_policy(
+        self,
+        *,
+        actor_principal_id: str,
+        updates: dict[str, Any] | None = None,
+        reset_defaults: bool = False,
+    ) -> dict[str, Any]:
+        from app.core.orchestrator.ai_ceo_autonomy import (
+            AI_CEO_AGENT_ID,
+            CAPABILITY_BY_ID,
+            default_autonomy_toggles,
+            normalize_autonomy_toggles,
+        )
+
+        if not actor_principal_id or actor_principal_id == AI_CEO_AGENT_ID or actor_principal_id.startswith("agent-"):
+            raise MultiFloorEngineError("AI_CEO_SELF_ESCALATION_DENY", status_code=403)
+
+        with self._lock:
+            if not isinstance(self.operations_state, dict):
+                self.operations_state = {}
+            if reset_defaults:
+                next_toggles = default_autonomy_toggles()
+            else:
+                next_toggles = self.get_ai_ceo_toggles()
+                for cid, val in (updates or {}).items():
+                    spec = CAPABILITY_BY_ID.get(str(cid))
+                    if spec is None:
+                        raise MultiFloorEngineError(f"UNKNOWN_AI_CEO_CAPABILITY:{cid}", status_code=422)
+                    if type(val) is not bool:
+                        raise MultiFloorEngineError(f"INVALID_CAPABILITY_BOOL:{cid}", status_code=422)
+                    if (spec.level == "A4" or not spec.h01_configurable) and val is True:
+                        raise MultiFloorEngineError(f"A4_NON_DELEGABLE_AUTHORITY_DENY:{cid}", status_code=403)
+                    if spec.h01_configurable:
+                        next_toggles[spec.capability_id] = val
+                next_toggles = normalize_autonomy_toggles(next_toggles)
+
+            self.operations_state["ai_ceo_toggles"] = next_toggles
+            self.world._write_audit(
+                entity_type="AiCeoAutonomyPolicy",
+                entity_id=self.world.company_id,
+                action="UPDATE_AI_CEO_AUTONOMY_POLICY",
+                actor_principal_id=actor_principal_id,
+                approval_id=actor_principal_id,
+                reason="reset_defaults" if reset_defaults else "h01_policy_update",
+            )
+            return self.get_ai_ceo_policy_view()
+
+    def plan_goal_as_ai_ceo(
+        self,
+        *,
+        goal: str,
+        max_parallel: int = 4,
+        max_stage_tokens: int = 192,
+        available_playbooks: list[dict[str, Any]] | None = None,
+        allowed_skills: frozenset[str] = frozenset({"skill_analysis", "skill_report"}),
+    ) -> dict[str, Any]:
+        from app.core.orchestrator.ai_ceo_autonomy import (
+            build_hierarchical_ai_ceo_plan,
+            evaluate_ai_ceo_action,
+        )
+
+        if not isinstance(goal, str) or len(goal.strip()) < 3 or len(goal.strip()) > 2000:
+            raise MultiFloorEngineError("AI_CEO_GOAL_REQUIRED", status_code=422)
+
+        with self._lock:
+            toggles = self.get_ai_ceo_toggles()
+            plan_gate = evaluate_ai_ceo_action("auto_project_planning", toggles=toggles)
+            if not plan_gate.allowed:
+                raise MultiFloorEngineError(plan_gate.reason, status_code=403)
+            return build_hierarchical_ai_ceo_plan(
+                goal.strip(),
+                active_agents=self.world.agents,
+                hired_catalog_map=self.hired_catalog_map,
+                max_parallel=max_parallel,
+                max_stage_tokens=max_stage_tokens,
+                available_playbooks=available_playbooks,
+                allowed_skills=allowed_skills,
+                toggles=toggles,
+            )
+
+    def execute_goal_as_ai_ceo(
+        self,
+        *,
+        goal: str,
+        router: LocalModelGatewayRouter,
+        model_name: str,
+        workitem_id: str | None = None,
+        max_parallel: int = 4,
+        max_stage_tokens: int = 192,
+        total_budget_micro_usd: int = 40000,
+        agent_budget_limit_micro_usd: int | None = None,
+        task_budget_limit_micro_usd: int | None = None,
+        available_playbooks: list[dict[str, Any]] | None = None,
+        allowed_skills: frozenset[str] = frozenset({"skill_analysis", "skill_report"}),
+        attachments: list[dict[str, Any]] | None = None,
+    ) -> dict[str, Any]:
+        from app.core.orchestrator.ai_ceo_autonomy import evaluate_ai_ceo_action
+        from app.engines.model_gateway.local_adapters import DynamicLocalTieredAdapter
+
+        toggles = self.get_ai_ceo_toggles()
+        for req_cap in ("auto_project_planning", "auto_team_formation", "task_assignment_and_prioritization"):
+            gate = evaluate_ai_ceo_action(req_cap, toggles=toggles, within_policy_limits=True)
+            if not gate.allowed:
+                raise MultiFloorEngineError(gate.reason, status_code=403)
+
+        plan = self.plan_goal_as_ai_ceo(
+            goal=goal,
+            max_parallel=max_parallel,
+            max_stage_tokens=max_stage_tokens,
+            available_playbooks=available_playbooks,
+            allowed_skills=allowed_skills,
+        )
+
+        # Inject per-task 3B/7B model table if the router uses DynamicLocalTieredAdapter
+        if isinstance(router.primary, DynamicLocalTieredAdapter):
+            router.primary.task_model_map.update({
+                s["task_id"]: s["preferred_local_model"]
+                for s in plan["stage_model_plan"]
+            })
+
+        custom_specs = [
+            (t["task_id"], t["agent_id"], tuple(t["depends_on"]), t["stage_kind"])
+            for t in plan["custom_task_specs"]
+        ]
+        cls = plan["classification"]
+        effective_quota = max(1, min(max_parallel, int(plan["resource_profile"]["recommended_concurrent_quota"])))
+        effective_tokens = max(16, min(max_stage_tokens, int(plan["resource_profile"]["recommended_max_stage_tokens"])))
+
+        res = self.dispatch_ceo_directive(
+            directive=goal.strip(),
+            priority=cls["priority"],
+            blueprint="dynamic_delegation",
+            router=router,
+            model_name=model_name,
+            concurrent_run_quota=effective_quota,
+            max_output_tokens_per_stage=effective_tokens,
+            total_budget_micro_usd=total_budget_micro_usd,
+            workitem_id=workitem_id,
+            agent_budget_limit_micro_usd=agent_budget_limit_micro_usd,
+            task_budget_limit_micro_usd=task_budget_limit_micro_usd,
+            attachments=attachments,
+            custom_task_specs_override=custom_specs,
+            ai_ceo_plan_metadata=plan,
+        )
+
+        # Emit A3 Staffing Proposal to H01 Decision Box when ideal catalog specialists aren't yet admitted
+        a3_decisions: list[dict[str, Any]] = []
+        gaps = plan.get("a3_staffing_recommendations") or []
+        staff_gate = evaluate_ai_ceo_action("staffing_recommendations", toggles=toggles)
+        roster_gate = evaluate_ai_ceo_action("permanent_roster_change", toggles=toggles)
+        if gaps and staff_gate.allowed and not roster_gate.allowed:
+            with self._lock:
+                wi = res["workflow_run"]["workitem_id"]
+                staff_dec_id = f"dec-a3-staffing-{wi}"
+                gap_names = ", ".join(f"{g['display_name']} ({g['department_name']})" for g in gaps[:4])
+                staff_item = {
+                    "decision_id": staff_dec_id,
+                    "title": f"[A3 Kadro Önerisi] {len(gaps)} uzman katalogdan kalıcı atama bekliyor",
+                    "category": "A3_STAFFING_PROPOSAL",
+                    "autonomy_level": "A3",
+                    "risk_level": "LOW",
+                    "status": "PENDING_H01",
+                    "revision": 1,
+                    "source_ref": wi,
+                    "directive_id": res["directive_record"]["directive_id"],
+                    "recommended_catalog_ids": [g["catalog_id"] for g in gaps],
+                    "summary": (
+                        f"AI CEO görevi mevcut yetkili kadroyla tamamladı; gelecekteki benzer hedeflerde doğrudan görevlendirme için "
+                        f"şu uzmanların kalıcı DEC-22A onayı öneriliyor: {gap_names}."
+                    ),
+                    "options": [
+                        {"id": "APPROVE_A3_STAFFING", "label": "Kadro önerisini onayla ve katalogdan ata (H01)"},
+                        {"id": "DEFER_HOLD", "label": "Mevcut kadroyla devam et (Beklet)"},
+                        {"id": "REJECT_PROPOSAL", "label": "Kadro önerisini reddet"},
+                    ],
+                    "evidence_digest": _digest({"workitem_id": wi, "gaps": [g["catalog_id"] for g in gaps]}),
+                    "created_at_epoch": _now_epoch(),
+                    "resolved_at_epoch": None,
+                    "resolved_by": None,
+                    "chosen_option": None,
+                    "rationale": None,
+                    "auto_signed": False,
+                    "spend_impact_usd": 0,
+                }
+                self.decisions[staff_dec_id] = staff_item
+                a3_decisions.append(deepcopy(staff_item))
+
+        # Stage 6: Automatically fire post-execution proactive trigger (0 extra LLM tokens)
+        qa_verdict = str(res.get("workflow_run", {}).get("qa_verdict", {}).get("verdict", "PASS")).upper()
+        auto_trigger = "task_completed" if qa_verdict == "PASS" else "qa_failed"
+        try:
+            self.trigger_proactive_ai_ceo_event(
+                trigger_id=auto_trigger,
+                context={
+                    "subject": goal.strip()[:160],
+                    "workitem_id": res["workflow_run"]["workitem_id"],
+                    "department_slug": (cls.get("target_departments") or ["operations"])[0],
+                },
+            )
+        except MultiFloorEngineError:
+            pass
+
+        return {
+            **res,
+            "ai_ceo_plan": plan,
+            "a3_escalations": a3_decisions,
+        }
+
+    # ------------------------------------------------------------------
+    # Faz B (Stages 6 & 7): Proactive Event Dispatcher & Live Briefing
+    # ------------------------------------------------------------------
+    def _proactive_log(self) -> list[dict[str, Any]]:
+        if not isinstance(self.operations_state, dict):
+            self.operations_state = {}
+        raw = self.operations_state.get("proactive_event_log")
+        if not isinstance(raw, list):
+            raw = []
+            self.operations_state["proactive_event_log"] = raw
+        return raw
+
+    def trigger_proactive_ai_ceo_event(
+        self,
+        *,
+        trigger_id: str,
+        context: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        from app.core.orchestrator.ai_ceo_autonomy import AI_CEO_AGENT_ID, evaluate_proactive_event
+
+        now = _now_epoch()
+        with self._lock:
+            toggles = self.get_ai_ceo_toggles()
+            try:
+                outcome = evaluate_proactive_event(
+                    trigger_id,
+                    context=context,
+                    toggles=toggles,
+                    active_agents=self.world.agents,
+                    now_epoch=now,
+                )
+            except ValueError as exc:
+                raise MultiFloorEngineError(str(exc), status_code=422) from None
+
+            log = self._proactive_log()
+            event_id = f"proactive-{len(log) + 1}-{now}"
+            record = {"event_id": event_id, **outcome}
+            created_decision: dict[str, Any] | None = None
+
+            draft = outcome.get("h01_decision_draft")
+            if isinstance(draft, dict):
+                dec_id = f"dec-{outcome['trigger_id'].replace('_', '-')}-{len(self.decisions) + 1}-{now}"
+                dec_item = {
+                    "decision_id": dec_id,
+                    "title": draft["title"],
+                    "category": draft["category"],
+                    "autonomy_level": draft["autonomy_level"],
+                    "risk_level": draft["risk_level"],
+                    "status": "PENDING_H01",
+                    "revision": 1,
+                    "source_ref": event_id,
+                    "directive_id": None,
+                    "summary": draft["summary"],
+                    "options": draft["options"],
+                    "evidence_digest": _digest({"event_id": event_id, "trigger_id": trigger_id, "now": now}),
+                    "created_at_epoch": now,
+                    "resolved_at_epoch": None,
+                    "resolved_by": None,
+                    "chosen_option": None,
+                    "rationale": None,
+                    "auto_signed": False,
+                    "spend_impact_usd": 0,
+                }
+                self.decisions[dec_id] = dec_item
+                record["decision_id"] = dec_id
+                created_decision = deepcopy(dec_item)
+
+            log.append(record)
+            if len(log) > 60:
+                del log[:-60]
+
+            with self.world._lock:
+                self.world._emit_outbox(
+                    floor_id="floor-0",
+                    event_type=f"ai_ceo.proactive.{outcome['trigger_id']}",
+                    payload={
+                        "event_id": event_id,
+                        "action_code": outcome["action_code"],
+                        "status": outcome["status"],
+                        "autonomy_level": outcome["autonomy_level"],
+                    },
+                )
+                self.world._write_audit(
+                    entity_type="AiCeoProactiveEvent",
+                    entity_id=event_id,
+                    action=outcome["action_code"],
+                    actor_principal_id=AI_CEO_AGENT_ID,
+                    reason=outcome["status"],
+                )
+
+            briefing = self.get_ai_ceo_executive_briefing()
+            self.operations_state["latest_ai_ceo_briefing"] = briefing
+            return {
+                "outcome": outcome["status"],
+                "event": deepcopy(record),
+                "created_decision": created_decision,
+                "briefing": briefing,
+                "spend_allowed": False,
+                "external_egress": False,
+            }
+
+    def get_ai_ceo_executive_briefing(self, *, pending_queue_count_override: int | None = None) -> dict[str, Any]:
+        from app.core.orchestrator.ai_ceo_autonomy import synthesize_executive_briefing
+
+        with self._lock:
+            summary = self.get_ceo_summary()
+            policy_view = self.get_ai_ceo_policy_view()
+            pending_cnt = (
+                int(pending_queue_count_override)
+                if pending_queue_count_override is not None
+                else int(summary.get("pending_decisions_count", 0) or 0)
+            )
+            return synthesize_executive_briefing(
+                summary=summary,
+                directives=self.directives,
+                pending_queue_count=pending_cnt,
+                policy_view=policy_view,
+                proactive_events=self._proactive_log(),
+                operations_halted=self.operations_halted,
+                halt_reason=self.halt_reason,
+                now_epoch=_now_epoch(),
+            )

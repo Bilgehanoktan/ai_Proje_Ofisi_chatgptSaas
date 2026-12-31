@@ -139,4 +139,80 @@ test('MultiFloorOfficeCenter and Dashboard wire DigitalPersonnelDrawer and Agent
   assert.match(aocSrc, /\/api\/ceo\/operations\/ai-ceo-monitor/);
   assert.match(aocSrc, /data-testid="aoc-view-monitor-btn"/);
   assert.match(aocSrc, /data-testid="aoc-monitor-view"/);
+  assert.match(aocSrc, /new EventSource\('\/api\/office\/stream'\)/);
+  assert.match(aocSrc, /data-testid="aoc-sse-status"/);
+  assert.match(officeSrc, /new EventSource\('\/api\/office\/stream'\)/);
+  assert.match(officeSrc, /canonical_state:/);
+});
+
+test('applyOfficeSseEvent updates 9 canonical states, lease expiration -> OFFLINE, and heartbeat live', () => {
+  const {applyOfficeSseEvent} = aocExports;
+  const base = [
+    {
+      agent_instance_id: 'A-014',
+      display_name: 'Araştırma Uzmanı',
+      role: 'Research',
+      department_id: 'research',
+      department_name: 'Araştırma',
+      operational_state: 'IDLE',
+      canonical_state: 'IDLE',
+      lease_status: 'ACTIVE',
+    },
+    {
+      agent_instance_id: 'A-201',
+      display_name: 'SOC Analisti',
+      role: 'Security',
+      department_id: 'security',
+      department_name: 'Güvenlik',
+      operational_state: 'RUNNING',
+      canonical_state: 'RUNNING',
+      lease_status: 'ACTIVE',
+    },
+  ];
+
+  const afterWorking = applyOfficeSseEvent(
+    base,
+    {
+      seq: 12,
+      agents: [
+        {
+          agent_instance_id: 'A-014',
+          operational_state: 'WORKING',
+          active_model: 'ollama/qwen3:8b',
+          last_heartbeat_at: '2026-12-30T14:00:00Z',
+        },
+        {
+          agent_instance_id: 'A-201',
+          operational_state: 'RUNNING',
+          lease_status: 'EXPIRED',
+        },
+        {
+          agent_instance_id: 'UNKNOWN-NO-META',
+          operational_state: 'RUNNING',
+        },
+      ],
+    },
+    '2026-12-30T14:00:00Z',
+  );
+
+  assert.equal(afterWorking.length, 2);
+  const a014 = afterWorking.find((a) => a.agent_instance_id === 'A-014');
+  const a201 = afterWorking.find((a) => a.agent_instance_id === 'A-201');
+  assert.equal(a014.canonical_state, 'RUNNING');
+  assert.equal(a014.active_model, 'ollama/qwen3:8b');
+  assert.equal(a014.last_heartbeat_at, '2026-12-30T14:00:00Z');
+  assert.equal(a201.canonical_state, 'OFFLINE');
+  assert.equal(a201.lease_status, 'EXPIRED');
+
+  const afterDone = applyOfficeSseEvent(afterWorking, {
+    placements: [
+      {agent_instance_id: 'A-014', status: 'COMPLETED'},
+      {agent_instance_id: 'A-201', status: 'FAILED', lease_status: 'ACTIVE'},
+    ],
+  });
+  assert.equal(afterDone.find((a) => a.agent_instance_id === 'A-014').canonical_state, 'IDLE');
+  assert.equal(afterDone.find((a) => a.agent_instance_id === 'A-201').canonical_state, 'ERROR');
+
+  const untouched = applyOfficeSseEvent(afterDone, {seq: 13});
+  assert.equal(untouched, afterDone);
 });

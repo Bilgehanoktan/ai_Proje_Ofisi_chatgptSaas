@@ -2,7 +2,7 @@
 import dynamic from 'next/dynamic';
 import {useCallback, useEffect, useId, useMemo, useState} from 'react';
 import Office3DViewport from './Office3DViewport';
-import type {Office3DFloorLayer} from './office3dEngine';
+import {normalizeCanonicalAgentState, type Office3DFloorLayer} from './office3dEngine';
 import FormattedReport from '../ceo-dashboard/FormattedReport';
 import DigitalPersonnelDrawer from '../ceo-dashboard/DigitalPersonnelDrawer';
 import {
@@ -121,6 +121,11 @@ type FloorAgent = {
   anchor_x: number;
   anchor_y: number;
   operational_state: string;
+  canonical_state?: 'RUNNING' | 'WAITING' | 'HANDOFF' | 'MEETING' | 'VERIFYING' | 'APPROVAL_PENDING' | 'ERROR' | 'OFFLINE' | 'IDLE';
+  lease_status?: 'ACTIVE' | 'STALE' | 'EXPIRED';
+  last_heartbeat_at?: string | null;
+  active_model?: string;
+  handoff_target_room_id?: string | null;
   last_workitem_id: string | null;
   last_tokens: number;
   last_latency_ms: number;
@@ -481,6 +486,100 @@ export default function MultiFloorOfficeCenter({
     };
   },[refreshWorld,selectedFloorId,isSyntheticPreview,previewMode]);
 
+  // Live SSE /api/office/stream subscription for Eco-Rotunda 3D 9-state & heartbeat updates
+  useEffect(() => {
+    if (preview || isSyntheticPreview || typeof EventSource === 'undefined') return;
+    let closed = false;
+    const es = new EventSource('/api/office/stream');
+
+    const applySsePayload = (event: MessageEvent) => {
+      if (closed || typeof event.data !== 'string') return;
+      try {
+        const parsed = JSON.parse(event.data) as Record<string, unknown>;
+        const rawItems: Array<Record<string, unknown>> = [];
+        for (const key of ['agents', 'placements', 'sessions']) {
+          const list = parsed[key];
+          if (Array.isArray(list)) {
+            for (const item of list) {
+              if (item && typeof item === 'object') rawItems.push(item as Record<string, unknown>);
+            }
+          }
+        }
+        const seqVal =
+          typeof parsed.seq === 'number'
+            ? parsed.seq
+            : typeof parsed.latest_seq === 'number'
+              ? parsed.latest_seq
+              : typeof parsed.last_applied_seq === 'number'
+                ? parsed.last_applied_seq
+                : null;
+        if (seqVal !== null) {
+          setConnectivity('FRESH');
+          setOverview(prev => (prev && seqVal > prev.last_applied_seq ? {...prev, last_applied_seq: seqVal} : prev));
+        }
+        if (rawItems.length === 0) return;
+
+        const patchMap = new Map<string, Record<string, unknown>>();
+        for (const item of rawItems) {
+          const id = String(item.agent_instance_id ?? item.agent_id ?? item.id ?? '').trim();
+          if (id) patchMap.set(id, item);
+        }
+        if (patchMap.size === 0) return;
+
+        const nowIso = new Date().toISOString();
+        const patchAgentList = (agents: FloorAgent[]): FloorAgent[] => {
+          let mutated = false;
+          const next = agents.map(ag => {
+            const p = patchMap.get(ag.agent_instance_id);
+            if (!p) return ag;
+            mutated = true;
+            const rawState = String(p.canonical_state ?? p.operational_state ?? p.state ?? p.status ?? ag.operational_state);
+            const rawLease = typeof p.lease_status === 'string' ? p.lease_status.toUpperCase() : ag.lease_status;
+            const lease = rawLease === 'ACTIVE' || rawLease === 'STALE' || rawLease === 'EXPIRED' ? rawLease : ag.lease_status;
+            return {
+              ...ag,
+              operational_state: rawState,
+              canonical_state: normalizeCanonicalAgentState(rawState, lease),
+              lease_status: lease,
+              last_heartbeat_at: typeof p.last_heartbeat_at === 'string' ? p.last_heartbeat_at : nowIso,
+              active_model: typeof p.active_model === 'string' ? p.active_model : typeof p.model_name === 'string' ? p.model_name : ag.active_model,
+              handoff_target_room_id: typeof p.handoff_target_room_id === 'string' ? p.handoff_target_room_id : ag.handoff_target_room_id,
+            };
+          });
+          return mutated ? next : agents;
+        };
+
+        setFloorSnapshot(prev => (prev ? {...prev, agents: patchAgentList(prev.agents)} : prev));
+        setFloorCache(prev => {
+          let anyChanged = false;
+          const nextCache: Record<string, FloorSnapshot> = {};
+          for (const [fid, snap] of Object.entries(prev)) {
+            const patched = patchAgentList(snap.agents);
+            if (patched !== snap.agents) {
+              anyChanged = true;
+              nextCache[fid] = {...snap, agents: patched};
+            } else {
+              nextCache[fid] = snap;
+            }
+          }
+          return anyChanged ? nextCache : prev;
+        });
+      } catch {
+        // Ignore malformed SSE frames cleanly
+      }
+    };
+
+    es.addEventListener('resync', applySsePayload as EventListener);
+    es.addEventListener('projection', applySsePayload as EventListener);
+    es.onmessage = applySsePayload;
+    return () => {
+      closed = true;
+      es.removeEventListener('resync', applySsePayload as EventListener);
+      es.removeEventListener('projection', applySsePayload as EventListener);
+      es.close();
+    };
+  }, [preview, isSyntheticPreview]);
+
   // B-AT-16: Switching floor clears prior floor visual state & lazy-loads ONLY selected floor snapshot
   async function handleSelectFloor(floorId: string) {
     // Virtual unified HQ view is never a physical floor snapshot
@@ -802,7 +901,13 @@ export default function MultiFloorOfficeCenter({
         portal_anchor: s.floor.portal_anchor ?? {x: 6, y: 4},
         rooms: s.rooms,
         stations: s.stations,
-        agents: s.agents,
+        agents: s.agents.map(ag => ({
+          ...ag,
+          canonical_state: ag.canonical_state ?? normalizeCanonicalAgentState(ag.operational_state, ag.lease_status),
+          lease_status: ag.lease_status,
+          active_model: ag.active_model,
+          handoff_target_room_id: ag.handoff_target_room_id,
+        })),
       }));
   }, [floorCache, floorSnapshot]);
 

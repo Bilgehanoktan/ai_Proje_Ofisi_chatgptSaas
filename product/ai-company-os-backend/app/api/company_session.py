@@ -173,7 +173,7 @@ def company_session(request: Request, _payload=Depends(capture_payload)):
     scope = policy.scope
     key = (scope.tenant_id, scope.company_id, scope.environment_id, policy.project)
     route = request.scope["route"].path
-    write = request.method == "POST" and not route.endswith(("/recommend", "/route", "/simulate", "/rag/search", "/sandbox/eval"))
+    write = request.method == "POST" and not route.endswith(("/recommend", "/route", "/simulate", "/rag/search", "/sandbox/eval", "/ai-ceo/plan"))
     try:
         with policy.connect() as db:
             if db.autocommit:
@@ -216,7 +216,9 @@ def company_session(request: Request, _payload=Depends(capture_payload)):
                     # The canonical receipt is HOLD until separate dispatch admission.
                     payload = request.state.company_payload
                     key_name = (
-                        "directive"
+                        "goal"
+                        if route.endswith("/ai-ceo/execute")
+                        else "directive"
                         if route.endswith("/dispatch")
                         else "revision_note"
                         if route.endswith("/revise")

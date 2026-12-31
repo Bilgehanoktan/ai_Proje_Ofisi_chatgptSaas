@@ -414,8 +414,8 @@ def recommend_specialists_for_directive(directive: str, *, limit: int = 6) -> li
         "sales": ("satış", "müşteri", "teklif", "gelir", "b2b", "anlaşma", "bayi", "crm"),
         "finance": ("finans", "bütçe", "maliyet", "fatura", "nakit", "gelir", "fiyat", "kâr", "abonelik"),
         "security": ("güvenlik", "rls", "yetki", "kvkk", "gdpr", "şifre", "denetim", "sızma", "risk", "uyum"),
-        "product": ("ürün", "yol haritası", "roadmap", "özellik", "paket", "pilot", "kullanıcı"),
-        "research": ("araştırma", "pazar", "rakip", "analiz", "trend", "anket", "rapor"),
+        "product": ("ürün", "iş modeli", "yol haritası", "roadmap", "özellik", "paket", "pilot", "kullanıcı"),
+        "research": ("araştırma", "araştır", "pazar", "rakip", "analiz", "trend", "anket", "rapor"),
         "testing": ("test", "qa", "kalite", "doğrula", "e2e", "yük", "kanıt"),
         "design": ("arayüz", "ui", "ux", "tasarım", "görsel", "ofis", "ekran", "tema"),
         "project_management": ("proje", "plan", "sprint", "takvim", "teslimat", "koordinasyon"),
@@ -428,9 +428,16 @@ def recommend_specialists_for_directive(directive: str, *, limit: int = 6) -> li
         "spatial_computing": ("3d", "xr", "vr", "ar", "dijital ikiz"),
         "gis": ("harita", "gis", "coğrafi", "konum", "lojistik"),
     }
+    import re
+
+    def _kw_matches(kw: str, hay: str) -> bool:
+        if len(kw) <= 3 and kw.isalnum():
+            return re.search(rf"(?<!\w){re.escape(kw)}(?!\w)", hay) is not None
+        return kw in hay
+
     dept_scores: dict[str, int] = {}
     for slug, kws in keyword_dept_boost.items():
-        score = sum(2 for kw in kws if kw in text)
+        score = sum(2 for kw in kws if _kw_matches(kw, text))
         if score > 0:
             dept_scores[slug] = score
     if not dept_scores:

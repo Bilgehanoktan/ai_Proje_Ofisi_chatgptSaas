@@ -269,4 +269,10 @@ test('Audit P0/P1/P2 fixes: auth-gated UI controls, epoch events, filtered proje
 
   // P2 Viewer: explicit SSE snapshot timestamp and refresh action
   assert.match(viewer, /Akışı Yenile/);
+
+  // Faz A: AI CEO autonomy policy, auto-plan, and execute proxy allowlist
+  const route = fs.readFileSync(path.join(ROOT, 'app/api/ceo/[...path]/route.ts'), 'utf8');
+  assert.match(route, /ai-ceo\\\/policy/);
+  assert.match(route, /ai-ceo\\\/\(policy\|plan\|execute\)/);
+  assert.match(route, /rel === 'ai-ceo\/execute'/);
 });

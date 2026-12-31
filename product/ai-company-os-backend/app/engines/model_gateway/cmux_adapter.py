@@ -27,6 +27,7 @@ from typing import Any, Callable
 from .local_adapters import (
     AdapterInvocationRequest,
     AdapterInvocationResult,
+    DynamicLocalTieredAdapter,
     LocalModelGatewayRouter,
     MockModelAdapter,
     ModelAdapter,
@@ -56,6 +57,7 @@ CRITICAL_PCT = 40.0
 
 ALLOWED_EXECUTION_MODES = frozenset({
     "ollama",
+    "auto_local",
     "mock",
     "cmux",
     "cmux_auto",
@@ -64,6 +66,7 @@ ALLOWED_EXECUTION_MODES = frozenset({
 })
 REAL_EXECUTION_MODES = frozenset({
     "ollama",
+    "auto_local",
     "cmux",
     "cmux_auto",
     "cmux_codex",
@@ -81,7 +84,7 @@ def normalize_execution_mode(raw: Any) -> str | None:
     val = raw.strip().lower()
     if val == "cmux":
         return "cmux_auto"
-    if val in ("ollama", "mock", "cmux_auto", "cmux_codex", "cmux_agy"):
+    if val in ("ollama", "auto_local", "mock", "cmux_auto", "cmux_codex", "cmux_agy"):
         return val
     return None
 
@@ -93,6 +96,8 @@ def is_cmux_mode(mode: str | None) -> bool:
 def default_model_for_mode(mode: str, requested_model: Any = None) -> str:
     norm = normalize_execution_mode(mode) or "ollama"
     req = str(requested_model).strip() if isinstance(requested_model, str) and requested_model.strip() else ""
+    if norm == "auto_local":
+        return "qwen2.5-coder:auto-3b-7b"
     if norm == "ollama":
         if req and not req.startswith(("cmux:", "mock")):
             return req
@@ -511,6 +516,10 @@ def resolve_execution_gateway(
 
     if norm == "ollama":
         return LocalModelGatewayRouter(primary=_make_ollama()), norm, resolved_model
+
+    if norm == "auto_local":
+        tiered = DynamicLocalTieredAdapter(delegate=_make_ollama())
+        return LocalModelGatewayRouter(primary=tiered), norm, resolved_model
 
     strategy = "auto" if norm == "cmux_auto" else ("codex" if norm == "cmux_codex" else "agy")
     ollama_hint = "qwen2.5-coder:7b" if isinstance(model_name, str) and "7b" in model_name else "qwen2.5-coder:3b"

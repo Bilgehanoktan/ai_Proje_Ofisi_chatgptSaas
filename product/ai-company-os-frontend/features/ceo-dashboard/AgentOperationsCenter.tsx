@@ -157,6 +157,116 @@ const STATE_BADGE_COLORS: Record<CanonicalAgentState, string> = {
   IDLE: '#64748b',
 };
 
+export type OfficeSseStatus = 'IDLE' | 'CONNECTING' | 'LIVE' | 'FALLBACK';
+
+type SseAgentPatch = {
+  agent_instance_id?: string;
+  agent_id?: string;
+  id?: string;
+  display_name?: string;
+  role?: string;
+  department_id?: string;
+  department_name?: string;
+  canonical_state?: string;
+  operational_state?: string;
+  state?: string;
+  status?: string;
+  lease_status?: string;
+  last_heartbeat_at?: string;
+  updated_at?: string;
+  heartbeat_at?: string;
+  active_model?: string;
+  model_name?: string;
+  handoff_target_room_id?: string | null;
+};
+
+function normalizeLeaseStatus(raw?: string | null): 'ACTIVE' | 'STALE' | 'EXPIRED' | undefined {
+  const v = (raw || '').trim().toUpperCase();
+  if (v === 'ACTIVE' || v === 'STALE' || v === 'EXPIRED') return v;
+  return undefined;
+}
+
+export function applyOfficeSseEvent<T extends PersonnelDossierRecord>(
+  agents: ReadonlyArray<T>,
+  payload: unknown,
+  nowIso?: string,
+): T[] {
+  if (!payload || typeof payload !== 'object') return agents as T[];
+  const obj = payload as Record<string, unknown>;
+  const collections: SseAgentPatch[] = [];
+
+  for (const key of ['agents', 'placements', 'sessions']) {
+    const val = obj[key];
+    if (Array.isArray(val)) {
+      for (const item of val) {
+        if (item && typeof item === 'object') collections.push(item as SseAgentPatch);
+      }
+    }
+  }
+  if (obj.agent && typeof obj.agent === 'object') {
+    collections.push(obj.agent as SseAgentPatch);
+  } else if (typeof obj.agent_instance_id === 'string' || typeof obj.agent_id === 'string') {
+    collections.push(obj as unknown as SseAgentPatch);
+  }
+
+  if (collections.length === 0) return agents as T[];
+
+  const map = new Map<string, T>();
+  for (const ag of agents) {
+    map.set(ag.agent_instance_id, ag);
+  }
+
+  let changed = false;
+  for (const patch of collections) {
+    const agentId = (patch.agent_instance_id || patch.agent_id || patch.id || '').trim();
+    if (!agentId) continue;
+
+    const existing = map.get(agentId);
+    const rawState =
+      patch.canonical_state ?? patch.operational_state ?? patch.state ?? patch.status;
+    const nextLease = normalizeLeaseStatus(patch.lease_status) ?? existing?.lease_status;
+    const nextCanonical = normalizeCanonicalAgentState(
+      rawState ?? existing?.canonical_state ?? existing?.operational_state ?? 'IDLE',
+      nextLease,
+    );
+    const nextHeartbeat =
+      patch.last_heartbeat_at ??
+      patch.heartbeat_at ??
+      patch.updated_at ??
+      nowIso ??
+      existing?.last_heartbeat_at;
+    const nextModel = patch.active_model ?? patch.model_name ?? existing?.active_model;
+
+    if (existing) {
+      map.set(agentId, {
+        ...existing,
+        operational_state: rawState ? String(rawState) : existing.operational_state,
+        canonical_state: nextCanonical,
+        lease_status: nextLease,
+        last_heartbeat_at: nextHeartbeat,
+        active_model: nextModel,
+      });
+      changed = true;
+    } else if (patch.display_name && patch.department_id) {
+      map.set(agentId, {
+        agent_instance_id: agentId,
+        display_name: patch.display_name,
+        role: patch.role || 'Agent',
+        department_id: patch.department_id,
+        department_name: patch.department_name || patch.department_id,
+        operational_state: rawState ? String(rawState) : nextCanonical,
+        canonical_state: nextCanonical,
+        lease_status: nextLease,
+        last_heartbeat_at: nextHeartbeat,
+        active_model: nextModel,
+      } as T);
+      changed = true;
+    }
+  }
+
+  return changed ? Array.from(map.values()) : (agents as T[]);
+}
+
 export default function AgentOperationsCenter({
   liveAgents,
   readOnly = false,
@@ -173,6 +283,8 @@ export default function AgentOperationsCenter({
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedAgent, setSelectedAgent] = useState<PersonnelDossierRecord | null>(null);
   const [authNotice, setAuthNotice] = useState(false);
+  const [sseStatus, setSseStatus] = useState<OfficeSseStatus>('IDLE');
+  const [lastSseSeq, setLastSseSeq] = useState<number | null>(null);
 
   const loadLiveOperations = useCallback(async () => {
     if (readOnly) return;
@@ -263,6 +375,51 @@ export default function AgentOperationsCenter({
     return () => window.removeEventListener('aicos:auth-changed', onAuth);
   }, [loadLiveOperations]);
 
+  useEffect(() => {
+    if (readOnly || typeof EventSource === 'undefined') return;
+    let closed = false;
+    setSseStatus('CONNECTING');
+    const es = new EventSource('/api/office/stream');
+
+    const handleSseFrame = (event: MessageEvent) => {
+      if (closed || typeof event.data !== 'string') return;
+      try {
+        const parsed = JSON.parse(event.data) as Record<string, unknown>;
+        const seqVal =
+          typeof parsed.seq === 'number'
+            ? parsed.seq
+            : typeof parsed.latest_seq === 'number'
+              ? parsed.latest_seq
+              : typeof parsed.last_applied_seq === 'number'
+                ? parsed.last_applied_seq
+                : null;
+        if (seqVal !== null) setLastSseSeq(seqVal);
+        setSseStatus('LIVE');
+        const nowIso = new Date().toISOString();
+        setFetchedAgents(prev => applyOfficeSseEvent(prev, parsed, nowIso));
+      } catch {
+        // Ignore malformed SSE frames cleanly
+      }
+    };
+
+    es.onopen = () => {
+      if (!closed) setSseStatus('LIVE');
+    };
+    es.onmessage = handleSseFrame;
+    es.addEventListener('resync', handleSseFrame as EventListener);
+    es.addEventListener('projection', handleSseFrame as EventListener);
+    es.onerror = () => {
+      if (!closed) setSseStatus('FALLBACK');
+    };
+
+    return () => {
+      closed = true;
+      es.removeEventListener('resync', handleSseFrame as EventListener);
+      es.removeEventListener('projection', handleSseFrame as EventListener);
+      es.close();
+    };
+  }, [readOnly]);
+
   const allAgents = useMemo(() => {
     const map = new Map<string, PersonnelDossierRecord>();
     for (const ag of fetchedAgents) map.set(ag.agent_instance_id, ag);
@@ -336,6 +493,23 @@ export default function AgentOperationsCenter({
           >
             AI CEO Takip ({monitorActions.length})
           </button>
+          {!readOnly && (
+            <span
+              className="pill"
+              data-testid="aoc-sse-status"
+              style={{
+                fontSize: '0.72rem',
+                borderColor: sseStatus === 'LIVE' ? '#10b981' : '#64748b',
+                color: sseStatus === 'LIVE' ? '#10b981' : undefined,
+              }}
+            >
+              {sseStatus === 'LIVE'
+                ? `SSE Canlı${lastSseSeq !== null ? ` · seq ${lastSseSeq}` : ''}`
+                : sseStatus === 'CONNECTING'
+                  ? 'SSE Bağlanıyor'
+                  : 'Anlık Yenileme'}
+            </span>
+          )}
           {!readOnly && (
             <button type="button" onClick={() => void loadLiveOperations()}>
               Yenile

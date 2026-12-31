@@ -27,6 +27,7 @@ const ALLOWED_GET_PATTERNS = [
   /^operations\/playbooks$/,
   /^operations\/readiness$/,
   /^ai-ceo\/policy$/,
+  /^ai-ceo\/(briefing|approval-queue)$/,
 ];
 
 const ALLOWED_POST_PATTERNS = [
@@ -52,6 +53,7 @@ const ALLOWED_POST_PATTERNS = [
   /^operations\/sandbox\/eval$/,
   /^operations\/readiness\/(signoff|witness-proof|h01-final)$/,
   /^ai-ceo\/(policy|plan|execute)$/,
+  /^ai-ceo\/proactive\/trigger$/,
 ];
 
 function joinSafePath(segments: string[] | undefined): string | null {
