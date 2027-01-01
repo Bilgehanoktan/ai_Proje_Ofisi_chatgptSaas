@@ -7,6 +7,8 @@ import unittest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
+from app.api.company_session import CompanySession, company_session
+from app.core.orchestrator.ceo_command_engine import CeoCommandService
 from app.api.multi_floor_office_router import reset_world_service_for_tests, router
 
 
@@ -19,6 +21,12 @@ class TestFaz5AgentActionPolicy(unittest.TestCase):
         self.svc = reset_world_service_for_tests()
         app = FastAPI()
         app.include_router(router)
+        self.ceo = CeoCommandService(world=self.svc)
+        self.principal = "human-h01-approver"
+        # Simulate an independently authenticated actor. Never infer it from the payload.
+        app.dependency_overrides[company_session] = lambda: CompanySession(
+            self.ceo, self.principal, 8, 256, workitem_id="synthetic-faz5", t1_dispatch_authorized=True,
+        )
         self.client = TestClient(app)
         # Pick first public agent on floor-0
         self.agent_id = next(
@@ -26,13 +34,40 @@ class TestFaz5AgentActionPolicy(unittest.TestCase):
         )
         self.rev = self.svc.active_revision
 
+    def evidence(self) -> str:
+        response = self.client.get("/api/v1/office/world/overview")
+        self.assertEqual(response.status_code, 200)
+        return response.json()["action_context"]["evidence_by_agent"][self.agent_id]
+
+    def test_unauthenticated_action_and_dispatch_are_denied(self) -> None:
+        app = FastAPI()
+        app.include_router(router)
+        with TestClient(app) as client:
+            for endpoint in (f"agents/{self.agent_id}/approve", "multi-agent/execute"):
+                response = client.post(f"/api/v1/office/{endpoint}", json={"actor_principal_id": self.principal})
+                self.assertEqual(response.status_code, 401)
+                self.assertEqual(response.json()["detail"], "SESSION_REQUIRED")
+
+    def test_operator_cannot_claim_h01_identity(self) -> None:
+        self.svc.agents[self.agent_id]["operational_state"] = "APPROVAL_PENDING"
+        self.principal = "human-operator-1"
+        response = self.client.post(f"/api/v1/office/agents/{self.agent_id}/approve", json={
+            "actor_principal_id": "human-h01-approver",
+            "evidence_digest": _make_digest("operator-mismatch"),
+            "expected_layout_revision": self.rev,
+            "reason": "Synthetic identity mismatch",
+        })
+        self.assertEqual(response.status_code, 403)
+        self.assertEqual(response.json()["reason"], "ACTOR_PRINCIPAL_MISMATCH_DENY")
+        self.assertEqual(self.svc.agents[self.agent_id]["operational_state"], "APPROVAL_PENDING")
+
     def test_approve_requires_h01_and_approval_pending_and_valid_sha256(self) -> None:
         # IDLE agent cannot be approved (409)
         r_idle = self.client.post(
             f"/api/v1/office/agents/{self.agent_id}/approve",
             json={
                 "actor_principal_id": "human-h01-approver",
-                "evidence_digest": _make_digest("ev-1"),
+                "evidence_digest": self.evidence(),
                 "reason": "H01 approval check",
                 "expected_layout_revision": self.rev,
             },
@@ -44,11 +79,13 @@ class TestFaz5AgentActionPolicy(unittest.TestCase):
         self.svc.agents[self.agent_id]["operational_state"] = "APPROVAL_PENDING"
 
         # Autonomous agent principal must be denied (403)
+        pending_evidence = self.evidence()
+        self.principal = "agent-orchestrator"
         r_bot = self.client.post(
             f"/api/v1/office/agents/{self.agent_id}/approve",
             json={
                 "actor_principal_id": "agent-orchestrator",
-                "evidence_digest": _make_digest("ev-2"),
+                "evidence_digest": pending_evidence,
                 "reason": "Self approval attempt",
                 "expected_layout_revision": self.rev,
             },
@@ -56,11 +93,12 @@ class TestFaz5AgentActionPolicy(unittest.TestCase):
         self.assertEqual(r_bot.status_code, 403)
 
         # Operator cannot approve H01 decision (403)
+        self.principal = "human-operator-1"
         r_op = self.client.post(
             f"/api/v1/office/agents/{self.agent_id}/approve",
             json={
                 "actor_principal_id": "human-operator-1",
-                "evidence_digest": _make_digest("ev-2"),
+                "evidence_digest": pending_evidence,
                 "reason": "Operator trying H01 approve",
                 "expected_layout_revision": self.rev,
             },
@@ -69,6 +107,7 @@ class TestFaz5AgentActionPolicy(unittest.TestCase):
         self.assertEqual(r_op.json()["reason"], "H01_APPROVER_ROLE_REQUIRED_DENY")
 
         # Malformed digest rejected (422)
+        self.principal = "human-h01-approver"
         r_bad_digest = self.client.post(
             f"/api/v1/office/agents/{self.agent_id}/approve",
             json={
@@ -85,7 +124,7 @@ class TestFaz5AgentActionPolicy(unittest.TestCase):
             f"/api/v1/office/agents/{self.agent_id}/approve",
             json={
                 "actor_principal_id": "human-h01-approver",
-                "evidence_digest": _make_digest("ev-3"),
+                "evidence_digest": self.evidence(),
                 "reason": "Stale revision check",
                 "expected_layout_revision": "stale-rev-0",
             },
@@ -94,7 +133,7 @@ class TestFaz5AgentActionPolicy(unittest.TestCase):
         self.assertEqual(r_stale.json()["reason"], "STALE_LAYOUT_REVISION_CONFLICT")
 
         # Valid H01 approve succeeds (200) and produces decision_evidence_digest
-        ev = _make_digest("ev-valid-approve")
+        ev = self.evidence()
         r_ok = self.client.post(
             f"/api/v1/office/agents/{self.agent_id}/approve",
             json={
@@ -115,11 +154,12 @@ class TestFaz5AgentActionPolicy(unittest.TestCase):
     def test_reject_and_retry_flow_with_operator_policy(self) -> None:
         self.svc.agents[self.agent_id]["operational_state"] = "APPROVAL_PENDING"
 
+        self.principal = "human-ceo-primary"
         r_rej = self.client.post(
             f"/api/v1/office/agents/{self.agent_id}/reject",
             json={
                 "actor_principal_id": "human-ceo-primary",
-                "evidence_digest": _make_digest("ev-reject"),
+                "evidence_digest": self.evidence(),
                 "reason": "Missing compliance signoff",
                 "expected_layout_revision": self.rev,
             },
@@ -128,11 +168,12 @@ class TestFaz5AgentActionPolicy(unittest.TestCase):
         self.assertEqual(r_rej.json()["next_state"], "BLOCKED")
 
         # Operator can retry BLOCKED agent -> RUNNING
+        self.principal = "human-operator-ops"
         r_retry = self.client.post(
             f"/api/v1/office/agents/{self.agent_id}/retry",
             json={
                 "actor_principal_id": "human-operator-ops",
-                "evidence_digest": _make_digest("ev-retry"),
+                "evidence_digest": self.evidence(),
                 "reason": "Compliance signoff attached, retrying stage",
                 "expected_layout_revision": self.rev,
             },

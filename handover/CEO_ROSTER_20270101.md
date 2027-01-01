@@ -29,3 +29,7 @@ Hedefli backend kontrolünde 122 testten 119'u geçti. Üç isteğe bağlı canl
 ## Entegrasyon sınırı
 
 Git geçmişi yalnız ileri yönde birleştirme için hazırlandı. Önceki çalışmalar, kanıt dosyaları ve 24 alanın kayıtları korundu. Uygulama veya yayın onayları, müşteri verileri ve canlı dağıtım bu teslimata dahil değildir. Geri alma gerekirse son entegrasyon commitlerini ters sırayla ayrı bir dalda geri alan değişiklik hazırlayın. Önceden mevcut kaynak anlık görüntüsünü ve ilgisiz çalışmaları koruyun.
+
+## GitHub regresyon kontrolü
+
+5440d84a ana dala alındı. İlk GitHub kontrolünde frontend geçti. Backend testlerinden üç eski işlem politikası testi oturum eksikliği nedeniyle 401 aldı. Test ortamına istek gövdesinden bağımsız bir sentetik aktör eklendi. Güncel kanıt değeri her durum değişikliğinin ardından mevcut sunucu uç noktasından okunuyor. Kimlik doğrulaması olmayan isteklerin ve operatörün H01 adına işlem girişiminin reddedildiği ayrıca doğrulandı. Uygulama yetkileri değiştirilmedi. Düzeltme sonrası yerel kapsamda 130 testin 127'si geçti, 3 isteğe bağlı test atlandı.
