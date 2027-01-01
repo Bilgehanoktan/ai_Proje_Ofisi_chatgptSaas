@@ -68,7 +68,11 @@ def database(bin_dir):
             seed.close()
             pg("initdb","-A","scram-sha-256","-U","queue_test_admin","--encoding=UTF8","--locale=C",
                "--pwfile="+seed.name)
-        ctl=["-l",str(Path(folder)/"pg.log"),"-o",f"-p {port} -h {HOST}","-w"]
+        # A single synthetic user needs only a small local buffer pool. Do not edit the host cluster.
+        pg_options = (f"-p {port} -h {HOST} -c shared_buffers=8MB -c max_connections=12 "
+                      "-c work_mem=1MB -c wal_buffers=512kB -c jit=off "
+                      "-c max_worker_processes=2 -c max_parallel_workers=1")
+        ctl=["-l",str(Path(folder)/"pg.log"),"-o",pg_options,"-w"]
         pg("pg_ctl",*ctl,"start")
         try:
             with psycopg.connect(**common,user="queue_test_admin",password=admin) as db:
@@ -93,7 +97,17 @@ def api(connect,port,*,tokens=128,budget=40000,profiles=None):
     if profiles is not None:
         app.state.team_models=profiles
     app.include_router(build_local_auth_router(connect))
-    server=uvicorn.Server(uvicorn.Config(app,host=HOST,port=port,access_log=False,log_level="critical"))
+    async def traced(scope,receive,send):
+        try:
+            await app(scope,receive,send)
+        except Exception as exc:
+            # Do not log a URL, SQL, payload or credentials from the failed request.
+            import traceback
+            frames = traceback.extract_tb(exc.__traceback__)
+            print("test exception",type(exc).__name__,
+                  [(Path(f.filename).name,f.lineno) for f in frames[-4:]],flush=True)
+            raise
+    server=uvicorn.Server(uvicorn.Config(traced,host=HOST,port=port,access_log=False,log_level="critical"))
     thread=Thread(target=server.run,daemon=True)
     thread.start()
     try:

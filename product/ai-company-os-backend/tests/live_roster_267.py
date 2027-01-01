@@ -59,13 +59,59 @@ def independent_checks(company, roster, production, report, registry):
     return reviews
 
 
+class TransientCpuAdapter(OllamaLocalAdapter):
+    """Free the inference worker before PostgreSQL encodes the full JSONB checkpoint."""
+    def invoke(self, request):
+        self.release_after_call = True
+        result = super().invoke(request)
+        # Ollama evicts asynchronously. Wait for this isolated test server only.
+        for _ in range(50):
+            res = httpx.get(self.base_url + "/api/ps", trust_env=False, timeout=5)
+            res.raise_for_status()
+            if not res.json()["models"]:
+                return result
+            time.sleep(.1)
+        raise RuntimeError("temporary model eviction timed out")
+
+
+class CpuRosterProfile(LocalProfile):
+    """Use the larger model for the executive plan and report on CPU-constrained machines."""
+    def for_stage(self,stage):
+        return self.expert if stage.get("stage_kind") in {"plan","report"} else self.fast
+
+
+def verify_chain(saved, roster, initial_digest):
+    stages=saved["stages"]
+    assert stages[0]["result_digest"]==initial_digest
+    done={}
+    production=set()
+    offered=accepted=peer_edges=0
+    for index,stage in enumerate(stages,1):
+        actor=stage["agent_instance_id"]
+        assert actor in roster and stage["department_id"] not in INDEPENDENT
+        assert stage["wave"]==index and all(k in done for k in stage["depends_on"])
+        production.add(actor)
+        role=stage["stage_kind"].split("_")[0]
+        if not stage["task_id"].startswith("assist_"):
+            offered+=int(role=="offer")
+            accepted+=int(role=="accept")
+            if role=="analysis" and len(stage["depends_on"])>1:
+                prior=done[stage["depends_on"][-1]]
+                assert prior["agent_instance_id"]!=actor
+                peer_edges+=1
+        done[stage["task_id"]]=stage
+    assert len(production)==240 and offered==accepted==15 and peer_edges>=200
+    print("CEO roles",len(production),"transfers",offered,"peer links",peer_edges,flush=True)
+    return production
+
+
 def run(bin_dir, cpu_origin=None):
     profiles = LocalProfiles()
     if cpu_origin:
-        adapter = partial(OllamaLocalAdapter,base_url=cpu_origin,compact_context=True,cpu_only=True)
+        adapter = partial(TransientCpuAdapter,base_url=cpu_origin,compact_context=True,cpu_only=True)
         small,large="qwen2.5-coder:3b","qwen2.5-coder:7b"
         profiles = LocalProfiles({
-            "auto":LocalProfile("Local CPU",small,large,adapter),
+            "auto":CpuRosterProfile("Local CPU",small,large,adapter),
             "coder-3b":LocalProfile("Local CPU 3B",small,small,adapter),
         })
     os.environ["AICOS_LOCAL_CEO_AUTH"]="1"
@@ -94,9 +140,12 @@ def run(bin_dir, cpu_origin=None):
                 try:
                     out=live.post(client,live.ROUTE+"/dispatch",live.step_body(j))
                 except RuntimeError as e:
-                    if "HTTP 503 OLLAMA" not in str(e) or client.get(live.ROUTE).json()["jobs"][0]!=j:
+                    if not str(e).startswith(("HTTP 503 OLLAMA","HTTP 500 ")):
                         raise
-                    print("transient local hold",j["done"],flush=True)
+                    current=client.get(live.ROUTE)
+                    if current.status_code!=200 or current.json()["jobs"][0]!=j:
+                        raise
+                    print("transient local hold",j["done"],str(e).split()[1],flush=True)
                     time.sleep(3)
                     out=live.post(client,live.ROUTE+"/dispatch",live.step_body(j))
                 j=out["job"]
@@ -106,26 +155,7 @@ def run(bin_dir, cpu_origin=None):
             assert saved==out["directive_record"]
             live.check_result(out,{"qwen2.5-coder:3b","qwen2.5-coder:7b"})
             stages=saved["stages"]
-            assert stages[0]["result_digest"]==first["stage"]["result_digest"]
-            done={}
-            production=set()
-            offered=accepted=peer_edges=0
-            for index,stage in enumerate(stages,1):
-                actor=stage["agent_instance_id"]
-                assert actor in roster and stage["department_id"] not in INDEPENDENT
-                assert stage["wave"]==index and all(k in done for k in stage["depends_on"])
-                production.add(actor)
-                role=stage["stage_kind"].split("_")[0]
-                if not stage["task_id"].startswith("assist_"):
-                    offered+=int(role=="offer")
-                    accepted+=int(role=="accept")
-                    if role=="analysis" and len(stage["depends_on"])>1:
-                        prior=done[stage["depends_on"][-1]]
-                        assert prior["agent_instance_id"]!=actor
-                        peer_edges+=1
-                done[stage["task_id"]]=stage
-            assert len(production)==240 and offered==accepted==15 and peer_edges>=200
-            print("CEO roles",len(production),"transfers",offered,"peer links",peer_edges,flush=True)
+            production=verify_chain(saved,roster,first["stage"]["result_digest"])
             reviews=independent_checks(read_company(connect),roster,production,stages[-1]["output_text"],profiles)
             assert len(reviews)==27
             print("PASS unique roles",len(production|set(reviews)),"review models",dict(Counter(reviews.values())),
