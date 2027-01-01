@@ -177,7 +177,13 @@ class OllamaLocalAdapter:
         *,
         base_url: str = "http://127.0.0.1:11434",
         micro_usd_per_token: int = 1,
+        compact_context: bool = False,
+        release_after_call: bool = False,
+        cpu_only: bool = False,
     ) -> None:
+        self.compact_context = compact_context
+        self.release_after_call = release_after_call
+        self.cpu_only = cpu_only
         self.base_url = _validate_loopback_url(base_url)
         self.micro_usd_per_token = micro_usd_per_token
 
@@ -201,6 +207,13 @@ class OllamaLocalAdapter:
                 "temperature": 0,
             },
         }
+        if self.compact_context:
+            payload["options"]["num_ctx"] = 2048
+            payload["keep_alive"] = "20s"
+        if self.cpu_only:
+            payload["options"].update(num_gpu=0, use_mmap=True, num_batch=64)
+        if self.release_after_call:
+            payload["keep_alive"] = 0
         if request.system_prompt:
             payload["system"] = request.system_prompt
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")

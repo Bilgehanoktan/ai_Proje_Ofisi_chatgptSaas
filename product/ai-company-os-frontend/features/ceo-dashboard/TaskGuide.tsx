@@ -24,7 +24,7 @@ async function send(body:object){
   return r.json();
 }
 
-export default function TaskGuide(){
+export default function TaskGuide({onDelegate}:{onDelegate?:(text:string)=>void}={}){
   const [goal,setGoal]=useState('');
   const [depth,setDepth]=useState<Depth>('smart');
   const [mode,setMode]=useState<GuideMode>('ollama');
@@ -140,7 +140,9 @@ export default function TaskGuide(){
         <div className={styles.starters} aria-label="Örnek hedefler">
           {starterPrompts.map(p=><button key={p} type="button" className={styles.suggestionBtn} disabled={busy} onClick={()=>setGoal(p)}>{p}</button>)}
         </div>
-        <div className={styles.row}><span>Onayınıza kadar model çalışmaz.</span>
+        {onDelegate&&<button className={styles.primary} type="button" disabled={goal.trim().length<3||busy}
+          onClick={()=>onDelegate(goal.trim())}>CEO ile ekip planla</button>}
+        <div className={styles.row}><span>Ayrı pilot · Onayınıza kadar model çalışmaz.</span>
           <button className={styles.primary} disabled={!goal.trim()||busy}>{busy?'Ekip hazırlanıyor…':'Ekip öner →'}</button></div>
       </form>:plan&&<>
         <h2>{step===1?'Önerilen ekip':step===2?'Bu görev başlatılsın mı?':busy?'Ekip çalışıyor…':result?'Rapor ve öneriler hazır':'Görev durumu'}</h2>

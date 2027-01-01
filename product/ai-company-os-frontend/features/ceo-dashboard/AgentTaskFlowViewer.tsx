@@ -1,6 +1,7 @@
 "use client";
 import {useEffect, useMemo, useState} from 'react';
 import FormattedReport from './FormattedReport';
+import {CoordinationTrail, type CoordinationPlan} from './TeamCoordination';
 import styles from './AgentTaskFlowViewer.module.css';
 
 export type TaskFlowStage = {
@@ -68,6 +69,7 @@ export type CriticReport = {
 };
 
 export type DirectiveFlowRecord = {
+  ai_ceo_plan?: CoordinationPlan | null;
   directive_id: string;
   status?: string;
   directive: string;
@@ -285,6 +287,7 @@ export default function AgentTaskFlowViewer({
         </h3>
         <div className={styles.flowMeta}>
           {revNo > 1 && <span className={`${styles.badge} ${styles.badgeRev}`}>Revizyon #{revNo}</span>}
+          {activeRecord.status === 'REVISION_REQUIRED' && <span className={styles.badgeRev}>H01 revizyonu gerekiyor</span>}
           {activeRecord.status === 'COMPLETED' && <span className={styles.badge}>Tamamlandı</span>}
           <span className={styles.badge}>{activeRecord.wave_count} dalga</span>
           <span className={styles.badge}>{activeRecord.floors_touched.length} kat</span>
@@ -295,6 +298,7 @@ export default function AgentTaskFlowViewer({
         </div>
       </div>
 
+      <CoordinationTrail plan={activeRecord.ai_ceo_plan} stages={activeRecord.stages} />
       {activeRecord.revision_note && (
         <p style={{fontSize: '0.78rem', margin: '0 0 0.6rem', opacity: 0.86}}>
           <strong>H01 Revizyon Notu:</strong> {activeRecord.revision_note}

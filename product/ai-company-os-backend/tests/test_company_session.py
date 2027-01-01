@@ -519,6 +519,9 @@ class CompanySessionTests(TestCase):
 
         ceo = store.restore(None, self.scope)
         ceo.world.project_id = "project"
+        # Simulate the owner's separate roster approval before running the company program.
+        ceo.hire_department_leads(approver_principal_id="human-ceo-h01", per_department=3)
+        admitted = dict(ceo.hired_catalog_map)
         router = LocalModelGatewayRouter(primary=MockModelAdapter())
         projects = [
             {"project_id": "proj-growth", "objective": "Pazarlama ve ürün lansman planı hazırla", "budget_micro_usd": 15000},
@@ -534,6 +537,8 @@ class CompanySessionTests(TestCase):
             company_budget_limit_micro_usd=200000,
         )
         self.assertEqual(op1["projects_completed"], 2)
+        self.assertEqual(admitted, ceo.hired_catalog_map)
+        self.assertNotIn("dept-security", op1["departments_coordinated"])
         self.assertTrue(all(p["qa_verdict"] == "PASS" for p in op1["project_results"]))
         self.assertGreaterEqual(len(op1["departments_coordinated"]), 2)
         self.assertGreater(op1["company_spent_micro_usd"], 0)

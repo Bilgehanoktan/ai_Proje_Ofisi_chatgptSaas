@@ -1,6 +1,8 @@
 "use client";
 import {useCallback, useEffect, useState} from 'react';
 import Link from 'next/link';
+import TeamQueue from './TeamQueue';
+import {CoordinationTrail, RoutingControls, defaultRoute, reasonLabel, type AgentChoice, type CoordinationPlan} from './TeamCoordination';
 import AgentTaskFlowViewer, {type DirectiveFlowRecord} from './AgentTaskFlowViewer';
 
 type CapabilityRow = {
@@ -15,6 +17,7 @@ type CapabilityRow = {
 };
 
 type PolicyResponse = {
+  routing_choices?: AgentChoice[];
   selectable_total: number;
   selectable_enabled_count: number;
   capabilities: CapabilityRow[];
@@ -100,7 +103,7 @@ type BriefingResponse = {
   halt_reason: string | null;
 };
 
-type AiCeoPlanPreview = {
+type AiCeoPlanPreview = CoordinationPlan & {
   goal: string;
   classification: {
     worktype_id: string;
@@ -185,16 +188,32 @@ const GROUP_LABELS: Record<CapabilityRow['group'], {title: string; subtitle: str
 
 export default function AiCeoExecutiveCenterPanel({
   refreshSignal = 0,
+  guidedGoal,
   onOpenCatalog,
   onOpenDecisions,
   onDataChanged,
 }: {
   refreshSignal?: number;
+  guidedGoal?: {text: string};
   onOpenCatalog?: () => void;
   onOpenDecisions?: () => void;
   onDataChanged?: () => void;
 }) {
   const [goal, setGoal] = useState('');
+  const [routing, setRouting] = useState(defaultRoute);
+  const missingTarget = (routing.mode === 'department' || routing.mode === 'specialist') && !routing.target;
+  function changeGoal(value: string) {
+    setGoal(value);
+    setPlanPreview(null);
+    setFeedback(null);
+    setErrorMsg(null);
+  }
+  useEffect(() => {
+    if (!guidedGoal) return;
+    setRouting(defaultRoute);
+    changeGoal(guidedGoal.text);
+    document.getElementById('h01-strategic-goal-input')?.focus();
+  }, [guidedGoal]);
   const [needsLogin, setNeedsLogin] = useState(false);
   const [briefingData, setBriefingData] = useState<BriefingResponse | null>(null);
   const [policy, setPolicy] = useState<PolicyResponse | null>(null);
@@ -263,14 +282,14 @@ export default function AiCeoExecutiveCenterPanel({
         method: 'POST',
         cache: 'no-store',
         headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-        body: JSON.stringify({goal: goal.trim()}),
+        body: JSON.stringify({goal: goal.trim(), routing}),
       });
       const data = (await res.json()) as Record<string, unknown>;
       if (res.ok && data.classification) {
         setPlanPreview(data as unknown as AiCeoPlanPreview);
         setFeedback('AI CEO hedef analizi tamamlandı: WorkType, departman liderleri ve 3B/7B yerel model planı hazır.');
       } else {
-        setErrorMsg(String(data.reason ?? `Planlama başarısız (HTTP ${res.status})`));
+        setErrorMsg(reasonLabel(String(data.reason ?? 'Planlama başarısız.')));
       }
     } catch {
       setErrorMsg('AI CEO planlama servisine ulaşılamadı.');
@@ -292,7 +311,7 @@ export default function AiCeoExecutiveCenterPanel({
         method: 'POST',
         cache: 'no-store',
         headers: {'Content-Type': 'application/json', Accept: 'application/json'},
-        body: JSON.stringify({goal: goal.trim(), mode: 'auto_local'}),
+        body: JSON.stringify({goal: goal.trim(), mode: 'auto_local', routing}),
       });
       const data = (await res.json()) as Record<string, unknown>;
       if (res.status === 200 && data.directive_record) {
@@ -301,8 +320,9 @@ export default function AiCeoExecutiveCenterPanel({
           setPlanPreview(data.ai_ceo_plan as AiCeoPlanPreview);
         }
         const a3Count = Array.isArray(data.a3_escalations) ? data.a3_escalations.length : 0;
-        setFeedback(
-          `AI CEO operasyonu tamamladı ve raporu Karar Kutusuna sundu${
+        setFeedback((data.directive_record as DirectiveFlowRecord).status === 'REVISION_REQUIRED'
+          ? 'Ekip uzlaşamadı. Açık konuları Karar Kutusunda inceleyin.'
+          : `AI CEO raporu Karar Kutusuna sundu${
             a3Count > 0 ? ` · ${a3Count} adet A3 kadro önerisi H01 onayına eklendi.` : '.'
           }`,
         );
@@ -311,7 +331,7 @@ export default function AiCeoExecutiveCenterPanel({
       } else if (res.status === 202 && data.outcome === 'HOLD') {
         setFeedback('Görev kaydı HOLD durumunda alındı; yürütme kabulü bekleniyor.');
       } else {
-        setErrorMsg(String(data.reason ?? `Yürütme reddedildi (HTTP ${res.status})`));
+        setErrorMsg(reasonLabel(String(data.reason ?? 'Yürütme reddedildi.')));
       }
     } catch {
       setErrorMsg('AI CEO yürütme servisine ulaşılamadı.');
@@ -538,7 +558,7 @@ export default function AiCeoExecutiveCenterPanel({
 
         <div className="chips" style={{marginBottom: '8px'}} data-testid="ai-ceo-goal-examples">
           {STRATEGIC_GOAL_EXAMPLES.map(ex => (
-            <button key={ex.id} type="button" onClick={() => setGoal(ex.goal)}>
+            <button key={ex.id} type="button" disabled={planning || executing} onClick={() => changeGoal(ex.goal)}>
               ⚡ {ex.label}
             </button>
           ))}
@@ -549,11 +569,13 @@ export default function AiCeoExecutiveCenterPanel({
           data-testid="ai-ceo-goal-input"
           rows={2}
           value={goal}
-          onChange={e => setGoal(e.target.value)}
+          disabled={planning || executing} maxLength={2000} onChange={e => changeGoal(e.target.value)}
           className="ceo-textarea"
           placeholder="Örn: Türkiye'deki yapay zekâ otomasyon pazarını araştır ve uygulanabilir bir iş modeli oluştur."
         />
 
+        <RoutingControls value={routing} choices={policy?.routing_choices ?? []} disabled={planning || executing}
+          onChange={value => {setRouting(value); changeGoal(goal);}} />
         <div className="bar" style={{marginTop: '10px'}}>
           <small>
             WorkType, departman, uzman ajan, Playbook ve model seçimi AI CEO tarafından yetki sınırları içinde yapılır.
@@ -562,7 +584,7 @@ export default function AiCeoExecutiveCenterPanel({
             <button
               type="button"
               data-testid="ai-ceo-plan-btn"
-              disabled={needsLogin || planning || executing}
+              disabled={needsLogin || planning || executing || missingTarget}
               onClick={() => void handlePlanPreview()}
             >
               {planning ? 'Planlanıyor...' : '🔍 Operasyon Planını Önizle'}
@@ -571,7 +593,7 @@ export default function AiCeoExecutiveCenterPanel({
               type="button"
               className="btn-accent"
               data-testid="ai-ceo-execute-btn"
-              disabled={needsLogin || executing || briefingData?.operations_halted}
+              disabled={needsLogin || planning || executing || missingTarget || !!planPreview?.execution_holds?.length || briefingData?.operations_halted}
               onClick={() => void handleExecuteGoal()}
             >
               {executing ? 'AI CEO Yürütüyor...' : '▶ AI CEO’ya Devret ve Yürüt'}
@@ -579,6 +601,9 @@ export default function AiCeoExecutiveCenterPanel({
           </div>
         </div>
 
+        {!needsLogin && <TeamQueue goal={goal} routing={routing}
+          disabled={planning || executing || missingTarget || !!briefingData?.operations_halted || !!planPreview?.execution_holds?.length}
+          onComplete={rec => {setLastExecution(rec); void loadExecutiveState(); onDataChanged?.();}} />}
         {planPreview && (
           <div
             style={{
@@ -617,10 +642,11 @@ export default function AiCeoExecutiveCenterPanel({
                 </span>
               ))}
             </div>
+            <CoordinationTrail plan={planPreview} />
             {planPreview.a3_staffing_recommendations.length > 0 && (
               <div style={{marginTop: '8px', fontSize: '12px', color: '#fcd34d'}}>
                 ⚠ A3 Kadro Önerisi ({planPreview.a3_staffing_recommendations.length} uzman henüz aktif kadroda değil;
-                mevcut yetkili ajanlarla yürütülüp H01 Karar Kutusuna kadro önerisi düşer):{' '}
+                eksik atamalar için H01 kadro kararı gerekir):{' '}
                 {planPreview.a3_staffing_recommendations.map(g => `${g.display_name} (${g.department_name})`).join(', ')}
               </div>
             )}

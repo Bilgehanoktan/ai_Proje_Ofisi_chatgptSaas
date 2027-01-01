@@ -42,7 +42,10 @@ from app.engines.model_gateway.local_adapters import (
 )
 from app.engines.office_engine.multi_floor_graph import MultiFloorEngineError
 
+from app.api.team_queue_router import router as team_queue_router
+
 router = APIRouter(prefix="/api/v1/ceo", tags=["ceo-command-center"])
+router.include_router(team_queue_router)
 _NO_STORE = {"Cache-Control": "no-store"}
 
 def _default_hired_state_path() -> str | None:
@@ -637,7 +640,7 @@ def ceo_plan_goal_as_ai_ceo(session: Session, body: dict[str, Any]) -> JSONRespo
     playbooks = _load_session_playbooks_for_ai_ceo(session)
     try:
         plan = session.ceo.plan_goal_as_ai_ceo(
-            goal=goal.strip(),
+            goal=goal.strip(), routing=body.get("routing"),
             max_parallel=limits["max_parallel"],
             max_stage_tokens=limits["max_stage_tokens"],
             available_playbooks=playbooks,
@@ -692,7 +695,7 @@ def ceo_execute_goal_as_ai_ceo(session: Session, body: dict[str, Any]) -> JSONRe
         skills = session.report_skills or frozenset({"skill_analysis", "skill_report"})
         playbooks = _load_session_playbooks_for_ai_ceo(session)
         res = session.ceo.execute_goal_as_ai_ceo(
-            goal=goal.strip(),
+            goal=goal.strip(), routing=body.get("routing"),
             router=gateway,
             model_name=model_name,
             workitem_id=session.workitem_id,

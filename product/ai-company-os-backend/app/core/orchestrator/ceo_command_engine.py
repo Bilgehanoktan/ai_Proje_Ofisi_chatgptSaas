@@ -646,6 +646,7 @@ class CeoCommandService:
         attachments: list[dict[str, Any]] | None = None,
         custom_task_specs_override: list[tuple[str, str, tuple[str, ...], str]] | None = None,
         ai_ceo_plan_metadata: dict[str, Any] | None = None,
+        queue_job: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
         """Execute a CEO strategic directive across active floors and generate a CEO-03 Decision Box item."""
         if self.operations_halted:
@@ -675,34 +676,21 @@ class CeoCommandService:
         attachments_ctx = format_attachments_context(sanitized_attachments) if sanitized_attachments else None
 
         recommended = recommend_specialists_for_directive(directive.strip(), limit=6)
+        if ai_ceo_plan_metadata:
+            from app.core.orchestrator.team_coordination import OPERATIONS
+            recommended = [e for e in recommended if e["department_slug"] in OPERATIONS]
         custom_specs = custom_task_specs_override
-        if custom_specs is None and blueprint == "dynamic":
-            from app.core.orchestrator.agent_catalog_267 import decompose_directive_to_tasks, match_specialist_for_task
-            raw_tasks = decompose_directive_to_tasks(directive.strip())
-            custom_specs = []
-            for rt in raw_tasks:
-                match = match_specialist_for_task(
-                    rt, active_agents=self.world.agents, hired_catalog_map=self.hired_catalog_map
-                )
-                aid = None
-                if match and match["mode"] == "ACTIVE":
-                    aid = match["agent_instance_id"]
-                elif match and match["mode"] == "CATALOG_ADMIT":
-                    try:
-                        hired = self.hire_catalog_agent(
-                            catalog_id=match["catalog_id"],
-                            target_floor_id="floor-1" if "floor-1" in self.world.floors else "floor-0",
-                            approver_principal_id="ceo-dynamic-planner",
-                            reason="dynamic_team_formation",
-                        )
-                        aid = hired["agent_instance_id"]
-                    except MultiFloorEngineError:
-                        aid = match.get("fallback_agent_id")
-                if not aid:
-                    aid = "agent-orchestrator-0" if rt["stage_kind"] == "plan" else (
-                        "agent-reporter-2" if rt["stage_kind"] == "report" and "agent-reporter-2" in self.world.agents else "agent-research-0"
-                    )
-                custom_specs.append((rt["task_id"], aid, tuple(rt["depends_on"]), rt["stage_kind"]))
+        if custom_specs is None and blueprint in ("dynamic", "dynamic_delegation"):
+            original = next((d for d in self.directives if d["directive_id"] == revision_of_directive_id), None)
+            return self.execute_goal_as_ai_ceo(
+                goal=directive, router=router, model_name=model_name, priority_override=priority, blueprint=blueprint,
+                routing=((original or {}).get("ai_ceo_plan") or {}).get("routing"),
+                max_parallel=concurrent_run_quota, max_stage_tokens=max_output_tokens_per_stage,
+                total_budget_micro_usd=total_budget_micro_usd, workitem_id=workitem_id,
+                agent_budget_limit_micro_usd=agent_budget_limit_micro_usd,
+                task_budget_limit_micro_usd=task_budget_limit_micro_usd, attachments=attachments,
+                revision_of_directive_id=revision_of_directive_id, revision_note=revision_note, revision_number=revision_number,
+            )
 
         rev_prefix = f"[REV #{revision_number}] " if revision_of_directive_id else ""
         run_res = self.world.execute_multi_agent_workflow(
@@ -720,12 +708,17 @@ class CeoCommandService:
             custom_task_specs=custom_specs,
             revision_note=revision_note,
             attachments_context=attachments_ctx,
+            queue_job=queue_job,
         )
+        if run_res.get("checkpoint"):
+            return run_res
 
         with self._lock:
             dir_id = f"dir-ceo-{len(self.directives) + 1}-{_now_epoch()}"
             dec_id = f"dec-ceo-{run_res['workitem_id']}"
             title_prefix = f"CEO Revizyon #{revision_number} Onayı" if revision_of_directive_id else "CEO Çıktı Onayı"
+            unresolved = run_res.get("unresolved_tasks", [])
+            participants = len({s["agent_instance_id"] for s in run_res["stages"]})
             decision_item = {
                 "decision_id": dec_id,
                 "title": f"{title_prefix} · {directive.strip()[:68]}",
@@ -737,9 +730,9 @@ class CeoCommandService:
                 "directive_id": dir_id,
                 "artifact_id": revision_of_directive_id or dir_id,
                 "summary": (
-                    f"{len(run_res['stages'])} ajan, {len(run_res['floors_touched'])} kat ve "
+                    f"{participants} ajan, {len(run_res['stages'])} aşama, {len(run_res['floors_touched'])} kat ve "
                     f"{run_res['cross_floor_handoff_count']} portal geçişiyle üretilen rapor QA={run_res['qa_verdict']['verdict']}. "
-                    f"QA + teknik kanıt hazır, H01 nihai CEO onayı bekleniyor (IV N/A)."
+                    f"H01 nihai kararı bekleniyor (IV N/A)."
                 ),
                 "options": [
                     {"id": "APPROVE_DELIVERABLE", "label": "Raporu & aksiyon planını onayla"},
@@ -751,6 +744,8 @@ class CeoCommandService:
                     "final_report": run_res["final_report"],
                     "qa_verdict": run_res["qa_verdict"],
                     "revision_of": revision_of_directive_id,
+                    "steps": [(s["task_id"], s["agent_instance_id"], s["result_digest"]) for s in run_res["stages"]],
+                    "unresolved_tasks": unresolved,
                 }),
                 "created_at_epoch": _now_epoch(),
                 "resolved_at_epoch": None,
@@ -779,6 +774,13 @@ class CeoCommandService:
                 decision_item["summary"] = (
                     f"{decision_item['summary']} | Eleştirmen skoru: {critic_report['quality_score']}/100 ({critic_report['verdict']})"
                 )
+            if unresolved:
+                decision_item["risk_level"] = "HIGH"
+                decision_item["summary"] = (
+                    f"Uzlaşma sağlanamadı. {len(unresolved)} açık konu için H01 revizyonu gerekiyor. "
+                    + decision_item["summary"]
+                )
+                decision_item["options"] = [o for o in decision_item["options"] if o["id"] != "APPROVE_DELIVERABLE"]
             self.decisions[dec_id] = decision_item
 
             record = {
@@ -823,7 +825,7 @@ class CeoCommandService:
                 "delegation_tree": run_res["delegation_tree"],
                 "total_tokens": run_res["total_tokens"],
                 "total_estimated_cost_micro_usd": run_res["total_estimated_cost_micro_usd"],
-                "status": "COMPLETED",
+                "status": "REVISION_REQUIRED" if unresolved else "COMPLETED",
                 "all_real_local_model": run_res["all_real_local_model"],
                 "any_mock_used": run_res["any_mock_used"],
                 "qa_verdict": run_res["qa_verdict"],
@@ -943,7 +945,7 @@ class CeoCommandService:
                 raise MultiFloorEngineError(f"DIRECTIVE_NOT_FOUND:{directive_id}", status_code=404)
             parent_directive = parent["directive"]
             parent_priority = parent["priority"]
-            parent_blueprint = blueprint or parent["blueprint"]
+            parent_blueprint = parent["blueprint"] if parent.get("ai_ceo_plan") else blueprint or parent["blueprint"]
             next_rev = int(parent.get("revision_number", 1)) + 1
 
         return self.dispatch_ceo_directive(
@@ -1003,6 +1005,8 @@ class CeoCommandService:
             if chosen_option == "APPROVE_DELIVERABLE" and d.get("category", "DELIVERABLE_SIGNOFF") == "DELIVERABLE_SIGNOFF":
                 source = next((run for run in self.world.workflow_runs
                                if run["workitem_id"] == d["source_ref"]), None)
+                if source and source.get("unresolved_tasks"):
+                    raise MultiFloorEngineError("UNRESOLVED_TEAM_DECISION", status_code=409)
                 if not source or source.get("qa_verdict", {}).get("verdict") != "PASS":
                     raise MultiFloorEngineError("QA_REQUIRED", status_code=409)
             if chosen_option not in valid_opts:
@@ -1354,13 +1358,17 @@ class CeoCommandService:
 
     def get_ai_ceo_policy_view(self) -> dict[str, Any]:
         from app.core.orchestrator.ai_ceo_autonomy import serialize_policy_view
+        from app.core.orchestrator.team_coordination import routing_choices
 
         with self._lock:
-            return serialize_policy_view(
+            view = serialize_policy_view(
                 toggles=self.get_ai_ceo_toggles(),
                 active_agents=self.world.agents,
                 hired_catalog_map=self.hired_catalog_map,
             )
+
+            view["routing_choices"] = routing_choices(self.world.agents, self.hired_catalog_map)
+            return view
 
     def update_ai_ceo_policy(
         self,
@@ -1413,15 +1421,14 @@ class CeoCommandService:
         self,
         *,
         goal: str,
+        routing: dict[str, str] | None = None,
         max_parallel: int = 4,
         max_stage_tokens: int = 192,
         available_playbooks: list[dict[str, Any]] | None = None,
         allowed_skills: frozenset[str] = frozenset({"skill_analysis", "skill_report"}),
     ) -> dict[str, Any]:
-        from app.core.orchestrator.ai_ceo_autonomy import (
-            build_hierarchical_ai_ceo_plan,
-            evaluate_ai_ceo_action,
-        )
+        from app.core.orchestrator.ai_ceo_autonomy import evaluate_ai_ceo_action
+        from app.core.orchestrator.team_coordination import plan_team
 
         if not isinstance(goal, str) or len(goal.strip()) < 3 or len(goal.strip()) > 2000:
             raise MultiFloorEngineError("AI_CEO_GOAL_REQUIRED", status_code=422)
@@ -1431,8 +1438,8 @@ class CeoCommandService:
             plan_gate = evaluate_ai_ceo_action("auto_project_planning", toggles=toggles)
             if not plan_gate.allowed:
                 raise MultiFloorEngineError(plan_gate.reason, status_code=403)
-            return build_hierarchical_ai_ceo_plan(
-                goal.strip(),
+            return plan_team(
+                goal.strip(), routing=routing,
                 active_agents=self.world.agents,
                 hired_catalog_map=self.hired_catalog_map,
                 max_parallel=max_parallel,
@@ -1446,6 +1453,12 @@ class CeoCommandService:
         self,
         *,
         goal: str,
+        routing: dict[str, str] | None = None,
+        priority_override: str | None = None,
+        blueprint: str = "dynamic_delegation",
+        revision_of_directive_id: str | None = None,
+        revision_note: str | None = None,
+        revision_number: int = 1,
         router: LocalModelGatewayRouter,
         model_name: str,
         workitem_id: str | None = None,
@@ -1468,12 +1481,15 @@ class CeoCommandService:
                 raise MultiFloorEngineError(gate.reason, status_code=403)
 
         plan = self.plan_goal_as_ai_ceo(
-            goal=goal,
+            goal=goal, routing=routing,
             max_parallel=max_parallel,
             max_stage_tokens=max_stage_tokens,
             available_playbooks=available_playbooks,
             allowed_skills=allowed_skills,
         )
+
+        if plan["execution_holds"]:
+            raise MultiFloorEngineError(plan["execution_holds"][0], status_code=409, decision="HOLD")
 
         # Inject per-task 3B/7B model table if the router uses DynamicLocalTieredAdapter
         if isinstance(router.primary, DynamicLocalTieredAdapter):
@@ -1492,8 +1508,11 @@ class CeoCommandService:
 
         res = self.dispatch_ceo_directive(
             directive=goal.strip(),
-            priority=cls["priority"],
-            blueprint="dynamic_delegation",
+            priority=priority_override or cls["priority"],
+            blueprint=blueprint,
+            revision_of_directive_id=revision_of_directive_id,
+            revision_note=revision_note,
+            revision_number=revision_number,
             router=router,
             model_name=model_name,
             concurrent_run_quota=effective_quota,
@@ -1550,8 +1569,9 @@ class CeoCommandService:
                 a3_decisions.append(deepcopy(staff_item))
 
         # Stage 6: Automatically fire post-execution proactive trigger (0 extra LLM tokens)
-        qa_verdict = str(res.get("workflow_run", {}).get("qa_verdict", {}).get("verdict", "PASS")).upper()
-        auto_trigger = "task_completed" if qa_verdict == "PASS" else "qa_failed"
+        qa_verdict = str(res.get("workflow_run", {}).get("qa_verdict", {}).get("verdict", "HOLD")).upper()
+        auto_trigger = ("task_failed" if res["workflow_run"].get("unresolved_tasks") else
+                        "task_completed" if qa_verdict == "PASS" else "qa_failed")
         try:
             self.trigger_proactive_ai_ceo_event(
                 trigger_id=auto_trigger,

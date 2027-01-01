@@ -167,6 +167,11 @@ class Faz19CeoCommandAndCatalog267Tests(unittest.TestCase):
         self.assertGreater(dr["total_tokens"], 0)
 
     def test_05_dynamic_team_and_dag_across_18_departments(self) -> None:
+        # Roster changes require a separate decision. Dispatch cannot admit its own team.
+        from app.api.ceo_command_router import get_ceo_service
+        ceo = get_ceo_service()
+        ceo.hire_department_leads(approver_principal_id="human-ceo-h01", per_department=3)
+        admitted = dict(ceo.hired_catalog_map)
         r = self.client.post(
             "/api/v1/ceo/directives/dispatch",
             json={
@@ -184,7 +189,9 @@ class Faz19CeoCommandAndCatalog267Tests(unittest.TestCase):
         self.assertGreaterEqual(len(wf["stages"]), 3)
         self.assertGreaterEqual(wf["wave_count"], 3)
         depts = set(wf["departments_touched"])
-        self.assertTrue(any(d in depts for d in ("dept-marketing", "dept-security", "dept-finance")))
+        self.assertTrue({"dept-marketing", "dept-finance"}.issubset(depts))
+        self.assertFalse({"dept-security", "dept-testing", "dept-qa"} & depts)
+        self.assertEqual(admitted, ceo.hired_catalog_map)
 
     def test_06_hire_all_267_catalog_agents_idempotent_across_18_departments(self) -> None:
         r1 = self.client.post(

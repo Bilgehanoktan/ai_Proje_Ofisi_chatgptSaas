@@ -27,6 +27,7 @@ const ALLOWED_GET_PATTERNS = [
   /^operations\/playbooks$/,
   /^operations\/readiness$/,
   /^ai-ceo\/policy$/,
+  /^ai-ceo\/queue$/,
   /^ai-ceo\/(briefing|approval-queue)$/,
 ];
 
@@ -53,6 +54,7 @@ const ALLOWED_POST_PATTERNS = [
   /^operations\/sandbox\/eval$/,
   /^operations\/readiness\/(signoff|witness-proof|h01-final)$/,
   /^ai-ceo\/(policy|plan|execute)$/,
+  /^ai-ceo\/queue\/(control|dispatch|run)$/,
   /^ai-ceo\/proactive\/trigger$/,
 ];
 
@@ -79,7 +81,7 @@ export async function GET(request: Request, context: {params: Promise<{path: str
       headers: {...companyAuth(request), Accept: isSse ? 'text/event-stream' : 'application/json'},
       cache: 'no-store',
       redirect: 'error',
-      signal: AbortSignal.timeout(10000),
+      signal: AbortSignal.timeout(rel === 'ai-ceo/queue' ? 150000 : 10000),
     });
     const text = await res.text();
     return new Response(text, {
@@ -100,7 +102,7 @@ export async function POST(request: Request, context: {params: Promise<{path: st
   try {
     const raw = await request.text();
     const timeoutMs =
-      rel === 'directives/dispatch' || rel === 'ai-ceo/execute' || rel.endsWith('/revise')
+      rel === 'directives/dispatch' || rel.startsWith('ai-ceo/queue/') || rel === 'ai-ceo/execute' || rel.endsWith('/revise')
         ? 480000
         : rel === 'catalog/hire-all'
           ? 30000
