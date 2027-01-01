@@ -43,9 +43,11 @@ from app.engines.model_gateway.local_adapters import (
 from app.engines.office_engine.multi_floor_graph import MultiFloorEngineError
 
 from app.api.team_queue_router import router as team_queue_router
+from app.api.factory_router import router as factory_router
 
 router = APIRouter(prefix="/api/v1/ceo", tags=["ceo-command-center"])
 router.include_router(team_queue_router)
+router.include_router(factory_router)
 _NO_STORE = {"Cache-Control": "no-store"}
 
 def _default_hired_state_path() -> str | None:

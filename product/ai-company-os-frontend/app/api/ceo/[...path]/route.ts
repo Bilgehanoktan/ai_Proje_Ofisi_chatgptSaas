@@ -29,6 +29,8 @@ const ALLOWED_GET_PATTERNS = [
   /^ai-ceo\/policy$/,
   /^ai-ceo\/queue$/,
   /^ai-ceo\/(briefing|approval-queue)$/,
+  /^factory\/runs$/,
+  /^factory\/runs\/[a-zA-Z0-9_-]+$/,
 ];
 
 const ALLOWED_POST_PATTERNS = [
@@ -56,6 +58,8 @@ const ALLOWED_POST_PATTERNS = [
   /^ai-ceo\/(policy|plan|execute)$/,
   /^ai-ceo\/queue\/(control|dispatch|run)$/,
   /^ai-ceo\/proactive\/trigger$/,
+  /^factory\/runs$/,
+  /^factory\/runs\/[a-zA-Z0-9_-]+\/(apply|rollback|reject)$/,
 ];
 
 function joinSafePath(segments: string[] | undefined): string | null {
@@ -81,7 +85,7 @@ export async function GET(request: Request, context: {params: Promise<{path: str
       headers: {...companyAuth(request), Accept: isSse ? 'text/event-stream' : 'application/json'},
       cache: 'no-store',
       redirect: 'error',
-      signal: AbortSignal.timeout(rel === 'ai-ceo/queue' ? 150000 : 10000),
+      signal: AbortSignal.timeout(rel === 'ai-ceo/queue' ? 150000 : 30000),
     });
     const text = await res.text();
     return new Response(text, {
@@ -102,9 +106,9 @@ export async function POST(request: Request, context: {params: Promise<{path: st
   try {
     const raw = await request.text();
     const timeoutMs =
-      rel === 'directives/dispatch' || rel.startsWith('ai-ceo/queue/') || rel === 'ai-ceo/execute' || rel.endsWith('/revise')
+      rel === 'directives/dispatch' || rel.startsWith('ai-ceo/queue/') || rel === 'ai-ceo/execute' || rel.endsWith('/revise') || rel === 'factory/runs'
         ? 480000
-        : rel === 'catalog/hire-all'
+        : rel === 'catalog/hire-all' || rel.startsWith('factory/runs/')
           ? 30000
           : 10000;
     const res = await fetch(`${localBackendOrigin()}/api/v1/ceo/${rel}`, {

@@ -11,10 +11,20 @@ export type AgentChoice = {
   catalog_id: string; display_name: string; tier: string; department_slug: string; department_name: string;
 };
 export type CoordinationPlan = {
-  coordination: Array<{task_id: string; actor: string; department: string; label: string; depends_on: string[]}>;
+  coordination: Array<{task_id: string; actor: string; department: string; label: string; verb?: string; depends_on: string[]}>;
   execution_holds: string[];
   routing: Routing;
   classification: {approval_flags: string[]; operations: string[]; independent_reviews: string[]};
+};
+const VERB_LABELS: Record<string, string> = {
+  DELEGATE: 'DELEGATE',
+  HANDOFF: 'HANDOFF',
+  REQUEST_SUPPORT: 'REQUEST_SUPPORT',
+  DISCUSS: 'DISCUSS',
+  REVIEW: 'REVIEW',
+  CHALLENGE: 'CHALLENGE',
+  ESCALATE: 'ESCALATE',
+  RESUME: 'RESUME',
 };
 type Result = {task_id: string; output_text: string; display_name: string; is_mock: boolean};
 
@@ -82,7 +92,7 @@ export function CoordinationTrail({plan, stages}: {plan?: CoordinationPlan | nul
       {plan.coordination.map((step, i) => {
         const stage = results.get(step.task_id);
         const from = step.depends_on.map(d => tasks.get(d)?.actor).filter(Boolean);
-        const title = <><b>{step.label}</b> · {stage?.display_name ?? step.actor}
+        const title = <>{step.verb && VERB_LABELS[step.verb] ? <small>[{VERB_LABELS[step.verb]}] </small> : null}<b>{step.label}</b> · {stage?.display_name ?? step.actor}
           {step.department && <small> · {step.department}</small>}</>;
         return <li key={step.task_id}>
           <span className={styles.number}>{i+1}</span>

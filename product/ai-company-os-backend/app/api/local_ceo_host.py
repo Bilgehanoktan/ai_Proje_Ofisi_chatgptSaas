@@ -124,6 +124,11 @@ def bootstrap_local_company_db(admin_conn: Any, app_role: str, app_password: str
         c.execute("SELECT to_regclass('public.company_world')")
         if c.fetchone()[0] is None:
             c.execute((back / "app" / "api" / "company_session.sql").read_text("utf-8"))
+        else:
+            c.execute("SELECT to_regclass('public.company_team_queue_jobs')")
+            if c.fetchone()[0] is None:
+                from app.engines.office_engine.postgres_team_queue_store import TEAM_QUEUE_DDL
+                c.execute(TEAM_QUEUE_DDL)
         c.execute(LOCAL_AUTH_DDL)
 
         for schema in ("t02_iam_org_candidate", "office_engine_candidate", "t03_a1_candidate"):
@@ -140,6 +145,16 @@ def bootstrap_local_company_db(admin_conn: Any, app_role: str, app_password: str
             )
         c.execute(
             sql.SQL("GRANT SELECT, INSERT, UPDATE ON company_world, company_spend, local_ceo_auth TO {}").format(
+                sql.Identifier(app_role)
+            )
+        )
+        c.execute(
+            sql.SQL(
+                "GRANT SELECT, INSERT, UPDATE, DELETE ON company_team_queue_jobs, company_team_queue_steps, company_team_queue_events TO {}"
+            ).format(sql.Identifier(app_role))
+        )
+        c.execute(
+            sql.SQL("GRANT USAGE, SELECT ON SEQUENCE company_team_queue_events_event_seq_seq TO {}").format(
                 sql.Identifier(app_role)
             )
         )

@@ -221,3 +221,14 @@ class CoordinationTest(unittest.TestCase):
         self.assertEqual(r.status_code, 200, r.text[:180])
         self.assertGreater(len(r.json()["ai_ceo_plan"]["department_delegations"]), 3)
         self.assertLessEqual(max(w["parallel_tasks"] for w in r.json()["workflow_run"]["waves"]), 2)
+
+    def test_canonical_8_verbs_and_review_stage_prompt(self):
+        from app.core.orchestrator.team_coordination import COLLABORATION_VERBS
+        self.assertEqual(
+            COLLABORATION_VERBS,
+            ("DELEGATE", "HANDOFF", "REQUEST_SUPPORT", "DISCUSS", "REVIEW", "CHALLENGE", "ESCALATE", "RESUME"),
+        )
+        self.assertIn("kalite, kapsam ve tutarlılık", _build_stage_prompt("review_engineering", "Deneme", "kod"))
+        plan = self.plan("API seçeneklerini tartış", routing={"interaction": "discussion"})
+        verbs = {e.get("verb") for e in plan["coordination"]}
+        self.assertTrue({"DELEGATE", "CHALLENGE", "DISCUSS", "REVIEW"} <= verbs)

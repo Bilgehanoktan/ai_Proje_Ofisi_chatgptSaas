@@ -18,12 +18,36 @@ DEPTS = {d.slug: d for d in DEPARTMENTS_18}
 OPERATIONS = set(DEPTS) - INDEPENDENT_GOVERNANCE_DEPARTMENTS
 AUDIT_IDS = {d.department_id for d in DEPARTMENTS_18 if d.slug not in OPERATIONS} | {"dept-qa"}
 EXCLUDED = {AI_CEO_AGENT_ID, "agent-reporter-2"} | INDEPENDENT_VERIFIER_PRINCIPALS
+COLLABORATION_VERBS = (
+    "DELEGATE",
+    "HANDOFF",
+    "REQUEST_SUPPORT",
+    "DISCUSS",
+    "REVIEW",
+    "CHALLENGE",
+    "ESCALATE",
+    "RESUME",
+)
+STEP_VERBS = {
+    "plan": "DELEGATE",
+    "lead": "DELEGATE",
+    "analysis": "DELEGATE",
+    "offer": "HANDOFF",
+    "accept": "HANDOFF",
+    "peer": "HANDOFF",
+    "review": "REVIEW",
+    "challenge": "CHALLENGE",
+    "reply": "DISCUSS",
+    "conclude": "REVIEW",
+    "report": "REVIEW",
+}
 STEPS = {
     "lead": ("Görev dağıtımı", "Müdür olarak iş paketini, sorumlu uzmanı, girdileri ve ölçülebilir kabul koşullarını belirt."),
     "analysis": ("Uzman çalışması", "Uzman olarak müdürünün iş paketini gerçekleştir. Somut teslimatı, kanıtı ve eksikleri belirt."),
     "offer": ("Devir talebi", "Uzmanın bulgusunu diğer lidere aktar. İstenen teslimatı, açık soruyu ve kabul ölçütünü belirt."),
     "accept": ("Devir değerlendirmesi", "Gelen devri değerlendir. Kapsam içindeki işi uzmanına tarif et. Yetki veya bilgi eksikse engeli açıkla."),
     "peer": ("Uzman devri", "Önceki uzmanın teslimini kontrol et. Sorumlu olduğun kısmı tamamla, eksikler ve gerekçeni yaz."),
+    "review": ("İnceleme", "Diğer ajanın çalışmasını kalite, kapsam ve tutarlılık açısından incele. Onayladığın noktaları, somut eksikleri ve düzeltme önerini yaz."),
     "challenge": ("Karşı görüş", "Diğer uzmanın çözümüne en güçlü itirazı, bir alternatif ve somut bir sınama önerisini yaz."),
     "reply": ("Yanıt", "İtirazı kendi çözümünle karşılaştır. Hangi değişikliği kabul ettiğini veya neden itiraz ettiğini kanıta dayandır."),
     "conclude": ("Lider değerlendirmesi", "Görüşleri uzlaştır. Öneri, gerekçe, sorumlu ve çözülmeyen itirazları ayrı yaz. Çözümsüz bir itiraz veya yetki engeli varsa yanıtı [H01] ile başlat ve karar sorusunu belirt."),
@@ -152,10 +176,12 @@ def plan_team(goal, *, active_agents, hired_catalog_map, max_parallel, max_stage
         tasks.append(dict(task_id=tid, agent_id=actor, depends_on=deps, stage_kind=kind))
         depth[tid] = 1 + max((depth[d] for d in deps), default=0)
         actors[tid] = actor
+        prefix = kind.partition("_")[0]
+        verb = STEP_VERBS.get(prefix, "DELEGATE")
         events.append(dict(task_id=tid, actor=active_agents[actor].get("display_name", actor),
                            department=DEPTS[dept].name_tr if dept and actor != AI_CEO_AGENT_ID else "",
                            label="CEO değerlendirmesi" if actor == AI_CEO_AGENT_ID and dept else label,
-                           depends_on=deps))
+                           verb=verb, depends_on=deps))
         return tid
 
     def step(prefix, dep, actor, deps):
@@ -265,5 +291,31 @@ def plan_team(goal, *, active_agents, hired_catalog_map, max_parallel, max_stage
                                       recommended_concurrent_quota=min(max_parallel, 2 if heavy else 3),
                                       recommended_max_stage_tokens=min(max_stage_tokens, 192),
                                       single_shared_gateway=True),
+                resource_estimate=estimate_team_plan_resources(models, tasks, depts),
                 autonomy_checks=checks, a3_staffing_recommendations=gaps,
                 spend_allowed=False, external_egress=False)
+
+
+def estimate_team_plan_resources(stage_model_plan, tasks, depts):
+    """Pre-execution estimate of steps, unique agents, 3B/7B split, tokens, duration, and budget."""
+    total_steps = len(tasks)
+    unique_agents = len({t["agent_id"] for t in tasks})
+    steps_3b = sum(1 for s in stage_model_plan if "3b" in s["preferred_local_model"])
+    steps_7b = sum(1 for s in stage_model_plan if "7b" in s["preferred_local_model"])
+    recommended_budget = max(40000, min(500000, ((total_steps * 450 + 9999) // 10000) * 10000))
+    return dict(
+        total_steps=total_steps,
+        unique_agents=unique_agents,
+        departments_count=len(depts),
+        steps_3b=steps_3b,
+        steps_7b=steps_7b,
+        estimated_tokens_low=total_steps * 220,
+        estimated_tokens_high=total_steps * 420,
+        recommended_budget_micro_usd=recommended_budget,
+        estimated_duration_sec_low=steps_3b * 2 + steps_7b * 6,
+        estimated_duration_sec_high=steps_3b * 6 + steps_7b * 18,
+        ram_profile_note_tr=(
+            f"16 GB RAM / 8 GB VRAM uyumlu: {steps_3b} adım 3B, {steps_7b} adım 7B"
+            + (" (sıralı veya en fazla 2 paralel 7B)" if steps_7b else "")
+        ),
+    )

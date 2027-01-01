@@ -651,3 +651,12 @@ class CompanySessionTests(TestCase):
         self.assertEqual(r_rev.json()["directive_record"]["revision_of_directive_id"], dir_id)
         restored = store.restore(saved["state"], self.scope)
         self.assertEqual(len(restored.directives), 2)
+
+    def test_readonly_get_does_not_acquire_for_update_lock(self):
+        sqls = []
+        self.cur.execute.side_effect = lambda sql, params=None: sqls.append(sql)
+        self.cur.fetchone.side_effect = [(10,), None]
+        r = self.client.get(self.path, headers=self.headers)
+        self.assertEqual(r.status_code, 200)
+        self.assertFalse(any("FOR UPDATE" in s for s in sqls))
+        self.assertFalse(any("INSERT INTO company_world" in s for s in sqls))

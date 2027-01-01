@@ -281,6 +281,17 @@ export default function CeoDecisionBoxPanel({
                   <span className={`ceo-status-tag ${pending ? 'tag-amber' : 'tag-emerald'}`}>{d.status}</span>
                 </div>
                 <p style={{fontSize: '0.86rem', margin: '0.5rem 0'}}>{d.summary}</p>
+                {d.category === 'A3_FACTORY_DELIVERABLE' && d.source_ref && (
+                  <p style={{fontSize: '0.82rem', margin: '0 0 0.5rem 0'}}>
+                    <a
+                      href={`/api/ceo/factory/preview/${encodeURIComponent(d.source_ref)}/index.html`}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      ▶ Fabrika Canlı Önizlemesini Aç ({d.source_ref})
+                    </a>
+                  </p>
+                )}
 
                 {pending ? (
                   <div className="ceo-decision-controls">

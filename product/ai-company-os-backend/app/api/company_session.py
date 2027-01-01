@@ -14,6 +14,7 @@ from app.core.transaction.postgres_t02_iam_org_store import (
 )
 from app.core.transaction.postgres_t03_workitem_store import T03Scope, T03WorkItemPersistCommand
 from app.engines.office_engine.postgres_multi_floor_store import _apply_scope, _emit_outbox, _write_audit
+from app.engines.office_engine.postgres_team_queue_store import PostgresTeamQueueStore
 
 
 def consume_dispatch_admission(cur, ctx, receipt, payload):
@@ -84,10 +85,12 @@ class CompanySession:
             raise HTTPException(403, "COMPANY_LIMIT")
 
 
-def snapshot(ceo):
+def snapshot(ceo, *, omit_team_queue: bool = False):
     world = {f.name: getattr(ceo.world, f.name) for f in fields(ceo.world) if f.name != "_lock"}
     for name in ("rooms", "stations"):
         world[name] = [[*key, value] for key, value in world[name].items()]
+    if omit_team_queue:
+        world["team_queue"] = []
     return json.dumps(dict(version=1, world=world, hired=ceo.hired_catalog_map,
                            operations_halted=ceo.operations_halted, halt_reason=ceo.halt_reason,
                            operation_plans=ceo.operation_plans, directives=ceo.directives, pending=ceo.pending_workitems,
@@ -156,7 +159,10 @@ def transactional(endpoint):
 
 
 async def capture_payload(request: Request):
-    if request.scope["route"].path.endswith(("/dispatch", "/execute", "/revise")):
+    route_path = request.scope["route"].path
+    if (request.method == "POST" and route_path.endswith(("/dispatch", "/execute", "/revise", "/factory/runs"))) or (
+        request.method == "POST" and "/ai-ceo/queue/" in route_path
+    ):
         body = await request.json()
         if not isinstance(body, dict):
             raise HTTPException(422, "INVALID_BODY")
@@ -195,14 +201,33 @@ def company_session(request: Request, _payload=Depends(capture_payload)):
                                 (*key,ctx.principal_id))
                     if not cur.fetchone():
                         raise HTTPException(403, "ACTIVE_OWNER_LINK_REQUIRED")
-                cur.execute("INSERT INTO company_world VALUES (%s,%s,%s,%s,0,NULL) ON CONFLICT DO NOTHING", key)
-                cur.execute("SELECT revision, state FROM company_world WHERE "
-                            "(tenant_id,company_id,environment_id,project_id)=(%s,%s,%s,%s) FOR UPDATE", key)
-                revision, data = cur.fetchone()
+                if write:
+                    cur.execute("INSERT INTO company_world VALUES (%s,%s,%s,%s,0,NULL) ON CONFLICT DO NOTHING", key)
+                    cur.execute("SELECT revision, state FROM company_world WHERE "
+                                "(tenant_id,company_id,environment_id,project_id)=(%s,%s,%s,%s) FOR UPDATE", key)
+                    revision, data = cur.fetchone()
+                else:
+                    cur.execute("SELECT revision, state FROM company_world WHERE "
+                                "(tenant_id,company_id,environment_id,project_id)=(%s,%s,%s,%s)", key)
+                    row = cur.fetchone()
+                    revision, data = row if row is not None else (0, None)
                 ceo = restore(data, scope)
                 if data and ceo.world.project_id != policy.project:
                     raise HTTPException(403, "PROJECT_MISMATCH")
                 ceo.world.project_id = policy.project
+                is_queue_route = "/ai-ceo/queue" in route
+                pg_queue_active = PostgresTeamQueueStore.has_tables(cur)
+                if pg_queue_active and is_queue_route:
+                    legacy_jobs = list(ceo.world.team_queue)
+                    payload_obj = getattr(request.state, "company_payload", None)
+                    target_job_id = payload_obj.get("id") if isinstance(payload_obj, dict) else None
+                    db_jobs = PostgresTeamQueueStore.load_jobs(cur, key, include_steps_for_job_id=target_job_id)
+                    if legacy_jobs:
+                        seen_ids = {j["id"] for j in db_jobs}
+                        for lj in legacy_jobs:
+                            if lj.get("id") not in seen_ids:
+                                db_jobs.append(lj)
+                    ceo.world.team_queue = db_jobs
                 previous = (len(ceo.world.outbox), len(ceo.world.audit_log)) if data else (0, 0)
                 session = CompanySession(ceo, ctx.principal_id, policy.max_parallel,
                                          policy.max_stage_tokens, policy.max_budget_micro_usd,
@@ -210,14 +235,14 @@ def company_session(request: Request, _payload=Depends(capture_payload)):
                                          report_skills=policy.report_skills,
                                          max_agent_budget=policy.max_agent_budget_micro_usd,
                                          max_task_budget=policy.max_task_budget_micro_usd)
-                if route.endswith(("/dispatch", "/execute", "/revise")):
+                if request.method == "POST" and route.endswith(("/dispatch", "/execute", "/revise", "/factory/runs")):
                     if ceo.operations_halted:
                         raise HTTPException(423, "OPERATIONS_HALTED")
                     # The canonical receipt is HOLD until separate dispatch admission.
                     payload = request.state.company_payload
                     key_name = (
                         "goal"
-                        if route.endswith("/ai-ceo/execute")
+                        if route.endswith(("/ai-ceo/execute", "/factory/runs"))
                         else "directive"
                         if route.endswith("/dispatch")
                         else "revision_note"
@@ -304,9 +329,13 @@ def company_session(request: Request, _payload=Depends(capture_payload)):
                     # A bounded, restart-safe projection cursor belongs to this project.
                     ceo.world.consume_outbox_events(consumer_id="office-ui", limit=1000)
                     append_changes(cur, scope, policy.project, ceo.world, previous)
+                    if pg_queue_active and (is_queue_route or ceo.world.team_queue):
+                        PostgresTeamQueueStore.save_jobs(
+                            cur, key, ceo.world.team_queue, actor=ctx.principal_id, route=route
+                        )
                     cur.execute("UPDATE company_world SET state=%s::jsonb, revision=revision+1 WHERE "
                                 "(tenant_id,company_id,environment_id,project_id)=(%s,%s,%s,%s)",
-                                (snapshot(ceo), *key))
+                                (snapshot(ceo, omit_team_queue=pg_queue_active), *key))
                     if cur.rowcount != 1:
                         raise HTTPException(409, "COMPANY_CONFLICT")
                     cur.execute("INSERT INTO company_journal VALUES (%s,%s,%s,%s,%s,%s,%s,clock_timestamp())",

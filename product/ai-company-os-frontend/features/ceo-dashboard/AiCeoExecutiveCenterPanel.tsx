@@ -1,6 +1,7 @@
 "use client";
 import {useCallback, useEffect, useState} from 'react';
 import Link from 'next/link';
+import FactoryStudioPanel from './FactoryStudioPanel';
 import TeamQueue from './TeamQueue';
 import {CoordinationTrail, RoutingControls, defaultRoute, reasonLabel, type AgentChoice, type CoordinationPlan} from './TeamCoordination';
 import AgentTaskFlowViewer, {type DirectiveFlowRecord} from './AgentTaskFlowViewer';
@@ -135,6 +136,19 @@ type AiCeoPlanPreview = CoordinationPlan & {
     gpu_vram_gb: number;
     recommended_concurrent_quota: number;
     recommended_max_stage_tokens: number;
+  };
+  resource_estimate?: {
+    total_steps: number;
+    unique_agents: number;
+    departments_count: number;
+    steps_3b: number;
+    steps_7b: number;
+    estimated_tokens_low: number;
+    estimated_tokens_high: number;
+    recommended_budget_micro_usd: number;
+    estimated_duration_sec_low: number;
+    estimated_duration_sec_high: number;
+    ram_profile_note_tr: string;
   };
   a3_staffing_recommendations: Array<{
     catalog_id: string;
@@ -602,8 +616,13 @@ export default function AiCeoExecutiveCenterPanel({
         </div>
 
         {!needsLogin && <TeamQueue goal={goal} routing={routing}
+          recommendedBudget={planPreview?.resource_estimate?.recommended_budget_micro_usd}
           disabled={planning || executing || missingTarget || !!briefingData?.operations_halted || !!planPreview?.execution_holds?.length}
           onComplete={rec => {setLastExecution(rec); void loadExecutiveState(); onDataChanged?.();}} />}
+
+        {!needsLogin && <FactoryStudioPanel goal={goal} routing={routing}
+          disabled={planning || executing || missingTarget || !!briefingData?.operations_halted || !!planPreview?.execution_holds?.length}
+          onFactoryChanged={() => {void loadExecutiveState(); onDataChanged?.();}} />}
         {planPreview && (
           <div
             style={{
@@ -634,6 +653,24 @@ export default function AiCeoExecutiveCenterPanel({
                 </>
               )}
             </div>
+            {planPreview.resource_estimate && (
+              <div
+                data-testid="ai-ceo-resource-estimate"
+                style={{fontSize: '12px', marginTop: '6px', color: '#a5f3fc'}}
+              >
+                Ön Tahmin: <strong>{planPreview.resource_estimate.total_steps} adım</strong> ·{' '}
+                <strong>{planPreview.resource_estimate.unique_agents} ajan</strong> · Tahmini süre:{' '}
+                <strong>
+                  {planPreview.resource_estimate.estimated_duration_sec_low}–
+                  {planPreview.resource_estimate.estimated_duration_sec_high} sn
+                </strong>{' '}
+                · Önerilen bütçe:{' '}
+                <strong>
+                  {planPreview.resource_estimate.recommended_budget_micro_usd.toLocaleString('tr-TR')} mikro-USD
+                </strong>{' '}
+                ({planPreview.resource_estimate.ram_profile_note_tr})
+              </div>
+            )}
             <div className="chips" style={{marginTop: '8px'}}>
               {planPreview.stage_model_plan.map(st => (
                 <span key={st.task_id} className="ceo-rec-chip">

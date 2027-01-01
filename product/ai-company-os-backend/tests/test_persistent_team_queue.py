@@ -230,3 +230,113 @@ class TestPersistentQueue(unittest.TestCase):
             self.put(ident="overflow")
         control(self.s,"item-0",1,"cancel")
         self.assertEqual(self.put(ident="new")["state"],"READY")
+
+    def test_markdown_h01_escalation_tag_and_playbook_and_proactive_briefing(self):
+        j = create_job(
+            self.s,
+            self.profiles,
+            "API seçeneklerini tartış",
+            {"mode": "auto", "target": "", "interaction": "discussion"},
+            "auto",
+            40000,
+            available_playbooks=[{"playbook_id": "pb-eng", "title": "Mühendislik Kalite Akışı", "department_slug": "engineering"}],
+        )
+        self.assertEqual(
+            self.ceo.world.team_queue[0]["plan"]["classification"]["matched_playbook"]["playbook_id"],
+            "pb-eng",
+        )
+        for variant in ("**[H01]** İki ekip arasında mimari anlaşmazlık var.", "- **[h01]** Yetki kararı bekleniyor."):
+            with self.subTest(variant=variant):
+                self.setUp()
+                job = self.put("API seçeneklerini tartış", ident="q-md")
+                conclude_id = next(
+                    s["task_id"]
+                    for s in self.ceo.world.team_queue[0]["plan"]["custom_task_specs"]
+                    if s["stage_kind"].startswith("conclude_")
+                )
+                self.script.lines[conclude_id] = variant
+                out = self.drain(job)
+                self.assertEqual(out["job"]["state"], "REVISION_REQUIRED")
+                self.assertNotIn("APPROVE_DELIVERABLE", [o["id"] for o in out["decision_box_item"]["options"]])
+                self.assertGreaterEqual(len(self.ceo._proactive_log()), 1)
+
+    def test_budget_exhaustion_pauses_job_and_topup_resumes(self):
+        j = self.put("API geliştirme", ident="q-budget")
+        # Force job budget to match spent after step 1
+        out1 = self.tick(j)
+        job_row = self.ceo.world.team_queue[0]
+        job_row["budget"] = job_row["spent"]
+        self.s.workitem_id = "receipt-exhaust"
+        paused_out = advance(self.s, self.profiles, job_row["id"], job_row["version"], 40000)
+        self.assertTrue(paused_out["budget_paused"])
+        self.assertEqual(paused_out["job"]["state"], "PAUSED")
+        self.assertEqual(paused_out["job"]["issue"], "QUEUE_BUDGET_EXHAUSTED")
+        self.assertEqual(paused_out["decision_box_item"]["category"], "A3_BUDGET_LIMIT_REQUEST")
+
+        # Resume without topup is denied, topup resumes cleanly and completes
+        with self.assertRaisesRegex(MultiFloorEngineError, "QUEUE_BUDGET_EXHAUSTED"):
+            control(self.s, job_row["id"], paused_out["job"]["version"], "resume")
+        topped = control(self.s, job_row["id"], paused_out["job"]["version"], "topup", budget_micro_usd=40000)
+        self.assertEqual(topped["state"], "READY")
+        self.assertIsNone(topped["issue"])
+        final = self.drain(topped)
+        self.assertEqual(final["job"]["state"], "COMPLETED")
+
+    def test_resource_estimate_recommends_higher_budget_for_267_roster(self):
+        self.ceo.hire_all_catalog_agents()
+        plan = self.ceo.plan_goal_as_ai_ceo(goal="Tüm ajanlar proje planı hazırlasın")
+        est = plan["resource_estimate"]
+        self.assertGreaterEqual(est["total_steps"], 240)
+        self.assertGreaterEqual(est["recommended_budget_micro_usd"], 120000)
+        self.assertGreater(est["estimated_duration_sec_high"], est["estimated_duration_sec_low"])
+
+    def test_8_verb_protocol_review_discuss_challenge_escalate_and_resume(self):
+        self.ceo.hire_department_leads(per_department=1)
+        for cmd, expected_action, expected_verb in (
+            ("INCELE research\nKapsam ve tutarlılık incelemesi.", "REVIEW", "REVIEW"),
+            ("TARTIS research\nMimari alternatifleri tartışalım.", "DISCUSS", "DISCUSS"),
+            ("ITIRAZ research\nBu veri modelinde yarış durumu riski var.", "CHALLENGE", "CHALLENGE"),
+        ):
+            with self.subTest(verb=expected_verb):
+                self.setUp()
+                self.ceo.hire_department_leads(per_department=1)
+                j = self.put("API ve pazar araştırması", ident=f"q-{expected_verb.lower()}")
+                eng_tid = next(
+                    t["task_id"]
+                    for t in self.ceo.world.team_queue[0]["plan"]["custom_task_specs"]
+                    if t["stage_kind"].startswith("analysis_")
+                )
+                self.script.lines[eng_tid] = cmd
+                out = self.drain(j)
+                self.assertEqual(out["job"]["state"], "COMPLETED")
+                self.assertEqual(out["job"]["requests"][0]["action"], expected_action)
+                self.assertEqual(out["job"]["requests"][0]["verb"], expected_verb)
+                verbs = [e["verb"] for e in out["job"]["collaboration_events"]]
+                self.assertIn("DELEGATE", verbs)
+                self.assertIn(expected_verb, verbs)
+
+        # ESCALATE to H01 + pause/resume emits ESCALATE and RESUME
+        self.setUp()
+        self.ceo.hire_department_leads(per_department=1)
+        j = self.put("API ve pazar araştırması", ident="q-esc")
+        paused = control(self.s, j["id"], j["version"], "pause")
+        resumed = control(self.s, paused["id"], paused["version"], "resume")
+        self.assertIn("RESUME", [e["verb"] for e in resumed["collaboration_events"]])
+        esc_tid = next(
+            t["task_id"]
+            for t in self.ceo.world.team_queue[0]["plan"]["custom_task_specs"]
+            if t["stage_kind"].startswith("analysis_")
+        )
+        self.script.lines[esc_tid] = "ESKALASYON h01\nKapsam dışı yeni yetki kararı gerekiyor."
+        out = self.drain(resumed)
+        self.assertEqual(out["job"]["requests"][0]["verb"], "ESCALATE")
+        self.assertEqual(out["job"]["issue"], "QUEUE_ESCALATED_TO_H01")
+        self.assertIn("ESCALATE", [e["verb"] for e in out["job"]["collaboration_events"]])
+
+        # Security/QA remains blocked even for REVIEW/CHALLENGE
+        self.setUp()
+        j = self.put("API geliştirme", ident="q-sec-block")
+        self.script.lines["t3_spec_engineering_1"] = "INCELE security\nYetkisiz deneme."
+        out = self.drain(j)
+        self.assertEqual(out["job"]["issue"], "QUEUE_REQUEST_DENIED")
+        self.assertEqual(out["job"]["state"], "REVISION_REQUIRED")

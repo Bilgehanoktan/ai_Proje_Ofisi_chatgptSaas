@@ -20,8 +20,8 @@ const plan = {
   classification:{operations:['ARCHITECT_ONLY'], approval_flags:['A3_EXTERNAL_PUBLISH'], independent_reviews:['security']},
   routing:defaultRoute, execution_holds:[],
   coordination:[
-    {task_id:'t1', label:'Karşı görüş', actor:'Deniz', department:'Tasarım', depends_on:[]},
-    {task_id:'t2', label:'Yanıt', actor:'Derya', department:'Ürün', depends_on:['t1']}
+    {task_id:'t1', label:'Karşı görüş', verb:'CHALLENGE', actor:'Deniz', department:'Tasarım', depends_on:[]},
+    {task_id:'t2', label:'Yanıt', verb:'DISCUSS', actor:'Derya', department:'Ürün', depends_on:['t1']}
   ]
 };
 test('Four modes and bounded collaboration types render with automatic routing selected', () => {
@@ -55,6 +55,8 @@ test('Execution links each answer to its actual task id and escapes agent text',
   const stages = [{task_id:'t2',display_name:'Uygulayan',is_mock:true,output_text:'<script>demo</script>'}];
   const html = render(React.createElement(CoordinationTrail,{plan,stages}));
   assert.match(html,/Ekip görüşmeleri/);
+  assert.match(html,/\[CHALLENGE\]/);
+  assert.match(html,/\[DISCUSS\]/);
   assert.match(html,/Girdi · Deniz/);
   assert.match(html,/Sentetik test/);
   assert.match(html,/Çıktı bekleniyor/);

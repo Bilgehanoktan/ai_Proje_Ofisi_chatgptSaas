@@ -1699,7 +1699,7 @@ class MultiFloorWorldService:
         final_report_stage = next((s for s in reversed(stage_records) if s["role"] in ("reporter", "qa")), stage_records[-1])
 
         unresolved = [s["task_id"] for s in stage_records
-                      if s["stage_kind"].startswith("conclude_") and s["output_text"].lstrip().startswith("[H01]")]
+                      if s["stage_kind"].startswith("conclude_") and _has_h01_escalation_tag(s["output_text"])]
         if queue_job is not None and queue_job.get("issue"):
             unresolved.append(queue_job["issue"])
         qa_verdict = self.evaluate_qa_and_evidence(
@@ -2122,6 +2122,15 @@ class MultiFloorWorldService:
                 "portal_transits": portal_transits,
                 "verifications": verifications,
             }
+
+
+def _has_h01_escalation_tag(text: str) -> bool:
+    """Detect [H01] escalation tag even when local models wrap it in Markdown/bullets."""
+    first_line = next((ln.strip() for ln in (text or "").splitlines() if ln.strip()), "")
+    if not first_line:
+        return False
+    cleaned = re.sub(r"^[\s>*#`\-•]+", "", first_line).strip()
+    return bool(re.match(r"^(?:\*\*)?\[H01\]", cleaned, flags=re.I)) or "[h01]" in cleaned[:40].lower()
 
 
 def _build_stage_prompt(

@@ -52,12 +52,20 @@ def start_batch(request: Request, session: Session, body: dict, tasks: Backgroun
 @router.post("/control")
 @transactional
 def change_job(session: Session, body: dict):
-    if set(body) != {"action","id","version"}:
+    if not {"action", "id", "version"} <= set(body) or set(body) - {"action", "id", "version", "budget_micro_usd"}:
         raise HTTPException(422, "QUEUE_CONTROL_INVALID")
     try:
-        return response({"job":control(session, body["id"], body["version"], body["action"])})
+        return response({
+            "job": control(
+                session,
+                body["id"],
+                body["version"],
+                body["action"],
+                budget_micro_usd=body.get("budget_micro_usd"),
+            )
+        })
     except MultiFloorEngineError as exc:
-        return response({"reason":exc.code}, exc.status_code)
+        return response({"reason": exc.code}, exc.status_code)
 
 
 @router.post("/dispatch")
@@ -71,16 +79,55 @@ def dispatch(request: Request, session: Session, body: dict):
         if body.get("action") == "enqueue":
             if set(body) - {"action","directive","routing","profile","total_budget_micro_usd","request_id"}:
                 raise HTTPException(422, "QUEUE_FIELDS_INVALID")
+            from app.api.ceo_command_router import _load_session_playbooks_for_ai_ceo
+            playbooks = _load_session_playbooks_for_ai_ceo(session)
             job = create_job(session, profiles, body.get("directive"), body.get("routing"),
-                             body.get("profile", "auto"), budget)
+                             body.get("profile", "auto"), budget, available_playbooks=playbooks)
             return response({"job":job}, 201)
         if (body.get("action") != "step" or not {"id","version"} <= set(body)
                 or set(body) - {"action","id","version","directive","total_budget_micro_usd"}
                 or body.get("directive") != f"queue/{body['id']}/{body['version']}"):
             raise HTTPException(422, "QUEUE_STEP_INVALID")
         result = advance(session, profiles, body["id"], body["version"], budget)
-        return response({"job":result["job"], "stage":result["stage"],
-                         "directive_record":result.get("directive_record")})
+        if result.get("directive_record"):
+            from app.api.ceo_command_router import _sync_archive_on_dispatch, _sync_operations_meter
+            if session.report_skills:
+                from app.engines.skill_engine.local_tool_executor import CanonicalToolGateway, ToolSandboxError
+                world = session.ceo.world
+                report = result["workflow_run"]
+                agent_id = "agent-orchestrator-0"
+                agent = world.agents[agent_id]
+                try:
+                    stats = CanonicalToolGateway().invoke_with_grant(
+                        tenant_id=world.tenant_id,
+                        agent_id=agent_id,
+                        grant_active=agent.get("grant_active") is True,
+                        dec22a_admitted=agent.get("dec22a_admitted") is True,
+                        allowed_skills=session.report_skills,
+                        tool_name="text_stats",
+                        args={"text": report["final_report"]},
+                    )
+                    result["report_statistics"] = stats["output"]
+                    world._write_audit(
+                        entity_type="WORKITEM",
+                        entity_id=report["workitem_id"],
+                        action="REPORT_TOOL",
+                        actor_principal_id=agent_id,
+                        reason="text_stats",
+                        details=stats["audit"],
+                    )
+                except ToolSandboxError:
+                    pass
+            _sync_operations_meter(result.get("workflow_run", {}).get("stages", []))
+            _sync_archive_on_dispatch(result)
+        return response({
+            "job": result["job"],
+            "stage": result.get("stage"),
+            "budget_paused": bool(result.get("budget_paused")),
+            "decision_box_item": result.get("decision_box_item"),
+            "directive_record": result.get("directive_record"),
+            "report_statistics": result.get("report_statistics"),
+        })
     except MultiFloorEngineError as exc:
         return response({"reason":exc.code}, exc.status_code)
     except ModelAdapterError as exc:
