@@ -11,7 +11,7 @@ from app.core.agent_runtime.execution_coordinator import (
 from app.core.orchestrator.ai_ceo_autonomy import evaluate_ai_ceo_action, recommend_local_model_tier
 from app.core.orchestrator.multi_agent_system import _has_h01_escalation_tag
 from app.core.orchestrator.team_coordination import COLLABORATION_VERBS, DEPTS, OPERATIONS, STEP_VERBS, available
-from app.engines.model_gateway.local_adapters import OllamaLocalAdapter
+from app.engines.model_gateway.local_adapters import ModelAdapterError, OllamaLocalAdapter
 from app.engines.office_engine.multi_floor_graph import MultiFloorEngineError
 
 TERMINAL = {"COMPLETED", "CANCELLED", "REVISION_REQUIRED"}
@@ -385,6 +385,49 @@ def extend_from_request(ceo, job, profile):
     job.setdefault("_pending_events", []).append(dict(ev))
 
 
+def _pause_for_budget(ceo, job):
+    job["state"] = "PAUSED"
+    job["issue"] = "QUEUE_BUDGET_EXHAUSTED"
+    job["version"] += 1
+    budget_dec_id = f"dec-a3-budget-{job['id']}"
+    if budget_dec_id not in ceo.decisions:
+        now_ep = time.time_ns() // 1_000_000_000
+        ceo.decisions[budget_dec_id] = {
+            "decision_id": budget_dec_id,
+            "title": f"[A3 Bütçe Sınırı] Kuyruk işi duraklatıldı · {job['goal'][:60]}",
+            "category": "A3_BUDGET_LIMIT_REQUEST",
+            "autonomy_level": "A3",
+            "risk_level": "MEDIUM",
+            "status": "PENDING_H01",
+            "revision": 1,
+            "source_ref": job["id"],
+            "directive_id": None,
+            "summary": (
+                f"Kuyruk işi ({job['done']}/{job['total']} adım) kalan bütçesi ({job['budget'] - job['spent']} / "
+                f"{job['budget']} mikro-USD) sıradaki adıma yetmediği için güvenli biçimde duraklatıldı. "
+                "H01 bütçe artırımıyla kaldığı adımdan devam edebilir."
+            ),
+            "options": [
+                {"id": "APPROVE_BUDGET_TOPUP", "label": "Bütçe artırımını onayla (Kuyruktan devam et)"},
+                {"id": "DEFER_HOLD", "label": "Duraklatılmış halde beklet"},
+            ],
+            "evidence_digest": _canonical_sha256({"job_id": job["id"], "spent": job["spent"], "budget": job["budget"]}),
+            "created_at_epoch": now_ep,
+            "resolved_at_epoch": None,
+            "resolved_by": None,
+            "chosen_option": None,
+            "rationale": None,
+            "auto_signed": False,
+            "spend_impact_usd": 0,
+        }
+    return {
+        "job": job_view(job),
+        "stage": None,
+        "budget_paused": True,
+        "decision_box_item": deepcopy(ceo.decisions[budget_dec_id]),
+    }
+
+
 def advance(session, profiles, job_id, version, requested_budget):
     job = locate(session, job_id, version)
     if not session.t1_dispatch_authorized or not session.workitem_id or session.hold:
@@ -398,45 +441,7 @@ def advance(session, profiles, job_id, version, requested_budget):
     require_policy(ceo, bool(job["requests"]) or plan["routing"]["interaction"] != "auto" or plan["classification"]["include_all"])
     remaining = job["budget"] - job["spent"]
     if remaining <= 0:
-        job["state"] = "PAUSED"
-        job["issue"] = "QUEUE_BUDGET_EXHAUSTED"
-        job["version"] += 1
-        budget_dec_id = f"dec-a3-budget-{job['id']}"
-        if budget_dec_id not in ceo.decisions:
-            now_ep = time.time_ns() // 1_000_000_000
-            ceo.decisions[budget_dec_id] = {
-                "decision_id": budget_dec_id,
-                "title": f"[A3 Bütçe Sınırı] Kuyruk işi duraklatıldı · {job['goal'][:60]}",
-                "category": "A3_BUDGET_LIMIT_REQUEST",
-                "autonomy_level": "A3",
-                "risk_level": "MEDIUM",
-                "status": "PENDING_H01",
-                "revision": 1,
-                "source_ref": job["id"],
-                "directive_id": None,
-                "summary": (
-                    f"Kuyruk işi ({job['done']}/{job['total']} adım) ayrılan {job['budget']} mikro-USD bütçeyi "
-                    "tükettiği için güvenli biçimde duraklatıldı. H01 bütçe artırımıyla kaldığı adımdan devam edebilir."
-                ),
-                "options": [
-                    {"id": "APPROVE_BUDGET_TOPUP", "label": "Bütçe artırımını onayla (Kuyruktan devam et)"},
-                    {"id": "DEFER_HOLD", "label": "Duraklatılmış halde beklet"},
-                ],
-                "evidence_digest": _canonical_sha256({"job_id": job["id"], "spent": job["spent"], "budget": job["budget"]}),
-                "created_at_epoch": now_ep,
-                "resolved_at_epoch": None,
-                "resolved_by": None,
-                "chosen_option": None,
-                "rationale": None,
-                "auto_signed": False,
-                "spend_impact_usd": 0,
-            }
-        return {
-            "job": job_view(job),
-            "stage": None,
-            "budget_paused": True,
-            "decision_box_item": deepcopy(ceo.decisions[budget_dec_id]),
-        }
+        return _pause_for_budget(ceo, job)
     if type(requested_budget) is not int or not 100 <= requested_budget <= session.max_budget or requested_budget < remaining:
         deny("BUDGET_LIMIT", 403)
     profile = profiles.resolve(job["profile"])
@@ -454,14 +459,22 @@ def advance(session, profiles, job_id, version, requested_budget):
     job["dispatch_receipt"] = session.workitem_id
     job["roster"] = ceo.hired_catalog_map
     job["meeting"] = evaluate_ai_ceo_action("internal_coordination_meeting", toggles=ceo.get_ai_ceo_toggles()).allowed
-    result = ceo.dispatch_ceo_directive(
-        directive=job["goal"], priority=plan["classification"]["priority"], blueprint="dynamic_delegation",
-        router=gateway, model_name=model, concurrent_run_quota=1, total_budget_micro_usd=job["budget"],
-        max_output_tokens_per_stage=min(session.dispatch_limits["max_stage_tokens"], plan["resource_profile"]["recommended_max_stage_tokens"]),
-        workitem_id=job["id"], agent_budget_limit_micro_usd=session.max_agent_budget,
-        task_budget_limit_micro_usd=session.max_task_budget, custom_task_specs_override=specs,
-        ai_ceo_plan_metadata=plan, queue_job=job,
-    )
+    try:
+        result = ceo.dispatch_ceo_directive(
+            directive=job["goal"], priority=plan["classification"]["priority"], blueprint="dynamic_delegation",
+            router=gateway, model_name=model, concurrent_run_quota=1, total_budget_micro_usd=job["budget"],
+            max_output_tokens_per_stage=min(session.dispatch_limits["max_stage_tokens"], plan["resource_profile"]["recommended_max_stage_tokens"]),
+            workitem_id=job["id"], agent_budget_limit_micro_usd=session.max_agent_budget,
+            task_budget_limit_micro_usd=session.max_task_budget, custom_task_specs_override=specs,
+            ai_ceo_plan_metadata=plan, queue_job=job,
+        )
+    except ModelAdapterError as exc:
+        job.pop("dispatch_receipt", None)
+        job.pop("roster", None)
+        job.pop("meeting", None)
+        if exc.code in ("INSUFFICIENT_BUDGET_HOLD", "BUDGET_EXCEEDED_POST_CALL_HOLD"):
+            return _pause_for_budget(ceo, job)
+        raise
     last = job["records"][-1]
     job.pop("dispatch_receipt")
     job.pop("roster")

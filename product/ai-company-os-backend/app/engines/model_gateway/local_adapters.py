@@ -208,7 +208,7 @@ class OllamaLocalAdapter:
             },
         }
         if self.compact_context:
-            payload["options"]["num_ctx"] = 2048
+            payload["options"]["num_ctx"] = 1024
             payload["keep_alive"] = "20s"
         if self.cpu_only:
             payload["options"].update(num_gpu=0, use_mmap=True, num_batch=64)

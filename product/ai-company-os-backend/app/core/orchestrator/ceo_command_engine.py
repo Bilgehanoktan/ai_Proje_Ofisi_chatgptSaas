@@ -1032,6 +1032,26 @@ class CeoCommandService:
                 if hired_on_approval:
                     d["hired_agent_ids"] = hired_on_approval
 
+            if d.get("category") == "A3_FACTORY_DELIVERABLE" and d.get("source_ref"):
+                from app.core.orchestrator.project_factory import apply_factory_run, reject_factory_run
+                if chosen_option == "APPROVE_AND_APPLY":
+                    apply_factory_run(
+                        self,
+                        str(d["source_ref"]),
+                        principal=ceo_principal_id.strip(),
+                        rationale=rationale.strip(),
+                        _sync_decision=False,
+                    )
+                elif chosen_option in ("REQUEST_REVISION", "REJECT_FACTORY_RUN"):
+                    reject_factory_run(
+                        self,
+                        str(d["source_ref"]),
+                        principal=ceo_principal_id.strip(),
+                        rationale=rationale.strip(),
+                        request_revision=(chosen_option == "REQUEST_REVISION"),
+                        _sync_decision=False,
+                    )
+
             if chosen_option == "DEFER_HOLD":
                 d["revision"] = int(d["revision"]) + 1
                 d["rationale"] = rationale.strip()

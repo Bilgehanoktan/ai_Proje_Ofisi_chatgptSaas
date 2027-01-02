@@ -55,11 +55,22 @@ class ScopedWorkspaceToolGateway:
         dec22a_admitted: bool,
         allowed_actions: frozenset[str] | set[str],
         action: str,
+        rel_path: str | None = None,
+        allowed_extensions: frozenset[str] | set[str] | None = None,
+        allowed_prefixes: tuple[str, ...] | None = None,
     ) -> None:
         if grant_active is not True or dec22a_admitted is not True or action not in allowed_actions:
             raise WorkspaceSandboxError("AGENT_ACTION_DENIED", 403)
         if not isinstance(agent_id, str) or not agent_id.strip():
             raise WorkspaceSandboxError("AGENT_ACTION_DENIED", 403)
+        if rel_path is not None:
+            norm = rel_path.strip().replace("\\", "/").lstrip("/")
+            if allowed_extensions is not None:
+                ext = Path(norm).suffix.lower()
+                if ext not in allowed_extensions:
+                    raise WorkspaceSandboxError("AGENT_SCOPE_EXTENSION_DENIED", 403)
+            if allowed_prefixes is not None and not any(norm == p or norm.startswith(p) for p in allowed_prefixes):
+                raise WorkspaceSandboxError("AGENT_SCOPE_PATH_DENIED", 403)
 
     def _resolve_jailed(self, rel_path: str, *, allow_missing_ext: bool = False) -> tuple[Path, str]:
         if not isinstance(rel_path, str):
@@ -159,6 +170,8 @@ class ScopedWorkspaceToolGateway:
         allowed_actions: frozenset[str] | set[str],
         rel_path: str,
         content: str,
+        allowed_extensions: frozenset[str] | set[str] | None = None,
+        allowed_prefixes: tuple[str, ...] | None = None,
     ) -> dict[str, Any]:
         self._require_admitted(
             agent_id=agent_id,
@@ -166,6 +179,9 @@ class ScopedWorkspaceToolGateway:
             dec22a_admitted=dec22a_admitted,
             allowed_actions=allowed_actions,
             action="write_file",
+            rel_path=rel_path,
+            allowed_extensions=allowed_extensions,
+            allowed_prefixes=allowed_prefixes,
         )
         if not isinstance(content, str):
             raise WorkspaceSandboxError("INVALID_FILE_CONTENT", 422)

@@ -282,6 +282,72 @@ class TestPersistentQueue(unittest.TestCase):
         final = self.drain(topped)
         self.assertEqual(final["job"]["state"], "COMPLETED")
 
+    def test_partial_remaining_budget_insufficient_for_next_step_pauses_cleanly(self):
+        # Exact audit scenario: 100 micro-USD total budget; step 1 spends <100 leaving >0 remaining,
+        # step 2 hits INSUFFICIENT_BUDGET_HOLD and must transition to PAUSED + A3 decision instead of 503.
+        app = FastAPI()
+        app.include_router(router)
+        app.state.team_models = self.profiles
+        calls = 0
+
+        def sess_override():
+            nonlocal calls
+            calls += 1
+            self.s.workitem_id = f"wi-partial-{calls}"
+            self.s.t1_dispatch_authorized = True
+            return self.s
+
+        app.dependency_overrides[company_session] = sess_override
+        client = TestClient(app)
+        url = "/api/v1/ceo/ai-ceo/queue"
+
+        enq = client.post(
+            url + "/dispatch",
+            json={"action": "enqueue", "directive": "API geliştirme", "profile": "auto", "total_budget_micro_usd": 450},
+        )
+        self.assertEqual(enq.status_code, 201, enq.text)
+        job = enq.json()["job"]
+
+        s1 = client.post(
+            url + "/dispatch",
+            json={
+                "action": "step",
+                "id": job["id"],
+                "version": job["version"],
+                "directive": f"queue/{job['id']}/{job['version']}",
+                "total_budget_micro_usd": 450,
+            },
+        )
+        self.assertEqual(s1.status_code, 200, s1.text)
+        job1 = s1.json()["job"]
+        # Force positive remaining budget (63 micro-USD) smaller than next stage upper-bound estimate
+        internal_job = next(j for j in self.ceo.world.team_queue if j["id"] == job["id"])
+        internal_job["budget"] = internal_job["spent"] + 63
+
+        s2 = client.post(
+            url + "/dispatch",
+            json={
+                "action": "step",
+                "id": job1["id"],
+                "version": job1["version"],
+                "directive": f"queue/{job1['id']}/{job1['version']}",
+                "total_budget_micro_usd": 100,
+            },
+        )
+        self.assertEqual(s2.status_code, 200, s2.text)
+        body2 = s2.json()
+        self.assertTrue(body2["budget_paused"])
+        self.assertEqual(body2["job"]["state"], "PAUSED")
+        self.assertEqual(body2["job"]["issue"], "QUEUE_BUDGET_EXHAUSTED")
+        self.assertEqual(body2["decision_box_item"]["category"], "A3_BUDGET_LIMIT_REQUEST")
+
+        top = client.post(
+            url + "/control",
+            json={"id": job1["id"], "version": body2["job"]["version"], "action": "topup", "budget_micro_usd": 40000},
+        )
+        self.assertEqual(top.status_code, 200, top.text)
+        self.assertEqual(top.json()["job"]["state"], "READY")
+
     def test_resource_estimate_recommends_higher_budget_for_267_roster(self):
         self.ceo.hire_all_catalog_agents()
         plan = self.ceo.plan_goal_as_ai_ceo(goal="Tüm ajanlar proje planı hazırlasın")
